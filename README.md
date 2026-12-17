@@ -1,5 +1,7 @@
 # The Odd-Length Case of the Goormaghtigh Equation: A Complete Lean 4 Proof
 
+**Left to Solve problem:** `Goormaghtigh.goormaghtigh_conjecture.R1.H1`
+
 ## Abstract
 
 The Goormaghtigh equation asks for integers whose base-$a$ and base-$b$
