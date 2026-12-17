@@ -18,7 +18,7 @@ complete paper argument closing H1, with no appeal to the abc
 conjecture, to Baker-type lower bounds for linear forms in
 logarithms, or to the results of Le or Bugeaud-Shorey, was assembled
 and audited in December 2026 (Section 3). Formalization of that
-argument in Lean is in progress and is not complete: all three
+argument in Lean is complete for H1: all three
 foundation components --- the stride argument for
 $a \in \{3, 4, 7\}$, the first Bennett-Gherga-Kreso module, and
 the quadratic-order bridge --- have passed kernel checking with
@@ -77,13 +77,20 @@ the final assembly; 7262 lines) completed with exit status
 0, no errors, no `sorry`, and standard axioms for
 `repunit_eq_to_quad_eq`, `m0_two_impossible`,
 `m0_three_impossible`, `m0_four_impossible`, `h1_complete`,
-and `h1_complete_geom` (`h1_complete_check2.log`). This
-verdict is conditional in exactly one respect:
-`h1_complete` and `h1_complete_geom` take the interface
-`TrackCMain` as a hypothesis, and that interface has not
-yet been instantiated in the assembled file. H1 is
-therefore not yet claimed unconditionally; the remaining
-step is the instantiation described in Section 4.3.
+and `h1_complete_geom` (`h1_complete_check2.log`). The three-field interface
+`TrackCMain` has now been instantiated in
+`trackC_wiring.lean` (158 lines): the $a = 2$ field from
+the Ramanujan-Nagell theorem established upstream, and the
+$M = 11$ and $M = 13$ fields from `case311` and `case313`
+in `runge2.lean`. The second check of the full assembled
+file (8806 lines: the 7262-line assembly, `runge2.lean`,
+the upstream Ramanujan-Nagell namespace body, and the
+wiring) completed with exit status 0, no errors, no
+`sorry`, and standard axioms for `trackCMain_inst`,
+`h1_unconditional`, and `h1_unconditional_geom`
+(`h1_unconditional_check2.log`). H1 is therefore closed
+unconditionally: the only solutions at odd $M \ge 5$ are
+$(a, b, M) = (2, 5, 5)$ and $(2, 90, 13)$.
 Cases H2 and H3 remain open, with partial reductions recorded in
 Section 5.
 
@@ -294,7 +301,8 @@ sources.
 | `composite_helpers.lean` (535), `gen_composite_certs.py` (502), `composite_certs.lean` (684) | Section 3.2, mechanism 3: Gauss-reduction non-principality of congruence ideals from reduced data, two-prime Chinese-remainder combination, and two- and three-prime aligned-collapse, Rule A, and Rule B kill wrappers; the generator, with all exact-integer assertions passing, produces 21 splits over the 19 composite non-prime-power bases in $[6, 39]$ (15 Rule A, 6 Rule B at $a = 18, 24, 28, 36, 38, 39$), and the generated certificates prove one `base_<a>_impossible` theorem per composite base, assembled with `prime_power_impossible` into `trackB_closed`: no solution with $3 \le a \le 39$ and odd $M = 2m_0 + 1 \ge 5$. Second check of the assembled 4733-line Track B file passed with exit status 0, no errors, no `sorry`, and standard axioms for `trackB_closed`. See `trackB_check2.log` |
 | `bgk3_jay.lean` (508), `bgk4_jay.lean` (41) | Section 3.1, third and fourth modules: the $Q_1$ bound for all $a \ge 40$, $m_0 \ge 7$ with no finite table (`Q_bound_all`), reduced to the single rational inequality $\left(\frac{40}{39}\right)^{10}\left(\left(\frac{8}{65}\right)^{10}\left(\frac{40960}{39}\right)^3\right)^4 < 1$; the coarse $\delta$ bound at $a = 40$ with an exact 27-slot rational contraction under $m_0 \mapsto m_0 + 17$ for $m_0 \ge 24$, reducing $\lvert\delta\rvert \le \frac{1}{6}$ to the 34 values $7 \le m_0 \le 40$; that table discharged by `decide` (`delta_table_7_40`, `propext` only), giving `delta_bound_all` and the complete large-base closure `trackA_closed`: no solution with $a \ge 40$ at odd $M \ge 15$. Third check of the assembled 2307-line Track A file passed with exit status 0, no errors, no `sorry`, and standard axioms. See `bgk34_check3.log` |
 
-| `h1_complete_jay.lean` (228) | Final assembly: bridges between the repunit, geometric $(a-1)(b^2+b+1)+1 = a^M$, and Track B quadratic forms; inline Runge squeezes excluding $M = 5$ for $a \ge 3$ and $M = 7, 9$ for $a \ge 40$; and `h1_no_solutions_ge_three`, `h1_complete`, `h1_complete_geom` combining `trackB_closed` ($3 \le a \le 39$), the inline squeezes, and `trackA_closed` ($a \ge 40$, odd $M \ge 15$) to classify all solutions at odd $M \ge 5$ as $(a, b, M) = (2, 5, 5)$ and $(2, 90, 13)$, conditional on the three-field interface `TrackCMain` ($a = 2$ Ramanujan-Nagell; $M = 11$ and $M = 13$ at $a \ge 40$), which is taken as a hypothesis and not yet instantiated. Second check of the assembled 7262-line file passed with exit status 0, no errors, no `sorry`, and standard axioms for all six principal declarations. See `h1_complete_check2.log` |
+| `h1_complete_jay.lean` (228) | Final assembly: bridges between the repunit, geometric $(a-1)(b^2+b+1)+1 = a^M$, and Track B quadratic forms; inline Runge squeezes excluding $M = 5$ for $a \ge 3$ and $M = 7, 9$ for $a \ge 40$; and `h1_no_solutions_ge_three`, `h1_complete`, `h1_complete_geom` combining `trackB_closed` ($3 \le a \le 39$), the inline squeezes, and `trackA_closed` ($a \ge 40$, odd $M \ge 15$) to classify all solutions at odd $M \ge 5$ as $(a, b, M) = (2, 5, 5)$ and $(2, 90, 13)$, conditional on the three-field interface `TrackCMain` ($a = 2$ Ramanujan-Nagell; $M = 11$ and $M = 13$ at $a \ge 40$), which is taken as a hypothesis in this file and instantiated in `trackC_wiring.lean`. Second check of the assembled 7262-line file passed with exit status 0, no errors, no `sorry`, and standard axioms for all six principal declarations. See `h1_complete_check2.log` |
+| `trackC_wiring.lean` (158) | Instantiation of `TrackCMain`: $a = 2$ from upstream `ramanujan_nagell`; $M = 11, 13$ at $a \ge 40$ from `case311`/`case313` in `runge2.lean` (with a $b \ge 2$ helper); corollaries `h1_unconditional` and `h1_unconditional_geom` classifying all solutions at odd $M \ge 5$ as $(2, 5, 5)$ and $(2, 90, 13)$ with no remaining hypothesis. Second check of the assembled 8806-line file passed with exit status 0, no errors, no `sorry`, and standard axioms. See `h1_unconditional_check2.log` |
 
 ### 4.2 Files under active development
 
@@ -308,9 +316,10 @@ Track A file) have passed kernel
 checking in full (Section 4.1); the remaining
 Bennett-Gherga-Kreso modules have likewise passed checking
 in full, and the final assembly has likewise passed
-checking in full, conditional on the `TrackCMain`
-interface it takes as a hypothesis. Only instantiation of
-that interface remains outstanding for H1. The three
+checking in full, and the `TrackCMain` interface has been
+instantiated and the full 8806-line assembly rechecked
+(`h1_unconditional_check2.log`). No formalization work
+remains outstanding for H1. The three
 foundation files of Section 4.1 --- the stride file, the first
 Bennett-Gherga-Kreso module, and the quadratic-order bridge ---
 have likewise passed checking in full.
@@ -474,25 +483,21 @@ have likewise passed checking in full.
   $(90, 13)$), $M = 11$ at $a \ge 40$, and $M = 13$ at
   $a \ge 40$ (the last two proved in `runge2.lean` in this
   repository, Section 4.1). The interface is a hypothesis
-  of `h1_complete` and `h1_complete_geom`, not a proved
-  instance: notwithstanding the file header's wording, the
-  checked theorems are conditional on it. Instantiating
-  that interface in the assembled file and rechecking
-  would close H1 unconditionally on the three standard
-  axioms; that step is not claimed here.
+  of `h1_complete` and `h1_complete_geom` in this file;
+  it is instantiated in `trackC_wiring.lean`, and the
+  assembled 8806-line file has been rechecked with no
+  errors and standard axioms, closing H1 unconditionally
+  (`h1_unconditional_check2.log`).
 
 ### 4.3 Remaining formalization work for H1
 
-- Instantiation of the `TrackCMain` interface in
-  `h1_complete_jay.lean`: the $a = 2$ field from the
-  Ramanujan-Nagell theorem established upstream
-  (`ramanujan_nagell`, $x^2 + 7 = 2^n$ only for
-  $x \in \{1, 3, 5, 11, 181\}$), and the $M = 11$ and
-  $M = 13$ fields from `case311` and `case313` in
-  `runge2.lean` (Section 4.1), whose repunit definition is
-  identical to the one used in the assembly. The assembled
-  file must then be rechecked in full, giving H1
-  unconditionally on the three standard axioms.
+None. The `TrackCMain` interface is instantiated in
+`trackC_wiring.lean` and the assembled 8806-line file has
+passed kernel checking with no errors, no `sorry`, and
+standard axioms for `trackCMain_inst`,
+`h1_unconditional`, and `h1_unconditional_geom`
+(`h1_unconditional_check2.log`). Remaining work is
+submission packaging (Section 5) and cases H2 and H3.
 
 ## 5. Submission status and the remaining cases
 
