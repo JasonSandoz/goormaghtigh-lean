@@ -15,7 +15,7 @@ namespace GoormaghtighBGK
 def repunit (base digits : ℕ) : ℕ := ∑ i ∈ Finset.range digits, base ^ i
 
 theorem repunit_three (y : ℕ) : repunit y 3 = y ^ 2 + y + 1 := by
-  simp only [repunit, Finset.sum_range_succ, Finset.sum_range_zero] <;> ring
+  simp only [repunit, Finset.sum_range_succ, Finset.sum_range_zero]; ring
 
 theorem sub_one_mul_repunit_add_one {b : ℕ} (hb : 1 ≤ b) (n : ℕ) :
     (b - 1) * repunit b n + 1 = b ^ n := by
@@ -78,7 +78,7 @@ theorem lambda_bounds {a b m0 : ℕ} (ha : 2 ≤ a)
   have hsum : 0 < P + alpha * Q := by positivity
   have hpos : 0 < P - alpha * Q := by
     by_contra hc
-    push_neg at hc
+    push Not at hc
     have : (P - alpha * Q) * (P + alpha * Q) ≤ 0 :=
       mul_nonpos_of_nonpos_of_nonneg hc hsum.le
     rw [hconj] at this
@@ -119,7 +119,7 @@ theorem lambda_bounds {a b m0 : ℕ} (ha : 2 ≤ a)
       le_of_mul_le_mul_left (le_trans h1 h2) ha1
     have hsumQ : 0 < Q + 3 * (a : ℝ) ^ m0 := by linarith
     by_contra hc
-    push_neg at hc
+    push Not at hc
     have hprod : 0 < (Q - 3 * (a : ℝ) ^ m0) * (Q + 3 * (a : ℝ) ^ m0) :=
       mul_pos (sub_pos.mpr hc) hsumQ
     linarith
@@ -174,11 +174,11 @@ theorem q1_lower_bound {a b m0 : ℕ} (ha : 2 ≤ a)
     linarith [mul_le_mul_of_nonneg_left hbracket_abs hpow.le]
   -- Triangle: Lambda*|Q1| >= 2*a^m0 - |delta|*Q >= (3/2)*a^m0.
   have htri : (3 / 2 : ℝ) * (a : ℝ) ^ m0 ≤ (P - alpha * Q) * |(Q1 : ℝ)| := by
-    have h1 : |(P - alpha * Q) * (Q1 : ℝ)|
-        - |((C0P1 : ℝ) - alpha * (Q1 : ℝ)) * Q|
-        ≤ |(P - alpha * Q) * (Q1 : ℝ)
-          - ((C0P1 : ℝ) - alpha * (Q1 : ℝ)) * Q| :=
-      abs_sub_abs_le_abs_sub _ _
+    have h1 : |(P - alpha * Q) * (Q1 : ℝ)
+        - ((C0P1 : ℝ) - alpha * (Q1 : ℝ)) * Q|
+        ≤ |(P - alpha * Q) * (Q1 : ℝ)|
+          + |((C0P1 : ℝ) - alpha * (Q1 : ℝ)) * Q| :=
+      abs_sub _ _
     have h2 : |((C0P1 : ℝ) - alpha * (Q1 : ℝ)) * Q|
         ≤ (1 / 6) * (3 * (a : ℝ) ^ m0) := by
       rw [abs_mul, abs_of_pos hQpos]
@@ -201,9 +201,8 @@ theorem q1_lower_bound {a b m0 : ℕ} (ha : 2 ≤ a)
         _ = (a : ℝ) ^ m0 := by
             have hne : (a : ℝ) ^ m0 ≠ 0 := hpow.ne'
             field_simp [hne]
-            ring
     have hright : (3 / 2 : ℝ) * (a : ℝ) ^ m0 ≤ |(Q1 : ℝ)| * (P - alpha * Q) := by
-      rw [mul_comm]
+      rw [mul_comm |(Q1 : ℝ)| (P - alpha * Q)]
       exact htri
     linarith [hleft, hright, hpow]
   exact le_of_mul_le_mul_right hmul hpos
