@@ -866,3 +866,25 @@ check passes with standard axioms only.**
   Queued last (item 7) in `h2_check_queue.md`, behind the current
   H2 checks.  **Lean check pending at this commit; nothing is
   claimed proved until it passes with standard axioms only.**
+
+
+## Architecture A / C5 (n = 10) — added before check, 2026-12-17
+
+New files, checks pending (queue items 8-10 in `h2_check_queue.md`),
+nothing claimed proved until green with standard axioms:
+
+- `c5_mod3_sieve.lean`: explicit $\mathbb{F}_3$ Cantor arithmetic for
+  $C_5$ (genus 4), $D_0=[(0,1)-\infty]$, cyclotomic
+  $D_3=(u^2+u+1,1)$; `decide` theorems
+  $\operatorname{ord}(D_0)=9$, $\operatorname{ord}(D_3)=36$, only
+  $(0,1),(0,2)$ among finite $\mathbb{F}_3$-points in
+  $\langle D_0,D_3\rangle$. Independent Python verification gives
+  $|\langle D_0,D_3\rangle|=72$, not $36$ as claimed in the source
+  theory, so the odd-index reduction-image step is flagged open.
+- `h2_p2_trap_core.lean`: algebraic core of the uniform $p=2$
+  valuation trap: correct unit identity $(-3-z)S_m=1-g_m(z)$,
+  Eisenstein data, slot count $2t-(t-1)-2=t-1$, norm congruences.
+  Notes `h2_ct_algebra.lean` theorems 2-3 are false as stated.
+- `h2_architectureA_hypotheses.lean`: labelled hypotheses (p=2 trap,
+  Selmer dimension $\tau(2t-1)-1$, class-group control, Chabauty)
+  with elementary consequences; no axioms.
