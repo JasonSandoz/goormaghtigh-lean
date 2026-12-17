@@ -74,10 +74,14 @@ theorem repunit_eight (y : ℕ) :
 
 /-- A putative `n = 8` solution lies on `C₄`. -/
 theorem curve_of_repunit_eight {x y : ℕ}
-    (hsol : x ^ 2 + x + 1 = repunit y 8) : x ^ 2 + x = h y := by
+    (hsol : x ^ 2 + x + 1 = repunit y 8) :
+    (x : ℤ) ^ 2 + x = h (y : ℤ) := by
   rw [repunit_eight] at hsol
+  have hsolZ : (x : ℤ) ^ 2 + x + 1
+      = (y : ℤ) ^ 7 + y ^ 6 + y ^ 5 + y ^ 4 + y ^ 3 + y ^ 2 + y + 1 := by
+    exact_mod_cast hsol
   unfold h
-  omega
+  linarith
 
 theorem known_points_on_curve :
     (0 : ℤ) ^ 2 + 0 = h 0 ∧ (0 : ℤ) ^ 2 + 0 = h (-1) := by
@@ -192,13 +196,12 @@ structure ChabautyHypothesesN8 where
 
 /-! ## Layer 3: elementary consequences of layers 1+2 -/
 
-theorem rank_eq_one (H : ChabautyHypothesesN8) : H.rank = 1 := by
-  have hle := H.rank_le_selmer
-  rw [H.selmer_dim_eq_one] at hle
-  omega
+theorem rank_eq_one (H : ChabautyHypothesesN8) : H.rank = 1 :=
+  Nat.le_antisymm
+    (H.selmer_dim_eq_one ▸ H.rank_le_selmer) H.rank_ge_one
 
 theorem rank_lt_genus (H : ChabautyHypothesesN8) : H.rank < 3 := by
-  rw [rank_eq_one H]
+  rw [rank_eq_one H]; norm_num
 
 theorem rational_points_subset (H : ChabautyHypothesesN8) :
     H.rational_points ⊆ {(0, 0), (0, -1)} :=
