@@ -1,0 +1,259 @@
+GLASNIK MATEMATIČKI
+Vol. 44(64)(2009), 1 – 6
+
+
+
+
+        A REMARK ON THE DIOPHANTINE EQUATION
+               (x3 − 1)/(x − 1) = (y n − 1)/(y − 1)
+
+                                       Bo He
+                           Sichuan Normal University, China
+
+
+              Abstract. In this remark, we use some properties of simple continued
+         fractions of quadratic irrational numbers to prove that the equation
+                            x3 − 1   yn − 1
+                                   =        , x, y, n ∈ N, x > 1, y > 1, n > 3, 2 ∤ n
+                            x−1       y−1
+         has only the solutions (x, y, n) = (5, 2, 5) and (90, 2, 13).
+
+
+
+    For any positive integer N with N > 2, let s(N ) denote the number of
+solutions (x, m) of the equation
+                         xm − 1
+(1)                     N=      , x, m ∈ N, x ≥ 2, m > 2.
+                          x−1
+Ratat [17] in 1916 and Goormaghtigh [10] in 1917 found that s(31) = 2 and
+s(8191) = 2, respectively. We consider the equation
+         xm − 1   yn − 1
+(2)             =        , x > 1, y > 1, m > 2, n > 2, x 6= y, for x, y ∈ N.
+          x−1      y−1
+It has been conjectured that the equation (2) has only a finite number of solu-
+tions, even that has only two solutions (x, y, m, n) = (5, 2, 3, 5), (90, 2, 3, 13).
+    This is rather a difficult question. Many authors have proved that if two
+of the variables x, y, m, n are fixed then the equation (2) has a finite number
+of solutions. See for examples [1, 3, 4, 5, 12, 13, 19, 20, 21, 16, 22, 23, 24].
+Remark that two known solutions of (2) are both satisfying m = 3. If m = 3,
+the equation (2) has the form
+                  x3 − 1   yn − 1
+(3)                      =        , x, y, n ∈ N, x > y > 1, n > 3.
+                  x−1       y−1
+
+      2000 Mathematics Subject Classification. 11A55, 11D09, 11D61.
+      Key words and phrases. Goormaghtigh equation, continued fraction, congruence.
+
+                                                1
+2                                             BO HE
+
+
+We know that the equation (3) has two solutions (x, y, n) = (5, 2, 5) and
+(90, 2, 13), and any other possible solution is called an exceptional solution
+[13]. If we prove that (3) has no exceptional solutions, then the conjecture is
+true under the condition m = 3. Le [12] proved that (3) has no exceptional
+solution with ω(y) > 1, where ω(a) denote the number of distinct prime
+divisors of a (the reference [12] contains an error, one can refer to [2] for
+a correct version). Nesterenko and Shorey [16] proved that any exceptional
+solution of (3) with 2 ∤ n must be n ≥ 25. Le [14] has given the relative upper
+                         2
+bound, namely, x < 2(n −4n+6)/2 and y < 2(n−3)/2 .
+     In [13], Le proved that, for any exceptional solution of (3), we must have
+gcd(x, y) > 1 and y ∤ x. In 2005, Yuan [26] used this result and properties of
+Pellian equations and proved the following result.
+    Theorem 1. The equation (3) has only the solutions (x, y, n) = (5, 2, 5)
+and (90, 2, 13) with n is odd.
+    In this paper, we prove Theorem 1 using another method. We will use
+the simple continued fraction expansion to express the solutions of the Pellian
+equation obtained from (3), and we get a contradiction to the result in [13]
+by congruence relations.
+    Now, let us recall some properties of continued fractions.  √
+                                                                   The simple
+                                                             a+ d
+continued fraction expansion of a quadratic irrational α = b is periodic.
+This expansion can be obtained using the following algorithm [11]. Let s0 =
+a, t0 = b and
+            $       √ %
+              sk + d                                    d − s2k+1
+(4)    ak =              , sk+1 = ak tk − sk , tk+1 =             , k ≥ 0.
+                 tk                                        tk
+If (sc , tc ) = (sd , td ) for c < d, then
+                            α = [a0 , . . . , ac−1 , ac , . . . , ad−1 ].
+     Let pn /qn denote the nth convergent of α. The following result of Worley
+[25] and Dujella [6] extends classical results of Legendre and Fatou [9] concern-
+ing Diophantine approximations of the form α − ab < 2b12 and α − ab < b12 .
+    Lemma 2 (Worley [25], Dujella [6]). Let α be a real number and a and b
+coprime nonzero integers, satisfying the inequality
+                                     a     σ
+                                 α−     < 2,
+                                     b     b
+where σ is a positive real number. Then (a, b) = (rpk+1 ± upk , rqk+1 ± uqk ) ,
+for some k ≥ −1 and nonnegative integers r and u such that ru < 2σ.
+    In fact, by Fatou [9] we have
+                            a    pk    pk+1 ± pk
+(5)                            =    or
+                             b   qk    qk+1 ± qk
+ A REMARK ON THE DIOPHANTINE EQUATION (x3 − 1)/(x − 1) = (y n − 1)/(y − 1) 3
+
+
+for σ = 1. And explicit versions of above result for σ = 2, were given by
+Worley [25, Corollary, p. 206]: α − ab < b22 , implies
+      a   pk pk+1 ± pk 2pk+1 ± pk 3pk+1 + pk pk+1 ± 2pk    pk+1 − 3pk
+(6)     =   ,         ,          ,          ,           or            .
+      b   qk qk+1 ± qk 2qk+1 ± qk 3qk+1 + qk qk+1 ± 2qk    qk+1 − 3qk
+For the explicit results of the bigger σ, please refer [7].
+    The next useful result is due to Dujella and Jadrijević [8]. It helps us to
+simplify our proof.
+      Lemma 3. Let ab be a positive integer which is not a perfect square,
+                                                                       p and
+let pqkk denotes the k th convergent of continued fraction expansion of ab . Let
+                                                                                             √
+                                                                                             ab
+the sequences (sk ) and (tk ) be defined by (4) for the quadratic irrational                 b .
+Then
+  a(rqk+1 + uqk )2 − b(rpk+1 + upk )2 = (−1)k (u2 tk+1 + 2rusk+2 − r2 tk+2 ).
+      The following lemma is due to Le [13].
+    Lemma 4. If (x, y, n) is a exceptional solution of equation (3), then
+gcd(x, y) > 1 and y ∤ x.
+    Proof of Theorem 1. Let (x, y, n) be a solution of (3) with n odd.
+Let us rewrite (3) into
+(7)            (y − 1)(2x + 1)2 − 4y(y (n−1)/2 )2 = −3y − 1, n > 3.
+Let gcd(2x + 1, y) = d. Then d is a divisor of −3y − 1. This implies d = 1,
+since gcd(−3y − 1, y) = 1. Now, assume that y ≥ 2. Let us put X = 2x + 1
+and Y = y (n−1)/2 with gcd(X, Y ) = 1. Then we have
+                                    Y2
+       r                                   r            −1
+         y−1      Y         y−1              y−1     Y
+               −       =          − 2 ·            +
+          4y      X          4y     X          4y    X
+                                      r       −1
+                           3y + 1       y−1          3y + 1
+                       <          · 2            = p           · X −2 .
+                           4yX 2         4y        4 y(y − 1)
+It follows that
+                                   r
+                             y−1       Y       σ
+(8)                                 −      < 2,
+                               4y      X      X
+where σ = 1 if y ≥ 4 and σ = 2 if y = 2 or√3.
+                               q
+                                           4y(y−1)
+   On the other hand, let α = y−1  4y =      4y    , one can see that
+
+                                    α = [0, 2, y − 1, 4],
+                        (s0 , t0 ) = (0, 4y) , (s1 , t1 ) = (0, y − 1) ,
+      (s2 , t2 ) = (2y − 2, 4) , (s3 , t3 ) = (2y − 2, y − 1) , (s4 , t4 ) = (2y − 2, 4) .
+Since the period of continued fraction expansion of α is equal to 2, according
+to Lemma 2, we only need to consider (X, Y ) = (rqk+1 ± uqk , rpk+1 ± upk )
+4                                       BO HE
+
+
+for k = 0, 1, 2. We use Lemma 3 to check all possibilities (k, r, ±u) such that
+the equation
+(9)                            (y − 1)X 2 − 4yY 2 = γ
+satisfies the inequality (8). Thus we have γ ∈ {−4, y − 1, −3y − 1, 5y − 9}
+for y ≥ 4 and γ ∈ {−4, y − 1, −3y − 1, −4y, 5y − 9, −7y − 9, 9y − 25, −11y −
+25, 12y − 16, 13y − 49} for 2 ≤ y ≤ 3 . Moreover, the result γ = −3y − 1 comes
+from
+             (
+                (2t, 1, −1), (2t − 1, 1, 1),                              if y ≥ 4,
+(k, r, ±u) =
+                (2t, 1, −1), (2t − 1, 1, 1), (2t, 1, −3), (2t − 1, 3, 1), if 2 ≤ y ≤ 3.
+       • The cases (r, ±u) = (1, 1) or (1, −1) imply
+(10)              (2x + 1, y (n−1)/2 ) = (q2t+1 − q2t , p2t+1 − p2t ),
+or
+(11)              (2x + 1, y (n−1)/2 ) = (q2t + q2t−1 , p2t + p2t−1 ).
+By simple computations, we get
+              q0 = 1, q2 = 2y − 1, q2t+4 = (4y − 2)q2t+2 − q2t ,
+            q1 = 2, q3 = 8y − 2, q2t+3 = (4y − 2)q2t+1 − q2t−1 .
+Then by induction one can easily prove the following property:
+(12)         q2t ≡ (−1)t    (mod 2y) and q2t+1 ≡ 2(−1)t         (mod 2y).
+From (10), (11) and (12), we get
+                              x ≡ 0 or − 1 (mod y).
+But this and Lemma 4 give a contradiction.
+   • The additional cases (r, ±u) = (3, 1) or (1, −3) (for y = 2, 3) gives
+(13)             (2x + 1, y (n−1)/2 ) = (q2t+1 − 3q2t , p2t+1 − 3p2t ),
+or
+(14)             (2x + 1, y (n−1)/2 ) = (3q2t + q2t−1 , 3p2t + p2t−1 ).
+We use a similar argument to get
+                              x ≡ 0 or − 1 (mod y).
+We get the contradiction as in the above case.
+   This completes the proof.
+
+    Acknowledgements.
+    The author heartiest thanks Professor Alain Togbé for many helpful sug-
+gestions and comments during the preparation of this paper. The author
+expresses his gratitude to the anonymous referee for constructive suggestions
+ A REMARK ON THE DIOPHANTINE EQUATION (x3 − 1)/(x − 1) = (y n − 1)/(y − 1) 5
+
+
+to improve an earlier draft of this paper. The author is supported by the
+Natural Science Foundation of Education Department of Sichuan Province.
+
+                                      References
+ [1] A. Baker, Bounds for the solutions of the hyperelliptic equation, Proc. Cambridge
+     Philos. Soc. 65 (1969), 439–444.
+ [2] Y. Bugeaud, T. N. Shorey, On the number of solutions of the generalized Ramanujan-
+     Nagell equation, J. Reine Angew. Math. 539 (2001), 55–74.
+                                                                     m          n
+ [3] Y. Bugeaud, T. N. Shorey, On the diophantine equation xx−1        −1
+                                                                          = yy−1   −1
+                                                                                      , Pacific
+     J. Math. 207 (2002), 61–75.
+ [4] J. Coates, An effective p-adic analogue of a theorem of Thue II: The greatest prime
+     factor of a binary form, Acta Arith. 16 (1969/1970), 399-412.
+ [5] H. Davenport, D. J. Lewis, and A. Schinzel, Equations of the form f (x) = g(y),
+     Quart. J. Math. Oxford Ser. (2) 12 (1961), 304-312.
+ [6] A. Dujella, Continued fractions and RSA with small secret exponent, Tatra Mt. Math.
+     Publ. 29 (2004), 101–112.
+ [7] A. Dujella and B. Ibrahimpašić, On Worley’s theorem in Diophantine approxima-
+     tions, Ann. Math. Inform. 35 (2008), 61–73.
+ [8] A. Dujella and B. Jadrijević, A family of quartic Thue inequalities, Acta Arith. 111
+     (2004), 61–76.
+ [9] P. Fatou, Sur l’approximation des incommensurables et les series trigonometriques,
+     C. R. Acad. Sci. (Paris) 139 (1904), 1019–1021.
+[10] R. Goormaghtigh, L’Intermédiaire des Mathématiciens, 24 (1917), 88.
+[11] I. Niven, H. S. Zuckerman and H. L. Montgomery, An Introduction to the Theory of
+     Numbers, John Wiley & Sons, Inc., New York, 1991.
+[12] M. Le, On the Diophantine equation (x3 − 1)/(x − 1) = (y n − 1)/(y − 1), Trans. Amer.
+     Math. Soc. 351 (1999), 1063–1074.
+[13] M. Le, Exceptional solutions of the exponential Diophantine equation (x3 − 1)/(x −
+     1) = (y n − 1)/(y − 1), J. Reine Angew. Math. 543 (2002), 187–192.
+[14] M. Le, On Goormaghtigh’s equation (x3 − 1)/(x − 1) = (y n − 1)/(y − 1), Acta
+     Math. Sinica (Chin. Ser.) 45 (2002), 505–508.
+[15] T. Nagell, The diophantine equation x2 + 7 = 2n , Ark. Mat. 4 (1961), 185–187.
+[16] Yu. V. Nesterenko and T. N. Shorey On an equation of Goormaghtigh, Acta Arith.
+     83 (1998), 381–389.
+[17] R. Ratat, L’Intermédiaire des Mathématiciens, 23 (1916), 150.
+[18] A. Schinzel, On two theorems of Gelfond and some of their Applications, Acta Arith.
+     13 (1967/1968), 177–236.
+[19] A. Schinzel, An improvement of Runge’s theorem on diophantine equations, Com-
+     ment. Pontificia Acad. Sci. 2 (1969), 1–9.
+[20] T. N. Shorey, On the equation axm − by n = k, Nederl. Akad. Wetensch. Indag. Math.
+     48 (1986), 353–358.
+[21] T. N. Shorey, Integers with identical digits, Acta Arith, 53 (1989), 187–205.
+[22] C. L. Siegel, Approximation algebraischer Zahlen, Math. Z. 10 (1921), 173–213.
+[23] C. L. Siegel, The integer solutions of the equation y 2 = axn + bxn−1 + · · · + k (Under
+     the pseudonym X), J. London Math. Soc. 1 (1926), 66–68.
+[24] A. Thue, Über Annäherungswerte algebraischer Zahlen, J. Reine Angew. Math. 135
+     (1909) 284–305.
+[25] R. T. Worley, Estimating |α−p/q| , J. Austral. Math. Soc. Ser. A 31 (1981), 202–206.
+                                                     3        n
+[26] P. Z. Yuan, On the diophantine equation xx−1
+                                               −1
+                                                  = yy−1
+                                                      −1
+                                                         , J. Number Theory 112
+     (2005), 20–25.
+6                                     BO HE
+
+
+    Bo He
+    Sichuan Provincial Key Laboratory of Computer Software
+    Sichuan Normal University
+    Chengdu, 610068
+    P. R. China
+    E-mail : hebo-one@hotmail.com, bhe@live.cn
+    Received: 6.9.2008.
+    Revised: 1.11.2008.
+

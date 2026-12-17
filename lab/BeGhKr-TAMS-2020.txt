@@ -1,0 +1,2563 @@
+  TRANSACTIONS OF THE
+  AMERICAN MATHEMATICAL SOCIETY
+  Volume 373, Number 8, August 2020, Pages 5707–5745
+  https://doi.org/10.1090/tran/8103
+  Article electronically published on May 26, 2020
+
+
+
+                         AN OLD AND NEW APPROACH
+                        TO GOORMAGHTIGH’S EQUATION
+
+               MICHAEL A. BENNETT, ADELA GHERGA, AND DIJANA KRESO
+
+            Abstract. We show that if n ≥ 3 is a ﬁxed integer, then there exists an
+            eﬀectively computable constant c(n) such that if x, y, and m are integers
+            satisfying
+                                xm − 1     yn − 1
+                                        =         , y > x > 1, m > n,
+                                 x−1        y−1
+            with gcd(m − 1, n − 1) > 1, then max{x, y, m} < c(n). In case n ∈ {3, 4, 5},
+            we solve the equation completely, subject to this non-coprimality condition.
+            In case n = 5, our resulting computations require a variety of innovations for
+            solving Ramanujan-Nagell equations of the shape f (x) = y n , where f (x) is a
+            given polynomial with integer coeﬃcients (and degree at least two), and y is
+            a ﬁxed integer.
+
+
+
+                                         1. Introduction
+      More than a century ago, Ratat [23] and Goormaghtigh [12] observed the iden-
+  tities
+                       25 − 1    53 − 1                213 − 1    903 − 1
+                 31 =         =           and 8191 =           =          .
+                        2−1      5−1                    2−1       90 − 1
+  These correspond to the known solutions (x, y, m, n) = (2, 5, 5, 3) and (2, 90, 13, 3)
+  to what is nowadays termed Goormaghtigh’s equation
+                         xm − 1     yn − 1
+  (1)                           =          , y > x > 1, m > n > 2.
+                          x−1        y−1
+  This is a classical example of a polynomial-exponential equation and shares a number
+  of common characteristics with other frequently-studied Diophantine equations of
+  this type, such as those of Catalan
+  (2)                              xm − y n = 1, x, y, m, n > 1,
+  and Nagell-Ljunggren
+                           xm − 1
+  (3)                              = y n , x, y, n > 1, m > 2.
+                            x−1
+  In a certain sense, however, equation (1) appears to be rather harder to treat than
+  (2) or (3). Techniques from Diophantine approximation (speciﬁcally, bounds for
+  linear forms in complex and p-adic logarithms) have been applied by Tijdeman [27]
+  to show that equation (2) has at most ﬁnitely many solutions in the four variables
+  x, y, m, and n (a result subsequently sharpened by Mihăilescu [20] via a diﬀerent
+
+     Received by the editors August 20, 2019, and, in revised form, January 25, 2019.
+     2010 Mathematics Subject Classiﬁcation. Primary 11D41; Secondary 11D61, 11J68.
+     Key words and phrases. Diophantine equations, exponential equations, Padé approximation.
+     The ﬁrst and second authors were partially supported by NSERC. The third author was sup-
+  ported by the Austrian Science Fund (J3955).
+
+                                                                2020
+                                                                c     American Mathematical Society
+
+                                                  5707
+
+
+
+
+This is a free offprint provided to the author by the publisher. Copyright restrictions may apply.
+  5708           MICHAEL BENNETT, ADELA GHERGA, AND DIJANA KRESO
+
+
+  method to solve (2) completely). Similarly, Shorey and Tijdeman [26] showed that
+  equation (3) has at most ﬁnitely many solutions if any one of the variables x, y,
+  or m is ﬁxed (though we do not have a like result for ﬁxed odd n; the case where
+  n is even was resolved earlier by Nagell [21] and Ljunggren [19]). In the case of
+  equation (1), on the other hand, to obtain ﬁniteness results with current technology,
+  we apparently need to assume that two of the variables x, y, m, and n are ﬁxed
+  (see [1] for references). In addition, if the two variables ﬁxed are the exponents m
+  and n, then in order to deduce eﬀectively computable bounds upon the polynomial
+  variables x and y, via either Runge’s method (Davenport, Lewis, and Schinzel [10])
+  or from bounds upon linear forms in logarithms (see, e.g., Nesterenko and Shorey
+  [22], and Bugeaud and Shorey [8]), we require constraints upon m and n, that either
+  m = n + 1, or that
+  (4)                           gcd(m − 1, n − 1) = d > 1.
+  In the extensive literature on this problem, there are a number of striking results
+  that go well beyond what we have mentioned here. By way of example, work of
+  Balasubramanian and Shorey [1] shows that equation (1) has at most ﬁnitely many
+  solutions if we ﬁx only the set of prime divisors of x and y, while Bugeaud and
+  Shorey [8] prove an analogous ﬁniteness result, under the additional assumption of
+  (4), provided the quotient (m − 1)/(n − 1) is bounded above. Additional results
+  on special cases of equation (1) are available in, for example, [14], [16], [17], and
+  [18]. An excellent overview of results on this problem can be found in the survey
+  of Shorey [25].
+     In this paper, we prove that, in fact, under assumption (4), equation (1) has at
+  most ﬁnitely many solutions which may be found eﬀectively, even if we ﬁx only a
+  single exponent.
+  Theorem 1. If there is a solution in integers x, y, n, and m to equation (1),
+  satisfying (4), then
+  (5)                               x < (3d)4n/d ≤ 36n .
+  In particular, if n is ﬁxed, there is an eﬀectively computable constant c = c(n) such
+  that max{x, y, m} < c.
+     We note that the latter conclusion here follows immediately from (5), in con-
+  junction with, for example, work of Baker [2]. The constants present in our upper
+  bound (5) may be sharpened somewhat at the cost of increasing the complexity
+  of our argument. By reﬁning our approach, in conjunction with some new results
+  from computational Diophantine approximation, we are able to achieve the com-
+  plete solution of equation (1), subject to condition (4), for small ﬁxed values of
+  n.
+  Theorem 2. If there is a solution in integers x, y, and m to equation (1), with
+  n ∈ {3, 4, 5} and satisfying (4), then
+                        (x, y, m, n) = (2, 5, 5, 3) and (2, 90, 13, 3).
+     Essentially half of the current paper is concerned with developing Diophantine
+  approximation machinery for the case n = 5 in Theorem 2. Here, “oﬀ-the-shelf”
+  techniques for ﬁnding integral points on models of elliptic curves or for solving
+  Ramanujan-Nagell equations of the shape F (x) = z n (where F is a polynomial and
+  z a ﬁxed integer) do not apparently permit the full resolution of this problem in
+
+
+
+This is a free offprint provided to the author by the publisher. Copyright restrictions may apply.
+             AN OLD AND NEW APPROACH TO GOORMAGHTIGH’S EQUATION                         5709
+
+
+  a reasonable amount of time. The new ideas introduced here are explored more
+  fully in the general setting of Thue-Mahler equations in the forthcoming paper
+                                                                                 1 · · · pk
+                                                                                          αk
+  [11]. These are polynomial-exponential equations of the form F (x, y) = pα       1
+
+
+  where F is a binary form of degree three or greater and p1 , . . . , pk are ﬁxed rational
+  primes. Here, we take this opportunity to specialize these reﬁnements to the case
+  of Ramanujan-Nagell equations, and to introduce some further sharpenings which
+  enable us to complete the proof of Theorem 2.
+     We observe that, in case n = 3, Theorem 2 was obtained earlier by Yuan [31]
+  (see also He [13]). The techniques employed in both [13] and [31], however, depend
+  essentially upon the fact that n = 3 (whereby n − 1 = 2 and one can appeal to
+  specialized techniques from the theory of quadratic ﬁelds) and cannot apparently
+  be generalized to other values of n.
+     The title of this paper reﬂects the fact that the machinery of Padé approximation
+  to binomial functions has been applied to the problem of solving equation (1) in
+  earlier work of Bugeaud and Shorey [8]. We will employ these tools here rather
+  diﬀerently.
+     The outline of this paper is as follows. In Section 2, we derive “good” rational
+  approximations to certain algebraic numbers associated to solutions of (1). Section
+  3 contains relevant details about Padé approximation to the binomial function. In
+  Sections 4 and 5, we ﬁnd the proofs of Theorems 1 and 2, respectively. In the latter
+  case, to treat small ﬁxed values of n and x in equation (1), we appeal to a variety of
+  techniques from computational Diophantine approximation. Most interestingly, in
+  case n = 5, we sharpen existing techniques for solving Thue-Mahler equations, and
+  specialize them to our problem. We note that this section may essentially be read
+  independently of the rest of the paper. For each x, we restrict the problem to that of
+  solving a number of related S-unit equations, where S is the set of primes dividing
+  x. We then generate a large upper bound on the exponents of these equations using
+  bounds for linear forms in logarithms, both Archimedean and non-Archimedean.
+  Finally, unlike traditional examples of Thue-Mahler equations, where extensive use
+  of geometric and p-adic reduction techniques are typically required, using only a
+  few iterations of the LLL algorithm, we reduce this bound signiﬁcantly, after which
+  we apply a naive search to complete our computation. We will, in fact, employ two
+  quite diﬀerent algorithms for solving Thue-Mahler equations, one for which we must
+  compute the class group of a number ﬁeld and one which avoids this computation
+  altogether. For a given value of x, one of these versions may be signiﬁcantly faster
+  than the other; we list some timings for examples to illustrate this diﬀerence.
+
+                             2. Rational approximations
+     In what follows, we will always assume that x, y, m, and n are integers satisfying
+  (1) with (4), and write
+  (6)                        m − 1 = dm0 and n − 1 = dn0 .
+  We note, for future use, that an appeal to Théorème II of Karanicoloﬀ [15] (which,
+  in our notation, states that the only solution to (1) with n0 = 1 and m0 = 2 in (6)
+  is given by (x, y, m, n) = (2, 5, 5, 3)) allows us to suppose that either (x, y, m, n) =
+  (2, 5, 5, 3), or that m0 ≥ 3 and n0 ≥ 1.
+     Our starting point, as in, for example, [8] and [22], is the observation that the
+  existence of a solution to (1) with (4) implies a number of unusually good rational
+
+
+
+This is a free offprint provided to the author by the publisher. Copyright restrictions may apply.
+  5710             MICHAEL BENNETT, ADELA GHERGA, AND DIJANA KRESO
+
+
+  approximations to certain irrational algebraic numbers. One such approximation
+  arises from rewriting (1) as
+                                       xdm0    y dn0    1   1
+                                   x        −y       =    −    ,
+                                       x−1     y−1     x−1 y−1
+  whereby
+                                                         
+                                            y(x − 1) xm0 
+                                           d                 1
+  (7)                                                − n0  < dn0 .
+                                            x(y − 1)  y  y
+  The latter inequality was used, in conjunction with lower bounds for linear forms
+  in logarithms (in [22]) and with machinery based upon Padé approximation to
+  binomial functions (in [8]), to derive a number of strong restrictions upon x, y, and
+  d satisfying equation (1).
+     Our argument will
+                          be somewhat diﬀerent, as we consider instead a rational
+  approximation
+                 to  d
+                        (x − 1)/x that is, on the surface, much less impressive than
+  that to d y(x−1)
+             x(y−1) aﬀorded by (7). The key additional idea is that we are able to take
+  advantage of the arithmetic structure of our approximations
+                                                                to obtain very strong
+  lower bounds for how well they can approximate d (x − 1)/x. This argument has
+  its genesis in work of Beukers [4], [5].
+      For the remainder of this section, we will always assume that x ≥ 40. From
+                                                                                 
+   y −1
+    n
+                        1           1         xm − 1                1            1
+           = y dn0 1 + + · · · + dn0 and              = xdm0 1 + + · · · + dm0 ,
+    y−1                 y         y             x−1                 x         x
+  we thus have
+                                             yn − 1   xm − 1    x
+                               y dn0 <              =        <     xdm0
+                                              y−1      x−1     x−1
+  and
+                y         x + 1 dm0   xm − 1   yn − 1    y
+                   xdm0 ≤      x    <        =        <     y dn0 ,
+               y−1          x          x−1      y−1     y−1
+  so that
+                                                 1/d
+                                            x                       
+  (8)          x   m0
+                        <y    n0
+                                   <                       xm 0 ≤    40/39 xm0 < 1.013 xm0 .
+                                           x−1
+     We will rewrite (1) as
+
+                                     (x − 1) 0 j
+                                                                   dn
+                                                       1
+                              x    −        dm0
+                                                 y = .
+                                        x    j=0
+                                                       x
+                                          
+  From this equation, we will show that (x − 1)/x is well approximated by a ra-
+                                          d
+
+
+  tional number whose numerator is divisible by xm0 .
+     If we deﬁne, as in Nesterenko and Shorey [22], Ak (d) via
+              −1/d   ∞                ∞
+             1                     −k       d−1 (d−1 + 1) · · · (d−1 + k − 1) −k
+        1−           =     Ak (d) X =                                        X ,
+            X                                              k!
+                               k=0                          k=0
+
+  then we can write
+                                                                   d       (d−1)n0 −1
+                        
+                        dn0                
+                                           n0                                 
+                               j                           n0 −k
+                              y =                Ak (d)y               +                Bj (d)y j .
+                        j=0                k=0                                j=0
+
+
+
+
+This is a free offprint provided to the author by the publisher. Copyright restrictions may apply.
+                AN OLD AND NEW APPROACH TO GOORMAGHTIGH’S EQUATION                                                            5711
+
+
+  Here, the Bj are positive, monotone increasing in j, and satisfy
+                                                  n
+                             B(d−1)n0 −1 (d) =       An (d),
+                                               n0 + 1 0
+  while, for the Ak (d), we have the inequalities
+                                d+1              d+1
+                                   2
+                                      ≤ Ak (d) ≤       ,
+                                 kd               2d2
+  valid provided k ≥ 2 (see displayed equation (14) of [22]).
+     We thus have
+                                                              d                                      (d−1)n0 −1
+                       (x − 1)    
+                                  n0
+                                                                   1 x−1                                 
+                                                  n0 −k
+  (9)      x   dm0
+                     −                  Ak (d)y                   = +                                             Bj (d)y j
+                          x                                        x  x                                  j=0
+                                  k=0
+
+  and so
+  (10)
+                                                            d
+                   (x − 1)       
+                                 n0
+                                                                       (dn0 + 1)(d + 1) y
+                                                  n0 −k
+    0<x    dm0
+                 −                     Ak (d)y                   <                         y (d−1)n0 −1 .
+                      x                                                  2(n0 + 1)d2 y − 1
+                                 k=0
+  Since
+                            (dn0 + 1)(d + 1)   d+1      3
+                                             <       ≤ ,
+                              2(n0 + 1)d2        2d     4
+  from the fact that n0 ≥ 1 and d ≥ 2, and since y > x ≥ 40, we may conclude that
+                                                                                  d
+                                (x − 1)       
+                                              n0
+                                                                  n0 −k
+  (11)           0<x    dm0
+                              −                       Ak (d)y                             < 0.769 y (d−1)n0 −1 .
+                                   x
+                                              k=0
+  Applying the Mean Value Theorem,
+                         d x − 1
+                                 
+                                 n0
+                                                          y (d−1)n0 −1
+  (12)        0 < xm 0 −            Ak (d)y n0 −k < 0.769              ,
+                             x                               dY d−1
+                                              k=0
+  where Y lies in the interval
+                                        x−1 0    n
+                                               Ak (d)y n0 −k , xm0
+                                   d
+                                                                                                     .
+                                         x
+                                                  k=0
+  We thus have                                
+                                          (d−1)/d
+                                     x−1
+                                   d−1
+                          Y     >                  y (d−1)n0
+                                       x
+  and so, from (12) and the fact that d ≥ 2 and x ≥ 40,
+                                              x−1 0    n
+                                                                     0.779
+                          0 < xm0 −                  Ak (d)y n0 −k <
+                                          d
+  (13)                                                                     .
+                                               x                      dy
+                                                        k=0
+     Let us deﬁne
+                                        C(k, d) = dk               pordp (k!) ,
+                                                            p|d
+
+  where by ordp (z) we mean the largest power of p that divides a non-zero integer z.
+  Here, k and d are positive integers with d ≥ 2. Then we have
+                                                                                     
+                                                                p[ p ]
+                                                                   k              k
+                                                                         +                +...
+                                   C(k, d) = dk                                  p2              ,
+                                                        p|d
+
+
+
+
+This is a free offprint provided to the author by the publisher. Copyright restrictions may apply.
+  5712           MICHAEL BENNETT, ADELA GHERGA, AND DIJANA KRESO
+
+
+  and hence it follows that
+                                          ⎛                 ⎞k
+
+  (14)                         C(k, d) < ⎝d          p1/(p−1) ⎠ .
+                                               p|d
+
+  Further (see displayed equation (18) of Nesterenko and Shorey [22]), and critically
+  for our purposes, C(k, d)Ak (d) is an integer. Multiplying equation (9) by C(n0 , d)
+  and setting
+                                                        
+                                                        n0
+  (15)          P = C(n0 , d) x m0
+                                    and Q = C(n0 , d)      Ak (d)y n0 −k ,
+                                                             k=0
+  then P and Q are integers and, deﬁning
+                                             x−1
+                                    =P−
+                                               d
+  (16)                                             Q,
+                                               x
+  we thus have, from (13), that the following result holds.
+  Proposition 2.1. Suppose that (x, y, m, n) is a solution in integers to equation
+  (1), with (4) and x ≥ 40. If we deﬁne  via (16), then
+                                            0.779 C(n0 , d)
+  (17)                            0<<                      .
+                                                  dy
+                                                                          
+      Our next goal will be to construct a second linear form δ, in 1 and d (x − 1)/x,
+  with the property that a particular linear combination of  and δ is a (relatively
+  large) non-zero integer, a fact we will use to derive a lower bound on . This argu-
+  ment,
+  √      which will employ oﬀ-diagonal Padé approximants to the binomial function
+   d
+     1 + z, follows work of Beukers [4], [5].
+      To apply Proposition 2.1 and for our future arguments, we will have use of
+  bounds upon the quantity C(k, d).
+  Proposition 2.2. If k is a positive integer, then
+                                     2k ≤ C(k, 2) < 4k
+  and
+                                 dk ≤ C(k, d) < (2d log d)k
+  for d > 2.
+     We will postpone the proof of this result until Section 7; the upper bound here
+  for large d may be sharpened somewhat, but this is unimportant for our purposes.
+
+                                 3. Padé approximants
+     In this section, we will deﬁne Padé approximants to (1+z)1/d for d ≥ 2. Suppose
+  that m1 and m2 are non-negative integers, and set
+                                       
+                                     1      (1 + zv)m2 (1 + zv)1/d
+                      Im1 ,m2 (z) =                                dv,
+                                    2πi γ     v m1 +1 (1 − v)m2 +1
+  where γ is a closed, counterclockwise contour, containing v = 0 and v = 1. Applying
+  Cauchy’s residue theorem, we may write Im1 ,m2 (z) as R0 + R1 , where
+                                                              
+                                        (1 + zv)m2 (1 + zv)1/d
+                         Ri = Resv=i                             .
+                                          v m1 +1 (1 − v)m2 +1
+
+
+
+This is a free offprint provided to the author by the publisher. Copyright restrictions may apply.
+             AN OLD AND NEW APPROACH TO GOORMAGHTIGH’S EQUATION                         5713
+
+
+  Now
+                         1        dm1 (1 + zv)m2 (1 + zv)1/d
+                 R0 =        lim m1                          = Pm1 ,m2 (z)
+                        m1 ! v→0 dv        (1 − v)m2 +1
+  and
+                  1        dm2 (1 + zv)m2 (1 + zv)1/d
+          R1 =        lim m2                          = −Qm1 ,m2 (z) (1 + z)1/d ,
+                 m2 ! v→1 dv           v m1 +1
+  where
+                                     m1 
+                                                           
+                                         m2 + 1/d m1 + m2 − k
+  (18)               Pm1 ,m2 (z) =                                      zk
+                                             k                 m2
+                                     k=0
+
+  and
+                                     m2 
+                                                          
+                                         m1 − 1/d m1 + m2 − k k
+  (19)               Qm1 ,m2 (z) =                            z .
+                                            k         m1
+                                     k=0
+
+  Note that there are typographical errors in the analogous statement given in dis-
+  played equation (2.3) of [3]. We take z = −1/x. Arguing as in the proof of Lemma
+  4.1 of [3], we ﬁnd that
+                                               1 m2 +1/d
+                                   sin(π/d)       v       (1 − v)m1 −1/d dv
+  (20)        |Im1 ,m2 (−1/x)| =                                            .
+                                 π xm1 +m2 +1 0     (1 − (1 − v)/x)m2 +1
+  Upon multiplying the identity
+                                                          x−1
+                 Pm1 ,m2 (−1/x) − Qm1 ,m2 (−1/x)
+                                                      d
+                                                              = Im1 ,m2 (−1/x)
+                                                           x
+  through by xm2 C(m2 , d), and setting
+                                                     x−1
+                                  δ = C0 P1 −
+                                                 d
+                                                         Q1 ,
+                                                      x
+  where we write m0 = m2 − m1 ,
+            C0 = xm0 C(m2 , d)/C(m1 , d), P1 = xm1 C(m1 , d)Pm1 ,m2 (−1/x)
+  and
+  (21)                       Q1 = xm2 C(m2 , d)Qm1 ,m2 (−1/x),
+  it follows, from Lemma 3.1 of Chudnovsky [9], that C0 , P1 , and Q1 are integers.
+  Further, from (20),
+                                           1 m2 +1/d
+                       sin(π/d) C(m2 , d)     v       (1 − v)m1 −1/d dv
+  (22)           |δ| =                                                  .
+                              m
+                            πx 1 +1
+                                           0    (1 − (1 − v)/x)m2 +1
+     Recall that P and Q are deﬁned as in (15). Here and henceforth, we will assume
+  that
+  (23)                                 m2 − m1 = m0 .
+  We have the following.
+  Lemma 3.1. If m1 and m2 are non-negative integers satisfying (23), then it follows
+  that P Q1 = C0 P1 Q.
+
+
+
+This is a free offprint provided to the author by the publisher. Copyright restrictions may apply.
+  5714             MICHAEL BENNETT, ADELA GHERGA, AND DIJANA KRESO
+
+
+  Proof. Let p be a prime with p | d. Then
+                      ordp (P ) = n0 ordp (d) + ordp (n0 !) + m0 ordp (x),
+                               ordp (P1 ) = ordp (Q1 ) = ordp (Q) = 0,
+  and
+              ordp (C0 ) = m0 ordp (d) + ordp (m2 !) − ordp (m1 !) + m0 ordp (x).
+  Since m2 − m1 = m0 > n0 , we have
+                                                                   
+                    C0 P1 Q                                   m2 !
+             ordp             = (m0 − n0 ) ordp (d) + ordp              >0
+                     P Q1                                    m1 !n0 !
+  so that
+         ordp (P Q1 − C0 P1 Q) = ordp (P Q1 ) = n0 ordp (d) + ordp (n0 !) + m0 ordp (x)
+  and, in particular, P Q1 − C0 P1 Q = 0.                                                     
+
+    It follows from Lemma 3.1 and its proof that P Q1 − C0 P1 Q is a non-zero integer
+  multiple of C(n0 , d) xm0 , so that, from the deﬁnitions of  and δ,
+  (24)                 |Q1 − δQ| = |P Q1 − C0 P1 Q| ≥ C(n0 , d) xm0 .
+     Now
+                         
+                         n0
+                                                  y
+         Q = C(n0 , d)         Ak (d)y n0 −k <       C(n0 , d) y n0 ≤ 1.025 C(n0 , d) y n0 ,
+                                                 y−1
+                         k=0
+
+  since y > x ≥ 40, and hence, from (8),
+  (25)                               Q < 1.039 C(n0 , d) xm0 .
+     Combining (8), (17), (24), and (25), we thus have the following.
+  Proposition 3.2. Suppose that (x, y, m, n) is a solution in integers to equation
+  (1), with (4) and x ≥ 40. If m0 , n0 , and d are deﬁned as in (6), and m1 and m2
+  are non-negative integers satisfying (23), then for Q1 and |δ| as given in (21) and
+  (22), we may conclude that
+  (26)                     |Q1 | > 1.28 d (1 − 1.039|δ|) xm0 +m0 /n0 .
+     In the other direction, we will deduce two upper bounds upon |Q1 |; we will use
+  one or the other depending on whether or not m1 is “large”, relative to x. The ﬁrst
+  result is valid for all choices of x.
+  Proposition 3.3. If m1 , m2 , and x are integers with m2 > m1 ≥ 1 and x ≥ 2,
+  deﬁne α = m2 /m1 and |δ| as in (22). Then
+                                                                  
+                      x      (α + 1)2
+  (27)     |Q1 | < d
+                                      (e (α + 1)) x C(m2 , d) + |δ| .
+                                                 m1 m2
+                     x−1        α
+     If x ≥ m1 , we will have use of the following slightly sharper bound.
+  Proposition 3.4. If m1 and m2 are integers with m2 > m1 ≥ 0 and x ≥ mm11+m
+                                                                          m2
+                                                                             2
+                                                                               ,
+  then                                    
+                              x   m1 + m2
+                     |Q1 | <                 C(m2 , d) xm2 .
+                             x−1     m1
+
+
+
+This is a free offprint provided to the author by the publisher. Copyright restrictions may apply.
+             AN OLD AND NEW APPROACH TO GOORMAGHTIGH’S EQUATION                         5715
+
+
+  Proof of Proposition 3.3. Let us write α = m2 /m1 > 1 and deﬁne
+                                                                          
+                       1                                                  2
+  (28)      r(α, u) =      (α + 1) − (α − 1)u − ((α + 1) − (α − 1)u) − 4u
+                      2u
+  and
+                                         (1 − r(α, 1/x)/x)α
+  (29)                   M (α, x) =                              .
+                                      (1 − r(α, 1/x))α r(α, 1/x)
+     Via the Mean Value Theorem,
+                             1                          x
+  (30)                           < r(α, 1/x) <
+                          α+1                    (x − 1)(α + 1)
+  and so, from calculus,
+                                                 α
+                              (x − 1) (α + 1) − 1
+  (31)         M (α, x) <                            · (α + 1) < e (α + 1)
+                              (x − 1)(α + 1) − x
+  and
+                                             α         
+                                        x−1         x−1
+  (32)                M (α, x) > 1 +                         (α + 1).
+                                         xα           x
+     Arguing as in the proof of Lemma 3.1 of [3], we ﬁnd that
+                              (1 − r(α, 1/x)/x)1/d
+               |C0 P1 | ≤                            M (α, x)m1 xm2 C(m2 , d),
+                            r(α, 1/x)(1 − r(α, 1/x))
+  whereby inequalities (30) and (31) imply that
+                                   (α + 1)2
+                      |C0 P1 | <            (e (α + 1))m1 xm2 C(m2 , d).
+                                      α
+                
+  Since C0 P1 = d x−1
+                   x Q1 + δ, we conclude as desired.                                      
+
+  Proof of Proposition 3.4. To bound Q1 from above, we begin by noting that
+                                m                                      
+                                 2
+                                      m1 − 1/d m1 + m2 − k                  
+                                                                   k m2 −k 
+  (33)    x |Qm1 ,m2 (−1/x)| = 
+           m2
+                                                               (−1) x       .
+                                         k           m1                    
+                                       k=0
+  Deﬁning                                                    
+                                     m1 − 1/d m1 + m2 − k
+                             f (k) =                              ,
+                                         k              m1
+  it follows that, for 0 ≤ k ≤ m2 − 1,
+                                           (m1 − 1/d − k)(m2 − k)
+                        f (k + 1)/f (k) =                           .
+                                            (k + 1)(m1 + m2 − k)
+  If k ≤ m1 − 1, we thus have that
+                                          (m1 − k)(m2 − k)          m1 m2
+  (34)          0 < f (k + 1)/f (k) <                           ≤          .
+                                        (k + 1)(m1 + m2 − k)       m1 + m2
+  If instead k ≥ m1 ,
+                       (m1 − k − 1)(m2 − k)
+  (35)                                          < f (k + 1)/f (k) < 0.
+                       (k + 1)(m1 + m2 − k)
+  It follows via calculus, in this case, that
+                                                    (m2 − m1 + 1)2
+                              |f (k + 1)/f (k)| <                  .
+                                                    (m2 + m1 + 1)2
+
+
+
+This is a free offprint provided to the author by the publisher. Copyright restrictions may apply.
+  5716            MICHAEL BENNETT, ADELA GHERGA, AND DIJANA KRESO
+
+
+  We thus have that xm2 |Qm1 ,m2 (−1/x)| is bounded above by
+                                             
+                m1 + m2 m2  m1 − 1/d  m2
+                                                        m2
+                          x +                  m1          xm2 −k
+                   m1                  m1
+                                                                   k=m1 +1
+
+  which implies the desired result.                                                             
+
+
+                                    4. Proof of Theorem 1
+     To prove Theorem 1, we will work with Padé approximants to (1 + z)1/d , as in
+  Section 3, of degrees m1 and m2 where we choose
+                                                        
+                               m0                      m0
+  (36)                  m1 =         and m2 = m0 +           ,
+                               2n0                     2n0
+  for m0 , n0 , and d as given in (6). Here [x] denotes the greatest integer less than or
+  equal to x. Let us assume further that x ≥ (3d)4n/d ≥ 66 . We will make somewhat
+  diﬀerent choices later, when we prove Theorem 2.
+     Our strategy will be as follows. We begin by showing that δ as given in (22)
+  satisﬁes |δ| < 1.039
+                    1
+                       , so that the lower bound upon |Q1 | in Proposition 3.2 is non-
+  trivial. From there, we will appeal to Proposition 3.3 to contradict Proposition
+  3.2.
+
+  4.1. Bounding δ. From the aforementioned Théorème II of Karanicoloﬀ [15], we
+  may suppose that m0 ≥ 3 and hence, arguing crudely, since m2 ≥ m0 ≥ 3 and
+  m1 ≥ 0, we have
+                        1 m2 +1/d
+                           v        (1 − v)m1 −1/d dv
+                                                      <1
+                        0     (1 − (1 − v)/x)m2 +1
+  and hence, from (22),
+                                    sin(π/d) C(m2 , d)   C(m2 , d)
+  (37)                      |δ| <           m   +1
+                                                       ≤           .
+                                         πx   1          π xm1 +1
+                         m0
+     From (36), m1 + 1 > 2n0
+                             and so, the assumption that x ≥ (3d)4n/d yields the
+  inequality
+                                        xm1 +1 > (3d)2m0 .
+  Applying Proposition 2.2, if d = 2, it follows from m1 ≤ 2n
+                                                           m0
+                                                             0
+                                                               that
+                                     1 m1 −2m0     8
+                             |δ| <     4 3     ≤      < 0.01,
+                                     π           729π
+  since m0 ≥ 3 and n0 ≥ 1. Similarly, if d ≥ 3,
+                                                   m0                        1   m0
+               (2d log d)m0 +m1   (2d log d)m0 + 2n0         (2d log d)1+ 2n0
+         |δ| <                  ≤                    =                                < 0.01,
+                    (3d)2m0            (3d)2m0                     9d2
+
+  again from m0 ≥ 3 and n0 ≥ 1. Appealing to Proposition 3.2, we thus have, in
+  either case,
+
+  (38)                              |Q1 | > 1.25 d xm0 +m0 /n0 .
+
+
+
+This is a free offprint provided to the author by the publisher. Copyright restrictions may apply.
+             AN OLD AND NEW APPROACH TO GOORMAGHTIGH’S EQUATION                               5717
+
+
+  4.2. Applying Proposition 3.3. We will next apply Proposition 3.3 to deduce
+  an upper bound upon |Q1 |. To use this result, we must ﬁrst separately treat the
+  case when m1 = 0. In this situation, Proposition 3.4 implies that
+                                       x
+                             |Q1 | <      C(m0 , d) xm0 .
+                                     x−1
+  Inequality (38) and x ≥ (3d)4n/d > (3d)4n0 thus lead to the inequalities
+                              C(m0 , d) > d xm0 /n0 > (3d)4m0 ,
+  contradicting Proposition 2.2 in all cases.
+     Assuming now that m1 ≥ 1, combining Proposition 3.3 with (38), d ≥ 2 and the
+  fact that α = 1 + m0 /m1 ≥ 3, implies that
+                             m0
+                           x n0 −m1 < α C(m2 , d) (e (α + 1))m1 .
+  Since m1 ≤ m0 /2n0 , x ≥ (3d)4n/d > (3d)4n0 and α = 1 + m0 /m1 , it follows that
+               (3d)2m0 < (1 + m0 /m1 ) C(m0 + m1 , d) (e (2 + m0 /m1 ))m1
+  and so
+  (39)       9d2 < (1 + m0 /m1 )1/m0 C(m0 + m1 , d)1/m0 (e (2 + m0 /m1 ))m1 /m0 .
+  If d = 2, Proposition 2.2 yields
+  (40)          36 < (1 + m0 /m1 )1/m0 41+m1 /m0 (e (2 + m0 /m1 ))m1 /m0 ,
+  contradicting the fact that m0 ≥ max{3, 2m1 }.
+    If d ≥ 3, (39) and Proposition 2.2 lead to the inequality
+            9d2 < (1 + m0 /m1 )1/m0 (2d log d)1+m1 /m0 (e (2 + m0 /m1 ))m1 /m0 ,
+  whence
+                       √
+                     9 d
+  (41)     2.744 < √            < (1 + m0 /m1 )1/m0 (e (2 + m0 /m1 ))m1 /m0 .
+                  2 2(log d)3/2
+  If n0 ≥ 3, then m0 ≥ 6m1 and hence
+                     (1 + m0 /m1 )1/m0 (e (2 + m0 /m1 ))m1 /m0 < 2.4,
+  a contradiction, while, from the second inequality in (41), we ﬁnd that d ≤ 1112 or
+  d ≤ 64, if n0 = 1 or n0 = 2, respectively.
+     For these remaining values, we will argue somewhat more carefully. From (14)
+  and (39),
+                                  ⎛             ⎞1+m1 /m0
+
+  (42) 9d2 < (1 + m0 /m1 )1/m0 ⎝d             p1/(p−1) ⎠               (e (2 + m0 /m1 ))m1 /m0 .
+                                        p|d
+
+  If n0 = 2 (so that m0 ≥ 4m1 ), we thus have
+                                       ⎛                    ⎞5/4
+
+                              d3/4 < 0.34 ⎝          p1/(p−1) ⎠    ,
+                                               p|d
+
+
+
+
+This is a free offprint provided to the author by the publisher. Copyright restrictions may apply.
+  5718           MICHAEL BENNETT, ADELA GHERGA, AND DIJANA KRESO
+
+
+  and hence, for 3 ≤ d ≤ 64, a contradiction. Similarly, if n0 = 1, we have from
+  m0 ≥ 3 that either (m0 , m1 ) = (3, 1) or m0 ≥ 4. In the ﬁrst case,
+                                         ⎛            ⎞4/3
+
+                              d2/3 < 0.43 ⎝             p1/(p−1) ⎠      ,
+                                                  p|d
+
+  contradicting the fact that d ≤ 1112. If m0 ≥ 4 (so that m1 ≥ 2), then (42) implies
+  the inequality
+                                                 ⎛          ⎞3/2
+                               e1/2
+                                    · 2 · 31/2m1
+                                                 ⎝ p1/(p−1) ⎠
+                       d1/2 <
+                                        9
+                                                            p|d
+
+  and hence, after a short computation and using that d ≤ 1112, either d = 6,
+  m0 = 2m1 , and m1 ≤ 15, or d = 30 and (m0 , m1 ) = (4, 2). In this last case,
+                                        6 
+                                                       
+                     6                     2 − 1/30 8 − k
+                    x Q2,6 (−1/x) =                                         (−x)6−k
+                                                        k           2
+                                        k=0
+
+            6
+  and so x Q2,6 (−1/x) is equal to
+           413 5 1711 4 1711 3 53041 2 3235501                  294430591
+  28x6 −       x +     x +       x +         x +           x+              < 28x6 ,
+            10     120     16200     3240000     972000000    524880000000
+  since x ≥ 66 . From C(6, 30) = 52488000000, we have that
+                                    |Q1 | < 1.47 · 1013 x6 .
+  On the other hand, (38) implies that |Q1 | > 37.5 · x8 , so that x < 6.3 · 105 ,
+  contradicting x ≥ (3d)4n/d > 904 .
+    For d = 6, 2 ≤ m1 ≤ 15 and m0 = 2m1 , we argue in a similar fashion, explicitly
+  computing Qm1 ,m2 (z) and ﬁnding that
+
+                                       |Q1 | < κm1 x3m1 ,
+  where
+                   m1       κ m1        m1          κ m1          m1       κ m1
+                   2     1.89 · 108      7       1.35 · 1032      12    1.60 · 1057
+                   3     2.30 · 1013     8       1.24 · 1037      13    1.89 · 1061
+                   4     9.86 · 1017     9       1.29 · 1042      14    1.79 · 1066
+                   5     1.09 · 1022    10       6.02 · 1046      15    1.28 · 1071
+                   6     5.88 · 1027    11       1.13 · 1052
+  With (38), we thus have
+                                                   2
+                                        xm 1 <        κ m1 ,
+                                                   15
+  and so
+                                                1/m1
+                                       2
+                              x<          κ m1              < 5.5 · 104 ,
+                                       15
+  contradicting our assumption that x ≥ 182n/3 ≥ 1814/3 > 7.2 · 105 . This completes
+  the proof of Theorem 1.
+
+
+
+This is a free offprint provided to the author by the publisher. Copyright restrictions may apply.
+             AN OLD AND NEW APPROACH TO GOORMAGHTIGH’S EQUATION                         5719
+
+
+                 5. Proof of Theorem 2 for x of moderate size
+     As can be observed from the proof of Theorem 1, the upper bound x < (3d)4n/d
+  may, for ﬁxed values of n (and hence d), be improved with a somewhat more careful
+  argument. By way of example, for small choices of n, we may derive bounds of the
+  shape x < x0 (n), provided we assume that m ≥ m0 (n) for eﬀectively computable
+  m0 , where we have
+                      n     x0 (n) n     x0 (n) n x0 (n)     n  x0 (n)
+                      3      38    5      676 7 11647        9 195712
+                      4      80    6      230 8    492       10 72043.
+  To prove Theorem 2, we will begin by deducing slightly weaker versions of these
+  bounds, for n ∈ {3, 4, 5}, where the corresponding values m0 are amenable to
+  explicit computation. Our arguments will closely resemble those of the preceding
+  section, with slightly diﬀerent choices of m1 and m2 , and with a certain amount of
+  additional care. Note that, from Theorem 1, we may assume that we are in one of
+  the following cases:
+      (1) n = 3, d = 2, n0 = 1, 2 ≤ x ≤ 46655,
+      (2) n = 4, d = 3, n0 = 1, 2 ≤ x ≤ 122826,
+      (3) n = 5, d = 2, n0 = 2, 2 ≤ x ≤ 60466175,
+      (4) n = 5, d = 4, n0 = 1, 2 ≤ x ≤ 248831.
+  Initially, we will suppose that x ≥ 40 and, in all cases, that m1 and m2 are non-
+  negative integers satisfying (23). We will always, in fact, choose m1 positive. Again
+                                                                 1 m2 +1/d (1−v)m1 −1/d dv
+  setting m2 = αm1 , via calculus, we may bound the integral 0 v (1−(1−v)/x)      m2 +1
+
+  in (22) by
+                             v (α+1)/d
+             max                                 M (α, x)1/d−m1 < M (α, x)1/d−m1 .
+            v∈[0,1] (1 − (1 − v)/x)(α+d)/d
+
+  From (22), it thus follows that
+                                   sin(π/d) C(m2 , d)
+  (43)                     |δ| <                      M (α, x)1/d−m1 .
+                                        π xm1 +1
+  5.1. Case (1): n = 3, d = 2, n0 = 1, x ≥ 40. In this case, we will take
+                             2m                        2m 
+                                 0                           0
+                     m1 =             and m2 = m0 +            ,
+                               7                           7
+  where by x we mean the least integer that is ≥ x, so that m1 ≥ 2m2 /9, i.e.,
+  α ≤ 9/2. From (43) and Proposition 2.2,
+                                                       m1
+                               M (α, x)1/2      4α
+                        |δ| <                                .
+                                   πx        x M (α, x)
+  Appealing to (32), since x ≥ 40 and α ≤ 9/2, it follows that
+                              4α                   4α
+                                      ≤      39
+                                                 α             < 1,
+                           x M (α, x)    1 + 40α     39 (α + 1)
+  whence, from (31),
+                                  M (α, x)1/2   (e (α + 1))1/2
+                          |δ| <               <                < 0.031.
+                                      πx              πx
+
+
+
+This is a free offprint provided to the author by the publisher. Copyright restrictions may apply.
+  5720           MICHAEL BENNETT, ADELA GHERGA, AND DIJANA KRESO
+
+
+  We may therefore apply Proposition 3.2 to conclude that
+  (44)                               |Q1 | > 2.477 x2m0 .
+  From (27), Proposition 2.2, α ≤ 9/2, and x ≥ 40, we have
+                             |Q1 | < 6.81 · 14.951m1 (4x)m0 +m1
+  and so
+                                                      1
+  (45)                     x < 2.75 · 14.951m1 4m0 +m1 m0 −m1 .
+  We may check that m0 > 3.4m1 (so that α > 4.4) whenever m0 ≥ 96 and hence,
+  since the right hand side of (45) is monotone decreasing in m0 , may conclude that
+  x < 40, a contradiction.
+     For m0 ≤ 95, we note that
+                      m1 m2              2m   2 · 95 
+                                             0
+                               ≤ m1 =          ≤          = 28 < x
+                     m1 + m2               7        7
+  and hence may appeal to Proposition 3.4. It follows from (44) and x ≥ 40 that
+                                                 m −m 1
+                             C(m2 , 2) m1 + m2          0   1
+                      x<                                      .
+                              2.415        m1
+  A short computation leads to the conclusion that x < 40, unless m0 = 4 (in which
+  case x ≤ 108) or m0 = 18 (whence x ≤ 40). In the last case, we therefore have
+  x = 40 and m = 37, and we may easily check that there are no corresponding
+  solutions to equation (1). If m0 = 4 (so that m = 9) and 40 ≤ x ≤ 108, there are,
+  similarly, no solutions to (1) with n = 3.
+  5.2. Case (2): n = 4, d = 3, n0 = 1, x ≥ 85. We argue similarly in this case,
+  choosing                   m                        m 
+                                 0                           0
+                       m1 =           and m2 = m0 +              ,
+                              3.23                        3.23
+  so that α ≤ 4.23. From (43) and Proposition 2.2,
+                             √                           m1
+                               3 M (α, x)1/3     33α/2
+                       |δ| <                                   .
+                                   2 πx        x M (α, x)
+  Applying (32), x ≥ 85, and α ≤ 4.23,
+                           33α/2               33α/2
+                                    ≤         
+                                            84 α
+                                                             <1
+                         x M (α, x)    1 + 85α    84 (α + 1)
+  and so                √                √
+                         3 M (α, x)1/3    3 (e (α + 1))1/3
+                  |δ| <                <                   < 0.008.
+                             2 πx               2 πx
+  Proposition 3.2 thus implies
+  (46)                               |Q1 | > 3.808 x2m0
+  while (27), Proposition 2.2, α ≤ 4.23, and x ≥ 85 give
+                                                  √
+                         |Q1 | < 6.5 · 14.217m1 (3 3 x)m0 +m1 .
+  It follows that
+                                             √          m −m
+                                                             1
+
+                       x < 1.707 · 14.217m1 (3 3)m0 +m1
+                                                           0   1
+  (47)                                                           .
+
+
+
+
+This is a free offprint provided to the author by the publisher. Copyright restrictions may apply.
+             AN OLD AND NEW APPROACH TO GOORMAGHTIGH’S EQUATION                         5721
+
+
+  We may check that m0 ≥ 3.14m1 for all m0 ≥ 98 (and m1 ≥ 31) and hence, for
+  these m0 , we have α ≥ 4.14 and so
+                                                       √
+                      x < 1.7071/67 · 14.2171/2.14 · (3 3)4.14/2.14 ,
+  which contradicts x ≥ 85.
+    For m0 ≤ 97, we again ﬁnd that
+                      m1 m2         m   97 
+                                       0
+                            ≤ m1 =       ≤      = 31 < x
+                    m1 + m2         3.23   3.23
+  and hence, from Proposition 3.4, (46), and x ≥ 85,
+                                                 m −m
+                                                        1
+                              C(m2 , 3) m1 + m2       0   1
+                       x<                                   ,
+                                3.763       m1
+  contradicting x ≥ 85, unless we have m0 = 4 and x ≤ 220, or m0 = 7 and x ≤ 138,
+  or m0 = 10 and x ≤ 99, or m0 = 13 and x ≤ 110, or m0 = 20 and x ≤ 87. In each
+  case, we may verify that there are no solutions to equation (1). By way of example,
+  if m0 = 4, then m = 13 and a short computation reveals that, for 85 ≤ x ≤ 220,
+  there are no corresponding solutions to (1).
+
+  5.3. Case (3): n = 5, d = 2, n0 = 2, x ≥ 720. In this case, we will take
+                             m                         m 
+                                0                           0
+                     m1 =             and m2 = m0 +            ,
+                             5.906                       5.906
+  so that α ≤ 6.906. From (43) and Proposition 2.2,
+                                                       m1
+                               M (α, x)1/2      4α
+                         |δ| <                              .
+                                   πx        x M (α, x)
+  Appealing to (32), since x ≥ 720 and α ≤ 6.906, it follows that
+                           4α                   4α
+                                   ≤     719
+                                              α              < 1,
+                        x M (α, x)   1 + 720α     719 (α + 1)
+  whence, from (31),
+                         M (α, x)1/2    (e (α + 1))1/2
+                        |δ| <        <                 < 0.003.
+                             πx               πx
+  We may therefore apply Proposition 3.2 to conclude that
+                                                     3
+  (48)                               |Q1 | > 2.552 x 2 m0 .
+  On the other hand, from (27), Proposition 2.2, α ≤ 6.906, and x ≥ 720 we have
+                            |Q1 | < 9.058 · 21.491m1 (4x)m0 +m1 .
+  It follows that
+                                                      2
+                          x < 3.550 · 21.491m1 4m0 +m1 m0 −2m1 .
+  We may check that m0 > 5.809m1 (so that α > 6.809) for all m0 ≥ 332 and hence,
+  for these m0 , we have
+                         x < 3.5501/108 · 21.4912/3.809 · 42+6/3.809
+  which contradicts x ≥ 720. For m0 ≤ 331,
+                     m1 m2           m   331 
+                                        0
+                             ≤ m1 =        ≤       = 57 < x
+                   m1 + m2           5.906   5.906
+
+
+
+This is a free offprint provided to the author by the publisher. Copyright restrictions may apply.
+  5722           MICHAEL BENNETT, ADELA GHERGA, AND DIJANA KRESO
+
+
+  and hence Proposition 3.4, (48), and x ≥ 720 imply that
+                                                m −2m
+                                                        2
+                              C(m2 , 2) m1 + m2       0   1
+                       x<                                   ,
+                                2.548       m1
+  contradicting x ≥ 720, unless we have m0 and 720 ≤ x ≤ x0 as follows:
+               m0      x0   m0        x0  m0       x0  m0       x0 m0      x0
+               3     63090 12        2780 19      992 31        834 54     836
+               6     578712 13       2531 20      909 36        859 55     723
+               7     12601 14        1177 24      1101 37       777 65     765
+               8      2605  15        755 25      847 42        849 71     768
+               9      762   18       1667 30      1103 48       767 83     734
+  Since we are assuming that m0 is odd, because gcd(m − 1, n − 1) = 2, this table
+  reduces to the following:
+
+                m0    x0     m0     x0    m0 x0 m0 x0 m0 x0
+                 3 63090 13 2531 25 847 55 723 83 734
+                 7 12601 15 755 31 834 65 765
+                 9    762    19 992 37 777 71 768
+     For these remaining triples (x, n, m) = (x, 5, 2m0 + 1), with 720 ≤ x ≤ x0 , just
+  as in the cases n = 3 and n = 4, we reach a contradiction upon explicitly verifying
+  that there are no integers y satisfying equation (1).
+  5.4. Case (4): n = 5, d = 4, n0 = 1, x ≥ 300. In this case, we will take
+                              m                       m 
+                                  0                          0
+                       m1 =            and m2 = m0 +             ,
+                               2.93                       2.93
+  so that α ≤ 3.93. From (43) and Proposition 2.2,
+                              √                          m1
+                                2M (α, x)1/4      8α
+                        |δ| <                                  .
+                                    2πx        x M (α, x)
+  Appealing to (32), since x ≥ 300 and α ≤ 3.93, it follows that
+                           8α                   8α
+                                   ≤     299
+                                              α              < 1,
+                        x M (α, x)   1 + 300α     299 (α + 1)
+  whence, from (31),
+                       √                √
+                        2M (α, x)1/4      2(e (α + 1))1/4
+                 |δ| <               <                    < 0.002.
+                           2πx                 2πx
+  We may therefore apply Proposition 3.2 to conclude that
+  (49)                               |Q1 | > 5.109 x2m0 .
+  On the other hand, from (27), Proposition 2.2, α ≤ 3.93, and x ≥ 300 we have
+                             |Q1 | < 6.19 · 13.402m1 (8x)m0 +m1 .
+  It follows that
+                                                   1
+                       x < 1.212 · 13.402m1 8m0 +m1 m0 −m1 .
+  We may check that m0 ≥ 2.87m1 (so that α ≥ 3.87) for all m0 ≥ 133 (and hence
+  for m1 ≥ 46) and hence, for these m0 , we have
+                           x < 1.2121/87 · 13.4021/1.87 · 83.87/1.87
+
+
+
+This is a free offprint provided to the author by the publisher. Copyright restrictions may apply.
+              AN OLD AND NEW APPROACH TO GOORMAGHTIGH’S EQUATION                           5723
+
+
+  which contradicts x ≥ 300.
+    For m0 ≤ 132,
+                        m1 m2          m   132 
+                                          0
+                               ≤ m1 =       ≤       = 46 < x
+                       m1 + m2         2.93   2.93
+  and hence Proposition 3.4, (49), and x ≥ 300 imply that
+                                                m −m 1
+                               C(m2 , 4) m1 + m2       0   1
+                       x<                                    .
+                                5.091       m1
+  A short computation leads to the conclusion that x < 300 for all m0 ≤ 132, unless
+  we have m0 and x ≤ x0 as follows:
+
+                              m0     x0   m0        x0 m0       x0
+                              3     33791 7         350 15      343
+                              4      600  9         502 18      315
+                              6     1131 12         434
+  In the remaining cases, we again reach a contradiction upon explicitly verifying
+  that there are no integers y satisfying equation (1) (assuming thereby x ≥ 300).
+
+  5.5. Treating the remaining small values of x for n ∈ {3, 4}. To deal with the
+  remaining pairs (x, n) for n ∈ {3, 4, 5}, we can, in each case, reduce the problem to
+  ﬁnding “integral points” on particular models of genus one curves. Such a reduction
+  is not apparently available for larger values of n. In case n ∈ {3, 4}, this approach
+  enables us to complete the proof of Theorem 2. When n = 5 (where we are left to
+  treat values 2 ≤ x < 720), the resulting computations are much more involved. To
+  complete them, we must work rather harder; we postpone the details to the next
+  section.
+
+  5.5.1. Small values of x for n = 3. To complete the proof of Theorem 2 for n = 3,
+  it remains to solve equation (1) with 2 ≤ x ≤ 39. In this case, (1) becomes
+                                                    xm − 1
+  (50)                               y2 + y + 1 =          ,
+                                                     x−1
+  whereby
+                                 2
+                4(x − 1)2 (2y + 1) = 64(x − 1)3 xm − 16(3x + 1)(x − 1)3 .
+  Writing m = 3κ + δ for κ ∈ Z and δ ∈ {0, 1, 2}, we thus have
+  (51)                                   Y 2 = X3 − k
+  for
+    X = 4(x − 1)xκ+δ , Y = 4(x − 1)2 (2y + 1)xδ , and k = 16(3x + 1)(x − 1)3 x2δ .
+     We solve equation (51) for the values of k arising from 2 ≤ x ≤ 39 and 0 ≤ δ ≤ 2
+  rather quickly using Magma’s IntegralPoints routine (see [6]). The only solutions
+  we ﬁnd with the property that 4(x−1)x2 | X are those coming from trivial solutions
+  corresponding to m = 2, together with (x, δ, X, |Y |) equal to one of
+           (2, 1, 128, 1448), (2, 2, 32, 176), (5, 2, 800, 22400), (8, 2, 3584, 213248),
+              (19, 2, 389880, 243441072), (26, 2, 11897600, 41038270000), or
+                                   (27, 2, 227448, 108416880).
+
+
+
+This is a free offprint provided to the author by the publisher. Copyright restrictions may apply.
+  5724             MICHAEL BENNETT, ADELA GHERGA, AND DIJANA KRESO
+
+
+  Of these, only (x, δ, X, |Y |) = (2, 1, 128, 1448) and (2, 2, 32, 176) have the property
+  that X = 4(x − 1)xt for t an integer, corresponding to the solutions (x, y, m) =
+  (2, 90, 13) and (2, 5, 5) to equation (50), respectively.
+
+  5.5.2. Small values of x for n = 4. If n = 4 and we write m = 2κ + δ, for κ ∈ Z
+  and δ ∈ {0, 1}, then (1) becomes
+                           xδ (xκ )2 = (x − 1)(y 3 + y 2 + y + 1) + 1,
+  whereby
+                 Y 2 = X 3 + xδ (x − 1)X 2 + x2δ (x − 1)2 X + x1+3δ (x − 1)2
+  for
+                         X = (x − 1)xδ y and Y = (x − 1) xκ+2δ .
+  Once again applying Magma’s IntegralPoints routine, we ﬁnd that the only points
+  for 2 ≤ x ≤ 84 and δ ∈ {0, 1}, and having (x − 1)x2 | Y correspond to either trivial
+  solutions to (1) with either y = 0 or m = 4, or have δ = 1 and (x, X, |Y |) among
+               (4, 48, 384), (9, 648, 17496), (16, 3840, 245760), (21, 1680, 79380),
+             (21, 465360, 317599380), (25, 15000, 1875000), (36, 45360, 9797760),
+            (41, 33620, 6320560), (49, 115248, 39530064), (64, 258048, 132120576),
+                         (65, 10400, 1352000), (81, 524880, 382637520).
+  None of these triples lead to non-trivial solutions to (1) with n = 4.
+
+                             6. Small values of x for n = 5
+     In case n = 5, solving equation (1) can, for a ﬁxed choice of x, also be reduced
+  to a question of ﬁnding integral points on a particular model of a genus one curve.
+  Generally, for m odd, say m = 2κ + 1, we can rewrite (1) as
+                            2                                
+                     x (xκ ) = (x − 1) y 4 + y 3 + y 2 + y + 1 + 1,
+  so that
+                         κ+1 2                              
+                         x       = (x2 − x) y 4 + y 3 + y 2 + y + x2 .
+  Applying Magma’s IntegralQuarticPoints routine, we may ﬁnd solutions to the more
+  general Diophantine equation
+                                                        
+  (52)                 Y 2 = (x2 − x) y 4 + y 3 + y 2 + y + x2 ;
+  note that we always have, for each x, solutions (y, Y ) = (0, ±x), (−1, ±x), and
+  (x, ±x3 ).
+     Unfortunately, it does not appear that this approach is computationally eﬃcient
+  enough to solve equation (52) in a reasonable time for all values of x with 2 ≤
+  x < 720 (though it does work somewhat quickly for 2 ≤ x ≤ 59 and various other
+  x < 720). The elliptic curve deﬁned by (52) has, in each case, rank at least 2
+  (the solutions corresponding to (y, Y ) = (0, x) and (−1, x) are independent non-
+  torsion points). Magma’s IntegralQuarticPoints routine is based on bounds for
+  linear forms in elliptic logarithms and hence requires detailed knowledge of the
+  generators of the Mordell-Weil group. Thus, when the rank is much larger than
+  2, Magma’s IntegralQuarticPoints routine can, in practice, work very slowly. This
+  is the case, for example, when x = 60 (where the corresponding elliptic curve has
+  rank 5 over Q).
+
+
+
+This is a free offprint provided to the author by the publisher. Copyright restrictions may apply.
+              AN OLD AND NEW APPROACH TO GOORMAGHTIGH’S EQUATION                              5725
+
+
+     Instead, we will argue somewhat diﬀerently. We write (1) as
+
+
+  (53)                                   Fx (y, 1) = xm ,
+  where
+                     Fx (y, z) = (x − 1)(y 4 + y 3 z + y 2 z 2 + yz 3 ) + xz 4 .
+  For ﬁxed x, Fx (y, z) is a homogeneous quartic form and so equation (53) is a special
+  case of the Thue-Mahler equation, i.e., an equation of the form
+
+                                                  1 · · · pv ,
+                                     F (y, z) = apZ        Zv
+  (54)                                             1
+
+
+
+  where F is an irreducible binary form of degree at least three, a ∈ Z, the pi are
+  distinct rational primes, and the integers y, z, Z1 , . . . , Zv with Zi ≥ 0 for i = 1, . . . , v
+  are variables.
+     Now, if x = pα1 · · · pv is the prime factorization of x, then equation (53) becomes
+                    1       αv
+
+
+  (55)                               Fx (y, 1) = pZ        Zv
+                                                  1 . . . pv ,
+                                                   1
+
+
+
+  where Zi = mαi .
+     To ﬁnd all solutions to this equation, we will use linear forms in p-adic logarithms
+  to generate a very large upper bound on m. Then, applying several instances of
+  the LLL lattice basis reduction algorithm, we will reduce the bound on m until it is
+  suﬃciently small enough that we may perform a brute force search eﬃciently. The
+  remainder of this section is devoted to the details of this approach.
+
+  6.1. The relevant algebraic number ﬁeld. Here and henceforth, write, for con-
+  cision, F (y) = Fx (y, 1) and, following arguments of Tzanakis and de Weger [28] for
+  solving Thue-Mahler equations, put
+                             
+                           t
+   g(t) = (x − 1)3 F             = t4 + (x − 1)t3 + (x − 1)2 t2 + (x − 1)3 t + x(x − 1)3 .
+                        x−1
+  Note that g(t) is irreducible in Z[t]. Writing K = Q(θ) with g(θ) = 0, it follows
+  that (55) is equivalent to
+  (56)                   NK/Q ((x − 1)y − θ) = (x − 1)3 pZ        Zv
+                                                         1 . . . pv .
+                                                          1
+
+
+
+
+  6.2. Decomposition of primes. If pi is any rational prime, let
+                                                  mi
+                                                        e(p |pi )
+                                     (pi )OK =         pij ij
+                                                 j=1
+
+  be the factorization of pi into prime ideals in the ring of integers OK of K where
+  e(pij |pi ) and f (pij |pi ) denote the ramiﬁcation index and residue degree of pij , re-
+  spectively.
+                                  f (p |p )
+     Then, since N (pij ) = pi ij i , equation (56) leads to ﬁnitely many ideal equa-
+  tions of the form
+                                                       m1                 mv
+                                                             z                   z
+  (57)                    ((x − 1)y − θ)OK = a              p1j1j · · ·         pvjvj ,
+                                                    j=1                   j=1
+
+
+     ai is an ideal of norm (x − 1) and the zij are unknown integers related to m
+                                          3
+  where
+  by m j=1 f (pij |pi )zij = Zi = mαi .
+
+
+
+
+This is a free offprint provided to the author by the publisher. Copyright restrictions may apply.
+  5726             MICHAEL BENNETT, ADELA GHERGA, AND DIJANA KRESO
+
+
+     Our ﬁrst task is to cut down the number of variables appearing in (57). We will
+  do this by showing that only a few prime ideals can divide ((x − 1)y − θ)OK to a
+  large power.
+  6.3. An alternative to the prime ideal removing lemma. In this subsection,
+  we will establish some key results that will allow us to reduce the number of prime
+  ideals that can appear to a large power in the factorization of ((x − 1)y − θ)OK .
+  It is of particular importance to note that we do not appeal to the Prime Ideal
+  Removing Lemma of Tzanakis and de Weger (Lemma 5.1 of [28]) here. Instead,
+  we will appeal to arguments from [11]. The reason for this choice is that the latter
+  is a typically much more computationally eﬃcient, leading to signiﬁcantly fewer
+  subcases than Lemma 5.1 of [28].
+     Let p ∈ {p1 , . . . , pv }. We will produce two ﬁnite lists Lp and Mp , the ﬁrst
+  consisting of certain ideals b supported at the prime ideals above p. The list Mp
+  will consist of certain pairs (b, p) where b is supported at the prime ideals above
+  p, and p | p is a prime ideal satisfying e(p/p) = f (p/p) = 1. We want the lists to
+  satisfy the following property. If y is a solution to (55), then
+       (i) either there is some b ∈ Lp such that
+  (58)        b | ((x − 1)y − θ)OK , ((x − 1)y − θ)OK /b is coprime to (p)OK ;
+         (ii) or there is a pair (b, p) ∈ Mp and a non-negative integer vp such that
+  (59) (b · pvp ) | ((x − 1)y − θ)OK , ((x − 1)y − θ)OK /(b · pvp ) is coprime to (p)OK .
+     To compute Lp and Mp , we use the following result of [11].
+  Lemma 6.1. Let p ∈ {p1 , . . . , pv }. Let y be a solution of (55), let t be a positive
+  integer, and suppose that (x − 1)y ≡ u (mod pt ), where u ∈ {0, 1, 2, . . . , pt − 1}. If
+  q | p, then
+                   ordq ((x − 1)y − θ) ≥ min{ordq (u − θ), t · e(q/p)},
+  where e(q|p) denotes the ramiﬁcation degree of q. Moreover, if ordq (u − θ) <
+  t · e(q/p), then
+                            ordq ((x − 1)y − θ) = ordq (u − θ).
+  6.4. Factorization of the Thue-Mahler equation. After applying Lemma 6.1,
+  we are reduced to solving ﬁnitely many equations of the form
+  (60)                         ((x − 1)y − θ)OK = apu1 1 · · · puv v
+  in integer variables y, u1 , . . . , uv with ui ≥ 0 for i = 1, . . . , v. Here
+        • pi is a prime ideal of OK arising from Lemma 6.1 applied to pi ∈ {p1 , . . . , pv },
+          such that (bi , pi ) ∈ Mpi for some ideal bi . Note that if Mpi = ∅ for pi , we
+          take pi = (1)OK .
+        • a is an ideal of OK of norm (x−1)3 ·pt11 · · · ptvv such that ui +ti = Zi = mαi .
+  Remark 3. Unlike in [28] and [11], if, after applying Lemma 6.1, we are in the
+  situation that ui = 0 for some i in {1, . . . , v}, it follows that
+                                     Zi       ui + t i      ti
+                               m=       =               = .
+                                     αi           αi       αi
+  We iterate this computation over all i ∈ {1, . . . , v} such that ui = 0 and take the
+  smallest m as our bound. For all of the values of x that we are interested in, this
+  bound on m is small enough that we may go directly to the ﬁnal brute force search
+  for solutions.
+
+
+
+This is a free offprint provided to the author by the publisher. Copyright restrictions may apply.
+                 AN OLD AND NEW APPROACH TO GOORMAGHTIGH’S EQUATION                                  5727
+
+
+      Following Remark 3, for the remainder of this paper, we assume that ui = 0 for
+  all i = 1, . . . , v. Now, for each choice of a and prime ideals p1 , . . . , pv , we reduce this
+  equation to a number of so-called “S-unit equations”. In the worst case scenario,
+  the method in [28] would reduce to hv such equations, where h is the class number
+  of K. This becomes computationally ineﬃcient when the class number is large
+  since, as we will see in the next section, we will need to apply a principal ideal test
+  to each such case. Instead of this, we apply the method of [11], which gives only
+  κ/2 S-unit equations, where κ is the number of roots of unity in K (typically this
+  means only one S-unit equation). We now describe this second method.
+      Let
+                       φ : Zv → Cl(K),        (n1 , . . . , nv ) → [p1 ]n1 · · · [pv ]nv .
+  We can compute the image and kernel of this map in Magma. Note that if (60) has
+  a solution u = (u1 , . . . , uv ), then, in particular,
+                                                   φ(u) = [a]−1 .
+  In other words, if [a]−1 does not belong to the image of φ, then (60) has no solutions.
+  We therefore suppose that [a]−1 belongs to the image, and compute a preimage
+  r = (r1 , . . . , rv ) using Magma. Then u − r belongs to the kernel of φ. The kernel is
+  a subgroup of Zv of rank v. Let a1 , . . . , av be a basis for the kernel and let
+                                         u − r = n 1 a1 + · · · + n v av ,
+  where the ni ∈ Z. Here, we adopt the notation
+                                               ai = (a1i , . . . , avi ),
+  and we let A be the matrix with columns a1 , . . . , av . Hence the (i, j)th entry of A
+  is aij , the ith entry of the vector aj . Then u = An + r where n = (n1 , . . . , nv ). For
+  ai = (a1i , . . . , avi ) ∈ Zv we adopt the notation
+                                            p̃a := pa1 1i · pa2 2i · · · pav vi .
+  Let
+                                            c1 = p̃a1 , . . . , cv = p̃av .
+  Then we can rewrite (60) as
+                               ((x − 1)y − θ)OK              = ap̃u
+                                                             = a · p̃r+n1 a1 +···+nv av
+                                                             = (a · p̃r ) · cn1 1 · · · cnv v .
+     Now
+                        [a · p̃r ] = [a] · [p1 ]r1 · · · [pv ]rv = [a] · φ(r1 , . . . , rv ) = [1]
+  as φ(r1 , . . . , rv ) = [a]−1 by construction. Thus
+                                                  a · p̃r = α · OK
+  for some α ∈ K ∗ . We note that some of the ri might be negative so we do not
+  expect α to be an algebraic integer in general. This can be problematic later in
+  the algorithm when we compute the embedding of K into certain p-adic ﬁelds of
+  given precision. In those instances, the precision on our p-adic ﬁelds may not be
+  high enough, and as a result, some non-zero elements of K may be erroneously
+  mapped to 0. To avoid this, we force the ri to be positive by adding suﬃciently
+  many multiples of the class number. Now,
+                                           [cj ] = [p̃aj ] = φ(aj ) = [1]
+
+
+
+This is a free offprint provided to the author by the publisher. Copyright restrictions may apply.
+  5728            MICHAEL BENNETT, ADELA GHERGA, AND DIJANA KRESO
+
+
+  as the aj are a basis for the kernel of φ. Thus for all j ∈ {1, . . . , v}, there are
+  γj ∈ K ∗ such that cj = γj OK .
+     Thus we have rewritten (60) as
+  (61)                      ((x − 1)y − θ)OK = α · γ1n1 · · · γvnv OK
+  for unknown integers (n1 , . . . , nv ). Note that the number of cases has not increased.
+  If [a]−1 is not in the image of φ, then we have a contradiction. If [a]−1 is in the
+  image of φ, then we obtain one corresponding equation (61).
+  6.5. Factorization of the Thue-Mahler equation: An alternate approach.
+  In many cases, the method described above is far more eﬃcient than that of
+  Tzanakis-de Weger [28]. However, there are values of x where computing the class
+  group may prove very costly. In fact, for these values of x, it may happen that
+  class group computations take longer than directly running a principal ideal test
+  on each ideal equation. In such cases, we return to the method of [28], which we
+  now describe.
+     For i = 1, . . . , v let hi be the smallest positive integer for which phi i is principal
+  and let si be a positive integer satisfying 0 ≤ si < hi . Let
+                                        ai = (a1i , . . . , avi ),
+  where aii = hi and aji = 0 for j = i. We let A be the matrix with columns
+  a1 , . . . , av ; A is a diagonal matrix with hi along the diagonal. For every possible
+  combination of the si , we set r = (s1 , . . . , sv ). Now, if (60) has a solution u =
+  (u1 , . . . , uv ), it necessarily must be of the form u = An + r, where n = (n1 , . . . , nv ).
+      Using the above notation, we write
+                              ci = p̃ai = pa1 1i · pa2 2i · · · pav vi = phi i
+  and hence can rewrite (60) as
+                          ((x − 1)y − θ)OK           = ap̃u
+                                                     = a · p̃r+n1 a1 +···+nv av
+                                                     = (a · p̃r ) · cn1 1 · · · cnv v .
+  Now, by deﬁnition of hj , there exist γj ∈ K ∗ such that
+                                                         h
+                                   [cj ] = [p̃aj ] = pj j = γj OK
+  for all j ∈ {1, . . . , v}. For each choice of r, if u is a solution, we must necessarily
+  have
+                                        a · p̃r = α · OK .
+  Hence, we iterate through every possible r, and store those cases for which ap̃r is
+  principal.
+  6.6. The S-unit equation. At this point, regardless of which method was used
+  to compute A and r, we note that the ideal generated by α has norm
+                                   (x − 1)3 · pt11 +r1 · · · ptvv +rv .
+  The ni are related to m via
+                                                         
+                                                         v
+                          mαi = Zi = ui + ti =                 nj aij + ri + ti .
+                                                         j=1
+
+  The remainder of this paper loosely follows the arguments of [28], with certain
+  modiﬁcations designed to improve our timing eﬃciency.
+
+
+
+This is a free offprint provided to the author by the publisher. Copyright restrictions may apply.
+             AN OLD AND NEW APPROACH TO GOORMAGHTIGH’S EQUATION                                                5729
+
+
+    Fix a complete set of fundamental units of OK : ε1 , . . . , εr . Here r = s + t − 1,
+  where s denotes the number of real embeddings of K into C and t denotes the
+  number of complex conjugate pairs of non-real embeddings of K into C. Then
+
+  (62)                        (x − 1)y − θ = αζεa1 1 · · · εar r γ1n1 · · · γvnv
+
+  with unknowns ai ∈ Z, ni ∈ Z≥0 , and ζ in the set T of roots of unity in OK .
+  Since T is also ﬁnite, we will treat ζ as another parameter. More precisely, a quick
+  computation in Mathematica shows that
+
+                g(t) = t4 + (x − 1)t3 + (x − 1)2 t2 + (x − 1)3 t + x(x − 1)3
+
+  has only complex roots for x ≥ 2. It follows that we have no real embeddings of K
+  into R, two pairs of complex conjugate embeddings, and hence only one fundamental
+  unit, ε1 . That is,
+
+  (63)                          (x − 1)y − θ = αζεa1 1 · γ1n1 · · · γvnv .
+
+     To summarize, our original problem of solving (55) has been reduced to the
+  problem of solving ﬁnitely many equations of the form (63) for the variables
+
+                                               y, a1 , n1 , . . . , nv .
+
+     From here, we deduce a so-called S-unit equation. In doing so, we eliminate the
+  variable y and set ourselves the task of bounding the exponents a1 , n1 , . . . , nv .
+     In particular, let p ∈ {p1 , . . . , pv , ∞}. Denote the roots of g(t) in Qp (where
+  Q∞ = R = C) by θ (1) , . . . , θ (4) . Let i0 , j, k ∈ {1, . . . , 4} be distinct indices and
+  consider the three embeddings of K into Qp deﬁned by θ → θ (i0 ) , θ (j) , θ (k) . We
+  use z (i) to denote the image of z under the embedding θ → θ (i) . Applying these
+  embeddings to β = (x − 1)y − θ yields
+                        (k)    a1    v     (k)      ni                      (i )   a1    v     (i )   ni
+                       ε1                 γi                               ε1 0               γi 0
+  (64)     λ = δ1       (j)                (j)
+                                                         − 1 = δ2           (j)                (j)
+                                                                                                           ,
+                       ε1           i=1   γi                               ε1           i=1   γi
+  where
+                       θ (i0 ) − θ (j) α(k) ζ (k)                    θ (j) − θ (k) α(i0 ) ζ (i0 )
+                δ1 =                  ·           ,          δ2 =                   ·
+                       θ (i0 ) − θ (k) α(j) ζ (j)                    θ (k) − θ (i0 ) α(j) ζ (j)
+  are constants.
+     Note that δ1 and δ2 are constants, in the sense that they do not depend upon
+  y, a1 , n1 , . . . , nv .
+     We now restrict our attention to those p ∈ {p1 , . . . , pv } and study the p-adic
+  valuations of the numbers appearing in (64). Recall that z ∈ Cp having ordp (z) = 0
+  is called a p-adic unit.
+     Let l ∈ {1, . . . , v} and consider the prime p = pl . Part (ii) of the Corollary of
+                                           (i )             (k)
+                                          ε1 0             ε1
+  Lemma 7.2 of [28] tells us that           (j)     and      (j)   are pl -adic units.
+                                           ε1              ε1
+     From now on we make the following choice for the index i0 . Let gl (t) be the
+  irreducible factor of g(t) in Qpl [t] corresponding to the prime ideal pl . Since pl
+  has ramiﬁcation index and residue degree equal to 1, deg(gl [t]) = 1. We choose
+  i0 ∈ {1, . . . , 4} so that θ (i0 ) is the root of gl (t). The indices of j, k are ﬁxed, but
+  arbitrary.
+
+
+
+This is a free offprint provided to the author by the publisher. Copyright restrictions may apply.
+  5730              MICHAEL BENNETT, ADELA GHERGA, AND DIJANA KRESO
+
+
+  Lemma 6.2.
+                                                 (k)
+                                                γi
+         (i) Let i ∈ {1, . . . , v}. Then        (j)   are pl -adic units.
+                                                γi
+         (ii) Let i ∈ {1, . . . , v}. Then
+                                                             (i )
+                                                        γi 0
+                                          ordpl              (j)
+                                                                      = ali ,
+                                                        γi
+             where ai = (a1i , . . . , avi ).
+  Proof. Consider the factorization of g(t) in Qpl [t] : g(t) = g1 (t) · · · gm (t) and note
+  that θ (j) is a root of some gh (t) = gl (t). Let ph be the corresponding prime ideal
+  above pl and let eh be its ramiﬁcation index. Then p = pl and since
+                                         (γi )OK = pa1 1i · · · pav vi ,
+  we have
+                                                (j)       1
+                                    ordpl (γi ) =           ordph (γi ) = 0.
+                                                         eh
+                                                       (k)
+  An analogous argument gives ordpl (γi ) = 0. On the other hand,
+                       (i )   1
+               ordpl (γi 0 ) = ordpl (γi ) = ordpl (pa1 1i · · · pav vi ) = ali .
+                              el
+                                                                                                  
+     The next lemma deals with a special case in which the nl can be computed
+  directly. This lemma is analogous to Lemma 7.3 of [28].
+     Recall the constants
+                    θ (i0 ) − θ (j) α(k) ζ (k)         θ (j) − θ (k) α(i0 ) ζ (i0 )
+               δ1 = (i )           ·           , δ 2 =                ·
+                    θ 0 − θ (k) α(j) ζ (j)             θ (k) − θ (i0 ) α(j) ζ (j)
+  of (64).
+  Lemma 6.3. Let l ∈ {1, . . . , v}. If ordpl (δ1 ) = 0, then
+                             
+                             v
+                                   ni ali = min{ordpl (δ1 ), 0} − ordpl (δ2 ).
+                             i=1
+
+  Proof. Apply the Corollary of Lemma 7.2 of [28] and Lemma 6.2 to both expressions
+  of λ in (64). On the one hand, we obtain that ordpl (λ) = min{ordpl (δ1 ), 0}, and
+  on the other hand,
+                                                                                             ni
+                                                                   
+                                                                   v                  (i )
+                                                                                     γi 0
+                            ordpl (λ) = ordpl (δ2 ) +                     ordpl       (j)
+                                                                   i=1               γi
+                                                                   v
+                                       = ordpl (δ2 ) +                    ni ali .                
+                                                                    i=1
+
+     If this bound holds, it follows that
+                v
+                  j=1 nj alj + rl + tl   min{ordpl (δ1 ), 0} − ordpl (δ2 ) + rl + tl
+          m=                           =                                             .
+                         αl                                   αl
+  We iterate this computation over all i ∈ {1, . . . , v} for which Lemma 6.3 holds and
+  take the smallest m as our bound on the solutions. We then compute all solutions
+  below this bound using a simple brute force search.
+
+
+
+This is a free offprint provided to the author by the publisher. Copyright restrictions may apply.
+                AN OLD AND NEW APPROACH TO GOORMAGHTIGH’S EQUATION                                        5731
+
+                                      
+  6.7. A small upper bound for vj=1 nj aij in a special case. Let l ∈ {1, . . . v}.
+  In this section, we identify conditions in which nl can be bounded by a small explicit
+  constant. We may assume that ordpl (δ1 ) = 0, since otherwise a reasonable bound
+  is aﬀorded by Lemma 6.3.
+     We ﬁrst recall the following result on the pl -adic logarithm.
+  Lemma 6.4. Let z1 , . . . , zm ∈ Qp be p-adic units and let b1 , . . . , bm ∈ Z. If
+                                                                         1
+                                     ordp (z1b1 · · · zm
+                                                       bm
+                                                          − 1) >            ,
+                                                                        p−1
+  then
+                  ordp (b1 logp z1 + · · · + bm logp zm ) = ordp (z1b1 · · · zm
+                                                                              bm
+                                                                                 − 1).
+     We introduce the following notation:
+                             b1 = 1,       b1+i = ni for i ∈ {1, . . . , v},
+  and
+                                                 bv+2 = a1 .
+  Put
+                                                              (k)
+                                                             γi
+                   α1 = logpl δ1 ,      α1+i = logpl           (l)
+                                                                         for i ∈ {1, . . . , v},
+                                                             γi
+  and
+                                                                  (k)
+                                                               ε1
+                                         αv+2 = logpl             (l)
+                                                                         .
+                                                               ε1
+  Deﬁne
+                                                     
+                                                     v+2
+                                              Λl =          bi αi .
+                                                     i=1
+                                                                              (k)
+                                                                             γi
+     Let L be a ﬁnite extension of Qpl containing δ1 ,                        (l)   (for i = 1, . . . , v), and
+                                                                             γi
+   (k)
+  ε1
+   (l)   . Since ﬁnite p-adic ﬁelds are complete, αi ∈ L for i = 1, . . . , v + 2 as well.
+  ε1
+  Choose φ ∈ Qpl such that L = Qpl (φ) and ordpl (φ) > 0. Let G(t) be the minimal
+  polynomial of φ over Qpl and let s be its degree. For i = 1, . . . , v + 2 write
+                                          
+                                          s
+                                 αi =           αih φh−1 ,        αih ∈ Qpl .
+                                          h=1
+  Then
+                                                   
+                                                   s
+  (65)                                      Λl =         Λlh φh−1
+                                                   h=1
+  with
+                                                     
+                                                     v+2
+                                             Λlh =           bi αih
+                                                      i=1
+  for h = 1, . . . , s.
+  Lemma 6.5. For every h ∈ {1, . . . , s}, we have
+                                              1
+                 ordpl (Λlh ) > ordpl (Λl ) − ordpl (Disc(G(t))).
+                                              2
+
+
+
+This is a free offprint provided to the author by the publisher. Copyright restrictions may apply.
+  5732              MICHAEL BENNETT, ADELA GHERGA, AND DIJANA KRESO
+
+
+  Proof. Taking the images of (65) under conjugation φ → φ(h) (h = 1, . . . , s) gives
+                     ⎡      ⎤ ⎡                        ⎤⎡ ⎤
+                        (1)
+                       Λl       1 φ(1) · · · φ(1)s−1     Λl1
+                     ⎢ . ⎥ ⎢.                     .. ⎥ ⎢ .. ⎥ .
+                     ⎢ . ⎥ = ⎣.      ..
+                     ⎣ . ⎦       .    .            . ⎦⎣ . ⎦
+                       Λ
+                        (s)
+                             l
+                                1 φ  (s)
+                                          ··· φ (s)s−1   Λls
+
+  The s × s matrix (φ     (h)i−1
+                              ) above is invertible, with inverse
+                                                    ⎡               ⎤
+                                                     γ11 · · · γ1s
+                                     1              ⎢ ..         .. ⎥ ,
+                           "           (k) − φ(j) ) ⎣ .           . ⎦
+                            1≤j<k≤s (φ
+                                                      γs1 · · · γss
+  where γjk is a polynomial in the entries of (φ(h)i−1 ) having integer coeﬃcients.
+  Since ordpl (φ) > 0 and since ordpl (φ(h) ) = ordpl (φ) for all h = 1, . . . , s, it follows
+  that ordpl (γjk ) > 0 for every γjk . Therefore, since
+                                                  1              s
+                                                                          (i)
+                           Λlh = "                  (k) − φ(j) )
+                                                                     γhi Λl ,
+                                         1≤j<k≤s (φ              i=1
+
+  we have
+                                  #                        $ 1
+                                                      (i)
+         ordpl (Λlh ) = min    ordpl (γhi ) + ordpl (Λl ) − ordpl (Disc(G(t)))
+                        1≤i≤s                                2
+                                      (i)                      1
+                      ≥ min ordpl (Λl ) + min ordpl (γhi ) − ordpl (Disc(G(t)))
+                        1≤i≤s                1≤i≤s             2
+                                                         1
+                      = ordpl Λl + min ordpl (γhi ) − ordpl (Disc(G(t)))
+                                  1≤i≤s                  2
+  for every h ∈ {1, . . . , s}.                                                             
+  Lemma 6.6. If
+                                   
+                                   v
+                                                       1
+                                         ni ali >          − ordpl (δ2 ),
+                                   i=1
+                                                    pl − 1
+  then
+                                                  
+                                                  v
+                                  ordpl (Λl ) =           ni ali + ordpl (δ2 ).
+                                                    i=1
+
+  Proof. Immediate from Lemma 6.4.                                                          
+  Lemma 6.7.
+      (i) If ordpl (α1 ) < min2≤i≤v+2 ordpl (αi ), then
+    v                %&                    ' (                                 )   *
+                            1
+        ni ali ≤ max           − ordpl (δ2 ) ,     min ordpl (αi ) − ordpl (δ2 ) − 1 .
+    i=1
+                          p−1                   2≤i≤v+2
+
+      (ii) For all h ∈ {1, . . . , s}, if ordpl (α1h ) < min2≤i≤v+2 ordpl (αih ), then
+   
+   v                %&                       ' (                                     )   *
+                         1
+       ni ali ≤ max            −ordpl (δ2 ) ,       min ordpl (αih )−ordpl (δ2 ) + νl − 1 ,
+   i=1
+                       p−1                        2≤i≤v+2
+
+            where
+                                             1
+                                      νl =     ordpl (Disc(G(t))).
+                                             2
+
+
+
+This is a free offprint provided to the author by the publisher. Copyright restrictions may apply.
+             AN OLD AND NEW APPROACH TO GOORMAGHTIGH’S EQUATION                           5733
+
+
+     Similar to Lemma 6.3, if Lemma 6.7 holds for pl giving
+                                  v
+                                      ni ali ≤ Bl
+                                            i=1
+  for some bound Bl as in the lemma, it follows that
+                            v
+                              j=1 nj alj + rl + tl   B l + r l + tl
+                       m=                          ≤                .
+                                     αl                   αl
+  Again, we iterate this computation over all l ∈ {1, . . . , v} for which Lemma 6.7
+  holds and take the smallest m as our bound on the solutions. We then compute all
+  solutions below this bound using a simple naive search.
+  Proof.
+      (i) We prove the contrapositive. Suppose
+                            v
+                                           1
+                                ni ali >       − ordpl (δ2 )
+                            i=1
+                                         p − 1
+           and
+                         
+                         v
+                               ni ali ≥     min        ordpl (αi ) − ordpl (δ2 ).
+                                          2≤i≤v+2
+                         i=1
+           Observe that
+                                                       
+                                                       v+2
+                    ordpl (α1 ) = ordpl         Λl −         bi αi
+                                                       i=2
+                                     %                                               *
+                                ≥ min ordpl (Λl ),             min     ordpl (bi αi ) .
+                                                             2≤i≤v+2
+
+           Therefore, it suﬃces to show that
+                                ordpl (Λl ) ≥      min        ordpl (bi αi ).
+                                                  2≤i≤v+2
+
+           By Lemma 6.4, the ﬁrst inequality implies
+                                        
+                                        v
+                          ordpl (Λl ) =   ni ali + ordpl (δ2 ),
+                                                 i=1
+           from which the result follows.
+      (ii) Similar to the proof of (i).                                          
+                        v
+  6.8. Bounding the j=1 nj aij . At this point, similar to [28], a very large upper
+  bound for                 ⎛                                     ⎞
+                                    v                   
+                                                         v
+                            ⎝|a1 |,     nj a1j , . . . ,   nj avj ⎠
+                                          j=1                 j=1
+  is derived using the theory of linear forms in logarithms. In practice, however, this
+  requires that we compute the absolute logarithmic height of all terms of our so-
+  called S-unit equation, (64). More often than not, this proves to be a computational
+  bottleneck, and is best avoided whenever possible. In particular, the approach of
+  Tzanakis and de Weger [28] requires the computation of the absolute logarithmic
+  height of each algebraic number in the product of (64). Unfortunately, in many such
+  instances, the fundamental units may be very large, with each coeﬃcient having
+  over 105 digits in their representation. Similarly, the generators of our principal
+
+
+
+This is a free offprint provided to the author by the publisher. Copyright restrictions may apply.
+  5734           MICHAEL BENNETT, ADELA GHERGA, AND DIJANA KRESO
+
+
+  ideals may also be very large, making elementary operations on them (such as
+  division) a very time-consuming process. In the particular instance of x = 60, by
+  way of example, each coeﬃcient of α has in excess of 20,000 digits. As a result
+  of this, computing the absolute logarithmic height of these elements, a process
+  which must be done for each choice of parameters ζ, a, p1 , . . . , pv , is computationally
+  painful. Instead of this approach, we appeal to results of Bugeaud and Győry [7] to
+  generate a (very large) upper bound for these quantities, which, while not sharp,
+  will nevertheless prove adequate for our purposes. Following the notation of [7], we
+  now describe this bound.
+     Arguing as in [7], put Zi = 4Ui + Vi with Ui , Vi ∈ Z, 0 ≤ Vi < 4 for i = 1, . . . , v
+  and let RK and hK be the regulator and class number of K, respectively. Let
+  T be the set of all extensions to K of the places of {p1 , . . . , pv }. Let P denote
+  max{p1 , . . . , pv }, and let RT denote the T -regulator of K. Further, let H be an
+  upper bound for the maximum absolute value of the coeﬃcients of F , namely
+  H = |x| = x. Let B = 3, let log∗ a denote max(log(a), 1), and let
+                     %                    ∗                                        *
+                            N       ∗      log (P RT )                             
+       C8 = exp c24 P RT (log RT )                       (RK + vhK + log(HB )) ,
+                                             log∗ P
+  where N = 24, B  ≤ BHP 4v = 2xP 4v , and
+                        c24     = 3v+1+25 (v + 1)5(v+1)+12 N 3(v+1)+16
+                                    = 3v+26 (v + 1)5v+17 N 3v+19 .
+                                          ∗            ∗        ∗
+                        i ≤ C8 . Now, log (P RT )/ log P ≤ 2 log RT , so that
+  Then, [7] shows that pUi
+
+                       +                                              ,
+              C8 ≤ exp c24 P N RT 2(log∗ RT )2 (RK + vhK + log(HB  )) .
+  Lastly, we have, by [7] RT ≤ RK hK (4 log∗ P )4v . We note that the fundamental
+  units of K may be very large, and so computing the regulator of K can be a very
+  costly computation. To avoid this, we simply appeal to the upper bound of [7],
+  namely
+                               |Disc(K)|1/2 (log |Disc(K)|)3
+                         RK <                                .
+                                           3!hK
+     Now we have all of the components necessary to explicitly compute an upper
+  bound on C8 , denoted C9 in [7], from which it follows that
+                                                 log(C9 )
+                                          Ui ≤
+                                                  log pi
+  and hence
+                                             4 log(C9 )        4 log(C9 )
+                 mαi = Zi = 4Ui + Vi <                  + Vi <            + 4.
+                                              log(pi )          log(pi )
+  We thus obtain the inequality
+                                        4 log(C9 )   4
+                                  m<               +   = C10 ;
+                                        αi log(pi ) αi
+  we compute this for all pi ∈ {1, . . . , v} and select the smallest value of C10 as our
+  bound on m.
+    From (63), it follows that
+                          
+                          v
+                     0≤         nj aij = mαi − ri − ti ≤ C10 αi − ri − ti .
+                          j=1
+
+
+
+
+This is a free offprint provided to the author by the publisher. Copyright restrictions may apply.
+                AN OLD AND NEW APPROACH TO GOORMAGHTIGH’S EQUATION                                              5735
+
+
+  At this point, converting this bound to a bound on m would yield far too large of
+  an exponent to apply our brute force search. Instead, we must argue somewhat
+  more carefully. Note that
+                           ||n||∞ = ||A−1 (u − r)||∞ ≤ ||u − r||∞ ||A−1 ||∞ ,
+  and so
+                                               
+                                               v
+     max |ni | ≤ ||A−1 ||∞ max                       nj aij ≤ ||A−1 ||∞ max (C10 αi − ri − ti ) = C11 .
+     1≤i≤v                          1≤i≤v                                  1≤i≤v
+                                               j=1
+
+  6.9. A bound for |a1 |. In this subsection, we establish an upper bound for |a1 | by
+  considering two cases separately. Our argument is based loosely on [28] but diﬀers
+  substantially in order to accommodate our new S-unit equation, which, unlike in
+  [28], may now have negative exponents, ni . In this subsection, θ (1) , . . . , θ (4) will
+  denote the roots of g(t) in C. We order the roots of g(t) in C so that
+                                      θ (1) = θ 3          and     θ (2) = θ 4 ∈ C.
+     Put                                                                       
+                                                   (x − 1)3                    
+                                C12 = log                        + C 10 log x 
+                                                                                
+                                                min1≤i≤4 |α ζ |
+                                                           (i) (i)
+
+  and
+                                                       
+                                                       v
+                                                                           (i)
+                                          C13 =              max | log |γj ||.
+                                                             1≤i≤4
+                                                       j=1
+     Set                                                                
+                                                      (1)           (2)
+                                    C14 = min | log |ε1 ||, | log |ε1 ||
+  and let C15 be any number satisfying 0 < C15 < C314 . So we have
+                                         C14 − C15 > C14 − 3C15 > 0.
+  Lemma 6.8. If min1≤i≤4 |(x − 1)y − θ (i) | > e−C15 |a1 | , we have
+                                                           C12 + C11 C13
+                                               |a1 | <                   .
+                                                            C14 − 3C15
+  Proof. Let k ∈ {1, 2} be an index such that
+                                                      
+                                     (1)           (2)            (k)
+                   C14 = min | log |ε1 ||, | log |ε1 || = | log |ε1 ||.
+  By (56),
+                                 |β (k) | ·         |β (i) | = (x − 1)3 · pZ
+                                                                           1 · · · pv ,
+                                                                            1       Zv
+
+                                              i=k
+  therefore
+                        |(x − 1)y − θ (k) | = |β (k) | < (x − 1)3 · xC10 · e3C15 |a1 | .
+  Now,
+      (k)a1               |(x − 1)y − θ (k) |                             (x − 1)3 · xC10 · e3C15 |a1 |
+    |ε1       |=                   (k)               (k)
+                                                              <                             (k)           (k)
+                   |α(k) ζ (k) ||γ1 |n1 · · · |γv |nv             min1≤i≤4 |α(i) ζ (i) | · |γ1 |n1 · · · |γv |nv
+  from which it follows that
+              (k)a1                 (x − 1)3                                         v
+                                                                                                  (k)
+      log |ε1         | < log                          + C 10 log x + 3C 15 |a 1 | −     nj log |γj |.
+                                min1≤i≤4 |α(i) ζ (i) |                               j=1
+
+
+
+
+This is a free offprint provided to the author by the publisher. Copyright restrictions may apply.
+  5736            MICHAEL BENNETT, ADELA GHERGA, AND DIJANA KRESO
+
+
+  Taking absolute values yields
+                                        (k)
+                                                                         
+                                                                         v
+                                                                                          (k)
+              |a1 |C14 = |a1 || log |ε1 | < C12 + 3C15 |a1 | +                  |nj | log γj ||.
+                                                                         j=1
+
+  Now
+                                                      v                 (k)
+                                        C12 +           j=1 |nj || log |γj ||
+                              |a1 | <
+                                                       C14 − 3C15
+                                                         v             (k)
+                                        C12 + C11           j=1 | log |γj ||
+                                   <
+                                            C14 − 3C15
+                                     C12 + C11 C13
+                                   <               .
+                                      C14 − 3C15
+     Now, put                           &                 '
+                                      1
+                             C16 = −     log min |Im(θ )| .
+                                                      (j)
+                                     C15    1≤j≤t
+
+  Lemma 6.9. If min1≤i≤n |(x − 1)y − θ (i) | ≤ e−C15 |a1 | , then
+                                                  |a1 | ≤ C16 .
+  Proof.
+                e−C15 |a1 | ≥ |(x − 1)y − θ (i) | ≥ |Im(θ (i) )| ≥ min |Im(θ (j) )|,
+                                                                         1≤j≤t
+  hence |a1 | ≤ C16 .                                                                              
+     It follows that                              %                      *
+                                                      C12 + C11 C13
+                             |a1 | ≤ max                            , C16 .
+                                                       C14 − 3C15
+  6.10. The reduction strategy. The upper bounds on
+                        ⎛                                   ⎞
+                                
+                                v                  
+                                                   v
+                        ⎝|a1 |,   nj a1j , . . . ,   nj avj ⎠
+                                            j=1                j=1
+
+  are expected to be very large. Enumeration of the solutions by a naive search at
+  this stage would be prohibitively expensive computationally. Instead, following the
+  methods of [28], we reduce the above bound considerably by applying the LLL
+  algorithm to approximation lattices associated to the linear forms in logarithms
+  obtained from (64).
+     In the standard algorithm for Thue-Mahler equations, this procedure is applied
+  repeatedly to the real/complex and p-adic linear forms in logarithms until no further
+  improvement on the bound is possible. The search space for solutions below this
+  reduced bound can then be narrowed further using the Fincke-Pohst algorithm
+  applied to the real/complex and p-adic linear forms in logarithms. Lastly, a sieving
+  process and ﬁnal enumeration of possibilities determines all solutions of the Thue-
+  Mahler equation. In our situation however, after obtaining the above bounds, we
+  apply the LLL algorithm for the p-adic linear forms in logarithms only.
+                                                                       v
+     In each step, we let Nl denote the current best upper bound on j=1 nj alj , let
+  A0 denote the current best upper bound on |a1 |, and let M denote the current best
+  upper bound on m. We will use the notation
+                           b1 = 1,          b1+i = ni for i ∈ {1, . . . , v},
+
+
+
+This is a free offprint provided to the author by the publisher. Copyright restrictions may apply.
+              AN OLD AND NEW APPROACH TO GOORMAGHTIGH’S EQUATION                                        5737
+
+
+  and
+                                          bv+2 = a1
+  of Section 6.7 frequently. It will therefore be convenient to let Bl denote the current
+  best upper bound for |bl | for l = 1, . . . , v + 2. Then
+                                    B1 = 1        and       Bv+2 = A0 .
+  For l = 1, . . . , v, using that
+                                v
+                                        nj alj < Nl       for l = 1, . . . , v,
+                                  j=1
+
+  we compute
+                                                    
+                                                    v
+                                    −1
+        |nl | ≤ max |ni | ≤ ||A          ||∞ max          nj aij ≤ ||A−1 ||∞ max (Ni ) = Bl+1 .
+               1≤i≤v                        1≤i≤v                                 1≤i≤v
+                                                    j=1
+
+     For each l ∈ {1, . . . , v}, our expectation is that the LLL algorithm will reduce
+  the upper bound Nl to roughly log Nl . Note that we expect the original upper
+  bounds to be of size 10120 and hence a single application of our pl -adic reduction
+  procedure should yield a new bound Nl that is hopefully much smaller than 3000.
+  Then we would have
+                       v
+                           j=1 nj alj + rl + tl   Nl + rl + tl
+                 m=                             <              = M < 3000
+                                   αl                 αl
+  at which point we could simply search naively (i.e., by brute force) for all solutions
+  arising from this S-unit equation. Of course, if this does not occur, we use our new
+  upper bound on m, M , to reduce the bounds N1 , . . . , Nl−1 , Nl+1 , . . . , Nv via
+                    v
+                        nj aij = mαi − ri − ti ≤ M αi − ri − ti = Ni .
+                       j=1
+
+  We then repeat this procedure with pl+1 until M < 3000. We note that for all x
+  with 2 ≤ x ≤ 719, the bound m < 3000 is, in each case, attained in 1 or 2 iterations
+  of LLL.                           
+     Note also that if a bound on vj=1 nj aij is obtained via Lemma 6.7, then we
+  similarly compute the bound M on m and enter the ﬁnal search. We may do so
+  because this bound always furnishes a bound on m that is smaller than 3000 for x
+  with 2 ≤ x ≤ 719.
+     Lastly, rather than testing each possible tuple (|a1 |, |n1 |, . . . , |nv |) as in [28], our
+  brute force search simply checks for solutions of (53) using the smallest bound
+  obtained on m. Because of this, we may omit the reduction procedures on the
+  real/complex linear
+                   forms in logarithms, and furthermore, we need only to reduce
+  the bounds on vj=1 nj aij so that M < 3000.
+  6.11. The pl -adic reduction procedure. In this section, we set some notation
+  and give some preliminaries for the pl -adic reduction procedures. Consider a ﬁxed
+  index l ∈ {1, . . . , v}. Following Section 6.7, we have
+  ordpl (α1 ) ≥    min       ordpl (αi )    and       ordpl (α1h ) ≥       min (αih )     h = (1, . . . , s).
+                  2≤i≤v+2                                               2≤i≤v+2
+
+     Let I be the set of all indices i ∈ {2, . . . , v + 2} for which
+                                   ordpl (αi ) =     min       ordpl (αi ).
+                                                    2≤i≤v+2
+
+
+
+
+This is a free offprint provided to the author by the publisher. Copyright restrictions may apply.
+  5738           MICHAEL BENNETT, ADELA GHERGA, AND DIJANA KRESO
+
+
+  We will identify two cases, the special case and the general case. The special case
+  occurs when there is some index i ∈ I such that αi /αi ∈ Qpl for i = 1, . . . , v + 2.
+  The general case is when there is no such index.
+     In the special case, let î be an arbitrary index in I for which αi /αî ∈ Qpl for
+  every i = 1, . . . , v + 2. We further deﬁne
+                                        αi
+                                 βi = − , i = 1, . . . , v + 2,
+                                        αî
+  and
+                                           1        
+                                                    v+2
+                                  Λl =        Λl =     bi (−βi ).
+                                           αî      i=1
+     In the general case, we ﬁx an h ∈ {1, . . . , s} arbitrarily. Then we let î be an
+  index in {2, . . . , v + 2} such that
+                                 ordpl (αîh ) =        min (αih ),
+                                                      2≤i≤v+2
+
+  and deﬁne
+                                          αih
+                               βi = −          ,     i = 1, . . . , v + 2,
+                                          αîh
+  and
+                                          1         
+                                                    v+2
+                                 Λl =        Λlh =     bi (−βi ).
+                                         αîh       i=1
+  Now in both cases we have βi ∈ Zpl for i = 1, . . . , v + 2.
+  Lemma 6.10. Suppose
+                               
+                               v
+                                                      1
+                                     ni ali >             − ordpl (δ2 ).
+                               i=1
+                                                   pl − 1
+  In the special case, we have
+                                                      
+                                                      v
+                                  ordpl (Λl ) =            ni ali + dl
+                                                      i=1
+  with
+                                 dl = ordpl (δ2 ) − ordpl (αî ).
+  In the general case we have
+                                                      
+                                                      v
+                                  ordpl (Λl ) ≥            ni ali + dl
+                                                      i=1
+  with
+                               1
+                    dl = ordpl (δ2 ) −
+                                 ordpl (Disc(G(t))) − ordpl (αîh ).
+                               2
+  Proof. Immediate from Lemmas 6.5 and 6.6.                                               
+     We now describe the pl -adic reduction procedure. Let μ, W2 , . . . , Wv+2 denote
+  positive integers. These are parameters that we      will need to balance in order to
+                                                          v
+  obtain a good reduction for the upper bound of i=1 ni ali . We will discuss how
+  to choose these parameters later in this section. For each x ∈ Zpl , let x{μ} denote
+  the unique rational integer in [0, pμl − 1] such that ordpl (x − xμ ) ≥ μ (i.e., x ≡ x{μ}
+  (mod pμl )). Let Γμ be the (v + 1)-dimensional lattice generated by the column
+
+
+
+This is a free offprint provided to the author by the publisher. Copyright restrictions may apply.
+                 AN OLD AND NEW APPROACH TO GOORMAGHTIGH’S EQUATION                                                    5739
+
+
+  vectors of the matrix
+                 ⎛                                                                                           ⎞
+                    W2
+                 ⎜                    ..                                                                     ⎟
+                 ⎜                         .                                    0                            ⎟
+                 ⎜                                                                                           ⎟
+                 ⎜                                 Wî−1                                                     ⎟
+                 ⎜                                                                                           ⎟
+          Aμ = ⎜                                                                                             ⎟.
+                 ⎜                                                  Wî+1                                    ⎟
+                 ⎜                                                             ..                            ⎟
+                 ⎜                                                                  .                        ⎟
+                 ⎝                    0                                                                      ⎠
+                        {μ}                            {μ}               {μ}                {μ}
+                   Wî β2            ···        Wî βî−1         Wî βî+1    ···      Wî βv+2   Wî pμl
+
+  Put
+                                                       1   {μ} 
+                                                           v+2
+                                               λ=             bi −βi
+                                                      pμl i=1
+  and                                                ⎛               ⎞
+                                                             0
+                                                 ⎜         ⎟ ..
+                                                 ⎜         ⎟  .
+                                               y=⎜         ⎟ ∈ Zv+1 .
+                                                 ⎝ 0 ⎠
+                                                  −Wî β1μ
+  Of course, we must compute the βi to pl -adic precision at least μ in order to avoid
+  errors here. We observe that y ∈ Γμ if and only if y = 0. To see that this
+  is true, note that y ∈ Γμ means there are integers z1 , . . . , zv+1 such that y =
+  Aμ [z1 , . . . , zv+1 ]T . The last equation of this equivalence forces z1 = · · · = zv = 0
+             {μ}                        {μ}
+  and −β1 = zv+1 pm          l . Since β1   ∈ [0, pm
+                                                   l − 1], we must then have zv+1 = 0 also.
+  Hence y = 0.
+     Put
+                                                
+                                                v+2
+                                           Q=       Wi2 Bi2 .
+                                                            i=2
+
+                                                1/2
+  Lemma 6.11. If (Γμ , y) > Q                        , then
+                         
+                         v                       %                                      *
+                                                        1
+                               ni ali ≤ max                 − ordpl (δ2 ), μ − dl − 1, 0 .
+                         i=1
+                                                     pl − 1
+
+  Proof. We prove the contrapositive. Assume
+        
+        v
+                            1                            
+                                                         v                                         
+                                                                                                   v
+              ni ali >          − ordpl (δ2 ),                    ni ali > μ − dl ,       and            ni ali > 0.
+        i=1
+                         pl − 1                          i=1                                       i=1
+
+  Consider the vector
+                                               ⎛ ⎞ ⎛               ⎞
+                                            b2          W2 b2
+                                         ⎜ .. ⎟ ⎜          ..      ⎟
+                                         ⎜ . ⎟ ⎜            .      ⎟
+                                         ⎜       ⎟ ⎜               ⎟
+                                         ⎜b ⎟ ⎜ W b ⎟
+                                         ⎜ î−1 ⎟ ⎜ î−1 î−1 ⎟
+                                  x = Aμ ⎜       ⎟ ⎜               ⎟
+                                         ⎜ bî+1 ⎟ = ⎜ Wî+1 bî+1 ⎟ + y.
+                                         ⎜ . ⎟ ⎜            .      ⎟
+                                         ⎜ .. ⎟ ⎜           ..     ⎟
+                                         ⎜       ⎟ ⎜               ⎟
+                                         ⎝bv+2 ⎠ ⎝Wv+2 bv+2 ⎠
+                                             λ          −Wî bî
+
+
+
+This is a free offprint provided to the author by the publisher. Copyright restrictions may apply.
+  5740              MICHAEL BENNETT, ADELA GHERGA, AND DIJANA KRESO
+
+
+  By Lemma 6.10,
+                             
+                             v+2                                         
+                                                                         v
+                    ordpl           bi (−βi )     = ordpl (Λl ) ≥             ni ali + dl ≥ μ.
+                              i=1                                        i=1
+                 {μ}
+  Since ordpl (βi      − βi ) ≥ μ for i = 1, . . . , v + 2, it follows that
+                                                 
+                                                 v+2
+                                                               {μ}
+                                      ordpl             bi (−βi      )   ≥ μ,
+                                                 i=1
+                                            v
+  so that λ ∈ Z. Hence x ∈ Γμ . Now i=1 ni ali > 0 so that there exists some i
+  such that ni ali = 0, and in particular, b1+i = ni = 0. Thus we cannot have x = y.
+  Therefore,
+                                           
+                                           v+2                 
+                                                               v+2                  
+                                                                                    v+2
+            (Γμ , y)2 ≤ |x − y|2 =               Wi2 b2i ≤          Wi2 |bi |2 ≤         Wi2 Bi2 = Q.
+                                           i=2                 i=2                  i=2
+
+                                                                                                         
+
+     The reduction procedure works as follows. Taking Aμ as input, we ﬁrst compute
+  an LLL reduced basis for Γμ . Then, we ﬁnd a lower bound for (Γμ , y). If the lower
+  bound is not greater than Q1/2 so that Lemma 6.11 does not give a new upper
+  bound, we increase μ and try the procedure again. If we ﬁnd that several increases
+  of μ have failed to yield a new upper bound Nl and that the value of μ has become
+  signiﬁcantly larger than it was initially, we move onto the next l ∈ {1, . . . , v}.
+     If the
+          lower  bound is greater than Q1/2 , Lemma 6.11 gives a new upper bound
+            v
+  Nl for i=1 ni ali and hence for m
+                           v
+                             j=1 nj alj + rl + tl   Nl + rl + tl
+                     m=                           <              = M.
+                                    αl                  αl
+  If M < 3000, we exit the algorithm and enter the brute force search. Otherwise,
+  we update the bounds N1 , . . . , Nl−1 , Nl+1 , . . . , Nv via
+                       
+                       v
+                             nj aij = mαi − ri − ti ≤ M αi − ri − ti = Ni .
+                       j=1
+
+  Then using
+                                                        
+                                                        v
+         |nl | ≤ max |ni | ≤ ||A−1 ||∞ max                    nj aij ≤ ||A−1 ||∞ max (Ni ) = Bl+1
+               1≤i≤v                            1≤i≤v                                1≤i≤v
+                                                        j=1
+
+  we update the Bi and repeat the above procedure until M < 3000 or until no
+  further improvement can be made on the Bi , in which case we move onto the next
+  l ∈ {1, . . . , v}.
+
+  6.12. Computational conclusions. Bottlenecks for this computation are gener-
+  ating the class group, generating the ring of integers of the splitting ﬁeld of K (this
+  is entirely because of a Magma issue and cannot be avoided), and generating the
+  unit group.
+     An implementation of this algorithm is available at
+                    http://www.nt.math.ubc.ca/BeGhKr/GESolverCode.
+
+
+
+This is a free offprint provided to the author by the publisher. Copyright restrictions may apply.
+             AN OLD AND NEW APPROACH TO GOORMAGHTIGH’S EQUATION                                    5741
+
+
+     As before, we have, for each x, solutions (x, y, m) = (x, −1, 1), (x, 0, 1), and
+  (x, x, 5). For x with 2 ≤ x ≤ 719, we ﬁnd additional solutions (x, y, m) among
+
+               (4, 1, 2), (5, 2, 3), (10, −2, 2), (10, −6, 4), (30, 2, 2), (60, −3, 2),
+                        (120, 3, 2), (204, −4, 2), (340, 4, 2), (520, −5, 2).
+
+     Altogether, this computation took 3 weeks on a 16-core 2013 vintage MacPro,
+  with the case x = 710 being the most time-consuming, taking roughly 5 days and 16
+  hours on a single core. This is the better timing attained for this value of x from our
+  two approaches, computed using the class group to generate the S-unit equations.
+  The most time-consuming job when computing the class group was x = 719, which
+  took 10 days and 8 hours. However, using our alternate code, the better timing
+  for x = 719 was only 2 hours. Without computing the class group, the most time-
+  consuming process was x = 654, which took 2 days and 7 hours. However, this is
+  the faster timing that was attained for this value of x, as computing the class group
+  took roughly 4 days and 8 hours.
+     We list below some timings for our computation. These times are listed in
+  seconds, with the second column indicating the algorithm requiring the computation
+  of the class group, and the third column indicating the time taken by the algorithm
+  which avoids the class group. In implementing these two algorithms, we terminated
+  the latter algorithm if the program ran longer than its class group counterpart took.
+  From these timings, it is clear that it is not always easy to predict which algorithm
+  will prove faster.
+
+        x Timing with Cl(K) Timing without Cl(K)                             Solutions
+       689      647.269          Terminated                            [−1, 1], [0, 1], [689, 5]
+       690   215306.420          Terminated                            [−1, 1], [0, 1], [690, 5]
+       691   456194.210           1821.049                             [−1, 1], [0, 1], [691, 5]
+       692   152385.640          Terminated                            [−1, 1], [0, 1], [692, 5]
+       693    36922.540           1908.230                             [−1, 1], [0, 1], [693, 5]
+       694     8288.190          Terminated                            [−1, 1], [0, 1], [694, 5]
+       695   362453.820           9786.649                             [−1, 1], [0, 1], [695, 5]
+       696    76273.470          Terminated                            [−1, 1], [0, 1], [696, 5]
+       697    14537.219            725.340                             [−1, 1], [0, 1], [697, 5]
+       698   451700.650           2708.920                             [−1, 1], [0, 1], [698, 5]
+
+     Full computational details are available at
+                 http://www.nt.math.ubc.ca/BeGhKr/GESolverData,
+  including the timings obtained for each value of x, under both iterations of the
+  algorithm.
+     This completes the proof of Theorem 2.
+
+
+
+               7. Bounding C(k, d): The proof of Proposition 2.2
+
+  " To 1/(p−1)
+           complete the proof of Proposition 2.2, from (14), it remains to show that
+     p|d p       < 2 log d, provided d > 2. We verify this by explicit calculation for
+  all d ≤ d0 = 105 .
+
+
+
+This is a free offprint provided to the author by the publisher. Copyright restrictions may apply.
+  5742            MICHAEL BENNETT, ADELA GHERGA, AND DIJANA KRESO
+
+
+     Since log p/(p − 1) is decreasing in p, if we denote by ω(d) the number of distinct
+  prime divisors of d, we have
+                                  log p          log p
+  (66)                                     ≤               ,
+                                     p−1              p−1
+                                  p|d           p≤pω(d)
+
+  where pk denotes the kth smallest prime. Since we have
+                              log p
+                                        < log(2 log(d0 )),
+                                  p−1
+                                p≤p10
+
+  we may thus suppose that ω(d) ≥ 11, whereby
+            d ≥ d1 = 2 · 3 · 5 · 7 · 11 · 13 · 17 · 19 · 23 · 29 · 31 = 200560490130.
+  The fact that
+                                  log p
+                                         < log(2 log(d1 ))
+                                   p−1
+                                p≤p21
+
+  thus implies that ω(d) ≥ 22 and
+                                d ≥ d2 =            pi > 3 · 1030 .
+                                           1≤i≤22
+
+  We iterate this argument, ﬁnding that
+                              log p
+                                               < log(2 log(dj )),
+                                         p−1
+                               p≤pκ(j)
+
+  so that
+                                  d ≥ dj+1 =                  pi ,
+                                                1≤i≤κ(j)+1
+
+  for j = 0, 1, 2, 3, 4, and 5, where
+      κ(0) = 10, κ(1) = 21, κ(2) = 50, κ(3) = 130, κ(4) = 361, and κ(5) = 1055.
+  We thus have that ω(d) ≥ 1056 and
+                                   d≥               pi > e8316 .
+                                         1≤i≤1056
+
+  We may thus apply Théorème 12 of of Robin [24] to conclude that
+                              log d               log d         7 log d
+                   ω(d) ≤             + 1.4573              <             ,
+                            log log d          (log log d)2   6 log log d
+  while the Corollary to Theorem 3 of Rosser-Schoenfeld yields
+                                                       10
+                         pn < n(log n + log log n) <      n log n.
+                                                        9
+    It follows that
+                                                         
+                           35 log d             7 log d        35
+                   pω(d) <              log                 <      log d.
+                           27 log log d       6 log log d      27
+     By Theorem 6 of Rosser-Schoenfeld, we have
+                        log p                         1
+  (67)                          < log x − 1.33258 +
+                       p<x
+                             p                      2 log x
+
+
+
+
+This is a free offprint provided to the author by the publisher. Copyright restrictions may apply.
+             AN OLD AND NEW APPROACH TO GOORMAGHTIGH’S EQUATION                         5743
+
+
+  for all x ≥ 319. Also, if j ≥ 2,
+                             ∞
+                                   log u      (j − 1) log(k) + 1
+  (68)                                   du =                    .
+                               k    u j          (j − 1)2 kj−1
+  For 2 ≤ j ≤ 10, we have
+             log p      log p            log p       log p  ∞ log u
+                    <                +              <              +         du,
+            p<x
+                 pj          6
+                                 pj         6
+                                               pj          6
+                                                              pj     106 u
+                                                                           j
+                            p<10             p>10              p<10
+
+  whereby
+                        log p          log p             (j − 1) log(106 ) + 1
+  (69)                             <                   +                         .
+                       p<x
+                              pj                pj           (j − 1)2 106(j−1)
+                                       p<106
+
+  By explicit computation, from (69), we ﬁnd that
+                                       
+                                       10 
+                                            log p
+  (70)                                                     < 0.755,
+                                       j=2 p<x
+                                                     pj
+
+  while, from (68),
+                log p       (j − 1) log(2) + 1         1
+  (71)                     <                      <               .
+                   p<x
+                       p j        (j − 1) 2 2j−1      (j − 1)2j−1
+               j≥11                j≥11                               j≥11
+
+  Evaluating this last sum explicitly, it follows that
+                     log p                          447047
+                              j
+                                < 0.755 + log(2) −           < 0.756,
+                       p<x
+                            p                         645120
+                      j≥2
+
+  whereby, from (67), if x ≥ 319,
+                               log p
+                                                    < log x − 0.489.
+                                   p<x
+                                         p−1
+
+                                            27 log d > 27 · 8316 = 10780, we conclude
+     Applying this last inequality with x = 35          35
+
+  from our earlier arguments that
+                                   log p
+                                           < log log d.
+                                      p−1
+                                       p|d
+
+  This completes the proof of Proposition 2.2.
+
+                                   8. Concluding remarks
+     The techniques employed in this paper may be used, with very minor modiﬁca-
+  tions, to treat equation (1), subject to condition (4), with the variables x and y
+  integers (rather than just positive integers). Since
+                                    (−a − 1)3 − 1   a3 − 1
+                                                  =        ,
+                                     (−a − 1) − 1   a−1
+  in addition to the known solutions (x, y, m, n) = (2, 5, 5, 3) and (2, 90, 13, 3) to (1),
+  we also ﬁnd (x, y, m, n) = (2, −6, 5, 3) and (2, −91, 13, 3), where we have assumed
+  that |y| > |x| > 1. Beyond these, a short computer search uncovers only three more
+  integer tuples (x, y, m, n) satisfying
+                      xm − 1      yn − 1
+                               =         , m > n ≥ 3, |y| > |x| > 1,
+                       x−1         y−1
+
+
+
+This is a free offprint provided to the author by the publisher. Copyright restrictions may apply.
+  5744            MICHAEL BENNETT, ADELA GHERGA, AND DIJANA KRESO
+
+
+  namely
+                (x, y, m, n) = (−2, −7, 7, 3), (−2, 6, 7, 3), and (−6, 10, 5, 4).
+  Perhaps there are no others; we can prove this to be the case if, for example, n = 3,
+  subject to (4). This result was obtained earlier as Corollary 4.1 of Yuan [30], though
+  the statement there overlooks the solutions (x, y, m, n) = (−2, 6, 7, 3), (2, −6, 5, 3),
+  and (2, −91, 13, 3).
+
+
+                                           References
+   [1] R. Balasubramanian and T. N. Shorey, On the equation a(xm −1)/(x−1) = b(y n −1) /(y−1),
+       Math. Scand. 46 (1980), no. 2, 177–182, DOI 10.7146/math.scand.a-11861. MR591599
+   [2] A. Baker, Bounds for the solutions of the hyperelliptic equation, Proc. Cambridge Philos.
+       Soc. 65 (1969), 439–444, DOI 10.1017/s0305004100044418. MR234912
+   [3] Mark Bauer and Michael A. Bennett, Applications of the hypergeometric method to the
+       generalized Ramanujan-Nagell equation, Ramanujan J. 6 (2002), no. 2, 209–270, DOI
+       10.1023/A:1015779301077. MR1908198
+   [4] F. Beukers, On the generalized Ramanujan-Nagell equation. I, Acta Arith. 38 (1980/81),
+       no. 4, 389–410, DOI 10.4064/aa-38-4-389-410. MR621008
+   [5] F. Beukers, On the generalized Ramanujan-Nagell equation. II, Acta Arith. 39 (1981), no. 2,
+       113–123, DOI 10.4064/aa-39-2-113-123. MR639621
+   [6] Wieb Bosma, John Cannon, and Catherine Playoust, The Magma algebra system. I. The user
+       language, J. Symbolic Comput. 24 (1997), no. 3-4, 235–265, DOI 10.1006/jsco.1996.0125.
+       Computational algebra and number theory (London, 1993). MR1484478
+   [7] Yann Bugeaud and Kálmán Győry, Bounds for the solutions of Thue-Mahler equations and
+       norm form equations, Acta Arith. 74 (1996), no. 3, 273–292, DOI 10.4064/aa-74-3-273-292.
+       MR1373714
+                                                                                  n
+                                                                         m
+                                                                           −1       −1
+   [8] Yann Bugeaud and T. N. Shorey, On the Diophantine equation xx−1        = yy−1   , Paciﬁc J.
+       Math. 207 (2002), no. 1, 61–75, DOI 10.2140/pjm.2002.207.61. MR1974466
+   [9] G. V. Chudnovsky, On the method of Thue-Siegel, Ann. of Math. (2) 117 (1983), no. 2,
+       325–382, DOI 10.2307/2007080. MR690849
+  [10] H. Davenport, D. J. Lewis, and A. Schinzel, Equations of the form f (x) = g(y), Quart. J.
+       Math. Oxford Ser. (2) 12 (1961), 304–312, DOI 10.1093/qmath/12.1.304. MR137703
+  [11] A. Gherga, R. von Känel, B. Matschke and S. Siksek, Eﬃcient resolution of Thue-Mahler
+       equations, Manuscript in preparation (2018).
+  [12] R. Goormaghtigh, L’Intermédiaire des Mathématiciens, 24 (1917), 88.
+  [13] Bo He, A remark on the Diophantine equation (x3 − 1)/(x − 1) = (y n − 1)/(y − 1), Glas.
+       Mat. Ser. III 44(64) (2009), no. 1, 1–6, DOI 10.3336/gm.44.1.01. MR2525653
+  [14] Bo He and Alain Togbé, On the number of solutions of Goormaghtigh equation for given
+       x and y, Indag. Math. (N.S.) 19 (2008), no. 1, 65–72, DOI 10.1016/S0019-3577(08)80015-8.
+       MR2466394
+  [15] Chr. Karanicoloﬀ, Sur une équation diophantienne considérée par Goormaghtigh (French),
+       Ann. Polon. Math. 14 (1963), 69–76, DOI 10.4064/ap-14-1-69-76. MR166150
+  [16] Maohua Le, On the Diophantine equation (x3 − 1)/(x − 1) = (y n − 1)/(y − 1), Trans. Amer.
+       Math. Soc. 351 (1999), no. 3, 1063–1074, DOI 10.1090/S0002-9947-99-02013-9. MR1443198
+  [17] Maohua Le, Exceptional solutions of the exponential Diophantine equation (x3 − 1)/(x − 1) =
+       (y n − 1)/(y − 1), J. Reine Angew. Math. 543 (2002), 187–192, DOI 10.1515/crll.2002.014.
+       MR1887883
+                                                   3        n
+                                                      −1      −1
+  [18] Mao Hua Le, On Goormaghtigh’s equation xx−1       = yy−1  (Chinese, with English and Chinese
+       summaries), Acta Math. Sinica (Chin. Ser.) 45 (2002), no. 3, 505–508. MR1915111
+  [19] Wilhelm Ljunggren, Some theorems on indeterminate equations of the form xn −1/x−1 = y q
+       (Norwegian), Norsk Mat. Tidsskr. 25 (1943), 17–20. MR18674
+  [20] Preda Mihăilescu, Primary cyclotomic units and a proof of Catalan’s conjecture, J. Reine
+       Angew. Math. 572 (2004), 167–195, DOI 10.1515/crll.2004.048. MR2076124
+  [21] T. Nagell, Note sur l’équation indéterminée (xn − 1)/(x − 1) = y q , Norsk. Mat. Tidsskr. 2
+       (1920), 75–78.
+
+
+
+
+This is a free offprint provided to the author by the publisher. Copyright restrictions may apply.
+              AN OLD AND NEW APPROACH TO GOORMAGHTIGH’S EQUATION                             5745
+
+
+  [22] Yu. V. Nesterenko and T. N. Shorey, On an equation of Goormaghtigh, Acta Arith. 83 (1998),
+       no. 4, 381–389, DOI 10.4064/aa-83-4-381-389. MR1610565
+  [23] R. Ratat, L’Intermédiaire des Mathématiciens, 23 (1916), 150.
+  [24] Guy Robin, Estimation de la fonction de Tchebychef θ sur le k-ième nombre premier et
+       grandes valeurs de la fonction ω(n) nombre de diviseurs premiers de n (French), Acta Arith.
+       42 (1983), no. 4, 367–389, DOI 10.4064/aa-42-4-367-389. MR736719
+  [25] T. N. Shorey, An equation of Goormaghtigh and Diophantine approximations, Currents
+       trends in number theory (Allahabad, 2000), Hindustan Book Agency, New Delhi, 2002,
+       pp. 185–197. MR1925655
+  [26] T. N. Shorey and R. Tijdeman, New applications of Diophantine approximations to Dio-
+       phantine equations, Math. Scand. 39 (1976), no. 1, 5–18, DOI 10.7146/math.scand.a-11641.
+       MR447110
+  [27] R. Tijdeman, On the equation of Catalan, Acta Arith. 29 (1976), no. 2, 197–209, DOI
+       10.4064/aa-29-2-197-209. MR404137
+  [28] N. Tzanakis and B. M. M. de Weger, How to explicitly solve a Thue-Mahler equation, Com-
+       positio Math. 84 (1992), no. 3, 223–288. MR1189890
+  [29] B. M. M. de Weger, Algorithms for Diophantine equations, CWI Tract, vol. 65, Sticht-
+       ing Mathematisch Centrum, Centrum voor Wiskunde en Informatica, Amsterdam, 1989.
+       MR1026936
+  [30] Pingzhi Yuan, On the Diophantine equation ax2 + by 2 = ckn , Indag. Math. (N.S.) 16 (2005),
+       no. 2, 301–320, DOI 10.1016/S0019-3577(05)80030-8. MR2319301
+                                                    3        n
+                                                     −1      −1
+  [31] Pingzhi Yuan, On the Diophantine equation xx−1   = yy−1  , J. Number Theory 112 (2005),
+       no. 1, 20–25, DOI 10.1016/j.jnt.2004.12.002. MR2131139
+
+    Department of Mathematics, University of British Columbia, Vancouver, British
+  Columbia, V6T 1Z2 Canada
+    Email address: bennett@math.ubc.ca
+
+    Department of Mathematics, University of British Columbia, Vancouver, British
+  Columbia, V6T 1Z2 Canada
+    Current address: Mathematics Institute, University of Warwick, Zeeman Building, Coventry
+  CV4 7AL, United Kingdom
+    Email address: adela.gherga@warwick.ac.uk
+
+     Institute of Analysis and Number Theory, Graz University of Technology, Koper-
+  nikusgasse 24/II, 8010 Graz, Austria
+     Email address: kreso@math.tugraz.atz
+
+
+
+
+This is a free offprint provided to the author by the publisher. Copyright restrictions may apply.
+
