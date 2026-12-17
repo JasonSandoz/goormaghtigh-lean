@@ -3,16 +3,26 @@
 Notation: $R_{2t}(a)=b^2+b+1$, $a$ small base, $2t\ge4$. Desk letters flipped.
 
 ## Done (Lean green)
-- t=2 (n=4): coprime cubes, Check4 green, standard axioms. On h2 branch.
-- Free kills paper-verified; Lean in check cycles (aligned Check4, RuleB Check1 running).
+- t=2 (n=4): coprime cubes, Check4 green, standard axioms.
+- Free kills + aligned/prime-power collapse: h2_free_aligned Check5 GREEN,
+  0 errors, all 6 printed theorems standard axioms only.
+- c3_mod13_sieve (t=3 orbit sieve + 13-adic tail): Check3 GREEN,
+  standard axioms. Module 1 only; n=6 not closed by this file alone.
+- Branch: Goormaghtigh.goormaghtigh_conjecture.R1.H2 (exact Left to
+  Solve id; formerly h2). Credit: Gemini (Google) Neon High — theorem
+  guidance (include in submissions).
 
 ## Done (paper, unverified)
-- Track B bases $a\le60$ certificates (Rule A/B, pronic stride) — Lean chain queued.
-- n=6 (t=3) Chabauty p=13, rank1 — Module1 mod13 sieve queued; Selmer/Chabauty formalization not done.
+- Track B bases $a\le60$ certificates (Rule A/B, pronic stride) — Lean chain queued (ruleB, then trackB_closed; queue order unchanged).
+- n=6 (t=3) Chabauty p=13, rank1 — Module1 mod13 sieve GREEN; Selmer/Chabauty formalization not done.
 - Laurent bound $t/m\le20295$, $\ell\le10147$.
 
 ## Still need
-- Green: free_kills, trackB_engine, ruleB, helpers, trackB_closed ($a\le60$).
+- Green, in existing serial queue order (do not reorder): ruleB,
+  trackB_closed ($a\le60$), c4/n8, n6, ct_algebra, c5, p2_trap_core,
+  architectureA_hypotheses, abc_reduction (item 11), witt_audit
+  (item 12). free_kills standalone has no verdict; its content is
+  superseded by green h2_free_aligned.
 - Large $a$, $2t\ge6$, $\ell=0$ ($t=m$, $\Psi.y=\pm1$) — THE wall.
 - n=8 Chabauty test (genus3, rank<=2).
 - Desk submission target: R1.H2.R1 leaves or R1.H2.R2.H2.
@@ -88,8 +98,21 @@ A uniform Selmer/Chabauty p2 trap; B subspace ineffective; C BHV Hilbert class d
 ## Architecture A theorems (Jay/Gemini unverified)
 p2 trap uniform, rank=tau(2t-1)-1, C5 n10 rank2 closed pending h cert.
 
-## abc Pell triple (Jay/Gemini unverified)
-Theorem A finite box tow6, intermediate box remains.
+## abc Pell triple (Jay/Gemini; conditional, Lean check queued item 11)
+Correct triple is the Pell triple, NOT 1+(y-1)(x^2+x+1)=y^{2t}:
+A=(y-1)(2x+1)^2, B=3y+1, C=4y^{2t}, A+B=C, pairwise coprime for even y
+(desk letters: y=a small base, x=b large base).
+rad(ABC) <= (y-1)(2x+1)(3y+1)y, so solutions are exceptional abc
+triples: eta>=0.0635 (t>=3, eps=1/16) and eta>=0.2324 (t>=5,
+eps=1/4) for y>=62. IF Theorem A of the effective-abc manuscript
+holds, the rad^{1+eps} branch is impossible and
+4y^{2t} <= tow_6(5*10^15) at eps=1/4: wall becomes a finite box.
+h2_abc_reduction.lean formalizes exactly this bridge with Theorem A
+as labelled hypothesis EffectiveABCReal/EffectiveABCQuarter
+(effectiveABC_quarter_of_real, h2_wall_bounded_by_effective_abc for
+even y>=8, t>=5). Unchecked, queue item 11; Theorem A itself is not
+proved in the file and the intermediate box remains unsearchable.
+Credit: Gemini (Google) Neon High — theorem guidance.
 
 Credit: Gemini (Google) Neon High — theorem guidance. Include in submissions.
 
