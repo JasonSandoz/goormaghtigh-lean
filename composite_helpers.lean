@@ -159,8 +159,8 @@ theorem two_prime_aligned_of_kill {a b k p1 e1 p2 e2 : ℕ}
       (dvd_trans (by exact_mod_cast dvd_pow_self p2 (by omega)) hcB_congr)
   obtain ⟨C, hC_poly', hC_congr', hC_cA, hC_cB⟩ :=
     crt_combine_two (by omega) hAa hBa hcop hcA_poly hcA_congr hcB_poly hcB_congr
-  have hC_poly : (a : ℤ) ^ M ∣ polyA a C := by rwa [ha_eq]
-  have hC_congr : (a : ℤ) ∣ C - root0 a := by rwa [ha_eq]
+  have hC_poly : (a : ℤ) ^ M ∣ polyA a C := by nth_rewrite 1 [ha_eq]; exact hC_poly'
+  have hC_congr : (a : ℤ) ∣ C - root0 a := by nth_rewrite 1 [ha_eq]; exact hC_congr'
   have hcopM : IsCoprime ((A : ℤ) ^ M) ((B : ℤ) ^ M) := hcop.isCoprime.pow_left.pow_right
   have haM : (a : ℤ) ^ M = (A : ℤ) ^ M * (B : ℤ) ^ M := by
     rw [ha_eq]; push_cast; rw [mul_pow]
@@ -283,8 +283,8 @@ theorem three_prime_aligned_of_kill {a b k p1 e1 p2 e2 p3 e3 : ℕ}
   obtain ⟨C, hC_poly', hC_congr', hC_12, hC_3⟩ :=
     crt_combine_two (by omega) h12a h3a (hcop13.mul_left hcop23)
       h12_poly h12_congr hc3_poly hc3_congr
-  have hC_poly : (a : ℤ) ^ M ∣ polyA a C := by rwa [ha_eq]
-  have hC_congr : (a : ℤ) ∣ C - root0 a := by rwa [ha_eq]
+  have hC_poly : (a : ℤ) ^ M ∣ polyA a C := by nth_rewrite 1 [ha_eq]; exact hC_poly'
+  have hC_congr : (a : ℤ) ∣ C - root0 a := by nth_rewrite 1 [ha_eq]; exact hC_congr'
   have hcop12M : IsCoprime ((A1 : ℤ) ^ M) ((A2 : ℤ) ^ M) := hcop12.isCoprime.pow_left.pow_right
   have hcop13M : IsCoprime ((A1 : ℤ) ^ M) ((A3 : ℤ) ^ M) := hcop13.isCoprime.pow_left.pow_right
   have hcop23M : IsCoprime ((A2 : ℤ) ^ M) ((A3 : ℤ) ^ M) := hcop23.isCoprime.pow_left.pow_right
@@ -312,7 +312,7 @@ theorem three_prime_aligned_of_kill {a b k p1 e1 p2 e2 p3 e3 : ℕ}
   · -- (+,+,+) aligned
     have h12p := hmul_pos hcop12M h12_1 h12_2 h1p h2p
     have hap : (a : ℤ) ^ M ∣ phi C (gammaElt a b) := by
-      rw [ha_eq]; exact hmul_pos hcop12_3M hC_12 hC_3 h12p h3p
+      nth_rewrite 1 [ha_eq]; exact hmul_pos hcop12_3M hC_12 hC_3 h12p h3p
     obtain ⟨ζ, hζN, hζeq⟩ := aligned_eq_of_dvd_phi_pos ha hsol hC_poly hC_congr hap
     exact aligned_impossible ha hk ⟨ζ, hζN, Or.inl hζeq⟩
   · -- (+,+,-) = (A3-, (A1*A2)+)
@@ -336,7 +336,7 @@ theorem three_prime_aligned_of_kill {a b k p1 e1 p2 e2 p3 e3 : ℕ}
   · -- (-,-,-) aligned
     have h12n := hmul_neg hcop12M h12_1 h12_2 h1n h2n
     have han : (a : ℤ) ^ M ∣ phi (conjRoot a C) (gammaElt a b) := by
-      rw [ha_eq]; exact hmul_neg hcop12_3M hC_12 hC_3 h12n h3n
+      nth_rewrite 1 [ha_eq]; exact hmul_neg hcop12_3M hC_12 hC_3 h12n h3n
     obtain ⟨ζ, hζN, hζeq⟩ := aligned_eq_of_dvd_phi_neg ha hsol hC_poly hC_congr han
     exact aligned_impossible ha hk ⟨ζ, hζN, Or.inr hζeq⟩
 
@@ -367,9 +367,9 @@ theorem two_prime_ruleA_impossible {a b k p1 e1 p2 e2 s JN : ℕ}
     (hsol : ((a : ℤ) - 1) * (2 * b + 1) ^ 2 + (3 * a + 1)
         = 4 * (a : ℤ) ^ (2 * k + 1)) :
     False := by
-  have hA1 : 1 ≤ p1 ^ e1 := Nat.pos_pow_of_pos e1 hp1.pos
+  have hA1 : 1 ≤ p1 ^ e1 := pow_pos hp1.pos e1
   have hnp : ¬ (modIdeal a ((p1 ^ e1) ^ (2 * s))
-      (Nat.pos_pow_of_pos _ (by omega)) Cs (by exact_mod_cast hCs_poly)).IsPrincipal :=
+      (pow_pos (by omega : 0 < p1 ^ e1) _) Cs (by exact_mod_cast hCs_poly)).IsPrincipal :=
     nonprincipal_modIdeal_of_reduced ha _ hJN1 hJNlt
       (by exact_mod_cast hCs_poly) hCJ_poly hμ_norm hμ_mem hτ2_eq hτ2_mem
   refine two_prime_aligned_of_kill ha hk hp1 he1 hp2 he2 hcop ha_eq hsol ?_ ?_
@@ -417,10 +417,10 @@ theorem two_prime_ruleB_prime_impossible {a b k p1 e1 p2 e2 t0 q eq s JN : ℕ}
     (hsol : ((a : ℤ) - 1) * (2 * b + 1) ^ 2 + (3 * a + 1)
         = 4 * (a : ℤ) ^ (2 * k + 1)) :
     False := by
-  have hA1 : 1 ≤ p1 ^ e1 := Nat.pos_pow_of_pos e1 hp1.pos
+  have hA1 : 1 ≤ p1 ^ e1 := pow_pos hp1.pos e1
   have hAa : p1 ^ e1 ∣ a := ⟨p2 ^ e2, ha_eq⟩
   have hnp : ¬ (modIdeal a ((p1 ^ e1) ^ (2 * s))
-      (Nat.pos_pow_of_pos _ (by omega)) Cs (by exact_mod_cast hCs_poly)).IsPrincipal :=
+      (pow_pos (by omega : 0 < p1 ^ e1) _) Cs (by exact_mod_cast hCs_poly)).IsPrincipal :=
     nonprincipal_modIdeal_of_reduced ha _ hJN1 hJNlt
       (by exact_mod_cast hCs_poly) hCJ_poly hμ_norm hμ_mem hτ2_eq hτ2_mem
   refine two_prime_aligned_of_kill ha hk hp1 he1 hp2 he2 hcop ha_eq hsol ?_ ?_
@@ -489,14 +489,14 @@ theorem two_prime_ruleB_two_primes_impossible
     (hsol : ((a : ℤ) - 1) * (2 * b + 1) ^ 2 + (3 * a + 1)
         = 4 * (a : ℤ) ^ (2 * k + 1)) :
     False := by
-  have hA1 : 1 ≤ p1 ^ e1 := Nat.pos_pow_of_pos e1 hp1.pos
+  have hA1 : 1 ≤ p1 ^ e1 := pow_pos hp1.pos e1
   have hAa : p1 ^ e1 ∣ a := ⟨p2 ^ e2, ha_eq⟩
   have hnp1 : ¬ (modIdeal a ((p1 ^ e1) ^ (2 * s1))
-      (Nat.pos_pow_of_pos _ (by omega)) Cs1 (by exact_mod_cast hCs1_poly)).IsPrincipal :=
+      (pow_pos (by omega : 0 < p1 ^ e1) _) Cs1 (by exact_mod_cast hCs1_poly)).IsPrincipal :=
     nonprincipal_modIdeal_of_reduced ha _ hJN1_gt hJN1_lt
       (by exact_mod_cast hCs1_poly) hCJ1_poly hμ1_norm hμ1_mem hτ12_eq hτ12_mem
   have hnp2 : ¬ (modIdeal a ((p1 ^ e1) ^ (2 * s2))
-      (Nat.pos_pow_of_pos _ (by omega)) Cs2 (by exact_mod_cast hCs2_poly)).IsPrincipal :=
+      (pow_pos (by omega : 0 < p1 ^ e1) _) Cs2 (by exact_mod_cast hCs2_poly)).IsPrincipal :=
     nonprincipal_modIdeal_of_reduced ha _ hJN2_gt hJN2_lt
       (by exact_mod_cast hCs2_poly) hCJ2_poly hμ2_norm hμ2_mem hτ22_eq hτ22_mem
   refine two_prime_aligned_of_kill ha hk hp1 he1 hp2 he2 hcop ha_eq hsol ?_ ?_
