@@ -141,3 +141,22 @@ the tow_6 constant in h2_abc_reduction.lean?
   (y>=62, t>=6, ell=0) remains the wall; next productive moves are
   banking trackB_closed + abc_reduction green, or pivot R1.H3.
 Credit: Gemini (Google) Neon High — theorem guidance.
+
+## Five-zone carve (2026-12-17, h2_zone_carve.lean queue item 13)
+Desk letters y=small base, x=large base, x^2+x+1=R_{2t}(y).
+- Zone 1: 2<=y<=60, t>=2 — Track B h2_trackB_closed (queue 3, not green).
+- Zone 2: t in {2,3,4,5} — t=2 GREEN; t=3 c3 sieve GREEN module 1;
+  t=4,5 Chabauty files queued, Selmer/Coleman labelled hypotheses.
+- Zone 3: y odd / y=1 mod 3 / y-1 square / y prime power —
+  h2_free_aligned GREEN Check5.
+- Zone 4: tow_6(5*10^15) < 4y^{2t} — h2_abc_reduction (queue 11),
+  conditional on labelled Theorem A; Witt audit queue 12.
+- Zone 5 WALL (open, carved out): 62<=y, y even, 6<=t,
+  4y^{2t}<=tow_6(5*10^15), outside Zone 3. Expected ell=0, t=m>=5,
+  |Psi.y|>=2 (unverified reduction, not in definition).
+h2_zone_carve.lean: zone_partition + zone5 disjointness +
+solution_mem_zone5 reduction, ZoneKills labelled fields, Zone5Wall
+labelled open Prop (not assumed). Unchecked; appended queue item 13,
+existing order unchanged. h2_ct_algebra theorems 2-3 corrected to
+true identities before its queue item 7 check.
+Credit: Gemini (Google) Neon High — theorem guidance.
