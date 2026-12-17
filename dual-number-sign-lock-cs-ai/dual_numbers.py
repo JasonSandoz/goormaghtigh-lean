@@ -257,8 +257,10 @@ class DualQuaternion:
         )
 
     def conjugate(self) -> "DualQuaternion":
+        # Dual conjugate q* = qr* - eps*qd*, the one for which
+        # p' = q * p * q* applies the rigid transform to a point p.
         return DualQuaternion(self.real.conjugate(),
-                              self.dual.conjugate())
+                              self.dual.conjugate().scale(-1.0))
 
     def transform_point(self, point):
         """Apply the rigid transform to a 3D point."""
