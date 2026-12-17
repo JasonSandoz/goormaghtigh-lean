@@ -176,7 +176,9 @@ theorem not_sol_of_pow_add_one_mod_three {a b t : ℕ}
   have hgt : 1 < a ^ t + 1 := by
     have : 0 < a ^ t := by
       rcases Nat.eq_zero_or_pos a with rfl | hpos
-      · simp at hmod
+      · rcases t with _ | t
+        · norm_num
+        · simp at hmod
       · exact pow_pos hpos t
     omega
   obtain ⟨p, hp, hpdvd, hp3⟩ := exists_prime_mod_three_eq_two _ hgt hmod
@@ -292,7 +294,7 @@ theorem norm_gammaElt_h2 {a b t : ℕ}
 
 /-- Aligned collapse core: `a^(2t) ∣ phi C γ` with `N(γ) = (a-1)·a^(2t)`
 forces an element of norm `a - 1`, hence `a - 1` is a square. -/
-theorem aligned_sq_of_dvd_phi {a t : ℕ} (ha : 3 ≤ a) {γ : QuadElt} {C : ℤ}
+theorem aligned_sq_of_dvd_phi {a t : ℕ} (ha : 3 ≤ a) (ht : 1 ≤ t) {γ : QuadElt} {C : ℤ}
     (hN : QuadElt.norm (rOf a) (sOf a) γ = ((a : ℤ) - 1) * (a : ℤ) ^ (2 * t))
     (hpoly : (a : ℤ) ^ (2 * t) ∣ polyA a C)
     (hcongr : (a : ℤ) ∣ C - root0 a)
@@ -364,7 +366,7 @@ theorem aligned_impossible_pos {a b t : ℕ} (ha : 3 ≤ a) (ht : 2 ≤ t)
     (hpoly : (a : ℤ) ^ (2 * t) ∣ polyA a C)
     (hcongr : (a : ℤ) ∣ C - root0 a)
     (hphi : (a : ℤ) ^ (2 * t) ∣ phi C (gammaElt a b)) : False := by
-  obtain ⟨c, hc⟩ := aligned_sq_of_dvd_phi ha (norm_gammaElt_h2 hsol)
+  obtain ⟨c, hc⟩ := aligned_sq_of_dvd_phi ha (by omega) (norm_gammaElt_h2 hsol)
     hpoly hcongr hphi
   exact not_square_a_sub_one (by omega) ht hc hsol
 
@@ -383,7 +385,7 @@ theorem aligned_impossible_neg {a b t : ℕ} (ha : 3 ≤ a) (ht : 2 ≤ t)
       ∣ phi C (QuadElt.conj (rOf a) (gammaElt a b)) := by
     rw [phi_conj]
     exact hphi
-  obtain ⟨c, hc⟩ := aligned_sq_of_dvd_phi ha hN hpoly hcongr hphi'
+  obtain ⟨c, hc⟩ := aligned_sq_of_dvd_phi ha (by omega) hN hpoly hcongr hphi'
   exact not_square_a_sub_one (by omega) ht hc hsol
 
 /-- Prime dichotomy for H2, adapted from `gamma_split_at_prime`:
