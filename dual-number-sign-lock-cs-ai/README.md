@@ -479,12 +479,13 @@ by cost and by whether a better tool already exists.
   and abstract interpretation all predate this work. The sign lock is
   an apparently novel combination/application in the H2 context, not
   a new fundamental theorem or CS algorithm (§4–§5 stand).
-- **Exactness, not speed, in this implementation.** Pure-Python dual
-  objects cost ~10–15x a float evaluation and 10²–10³x NumPy analytic
-  baselines in ML demos. No JAX/PyTorch/TensorFlow is installed on
-  this machine, so **no compiled-AD comparison is claimed**; a JIT
-  forward-mode implementation would narrow or invert several
-  wall-time losses, and these benchmarks cannot say by how much.
+- **Exactness, not speed, in the Python implementation.** Pure-Python
+  dual objects cost ~10–15x a float evaluation and 10²–10³x NumPy
+  analytic baselines in ML demos. No JAX/PyTorch/TensorFlow is
+  installed on this machine, so no library compiled-AD comparison is
+  claimed; §10 adds a hand-written compiled-C comparison, which
+  narrows/inverts the JVP wall-time losses but not the many-parameter
+  gradient anti-win.
 - **Timing is ratio-grade only.** The VM is CPU-throttled and shared;
   batches report median CPU time where wall time proved unstable.
   Errors, iteration counts, node counts, and prune fractions are
@@ -528,3 +529,37 @@ checkable condition — and they do not buy general speed: reverse-mode
 AD, analytic derivatives, and batched BLAS win their corners by
 orders of magnitude, and the quotient only pays when its check is
 genuinely cheaper than the work it removes.
+
+## 10. Compiled benchmark (C)
+
+Gap this fills: the 50-demo suite above is pure Python, where dual
+objects cost ~10–15x a float evaluation, so it could only claim
+exactness, not speed. This is the compiled comparison, in C
+(`gcc -O2 -march=native`, source `compiled/benchmark.c`), median of
+15 reps, run twice with matching results (`compiled/run1.log`,
+`compiled/run2.log`).
+
+| Case | Compiled dual | Baseline | Time ratio | Accuracy |
+|---|---|---|---|---|
+| Scalar derivative | 64 ns | central FD 97 ns | **0.66x (1.5x faster)** | dual err 2.2e-16 vs FD 1.1e-10 |
+| Lorenz RK4 sensitivity, 2000 steps | 152 µs | central FD 271 µs | **0.56x (1.8x faster)** | FD rel err vs dual 4.0e-8 |
+| MLP 64-64-64 JVP | 13.0 µs | central FD 19.5 µs | **0.67x (1.5x faster)** | FD max err vs dual 2.9e-9 |
+| Rosenbrock n=128 full gradient | 40.1 µs | analytic/reverse 0.24 µs | **170x slower** | max grad diff 7.1e-15 |
+
+Reading: once Python object overhead is gone, a dual JVP is not just
+exact, it is ~1.5–1.8x faster than the central-difference way of
+getting the same directional derivative — because FD pays two full
+evaluations and dual pays roughly one evaluation plus its tangent.
+The anti-win survives compilation untouched: a full many-parameter
+gradient by seeded duals is O(n) passes and loses to reverse mode by
+~170x at n=128, exactly as pass-count theory says.
+
+Honest limits: hand-written tangent code in C (what a JIT forward-mode
+AD would generate, not a library benchmark); no JAX/PyTorch installed
+to compare against; throttled VM, so ratios are the portable part,
+absolute times are not; FD step h=1e-6 fixed, near its optimum here.
+
+**Updated verdict.** Compiled, dual numbers buy exactness *and* speed
+for sensitivity/JVP work (1.5–1.8x over central FD, roundoff-level
+error); they still do not buy many-parameter training speed, where
+reverse mode wins by ~170x at n=128.
