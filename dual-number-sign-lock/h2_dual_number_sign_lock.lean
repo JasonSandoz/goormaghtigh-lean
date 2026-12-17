@@ -1,4 +1,9 @@
-import Mathlib
+import Mathlib.Data.ZMod.Basic
+import Mathlib.Data.Real.Sqrt
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 
 /-!
 # Goormaghtigh H2 (`n = 2t ≥ 4`) — Zone 5 Theorems T1-4 and T1-5:
