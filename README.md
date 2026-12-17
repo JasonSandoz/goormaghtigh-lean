@@ -1197,6 +1197,237 @@ $y=542$, $y=596$ rows still flagged in §18.2); principal-class
 $t\ge z^2$ kills (in `h2_real_quad_theory1.lean`, unchecked).
 Zone 5 / R1.H2 remains open.
 
+### 18.5 The dual-number theory in detail
+
+**Idea.** Theory 1 (§16) puts a hypothetical solution on a Pell
+orbit in the real quadratic ring $\mathbb Z[\sqrt{y-1}]$. The
+orbit is infinite and its regulator is usually large, so
+directly solving for the orbit index $k$ and exponent $t$ is
+hard. The dual-number trick avoids solving either: reduce the
+whole orbit modulo $y-1$. There the radical becomes nilpotent,
+the orbit collapses to a one-parameter sign, and matching the
+solution value $2y^t$ becomes a finite simultaneous sign
+condition at the prime divisors of $y-1$ — independent of $t$.
+
+#### Step 1: the Pell orbit
+
+A solution of $x^2+x+1=R_{2t}(y)$ gives (Theory 1)
+
+```math
+(2y^t)^2-(y-1)(2x+1)^2=3y+1,
+```
+
+i.e. an element $2y^t+(2x+1)\sqrt{y-1}$ of norm $3y+1$ in
+$\mathbb Z[\sqrt{y-1}]$. Elements of a fixed norm fall into
+finitely many Pell classes; in each class every element is a
+fixed representative times a power of the norm-$+1$ unit
+$\varepsilon_+=T+W\sqrt{y-1}$ ($T>0$):
+
+```math
+U_k+V_k\sqrt{y-1}=\alpha_0\varepsilon_+^k,\qquad
+\alpha_0=u_0+v_0\sqrt{y-1},\quad
+u_0^2-(y-1)v_0^2=3y+1,
+```
+
+and a solution is exactly an index $k$ with $U_k=2y^t$ (and
+$V_k=2x+1$ odd). Existence of this decomposition and of the
+class representatives is an input here, not formalised in the
+unchecked Lean file (§18.4).
+
+#### Step 2: positivity lock — $\alpha_0$ cannot be negated
+
+From $u_0^2=(y-1)v_0^2+3y+1>(y-1)v_0^2$ we get
+$|u_0|>|v_0|\sqrt{y-1}$, so the two real embeddings
+$u_0\pm v_0\sqrt{y-1}$ cannot straddle $0$: both have the sign
+of $u_0$. Since $N(\varepsilon_+)=+1$ and $T>0$, both
+$\varepsilon_+$ and $\bar\varepsilon_+$ are positive, hence
+multiplying by $\varepsilon_+^k$ never changes either sign,
+for any $k\in\mathbb Z$:
+
+```math
+\operatorname{sgn}(U_k)=\operatorname{sgn}(u_0)
+\qquad\text{for every }k.
+```
+
+A solution has $U_k=2y^t>0$, so $u_0>0$ in every class that can
+occur. This removes the trivial sign ambiguity
+$\alpha_0\leftrightarrow-\alpha_0$ before any congruence is
+taken — without it, every sign condition below would have a
+spurious negated solution.
+
+#### Step 3: dual-number collapse modulo $y-1$
+
+Reduce coefficients modulo $y-1$. The defining relation
+$(\sqrt{y-1})^2=y-1$ becomes $\delta^2=0$:
+
+```math
+\mathbb Z[\sqrt{y-1}]/(y-1)\;\cong\;
+\bigl(\mathbb Z/(y-1)\mathbb Z\bigr)[\delta]/(\delta^2),
+\qquad \delta^2=0,
+```
+
+the ring of dual numbers over $\mathbb Z/(y-1)$. In it,
+$\alpha_0\equiv u_0+v_0\delta$ and
+$\varepsilon_+\equiv T+W\delta$, and because $\delta^2=0$ the
+binomial expansion of a power truncates after the linear term:
+
+```math
+\varepsilon_+^k\equiv T^k+kT^{k-1}W\delta\pmod{y-1},
+```
+
+so the first component of the whole orbit is simply
+
+```math
+U_k\equiv u_0T^k\pmod{y-1}\qquad\text{for every }k.
+```
+
+All the complicated Pell recurrence has disappeared from the
+first component: only $u_0$ and the single number $T$ survive.
+Matching a solution, $U_k=2y^t\equiv2\pmod{y-1}$ (since
+$y\equiv1$), gives the master congruence, valid for every
+$t\ge1$ at once:
+
+```math
+u_0T^k\equiv2\pmod{y-1}.
+```
+
+This $t$-independence is the point: one congruence tests all
+exponents simultaneously, where circle sieves mod $y$ or
+$2y^2$ must track $t$ through a period.
+
+#### Step 4: simultaneous sign system at $q\mid y-1$
+
+The norm equations reduce mod $y-1$ to
+$u_0^2\equiv3y+1\equiv4$ and $T^2\equiv1$ (from
+$T^2-(y-1)W^2=1$). At each odd prime $q\mid y-1$ this forces
+pure signs:
+
+```math
+u_0\equiv2\sigma_q\pmod q,\qquad
+T\equiv\tau_q\pmod q,\qquad
+\sigma_q,\tau_q\in\{+1,-1\},
+```
+
+and the master congruence becomes, after cancelling $2$
+($q$ odd),
+
+```math
+\sigma_q\,\tau_q^{\,k}=1
+\qquad\text{for every odd prime }q\mid y-1,
+```
+
+equivalently $(u_0,T^k)\equiv(2,1)$ or $(-2,-1)\pmod q$ —
+exactly `sign_lock_zmod` in the Lean file. Now read off the
+consequences by parity of $k$:
+
+- **$k$ even:** $\tau_q^k=1$, so $\sigma_q=+1$ is required at
+  *every* $q\mid y-1$. One prime with $\sigma_q=-1$ kills all
+  even $k$ in that class.
+- **$k$ odd:** $\sigma_q\tau_q=1$ is required at every $q$,
+  i.e. $\sigma_q=\tau_q$ everywhere. One prime with
+  $\sigma_q\ne\tau_q$ kills all odd $k$ in that class.
+- **Class killed outright:** if the signs
+  $(\sigma_q,\tau_q)$ over $q\mid y-1$ are mixed so that
+  neither parity works — some $q$ with $\sigma_q=-1$ and
+  (the same or another) $q'$ with $\sigma_{q'}\ne\tau_{q'}$ —
+  no $k$ at all can give a solution in that class, for any
+  $t\ge1$.
+- **Parity locked:** if exactly one parity survives, $k$ is
+  forced even or forced odd in that class, a condition that
+  can then collide with parity forced by other theories
+  (Theory 1 mod $y$/$2y^2$, Theory 2 CM descent §17/§19).
+
+Because the condition must hold at all $q\mid y-1$
+*simultaneously* with the same $k$, bases where $y-1$ has
+several prime factors with conflicting signs die immediately.
+Claimed audit (§18.1, UNVERIFIED): of the $24$ Theory-1
+solvable bases in $[62,600]$, $9$ die outright this way and
+$11$ more get $k$-parity locked.
+
+*Example $y=92$.* $y-1=91=7\cdot13$ with claimed
+$\tau_7=-1$, $\tau_{13}=+1$ and sign patterns on both classes
+such that neither even nor odd $k$ gives $U_k\equiv+2\pmod{91}$
+— the sign lock alone kills $y=92$ for all $t\ge1$.
+
+*Example $y=576$.* The sign lock forces $k$ odd on both
+classes, while Theory 1 (mod $576$) and Theory 2 (CM parity,
+§19.2) force $k$ even: odd $\cap$ even $=\emptyset$, so
+$y=576$ dies by parity collision between theories, not by any
+one theory alone. This is the general pattern to look for:
+each theory locks a parity, and contradictory locks kill the
+base.
+
+The remaining claimed kills $y=542$ ($q=7$ auxiliary prime)
+and $y=596$ ($q=61$) combine the sign lock with the
+auxiliary-prime circle sieve $U_k\bmod q\in2\langle y\rangle
+\subseteq\mathbb F_q^\times$; their source rows are truncated
+(§18.2) and must be completed and verified before use.
+
+#### Step 5: T1-5 — square bases, congruence becomes equality
+
+For an even square base $y=z^2$ ($z\ge4$ even) everything is
+explicit: $\varepsilon_+=z+\sqrt{z^2-1}$, so $T=z$ and the
+master congruence mod $y-1=z^2-1$ is $U_k\equiv u_0z^k$ with
+$z^2\equiv1$, while $2y^t\equiv2$. Hence
+
+```math
+k\text{ even}\Rightarrow u_0\equiv2\pmod{z^2-1},\qquad
+k\text{ odd}\Rightarrow zu_0\equiv2,\ \text{i.e. }
+u_0\equiv2z\pmod{z^2-1}
+```
+
+(using $z^{-1}\equiv z$). Normally a congruence this weak
+would leave infinitely many $u_0$. The extra ingredient is
+Nagell's fundamental-domain bound: multiplying a positive
+representative by $(z,-\operatorname{sgn}v_0)$ strictly
+decreases $u_0$ while keeping it positive whenever
+$2u_0^2>(3z^2+1)(z+1)$, so the minimal positive representative
+of each class satisfies
+
+```math
+u_0^2\le\frac{(3z^2+1)(z+1)}{2}<(z^2-1)^2
+\qquad(z\ge4;\ 122.5<225\text{ at }z=4),
+```
+
+i.e. $0<u_0<z^2-1$. A number in $(0,z^2-1)$ congruent to $2$
+or $2z$ mod $z^2-1$ *equals* $2$ or $2z$ — the congruence
+collapses to exact equality. Then the norm equation decides:
+
+```math
+u_0=2:\quad 4-(z^2-1)v_0^2=3z^2+1\Rightarrow v_0^2=-3
+\ \text{impossible};\qquad
+u_0=2z:\quad 4z^2-(z^2-1)v_0^2=3z^2+1\Rightarrow v_0=\pm1,
+```
+
+and $(u_0,v_0)=(2z,\pm1)$ is precisely the principal class.
+So every non-principal Pell class on every even square base
+$y=z^2$, $z\ge4$, is dead for all $t$; combined with the
+principal-class kills (§16, unchecked Lean) any solution
+forces $t\ge z^2=y$. The mechanism to generalise is clear:
+whenever $T$ is explicit and a fundamental-domain bound gives
+$u_0<y-1$, the dual-number congruence becomes an exact
+Diophantine equation. Richaud–Degert bases
+$y-1=m^2+r$, $r\mid4m$, are the proposed next family
+($T$ polynomial in $m$, Nagell bound $O(y^{3/4})<y-1$).
+
+#### Scope and honest limits
+
+- The sign lock is a *necessary* condition: it kills classes
+  and locks parities, but a class passing it is not shown to
+  contain a solution, and generic bases with $y-1$ prime (one
+  sign condition, usually satisfiable) are barely constrained.
+- It does not touch the large-regulator ceiling: surviving
+  classes still allow the $k=0$ window $t\lesssim\sqrt y/2$
+  (§19.2), so alone it cannot close Zone 5 for all $y$.
+- Formalised so far (UNCHECKED, §18.4): positivity lock,
+  dual-number collapse $U_k\equiv u_0T^k$, norm congruences,
+  sign system, Nagell numeric bound and the $u_0=2/2z$
+  collapse given a minimal representative. Not formalised:
+  Pell-class decomposition, Nagell minimal-representative
+  existence, the $[62,600]$ computation. Zone 5 / R1.H2
+  remains open.
+
+
 ## 19. Theory 2 scorecard and H2 progress estimate (85–90%)
 
 **Status labels: UNVERIFIED / CONDITIONAL where stated.
