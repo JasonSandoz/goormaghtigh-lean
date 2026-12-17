@@ -986,3 +986,76 @@ square and square-plus-one bases are excluded or pushed to $t\ge y$.
 UNCHECKED — queued for Check 1 (`lake env lean h2_real_quad_theory1.lean`,
 then grep the log for `error`/`sorryAx`/axioms independently). Next
 planned theory: Theory 2, Eisenstein UFD in $\mathbb{Z}[\omega]$.
+
+## 17. Zone 5 Theory 2: Eisenstein UFD and CM biquadratic triple-norm identity (UNCHECKED)
+
+`h2_cm_biquad_theory2.lean` (303 lines, self-contained, Mathlib only)
+banks Theory 2 for Zone 5. **Status: UNCHECKED** — committed before
+Check 1, nothing claimed LEAN-GREEN; the file states zero `sorry`,
+zero `nlinarith`, standard axioms only, to be verified by
+`lake env lean h2_cm_biquad_theory2.lean` plus independent grep of
+the log for `error`/`sorryAx`/axioms. Credit: Gemini (Google) Neon
+High — theorem guidance.
+
+### 17.1 Even-base coprimality bridge
+
+For even $y\ge2$, $t\ge1$ (desk letters, $x^2+x+1=R_{2t}(y)$):
+
+```math
+R_{2t}(y)=R_t(y)\,(y^t+1),\qquad \gcd(y^t+1,\,R_t(y))=1
+```
+
+(`repunit_even_split`, `repunit_coprime_add_one`). Any common divisor
+divides $2$, and $y$ even excludes $2$. This splits the even-length
+repunit into two coprime factors, the entry point for Eisenstein
+factorisation in $\mathbb{Z}[\omega]$, $\omega^2+\omega+1=0$.
+
+### 17.2 Concrete Eisenstein arithmetic
+
+`eisenMul`, `eisenConj`, `eisenNorm` model $\mathbb{Z}[\omega]$ as
+pairs $(u,v)\leftrightarrow u+v\omega$ with
+$N(u+v\omega)=u^2-uv+v^2$; `eisenMul_conj` and `eisenNorm_mul` give
+exact norm multiplicativity.
+
+### 17.3 CM biquadratic triple norm and square identity
+
+In $L=\mathbb{Q}(\omega,\sqrt{y-1})$, with $s^2=y-1$,
+$\Xi=\alpha-s\bar\gamma$ and the five Eisenstein factorisation
+equations $\alpha\bar\alpha=Y_t+1$,
+$(y-1)\gamma\bar\gamma=Y_t-1$, $\alpha\gamma=x-\omega$,
+$\bar\alpha\bar\gamma=x+1+\omega$ (where $Y_t=y^t$), all three
+subfield norms collapse over any commutative ring $R$
+(`cm_norm_real`, `cm_norm_imag`, `cm_norm_eisen`, `cm_Z_norm`):
+
+```math
+N_{K^+}(\Xi)=2y^t-(2x+1)s,\quad
+N_{K^-}(\Xi)=2-(2\omega+1)s,\quad
+Z=\alpha^2-(y-1)\bar\gamma^2,\ \ Z\bar Z=3y+1
+```
+
+where $K^+=\mathbb{Q}(\sqrt{y-1})$,
+$K^-=\mathbb{Q}(\sqrt{-3(y-1)})$, $K_0=\mathbb{Q}(\omega)$. The
+imaginary norm is constant in $x$ and $t$, and
+$N_{\mathbb{Q}}(2-\sqrt{-3(y-1)})=3y+1$. Multiplying gives the exact
+biquadratic square identity (`cm_biquad_square_identity`):
+
+```math
+(3y+1)\,\Xi^2=\bigl(2y^t-(2x+1)s\bigr)\bigl(2-(2\omega+1)s\bigr)Z
+```
+
+### 17.4 Split-prime CM 2-descent obstruction
+
+`cm_unit_isSquare` and `cm_split_prime_mod_isSquare`: for every odd
+prime $p\nmid(3y+1)$ splitting completely in $L$
+($r_3^2=-3$, $r_D^2=y-1$ in $\mathbb{F}_p$), all four embeddings
+$(\pm r_3,\pm r_D)$ of
+
+```math
+\frac{\bigl(2y^t-(2x+1)s\bigr)\bigl(2-r_3s\bigr)Z}{3y+1}\in\mathbb{F}_p
+```
+
+must be quadratic residues (`IsSquare`). This is the local
+2-descent condition intended to sieve Zone 5 bases: a single split
+prime where any embedding is a non-residue kills that base.
+Zone 5 / R1.H2 remains open; this banks the algebraic engine,
+unchecked.
