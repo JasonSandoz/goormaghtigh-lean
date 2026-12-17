@@ -22,4 +22,4 @@ Patch/restart each, commit h2 before+after green detailed+README.
 20. ct_phi2_formal_group
 21. h2_dual_number_sign_lock (T1-4/T1-5, UNCHECKED)
 22. h2_theory1_sign_and_sqbase (PDF final File 2, T1-5 patched 2026-12-17 modular-inverse proof, no sorry in code, UNCHECKED; h2_zone5_cuts_pdf_draft dropped, stronger h2_zone5_cuts.lean kept)
-24. h2_small_unit_and_squares (PDF Bank_them_1_mkdg, UNCHECKED, 1400 lines; imports h2_real_quad_theory1 which is not a repo module and itself unchecked — needs concatenation/module setup + narrow imports; one real nlinarith use despite zero-nlinarith claim; no sorry in code)
+23. h2_small_unit_and_squares (PDF Bank_them_1_mkdg, UNCHECKED, 1400 lines; imports h2_real_quad_theory1 which is not a repo module and itself unchecked — needs concatenation/module setup + narrow imports; one real nlinarith use despite zero-nlinarith claim; no sorry in code)
