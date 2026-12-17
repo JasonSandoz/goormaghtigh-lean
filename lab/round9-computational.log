@@ -1,0 +1,140 @@
+========================================================================
+ROUND 9 COMPUTATIONAL: odd-odd LTE ingredients + gap-two brute + timing
+========================================================================
+
+--- 1a. Pair invariant and congruence mod (t+1) ---
+t=1..200, k=0..25: invariant tU^2+1=(t+1)V^2: 5200 cases; U_k=(-1)^k, V_k=(-1)^k(2k+1) mod (t+1): 5200 cases
+s+1 identity (s=t*A_m^2): t=1..200, odd m=1..51: 5200 cases
+
+--- 1b. Quotient formula W_{(2j+1)m} = W_m * chebG(t*A_m^2, j) ---
+t=1..50 plus t=3827 (y=87), odd m=1..15, j=0..10 (ell=(2j+1)m<=315): 4488 cases
+
+--- 1c. chebG(-1,j), chebH closed form, Taylor congruence ---
+chebG(-1,j)=(-1)^j(2j+1), j=0..50: 51 cases
+chebH: round8-outside printed form 3h_j=(-1)^(j+1)(2j+1)j(j+1) FAILS for 50/51 values j=0..50 (all j>=1); examples (j,h_j,3h_j,printed RHS): [(1, 4, 12, 6), (2, -20, -60, -30), (3, 56, 168, 84), (4, -120, -360, -180)]
+chebH corrected form 3h_j=2*(-1)^(j+1)(2j+1)j(j+1): 51/51 hold. NOTE: factor 2 does not affect p|h_j for p>=5, p|2j+1 (p does not divide 3), so the Taylor step's conclusion is unchanged; the printed constant is wrong.
+Taylor: chebG(s,j) = g_j + h_j(s+1) mod (s+1)^2: s=-20..50,j=0..25 plus s=t*A_m^2 (t=1..50,odd m<=15,j<=10): 6246 cases
+
+--- 1d. Main valuations, generic t grid (p odd prime, p | t+1) ---
+  W_ell sign cong mod p: 7046
+  base_p>=5: 204
+  naive-FAIL p=3: 63
+  naive-tested p=101: 26
+  naive-tested p=103: 26
+  naive-tested p=107: 26
+  naive-tested p=109: 26
+  naive-tested p=11: 468
+  naive-tested p=113: 26
+  naive-tested p=127: 26
+  naive-tested p=13: 390
+  naive-tested p=131: 26
+  naive-tested p=137: 26
+  naive-tested p=139: 26
+  naive-tested p=149: 26
+  naive-tested p=151: 26
+  naive-tested p=157: 26
+  naive-tested p=163: 26
+  naive-tested p=167: 26
+  naive-tested p=17: 286
+  naive-tested p=173: 26
+  naive-tested p=179: 26
+  naive-tested p=181: 26
+  naive-tested p=19: 260
+  naive-tested p=191: 26
+  naive-tested p=193: 26
+  naive-tested p=197: 26
+  naive-tested p=199: 26
+  naive-tested p=23: 208
+  naive-tested p=29: 156
+  naive-tested p=3: 1742
+  naive-tested p=31: 156
+  naive-tested p=37: 130
+  naive-tested p=41: 104
+  naive-tested p=43: 104
+  naive-tested p=47: 104
+  naive-tested p=5: 1040
+  naive-tested p=53: 78
+  naive-tested p=59: 78
+  naive-tested p=61: 78
+  naive-tested p=67: 78
+  naive-tested p=7: 728
+  naive-tested p=71: 52
+  naive-tested p=73: 52
+  naive-tested p=79: 52
+  naive-tested p=83: 52
+  naive-tested p=89: 52
+  naive-tested p=97: 52
+  v3(W_ell)=0,3∤ell: 1139
+  v3(W_ell)=v3(W3)+v3(ell/3): 603
+  vp(W_ell)=vp(ell),p>=5: 5304
+  v3(W_3) distribution over t<=200 with 3|t+1: {1: 44, 2: 16, 3: 4, 4: 2, 6: 1}
+  naive-bound failure examples (t,p,ell,vp(W_ell),vp(ell)+1): [(20, 3, 3, 4, 2), (20, 3, 9, 5, 3), (20, 3, 15, 4, 2), (20, 3, 21, 4, 2), (20, 3, 27, 6, 4), (20, 3, 33, 4, 2)]
+
+--- 1e. Exact lemma v_p(W_{pm}) = v_p(W_p) + v_p(m), extended range ---
+t=1..200, p|t+1 odd prime, odd m, p*m<=501: 10047 cases; by p: {3: 5628, 5: 2000, 7: 1008, 11: 414, 13: 285, 17: 165, 19: 130, 23: 88, 29: 54, 31: 48, 37: 35, 41: 24, 43: 24, 47: 20, 53: 15, 59: 12, 61: 12, 67: 12, 71: 8, 73: 6, 79: 6, 83: 6, 89: 6, 97: 6, 101: 2, 103: 2, 107: 2, 109: 2, 113: 2, 127: 2, 131: 2, 137: 2, 139: 2, 149: 2, 151: 2, 157: 2, 163: 2, 167: 2, 173: 1, 179: 1, 181: 1, 191: 1, 193: 1, 197: 1, 199: 1}
+
+--- 1f. Quotient valuations Q_m = W_{pm}/W_m (design's key step) ---
+  p=3,3|m: v3(Q)=1: 603
+  p=3,3∤m: v3(Q)=v3(W3): 1139
+  p>=5: vp(Q)=1: 3179
+
+--- 1g. p=3 auxiliary claims ---
+  3|W_m (3|m): 603
+  Q_m=4(t+1)W_m^2-3: 1742
+  Q_m=W3*(1+4(t+1)z), bracket=1 mod 3: 1139
+  V_k=+-1 mod W3 (k!=1 mod 3): 1407
+  V_{k+3}=-V_k mod W3: 1876
+  W3 | W_m^2-1 (3∤m): 1139
+
+--- 1h. y-parametrized grid: y odd 3..401, 2t=(y-1)(y+2), p|y ---
+  base vp(Wp)=1: 255
+  exact v_p(W_pm): 10205
+  naive FAIL p=3: 63
+  v3 LTE: 603
+  v3=0: 1139
+  vp(W_ell)=vp(ell),p>=5: 6630
+  naive-failure examples (y,p,ell,vp(W_ell)): [(33, 3, 3, 3), (33, 3, 9, 4), (33, 3, 15, 3), (33, 3, 21, 3), (33, 3, 27, 5), (33, 3, 33, 3)]
+
+--- 1i. y=87 spotlight (naive bound failure) ---
+y=87, t=(86*89)/2=3827, t+1=3828=3828, W_3=4t+1=15309, factorisation check 15309=3^7*7: 15309, v3(W_3)=7
+naive v3(W_3)<=v3(3)+1=2: FALSE (7>2); naive v3(W_3)=v3(3)=1: FALSE
+  ell=3: v3(W_ell)=7, v3(W_3)+v3(ell/3)=7, v3(ell)=1
+  ell=9: v3(W_ell)=8, v3(W_3)+v3(ell/3)=8, v3(ell)=2
+  ell=15: v3(W_ell)=7, v3(W_3)+v3(ell/3)=7, v3(ell)=1
+  ell=21: v3(W_ell)=7, v3(W_3)+v3(ell/3)=7, v3(ell)=1
+  ell=27: v3(W_ell)=9, v3(W_3)+v3(ell/3)=9, v3(ell)=3
+  ell=45: v3(W_ell)=8, v3(W_3)+v3(ell/3)=8, v3(ell)=2
+  ell=51: v3(W_ell)=7, v3(W_3)+v3(ell/3)=7, v3(ell)=1
+y odd multiple of 3, y<=2001: max v3(W_3) values (v,y): [(7, 87), (6, 1545), (5, 1059), (5, 573), (4, 1869)]; smallest y with v3(W_3)>=2: 15; count v3>=2: 111/334
+
+--- 1j. Necessity probe: p NOT dividing t+1 (claim should fail) ---
+t=1..50, odd prime p<=47, p∤t+1, odd ell<=51: vp(W_ell)!=vp(ell) in 2025/16796 cases; first (t,p,ell,vp(W),vp(ell))=(1, 3, 3, 0, 1)
+(Hypothesis p|t+1 is load-bearing, as expected; not a counterexample to the stated lemma.)
+
+--- 2. Gap-two brute force: bases (2t+1, 2t+3), lengths 3..15 ---
+t=1..500 (bases 3..1001 vs 5..1003), lengths 3..15 both sides: 84500 cross-base comparisons, collisions: []
+parity: R_n(odd base) mod 2 = n mod 2 checked for all 13000 values, violations: 0
+Hence equality would force equal length parity; odd-vs-even length pairs are excluded by parity alone (in this range, and by the same term-count argument in general -- computation here is only a check).
+odd-odd subgrid widened: t=1..2000, odd lengths 3..15: collisions: []
+
+--- 3. Merged-package checker-time estimate (from logs/mtimes) ---
+  fencepost  lines=  379  log-mtime minus lean-mtime=  24.8s  decide+kernel occurrences=0  log 'error'=0  log 'sorry'=0
+  runge2     lines= 1025  log-mtime minus lean-mtime=  41.1s  decide+kernel occurrences=5  log 'error'=0  log 'sorry'=0
+  abc2       lines= 1012  log-mtime minus lean-mtime=  43.0s  decide+kernel occurrences=0  log 'error'=0  log 'sorry'=0
+  gap2       lines=  235  log-mtime minus lean-mtime=  18.8s  decide+kernel occurrences=0  log 'error'=0  log 'sorry'=0
+  jacobi257  lines=  178  log-mtime minus lean-mtime=  11.9s  decide+kernel occurrences=0  log 'error'=0  log 'sorry'=0
+  jacobi205  lines=  175  log-mtime minus lean-mtime=  11.8s  decide+kernel occurrences=0  log 'error'=0  log 'sorry'=0
+  chunk1     lines=  174  log-mtime minus lean-mtime=  51.2s  decide+kernel occurrences=0  log 'error'=0  log 'sorry'=0
+  pell1      lines=  174  log-mtime minus lean-mtime=  22.7s  decide+kernel occurrences=0  log 'error'=0  log 'sorry'=0
+  TOTAL lines=3352 (merged: 1 import instead of 8, ~3345 lines); sum of mtime deltas=225.3s
+  Recorded whole-file times: runge2 41.5s (research-record), bench13 19.2s = 6.8s import baseline (Mathlib.Tactic) + ~12s kernel for Icc 3 512 in repunit form; runge2's discrOdd Icc 3 2048 decide recorded as 'cheap' (formulation matters, do not extrapolate bench13).
+  merged estimate if one import costs 5.0s: sum - 7 imports = 190s (3.2 min)
+  merged estimate if one import costs 6.8s: sum - 7 imports = 178s (3.0 min)
+  merged estimate if one import costs 10.0s: sum - 7 imports = 155s (2.6 min)
+  even with NO import saving and 3x slower checker hardware: 676s = 11.3 min < 30 min
+  Caveats: mtime delta >= true check time only if check started after last edit and log written at end (idle gaps inflate it; chunk1 51s is the suspect). No memory data in logs: 7GB cannot be verified from logs; peak should be ~max single file (runge2/abc2) + accumulated env of 3351 lines, Mathlib env dominates. Assumes prebuilt Mathlib oleans, same Lean pin, namespaces kept distinct (they are).
+
+========================================================================
+ALL SUPPOSED-TO-HOLD CLAIMS HELD on tested grids.
+Expected-false items confirmed false: naive p=3 bound; printed 3h_j formula (missing factor 2, conclusion unaffected).
+elapsed 3.1s

@@ -1,0 +1,222 @@
+==============================================================================
+ROUND 6 COMPUTATIONAL -- sanity/benchmarking only, NOT proof
+==============================================================================
+
+[2] RUNGE FINITE-CHECK RANGES (uniform threshold x <= 2^(2k-1))
+k=4 m=9 x in [2,128] count=127 squares=[] discr bits min=11 mean=47.67 max=59 sqrt bits max=30 sum_bits=6054 sum_bits^2=301334
+    discr(k,128) = 290499906672591361
+k=5 m=11 x in [2,512] count=511 squares=[] discr bits min=13 mean=78.36 max=93 sqrt bits max=47 sum_bits=40041 sum_bits^2=3232635
+    discr(k,512) = 4961450490130056365936216065
+k=6 m=13 x in [3,2048] count=2046 squares=[] discr bits min=22 mean=117.34 max=135 sqrt bits max=68 sum_bits=240072 sum_bits^2=28747216
+    discr(k,2048) = 21788710501739739268720779943965179781121
+check x=2 k=4 m=9: discr=2041 square=False root=45
+check x=2 k=5 m=11: discr=8185 square=False root=90
+check x=2 k=6 m=13: discr=32761 square=True root=181
+
+Kernel-cost scaling from bench13 datum (510 values, ~12 s kernel,
+whole file 19.2 s vs 6.8 s import baseline, per coordinator record):
+bench k=6 x=3..512: count=510 bits mean=93.68 max=111 sum_bits=47776 sum_bits^2=4606218
+new   k=6 x=3..2048: count=2046 bits mean=117.34 max=135 sum_bits=240072 sum_bits^2=28747216
+count ratio            = 4.0118
+max-bits ratio         = 1.2162 (135 vs 111; discr ~4*x^12, so ~2^134 at x=2048,
+                         not 2^132 -- 2^132 is x^12 itself; bit_length 135)
+sum-bits ratio         = 5.0249
+sum-bits^2 ratio       = 6.2410
+  model count only (overhead-dominated)        ratio=4.012  est kernel = 48.1 s
+  model count x max-bits (linear in bits)      ratio=4.879  est kernel = 58.6 s
+  model sum-bits                               ratio=5.025  est kernel = 60.3 s
+  model sum-bits^2 (quadratic bignum)          ratio=6.241  est kernel = 74.9 s
+  model count x max-bits^2                     ratio=5.934  est kernel = 71.2 s
+  even 10x the largest model above is < 12 min, under a 30-min limit;
+  formulation change (not arithmetic) is the residual risk.
+  k=4 [2,128] (127 values, 9 terms): count-scaled est 3.0 s, term-adjusted 2.1 s
+  k=5 [2,512] (511 values, 11 terms): count-scaled est 12.0 s, term-adjusted 10.2 s
+  all three checks together: roughly 60-90 s kernel by these models.
+  NOTE discrOdd is a Finset.sum and the predicate mentions it twice
+  (sqrt(discr)^2 != discr); bench13 had the same shape, so scaling
+  already includes that. Keep maxRecDepth headroom (bench used 10000;
+  list length 2046 vs 510).
+
+Python isqrt-loop timing proxy (median of reps; Horner+isqrt+square):
+k=4 [2,128] reps=200 squares=0 median sweep=0.096 ms  per-x=0.76 us (min 0.095 ms, max 0.161 ms)
+k=5 [2,512] reps=50 squares=0 median sweep=0.643 ms  per-x=1.26 us (min 0.629 ms, max 0.974 ms)
+k=6 [3,2048] reps=20 squares=0 median sweep=3.535 ms  per-x=1.73 us (min 3.243 ms, max 3.999 ms)
+bench k=6 [3,512] Python median sweep=0.757 ms per-x=1.48 us
+Python is ~4 orders of magnitude faster per x than the 12 s/510 kernel
+datum (~23.5 ms/x kernel), i.e. kernel cost is unfolding overhead,
+not bignum arithmetic at these sizes.
+
+Modular prefilter survivor counts (discr mod p is a QR incl. 0):
+k=4 [2,128] n=127 old 3,5,7,11,13: cumulative survivors mod3:127 mod5:102 mod7:87 mod11:55 mod13:37  final 37/127 = 29.13% survive, 70.87% eliminated
+k=4 [2,128] n=127 new 17,19,23,29,31: cumulative survivors mod17:89 mod19:67 mod23:38 mod29:20 mod31:7  final 7/127 = 5.51% survive, 94.49% eliminated
+    individual survivors: p=17:89 p=19:94 p=23:73 p=29:70 p=31:60
+k=5 [2,512] n=511 old 3,5,7,11,13: cumulative survivors mod3:341 mod5:341 mod7:146 mod11:133 mod13:71  final 71/511 = 13.89% survive, 86.11% eliminated
+k=5 [2,512] n=511 new 17,19,23,29,31: cumulative survivors mod17:361 mod19:127 mod23:33 mod29:16 mod31:10  final 10/511 = 1.96% survive, 98.04% eliminated
+    individual survivors: p=17:361 p=19:188 p=23:133 p=29:282 p=31:347
+k=6 [3,2048] n=2046 old 3,5,7,11,13: cumulative survivors mod3:2046 mod5:2046 mod7:2046 mod11:2046 mod13:2046  final 2046/2046 = 100.00% survive, 0.00% eliminated
+k=6 [3,2048] n=2046 new 17,19,23,29,31: cumulative survivors mod17:1444 mod19:989 mod23:597 mod29:325 mod31:219  final 219/2046 = 10.70% survive, 89.30% eliminated
+    individual survivors: p=17:1444 p=19:1400 p=23:1245 p=29:1129 p=31:1386
+
+Best single-prime prefilters (primes <= 500), survivor count:
+k=4: best 8 (survivors, p) = [(50, 71), (51, 53), (54, 419), (55, 67), (55, 131), (55, 463), (56, 127), (56, 137)]  out of 127
+k=5: best 8 (survivors, p) = [(133, 23), (188, 19), (217, 97), (219, 7), (222, 157), (228, 379), (231, 53), (235, 89)]  out of 511
+k=6: best 8 (survivors, p) = [(884, 53), (935, 239), (966, 449), (971, 467), (973, 263), (975, 349), (976, 379), (977, 149)]  out of 2046
+
+Greedy prime set for k=6 [3,2048] (primes <= 200, sequential):
+  add p=53: survivors=884/2046 (43.21%)
+  add p=137: survivors=420/2046 (20.53%)
+  add p=151: survivors=198/2046 (9.68%)
+  add p=139: survivors=92/2046 (4.50%)
+  add p=197: survivors=38/2046 (1.86%)
+  add p=167: survivors=15/2046 (0.73%)
+  greedy set order: [53, 137, 151, 139, 197, 167]
+
+Python mod-first prefilter timing proxy (17,19,23,29,31 sequential,
+survivors then get full isqrt; compare direct sweep above):
+k=4 [2,128] survivors=7 squares=0 median sweep=0.248 ms per-x=1.95 us
+k=5 [2,512] survivors=10 squares=0 median sweep=0.835 ms per-x=1.63 us
+k=6 [3,2048] survivors=219 squares=0 median sweep=5.094 ms per-x=2.49 us
+
+[3] ABC CONSTANTS UNDER AbcNat CONVENTION c^q <= K * rad^(q+1)
+Single existential K (NOT K^q).  Premises as in Rounds 3-5:
+Case 1 (n>=4,q=20): rad*y^(n-3) < c*x ; rad < x^2*y^3 ; x^n < 2*y^(n-1)
+Case 2 (n=3,m>=6,q=12): rad*u < 4*x^2*C ; rad < 3*x^3*u (sharp, g|4 route)
+                        u^2 > 3*x^(m-1) ; cheap variant rad < 6*x^3*u
+exponent identities verified n=4..199, m=6..199:
+  Case1 final exponent 20n^2-85n+22 = n(20n-85)+22; n=4 gives 2
+  Case2 final exponent 11(m-1)-54 = 11m-65; m=6 gives 1
+
+Case 1 chain, single K:
+  (c x)^20 > rad^20 y^(20n-60);  (c x)^20 <= K x^20 rad^21
+  => y^(20n-60) < K x^20 rad < K x^22 y^3   [rad < x^2 y^3]
+  => y^(20n-63) < K x^22
+  raise to n, x^n < 2 y^(n-1):
+  => y^(n(20n-63)) < K^n 2^22 y^(22n-22)
+  => y^(20n^2-85n+22) < 2^22 * K^n          [EXACT, single K]
+  n=4:   y^2 < 2^22 * K^4                   [K^q form was 2^22 K^80]
+  n>=5:  strip y^22>=1: y^(n(20n-85)) < 2^22 K^n
+         => y^(20n-85) < 22 K               [sharp integer constant;
+            architect's 32K is valid but crude; 21K is FALSE in general]
+         check: 22^n > 2^22 for n>=5; counterexample to 21K:
+         K=100, t=2101>21K, t^5 < 2^22 K^5 (exact ints).
+         K^q form was y^(20n-85) < 2^22 K^20 -- do not mix conventions.
+  numeric constants: 2^22 = 4194304
+
+Case 2 chain, single K, sharp rad < 3 x^3 u:
+  (rad u)^12 < (4 x^2 C)^12 <= 4^12 x^24 K rad^13
+  => u^12 < 4^12 K x^24 rad < 3*4^12 K x^27 u
+  => u^11 < 3*4^12*K*x^27
+  square, u^2 > 3 x^(m-1) => 3^11 x^(11m-11) < 9*4^24 K^2 x^54
+  => 3^11 x^(11m-65) < 9*4^24 K^2
+  => 3^9 * x^(11m-65) < 4^24 * K^2          [EXACT, single K]
+     K^q form was 3^9 x^(11m-65) < (4K)^24 = 4^24 K^24.
+     Architect's x^(11m-65) < 9*4^24 K^2 is valid but drops 3^11;
+     exact form above is stronger by factor 9*3^9 = 177147.
+  numeric constants: 4^12=16777216, 4^24=281474976710656, 3^9=19683
+  cheap variant rad < 6 x^3 u (skip g|4 / mod-4 split):
+  => u^11 < 6*4^12 K x^27 => 3^9 x^(11m-65) < 4^25 K^2
+     4^25=1125899906842624; only 4x worse than sharp, still K^2.
+
+Case1 random premise instances verified (tight K): 20000
+Case2 random premise instances verified (tight K): 20000
+
+q=20 implies q=12, SAME K:
+  Claim: K>=1, rad>=1, c>=1, c^20 <= K rad^21  =>  c^12 <= K rad^13.
+  Proof: suppose c^12 > K rad^13. Use lcm exponents 60=3*20=5*12:
+  (c^20)^3 <= K^3 rad^63 and (c^12)^5 > K^5 rad^65, both c^60,
+  => K^5 rad^65 < K^3 rad^63 => K^2 rad^2 < 1, contra K,rad>=1.
+  FLAG: K>=1 is essential. K=0 makes AbcNat 20 itself impossible
+  (apply to a+b=c triple, e.g. 1+1=2: 2^20 <= 0 false), so in Lean
+  extract K>=1 first; the bare inequality implication is false at K=0
+  (c=rad=1: 1<=0 false antecedent -- vacuous; but c^12<=K rad^13
+  conclusion form needs the K from a true AbcNat 20, which forces K>=1).
+  brute: K=1..29, rad=1..199, premise-satisfying c checked=827476, counterexamples=0
+  spot-checked AbcNat q => AbcNat q' (q'<q) same K on sample triples.
+
+[4] LE SPECIAL-CASE DATA (sanity only)
+Le/He notation: R_3(x) = R_n(y), n odd >3, x>y>1; exceptional =
+solution other than (x,y,n)=(5,2,5),(90,2,13). Le: exceptional =>
+gcd(x,y)>1 AND y does not divide x.
+  known solution x=5 y=2 n=5: gcd=1 y|x=False x mod y=1 -- violates exactly one Le clause
+  known solution x=90 y=2 n=13: gcd=2 y|x=True x mod y=0 -- violates exactly one Le clause
+  (5,2,5): gcd=1 fails clause 1, 2∤5 ok. (90,2,13): gcd=2 ok, 2|90 fails clause 2.
+
+Exact discriminant search discr=4*R_n(y)-3 square? (y = small base)
+  n=5 y=2..200000: solutions (y,x)=[(2, 5)]
+  n=7 y=2..200000: solutions (y,x)=[]
+  n=9 y=2..50000: solutions (y,x)=[]
+  n=11 y=2..50000: solutions (y,x)=[]
+  n=13 y=2..50000: solutions (y,x)=[(2, 90)]
+  n=15 y=2..5000: solutions (y,x)=[]
+  n=17 y=2..5000: solutions (y,x)=[]
+  n=19 y=2..5000: solutions (y,x)=[]
+  n=21 y=2..5000: solutions (y,x)=[]
+  n=23 y=2..5000: solutions (y,x)=[]
+  n=25 y=2..5000: solutions (y,x)=[]
+  y=2, odd n=5..999: square discr at (n,root)=[(5, 11), (13, 181)]
+
+Near-solutions: x_near = round((sqrt(discr)-1)/2), residual
+R_3(x_near)-R_n(y); stats over y ranges (exact solutions excluded
+from Le-clause stats, counted separately):
+  n=5 y=2..2048: exact=1 near-total=2046 gcd>1:1023 (50.0%) y|x:0 (0.00%) Le-both:1023 (50.0%) x=0/-1 mod y:0 (0.00%)
+    closest near (rel,y,x,resid): (0.000e+00,2,5,0); (5.952e-08,2048,4195328,1047552); (5.963e-08,2046,4187139,1045506)
+  n=7 y=2..2048: exact=0 near-total=2047 gcd>1:776 (37.9%) y|x:1 (0.05%) Le-both:775 (37.9%) x=0/-1 mod y:5 (0.24%)
+    closest near (rel,y,x,resid): (1.454e-11,2047,8579453695,1070138624); (1.462e-11,2046,8566887161,-1073151744); (1.471e-11,2039,8479264844,1057632900)
+  n=9 y=2..2048: exact=0 near-total=2047 gcd>1:793 (38.7%) y|x:3 (0.15%) Le-both:790 (38.6%) x=0/-1 mod y:6 (0.29%)
+    closest near (rel,y,x,resid): (2.741e-15,2036,17187700394066,-809830323246); (2.829e-15,2020,16653786894781,-784705917678); (2.921e-15,2004,16132410066920,-760170696060)
+  n=11 y=2..2048: exact=0 near-total=2047 gcd>1:800 (39.1%) y|x:3 (0.15%) Le-both:797 (38.9%) x=0/-1 mod y:7 (0.34%)
+    closest near (rel,y,x,resid): (2.278e-19,2016,33308906658673511,252768012327672); (3.059e-19,1923,26303247510895542,-211668337885026); (3.156e-19,1888,23995234287718724,181725849436148)
+  n=13 y=2..2048: exact=1 near-total=2046 gcd>1:801 (39.1%) y|x:4 (0.20%) Le-both:797 (39.0%) x=0/-1 mod y:10 (0.49%)
+    closest near (rel,y,x,resid): (0.000e+00,2,90,0); (3.992e-23,1874,43324486492304517576,74927809372444602); (9.439e-23,1618,17947557456679394033,30404005920445572)
+  n=15 y=2..512: exact=0 near-total=511 gcd>1:189 (37.0%) y|x:4 (0.78%) Le-both:185 (36.2%) x=0/-1 mod y:10 (1.96%)
+    closest near (rel,y,x,resid): (1.836e-21,507,8619546890590441781,136408119834635586); (1.929e-21,436,2998499916204416847,-17348110942212308); (3.018e-21,480,5876808289719896808,104224147512702792)
+  n=17 y=2..512: exact=0 near-total=511 gcd>1:195 (38.2%) y|x:3 (0.59%) Le-both:192 (37.6%) x=0/-1 mod y:11 (2.15%)
+    closest near (rel,y,x,resid): (1.764e-24,429,1148590180401252640196,-2327332818217675548); (5.377e-24,507,4370110273529353983216,102688607138410686672); (8.558e-24,503,4101814484996843200543,-143980440043719918688)
+  n=19 y=2..512: exact=0 near-total=511 gcd>1:218 (42.7%) y|x:11 (2.15%) Le-both:207 (40.5%) x=0/-1 mod y:13 (2.54%)
+    closest near (rel,y,x,resid): (1.664e-27,404,287058522689524839489918,-137099134655503392738); (9.643e-27,426,462590517918759617661703,-2063461674980055951406); (2.561e-26,486,1514166692572201064961730,-58722318224783340022348)
+  n=21 y=2..512: exact=0 near-total=511 gcd>1:205 (40.1%) y|x:6 (1.17%) Le-both:199 (38.9%) x=0/-1 mod y:16 (3.13%)
+    closest near (rel,y,x,resid): (9.742e-30,502,1017349479179719912507001951,10082560514133524852488702); (1.121e-29,508,1145684399134285256554028673,-14719240396966757259412298); (1.130e-29,450,340885261218639613257598505,1312894680176004750755580)
+  n=23 y=2..512: exact=0 near-total=511 gcd>1:207 (40.5%) y|x:8 (1.57%) Le-both:199 (38.9%) x=0/-1 mod y:14 (2.74%)
+    closest near (rel,y,x,resid): (2.221e-32,491,400257169089483247703829479292,3558430437914718501093274464); (4.870e-32,502,510709438548219396078514979650,-12701612937392183466012228956); (1.261e-31,378,22541614743428328650074809040,64051123205180379646157978)
+  n=25 y=2..512: exact=0 near-total=511 gcd>1:220 (43.1%) y|x:14 (2.74%) Le-both:206 (40.3%) x=0/-1 mod y:21 (4.11%)
+    closest near (rel,y,x,resid): (5.360e-36,485,169570012314142900841812834500464,154117732548676965084968557800); (7.923e-35,465,102306427808102737006240442915742,-829311561755346144331118398134); (2.491e-34,484,165422071575319762497441934528134,6817014560974767312297260091510)
+  closest near-solutions overall (rel,n,y,x,resid), exact excluded:
+    rel=5.360e-36 n=25 y=485 x=169570012314142900841812834500464 resid=154117732548676965084968557800 gcd=1 y|x=False x mod y=254
+    rel=7.923e-35 n=25 y=465 x=102306427808102737006240442915742 resid=-829311561755346144331118398134 gcd=3 y|x=False x mod y=267
+    rel=2.491e-34 n=25 y=484 x=165422071575319762497441934528134 resid=6817014560974767312297260091510 gcd=2 y|x=False x mod y=470
+    rel=2.651e-34 n=25 y=428 x=37829724208647580991285771694580 resid=379366413224926259747980129160 gcd=4 y|x=False x mod y=52
+    rel=3.974e-34 n=25 y=462 x=94661685220848774344159808514021 resid=3560820128295520625907371658692 gcd=1 y|x=False x mod y=241
+    rel=3.987e-34 n=25 y=478 x=142426078946269341151188052294662 resid=-8087317425833875861926491559264 gcd=2 y|x=False x mod y=168
+    rel=4.030e-34 n=25 y=434 x=44707220563457562323310261176072 resid=-805398963908933732833912611174 gcd=2 y|x=False x mod y=88
+    rel=4.387e-34 n=25 y=497 x=227359979236402221080099179030703 resid=-22676399139685217706132192989448 gcd=1 y|x=False x mod y=92
+    rel=4.757e-34 n=25 y=481 x=153529853667382379576651983959159 resid=11212566729453666029793544282416 gcd=1 y|x=False x mod y=38
+    rel=4.759e-34 n=25 y=470 x=116315288666829275137394627588727 resid=6439034864209890375744424514886 gcd=1 y|x=False x mod y=437
+  Reading: near-misses routinely satisfy BOTH Le clauses and
+  routinely have x not 0/-1 mod y -- near-miss data neither supports
+  nor undermines Le; only exact solutions are constrained. Sanity only.
+
+Pell-equation solutions (Y arbitrary, NOT necessarily y^k):
+(y-1)(2x+1)^2 - 4yY^2 = -3y-1, y=2..100, X odd <= 50000.
+  total Pell solutions in box: 345; x mod y not in {0,y-1}: 0
+  y=2: count=11 first (x,Y)=[(2, 2), (5, 4), (15, 11), (32, 23), (90, 64), (189, 134)] x mod y=[0, 1, 1, 0, 0, 1] gcd=[2, 1, 1, 2, 2, 1]
+  y=3: count=8 first (x,Y)=[(3, 3), (8, 7), (35, 29), (84, 69), (351, 287), (836, 683)] x mod y=[0, 2, 2, 0, 0, 2] gcd=[3, 1, 1, 3, 3, 1]
+  y=4: count=7 first (x,Y)=[(4, 4), (11, 10), (63, 55), (160, 139), (884, 766), (2235, 1936)] x mod y=[0, 3, 3, 0, 0, 3] gcd=[4, 1, 1, 4, 4, 1]
+  y=5: count=6 first (x,Y)=[(5, 5), (14, 13), (99, 89), (260, 233), (1785, 1597), (4674, 4181)] x mod y=[0, 4, 4, 0, 0, 4] gcd=[5, 1, 1, 5, 5, 1]
+  y=6: count=6 first (x,Y)=[(6, 6), (17, 16), (143, 131), (384, 351), (3150, 2876), (8441, 7706)] x mod y=[0, 5, 5, 0, 0, 5] gcd=[6, 1, 1, 6, 6, 1]
+  y=7: count=6 first (x,Y)=[(7, 7), (20, 19), (195, 181), (532, 493), (5075, 4699), (13824, 12799)] x mod y=[0, 6, 6, 0, 0, 6] gcd=[7, 1, 1, 7, 7, 1]
+  y=8: count=6 first (x,Y)=[(8, 8), (23, 22), (255, 239), (704, 659), (7656, 7162), (21111, 19748)] x mod y=[0, 7, 7, 0, 0, 7] gcd=[8, 1, 1, 8, 8, 1]
+  y=9: count=5 first (x,Y)=[(9, 9), (26, 25), (323, 305), (900, 849), (10989, 10361)] x mod y=[0, 8, 8, 0, 0] gcd=[9, 1, 1, 9, 9]
+  y=10: count=5 first (x,Y)=[(10, 10), (29, 28), (399, 379), (1120, 1063), (15170, 14392)] x mod y=[0, 9, 9, 0, 0] gcd=[10, 1, 1, 10, 10]
+  y=11: count=5 first (x,Y)=[(11, 11), (32, 31), (483, 461), (1364, 1301), (20295, 19351)] x mod y=[0, 10, 10, 0, 0] gcd=[11, 1, 1, 11, 11]
+  y=12: count=4 first (x,Y)=[(12, 12), (35, 34), (575, 551), (1632, 1563)] x mod y=[0, 11, 11, 0] gcd=[12, 1, 1, 12]
+  y=13: count=4 first (x,Y)=[(13, 13), (38, 37), (675, 649), (1924, 1849)] x mod y=[0, 12, 12, 0] gcd=[13, 1, 1, 13]
+  y=14: count=4 first (x,Y)=[(14, 14), (41, 40), (783, 755), (2240, 2159)] x mod y=[0, 13, 13, 0] gcd=[14, 1, 1, 14]
+  y=15: count=4 first (x,Y)=[(15, 15), (44, 43), (899, 869), (2580, 2493)] x mod y=[0, 14, 14, 0] gcd=[15, 1, 1, 15]
+  y=16: count=4 first (x,Y)=[(16, 16), (47, 46), (1023, 991), (2944, 2851)] x mod y=[0, 15, 15, 0] gcd=[16, 1, 1, 16]
+  Every Pell solution has gcd(x,y) in {1,y} (x=0 or -1 mod y), so
+  NO Pell solution satisfies both Le clauses -- exactly the Yuan/He
+  contradiction shape. Exact repunit solutions are Pell solutions
+  with Y=y^k; Le says exceptional ones would need 1<gcd<y, impossible
+  under Pell congruence. Data illustrate; descent/Pell argument proves.
+
+ALL ASSERTIONS PASSED

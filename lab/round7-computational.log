@@ -1,0 +1,350 @@
+[   0.00s] sanity: (n,y)=(5,2),(13,2) discriminants are 11^2, 181^2
+[   0.00s] === 1. Direct exact H2 search: 4 R_{2t}(y)-3 a perfect square? ===
+A1 y=0 mod 6, y<=1,000,000, t=3..20: y-count=166666 t-values=3..20 (18 values) pairs=2999988 square-hits=[]
+A2 y=0 mod 6, y<=6,000, t=3..200: y-count=1000 t-values=3..200 (198 values) pairs=198000 square-hits=[]
+B1 y=2 mod 18, 20<=y<=1,000,000, t=7,13,...,49: y-count=55555 t-values=7..49 (8 values) pairs=444440 square-hits=[]
+B2 y=2 mod 18, 20<=y<=5,000, t=7,13,...,199: y-count=277 t-values=7..199 (33 values) pairs=9141 square-hits=[]
+branch-B t<=61 with every divisor 1 mod 6: [7, 13, 19, 31, 37, 43, 49, 61]
+[  12.53s] === 2. Main's Jacobi residue sets: recomputation and density cut ===
+y mod 17 allowed (t odd): [0, 2, 3, 4, 5, 6, 8, 12, 13]
+y mod 13 allowed (t=1 mod 3): [0, 2, 3, 4, 6, 7, 12]
+y mod 7 allowed (t=1 mod 3): [0, 2, 5, 6]
+y mod 19 allowed (t=2 mod 3, 3|y): [0, 5, 6, 8, 9, 12, 13, 14, 15, 17]
+y mod 241 allowed count (t=1 mod 6): 121/241
+main-condition y-density, t=0 mod 6: 1 = 1.0000
+main-condition y-density, t=1 mod 6: 4356/53261 = 0.0818
+main-condition y-density, t=2 mod 6: 10/19 = 0.5263
+main-condition y-density, t=3 mod 6: 9/17 = 0.5294
+main-condition y-density, t=4 mod 6: 4/13 = 0.3077
+main-condition y-density, t=5 mod 6: 90/323 = 0.2786
+branch B (t=1 mod 6, all conditions) density within branch: 4356/53261 = 0.0818
+empirical branch A y<=600000 t=3: survivors 52942/100000 = 0.5294 (density 0.5294)
+empirical branch A y<=600000 t=4: survivors 30770/100000 = 0.3077 (density 0.3077)
+empirical branch A y<=600000 t=5: survivors 27862/100000 = 0.2786 (density 0.2786)
+empirical branch A y<=600000 t=6: survivors 100000/100000 = 1.0000 (density 1.0000)
+empirical branch A y<=600000 t=7: survivors 8215/100000 = 0.0822 (density 0.0818)
+empirical branch A y<=600000 t=8: survivors 52632/100000 = 0.5263 (density 0.5263)
+empirical branch B y<=600000 t=7: survivors 2777/33333 = 0.0833 (density 0.0818)
+[  12.78s] === 3. Cyclotomic-Jacobi extension: k | 2(t-1) ===
+transform J(4y+1|Phi_k(y)) = J(4y+1|C_k): 2407 instances (k=2..30, y=6..498 step 6), mismatches=0
+divisibility Phi_k(y) | R_{2t}(y)-R_2(y): 540 instances OK
+k, phi(k), C_k, factorization, allowed y-density J(4y+1|C_k)!=-1
+k= 3 phi= 2 C=          13 = 13                           allowed=0.5385
+k= 4 phi= 2 C=          17 = 17                           allowed=0.5294
+k= 5 phi= 4 C=         205 = 5*41                         allowed=0.6098
+k= 6 phi= 2 C=          21 = 3*7                          allowed=0.7143
+k= 7 phi= 6 C=        3277 = 29*113                       allowed=0.5215
+k= 8 phi= 4 C=         257 = 257                          allowed=0.5019
+k= 9 phi= 6 C=        4033 = 37*109                       allowed=0.5180
+k=10 phi= 4 C=         341 = 11*31                        allowed=0.5601
+k=11 phi=10 C=      838861 = 397*2113                     allowed=0.5015
+k=12 phi= 4 C=         241 = 241                          allowed=0.5021
+k=13 phi=12 C=    13421773 = 53*157*1613                  allowed=0.5129
+k=14 phi= 6 C=        5461 = 43*127                       allowed=0.5155
+k=15 phi= 8 C=       80581 = 61*1321                      allowed=0.5086
+k=16 phi= 8 C=       65537 = 65537                        allowed=0.5000
+k=17 phi=16 C=  3435973837 = 137*953*26317                allowed=0.5042
+k=18 phi= 6 C=        4161 = 3*19*73                      allowed=0.6885
+k=19 phi=18 C= 54975581389 = 229*457*525313               allowed=0.5033
+k=20 phi= 8 C=       61681 = 61681                        allowed=0.5000
+k=21 phi=12 C=    20647621 = 1429*14449                   allowed=0.5004
+k=22 phi=10 C=     1398101 = 23*89*683                    allowed=0.5278
+k=23 phi=22 C=14073748835533 = 277*1013*1657*30269          allowed=0.5026
+k=24 phi= 8 C=       65281 = 97*673                       allowed=0.5059
+k=25 phi=20 C=1098438933505 = 5*101*8101*268501            allowed=0.6040
+k=26 phi=12 C=    22369621 = 2731*8191                    allowed=0.5002
+k=27 phi=18 C= 68719214593 = 246241*279073                allowed=0.5000
+k=28 phi=12 C=    15790321 = 15790321                     allowed=0.5000
+k=29 phi=28 C=57646075230342349 = 107367629*536903681          allowed=0.5000
+k=30 phi= 8 C=       49981 = 151*331                      allowed=0.5048
+k=31 phi=30 C=922337203685477581 = 5581*8681*49477*384773       allowed=0.5002
+k=32 phi=16 C=  4294967297 = 641*6700417                  allowed=0.5008
+k=33 phi=20 C=1353244757701 = 312709*4327489               allowed=0.5000
+k=34 phi=16 C=  5726623061 = 43691*131071                 allowed=0.5000
+k=35 phi=24 C=351479006145541 = 7416361*47392381             allowed=0.5000
+k=36 phi=12 C=    16773121 = 433*38737                    allowed=0.5012
+closed forms verified: C_p=(4^p+1)/5, C_{2p}=(4^p-1)/3, p in {3,5,7,11,13,17,19,23,29,31}
+k<=60 with C_k a perfect square (would give no cut): []
+subclass t=1 mod 4 (k=4,8): C=[17, 257] branch-A allowed y-density 1161/4369 = 0.2657 (kills 73.4% of branch-A y)
+subclass t=1 mod 8 (k=4,8,16): C=[17, 257, 65537] branch-A allowed y-density 38044809/286331153 = 0.1329 (kills 86.7% of branch-A y)
+subclass t=1 mod 5 (k=5,10): C=[205, 341] branch-A allowed y-density 4775/13981 = 0.3415 (kills 65.8% of branch-A y)
+subclass t=1 mod 7 (k=7,14): C=[3277, 5461] branch-A allowed y-density 4810835/17895697 = 0.2688 (kills 73.1% of branch-A y)
+subclass t=1 mod 9 (k=3,6,9,18): C=[13, 21, 4033, 4161] branch-A allowed y-density 6175084/72719023 = 0.0849 (kills 91.5% of branch-A y)
+subclass t=1 mod 11 (k=11,22): C=[838861, 1398101] branch-A allowed y-density 310433978625/1172812402961 = 0.2647 (kills 73.5% of branch-A y)
+subclass t=1 mod 13 (k=13,26): C=[13421773, 22369621] branch-A allowed y-density 77028241618771/300239975158033 = 0.2566 (kills 74.3% of branch-A y)
+fixed t, branch A: ks dividing 2(t-1), exact allowed y-density (main+cyclotomic; main mod-19 included when t=2 mod 3)
+t= 3 ks=[4] branch-A density=0.5294 (main-only density 0.5294)
+t= 4 ks=[3, 6] branch-A density=0.3077 (main-only density 0.3077)
+t= 5 ks=[4, 8] branch-A density=0.1399 (main-only density 0.2786)
+t= 6 ks=[5, 10] branch-A density=0.3415 (main-only density 1.0000)
+t= 7 ks=[3, 4, 6, 12] branch-A density=0.0818 (main-only density 0.0818)
+t= 8 ks=[7, 14] branch-A density=0.1415 (main-only density 0.5263)
+t= 9 ks=[4, 8, 16] branch-A density=0.1329 (main-only density 0.5294)
+t=10 ks=[3, 6, 9, 18] branch-A density=0.0849 (main-only density 0.3077)
+t=11 ks=[4, 5, 10, 20] branch-A density=0.0476 (main-only density 0.2786)
+t=12 ks=[11, 22] branch-A density=0.2647 (main-only density 1.0000)
+t=13 ks=[3, 4, 6, 8, 12, 24] branch-A density=0.0208 (main-only density 0.0818)
+t=14 ks=[13, 26] branch-A density=0.1350 (main-only density 0.5263)
+t=15 ks=[4, 7, 14, 28] branch-A density=0.0712 (main-only density 0.5294)
+t=16 ks=[3, 5, 6, 10, 15, 30] branch-A density=0.0270 (main-only density 0.3077)
+t=17 ks=[4, 8, 16, 32] branch-A density=0.0350 (main-only density 0.2786)
+t=18 ks=[17, 34] branch-A density=0.2521 (main-only density 1.0000)
+t=19 ks=[3, 4, 6, 9, 12, 18, 36] branch-A density=0.0113 (main-only density 0.0818)
+t=20 ks=[19, 38] branch-A density=0.1324 (main-only density 0.5263)
+fixed t, branch B: main moduli {17,13,7,241} + cyclotomic ks
+t= 7 ks=[3, 4, 6, 12] branch-B density=0.0818 (main-only 0.0818)
+t=13 ks=[3, 4, 6, 8, 12, 24] branch-B density=0.0208 (main-only 0.0818)
+t=19 ks=[3, 4, 6, 9, 12, 18, 36] branch-B density=0.0212 (main-only 0.0818)
+t=31 ks=[3, 4, 5, 6, 10, 12, 15, 20, 30, 60] branch-B density=0.0018 (main-only 0.0818)
+empirical branch A y<=120000 t=3: main+cyclotomic survivors 10589/20000 = 0.5294
+empirical branch A y<=120000 t=4: main+cyclotomic survivors 6154/20000 = 0.3077
+empirical branch A y<=120000 t=5: main+cyclotomic survivors 2833/20000 = 0.1416
+empirical branch A y<=120000 t=6: main+cyclotomic survivors 6841/20000 = 0.3421
+empirical branch A y<=120000 t=7: main+cyclotomic survivors 1674/20000 = 0.0837
+empirical branch A y<=120000 t=8: main+cyclotomic survivors 2900/20000 = 0.1450
+empirical branch A y<=120000 t=9: main+cyclotomic survivors 2736/20000 = 0.1368
+empirical branch A y<=120000 t=10: main+cyclotomic survivors 1797/20000 = 0.0898
+empirical branch A y<=120000 t=11: main+cyclotomic survivors 1005/20000 = 0.0503
+empirical branch A y<=120000 t=12: main+cyclotomic survivors 5433/20000 = 0.2717
+empirical branch A y<=120000 t=13: main+cyclotomic survivors 567/20000 = 0.0284
+empirical branch A y<=120000 t=14: main+cyclotomic survivors 2801/20000 = 0.1401
+empirical branch A y<=120000 t=15: main+cyclotomic survivors 1556/20000 = 0.0778
+empirical branch A y<=120000 t=16: main+cyclotomic survivors 726/20000 = 0.0363
+empirical branch A y<=120000 t=17: main+cyclotomic survivors 788/20000 = 0.0394
+empirical branch A y<=120000 t=18: main+cyclotomic survivors 5217/20000 = 0.2609
+empirical branch A y<=120000 t=19: main+cyclotomic survivors 405/20000 = 0.0203
+empirical branch A y<=120000 t=20: main+cyclotomic survivors 2762/20000 = 0.1381
+empirical branch B y<=180000 t=7: main+cyclotomic survivors 845/9999 = 0.0845
+empirical branch B y<=180000 t=13: main+cyclotomic survivors 299/9999 = 0.0299
+empirical branch B y<=180000 t=19: main+cyclotomic survivors 344/9999 = 0.0344
+empirical branch B y<=180000 t=31: main+cyclotomic survivors 149/9999 = 0.0149
+(k,r) k<=120 feasible r, deg D_{k,r}<=1, by (r, D): Counter({(0, (-3,)): 118, (2, (1, 4)): 118, (1, (1,)): 59, (4, (-7, 8)): 1})
+exceptional hits beyond r=0,1,2: [(6, 4, (-7, 8))]
+squarefree-part-degree<=1 hits (k<=36, r>=4, phi(k)>2): []
+[  29.63s] === 4. Plain prime / prime-power QR sieve; no modulus kills a branch ===
+primes p<=199, t=3..32: allowed y-proportion mod p min=0.0169 mean=0.5452 max=1.0000; zero cases=0
+smallest allowed proportions: [(Fraction(1, 59), 59, 29), (Fraction(1, 47), 47, 23), (Fraction(1, 41), 41, 20), (Fraction(1, 29), 29, 28), (Fraction(2, 53), 53, 26)]
+t=0 mod 6: best prime p=5, mean allowed=0.3200
+t=1 mod 6: best prime p=11, mean allowed=0.4545
+t=2 mod 6: best prime p=17, mean allowed=0.2824
+t=3 mod 6: best prime p=29, mean allowed=0.4552
+t=4 mod 6: best prime p=17, mean allowed=0.3176
+t=5 mod 6: best prime p=59, mean allowed=0.3898
+prime powers q<=1000, t in (3,4,5,7): zero-allowed cases=[], min allowed=2/11=0.1818 at q=11,t=5
+fast allowed-proportion formula verified vs direct, p<=100
+per-t best prime p<=1000 (allowed y-proportion mod p; same within branch A when p not dividing 6, by CRT)
+t= 3: best p=23 allowed=7/23=0.3043
+t= 4: best p=17 allowed=5/17=0.2941
+t= 5: best p=11 allowed=2/11=0.1818
+t= 6: best p=17 allowed=5/17=0.2941
+t= 7: best p=29 allowed=8/29=0.2759
+t= 8: best p=17 allowed=1/17=0.0588
+t= 9: best p=47 allowed=19/47=0.4043
+t=10: best p=11 allowed=2/11=0.1818
+t=11: best p=23 allowed=2/23=0.0870
+t=12: best p=5 allowed=1/5=0.2000
+t=13: best p=53 allowed=17/53=0.3208
+t=14: best p=29 allowed=2/29=0.0690
+t=15: best p=11 allowed=1/11=0.0909
+t=16: best p=17 allowed=1/17=0.0588
+t=17: best p=173 allowed=69/173=0.3988
+t=18: best p=5 allowed=2/5=0.4000
+t=19: best p=89 allowed=35/89=0.3933
+t=20: best p=41 allowed=1/41=0.0244
+t=21: best p=29 allowed=8/29=0.2759
+t=22: best p=23 allowed=2/23=0.0870
+t=23: best p=47 allowed=1/47=0.0213
+t=24: best p=17 allowed=2/17=0.1176
+t=25: best p=11 allowed=1/11=0.0909
+t=26: best p=53 allowed=2/53=0.0377
+t=27: best p=5 allowed=2/5=0.4000
+t=28: best p=29 allowed=1/29=0.0345
+t=29: best p=59 allowed=1/59=0.0169
+t=30: best p=11 allowed=1/11=0.0909
+t=31: best p=67 allowed=26/67=0.3881
+t=32: best p=17 allowed=2/17=0.1176
+t<=100, p=2t+1 prime, p=2 mod 3: allowed y mod p (y!=0,1 => R=0, D=-3 non-residue; y=0 => D=1; y=1 => D=-7 mod p)
+t=5 p=11: allowed y mod p = [0, 1]
+t=8 p=17: allowed y mod p = [0]
+t=11 p=23: allowed y mod p = [0, 1]
+t=14 p=29: allowed y mod p = [0, 1]
+t=20 p=41: allowed y mod p = [0]
+t=23 p=47: allowed y mod p = [0]
+t=26 p=53: allowed y mod p = [0, 1]
+t=29 p=59: allowed y mod p = [0]
+t=35 p=71: allowed y mod p = [0, 1]
+t=41 p=83: allowed y mod p = [0]
+t=44 p=89: allowed y mod p = [0]
+t=50 p=101: allowed y mod p = [0]
+t=53 p=107: allowed y mod p = [0, 1]
+t=56 p=113: allowed y mod p = [0, 1]
+t=65 p=131: allowed y mod p = [0]
+t=68 p=137: allowed y mod p = [0, 1]
+t=74 p=149: allowed y mod p = [0, 1]
+t=83 p=167: allowed y mod p = [0]
+t=86 p=173: allowed y mod p = [0]
+t=89 p=179: allowed y mod p = [0, 1]
+t=95 p=191: allowed y mod p = [0, 1]
+t=98 p=197: allowed y mod p = [0, 1]
+t<=100, p=2 mod 3 prime with p-1 | 2t: allowed y mod p subset {0,1}
+t=3 p=2: allowed y mod p = [0, 1]
+t=4 p=2: allowed y mod p = [0, 1]
+t=4 p=5: allowed y mod p = [0, 1]
+t=5 p=2: allowed y mod p = [0, 1]
+t=5 p=11: allowed y mod p = [0, 1]
+t=6 p=2: allowed y mod p = [0, 1]
+t=6 p=5: allowed y mod p = [0, 1]
+t=7 p=2: allowed y mod p = [0, 1]
+t=8 p=2: allowed y mod p = [0, 1]
+t=8 p=5: allowed y mod p = [0, 1]
+t=8 p=17: allowed y mod p = [0]
+t=9 p=2: allowed y mod p = [0, 1]
+t=10 p=2: allowed y mod p = [0, 1]
+t=10 p=5: allowed y mod p = [0]
+t=10 p=11: allowed y mod p = [0, 1]
+t=11 p=2: allowed y mod p = [0, 1]
+t=11 p=23: allowed y mod p = [0, 1]
+t=12 p=2: allowed y mod p = [0, 1]
+t=12 p=5: allowed y mod p = [0]
+t=13 p=2: allowed y mod p = [0, 1]
+t=14 p=2: allowed y mod p = [0, 1]
+t=14 p=5: allowed y mod p = [0, 1]
+t=14 p=29: allowed y mod p = [0, 1]
+t=15 p=2: allowed y mod p = [0, 1]
+t=15 p=11: allowed y mod p = [0]
+t=16 p=2: allowed y mod p = [0, 1]
+t=16 p=5: allowed y mod p = [0, 1]
+t=16 p=17: allowed y mod p = [0]
+t=17 p=2: allowed y mod p = [0, 1]
+t=18 p=2: allowed y mod p = [0, 1]
+t=18 p=5: allowed y mod p = [0, 1]
+t=19 p=2: allowed y mod p = [0, 1]
+t=20 p=2: allowed y mod p = [0, 1]
+t=20 p=5: allowed y mod p = [0]
+t=20 p=11: allowed y mod p = [0, 1]
+t=20 p=41: allowed y mod p = [0]
+t=21 p=2: allowed y mod p = [0, 1]
+t=22 p=2: allowed y mod p = [0, 1]
+t=22 p=5: allowed y mod p = [0]
+t=22 p=23: allowed y mod p = [0, 1]
+t=23 p=2: allowed y mod p = [0, 1]
+t=23 p=47: allowed y mod p = [0]
+t=24 p=2: allowed y mod p = [0, 1]
+t=24 p=5: allowed y mod p = [0, 1]
+t=24 p=17: allowed y mod p = [0, 1]
+t=25 p=2: allowed y mod p = [0, 1]
+t=25 p=11: allowed y mod p = [0]
+t=26 p=2: allowed y mod p = [0, 1]
+t=26 p=5: allowed y mod p = [0, 1]
+t=26 p=53: allowed y mod p = [0, 1]
+t=27 p=2: allowed y mod p = [0, 1]
+t=28 p=2: allowed y mod p = [0, 1]
+t=28 p=5: allowed y mod p = [0, 1]
+t=28 p=29: allowed y mod p = [0]
+t=29 p=2: allowed y mod p = [0, 1]
+t=29 p=59: allowed y mod p = [0]
+t=30 p=2: allowed y mod p = [0, 1]
+t=30 p=5: allowed y mod p = [0]
+t=30 p=11: allowed y mod p = [0]
+t=31 p=2: allowed y mod p = [0, 1]
+t=32 p=2: allowed y mod p = [0, 1]
+t=32 p=5: allowed y mod p = [0]
+t=32 p=17: allowed y mod p = [0, 1]
+combined branch-A density with best prime p<=1000 added (CRT factor)
+t= 3: cyclotomic+main density=0.5294, best prime p=23 factor=0.3043, coprime=True, combined=0.1611
+t= 4: cyclotomic+main density=0.3077, best prime p=17 factor=0.2941, coprime=True, combined=0.0905
+t= 5: cyclotomic+main density=0.1399, best prime p=11 factor=0.1818, coprime=True, combined=0.0254
+t= 6: cyclotomic+main density=0.3415, best prime p=17 factor=0.2941, coprime=True, combined=0.1005
+t= 7: cyclotomic+main density=0.0818, best prime p=29 factor=0.2759, coprime=True, combined=0.0226
+t= 8: cyclotomic+main density=0.1415, best prime p=17 factor=0.0588, coprime=True, combined=0.0083
+t= 9: cyclotomic+main density=0.1329, best prime p=47 factor=0.4043, coprime=True, combined=0.0537
+t=10: cyclotomic+main density=0.0849, best prime p=11 factor=0.1818, coprime=True, combined=0.0154
+t=11: cyclotomic+main density=0.0476, best prime p=23 factor=0.0870, coprime=True, combined=0.0041
+t=12: cyclotomic+main density=0.2647, best prime p=5 factor=0.2000, coprime=True, combined=0.0529
+t=13: cyclotomic+main density=0.0208, best prime p=53 factor=0.3208, coprime=True, combined=0.0067
+t=14: cyclotomic+main density=0.1350, best prime p=29 factor=0.0690, coprime=True, combined=0.0093
+t=15: cyclotomic+main density=0.0712, best prime p=11 factor=0.0909, coprime=True, combined=0.0065
+t=16: cyclotomic+main density=0.0270, best prime p=17 factor=0.0588, coprime=True, combined=0.0016
+t=17: cyclotomic+main density=0.0350, best prime p=173 factor=0.3988, coprime=True, combined=0.0140
+t=18: cyclotomic+main density=0.2521, best prime p=5 factor=0.4000, coprime=True, combined=0.1008
+t=19: cyclotomic+main density=0.0113, best prime p=89 factor=0.3933, coprime=True, combined=0.0044
+t=20: cyclotomic+main density=0.1324, best prime p=41 factor=0.0244, coprime=True, combined=0.0032
+branch B mod 3^e: allowed y-residues (y=2 mod 18) by t mod 18
+e=1 mod=3: t=7: 1/1, t=13: 1/1, t=19: 1/1
+e=2 mod=9: t=7: 1/1, t=13: 1/1, t=19: 1/1
+e=3 mod=27: t=7: 2/3, t=13: 2/3, t=19: 2/3
+e=4 mod=81: t=7: 4/9, t=13: 4/9, t=19: 4/9
+e=5 mod=243: t=7: 11/27, t=13: 11/27, t=19: 11/27
+e=6 mod=729: t=7: 31/81, t=13: 31/81, t=19: 31/81
+e=7 mod=2187: t=7: 92/243, t=13: 92/243, t=19: 92/243
+e=8 mod=6561: t=7: 274/729, t=13: 274/729, t=19: 274/729
+t=7 (=7 mod 18): D mod 27 by y mod 27: {2: 0, 11: 9, 20: 18}
+t=13 (=13 mod 18): D mod 27 by y mod 27: {2: 18, 11: 0, 20: 9}
+t=19 (=1 mod 18): D mod 27 by y mod 27: {2: 9, 11: 18, 20: 0}
+branch A witness y=lcm(6,M), D=1 mod M verified for 243 moduli (prime powers<=1000 + 50 random <=10^6)
+branch B CRT witnesses constructed and verified: 579 (moduli<=5000 from test set, t=7,13,19)
+[  35.77s] === 5. Fixed even n=6,8,10: search to y<=10^7; decide ceilings ===
+n=6: direct y<=200000 hits=[]
+n=8: direct y<=200000 hits=[]
+n=10: direct y<=200000 hits=[]
+n=6: sieve primes [23, 71, 127, 137, 79, 97, 19, 29] allowed-props [0.304, 0.423, 0.433, 0.438, 0.443, 0.443, 0.474, 0.483]
+n=6: y=2..10000000 stage survivor counts [3043479, 1285981, 556926, 243924, 108085, 47861, 22658, 10912]; exact isqrt on 10912 survivors; square hits=[]
+n=8: sieve primes [17, 5, 37, 131, 107, 163, 113, 101] allowed-props [0.294, 0.4, 0.432, 0.435, 0.449, 0.454, 0.469, 0.475]
+n=8: y=2..10000000 stage survivor counts [2941175, 1176470, 508739, 221368, 99242, 45033, 21064, 9975]; exact isqrt on 9975 survivors; square hits=[]
+n=10: sieve primes [11, 41, 5, 17, 191, 59, 47, 67] allowed-props [0.182, 0.366, 0.4, 0.412, 0.414, 0.441, 0.447, 0.448]
+n=10: y=2..10000000 stage survivor counts [1818180, 665186, 266075, 109560, 45259, 19921, 8944, 4002]; exact isqrt on 4002 survivors; square hits=[]
+hypothetical decide ceilings (bench13: 23.5 ms/value at 93.7 mean bits)
+n=6 Y0=   512 branch-A values~    85 mean-bits~  39.8 kernel est count-model      2.0s bits-model      0.8s
+n=6 Y0=  2048 branch-A values~   341 mean-bits~  49.8 kernel est count-model      8.0s bits-model      4.3s
+n=6 Y0= 10000 branch-A values~  1666 mean-bits~  61.2 kernel est count-model     39.2s bits-model     25.6s
+n=6 Y0= 50000 branch-A values~  8333 mean-bits~  72.8 kernel est count-model    195.8s bits-model    152.2s
+n=6 Y0=100000 branch-A values~ 16666 mean-bits~  77.8 kernel est count-model    391.7s bits-model    325.3s
+n=6: bits-model 30-min ceiling Y0 ~ 482807 (branch-A values ~80467); count-model ceiling Y0 ~ 459574
+n=8 Y0=   512 branch-A values~    85 mean-bits~  54.9 kernel est count-model      2.0s bits-model      1.2s
+n=8 Y0=  2048 branch-A values~   341 mean-bits~  68.9 kernel est count-model      8.0s bits-model      5.9s
+n=8 Y0= 10000 branch-A values~  1666 mean-bits~  84.9 kernel est count-model     39.2s bits-model     35.5s
+n=8 Y0= 50000 branch-A values~  8333 mean-bits~ 101.2 kernel est count-model    195.8s bits-model    211.4s
+n=8 Y0=100000 branch-A values~ 16666 mean-bits~ 108.2 kernel est count-model    391.7s bits-model    452.1s
+n=8: bits-model 30-min ceiling Y0 ~ 355919 (branch-A values ~59319); count-model ceiling Y0 ~ 459574
+n=10 Y0=   512 branch-A values~    85 mean-bits~  70.0 kernel est count-model      2.0s bits-model      1.5s
+n=10 Y0=  2048 branch-A values~   341 mean-bits~  88.0 kernel est count-model      8.0s bits-model      7.5s
+n=10 Y0= 10000 branch-A values~  1666 mean-bits~ 108.6 kernel est count-model     39.2s bits-model     45.4s
+n=10 Y0= 50000 branch-A values~  8333 mean-bits~ 129.5 kernel est count-model    195.8s bits-model    270.6s
+n=10 Y0=100000 branch-A values~ 16666 mean-bits~ 138.5 kernel est count-model    391.7s bits-model    578.9s
+n=10: bits-model 30-min ceiling Y0 ~ 283265 (branch-A values ~47210); count-model ceiling Y0 ~ 459574
+[  53.89s] === 6. H3: near misses, gap-two, Zsigmondy ===
+H3 value table: 107358 entries (base>=2, length>=4, value<=10^15), max base 99999
+exact collisions distinct bases: []
+closest near-misses (relative gap, v1,b1,m1, v2,b2,m2):
+  rel=8.376e-09 R_4(87677)=674003260501740 vs R_5(5095)=674003266147121 diff=5645381
+  rel=1.245e-08 R_9(28)=391794664941 vs R_4(7317)=391794669820 diff=4879
+  rel=1.407e-08 R_5(2768)=58724762600401 vs R_4(38869)=58724763426940 diff=826539
+  rel=1.747e-08 R_5(4052)=269640386050981 vs R_4(64604)=269640390762285 diff=4711304
+  rel=1.920e-08 R_4(40826)=68048903483079 vs R_12(18)=68048904789775 diff=1306696
+  rel=2.184e-08 R_5(3551)=159046826685505 vs R_4(54180)=159046830158581 diff=3473076
+  rel=2.222e-08 R_4(62466)=243746306274319 vs R_5(3951)=243746311689505 diff=5415186
+  rel=2.885e-08 R_5(3020)=83209248891421 vs R_4(43657)=83209251291700 diff=2400279
+  rel=3.959e-08 R_4(65541)=281543701823644 vs R_5(4096)=281543712968705 diff=11145061
+  rel=3.968e-08 R_4(15877)=4002512426140 vs R_8(63)=4002512584960 diff=158820
+near-misses rel<1e-6: 211
+gap-two y=2..20000, m=4..30 (n matched in 4..60): 539973 (y,m) pairs, equalities=0
+closest gap-two near-misses (rel, y, x=y+2, m, n):
+  rel=1.840e-04 y=13 x=15 m=19 n=20 diff=291395487851915659
+  rel=3.000e-04 y=20000 x=20002 m=4 n=4 diff=2400320014
+  rel=3.000e-04 y=19999 x=20001 m=4 n=4 diff=2400080004
+  rel=3.001e-04 y=19998 x=20000 m=4 n=4 diff=2399840006
+  rel=3.001e-04 y=19997 x=19999 m=4 n=4 diff=2399600020
+  rel=3.001e-04 y=19996 x=19998 m=4 n=4 diff=2399360046
+  rel=3.001e-04 y=19995 x=19997 m=4 n=4 diff=2399120084
+  rel=3.001e-04 y=19994 x=19996 m=4 n=4 diff=2398880134
+  rel=3.001e-04 y=19993 x=19995 m=4 n=4 diff=2398640196
+  rel=3.001e-04 y=19992 x=19994 m=4 n=4 diff=2398400270
+gap-two even-even closest: rel=3.000e-04 y=20000 m=4 n=4
+gap-two descent identity t(U^2-1)-(t+1)(V^2-1) = 2t(t+1)(R_{2a}(x)-R_{2c}(y)): 1000 random instances OK
+Zsigmondy exceptions in small range (a=2..12, n=2..16, no primitive prime): [(2, 6), (3, 2), (7, 2)]
+H2 Zsigmondy: 156 (y,t) pairs, primitive prime always exists; p mod 3 distribution: Counter({1: 102, 2: 54}); p=1 mod lcm(2t,3) in 102/156 cases (rest p=3 or p|2t or p=2 mod 3 cases listed)
+H2 cases where smallest primitive p is not 1 mod 3: [(6, 5, 11, 2), (6, 7, 29, 2), (6, 8, 17, 2), (6, 13, 53, 2), (12, 4, 89, 2), (12, 8, 17, 2), (12, 10, 85403261, 2), (18, 4, 113, 2), (18, 5, 11, 2), (18, 10, 15101, 2), (18, 11, 536801, 2), (18, 13, 131, 2), (18, 14, 29, 2), (20, 4, 160001, 2), (20, 5, 152381, 2), (20, 7, 827, 2), (20, 8, 17, 2), (20, 10, 41, 2), (20, 11, 23, 2), (20, 13, 2081, 2)]
+H2 pairs where EVERY primitive prime is 1 mod 3 (necessary in branch A; any primitive p=2 mod 3 kills that (y,t) pair outright): 95/156
+H3 primitive-prime obstruction: x=2..30,m=4..16,y=x+1..x+20,n=4..16: 91543/97760 = 0.9364 of tuples already obstructed by smallest primitive prime divisor of x^m-1 (p | R_m(x) would force p | R_n(y))
+[  58.07s] ALL ASSERTIONS PASSED
+total wall time 58.07s
