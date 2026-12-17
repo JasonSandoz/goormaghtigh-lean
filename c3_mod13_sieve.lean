@@ -1,4 +1,6 @@
-import Mathlib
+import Mathlib.Data.ZMod.Basic
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 
 /-!
 # C_3 (`n = 6`, `t = 3`) — Module 1: Mod-13 Cantor Orbit Sieve & 13-adic Tail Bound
@@ -142,7 +144,7 @@ def onCurve13 (u0 v0 : F13) : Bool :=
 theorem c3_mod13_ord_26 :
     cantorMul13 26 divD0_13 = divZero13 ∧
     ∀ k ∈ List.range 26, k ≠ 0 → cantorMul13 k divD0_13 ≠ divZero13 := by
-  decide
+  decide +kernel
 
 /-- The ONLY finite points `(u0, v0) ∈ C_3(𝔽_13)` with `[(u0, v0) - ∞] ∈ ⟨D_0 mod 13⟩`
     are `(0, 3)` (at `k = 1`) and `(0, 10)` (at `k = 25`). -/
@@ -150,7 +152,7 @@ theorem c3_mod13_orbit_curve_pts :
     ∀ u0 v0 : F13, onCurve13 u0 v0 = true →
       (∃ k ∈ List.range 26, cantorMul13 k divD0_13 = ptDiv13 u0 v0) →
       (u0 = 0 ∧ v0 = 3) ∨ (u0 = 0 ∧ v0 = 10) := by
-  decide
+  decide +kernel
 
 /-! ## 3. 13-adic Simple-Zero Tail Inequality (Replaces Strassmann's Theorem) -/
 
