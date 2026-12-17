@@ -637,6 +637,32 @@ have likewise passed checking in full.
   $n = 6$ is not closed unconditionally until layer (2) is
   formalised.
 
+- **`c3_mod13_sieve.lean`** (184 lines; **committed before
+  check --- not yet green**) --- Module 1 of the four-module
+  formalisation of the $n = 6$ ($t = 3$) Chabauty--Coleman
+  proof for $C_3 : v^2 = u^5 + 4u^4 + 16u^3 + 64u^2 + 256u
+  + 256$. Explicit $\mathbb{F}_{13}$ polynomial arithmetic
+  on coefficient lists and Cantor composition/reduction for
+  reduced Mumford divisors mod $13$, where
+  $v^2 = u^5 + 4u^4 + 3u^3 + 12u^2 + 9u + 9$. Stated
+  theorems: `c3_mod13_ord_26` ($D_0 = [(0,3) - \infty]$ has
+  exact order $26$ in $J(C_3)(\mathbb{F}_{13})$),
+  `c3_mod13_orbit_curve_pts` (the only finite
+  $\mathbb{F}_{13}$ points whose divisor lies in
+  $\langle D_0 \bmod 13 \rangle$ are $(0,3)$ and $(0,10)$,
+  so $13$ of the $16$ residue disks are empty), both by
+  `decide`, and `padic13_tail_strict`
+  ($13^e \mid n$, $n \ge 2$, $k \ge 1$ imply
+  $nk \ge k + e + 1$), the ultrametric tail inequality
+  replacing Strassmann's theorem on the three simple-zero
+  disks $\infty$, $(0,3)$, $(0,10)$ where
+  $\bar\omega = (4 + u)\frac{du}{2v} \not\equiv 0$.
+  Check 1 is queued behind the running H2 checks; nothing
+  here is claimed as proved until it passes with standard
+  axioms only. Modules 2--4 (Jacobian via `ClassGroup`,
+  algebraic 2-Selmer, 13-adic formal logarithm) are not yet
+  written, so $n = 6$ is not closed by this file alone.
+
 ### 4.3 Remaining formalization work for H1
 
 None. The `TrackCMain` interface is instantiated in
