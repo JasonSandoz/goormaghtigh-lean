@@ -1,0 +1,82 @@
+/home/hatch/workspace/goormaghtigh/submission/check/check3.lean:56:68: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/home/hatch/workspace/goormaghtigh/submission/check/check3.lean:59:68: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/home/hatch/workspace/goormaghtigh/submission/check/check3.lean:63:68: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/home/hatch/workspace/goormaghtigh/submission/check/check3.lean:93:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/home/hatch/workspace/goormaghtigh/submission/check/check3.lean:136:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/home/hatch/workspace/goormaghtigh/submission/check/check3.lean:142:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/home/hatch/workspace/goormaghtigh/submission/check/check3.lean:240:2: warning: Unused tactic linter: `push_cast` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/hatch/workspace/goormaghtigh/submission/check/check3.lean:251:18: warning: This simp argument is unused:
+  Ring.choose_zero_right
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/hatch/workspace/goormaghtigh/submission/check/check3.lean:279:24: warning: This simp argument is unused:
+  Int.cast_negOnePow
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Units.smul_def]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/hatch/workspace/goormaghtigh/submission/check/check3.lean:374:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/home/hatch/workspace/goormaghtigh/submission/check/check3.lean:378:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/home/hatch/workspace/goormaghtigh/submission/check/check3.lean:1150:28: warning: Variable name `hy` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hy
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/hatch/workspace/goormaghtigh/submission/check/check3.lean:1221:6: warning: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/hatch/workspace/goormaghtigh/submission/check/check3.lean:1221:8: warning: Variable name `y` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _y
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'OMA.R_Goormaghtigh_goormaghtigh_conjecture_R1_H1_R2_H2_R2.main' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
