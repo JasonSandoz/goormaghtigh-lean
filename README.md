@@ -823,3 +823,15 @@ Section 3.
 [4] Y. Bugeaud and T. N. Shorey, *On the Diophantine equation
 $\dfrac{x^n - 1}{x - 1} = \dfrac{y^m - 1}{y - 1}$*, J. Reine Angew. Math.
 539 (2001). Used only in the withdrawn fallback file of Section 5.
+
+### H2 Track B closure files (pre-check commit)
+
+`h2_trackB_helpers.lean` (551 lines), `gen_h2_trackB_certs.py`
+(527 lines) and the generated `h2_trackB_closed.lean` (1,334
+lines) aim to close every H2 base $2 \le y \le 60$ for even
+$n = 2t \ge 4$: 9 Rule A splits, 4 Rule B GCD splits, 6 Rule B
+pronic splits, and the remaining bases by parity, mod-3,
+prime-power, mod-9 and bad-prime kills. The generator
+self-verifies all 19 splits in Python. **Lean check pending at
+this commit; nothing is claimed proved until the assembled
+check passes with standard axioms only.**
