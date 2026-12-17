@@ -91,8 +91,20 @@ wiring) completed with exit status 0, no errors, no
 (`h1_unconditional_check2.log`). H1 is therefore closed
 unconditionally: the only solutions at odd $M \ge 5$ are
 $(a, b, M) = (2, 5, 5)$ and $(2, 90, 13)$.
-Cases H2 and H3 remain open, with partial reductions recorded in
-Section 5.
+Cases H2 and H3 remain open in general, with partial reductions
+recorded in Section 5. On this `h2` branch, however, the H2
+$t = 2$ leaf (even length $M = 2t = 4$ against $N = 3$; upstream
+step `R1.H2.R2.H1`) is closed unconditionally in Lean:
+`h2_r2_h1.lean` (178 lines) proves there are no solutions in
+$\mathbb{N}$ with $1 \le y < x$ to $x^2 + x = y^3 + y^2 + y$,
+via the coprime-cube factorization
+$(x - y)(x + y + 1) = y^3$. Its fourth check
+(`h2_r2_h1_check4.log`) completed with exit status 0, no errors,
+no `sorry`, and standard axioms
+{`propext`, `Classical.choice`, `Quot.sound`} for
+`GoormaghtighH2R2H1.H1`. This closes only the $t = 2$ leaf;
+H2 for $t \ge 3$ remains open. See also the audit note
+`lab/h2-trackb-audit.md`.
 
 A result is described as proved in this document only when the
 corresponding Lean file has passed kernel checking with no errors,
@@ -303,6 +315,7 @@ sources.
 
 | `h1_complete_jay.lean` (228) | Final assembly: bridges between the repunit, geometric $(a-1)(b^2+b+1)+1 = a^M$, and Track B quadratic forms; inline Runge squeezes excluding $M = 5$ for $a \ge 3$ and $M = 7, 9$ for $a \ge 40$; and `h1_no_solutions_ge_three`, `h1_complete`, `h1_complete_geom` combining `trackB_closed` ($3 \le a \le 39$), the inline squeezes, and `trackA_closed` ($a \ge 40$, odd $M \ge 15$) to classify all solutions at odd $M \ge 5$ as $(a, b, M) = (2, 5, 5)$ and $(2, 90, 13)$, conditional on the three-field interface `TrackCMain` ($a = 2$ Ramanujan-Nagell; $M = 11$ and $M = 13$ at $a \ge 40$), which is taken as a hypothesis in this file and instantiated in `trackC_wiring.lean`. Second check of the assembled 7262-line file passed with exit status 0, no errors, no `sorry`, and standard axioms for all six principal declarations. See `h1_complete_check2.log` |
 | `trackC_wiring.lean` (158) | Instantiation of `TrackCMain`: $a = 2$ from upstream `ramanujan_nagell`; $M = 11, 13$ at $a \ge 40$ from `case311`/`case313` in `runge2.lean` (with a $b \ge 2$ helper); corollaries `h1_unconditional` and `h1_unconditional_geom` classifying all solutions at odd $M \ge 5$ as $(2, 5, 5)$ and $(2, 90, 13)$ with no remaining hypothesis. Second check of the assembled 8806-line file passed with exit status 0, no errors, no `sorry`, and standard axioms. See `h1_unconditional_check2.log` |
+| `h2_r2_h1.lean` (178) | H2 $t = 2$ leaf closed (`R1.H2.R2.H1`, $M = 4$ vs $N = 3$): `no_sol_t2` excludes $x^2 + x = y^3 + y^2 + y$ for $1 \le y < x$ in $\mathbb{N}$ by factoring $(x - y)(x + y + 1) = y^3$, proving the two coprime factors are each cubes (strong induction on the cube root, no `nlinarith`), and deriving a contradiction from $v^3 = u^3 + 2uv + 1$ with $u < v$; `H1` is the upstream-shaped target ($4 \le y$, `Even y`, $y < x$). Fourth check passed with exit status 0, no errors, no `sorry`, and standard axioms. See `h2_r2_h1_check4.log` and `lab/h2-trackb-audit.md` |
 
 ### 4.2 Files under active development
 
@@ -531,7 +544,10 @@ permitted.
   hypotheses); the corrected specification is analysed in
   `lab/bs-leaf-spec-audit.md`.
 
-For **H2**, the open branches are $a \equiv 0 \pmod 6$ and
+For **H2**, the $t = 2$ leaf ($M = 2t = 4$, upstream
+`R1.H2.R2.H1`) is closed on this branch by `h2_r2_h1.lean`
+(Section 4.1); $t \ge 3$ remains open. In general the open
+branches are $a \equiv 0 \pmod 6$ and
 $a \equiv 2 \pmod{18}$. Planned approaches include descents at
 $a = t^2$ and $a = t^2 - 1$, an orbit classification for
 $a \le 1000$, and a Bugeaud-Laurent type argument beginning at
