@@ -18,3 +18,4 @@ Patch/restart each, commit h2 before+after green detailed+README.
 16. c4_mod5_sieve (PDF version, recheck)
 17. c5_mod3_sieve (PDF version, recheck; subgroup claim 36 vs verified 72 flagged)
 18. h2_zones1_to_4_master
+19. ct_padic2_chabauty_exact3
