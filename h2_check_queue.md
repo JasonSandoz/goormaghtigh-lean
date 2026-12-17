@@ -21,3 +21,5 @@ Patch/restart each, commit h2 before+after green detailed+README.
 19. ct_padic2_chabauty_exact3
 20. ct_phi2_formal_group
 21. h2_dual_number_sign_lock (T1-4/T1-5, UNCHECKED)
+22. h2_zone5_cuts_pdf_draft (PDF Write_the_lean_files final File 1, UNCHECKED; weaker than existing remote h2_zone5_cuts.lean 477 lines, do not overwrite it)
+23. h2_theory1_sign_and_sqbase (PDF final File 2, UNCHECKED, contains real sorry in h2_square_base_odd_u0_eq_two_z; T1-5 not proved)
