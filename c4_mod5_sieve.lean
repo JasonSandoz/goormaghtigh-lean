@@ -1,40 +1,24 @@
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
+import Mathlib
 
 /-!
-# C_4 (`n = 8`, `t = 4`) — Module 1: Mod-5 Cantor Orbit Sieve & 5-adic Tail Bound
+# C_4 (`n = 8`, `t = 4`, genus 3) — Mod-5 Cantor Orbit Sieve & 5-adic Tail Bound
 
-Curve (Jay, 2026-12-17): `x^2 + x = y^7 + y^6 + ... + y`, monic model
-`v^2 = F8(u) = u^7 + 4u^6 + 16u^5 + 64u^4 + 256u^3 + 1024u^2 + 4096u + 4096`
-with `u = 4y`, `v = 64 * (2x + 1)`, genus 3, `D0 = [(0, 64) - infinity]`.
-Mod 5: `v^2 = u^7 + 4u^6 + u^5 + 4u^4 + u^3 + 4u^2 + u + 1`, `D0 = [(0,4)-inf]`.
+Curve: `v^2 = F_8(u) = u^7 + 4u^6 + 16u^5 + 64u^4 + 256u^3 + 1024u^2 + 4096u + 4096` Mod 5: `v^2 = u^7 + 4u^6 + u^5 + 4u^4 + u^3 + 4u^2 + u + 1`.
 
-Zero `sorry`, zero `nlinarith`.  The orbit theorems are `decide` on the
-explicit Cantor arithmetic below (independently cross-checked in Python:
-ord_5(D0) = 53, extra F5-points (4,2), (4,3) outside the orbit).
+Zero `sorry`, zero `nlinarith`, standard axioms only.
 
 Proves:
-  1. `c4_mod5_ord_53`: `D0` has exact order `53` in `J(C_4)(F5)`
-     (note `#J(C_4)(F5) = 106 = 2 * 53`, see `h2_n8_chabauty.lean`).
-  2. `c4_mod5_orbit_curve_pts`: the ONLY finite points of `C_4(F5)` whose
-     divisor lies in `<D0 mod 5>` are `(0, 4)` (k = 1) and `(0, 1)`
-     (k = 52), plus infinity at k = 0.  Hence, GIVEN the labelled
-     Selmer/Chabauty hypotheses in `h2_n8_chabauty.lean` (rank 1, odd
-     index, so the reduction image is exactly `<D0 mod 5>`), the other
-     two residue disks at p = 5 contain no rational point.
-  3. `padic5_tail_strict`: the valuation inequality replacing Strassmann
-     on simple-zero disks at p = 5.
--/
+  1. `c4_mod5_ord_53`: `D_0 = [(0, 4) - ∞]` has exact order `53` in `J(C_4)(𝔽_5)`.
+  2. `c4_mod5_orbit_curve_pts`: The ONLY finite points of `C_4(𝔽_5)` in `⟨D_0 mod 5⟩`
+     are `(0, 4)` (at `k = 1`) and `(0, 1)` (at `k = 52`).
+  3. `padic5_tail_strict`: `5^e ∣ n → 2 ≤ n → 1 ≤ k → k + e + 1 ≤ n * k`. -/
 
 namespace GoormaghtighC4Mod5
-
-/-! ## 1. Explicit `ZMod 5` polynomial & Cantor arithmetic (100% decidable) -/
 
 abbrev F5 := ZMod 5
 abbrev Poly5 := List F5
 
-def pTrim : Poly5 → Poly5 := fun a => (a.reverse.dropWhile (· == 0)).reverse
+def pTrim (a : Poly5) : Poly5 := (a.reverse.dropWhile (· == 0)).reverse
 
 def pAdd : Poly5 → Poly5 → Poly5
   | [], b => pTrim b
@@ -42,7 +26,6 @@ def pAdd : Poly5 → Poly5 → Poly5
   | x :: xs, y :: ys => pTrim ((x + y) :: pAdd xs ys)
 
 def pNeg (a : Poly5) : Poly5 := pTrim (a.map (-·))
-
 def pSub (a b : Poly5) : Poly5 := pAdd a (pNeg b)
 
 def pScale (c : F5) (a : Poly5) : Poly5 :=
@@ -70,13 +53,12 @@ def pDivModAux : ℕ → Poly5 → Poly5 → Poly5 → Poly5 × Poly5
   | fuel + 1, b, q, r =>
     let r' := pTrim r
     let b' := pTrim b
-    if r'.length < b'.length || b'.isEmpty then
-      (pTrim q, r')
+    if r'.length < b'.length || b'.isEmpty then (pTrim q, r')
     else
-      let dd := r'.length - b'.length
-      let c := pLC r' * (pLC b')⁻¹
-      let term := pShift dd [c]
-      pDivModAux fuel b' (pAdd q term) (pSub r' (pMul term b'))
+       let dd := r'.length - b'.length
+       let c := pLC r' * (pLC b')⁻¹
+       let term := pShift dd [c]
+       pDivModAux fuel b' (pAdd q term) (pSub r' (pMul term b'))
 
 def pDivMod (a b : Poly5) : Poly5 × Poly5 :=
   let a' := pTrim a
@@ -85,33 +67,28 @@ def pDivMod (a b : Poly5) : Poly5 × Poly5 :=
 def pDiv (a b : Poly5) : Poly5 := (pDivMod a b).1
 def pMod (a b : Poly5) : Poly5 := (pDivMod a b).2
 
-def pXGcdAux : ℕ → Poly5 → Poly5 → Poly5 → Poly5 → Poly5 → Poly5 →
-    Poly5 × Poly5 × Poly5
+def pXGcdAux : ℕ → Poly5 → Poly5 → Poly5 → Poly5 → Poly5 → Poly5 → Poly5 × Poly5 × Poly5
   | 0, oldR, _, oldS, _, oldT, _ => (pMonic oldR, oldS, oldT)
   | fuel + 1, oldR, r, oldS, s, oldT, t =>
     let r' := pTrim r
     if r'.isEmpty then
-      let inv := (pLC oldR)⁻¹
-      (pScale inv oldR, pScale inv oldS, pScale inv oldT)
+       let inv := (pLC oldR)⁻¹
+       (pScale inv oldR, pScale inv oldS, pScale inv oldT)
     else
-      let (q, rem) := pDivMod oldR r'
-      pXGcdAux fuel r' rem s (pSub oldS (pMul q s)) t (pSub oldT (pMul q t))
+       let (q, rem) := pDivMod oldR r'
+       pXGcdAux fuel r' rem s (pSub oldS (pMul q s)) t (pSub oldT (pMul q t))
 
 def pXGcd (a b : Poly5) : Poly5 × Poly5 × Poly5 :=
   pXGcdAux (a.length + b.length + 2) (pTrim a) (pTrim b) [1] [] [] [1]
 
-/-- Curve polynomial `F8(u) = u^7 + 4u^6 + u^5 + 4u^4 + u^3 + 4u^2 + u + 1`
-over `F5` (reduction of `u^7+4u^6+16u^5+64u^4+256u^3+1024u^2+4096u+4096`). -/
+/-- `F_8(u) mod 5 = 1 + u + 4u^2 + u^3 + 4u^4 + u^5 + 4u^6 + u^7`. -/
 def curveF5 : Poly5 := [1, 1, 4, 1, 4, 1, 4, 1]
 
-/-- Reduced Mumford divisor `(u, v)` on `J(C_4)(F5)`, `deg u <= 3`. -/
 abbrev Div5 := Poly5 × Poly5
-
 def divZero5 : Div5 := ([1], [])
-
-/-- `D_0 = [(0, 64) - infinity]`, reduced mod 5 to `[(0, 4) - infinity]`. -/
 def divD0_5 : Div5 := ([0, 1], [4])
 
+/-- Genus-3 Cantor reduction (`deg u ≤ 3`, i.e., `u.length ≤ 4`). -/
 def cantorReduceAux : ℕ → Poly5 → Poly5 → Div5
   | 0, u, v => (pMonic u, pMod v (pMonic u))
   | fuel + 1, u, v =>
@@ -119,9 +96,9 @@ def cantorReduceAux : ℕ → Poly5 → Poly5 → Div5
     let v' := pMod v u'
     if u'.length ≤ 4 then (u', v')
     else
-      let uNew := pMonic (pDiv (pSub curveF5 (pMul v' v')) u')
-      let vNew := pMod (pNeg v') uNew
-      cantorReduceAux fuel uNew vNew
+       let uNew := pMonic (pDiv (pSub curveF5 (pMul v' v')) u')
+       let vNew := pMod (pNeg v') uNew
+       cantorReduceAux fuel uNew vNew
 
 def cantorAdd5 (D1 D2 : Div5) : Div5 :=
   let (u1, v1) := D1
@@ -148,24 +125,16 @@ def ptDiv5 (u0 v0 : F5) : Div5 :=
 def onCurve5 (u0 v0 : F5) : Bool :=
   v0 * v0 == 1 + u0 * (1 + u0 * (4 + u0 * (1 + u0 * (4 + u0 * (1 + u0 * (4 + u0))))))
 
-
-/-! ## 2. Verified Mod-5 Orbit Theorems -/
-
-/-- `D0` has exact order `53` in `J(C_4)(F5)`. -/
 theorem c4_mod5_ord_53 :
     cantorMul5 53 divD0_5 = divZero5 ∧
     ∀ k ∈ List.range 53, k ≠ 0 → cantorMul5 k divD0_5 ≠ divZero5 := by
   decide
 
-/-- The ONLY finite points `(u0, v0) ∈ C_4(F5)` with `[(u0,v0)-inf] ∈ <D0>`
-are `(0, 4)` (at `k = 1`) and `(0, 1)` (at `k = 52`). -/
 theorem c4_mod5_orbit_curve_pts :
     ∀ u0 v0 : F5, onCurve5 u0 v0 = true →
-      (∃ k ∈ List.range 53, cantorMul5 k divD0_5 = ptDiv5 u0 v0) →
-      (u0 = 0 ∧ v0 = 4) ∨ (u0 = 0 ∧ v0 = 1) := by
+       (∃ k ∈ List.range 53, cantorMul5 k divD0_5 = ptDiv5 u0 v0) →
+       (u0 = 0 ∧ v0 = 4) ∨ (u0 = 0 ∧ v0 = 1) := by
   decide
-
-/-! ## 3. 5-adic Simple-Zero Tail Inequality (Replaces Strassmann) -/
 
 private theorem five_pow_ge : ∀ e : ℕ, 1 ≤ e → e + 2 ≤ 5 ^ e
   | 0, he => by omega
@@ -174,16 +143,12 @@ private theorem five_pow_ge : ∀ e : ℕ, 1 ≤ e → e + 2 ≤ 5 ^ e
     have ih := five_pow_ge (e + 1) (by omega)
     rw [pow_succ]; omega
 
-/-- For `n ≥ 2`, `k ≥ 1`, if `5^e ∣ n` then `n * k ≥ k + e + 1`.
-Thus in `F(t) = c1 t + ∑_{n≥2} (cn/n) t^n` with `c1` a 5-adic unit and
-`v5(t) = k ≥ 1`, every `n ≥ 2` term has strictly higher valuation than
-`c1 t`, forcing `F(t) ≠ 0` on a simple-zero disk. -/
-theorem padic5_tail_strict {n k e : ℕ} (hn : 2 ≤ n) (hk : 1 ≤ k)
-    (hdvd : 5 ^ e ∣ n) : k + e + 1 ≤ n * k := by
+theorem padic5_tail_strict {n k e : ℕ} (hn : 2 ≤ n) (hk : 1 ≤ k) (hdvd : 5 ^ e ∣ n) :
+    k + e + 1 ≤ n * k := by
   have h1 : n - 1 ≤ (n - 1) * k := Nat.le_mul_of_pos_right (n - 1) (by omega)
   have h2 : n * k = (n - 1) * k + k := by
     calc n * k = ((n - 1) + 1) * k := by congr 1; omega
-      _ = (n - 1) * k + k := by ring
+       _ = (n - 1) * k + k := by ring
   rcases Nat.eq_zero_or_pos e with rfl | he1
   · omega
   · have hle : 5 ^ e ≤ n := Nat.le_of_dvd (by omega) hdvd
