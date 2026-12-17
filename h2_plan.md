@@ -218,3 +218,35 @@ Zone3 math claimed, Jacobian/Selmer/Coleman + bnfcertify remain;
 Zone4 conditional abc tow6(4e15); Zone5 open (Blocker A1
 Sel^(2)<=g-2 / Cl(K_{2t})[2], Route B walls, box unsearchable).
 Credit: Gemini (Google) Neon High — theorem guidance.
+
+## T1-4/T1-5 Dual-Number Sign Lock + [62,600] survivors (2026-12-17, Jay/Gemini, UNVERIFIED, no Lean yet)
+Claim: all 4 remaining bases in [62,600] dead for all t>=1;
+all 30/30 Zone-5 survivors / 270 even bases 62<=y<=600 dead.
+T1-4: 2y^t+X sqrt(y-1)=alpha0 eps_+^k, N(alpha0)=3y+1,
+eps_+=T+W sqrt(y-1), N=+1, T>0. Positivity: u0^2-(y-1)v0^2=3y+1>0
+=> embeddings share sgn(u0); eps_+,conj>0 => sgn(U_k)=sgn(u0);
+U_k=2y^t>0 => u0>0. Mod y-1: Z[sqrt(y-1)]/(y-1)cong
+(Z/(y-1))[delta]/(delta^2), delta^2=0 (dual numbers).
+Odd q|(y-1): T^2=1 mod q, tau_q(eps_+) in {+1,-1};
+u0^2=3y+1=4 mod q, u0=2 sigma_q mod q. Simultaneous sign system
+(formula truncated in source) must hold all t>=1.
+Claimed: kills 9/24 Theory-1 solvable bases in [62,600] outright
+(66,92,246,276,336,416,426,456,540), locks k parity 11/24 more.
+Survivors: y=92 sign lock alone (tau7=-1,tau13=+1, neither parity
+gives +2 mod 91); y=576 parity collision (sign lock k odd both
+classes vs Theory1 mod576 + Theory2 CM k even); y=542 aux q=7
+(ord7(eps_+)=1, lcm=272, ROW TRUNCATED in source); y=596 aux
+q=61 (ord61(eps_+)=6, lcm=444, ROW TRUNCATED in source).
+Do not invent truncated completions; verify before use.
+T1-5: even square y=z^2, z>=4, non-principal classes dead.
+eps_+=z+sqrt(z^2-1), U_k=u0 z^k mod z^2-1, 2y^t=2 mod z^2-1:
+k even u0=2, k odd u0=2z (mod z^2-1). Nagell bound: minimal
+positive rep u0^2<=(3z^2+1)(z+1)/2 <(z^2-1)^2 for z>=4
+(z=4:122.5<225) => 0<u0<z^2-1, congruence=exact equality.
+u0=2 => v0^2=-3 impossible; u0=2z => v0=+-1 principal only.
+With principal kills in h2_real_quad_theory1.lean (unchecked):
+x^2+x+1=R_{2t}(z^2), even z>=4,t>=2 => t>=z^2=y, no caveat.
+Next claimed: bank T1-4/T1-5 Lean (~80 lines, not yet written);
+Richaud-Degert y-1=m^2+r, r|4m generalisation proposed.
+Status: UNVERIFIED computation/theory, Zone 5 / R1.H2 still open.
+Credit: Gemini (Google) Neon High — theorem guidance.
