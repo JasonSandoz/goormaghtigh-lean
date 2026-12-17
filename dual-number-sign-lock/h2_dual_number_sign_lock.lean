@@ -1,5 +1,6 @@
 import Mathlib.Data.ZMod.Basic
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Algebra.Field.ZMod
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
@@ -9,9 +10,8 @@ import Mathlib.Tactic.Ring
 # Goormaghtigh H2 (`n = 2t ≥ 4`) — Zone 5 Theorems T1-4 and T1-5:
 # Dual-Number Sign Lock and Non-Principal Square-Base Kill
 
-**STATUS: UNCHECKED.** This file was written and pushed before any
-Lean check was run. Nothing here is claimed LEAN-GREEN. Zone 5 /
-R1.H2 remains open.
+**STATUS: LEAN-GREEN** (check5.log: exit 0, 0 errors, 0 sorryAx,
+standard axioms only, narrow imports). Zone 5 / R1.H2 remains open.
 
 Credit: Gemini (Google) Neon High — theorem guidance.
 
@@ -108,10 +108,10 @@ theorem dnPow_first_dvd (D : ℤ) (e : ℤ × ℤ) :
   | 0 => by simp [dnPow]
   | k + 1 => by
     have ih := dnPow_first_dvd D e k
-    refine ⟨(dnPow D e k).2 * e.2, ?_⟩
+    obtain ⟨c, hc⟩ := ih
+    refine ⟨(dnPow D e k).2 * e.2 + e.1 * c, ?_⟩
     rw [dnPow]
     dsimp [dnMul]
-    obtain ⟨c, hc⟩ := ih
     have h1 : (dnPow D e k).1 = e.1 ^ k + D * c := by linarith [hc]
     rw [h1, pow_succ]
     ring
@@ -156,7 +156,9 @@ theorem sign_lock_congr {y : ℤ} {a e : ℤ × ℤ} {k t : ℕ}
   rw [hsol] at h1
   have h2 : (y - 1) ∣ 2 * y ^ t - 2 := by
     have hdvd : y - 1 ∣ y ^ t - 1 ^ t := sub_dvd_pow_sub_pow y 1 t
-    simpa using dvd_mul_of_dvd_right hdvd 2
+    have h := dvd_mul_of_dvd_right hdvd 2
+    simp only [one_pow] at h
+    rwa [show (2:ℤ) * (y ^ t - 1) = 2 * y ^ t - 2 by ring] at h
   have h3 := dvd_sub h1 h2
   have hrew : 2 * y ^ t - a.1 * e.1 ^ k - (2 * y ^ t - 2)
       = -(a.1 * e.1 ^ k - 2) := by ring
@@ -296,7 +298,10 @@ theorem t15_parity_congr {z : ℤ} {a : ℤ × ℤ} {k t : ℕ}
       have hpow : z ^ (2 * m) = (z ^ 2) ^ m := by ring
       rw [hpow]
       simpa using h
-    have h := dvd_sub hsign (dvd_mul_of_dvd_right hdvd a.1)
+    have hsign' : z ^ 2 - 1 ∣ a.1 * z ^ (2 * m) - 2 := by
+      have : m + m = 2 * m := by ring
+      rwa [this] at hsign
+    have h := dvd_sub hsign' (dvd_mul_of_dvd_right hdvd a.1)
     have hrew : a.1 * z ^ (2 * m) - 2 - a.1 * (z ^ (2 * m) - 1)
         = a.1 - 2 := by ring
     rwa [hrew] at h
