@@ -1196,3 +1196,105 @@ representative; the $[62,600]$ survivor computation (truncated
 $y=542$, $y=596$ rows still flagged in §18.2); principal-class
 $t\ge z^2$ kills (in `h2_real_quad_theory1.lean`, unchecked).
 Zone 5 / R1.H2 remains open.
+
+## 19. Theory 2 scorecard and H2 progress estimate (85–90%)
+
+**Status labels: UNVERIFIED / CONDITIONAL where stated.
+Percentages below are a Jay/Gemini progress estimate, not a
+verified measure. R1.H2 is not closed; Zone 5 remains open.
+No Lean check was run for this update.**
+Credit: Gemini (Google) Neon High — theorem guidance.
+
+### 19.1 Theory 2: CM biquadratic triple-norm identity
+
+For even $y$, $\gcd(y^t+1,R_t(y))=1$, so
+$x^2+x+1=(y^t+1)R_t(y)$ lifts in the UFD $\mathbb Z[\omega]$,
+$\omega^2+\omega+1=0$. In the degree-4 CM biquadratic field
+$L=\mathbb Q(\omega,\sqrt{y-1})$ (unit rank 1, as for
+$\mathbb Q(\sqrt{y-1})$), a single element $\Xi$ has three
+subfield norms collapsing to closed forms: to
+$K^+=\mathbb Q(\sqrt{y-1})$, to
+$K^-=\mathbb Q(\sqrt{-3(y-1)})$, and to
+$K_0=\mathbb Q(\omega)$, with $Z\bar Z=3y+1$ for the Eisenstein
+norm $Z$. Multiplying the three norms and dividing by
+$N_{L/\mathbb Q}(\Xi)=3y+1$ gives the exact square identity
+banked (unchecked) in `h2_cm_biquad_theory2.lean` (§17):
+
+```math
+(3y+1)\Xi^2=
+\bigl(2y^t-(2x+1)\sqrt{y-1}\bigr)
+\bigl(2-\sqrt{-3(y-1)}\bigr)Z .
+```
+
+Substituting Theory 1's
+$2y^t-(2x+1)\sqrt{y-1}=\alpha_0\varepsilon_+^k$ turns each
+base into a global square test in $L^\times/(L^\times)^2$:
+for some $Z\in\mathbb Z[\omega]$ of norm $3y+1$ (only
+$2^{\omega(3y+1)+1}$ choices up to squares in $\mu_6$),
+
+```math
+\frac{\alpha_0\varepsilon_+^k\,
+\bigl(2-\sqrt{-3(y-1)}\bigr)Z}{3y+1}
+\quad\text{must be a square in }L.
+```
+
+### 19.2 CM 2-descent audit, 24 solvable bases in $[62,600]$
+
+Claimed audit (UNVERIFIED computation; 30 completely split
+primes of $L$ per base):
+
+| Outcome | Count | Bases | Explanation |
+|---|---|---|---|
+| Killed, all $t\ge1$ | $4/24$ | $66,336,372,456$ | No $\Xi\in L$ for any $k,Z$: ideal above $(\alpha_0)$ and $(2-\sqrt{-3(y-1)})$ has order 2 in $\mathrm{Cl}(L)[2]$, non-principal although all three subfield norms are principal |
+| Parity-locked per class | $12/24$ | $92,162,180,192,200,312,330,416,432,540,576,596$ | $\varepsilon_+\notin(L^\times)^2$; each class $\alpha_0$ allows one parity of $k$ ($576$: even $k$ on both classes) |
+| Both parities survive | $8/24$ | $126,246,276,366,426,510,522,542$ | $\varepsilon_+\in(K^{+\times})^2\subset(L^\times)^2$: $N(\varepsilon_-)=-1$ ($126,542$) or $D=y-1$ has a square factor ($246$: $245=5\cdot7^2$; $276$: $275=11\cdot5^2$) |
+
+Theory 2 alone does **not** kill the four Theory-1 circle-sieve
+survivors: every surviving mod-$y$ hit matches the CM-allowed
+parity ($92$: odd/even; $542$: both/both,
+$\varepsilon_+=\varepsilon_-^2$; $576$: even/even; $596$:
+odd/even). Their claimed deaths in §18 use the dual-number
+sign lock / auxiliary primes, with the $y=542,596$ rows still
+flagged truncated.
+
+**Ceiling (honest):** $L$ is CM over $K^+$, so
+$\operatorname{rank}\mathcal O_L^\times=1$ with the same
+regulator $R_y=\log\varepsilon_+\sim\sqrt y$ as Theory 1.
+When the ideal is principal ($20/24$ bases),
+$\Xi=\zeta\varepsilon_L^k\Xi_0$ still allows the $k=0$
+fundamental-solution window $6\le t\lesssim\sqrt y/2$ and the
+same large-$R_y$ Baker bottleneck. Local Hilbert-symbol norm
+conditions for $L/K^+$ are already satisfied on circle hits
+(e.g. $2y^t-(2x+1)\sqrt{y-1}\equiv1\pmod3$ for
+$y\equiv2\pmod6$), explaining the parity alignment.
+
+### 19.3 Complete Zone 5 scorecard
+
+| Direction | Proved / killed (as labelled) | Remaining wall |
+|---|---|---|
+| Route A: 2-Selmer + $p=2$ Chabauty on $C_t$ | $p=2$ square-closure, $v_t$, $\Phi_2$ formal group, exact-3 $p=2$ Chabauty (Blocker A2); $C_3$–$C_5$ claimed | Uniform $\mathrm{Cl}(K_{2t})[2]$ control over $S_{2t-1}$-fields (Blocker A1); $v_t$ norm/mechanism flagged for repair in research audit |
+| Route B: two-place Padé, relative BHV | Diagonal Padé $=$ H1 polynomials; two-place auxiliary polynomials collapse | Every prime $p\mid t$ divides $h(\mathcal O_y)$ at $\ell=0$ |
+| ATG / Hermite transport | Effective $abc$: $4y^{2t}\le\operatorname{tow}_6(4\cdot10^{15})$ conditional; Gumbel drops $\operatorname{tow}_6\to\operatorname{tow}_5$ claimed | Sylvester–Fredholm $h(R)+h(R^{-1})\ge\Omega(1/\varepsilon)$ locks the tower |
+| Thue–Minkowski / biquadratic $\mathcal O_y$ | $q^d\Psi=\pm\alpha\beta^d$ decomposition | Reduced norm $q\sim y^{0.69\text{--}0.96}$ cancels $d$ in Matveev 3-log bound |
+| Theory 1: $\mathbb Z[\sqrt{y-1}]$ | $y=m^2+1$; square bases $2\le t<y$ principal, extended §18; $26/30$ bases in $[62,600]$ claimed | Generic regulator $R_y\sim\sqrt y$, $k=0$ window |
+| Theory 2: Eisenstein $\to$ CM $L$ | Triple-norm and $(3y+1)\Xi^2$ identity (Lean unchecked); $4/24$ bases via $\mathrm{Cl}(L)[2]$ claimed | Same unit rank 1 and $R_y\sim\sqrt y$ when principal |
+| Theory 3: Archimedean BGK over $\mathbb Q(\sqrt{y-1})$ | Exact norm calculation | Conjugate $\bar L_r\sim y^{+t(2r+1)}$ cancels $y^{-t(2r+1)}$ |
+
+### 19.4 H2 progress breakdown: roughly 85–90%
+
+Estimate only; conditional/unchecked items are not done.
+
+| Part | Status | Approx. |
+|---|---|---|
+| Zone 1: $t=2$, all $y\ge2$ | Closed, Lean-green, standard axioms | 100% |
+| Zone 2: $2\le y\le60$, odd $y$, $y\equiv4\pmod6$, prime powers, non-Wieferich pronic, $\ell\ge1$ non-pronic | Math claimed closed; Lean written, checks pending | ~95% |
+| Zone 3: fixed $t=3,4,5$, all $y\ge2$ | Math claimed via 1-prime Chabauty–Coleman ($C_3$ $p=13$, $C_4$ $p=2/5$, $C_5$ $p=3$); sieve/tail Lean written; Jacobian/2-Selmer/Coleman Lean and class-number certification remain | ~85% |
+| Zone 4: $4y^{2t}>\operatorname{tow}_6(4\cdot10^{15})$, even $y\ge8$, $t\ge6$ | Conditional on $abc$ Theorem A; Lean written unchecked; wiring to effective $abc$ remains | ~90% |
+| Zone 5: $y\ge62$ even composite, $t\ge6$, $\ell=0$, $4y^{2t}\le\operatorname{tow}_6(4\cdot10^{15})$ | Cut by Z5 cuts, sign locks, square-base and CM descent claims; still genuinely open in full generality | ~65–70% |
+
+Practically: R1.H2 is reduced to Zone 5 conditional on the
+$abc$ bound and $t=3,4,5$ Chabauty/Selmer closures, with
+family kills inside Zone 5. 100% requires either a uniform
+Zone 5 breakthrough or completing Lean checks/formalisation
+of the solved pieces with zero `sorry` on standard axioms.
+Zone 5 / R1.H2 remains open.
