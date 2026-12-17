@@ -10,8 +10,10 @@ This branch records work on the even-length case of the Goormaghtigh
 equation: a repunit of even length $2t \ge 4$ in base $a$ equalling a
 three-digit repunit in a larger base $b$,
 
-$$R_{2t}(a) \;=\; \frac{a^{2t}-1}{a-1} \;=\; b^2+b+1 \;=\; R_3(b),
-\qquad 2 \le a < b,\;\; t \ge 2.$$
+```math
+R_{2t}(a) \;=\; \frac{a^{2t}-1}{a-1} \;=\; b^2+b+1 \;=\; R_3(b),
+\qquad 2 \le a < b,\;\; t \ge 2.
+```
 
 The case $t = 2$ is proved unconditionally in Lean 4 and kernel-checked
 with only the standard axioms. For $t \ge 3$ the problem is **open** in
@@ -52,14 +54,18 @@ Two reformulations drive everything that follows.
 
 **Factorisation.** Since the length is even,
 
-$$R_{2t}(a) \;=\; R_t(a)\,\bigl(a^t + 1\bigr) \;=\; b^2 + b + 1. \tag{1}$$
+```math
+R_{2t}(a) \;=\; R_t(a)\,\bigl(a^t + 1\bigr) \;=\; b^2 + b + 1. \qquad (\text{1})
+```
 
 **Quadratic form.** Clearing denominators in
 $(a-1)(b^2+b+1) = a^{2t} - 1$ and completing the square in $b$ gives
 
-$$(a-1)(2b+1)^2 + (3a+1) \;=\; 4a^{2t},
+```math
+(a-1)(2b+1)^2 + (3a+1) \;=\; 4a^{2t},
 \qquad\text{equivalently}\qquad
-\bigl(2a^t\bigr)^2 - (a-1)(2b+1)^2 \;=\; 3a+1. \tag{2}$$
+\bigl(2a^t\bigr)^2 - (a-1)(2b+1)^2 \;=\; 3a+1. \qquad (\text{2})
+```
 
 Equation (2) is a norm equation in the quadratic order
 $\mathcal{O}_a = \mathbb{Z}[\omega_a]$ of discriminant
@@ -128,8 +134,7 @@ $t \ge 2$. Then:*
    but the second factor exceeds $3a+1$ for $t \ge 2$.)
 
 Consequently every solution has $a \equiv 0 \pmod 6$ or
-$a \equiv 2 \pmod 6$ with $t$ odd, $3 \nmid t$, $a \not\equiv 8
-\pmod 9$, and no bad prime dividing $a+1$; in $[2, 60]$ the survivors
+$a \equiv 2 \pmod 6$ with $t$ odd, $3 \nmid t$, $a \not\equiv 8 \pmod 9$, and no bad prime dividing $a+1$; in $[2, 60]$ the survivors
 of the congruence kills alone are $a \equiv 0 \pmod 6$ together with
 $\{2, 20, 38, 56\}$.
 
@@ -139,7 +144,9 @@ Equation (2) says that the element $\gamma_u \in \mathcal{O}_a$
 attached to a solution (with $\gamma_u$'s second coordinate equal to
 $\pm 1$) has norm
 
-$$N(\gamma_u) \;=\; (a-1)\,a^{2t}. \tag{3}$$
+```math
+N(\gamma_u) \;=\; (a-1)\,a^{2t}. \qquad (\text{3})
+```
 
 **Theorem 3** (aligned collapse; `h2_free_aligned.lean`,
 `aligned_impossible_pos/neg`, `prime_power_impossible_h2`).
@@ -168,15 +175,18 @@ $a-1$, with $\mathfrak{R}_{a-1}^2 = (a-1)$. The factorisation of
 $(\gamma_u)$ and the unit group $\mathcal{O}_a^\times = \{\pm 1\}$
 (for $|D| = (a-1)(3a+1) > 4$) force the class-group relation
 
-$$[\mathfrak{A}]^{4t} \;=\; [\mathfrak{R}_{a-1}]
-\qquad\text{in } \mathrm{Cl}(\mathcal{O}_a), \tag{4}$$
+```math
+[\mathfrak{A}]^{4t} \;=\; [\mathfrak{R}_{a-1}]
+\qquad\text{in } \mathrm{Cl}(\mathcal{O}_a), \qquad (\text{4})
+```
 
 where $[\mathfrak{R}_{a-1}]$ has order $2$. Writing
-$\mathrm{ord}([\mathfrak{A}]) = 8m$ when $8 \mid
-\mathrm{ord}([\mathfrak{A}])$, (4) forces $t = m(2\ell+1)$ for some
+$\mathrm{ord}([\mathfrak{A}]) = 8m$ when $8 \mid \mathrm{ord}([\mathfrak{A}])$, (4) forces $t = m(2\ell+1)$ for some
 $\ell \ge 0$ and a collapse
 
-$$\gamma_u \;=\; \pm\, \Psi \Phi^{\ell}, \tag{5}$$
+```math
+\gamma_u \;=\; \pm\, \Psi \Phi^{\ell}, \qquad (\text{5})
+```
 
 where $\Psi$ generates
 $\mathfrak{R}_{a-1}\mathfrak{A}^{2m}\bar{\mathfrak{B}}^{2m}$
@@ -242,8 +252,7 @@ formalised, would sharpen Track B considerably:
    $a^{2\ell}$ gives $(\Psi\Phi^\ell).y \ne \pm 1$ for all
    $\ell \ge 1$, replacing the six stride tables by one theorem and
    killing infinitely many bases. The only possible exceptions have
-   $2k+1$ composed exclusively of Wieferich primes ($1093, 3511,
-   \dots$).
+   $2k+1$ composed exclusively of Wieferich primes ($1093, 3511, \dots$).
 
 ---
 
@@ -251,8 +260,10 @@ formalised, would sharpen Track B considerably:
 
 For fixed $t$, equation (2) defines the hyperelliptic curve
 
-$$C_t : \; x^2 + x \;=\; y^{2t-1} + y^{2t-2} + \dots + y,
-\qquad g(C_t) = t - 1,$$
+```math
+C_t : \; x^2 + x \;=\; y^{2t-1} + y^{2t-2} + \dots + y,
+\qquad g(C_t) = t - 1,
+```
 
 with known rational points $\{\infty, (0,0), (0,-1)\}$ only. A solution
 of the even-length equation at exponent $t$ gives a further rational
@@ -273,8 +284,10 @@ sign error in the $c_2$ coefficient is superseded; the file
 `h2_n6_chabauty.lean` still contains the superseded values
 $23, 24, 109$ and must be corrected before use) are
 
-$$\#J(C_3)(\mathbb{F}_p) = 7,\ 35,\ 120,\ 133,\ 208
-\quad\text{for } p = 2,\ 5,\ 7,\ 11,\ 13,$$
+```math
+\#J(C_3)(\mathbb{F}_p) = 7,\ 35,\ 120,\ 133,\ 208
+\quad\text{for } p = 2,\ 5,\ 7,\ 11,\ 13,
+```
 
 so $\gcd(35, 120, 133) = 1$ and the torsion is trivial; the divisor
 $D_0 = [(0,0) - \infty]$ has infinite order. A 2-Selmer computation on
@@ -336,14 +349,12 @@ labelled-hypothesis assembly in `h2_n8_chabauty.lean` (checks queued).
 
 Across $C_3, C_4$ and a computed $C_5$ ($n = 10$, genus 4, claimed
 rank $2$, class-number certification pending), a uniform structure is
-visible. The field $K_{2t} = \mathbb{Q}[z]/(z^{2t-1} + 4(z^{2t-2} +
-\dots + 1))$ is totally ramified at $2$ with uniformizer
+visible. The field $K_{2t} = \mathbb{Q}[z]/(z^{2t-1} + 4(z^{2t-2} + \dots + 1))$ is totally ramified at $2$ with uniformizer
 $\pi = z^t/2$; $u_1 = -3-z$ is a universal norm-$1$ unit with
 $(-3-z)(z^{2t-2}+\dots+1) = 1$; and the local image
 $J(C_t)(\mathbb{Q}_2)/2J(C_t)(\mathbb{Q}_2)$ is trapped in the top
 $t-1$ odd-valuation slots of
-$\mathcal{O}_{K_{2t},2}^\times/(\mathcal{O}_{K_{2t},2}^\times)^2
-\cong \mathbb{F}_2^{2t}$ (the "$p = 2$ valuation trap", proved on
+$\mathcal{O}_{K_{2t},2}^\times/(\mathcal{O}_{K_{2t},2}^\times)^2 \cong \mathbb{F}_2^{2t}$ (the "$p = 2$ valuation trap", proved on
 paper for all $t \ge 2$; algebraic core formalised in
 `h2_ct_algebra.lean` and `h2_p2_trap_core.lean`, checks queued).
 Cyclotomic divisors $d \mid 2t-1$, $d > 1$, contribute independent
@@ -478,7 +489,6 @@ wall stands.
   (Katz–Rabinoff–Zureick-Brown, 2016).
 - Bilu, Hanrot, Voutier, *Existence of primitive divisors of Lucas
   and Lehmer numbers*, J. Reine Angew. Math. 539 (2001).
-
 
 ## Architecture A / C5 (n = 10) — added before check, 2026-12-17
 
