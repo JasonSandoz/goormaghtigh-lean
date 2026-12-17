@@ -92,14 +92,16 @@ also closes at $a \ge 38$, at the cost of tighter margins.
 The method is the elementary Pade-approximation argument of
 Bennett, Gherga and Kreso [1, Section 5.1], adapted to the present
 normalization. Writing $M = 2m_0 + 1$, a solution gives a Pell-type
-identity relating a convergent of $\sqrt{(a-1)/a}$ to $2b + 1$, with
-approximation quality $|\Lambda| \le 2/a^{m_0}$. A determinant
+identity relating a convergent of $\sqrt{\dfrac{a-1}{a}}$ to $2b + 1$, with
+approximation quality
+
+$$|\Lambda| \le \frac{2}{a^{m_0}}.$$ A determinant
 argument applied to an auxiliary Pade pair $(P_1, Q_1)$ then yields
 a lower bound $\tfrac12 a^{2m_0} \le |Q_1|$, provided $Q_1$ is odd
 and $4 \mid t$ for the associated multiplier $t$; both conditions
 are supplied by the arithmetic of the convergent. The upper bound
 for $Q_1$ uses an all-positive form of the Pfaff identity, which
-removes a spurious factor $(1 + 1/a)^{m_1}$ present in the naive
+removes a spurious factor $\left(1 + \dfrac{1}{a}\right)^{m_1}$ present in the naive
 estimate, together with a sharp binomial bound at the retuned
 parameter $\lambda \approx 0.295$ and an AM-GM estimate for the
 remainder $\delta$. At $a = 40$ the resulting exponents are
@@ -123,10 +125,10 @@ $\mathcal{O}_a = \mathbb{Z}[\omega_a]$, where the generator and its
 minimal polynomial $\omega_a^2 = r_a \omega_a - s_a$ depend on the
 parity of $a$:
 
-| parity | $\omega_a$ | $(r_a, s_a)$ |
-|---|---|---|
-| $a$ even | $(1 + \theta)/2$ | $(1,\ a(3a-2)/4)$ |
-| $a$ odd | $\theta/2$ | $(0,\ (a-1)(3a+1)/4)$ |
+| Parity | $\omega_a$ | $(r_a, s_a)$ |
+|:---|:---:|:---:|
+| $a$ even | $\dfrac{1 + \theta}{2}$ | $\left(1,\ \dfrac{a(3a-2)}{4}\right)$ |
+| $a$ odd | $\dfrac{\theta}{2}$ | $\left(0,\ \dfrac{(a-1)(3a+1)}{4}\right)$ |
 
 with $\theta^2 = -(a-1)(3a+1)$. In both parities
 $\operatorname{disc}(\mathcal{O}_a) = -(a-1)(3a+1) \equiv 1
@@ -179,7 +181,7 @@ small bases:
    $[6, 39]$, non-aligned patterns are excluded by certificates in
    $\mathcal{O}_a$. Each certificate exhibits elements
    $\mu, \nu$ and a primitive ideal $\mathfrak{J}$ with
-   $1 < N(\mathfrak{J}) < (a-1)(3a+1)/4$ and
+   $1 < N(\mathfrak{J}) < \dfrac{(a-1)(3a+1)}{4}$ and
    $\mu \mathfrak{K} = \nu \mathfrak{J}$ for the relevant ideal
    $\mathfrak{K}$; a short norm argument then shows
    $\mathfrak{K}$ is not principal, contradicting the
@@ -189,7 +191,7 @@ small bases:
    $a = 10$ and $a = 21$ and a congruence argument at $a = 33$.
    As an example, at $a = 6$ the prime $\mathfrak{P}_2 = (2,
    \omega_6)$ satisfies $\mathfrak{P}_2^8 = (8 - 3\omega_6)$ and
-   $\mathfrak{J} = \mathfrak{P}_2^4$ has norm $16 < 95/4$ and is
+   $\mathfrak{J} = \mathfrak{P}_2^4$ has norm $16 < \dfrac{95}{4}$ and is
    not principal.
 
 On paper this exhausts $3 \le a \le 39$ for every odd $M \ge 5$,
@@ -207,8 +209,8 @@ The following files have passed kernel checking (exit status 0, no
 errors, no `sorry`, standard axioms). Logs are stored beside the
 sources.
 
-| file | content |
-|---|---|
+| File | Content |
+|:---|:---|
 | `chunk1.lean` (174 lines) | repunit API; $M = 5$ classification; $M = 7$ excluded |
 | `runge1.lean` (275), `runge2.lean` (1025) | central-binomial convolution; Runge ceiling; completeness for $M = 9, 11, 13$ |
 | `fencepost.lean` (379) | $R_n(b) \ne R_{2n-1}(a)$ for $n \ge 4$ |
@@ -216,7 +218,7 @@ sources.
 | `pell1.lean` (174) | Pell descent; H1 closure conditional on a named hypothesis (Le's lemma). Superseded by Section 3; retained as a fallback |
 | `abc-nat1.lean` (184), `abc2.lean` (1012) | conditional finiteness modulo an explicit abc-type hypothesis. A bound, not a classification |
 | `h2mod5.lean` (126) | mod-5 exclusion for H2; subsumed by the upstream tree |
-| `jacobi257.lean` (178), `jacobi205.lean` (175) | Jacobi-symbol thinning for H2. Congruence methods of this type provably cannot close H2 (Chinese remainder / Hensel obstruction) and are not being extended |
+| `jacobi257.lean` (178), `jacobi205.lean` (175) | Jacobi-symbol thinning for H2. Congruence methods of this type provably cannot close H2 (Chinese remainder and Hensel obstruction) and are not being extended |
 
 ### 4.2 Files under active development
 
@@ -225,7 +227,7 @@ yet passed checking in full.
 
 - **`bgk1-jay.lean`** (230 lines) — Section 3.1, first module: the
   Pell identity $a(2a^{m_0})^2 - (a-1)(2b+1)^2 = 3a + 1$, the
-  bounds $0 < \Lambda \le 2/a^{m_0}$ and $Q \le 3a^{m_0}$, and the
+  bounds $0 < \Lambda \le \dfrac{2}{a^{m_0}}$ and $Q \le 3a^{m_0}$, and the
   determinant lower bound for $|Q_1|$ under the hypotheses that
   $Q_1$ is odd and $4 \mid t$ (with $2 \le m_0$). The first check
   failed with a single error (a redundant `simp only []` at line
@@ -399,5 +401,5 @@ named hypothesis in `pell1.lean` and File 2; not required by
 Section 3.
 
 [4] Y. Bugeaud and T. N. Shorey, *On the Diophantine equation
-$(x^n - 1)/(x - 1) = (y^m - 1)/(y - 1)$*, J. Reine Angew. Math.
+$\dfrac{x^n - 1}{x - 1} = \dfrac{y^m - 1}{y - 1}$*, J. Reine Angew. Math.
 539 (2001). Used only in the withdrawn fallback file of Section 5.
