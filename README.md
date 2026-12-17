@@ -575,6 +575,35 @@ have likewise passed checking in full.
   this file is claimed as proved until the pending kernel
   check of the assembled imports passes.
 
+- **`h2_free_aligned.lean`** (444 lines; **check in
+  progress --- not yet green**) --- H2 free kills and the
+  aligned collapse in Jay notation
+  $R_{2t}(a) = b^2 + b + 1$, concatenated after
+  `quad_ideal_bridge.lean` and `hensel_split_full.lean`
+  in the check assembly `h2_free_aligned_check.lean`
+  (3031 lines). The stated contents are the parity
+  exclusion ($a$ odd impossible), $a \not\equiv 1
+  \pmod 3$, $a \equiv 2 \pmod 3$ forcing $t$ odd and
+  $a \not\equiv 8 \pmod 9$, $a - 1$ not a square, the
+  norm identity for `gammaElt` on an H2 solution, and
+  the aligned collapse (`aligned_impossible_pos`,
+  `aligned_impossible_neg`, `prime_power_impossible_h2`)
+  excluding every prime-power base $a = p^e \ge 3$ with
+  no Ramanujan-Nagell input. Check status at commit
+  time: check 1 failed with 19 errors
+  (`h2_free_aligned_check1.log`); check 2 failed with
+  5 errors (`h2_free_aligned_check2.log`), with
+  `not_odd_a`, `not_a_mod_nine_eq_eight`, and
+  `not_square_a_sub_one` already depending only on the
+  standard axioms and the remaining declarations still
+  carrying `sorryAx`; check 3 was running. Nothing in
+  this file is claimed as proved until a check passes.
+  The Track B and Rule B check assemblies
+  `h2_trackB_check.lean` (3425 lines) and
+  `h2_trackB_ruleB_check.lean` (4963 lines) are likewise
+  committed as checking scaffolding with no completed
+  check log yet.
+
 ### 4.3 Remaining formalization work for H1
 
 None. The `TrackCMain` interface is instantiated in
