@@ -1,4 +1,6 @@
-import Mathlib
+import Mathlib.Data.ZMod.Basic
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Tactic
 
 /-!
 # Goormaghtigh H2, Path 1A: the `n = 8` (`t = 4`) Chabauty curve `C_4`
