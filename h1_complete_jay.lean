@@ -42,7 +42,8 @@ theorem repunit_eq_to_quad_eq {a b m0 : ℕ} (ha : 2 ≤ a)
       = 4 * (a : ℤ) ^ (2 * m0 + 1) := by
   have hpell := pell_identity ha hsol
   have hpow : (a : ℤ) * (2 * (a : ℤ) ^ m0) ^ 2 = 4 * (a : ℤ) ^ (2 * m0 + 1) := by
-    rw [pow_succ, mul_comm 2 m0, pow_mul]; ring
+    rw [show (2 * m0 + 1) = m0 + m0 + 1 by omega,
+      pow_succ (a : ℤ) (m0 + m0), pow_add]; ring
   linear_combination -hpell + hpow
 
 /-! ## 2. Inline Runge squeezes for `M ∈ {5, 7, 9}` (`a ≥ 40`, zero `nlinarith`) -/
