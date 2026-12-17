@@ -445,7 +445,7 @@ status stated honestly in the commit message.
 | File | Content | Status |
 |---|---|---|
 | `h2_r2_h1.lean` | Theorem 1 ($t = 2$) | **Lean-green**, standard axioms |
-| `h2_free_aligned.lean` | Theorems 2–3 | check 4: 2 errors; patch/restart queued |
+| `h2_free_aligned.lean` | Theorems 2–3 | **GREEN** check 5: 0 errors, standard axioms |
 | `h2_free_kills.lean` | Theorem 2 (standalone) | check started, no verdict |
 | `h2_trackB_engine.lean` | Rule A, aligned core | unchecked assembly |
 | `h2_trackB_ruleB.lean` | Rule B, pronic stride | check running, log empty |
@@ -520,7 +520,7 @@ committed on this branch. Honest check status at snapshot time:
 - Green in Lean: `h2_r2_h1.lean` (t = 2) Check 4, standard axioms only.
   Earlier logs Check 1 (6 errors), Check 2 (6 errors), Check 3 (1 error)
   are included for the record.
-- Not green: `h2_free_aligned` Check 3 and Check 4 each 2 errors with
+- Green: `h2_free_aligned` Check 5, 0 errors, standard axioms (Checks 3–4 had 2 errors with
   `sorryAx` present; Check 5 running, log empty at snapshot.
 - Not green: `h2_trackB_ruleB` Check 1 failed (1 error); later check
   logs empty/running at snapshot. The updated
