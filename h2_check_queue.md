@@ -7,3 +7,6 @@
 6. h2_n6_chabauty
 7. h2_ct_algebra
 Patch/restart each, commit h2 before+after green detailed+README.
+8. c5_mod3_sieve
+9. h2_p2_trap_core
+10. h2_architectureA_hypotheses
