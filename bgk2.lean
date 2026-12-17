@@ -17,10 +17,14 @@ base, `b` the larger base. Desk leaf R1.H1.R2.H2 flips letters
 (desk x = b, y = a, n = M); every statement here is in a, b, m0.
 
 Target cutoff: `a ≥ 40`, `m0 ≥ 7` in the assembly (M ≥ 15; smaller odd M
-are Runge/chunk1 territory). Parameter choice `m1 = ceil(59*m0/200)`
-(≈ 0.295*m0, the retuning that makes both Module D and Module E margins
-positive at a = 40; λ = 2/7 fails the delta margin), `m2 = m0 + m1`, so
-the determinant gap `m2 - m1 = m0` is exact.
+are Runge/chunk1 territory). Parameter choice `m1 = floor(59*m0/200)`
+(≈ 0.295*m0, so `λ = m1/m0 ≤ 0.295`; the ceil choice makes
+the Module E numerics false at 19 values `m0 ≤ 58` at a = 40, while floor
+keeps the Q1 margin `E_Q(λ, 40) ≥ E_Q(0.295, 40) ≈ +0.0427` for every
+`m0 ≥ 1` and still clears the delta margin), `m2 = m0 + m1`, so
+the determinant gap `m2 - m1 = m0` is exact. Finite table `m0 ∈ [7, 199]`
+(193 values, exact `C2(m2)`; see Module D), tail `m0 ≥ 200`, where floor
+gives `λ ∈ [0.290, 0.295]` and both margins stay positive.
 
 Bridge target (bgk1-jay.lean, checked separately):
   q1_lower_bound_of_four_dvd (ha : 2 ≤ a)
@@ -38,8 +42,9 @@ namespace GoormaghtighBGK2
 /-- Local repunit, matching bgk1-jay.lean (submission files are standalone). -/
 def repunit (base digits : ℕ) : ℕ := ∑ i ∈ Finset.range digits, base ^ i
 
-/-- `m1 = ceil(59*m0/200) ≈ 0.295 * m0`. -/
-def m1Of (m0 : ℕ) : ℕ := (59 * m0 + 199) / 200
+/-- `m1 = floor(59*m0/200) ≈ 0.295 * m0` (Nat division is floor).
+    At `m0 = 7`, `m1 = 2`. -/
+def m1Of (m0 : ℕ) : ℕ := (59 * m0) / 200
 
 /-- `m2 = m0 + m1`; determinant gap `m2 - m1 = m0`. -/
 def m2Of (m0 : ℕ) : ℕ := m0 + m1Of m0
@@ -84,9 +89,26 @@ def C0P1rat (a m0 : ℕ) : ℚ :=
 
 /-! ## Elementary parameter arithmetic (written, unchecked) -/
 
-theorem m1Of_bounds {m0 : ℕ} (hm0 : 2 ≤ m0) :
-    59 * m0 ≤ 200 * m1Of m0 ∧ 200 * m1Of m0 ≤ 59 * m0 + 199
+/-- Floor bounds: `200*m1 ≤ 59*m0 < 200*m1 + 200` (i.e. `λ ≤ 0.295`
+    with rounding loss `< 1`), `m1 < m0`, and `1 ≤ m1` once `m0 ≥ 4`
+    (the assembly has `m0 ≥ 7`, where in fact `2 ≤ m1`). -/
+theorem m1Of_bounds {m0 : ℕ} (hm0 : 4 ≤ m0) :
+    200 * m1Of m0 ≤ 59 * m0 ∧ 59 * m0 < 200 * m1Of m0 + 200
     ∧ m1Of m0 < m0 ∧ 1 ≤ m1Of m0 := by
+  unfold m1Of
+  omega
+
+theorem m1Of_ge_two {m0 : ℕ} (hm0 : 7 ≤ m0) : 2 ≤ m1Of m0 := by
+  unfold m1Of
+  omega
+
+/-- Tail bounds: for `m0 ≥ 200`, `58*m0 ≤ 200*m1 ≤ 59*m0`, i.e.
+    `λ = m1/m0 ∈ [0.290, 0.295]`. This is what shrinks the finite
+    table to `m0 ∈ [7, 199]`: on the tail `E_Q(λ, 40) ≥ E_Q(0.295, 40)
+    ≈ +0.0427` (decreasing in `λ`) and `E_delta(λ, 40) ≥
+    E_delta(0.290, 40) ≈ +0.00202` (increasing on `(0, 0.295]`). -/
+theorem m1Of_bounds_tail {m0 : ℕ} (hm0 : 200 ≤ m0) :
+    58 * m0 ≤ 200 * m1Of m0 ∧ 200 * m1Of m0 ≤ 59 * m0 := by
   unfold m1Of
   omega
 
@@ -140,24 +162,43 @@ structure ModuleC where
 
 /-- Module D: delta bound at `a ≥ 40` (AM-GM remainder estimate, no Beta
     function; margin E_delta(40) ≈ +0.0229 nats/m0 at λ = 0.295).
-    Supplies bgk1's `hdelta`. -/
+    Supplies bgk1's `hdelta`. Split at the floor table/tail boundary:
+    the finite table `m0 ∈ [7, 199]` must use the exact `C2(m2)`
+    (= BGK's `C(m2, 2)`; e.g. at `m0 = 10`, `m1 = 2`, `m2 = 12`,
+    `C2(12) = 2^22`, giving `|delta| ≤ 0.146 < 1/6`), NOT the coarse
+    `C2(m2) ≤ (1/2) * 4^m2` + AM-GM bound, which at `m0 = 10`, `a = 40`
+    only gives `|delta| ≤ 0.292 > 1/6`. The coarse bound is reserved
+    for the tail `m0 ≥ 200`, where `λ ∈ [0.290, 0.295]`
+    (`m1Of_bounds_tail`) keeps `E_delta` positive. -/
 structure ModuleD where
-  delta_le : ∀ {a m0 : ℕ}, 40 ≤ a → 7 ≤ m0 → ∀ Q1 C0P1 : ℤ,
+  delta_le_table : ∀ {a m0 : ℕ}, 40 ≤ a → 7 ≤ m0 → m0 ≤ 199 →
+    ∀ Q1 C0P1 : ℤ,
+    (Q1 : ℚ) = Q1rat a m0 → (C0P1 : ℚ) = C0P1rat a m0 →
+    |(C0P1 : ℝ) - Real.sqrt ((a - 1 : ℝ) / a) * (Q1 : ℝ)| ≤ 1 / 6
+  delta_le_tail : ∀ {a m0 : ℕ}, 40 ≤ a → 200 ≤ m0 → ∀ Q1 C0P1 : ℤ,
     (Q1 : ℚ) = Q1rat a m0 → (C0P1 : ℚ) = C0P1rat a m0 →
     |(C0P1 : ℝ) - Real.sqrt ((a - 1 : ℝ) / a) * (Q1 : ℝ)| ≤ 1 / 6
 
 /-- Module E: Q1 upper bound via the all-positive Pfaff identity
     (kills the (1+1/a)^m1 loss; Q/binom ≤ 1), sharp binomial bound,
-    then the numeric table `m0 ∈ [7, 4999]` plus tail induction.
-    Margin E_Q(40) ≈ +0.0427 nats/m0. The final field is the numeric
-    contradiction in the exact form the assembly consumes; splitting it
-    into table + tail is Module E internal bookkeeping (bgk3/bgk4). -/
+    then the numeric contradiction, split at the floor table/tail
+    boundary: finite table `m0 ∈ [7, 199]` (193 values, exact integer
+    check at `a = 40`, monotone in `a`) plus tail `m0 ≥ 200`, where
+    `λ ∈ [0.290, 0.295]` (`m1Of_bounds_tail`) and
+    `E_Q(λ, 40) ≥ E_Q(0.295, 40) ≈ +0.0427` nats/m0. With ceil this
+    numerics statement was false at 19 values `m0 ≤ 58`; with floor it
+    holds at every `m0 ≥ 7` (exact-integer verified `m0 = 7..5000`
+    at `a = 40`). -/
 structure ModuleE where
   Q1_upper : ∀ {a m0 : ℕ}, 40 ≤ a → 7 ≤ m0 → ∀ Q1 : ℤ,
     (Q1 : ℚ) = Q1rat a m0 →
     |(Q1 : ℝ)| ≤ (Nat.choose (m1Of m0 + m2Of m0) (m1Of m0) : ℝ)
       * (C2 (m2Of m0) : ℝ) * (a : ℝ) ^ (m2Of m0)
-  numerics : ∀ {a m0 : ℕ}, 40 ≤ a → 7 ≤ m0 →
+  numerics_table : ∀ {a m0 : ℕ}, 40 ≤ a → 7 ≤ m0 → m0 ≤ 199 →
+    2 * (Nat.choose (m1Of m0 + m2Of m0) (m1Of m0) : ℝ)
+        * (C2 (m2Of m0) : ℝ)
+      < (a : ℝ) ^ (m0 - m1Of m0)
+  numerics_tail : ∀ {a m0 : ℕ}, 40 ≤ a → 200 ≤ m0 →
     2 * (Nat.choose (m1Of m0 + m2Of m0) (m1Of m0) : ℝ)
         * (C2 (m2Of m0) : ℝ)
       < (a : ℝ) ^ (m0 - m1Of m0)
@@ -193,16 +234,25 @@ theorem no_solution_a_ge_40 (hB : ModuleB) (hD : ModuleD) (hE : ModuleE)
     ring
   have hC0 : ∃ t : ℤ, C0P1 = (a : ℤ) ^ m0 * t ∧ (4 : ℤ) ∣ t :=
     ⟨2 ^ m0 * s, rfl, four_dvd_t_of_two_pow (by omega) s⟩
-  have hdelta := hD.delta_le ha hm0 Q1 C0P1 hQ1 hC0rat
+  have hdelta : |(C0P1 : ℝ) - Real.sqrt ((a - 1 : ℝ) / a) * (Q1 : ℝ)|
+      ≤ 1 / 6 := by
+    by_cases h200 : 200 ≤ m0
+    · exact hD.delta_le_tail ha h200 Q1 C0P1 hQ1 hC0rat
+    · exact hD.delta_le_table ha hm0 (by omega) Q1 C0P1 hQ1 hC0rat
   have hLower := hL.q1_lower_bound_of_four_dvd (by omega) h Q1 C0P1
     hQ1odd hC0 hdelta
   have hUpper := hE.Q1_upper ha hm0 Q1 hQ1
-  have hNum := hE.numerics ha hm0
+  have hNum : 2 * (Nat.choose (m1Of m0 + m2Of m0) (m1Of m0) : ℝ)
+        * (C2 (m2Of m0) : ℝ)
+      < (a : ℝ) ^ (m0 - m1Of m0) := by
+    by_cases h200 : 200 ≤ m0
+    · exact hE.numerics_tail ha h200
+    · exact hE.numerics_table ha hm0 (by omega)
   -- (1/2) a^(2m0) ≤ |Q1| ≤ binom * C2 * a^m2 and
   -- 2 * binom * C2 < a^(m0-m1) with m2 + (m0-m1) = 2*m0: contradiction.
   have ha0 : (0 : ℝ) < a := by exact_mod_cast (by omega : 0 < a)
   have hm1le : m1Of m0 ≤ m0 := by
-    have := (m1Of_bounds (by omega : 2 ≤ m0)).2.2.1
+    have := (m1Of_bounds (by omega : 4 ≤ m0)).2.2.1
     omega
   have hsplit : (a : ℝ) ^ (2 * m0)
       = (a : ℝ) ^ (m2Of m0) * (a : ℝ) ^ (m0 - m1Of m0) := by
