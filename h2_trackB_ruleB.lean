@@ -66,8 +66,7 @@ theorem mul_pow_one_add_smul_y (r s c : ℤ) (Ψ Δ : QuadElt) :
            (Nat.choose q i : ℤ) * c ^ i
              * (QuadElt.mul r s Ψ (powElt r s Δ i)).y
   | 0 => by
-    simp only [powElt, QuadElt.mul_one_right, Finset.sum_range_one, Nat.choose_self,
-     Nat.cast_one, pow_zero, one_mul]
+    simp [powElt, QuadElt.mul_one_right]
   | q + 1 => by
     have ih := mul_pow_one_add_smul_y r s c Ψ Δ q
     have ihΔ := mul_pow_one_add_smul_y r s c (QuadElt.mul r s Ψ Δ) Δ q
@@ -76,11 +75,15 @@ theorem mul_pow_one_add_smul_y (r s c : ℤ) (Ψ Δ : QuadElt) :
            (QuadElt.mul r s Ψ (powElt r s (QuadElt.add ⟨1, 0⟩ (QuadElt.smul c Δ)) q))
            (QuadElt.smul c (QuadElt.mul r s (QuadElt.mul r s Ψ Δ)
              (powElt r s (QuadElt.add ⟨1, 0⟩ (QuadElt.smul c Δ)) q))) := by
-     rw [powElt, qe_mul_add, QuadElt.mul_one_right, mul_smul_right, qe_mul_add, mul_smul_right]
-     congr 1
-     rw [QuadElt.mul_assoc, QuadElt.mul_assoc]
-     congr 1
-     rw [mul_comm_qe r s Δ]
+     have hcomm : QuadElt.mul r s (QuadElt.mul r s Ψ
+           (powElt r s (QuadElt.add ⟨1, 0⟩ (QuadElt.smul c Δ)) q)) Δ
+         = QuadElt.mul r s (QuadElt.mul r s Ψ Δ)
+           (powElt r s (QuadElt.add ⟨1, 0⟩ (QuadElt.smul c Δ)) q) := by
+       rw [QuadElt.mul_assoc,
+         mul_comm_qe r s (powElt r s (QuadElt.add ⟨1, 0⟩ (QuadElt.smul c Δ)) q) Δ,
+         ← QuadElt.mul_assoc]
+     rw [powElt, ← QuadElt.mul_assoc, qe_mul_add, QuadElt.mul_one_right,
+       mul_smul_right, hcomm]
     rw [hstep]
     change (QuadElt.mul r s Ψ (powElt r s (QuadElt.add ⟨1, 0⟩ (QuadElt.smul c Δ)) q)).y
        + c * (QuadElt.mul r s (QuadElt.mul r s Ψ Δ)
@@ -136,7 +139,7 @@ private theorem odd_prime_padic_kill {r s : ℤ} {p : ℕ} (hp : Nat.Prime p) (h
     (QuadElt.mul r s Ψ (powElt r s (QuadElt.add ⟨1, 0⟩ (QuadElt.smul ((p : ℤ) ^ 2) Δ)) q)).y ≠ -1 := by
   have hbin := mul_pow_one_add_smul_y r s ((p : ℤ) ^ 2) Ψ Δ q
   rw [Finset.sum_range_succ'] at hbin
-  simp only [Nat.choose_zero_right, Nat.cast_one, pow_zero, one_mul, powElt,
+  simp only [Nat.choose_zero_right, Nat.cast_one, pow_zero, one_mul, powElt_zero,
     QuadElt.mul_one_right, hΨy] at hbin
   -- First kill -1: sum is ≡ 1 (mod p^2), and p^2 ≥ 9 ∤ 2.
   have hne_neg : (QuadElt.mul r s Ψ
@@ -171,7 +174,13 @@ private theorem odd_prime_padic_kill {r s : ℤ} {p : ℕ} (hp : Nat.Prime p) (h
   set q' := q - 1
   have hqq' : q = q' + 1 := by omega
   rw [hqq', Finset.sum_range_succ'] at hbin
-  simp only [Nat.choose_one_right, pow_one, powElt_one] at hbin
+  simp only [Nat.zero_add, Nat.choose_one_right, pow_one, powElt_one] at hbin
+  have htail_eq : (∑ i ∈ Finset.range q',
+        (Nat.choose (q' + 1) (i + 1 + 1) : ℤ) * ((p : ℤ) ^ 2) ^ (i + 1 + 1)
+          * (QuadElt.mul r s Ψ (powElt r s Δ (i + 1 + 1))).y)
+      = ∑ i ∈ Finset.range q',
+        (Nat.choose (q' + 1) (i + 2) : ℤ) * ((p : ℤ) ^ 2) ^ (i + 2)
+          * (QuadElt.mul r s Ψ (powElt r s Δ (i + 2))).y := rfl
   have hlead_eq : -(((q' + 1 : ℕ) : ℤ) * (p : ℤ) ^ 2 * (QuadElt.mul r s Ψ Δ).y)
      = ∑ i ∈ Finset.range q',
          (Nat.choose (q' + 1) (i + 2) : ℤ) * ((p : ℤ) ^ 2) ^ (i + 2)
@@ -279,7 +288,10 @@ theorem h2_pronic_y_ne_pm_one {r s : ℤ} {p rad : ℕ} (hp : Nat.Prime p) (hp3 
   have hdiv : ℓ = rad * q + j := (Nat.div_add_mod ℓ rad).symm
   have hj_lt : j < rad := Nat.mod_lt ℓ (by omega)
   rcases Nat.eq_zero_or_pos j with hj0 | hj1
-  · have hq1 : 1 ≤ q := by omega
+  · have hq1 : 1 ≤ q := by
+      rcases Nat.eq_zero_or_pos q with hq0 | hq1
+      · rw [hq0, Nat.mul_zero, hj0, Nat.add_zero] at hdiv; omega
+      · exact hq1
     rw [hdiv, hj0, Nat.add_zero, powElt_mul, hΦr]
     exact odd_prime_padic_kill hp hp3 hΨy hndvd hq1
   · -- For 1 ≤ j < rad, (Ψ · Φ^(rad*q + j)).y ≡ (Ψ · Φ^j).y (mod p^2), contradicting hres.
@@ -290,33 +302,36 @@ theorem h2_pronic_y_ne_pm_one {r s : ℤ} {p rad : ℕ} (hp : Nat.Prime p) (hp3 
      induction n with
      | zero => simp [powElt]
      | succ n ih =>
-       rw [powElt, hΦr]
+       rw [powElt]
        have hstep := qe_mod_congr_mul r s ((p : ℤ) ^ 2)
-         (α2 := ⟨1, 0⟩) (β2 := ⟨1, 0⟩) ih.1 ih.2
-         ⟨Δ.x, by dsimp [QuadElt.add, QuadElt.smul]; ring⟩
-         ⟨Δ.y, by dsimp [QuadElt.add, QuadElt.smul]; ring⟩
-       simpa [QuadElt.mul] using hstep
+         (α1 := powElt r s (powElt r s Φ rad) n) (α2 := ⟨1, 0⟩)
+         (β1 := powElt r s Φ rad) (β2 := ⟨1, 0⟩) ih.1 ih.2
+         ⟨Δ.x, by rw [hΦr]; dsimp [QuadElt.add, QuadElt.smul]; ring⟩
+         ⟨Δ.y, by rw [hΦr]; dsimp [QuadElt.add, QuadElt.smul]; ring⟩
+       rwa [QuadElt.mul_one_right] at hstep
     have hcongr_y : (p : ℤ) ^ 2 ∣
        (QuadElt.mul r s Ψ (powElt r s Φ ℓ)).y - (QuadElt.mul r s Ψ (powElt r s Φ j)).y := by
      rw [hdiv, powElt_add, powElt_mul, ← QuadElt.mul_assoc,
          mul_comm_qe r s Ψ (powElt r s (powElt r s Φ rad) q), QuadElt.mul_assoc]
      have h := qe_mod_congr_mul r s ((p : ℤ) ^ 2)
-       (α2 := ⟨1, 0⟩) (β2 := QuadElt.mul r s Ψ (powElt r s Φ j))
+       (α1 := powElt r s (powElt r s Φ rad) q) (α2 := ⟨1, 0⟩)
+       (β1 := QuadElt.mul r s Ψ (powElt r s Φ j))
+       (β2 := QuadElt.mul r s Ψ (powElt r s Φ j))
        (hpow_congr q).1 (hpow_congr q).2 (by simp) (by simp)
      simpa [QuadElt.mul_one_left] using h.2
     have hres_j := hres j hj1 hj_lt
     constructor
     · intro h1
-     apply hres_j.1
-     rw [h1] at hcongr_y
-     exact dvd_neg.mp (by simpa [neg_sub] using hcongr_y)
+      apply hres_j.1
+      rw [h1] at hcongr_y
+      exact dvd_neg.mp (by simpa [neg_sub] using hcongr_y)
     · intro hm1
-     apply hres_j.2
-     rw [hm1] at hcongr_y
-     have : -1 - (QuadElt.mul r s Ψ (powElt r s Φ j)).y
-         = -((QuadElt.mul r s Ψ (powElt r s Φ j)).y + 1) := by ring
-     rw [this] at hcongr_y
-     exact dvd_neg.mp hcongr_y
+      apply hres_j.2
+      rw [hm1] at hcongr_y
+      have : -1 - (QuadElt.mul r s Ψ (powElt r s Φ j)).y
+          = -((QuadElt.mul r s Ψ (powElt r s Φ j)).y + 1) := by ring
+      rw [this] at hcongr_y
+      exact dvd_neg.mp hcongr_y
 
 /-! ## 2. H2 Rule B Collapse (`t = m * (2 * ℓ + 1)`) -/
 
@@ -347,7 +362,7 @@ theorem h2_ruleB_collapse_core {y t A B m ℓ : ℕ} (hy : 3 ≤ y) (he : Even y
     ∃ ζ : QuadElt, QuadElt.norm (rOf y) (sOf y) ζ = 1 ∧
      γ = QuadElt.mul (rOf y) (sOf y) ζ
        (QuadElt.mul (rOf y) (sOf y) Ψ (powElt (rOf y) (sOf y) Φ ℓ)) := by
-  have ht_split : 4 * m * ℓ + 2 * m = 2 * t := by linear_combination -2 * ht_eq
+  have ht_split : 4 * m * ℓ + 2 * m = 2 * t := by rw [ht_eq]; ring
   have hAa : A ∣ y := ⟨B, hAB⟩
   have hBa : B ∣ y := ⟨A, by rw [hAB, Nat.mul_comm]⟩
   have hy0 : (y : ℤ) ≠ 0 := by omega
@@ -385,7 +400,11 @@ theorem h2_ruleB_collapse_core {y t A B m ℓ : ℕ} (hy : 3 ≤ y) (he : Even y
     rw [QuadElt.norm_smul, QuadElt.norm_mul, norm_powElt, hψ0_norm, norm_alphaElt] at h1
     have hp : (A : ℤ) ^ (8 * m) * ((y : ℤ) ^ 2) ^ (2 * m)
        = ((A : ℤ) ^ (4 * m)) ^ 2 * (y : ℤ) ^ (4 * m) := by
-     rw [← pow_mul, ← pow_mul]; congr 1; ring
+     have e1 : ((y : ℤ) ^ 2) ^ (2 * m) = (y : ℤ) ^ (4 * m) := by
+       rw [← pow_mul, show 2 * (2 * m) = 4 * m by omega]
+     have e2 : ((A : ℤ) ^ (4 * m)) ^ 2 = (A : ℤ) ^ (8 * m) := by
+       rw [← pow_mul, show 4 * m * 2 = 8 * m by omega]
+     rw [e1, e2]
     have h2 : ((A : ℤ) ^ (4 * m)) ^ 2 * QuadElt.norm (rOf y) (sOf y) Φ
        = ((A : ℤ) ^ (4 * m)) ^ 2 * (y : ℤ) ^ (4 * m) := by linear_combination h1 + hp
     exact mul_left_cancel₀ (pow_ne_zero 2 (pow_ne_zero _ hA0)) h2
@@ -415,7 +434,9 @@ theorem h2_ruleB_collapse_core {y t A B m ℓ : ℕ} (hy : 3 ≤ y) (he : Even y
     have hα : (B : ℤ) ^ (4 * m) ∣ phi (conjRoot y CB) (powElt (rOf y) (sOf y) (alphaElt y) (2 * m)) := by
      rw [show 4 * m = 2 * (2 * m) by omega, pow_mul]; exact dvd_phi_pow_of_dvd (2 * m) hpoly hB2_alpha
     have h1 : (B : ℤ) ^ (4 * m) ∣ phi (conjRoot y CB) (QuadElt.smul ((A : ℤ) ^ (4 * m)) Φ) := by
-     rw [hΦ_eq]; exact dvd_phi_mul_right (by rwa [← pow_mul] at hpoly) ψ0 hα
+     rw [hΦ_eq]
+     exact dvd_phi_mul_right
+       (by rwa [← pow_mul, show 2 * (2 * m) = 4 * m by omega] at hpoly) ψ0 hα
     rw [phi_smul] at h1
     exact dvd_of_isCoprime_mul_left (hcopAB_Z.symm.pow_left.pow_right) h1
   have hΨ_A : (A : ℤ) ^ (2 * m) ∣ phi CA Ψ := by
@@ -482,14 +503,14 @@ theorem h2_ruleB_collapse_core {y t A B m ℓ : ℕ} (hy : 3 ≤ y) (he : Even y
   have hη_A : (A : ℤ) ^ (2 * m) ∣ phi CA η := by
     have h1 : (A : ℤ) ^ (2 * t) ∣ phi CA P :=
      dvd_phi_mul_left (dvd_trans (pow_dvd_pow (A : ℤ) (by omega)) hCA_poly) hγ_A _
-    rw [hη, hyZ, mul_pow, ← ht_split, pow_add, ← smul_mul_smul] at h1
+    rw [hη, hyZ, mul_pow, ← ht_split, pow_add, ← GoormaghtighHensel.smul_mul_smul] at h1
     have h2 := dvd_phi_cancel_smul (pow_ne_zero _ hA0) h1
     rw [phi_smul] at h2
     exact dvd_of_isCoprime_mul_left (hcopAB_Z.pow_left.pow_right) h2
   have hη_B : (B : ℤ) ^ (2 * m) ∣ phi (conjRoot y CB) η := by
     have h1 : (B : ℤ) ^ (2 * t) ∣ phi (conjRoot y CB) P :=
      dvd_phi_mul_left (by rw [polyA_conjRoot]; exact dvd_trans (pow_dvd_pow (B : ℤ) (by omega)) hCB_poly) hγ_B _
-    rw [hη, hyZ, mul_pow, mul_comm ((A : ℤ) ^ (4 * m * ℓ)), ← ht_split, pow_add, ← smul_mul_smul] at h1
+    rw [hη, hyZ, mul_pow, mul_comm ((A : ℤ) ^ (4 * m * ℓ)), ← ht_split, pow_add, ← GoormaghtighHensel.smul_mul_smul] at h1
     have h2 := dvd_phi_cancel_smul (pow_ne_zero _ hB0) h1
     rw [phi_smul] at h2
     exact dvd_of_isCoprime_mul_left (hcopAB_Z.symm.pow_left.pow_right) h2
@@ -525,14 +546,10 @@ theorem h2_ruleB_collapse_core {y t A B m ℓ : ℕ} (hy : 3 ≤ y) (he : Even y
     have hr : rOf y = 1 := by rw [hm']; simp [rOf, he']
     have hs : sOf y = (m' : ℤ) * (3 * (m' : ℤ) - 1) := by
      rw [hm']; simp only [sOf, if_pos he']
-     have hdiv : (m' + m') * (3 * (m' + m') - 2) / 4 = m' * (3 * m' - 1) := by
-       rcases m' with _ | m''
-       · norm_num
-       · omega
-     rw [hdiv]
-     rcases m' with _ | m''
-     · norm_num
-     · push_cast [Nat.cast_sub (by omega : 1 ≤ 3 * (m'' + 1))]; ring
+     have h4 : ((m' + m' : ℕ) : ℤ) * (3 * ((m' + m' : ℕ) : ℤ) - 2)
+         = 4 * ((m' : ℤ) * (3 * (m' : ℤ) - 1)) := by
+       push_cast; ring
+     omega
     have hhalf : y / 2 = m' := by omega
     have hpolyR : ((y : ℤ) - 1) ∣ polyA y ((y / 2 : ℕ) : ℤ) := by
      rw [polyA, hhalf, hr, hs]
@@ -561,6 +578,8 @@ theorem h2_ruleB_collapse_core {y t A B m ℓ : ℕ} (hy : 3 ≤ y) (he : Even y
     dsimp [phi] at hq1 hq2
     have hy_m : (y : ℤ) = 2 * (m' : ℤ) := by exact_mod_cast (by omega : y = 2 * m')
     set Ψc := QuadElt.conj (rOf y) Ψ
+    have hΨc_eq : Ψc = QuadElt.conj 1 Ψ := by
+      show QuadElt.conj (rOf y) Ψ = QuadElt.conj 1 Ψ; rw [hr]
     have hx1 : η.x = (2 * (m' : ℤ) - 1) * q1 - (m' : ℤ) * η.y := by linear_combination hq1 + q1 * hy_m
     have hx2 : Ψc.x = (2 * (m' : ℤ) - 1) * q2 - (m' : ℤ) * Ψc.y := by linear_combination hq2 + q2 * hy_m
     refine ⟨⟨(2 * (m' : ℤ) - 1) * q1 * q2 - (m' : ℤ) * (q1 * Ψc.y + q2 * η.y) - (m' : ℤ) * η.y * Ψc.y,
@@ -568,8 +587,8 @@ theorem h2_ruleB_collapse_core {y t A B m ℓ : ℕ} (hy : 3 ≤ y) (he : Even y
     dsimp only [Q]
     rw [hr, hs]
     apply QuadElt.ext
-    · dsimp [QuadElt.mul, QuadElt.smul]; rw [hy_m, hx1, hx2]; ring
-    · dsimp [QuadElt.mul, QuadElt.smul]; rw [hy_m, hx1, hx2]; ring
+    · dsimp [QuadElt.mul, QuadElt.smul]; rw [← hΨc_eq, hy_m, hx1, hx2]; ring
+    · dsimp [QuadElt.mul, QuadElt.smul]; rw [← hΨc_eq, hy_m, hx1, hx2]; ring
   obtain ⟨ζ, hζ⟩ := smul_mul_of_isCoprime
     (isCoprime_sub_one_of_dvd (dvd_refl y)).pow_right hQ_y1 hQ_y2m
   have hprod0 : ((y : ℤ) - 1) * (y : ℤ) ^ (2 * m) ≠ 0 := mul_ne_zero hy10 (pow_ne_zero _ hy0)
@@ -586,7 +605,7 @@ theorem h2_ruleB_collapse_core {y t A B m ℓ : ℕ} (hy : 3 ≤ y) (he : Even y
     rw [QuadElt.mul_assoc, mul_comm_qe (rOf y) (sOf y) (QuadElt.conj (rOf y) Ψ) Ψ,
        QuadElt.mul_conj, hΨ_norm,
        mul_comm_qe (rOf y) (sOf y) η ⟨((y : ℤ) - 1) * (y : ℤ) ^ (2 * m), 0⟩,
-       ← smul_eq_mul, mul_smul_left] at h1
+       ← GoormaghtighHensel.smul_eq_mul, mul_smul_left] at h1
     exact smul_cancel hprod0 h1
   have hγ_eq : γ = QuadElt.mul (rOf y) (sOf y) ζ
      (QuadElt.mul (rOf y) (sOf y) Ψ (powElt (rOf y) (sOf y) Φ ℓ)) := by
@@ -595,7 +614,7 @@ theorem h2_ruleB_collapse_core {y t A B m ℓ : ℕ} (hy : 3 ≤ y) (he : Even y
     dsimp only [P] at h1
     rw [QuadElt.mul_assoc, powElt_conj_mul_self, hΦ_norm, ← pow_mul,
        mul_comm_qe (rOf y) (sOf y) γ ⟨(y : ℤ) ^ (4 * m * ℓ), 0⟩,
-       ← smul_eq_mul, mul_smul_left, hη_eq, QuadElt.mul_assoc] at h1
+       ← GoormaghtighHensel.smul_eq_mul, mul_smul_left, hη_eq, QuadElt.mul_assoc] at h1
     exact smul_cancel (pow_ne_zero _ hy0) h1
   exact ⟨ζ, hζ_norm, hγ_eq⟩
 
