@@ -604,6 +604,39 @@ have likewise passed checking in full.
   committed as checking scaffolding with no completed
   check log yet.
 
+- **`h2_n6_chabauty.lean`** (301 lines; **committed before
+  check --- not yet green**) --- Path 1A for length
+  $2t = 6$ ($t = 3$): a solution of
+  $x^2 + x + 1 = R_6(y)$ lies on the genus-2 curve
+  $C_3 : x^2 + x = y^5 + y^4 + y^3 + y^2 + y$, with claimed
+  $\operatorname{rank} J(C_3)(\mathbb{Q}) = 1 < g = 2$ so
+  Chabauty--Coleman applies. The file separates three
+  layers: (1) finite certificates to be verified in Lean ---
+  discriminant factorisation
+  $2^8 \cdot 3^5 \cdot 23 = 1430784$ and its prime divisors,
+  smoothness at $p = 2$, exact counts $\#C_3(\mathbb{F}_p)$
+  and $\#C_3(\mathbb{F}_{p^2})$ for $p \in \{2, 5, 7, 11\}$
+  by enumeration over $\mathbb{F}_p$ and explicit
+  $\mathbb{F}_p[\sqrt{d}]$ / $\mathbb{F}_4$ models, Jacobian
+  orders $7, 23, 24, 109$ with $\gcd = 1$ torsion arithmetic,
+  and local-kill data ($11$ nonsquare mod $23$, $2$ nonsquare
+  mod $3$, $g \equiv (z-1)^2(z+1)^3 \pmod 3$,
+  $g(9) \equiv g'(9) \equiv 0 \pmod{23}$,
+  $g(-3) = 1$, $g(-1) = 3$, $g(0) = 4$); (2) labelled
+  hypotheses as explicit structure fields, not axioms ---
+  the discriminant value itself, class number, integral
+  basis and units of $K = \mathbb{Q}[z]/(g)$, exact
+  $\dim \operatorname{Sel}^{(2)}(J(C_3)/\mathbb{Q}) = 1$,
+  the rank--Selmer bound, $\operatorname{rank} \ge 1$, and
+  the Chabauty--Coleman conclusion, none of which Mathlib
+  currently supports for genus-2 Jacobians; (3) elementary
+  consequences --- $\operatorname{rank} = 1 < 2$, affine
+  rational points contained in $\{(0,0), (0,-1)\}$, and
+  conditional closure of $n = 6$. Nothing in this file is
+  claimed as proved until its kernel check passes, and
+  $n = 6$ is not closed unconditionally until layer (2) is
+  formalised.
+
 ### 4.3 Remaining formalization work for H1
 
 None. The `TrackCMain` interface is instantiated in
