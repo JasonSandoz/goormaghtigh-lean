@@ -87,3 +87,34 @@ A uniform Selmer/Chabauty p2 trap; B subspace ineffective; C BHV Hilbert class d
 
 ## Architecture A theorems (Jay/Gemini unverified)
 p2 trap uniform, rank=tau(2t-1)-1, C5 n10 rank2 closed pending h cert.
+
+## abc Pell triple (Jay/Gemini unverified)
+Theorem A finite box tow6, intermediate box remains.
+
+Credit: Gemini (Google) Neon High — theorem guidance. Include in submissions.
+
+## Witt s audit (Jay/Gemini, 2026-12-17 — UNVERIFIED, queued as h2_witt_audit.lean)
+Question: can Lemma 3.2 Witt length s in the effective-abc manuscript
+(paper (3).pdf) be crushed for the H2 power pair (X^2, y^{2t}) to drop
+the tow_6 constant in h2_abc_reduction.lean?
+- s=2 ceiling: exact finite-field linear algebra in W_2(F_p) caps
+  alpha_max = 2/5 = 0.4000 (p=3,5 attain 0.4000; p=7: 8/21~0.3810;
+  p=11: 13/33~0.3939), below the 0.4348 needed at 2t=10 (t=5) and
+  below 0.4000 strict threshold as t->infty. Tiny s is impossible.
+  Ghost slot identity: w_1(G^e) = g_0^{ep} + e p g_0^{(e-1)p} g_1 mod p^2,
+  so X-degree >= alpha D_0 gives g_0^{(e-1)alpha D_0} divisibility free.
+- Weight phi(j)=j is forced: Witt multiplication preservation needs
+  phi(i)+phi(j) <= phi(i+j) (at least linear); simplex concentration
+  needs sum 1/phi(j) divergent (at most linear). Fluctuations ~1/log s.
+- Exact Gumbel-simplex volume vs 4th-moment bound (Delta_m=4/h_{s-1}):
+  s_min ~4.4e13 (t>=3), ~1.8e6 (t>=5), ~9.1e4 (t>=6), ~1.2e4 (t>=10),
+  ~512-1670 (large t), vs manuscript s=2^{4e9} at eta=1/4.
+  Gain: tow_6 -> tow_5 (one exponential level shaved).
+- Box still unsearchable: digit parameter k >= 2^{s^{120}} from
+  Hermite-transport height; even s=512 is far beyond finite search.
+- Status: audit claims NOT independently verified here; elementary
+  rational-arithmetic certificates + labelled hypotheses formalized in
+  h2_witt_audit.lean (queue item 12), check pending. Intermediate box
+  (y>=62, t>=6, ell=0) remains the wall; next productive moves are
+  banking trackB_closed + abc_reduction green, or pivot R1.H3.
+Credit: Gemini (Google) Neon High — theorem guidance.
