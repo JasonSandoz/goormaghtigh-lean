@@ -24,7 +24,7 @@ $a \in \{3, 4, 7\}$, the first Bennett-Gherga-Kreso module, and
 the quadratic-order bridge --- have passed kernel checking with
 standard axioms. Every remaining component of the H1 argument is
 now written in full with no `sorry`: the Hensel prime-splitting
-layer (`hensel_split_full.lean`, 2037 lines), the q-adic
+layer (`hensel_split_full.lean`, 2040 lines), the q-adic
 prime-power exclusion (`qadic_aligned_jay.lean`, 558 lines), the
 composite-base helpers and generated certificates
 (`composite_helpers.lean`, 535 lines; `composite_certs.lean`,
@@ -33,11 +33,11 @@ Bennett-Gherga-Kreso modules (`bgk2_jay.lean`, 1465 lines;
 `bgk3_jay.lean`, 503 lines; `bgk4_jay.lean`, 41 lines, closing
 $a \ge 40$ for odd $M \ge 15$), and the final assembly
 (`h1_complete_jay.lean`, 227 lines), which reduces H1 to three
-boundary theorems already established upstream. None of these
-files has yet passed kernel checking: the second Hensel check
-reported 14 localized tactic errors, patches addressing all 14
-have been applied, and a third check is in progress with no
-verdict claimed; the remaining files are queued behind it
+boundary theorems already established upstream. The Hensel layer
+has now passed kernel checking: the sixth check completed with
+exit status 0, no errors, no `sorry`, and standard axioms for
+all 15 principal declarations (`hensel_full_check6.log`). The
+remaining files are queued behind it in dependency order
 (Section 4).
 Cases H2 and H3 remain open, with partial reductions recorded in
 Section 5.
@@ -48,7 +48,7 @@ no `sorry`, and axioms contained in
 {`propext`, `Classical.choice`, `Quot.sound`}. Paper arguments,
 conditional results, and unchecked files are labelled as such.
 
-Status as of 16 December 2026.
+Status as of 17 December 2026.
 
 ## 1. Notation and statement
 
@@ -242,24 +242,24 @@ sources.
 | `small_bases_3_4_7.lean` (376) | Section 3.2, mechanism 2: $2 \times 2$ integer matrices, the expansion $(I + qA)^m = I + mqA + q^2 B$, the general $p$-adic lifting lemma, the sequence $c_k$ and its matrix realization, and the three stride instances $a = 3, 4, 7$, excluding $c_k = \pm 1$ for $k \ge 2$. Passed checking with no errors and no `sorry`; six linter warnings concerning an unexecuted `norm_num` remain. See `small_bases2.log` |
 | `bgk1-jay.lean` (229) | Section 3.1, first module: Pell identity $a(2a^{m_0})^2 - (a-1)(2b+1)^2 = 3a + 1$, bounds $0 < \Lambda \le \dfrac{2}{a^{m_0}}$ and $Q \le 3a^{m_0}$, and the determinant lower bound for $\lvert Q_1 \rvert$ under oddness of $Q_1$ and $4 \mid t$ with $2 \le m_0$. Third check passed with no errors, no warnings, and standard axioms for `lambda_bounds`, `q1_lower_bound`, and `q1_lower_bound_of_four_dvd`. See `bgk1-jay3.log` |
 | `quad_ideal_bridge.lean` (569) | Section 3.2, algebraic core: the order $\mathcal{O}_a$ as pairs of integers with norm, conjugation, and trace; discriminant identity $\operatorname{disc}(\mathcal{O}_a) = -(a-1)(3a+1)$; the six exact identities for $\gamma_u$, $\gamma_1$, $\bar\alpha_a$, and $\beta_\pm$; $N(\beta_\pm) = a^{2k+2}$ on a solution; unit group $\{\pm 1\}$ for $a \ge 3$; certificate non-principality under the norm-balance hypothesis $N(\mu)\,N(\mathfrak{K}) = N(\nu)\,N(\mathfrak{J})$; the $yCoeff$ recurrence; and non-principality of $\mathfrak{P}_2^4$ at $a = 6$. Third check passed with no errors and standard axioms for `disc_eq`, `gamma_identities`, `beta_norms`, `units`, `nonprincipal_of_cert`, `aligned_yCoeff_eq_pm_one`, and `spikeJ_nonprincipal`. See `quad_ideal_bridge3.log` |
+| `hensel_split_full.lean` (2040) | Section 3.2, prime-splitting layer on `QuadElt`/`IdealCert` with no Dedekind-domain or class-group API: canonical root $c_0 = \lfloor a/2 \rfloor + 1$ with $f_a(c_0) = a^2$, $f_a'(c_0) = a + 1$; Hensel lift and uniqueness; exclusive prime-power dichotomy for $\phi_c(\gamma_u)$; congruence ideals, principality from a norm-matching member, and Chinese-remainder lifting; Master Theorems 1--3 (aligned collapse, order-divisibility with Rule A kills, Rule B collapse and valuation kill); and the end-to-end $a = 6$ test. Sixth check passed with exit status 0, no errors, no `sorry`, and standard axioms for all 15 principal declarations. See `hensel_full_check6.log` |
 
 ### 4.2 Files under active development
 
 All remaining components of Section 3 are written in full with
-no `sorry` and are awaiting kernel-check verdicts, in the order
-Hensel layer, q-adic layer, composite helpers and certificates,
+no `sorry`. The Hensel layer has passed kernel checking in full
+(Section 4.1); the rest are awaiting kernel-check verdicts, in
+the order q-adic layer, composite helpers and certificates,
 Bennett-Gherga-Kreso modules, and final assembly. The three
-foundation files of
-Section 4.1 --- the stride file, the first
+foundation files of Section 4.1 --- the stride file, the first
 Bennett-Gherga-Kreso module, and the quadratic-order bridge ---
-have passed checking in full.
+have likewise passed checking in full.
 
-- **`hensel_split_full.lean`** (2037 lines, no `sorry`; second
-  kernel check reported 14 localized tactic errors, recorded in
-  `hensel_full_check2.log`, with `hensel_lift`, `hensel_unique`,
-  and `ruleB_gcd_kill` already on standard axioms; patches
-  addressing all 14 errors have been applied and a third check
-  is in progress, no verdict claimed) --- Section 3.2,
+- **`hensel_split_full.lean`** (2040 lines, no `sorry`; sixth
+  kernel check passed with exit status 0 and no errors, recorded
+  in `hensel_full_check6.log`, with standard axioms for all 15
+  principal declarations; the earlier 14-error second check is
+  recorded in `hensel_full_check2.log`) --- Section 3.2,
   prime-splitting layer built directly on `QuadElt` and
   `IdealCert` from `quad_ideal_bridge.lean`, with no
   Dedekind-domain or class-group API. The canonical root
@@ -291,11 +291,12 @@ have passed checking in full.
   `ruleB_kill_neg`); and the end-to-end $a = 6$ test
   (`six_implies_aligned`), in which both non-aligned splits die
   by Rule A from the non-principality of $\mathfrak{P}_2^4$.
-  Axiom checks for the principal declarations are included in
-  the file; their output will be recorded when the check
-  completes.
+  Axiom checks for the 15 principal declarations are included in
+  the file; their output, recorded in `hensel_full_check6.log`,
+  shows dependence only on `propext`, `Classical.choice`, and
+  `Quot.sound` in every case.
 - **`qadic_aligned_jay.lean`** (558 lines, no `sorry`,
-  unchecked, queued behind the Hensel check) --- Section 3.2,
+  unchecked, next in the check queue) --- Section 3.2,
   mechanism 1 in full, superseding the earlier
   `qadic_aligned.lean` design skeleton. The sequence $u_j$ with
   $u_0 = 1$, $u_1 = 0$,
@@ -399,8 +400,7 @@ have passed checking in full.
 ### 4.3 Remaining formalization work for H1
 
 - Kernel-check verdicts, in dependency order, for
-  `hensel_split_full.lean` (third check in progress after the
-  14-error second check), `qadic_aligned_jay.lean`,
+  `qadic_aligned_jay.lean`,
   `composite_helpers.lean` with `composite_certs.lean`,
   `bgk2_jay.lean`, `bgk3_jay.lean` with `bgk4_jay.lean`, and
   `h1_complete_jay.lean`, repairing any further localized
