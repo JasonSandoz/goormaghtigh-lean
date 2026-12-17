@@ -26,8 +26,15 @@ mathematically, with their finite, decidable parts formalised; and a
 precise identification of the remaining obstruction — the
 $\ell = 0$ wall for large balanced composite bases. Several classical
 attack routes are proved or shown to be dead ends for this wall, and are
-documented as such. Nothing in this document claims a complete proof of
-the even-length case.
+documented as such. Conditionally on an effective $abc$ theorem
+(Theorem A of the December 2026 manuscript, taken here only as a
+labelled hypothesis), the Pell triple below reduces the wall to an
+explicit finite box; a Witt-length audit of that manuscript's
+Lemma 3.2 is recorded in §5.1. Nothing in this document claims a
+complete proof of the even-length case.
+
+**Credit.** Theorem guidance for the Track B, Chabauty, Architecture A,
+effective-$abc$, and Witt-audit directions: Gemini (Google) Neon High.
 
 **Verification convention.** A result is called *Lean-green* only when a
 completed Lean check log shows zero errors and the declaration depends
@@ -407,6 +414,71 @@ bound does give the absolute estimate $t/m \le 20\,295$
 $t \le 20\,295$ on the whole pronic family — but it is vacuous at
 $\ell = 0$ and is not worth formalising for this problem.
 
+
+### 5.1 Effective $abc$ on the Pell triple, and the Witt-length audit
+
+The correct $abc$ triple for H2 is the Pell triple, not
+$1+(a-1)(b^2+b+1)=a^{2t}$ (which has no power structure). With
+$X=2b+1$,
+
+```math
+A=(a-1)X^2,\qquad B=3a+1,\qquad C=4a^{2t},\qquad A+B=C,
+```
+
+pairwise coprime for even $a$, and
+$\mathrm{rad}(ABC)\le(a-1)X(3a+1)a$. Every solution is therefore an
+exceptional $abc$ triple, with deficit
+$\eta=1-\log\mathrm{rad}(ABC)/\log C$ satisfying
+$\eta\ge0.0635$ for $t\ge3$ and $\eta\ge0.2324$ for $t\ge5$
+($a\ge62$). *Conditional* on Theorem A of the effective-$abc$
+manuscript at $\varepsilon=1/4$, the
+$\mathrm{rad}(ABC)^{1+\varepsilon}$ branch is impossible and
+
+```math
+4a^{2t}\;\le\;\mathrm{tow}_6\!\left(5\cdot10^{15}\right),
+```
+
+so the wall becomes a finite (but unsearchable) box.
+`h2_abc_reduction.lean` formalises exactly this bridge —
+`effectiveABC_quarter_of_real` and
+`h2_wall_bounded_by_effective_abc` (even $a\ge8$, $t\ge5$; desk
+letters $y=a$, $x=b$) — with Theorem A as the labelled hypotheses
+`EffectiveABCReal`/`EffectiveABCQuarter`. It is **unchecked**
+(queue item 11); Theorem A is not proved in the file.
+
+Can the tower constant be crushed by shrinking the Witt length $s$
+in the manuscript's Lemma 3.2 for the H2 power pair $(X^2,a^{2t})$?
+The audit recorded in `h2_plan.md` and `h2_witt_audit.lean`
+(queue item 12, **unchecked**) says: no at tiny $s$, yes by one
+exponential level at large $s$ — all *unverified* beyond the
+elementary rational certificates in the file.
+
+- $s=2$ ceiling: exact finite-field linear algebra in
+  $W_2(\mathbb{F}_p)$ caps $\alpha_{\max}=2/5=0.4000$
+  ($p=3,5$ attain it; $p=7$: $8/21$; $p=11$: $13/33$), below the
+  $0.4348$ needed at $2t=10$ and below the strict $0.4000$
+  threshold as $t\to\infty$.
+- The energy weight $\phi(j)=j$ is forced: Witt-multiplication
+  preservation needs $\phi$ at least linear, simplex concentration
+  needs $\sum 1/\phi(j)$ divergent, i.e. $\phi$ at most linear.
+  Fluctuations therefore decay like $1/\log s$.
+- Replacing the manuscript's fourth-moment bound by the exact
+  Gumbel-simplex volume gives claimed
+  $s_{\min}\approx1.8\times10^6$ ($t\ge5$),
+  $\approx9.1\times10^4$ ($t\ge6$), $\approx512$–$1670$ (large
+  $t$), versus $s=2^{4\cdot10^9}$ in the manuscript at
+  $\eta=1/4$: one exponential level shaved,
+  $\mathrm{tow}_6\to\mathrm{tow}_5$.
+- The intermediate box still cannot be brute-forced: the digit
+  parameter scales as $k\ge2^{s^{120}}$, far beyond finite search
+  even at $s=512$.
+
+In `h2_witt_audit.lean` only the rational arithmetic of these
+thresholds is proved; the finite-field nullity computation, the
+Gumbel volume estimate, and $\mathrm{tow}_6\to\mathrm{tow}_5$ are
+labelled hypothesis fields. Credit: Gemini (Google) Neon High —
+theorem guidance.
+
 ### Dead ends (documented, do not repeat without a new idea)
 
 - **Padé / Runge (the odd-length Track A method).** $\sqrt{a-1}$ is
@@ -447,7 +519,10 @@ $\ell = 0$ and is not worth formalising for this problem.
    non-Wieferich pronic bases, and $8 \nmid \mathrm{ord}$ splits into
    verified leaves, isolating the $\ell = 0$, $a \ge 66$, $m \ge 5$
    wall as the lone open child of R1.H2.R1.
-3. **New mathematics** for the $\ell = 0$ wall (uniform class-group
+3. **Effective $abc$ / Witt machinery (§5.1):** conditional finite
+   box only; even the audited $s$-bound leaves an unsearchable
+   intermediate box, so this banks a reduction, not a closure.
+4. **New mathematics** for the $\ell = 0$ wall (uniform class-group
    control, effective two-place Padé, or relative primitive divisors);
    none currently exists.
 
@@ -474,6 +549,9 @@ status stated honestly in the commit message.
 | `h2_n8_chabauty.lean` | $t = 4$ certificates + labelled hypotheses | check queued |
 | `h2_ct_algebra.lean` | $C_t$ algebraic identities | check queued |
 | `h2_p2_trap_core.lean` | $p = 2$ trap arithmetic core | check queued |
+| `h2_architectureA_hypotheses.lean` | Architecture A labelled hypotheses | check queued (item 10) |
+| `h2_abc_reduction.lean` | §5.1 Pell-triple bridge from Theorem A (labelled hypothesis) to $4a^{2t}\le\mathrm{tow}_6(5\cdot10^{15})$ | unchecked, check queued (item 11) |
+| `h2_witt_audit.lean` | §5.1 Witt $s$-audit rational certificates + labelled hypotheses | unchecked, check queued (item 12) |
 
 Supporting files: `h2_plan.md` (done / remaining / dead ends, including
 the $C_4$ audit certificates), `h2_check_queue.md` (serial check
@@ -488,7 +566,10 @@ and the $t = 3$ mod-13 Cantor orbit sieve with 13-adic tail bound
 Proved mathematically, formalisation in progress: Track B closure of
 all bases $a \le 60$, and the fixed-exponent
 Chabauty analyses at $t = 3$ and (modulo Coleman verification) $t = 4$.
-Open: large balanced composite bases at $\ell = 0$ ($t = m \ge 5$),
+Conditional: modulo Theorem A (labelled hypothesis, §5.1), the wall
+is a finite box $4a^{2t}\le\mathrm{tow}_6(5\cdot10^{15})$, with a
+claimed Witt-audit improvement to $\mathrm{tow}_5$; the box remains
+unsearchable. Open: large balanced composite bases at $\ell = 0$ ($t = m \ge 5$),
 which no current method — Padé, congruence thinning, descent,
 linear forms in logarithms, modularity, or primitive divisors —
 reaches. The even-length case R1.H2 is therefore **not closed**; this
@@ -558,3 +639,17 @@ committed on this branch. Honest check status at snapshot time:
 - `lab/c4-audit/` contains the exact-Python C4 audit scripts and
   `k8_prime_generators.json` certificates (h_K8 = 1, u3, saturation);
   Coleman values remain unverified as flagged in `h2_plan.md`.
+
+## Status snapshot — 2026-12-17 (Witt/abc update, pre-check)
+
+Queue order in `h2_check_queue.md` is unchanged (serial; no
+reordering): ruleB, trackB_closed, c4/n8, n6, ct_algebra, c5,
+p2_trap_core, architectureA_hypotheses, abc_reduction (item 11),
+witt_audit (item 12). Green since the previous snapshot:
+`h2_free_aligned` Check 5 and `c3_mod13_sieve` Check 3, both
+standard axioms only. `h2_abc_reduction.lean` and
+`h2_witt_audit.lean` are committed before check and are not claimed
+green; Theorem A and the Witt/Gumbel claims remain labelled
+hypotheses/unverified as in §5.1. R1.H2 is not closed; the
+$\ell=0$ wall remains. Credit: Gemini (Google) Neon High — theorem
+guidance.
