@@ -32,14 +32,14 @@ theorem base_6_impossible {b k : ℕ} (hk : 2 ≤ k)
     ⟨30, by rw [polyA, hr, hs]; norm_num⟩
     ⟨42, by rw [hroot]; norm_num⟩
     (by rw [hr, hs]; norm_num [QuadElt.norm])
-    ⟨-1, by dsimp [phi]; norm_num⟩
+    ⟨-1, by dsimp [phi] <;> norm_num⟩
     ⟨5, by rw [polyA, hr, hs]; norm_num⟩
     ⟨2, by rw [hroot]; norm_num⟩
     ⟨6, by rw [polyA, hr, hs]; norm_num⟩
     (by rw [hr, hs]; norm_num [QuadElt.norm])
-    ⟨2, by dsimp [phi]; norm_num⟩
+    ⟨2, by dsimp [phi] <;> norm_num⟩
     (by rw [hr, hs]; apply QuadElt.ext <;> norm_num [QuadElt.mul, QuadElt.smul])
-    ⟨-1, by dsimp [phi]; norm_num⟩ hsol
+    ⟨-1, by dsimp [phi] <;> norm_num⟩ hsol
 
 theorem base_10_impossible {b k : ℕ} (hk : 2 ≤ k)
     (hsol : ((10 : ℤ) - 1) * (2 * b + 1) ^ 2 + (3 * 10 + 1)
@@ -56,14 +56,14 @@ theorem base_10_impossible {b k : ℕ} (hk : 2 ≤ k)
     ⟨160, by rw [polyA, hr, hs]; norm_num⟩
     ⟨402, by rw [hroot]; norm_num⟩
     (by rw [hr, hs]; norm_num [QuadElt.norm])
-    ⟨-1, by dsimp [phi]; norm_num⟩
+    ⟨-1, by dsimp [phi] <;> norm_num⟩
     ⟨28, by rw [polyA, hr, hs]; norm_num⟩
     ⟨18, by rw [hroot]; norm_num⟩
     ⟨10, by rw [polyA, hr, hs]; norm_num⟩
     (by rw [hr, hs]; norm_num [QuadElt.norm])
-    ⟨-2, by dsimp [phi]; norm_num⟩
+    ⟨-2, by dsimp [phi] <;> norm_num⟩
     (by rw [hr, hs]; apply QuadElt.ext <;> norm_num [QuadElt.mul, QuadElt.smul])
-    ⟨1, by dsimp [phi]; norm_num⟩ hsol
+    ⟨1, by dsimp [phi] <;> norm_num⟩ hsol
 
 theorem base_12_impossible {b k : ℕ} (hk : 2 ≤ k)
     (hsol : ((12 : ℤ) - 1) * (2 * b + 1) ^ 2 + (3 * 12 + 1)
@@ -80,14 +80,14 @@ theorem base_12_impossible {b k : ℕ} (hk : 2 ≤ k)
     ⟨2564, by rw [polyA, hr, hs]; norm_num⟩
     ⟨1365, by rw [hroot]; norm_num⟩
     (by rw [hr, hs]; norm_num [QuadElt.norm])
-    ⟨5, by dsimp [phi]; norm_num⟩
+    ⟨5, by dsimp [phi] <;> norm_num⟩
     ⟨34, by rw [polyA, hr, hs]; norm_num⟩
     ⟨15, by rw [hroot]; norm_num⟩
     ⟨12, by rw [polyA, hr, hs]; norm_num⟩
     (by rw [hr, hs]; norm_num [QuadElt.norm])
-    ⟨3, by dsimp [phi]; norm_num⟩
+    ⟨3, by dsimp [phi] <;> norm_num⟩
     (by rw [hr, hs]; apply QuadElt.ext <;> norm_num [QuadElt.mul, QuadElt.smul])
-    ⟨-2, by dsimp [phi]; norm_num⟩ hsol
+    ⟨-2, by dsimp [phi] <;> norm_num⟩ hsol
 
 theorem base_14_impossible {b k : ℕ} (hk : 2 ≤ k)
     (hsol : ((14 : ℤ) - 1) * (2 * b + 1) ^ 2 + (3 * 14 + 1)
@@ -104,14 +104,14 @@ theorem base_14_impossible {b k : ℕ} (hk : 2 ≤ k)
     ⟨53642, by rw [polyA, hr, hs]; norm_num⟩
     ⟨29642, by rw [hroot]; norm_num⟩
     (by rw [hr, hs]; norm_num [QuadElt.norm])
-    ⟨19, by dsimp [phi]; norm_num⟩
+    ⟨19, by dsimp [phi] <;> norm_num⟩
     ⟨95, by rw [polyA, hr, hs]; norm_num⟩
     ⟨74, by rw [hroot]; norm_num⟩
     ⟨14, by rw [polyA, hr, hs]; norm_num⟩
     (by rw [hr, hs]; norm_num [QuadElt.norm])
-    ⟨-2, by dsimp [phi]; norm_num⟩
+    ⟨-2, by dsimp [phi] <;> norm_num⟩
     (by rw [hr, hs]; apply QuadElt.ext <;> norm_num [QuadElt.mul, QuadElt.smul])
-    ⟨1, by dsimp [phi]; norm_num⟩ hsol
+    ⟨1, by dsimp [phi] <;> norm_num⟩ hsol
 
 theorem base_15_impossible {b k : ℕ} (hk : 2 ≤ k)
     (hsol : ((15 : ℤ) - 1) * (2 * b + 1) ^ 2 + (3 * 15 + 1)
@@ -128,14 +128,14 @@ theorem base_15_impossible {b k : ℕ} (hk : 2 ≤ k)
     ⟨1, by rw [polyA, hr, hs]; norm_num⟩
     ⟨24, by rw [hroot]; norm_num⟩
     (by rw [hr, hs]; norm_num [QuadElt.norm])
-    ⟨0, by dsimp [phi]; norm_num⟩
+    ⟨0, by dsimp [phi] <;> norm_num⟩
     ⟨81, by rw [polyA, hr, hs]; norm_num⟩
     ⟨24, by rw [hroot]; norm_num⟩
     ⟨81, by rw [polyA, hr, hs]; norm_num⟩
     (by rw [hr, hs]; norm_num [QuadElt.norm])
-    ⟨0, by dsimp [phi]; norm_num⟩
+    ⟨0, by dsimp [phi] <;> norm_num⟩
     (by rw [hr, hs]; apply QuadElt.ext <;> norm_num [QuadElt.mul, QuadElt.smul])
-    ⟨-1, by dsimp [phi]; norm_num⟩ hsol
+    ⟨-1, by dsimp [phi] <;> norm_num⟩ hsol
 
 theorem base_18_impossible {b k : ℕ} (hk : 2 ≤ k)
     (hsol : ((18 : ℤ) - 1) * (2 * b + 1) ^ 2 + (3 * 18 + 1)
@@ -157,14 +157,14 @@ theorem base_18_impossible {b k : ℕ} (hk : 2 ≤ k)
     ⟨1794, by rw [polyA, hr, hs]; norm_num⟩
     ⟨2706, by rw [hroot]; norm_num⟩
     (by rw [hr, hs]; norm_num [QuadElt.norm])
-    ⟨-1, by dsimp [phi]; norm_num⟩
+    ⟨-1, by dsimp [phi] <;> norm_num⟩
     ⟨59, by rw [polyA, hr, hs]; norm_num⟩
     ⟨-4, by rw [hroot]; norm_num⟩
     ⟨59, by rw [polyA, hr, hs]; norm_num⟩
     (by rw [hr, hs]; norm_num [QuadElt.norm])
-    ⟨1, by dsimp [phi]; norm_num⟩
+    ⟨1, by dsimp [phi] <;> norm_num⟩
     (by rw [hr, hs]; apply QuadElt.ext <;> norm_num [QuadElt.mul, QuadElt.smul])
-    ⟨0, by dsimp [phi]; norm_num⟩
+    ⟨0, by dsimp [phi] <;> norm_num⟩
     (by rw [hr, hs, hg1, haE]; apply QuadElt.ext <;> norm_num [powElt, QuadElt.mul, QuadElt.conj, QuadElt.smul])
     (by rw [hr, hs, haE]; apply QuadElt.ext <;> norm_num [powElt, QuadElt.mul, QuadElt.smul])
     (by omega) ⟨-1, by norm_num⟩ ⟨8413, by norm_num⟩ hsol
@@ -184,14 +184,14 @@ theorem base_20_impossible {b k : ℕ} (hk : 2 ≤ k)
     ⟨35242, by rw [polyA, hr, hs]; norm_num⟩
     ⟨12012, by rw [hroot]; norm_num⟩
     (by rw [hr, hs]; norm_num [QuadElt.norm])
-    ⟨-11, by dsimp [phi]; norm_num⟩
+    ⟨-11, by dsimp [phi] <;> norm_num⟩
     ⟨137, by rw [polyA, hr, hs]; norm_num⟩
     ⟨44, by rw [hroot]; norm_num⟩
     ⟨20, by rw [polyA, hr, hs]; norm_num⟩
     (by rw [hr, hs]; norm_num [QuadElt.norm])
-    ⟨-4, by dsimp [phi]; norm_num⟩
+    ⟨-4, by dsimp [phi] <;> norm_num⟩
     (by rw [hr, hs]; apply QuadElt.ext <;> norm_num [QuadElt.mul, QuadElt.smul])
-    ⟨3, by dsimp [phi]; norm_num⟩ hsol
+    ⟨3, by dsimp [phi] <;> norm_num⟩ hsol
 
 theorem base_21_impossible {b k : ℕ} (hk : 2 ≤ k)
     (hsol : ((21 : ℤ) - 1) * (2 * b + 1) ^ 2 + (3 * 21 + 1)
@@ -208,14 +208,14 @@ theorem base_21_impossible {b k : ℕ} (hk : 2 ≤ k)
     ⟨6404, by rw [polyA, hr, hs]; norm_num⟩
     ⟨2157, by rw [hroot]; norm_num⟩
     (by rw [hr, hs]; norm_num [QuadElt.norm])
-    ⟨-1, by dsimp [phi]; norm_num⟩
+    ⟨-1, by dsimp [phi] <;> norm_num⟩
     ⟨4, by rw [polyA, hr, hs]; norm_num⟩
     ⟨-3, by rw [hroot]; norm_num⟩
     ⟨81, by rw [polyA, hr, hs]; norm_num⟩
     (by rw [hr, hs]; norm_num [QuadElt.norm])
-    ⟨1, by dsimp [phi]; norm_num⟩
+    ⟨1, by dsimp [phi] <;> norm_num⟩
     (by rw [hr, hs]; apply QuadElt.ext <;> norm_num [QuadElt.mul, QuadElt.smul])
-    ⟨-1, by dsimp [phi]; norm_num⟩ hsol
+    ⟨-1, by dsimp [phi] <;> norm_num⟩ hsol
 
 theorem base_22_impossible {b k : ℕ} (hk : 2 ≤ k)
     (hsol : ((22 : ℤ) - 1) * (2 * b + 1) ^ 2 + (3 * 22 + 1)
@@ -232,14 +232,14 @@ theorem base_22_impossible {b k : ℕ} (hk : 2 ≤ k)
     ⟨462, by rw [polyA, hr, hs]; norm_num⟩
     ⟨682, by rw [hroot]; norm_num⟩
     (by rw [hr, hs]; norm_num [QuadElt.norm])
-    ⟨-1, by dsimp [phi]; norm_num⟩
+    ⟨-1, by dsimp [phi] <;> norm_num⟩
     ⟨21, by rw [polyA, hr, hs]; norm_num⟩
     ⟨10, by rw [hroot]; norm_num⟩
     ⟨22, by rw [polyA, hr, hs]; norm_num⟩
     (by rw [hr, hs]; norm_num [QuadElt.norm])
-    ⟨2, by dsimp [phi]; norm_num⟩
+    ⟨2, by dsimp [phi] <;> norm_num⟩
     (by rw [hr, hs]; apply QuadElt.ext <;> norm_num [QuadElt.mul, QuadElt.smul])
-    ⟨-1, by dsimp [phi]; norm_num⟩ hsol
+    ⟨-1, by dsimp [phi] <;> norm_num⟩ hsol
 
 theorem base_24_impossible {b k : ℕ} (hk : 2 ≤ k)
     (hsol : ((24 : ℤ) - 1) * (2 * b + 1) ^ 2 + (3 * 24 + 1)
@@ -261,14 +261,14 @@ theorem base_24_impossible {b k : ℕ} (hk : 2 ≤ k)
     ⟨189139314358, by rw [polyA, hr, hs]; norm_num⟩
     ⟨231124487847, by rw [hroot]; norm_num⟩
     (by rw [hr, hs]; norm_num [QuadElt.norm])
-    ⟨1377, by dsimp [phi]; norm_num⟩
+    ⟨1377, by dsimp [phi] <;> norm_num⟩
     ⟨48, by rw [polyA, hr, hs]; norm_num⟩
     ⟨-3, by rw [hroot]; norm_num⟩
     ⟨48, by rw [polyA, hr, hs]; norm_num⟩
     (by rw [hr, hs]; norm_num [QuadElt.norm])
-    ⟨1, by dsimp [phi]; norm_num⟩
+    ⟨1, by dsimp [phi] <;> norm_num⟩
     (by rw [hr, hs]; apply QuadElt.ext <;> norm_num [QuadElt.mul, QuadElt.smul])
-    ⟨0, by dsimp [phi]; norm_num⟩
+    ⟨0, by dsimp [phi] <;> norm_num⟩
     (by rw [hr, hs, hg1, haE]; apply QuadElt.ext <;> norm_num [powElt, QuadElt.mul, QuadElt.conj, QuadElt.smul])
     (by rw [hr, hs, haE]; apply QuadElt.ext <;> norm_num [powElt, QuadElt.mul, QuadElt.smul])
     (by omega) ⟨-1, by norm_num⟩ ⟨163123171, by norm_num⟩ hsol
@@ -288,14 +288,14 @@ theorem base_26_impossible {b k : ℕ} (hk : 2 ≤ k)
     ⟨287750, by rw [polyA, hr, hs]; norm_num⟩
     ⟨274642, by rw [hroot]; norm_num⟩
     (by rw [hr, hs]; norm_num [QuadElt.norm])
-    ⟨-11, by dsimp [phi]; norm_num⟩
+    ⟨-11, by dsimp [phi] <;> norm_num⟩
     ⟨184, by rw [polyA, hr, hs]; norm_num⟩
     ⟨210, by rw [hroot]; norm_num⟩
     ⟨26, by rw [polyA, hr, hs]; norm_num⟩
     (by rw [hr, hs]; norm_num [QuadElt.norm])
-    ⟨-2, by dsimp [phi]; norm_num⟩
+    ⟨-2, by dsimp [phi] <;> norm_num⟩
     (by rw [hr, hs]; apply QuadElt.ext <;> norm_num [QuadElt.mul, QuadElt.smul])
-    ⟨1, by dsimp [phi]; norm_num⟩ hsol
+    ⟨1, by dsimp [phi] <;> norm_num⟩ hsol
 
 theorem base_28_impossible {b k : ℕ} (hk : 2 ≤ k)
     (hsol : ((28 : ℤ) - 1) * (2 * b + 1) ^ 2 + (3 * 28 + 1)
@@ -317,14 +317,14 @@ theorem base_28_impossible {b k : ℕ} (hk : 2 ≤ k)
     ⟨29928324474, by rw [polyA, hr, hs]; norm_num⟩
     ⟨11337600044, by rw [hroot]; norm_num⟩
     (by rw [hr, hs]; norm_num [QuadElt.norm])
-    ⟨2647, by dsimp [phi]; norm_num⟩
+    ⟨2647, by dsimp [phi] <;> norm_num⟩
     ⟨9, by rw [polyA, hr, hs]; norm_num⟩
     ⟨44, by rw [hroot]; norm_num⟩
     ⟨70, by rw [polyA, hr, hs]; norm_num⟩
     (by rw [hr, hs]; norm_num [QuadElt.norm])
-    ⟨22, by dsimp [phi]; norm_num⟩
+    ⟨22, by dsimp [phi] <;> norm_num⟩
     (by rw [hr, hs]; apply QuadElt.ext <;> norm_num [QuadElt.mul, QuadElt.smul])
-    ⟨-1, by dsimp [phi]; norm_num⟩
+    ⟨-1, by dsimp [phi] <;> norm_num⟩
     (by rw [hr, hs, hg1, haE]; apply QuadElt.ext <;> norm_num [powElt, QuadElt.mul, QuadElt.conj, QuadElt.smul])
     (by rw [hr, hs, haE]; apply QuadElt.ext <;> norm_num [powElt, QuadElt.mul, QuadElt.smul])
     (by omega) ⟨-1, by norm_num⟩ ⟨1116921, by norm_num⟩ hsol
@@ -343,128 +343,128 @@ theorem base_30_impossible {b k : ℕ} (hk : 2 ≤ k)
     ?_ ?_ ?_ ?_ ?_ ?_
   ·
     intro CA CB hCA_p hCA_c hCB_p hCB_c hAm hBm
-    have hnp : ¬ (modIdeal 30 (2 ^ (2 * 8)) (Nat.pos_pow_of_pos _ (by omega)) 17316
+    have hnp : ¬ (modIdeal 30 (2 ^ (2 * 8)) (pow_pos (by omega : 0 < 2) _) 17316
         (by exact_mod_cast (⟨4575, by rw [polyA, hr, hs]; norm_num⟩ : (2 : ℤ) ^ (2 * 8) ∣ polyA 30 17316))).IsPrincipal :=
       nonprincipal_modIdeal_of_reduced (a := 30) (KN := 2 ^ (2 * 8)) (JN := 29) (CK := 17316) (CJ := 15)
         (μ := ⟨191, 53⟩) (τ2 := ⟨-51, -14⟩) (by omega) _ (by omega) (by omega)
         (by exact_mod_cast (⟨4575, by rw [polyA, hr, hs]; norm_num⟩ : (2 : ℤ) ^ (2 * 8) ∣ polyA 30 17316))
         ⟨30, by rw [polyA, hr, hs]; norm_num⟩
         (by rw [hr, hs]; norm_num [QuadElt.norm])
-        ⟨34, by dsimp [phi]; norm_num⟩
+        ⟨34, by dsimp [phi] <;> norm_num⟩
         (by rw [hr, hs]; apply QuadElt.ext <;> norm_num [QuadElt.mul, QuadElt.smul])
-        ⟨-9, by dsimp [phi]; norm_num⟩
+        ⟨-9, by dsimp [phi] <;> norm_num⟩
     exact ruleA_kill_pos (a := 30) (A := 2) (B := 15) (s := 8)
       (by omega) (by norm_num) (by decide) (by omega) (by omega) hsol
       hCA_p hCA_c hCB_p hCB_c hAm hBm (ψ0 := ⟨61876, 795⟩) (Ct := 3814146980) (Cs := 17316)
       ⟨3387154355, by rw [polyA, hr, hs]; norm_num⟩
       ⟨1907073482, by rw [hroot]; norm_num⟩
       (by rw [hr, hs]; norm_num [QuadElt.norm])
-      ⟨706, by dsimp [phi]; norm_num⟩
+      ⟨706, by dsimp [phi] <;> norm_num⟩
       ⟨4575, by rw [polyA, hr, hs]; norm_num⟩
       ⟨8650, by rw [hroot]; norm_num⟩ hnp
   ·
     intro CA CB hCA_p hCA_c hCB_p hCB_c hAm hBm
-    have hnp : ¬ (modIdeal 30 (2 ^ (2 * 8)) (Nat.pos_pow_of_pos _ (by omega)) 17316
+    have hnp : ¬ (modIdeal 30 (2 ^ (2 * 8)) (pow_pos (by omega : 0 < 2) _) 17316
         (by exact_mod_cast (⟨4575, by rw [polyA, hr, hs]; norm_num⟩ : (2 : ℤ) ^ (2 * 8) ∣ polyA 30 17316))).IsPrincipal :=
       nonprincipal_modIdeal_of_reduced (a := 30) (KN := 2 ^ (2 * 8)) (JN := 29) (CK := 17316) (CJ := 15)
         (μ := ⟨191, 53⟩) (τ2 := ⟨-51, -14⟩) (by omega) _ (by omega) (by omega)
         (by exact_mod_cast (⟨4575, by rw [polyA, hr, hs]; norm_num⟩ : (2 : ℤ) ^ (2 * 8) ∣ polyA 30 17316))
         ⟨30, by rw [polyA, hr, hs]; norm_num⟩
         (by rw [hr, hs]; norm_num [QuadElt.norm])
-        ⟨34, by dsimp [phi]; norm_num⟩
+        ⟨34, by dsimp [phi] <;> norm_num⟩
         (by rw [hr, hs]; apply QuadElt.ext <;> norm_num [QuadElt.mul, QuadElt.smul])
-        ⟨-9, by dsimp [phi]; norm_num⟩
+        ⟨-9, by dsimp [phi] <;> norm_num⟩
     exact ruleA_kill_neg (a := 30) (A := 2) (B := 15) (s := 8)
       (by omega) (by norm_num) (by decide) (by omega) (by omega) hsol
       hCA_p hCA_c hCB_p hCB_c hAm hBm (ψ0 := ⟨61876, 795⟩) (Ct := 3814146980) (Cs := 17316)
       ⟨3387154355, by rw [polyA, hr, hs]; norm_num⟩
       ⟨1907073482, by rw [hroot]; norm_num⟩
       (by rw [hr, hs]; norm_num [QuadElt.norm])
-      ⟨706, by dsimp [phi]; norm_num⟩
+      ⟨706, by dsimp [phi] <;> norm_num⟩
       ⟨4575, by rw [polyA, hr, hs]; norm_num⟩
       ⟨8650, by rw [hroot]; norm_num⟩ hnp
   ·
     intro CA CB hCA_p hCA_c hCB_p hCB_c hAm hBm
-    have hnp : ¬ (modIdeal 30 (3 ^ (2 * 8)) (Nat.pos_pow_of_pos _ (by omega)) 31321438
+    have hnp : ¬ (modIdeal 30 (3 ^ (2 * 8)) (pow_pos (by omega : 0 < 3) _) 31321438
         (by exact_mod_cast (⟨22789946, by rw [polyA, hr, hs]; norm_num⟩ : (3 : ℤ) ^ (2 * 8) ∣ polyA 30 31321438))).IsPrincipal :=
       nonprincipal_modIdeal_of_reduced (a := 30) (KN := 3 ^ (2 * 8)) (JN := 29) (CK := 31321438) (CJ := 15)
         (μ := ⟨34521, 268⟩) (τ2 := ⟨-25118, -195⟩) (by omega) _ (by omega) (by omega)
         (by exact_mod_cast (⟨22789946, by rw [polyA, hr, hs]; norm_num⟩ : (3 : ℤ) ^ (2 * 8) ∣ polyA 30 31321438))
         ⟨30, by rw [polyA, hr, hs]; norm_num⟩
         (by rw [hr, hs]; norm_num [QuadElt.norm])
-        ⟨1329, by dsimp [phi]; norm_num⟩
+        ⟨1329, by dsimp [phi] <;> norm_num⟩
         (by rw [hr, hs]; apply QuadElt.ext <;> norm_num [QuadElt.mul, QuadElt.smul])
-        ⟨-967, by dsimp [phi]; norm_num⟩
+        ⟨-967, by dsimp [phi] <;> norm_num⟩
     exact ruleA_kill_pos (a := 30) (A := 3) (B := 10) (s := 8)
       (by omega) (by norm_num) (by decide) (by omega) (by omega) hsol
       hCA_p hCA_c hCB_p hCB_c hAm hBm (ψ0 := ⟨40098989, -640520⟩) (Ct := 753830206128385) (Cs := 31321438)
       ⟨306666912260500, by rw [polyA, hr, hs]; norm_num⟩
       ⟨251276735376123, by rw [hroot]; norm_num⟩
       (by rw [hr, hs]; norm_num [QuadElt.norm])
-      ⟨-260571, by dsimp [phi]; norm_num⟩
+      ⟨-260571, by dsimp [phi] <;> norm_num⟩
       ⟨22789946, by rw [polyA, hr, hs]; norm_num⟩
       ⟨10440474, by rw [hroot]; norm_num⟩ hnp
   ·
     intro CA CB hCA_p hCA_c hCB_p hCB_c hAm hBm
-    have hnp : ¬ (modIdeal 30 (3 ^ (2 * 8)) (Nat.pos_pow_of_pos _ (by omega)) 31321438
+    have hnp : ¬ (modIdeal 30 (3 ^ (2 * 8)) (pow_pos (by omega : 0 < 3) _) 31321438
         (by exact_mod_cast (⟨22789946, by rw [polyA, hr, hs]; norm_num⟩ : (3 : ℤ) ^ (2 * 8) ∣ polyA 30 31321438))).IsPrincipal :=
       nonprincipal_modIdeal_of_reduced (a := 30) (KN := 3 ^ (2 * 8)) (JN := 29) (CK := 31321438) (CJ := 15)
         (μ := ⟨34521, 268⟩) (τ2 := ⟨-25118, -195⟩) (by omega) _ (by omega) (by omega)
         (by exact_mod_cast (⟨22789946, by rw [polyA, hr, hs]; norm_num⟩ : (3 : ℤ) ^ (2 * 8) ∣ polyA 30 31321438))
         ⟨30, by rw [polyA, hr, hs]; norm_num⟩
         (by rw [hr, hs]; norm_num [QuadElt.norm])
-        ⟨1329, by dsimp [phi]; norm_num⟩
+        ⟨1329, by dsimp [phi] <;> norm_num⟩
         (by rw [hr, hs]; apply QuadElt.ext <;> norm_num [QuadElt.mul, QuadElt.smul])
-        ⟨-967, by dsimp [phi]; norm_num⟩
+        ⟨-967, by dsimp [phi] <;> norm_num⟩
     exact ruleA_kill_neg (a := 30) (A := 3) (B := 10) (s := 8)
       (by omega) (by norm_num) (by decide) (by omega) (by omega) hsol
       hCA_p hCA_c hCB_p hCB_c hAm hBm (ψ0 := ⟨40098989, -640520⟩) (Ct := 753830206128385) (Cs := 31321438)
       ⟨306666912260500, by rw [polyA, hr, hs]; norm_num⟩
       ⟨251276735376123, by rw [hroot]; norm_num⟩
       (by rw [hr, hs]; norm_num [QuadElt.norm])
-      ⟨-260571, by dsimp [phi]; norm_num⟩
+      ⟨-260571, by dsimp [phi] <;> norm_num⟩
       ⟨22789946, by rw [polyA, hr, hs]; norm_num⟩
       ⟨10440474, by rw [hroot]; norm_num⟩ hnp
   ·
     intro CA CB hCA_p hCA_c hCB_p hCB_c hAm hBm
-    have hnp : ¬ (modIdeal 30 (5 ^ (2 * 2)) (Nat.pos_pow_of_pos _ (by omega)) 491
+    have hnp : ¬ (modIdeal 30 (5 ^ (2 * 2)) (pow_pos (by omega : 0 < 5) _) 491
         (by exact_mod_cast (⟨386, by rw [polyA, hr, hs]; norm_num⟩ : (5 : ℤ) ^ (2 * 2) ∣ polyA 30 491))).IsPrincipal :=
       nonprincipal_modIdeal_of_reduced (a := 30) (KN := 5 ^ (2 * 2)) (JN := 29) (CK := 491) (CJ := 15)
         (μ := ⟨-85, -4⟩) (τ2 := ⟨71, 3⟩) (by omega) _ (by omega) (by omega)
         (by exact_mod_cast (⟨386, by rw [polyA, hr, hs]; norm_num⟩ : (5 : ℤ) ^ (2 * 2) ∣ polyA 30 491))
         ⟨30, by rw [polyA, hr, hs]; norm_num⟩
         (by rw [hr, hs]; norm_num [QuadElt.norm])
-        ⟨-5, by dsimp [phi]; norm_num⟩
+        ⟨-5, by dsimp [phi] <;> norm_num⟩
         (by rw [hr, hs]; apply QuadElt.ext <;> norm_num [QuadElt.mul, QuadElt.smul])
-        ⟨4, by dsimp [phi]; norm_num⟩
+        ⟨4, by dsimp [phi] <;> norm_num⟩
     exact ruleA_kill_pos (a := 30) (A := 5) (B := 6) (s := 2)
       (by omega) (by norm_num) (by decide) (by omega) (by omega) hsol
       hCA_p hCA_c hCB_p hCB_c hAm hBm (ψ0 := ⟨-91, -24⟩) (Ct := 309241) (Cs := 491)
       ⟨244812, by rw [polyA, hr, hs]; norm_num⟩
       ⟨61845, by rw [hroot]; norm_num⟩
       (by rw [hr, hs]; norm_num [QuadElt.norm])
-      ⟨-19, by dsimp [phi]; norm_num⟩
+      ⟨-19, by dsimp [phi] <;> norm_num⟩
       ⟨386, by rw [polyA, hr, hs]; norm_num⟩
       ⟨95, by rw [hroot]; norm_num⟩ hnp
   ·
     intro CA CB hCA_p hCA_c hCB_p hCB_c hAm hBm
-    have hnp : ¬ (modIdeal 30 (5 ^ (2 * 2)) (Nat.pos_pow_of_pos _ (by omega)) 491
+    have hnp : ¬ (modIdeal 30 (5 ^ (2 * 2)) (pow_pos (by omega : 0 < 5) _) 491
         (by exact_mod_cast (⟨386, by rw [polyA, hr, hs]; norm_num⟩ : (5 : ℤ) ^ (2 * 2) ∣ polyA 30 491))).IsPrincipal :=
       nonprincipal_modIdeal_of_reduced (a := 30) (KN := 5 ^ (2 * 2)) (JN := 29) (CK := 491) (CJ := 15)
         (μ := ⟨-85, -4⟩) (τ2 := ⟨71, 3⟩) (by omega) _ (by omega) (by omega)
         (by exact_mod_cast (⟨386, by rw [polyA, hr, hs]; norm_num⟩ : (5 : ℤ) ^ (2 * 2) ∣ polyA 30 491))
         ⟨30, by rw [polyA, hr, hs]; norm_num⟩
         (by rw [hr, hs]; norm_num [QuadElt.norm])
-        ⟨-5, by dsimp [phi]; norm_num⟩
+        ⟨-5, by dsimp [phi] <;> norm_num⟩
         (by rw [hr, hs]; apply QuadElt.ext <;> norm_num [QuadElt.mul, QuadElt.smul])
-        ⟨4, by dsimp [phi]; norm_num⟩
+        ⟨4, by dsimp [phi] <;> norm_num⟩
     exact ruleA_kill_neg (a := 30) (A := 5) (B := 6) (s := 2)
       (by omega) (by norm_num) (by decide) (by omega) (by omega) hsol
       hCA_p hCA_c hCB_p hCB_c hAm hBm (ψ0 := ⟨-91, -24⟩) (Ct := 309241) (Cs := 491)
       ⟨244812, by rw [polyA, hr, hs]; norm_num⟩
       ⟨61845, by rw [hroot]; norm_num⟩
       (by rw [hr, hs]; norm_num [QuadElt.norm])
-      ⟨-19, by dsimp [phi]; norm_num⟩
+      ⟨-19, by dsimp [phi] <;> norm_num⟩
       ⟨386, by rw [polyA, hr, hs]; norm_num⟩
       ⟨95, by rw [hroot]; norm_num⟩ hnp
 
@@ -483,14 +483,14 @@ theorem base_33_impossible {b k : ℕ} (hk : 2 ≤ k)
     ⟨100449, by rw [polyA, hr, hs]; norm_num⟩
     ⟨77010, by rw [hroot]; norm_num⟩
     (by rw [hr, hs]; norm_num [QuadElt.norm])
-    ⟨10, by dsimp [phi]; norm_num⟩
+    ⟨10, by dsimp [phi] <;> norm_num⟩
     ⟨641, by rw [polyA, hr, hs]; norm_num⟩
     ⟨222, by rw [hroot]; norm_num⟩
     ⟨201, by rw [polyA, hr, hs]; norm_num⟩
     (by rw [hr, hs]; norm_num [QuadElt.norm])
-    ⟨-11, by dsimp [phi]; norm_num⟩
+    ⟨-11, by dsimp [phi] <;> norm_num⟩
     (by rw [hr, hs]; apply QuadElt.ext <;> norm_num [QuadElt.mul, QuadElt.smul])
-    ⟨10, by dsimp [phi]; norm_num⟩ hsol
+    ⟨10, by dsimp [phi] <;> norm_num⟩ hsol
 
 theorem base_34_impossible {b k : ℕ} (hk : 2 ≤ k)
     (hsol : ((34 : ℤ) - 1) * (2 * b + 1) ^ 2 + (3 * 34 + 1)
@@ -507,14 +507,14 @@ theorem base_34_impossible {b k : ℕ} (hk : 2 ≤ k)
     ⟨8682, by rw [polyA, hr, hs]; norm_num⟩
     ⟨47698, by rw [hroot]; norm_num⟩
     (by rw [hr, hs]; norm_num [QuadElt.norm])
-    ⟨-1, by dsimp [phi]; norm_num⟩
+    ⟨-1, by dsimp [phi] <;> norm_num⟩
     ⟨33, by rw [polyA, hr, hs]; norm_num⟩
     ⟨82, by rw [hroot]; norm_num⟩
     ⟨34, by rw [polyA, hr, hs]; norm_num⟩
     (by rw [hr, hs]; norm_num [QuadElt.norm])
-    ⟨6, by dsimp [phi]; norm_num⟩
+    ⟨6, by dsimp [phi] <;> norm_num⟩
     (by rw [hr, hs]; apply QuadElt.ext <;> norm_num [QuadElt.mul, QuadElt.smul])
-    ⟨-1, by dsimp [phi]; norm_num⟩ hsol
+    ⟨-1, by dsimp [phi] <;> norm_num⟩ hsol
 
 theorem base_35_impossible {b k : ℕ} (hk : 2 ≤ k)
     (hsol : ((35 : ℤ) - 1) * (2 * b + 1) ^ 2 + (3 * 35 + 1)
@@ -531,14 +531,14 @@ theorem base_35_impossible {b k : ℕ} (hk : 2 ≤ k)
     ⟨6401845, by rw [polyA, hr, hs]; norm_num⟩
     ⟨7906830, by rw [hroot]; norm_num⟩
     (by rw [hr, hs]; norm_num [QuadElt.norm])
-    ⟨-57, by dsimp [phi]; norm_num⟩
+    ⟨-57, by dsimp [phi] <;> norm_num⟩
     ⟨545, by rw [polyA, hr, hs]; norm_num⟩
     ⟨580, by rw [hroot]; norm_num⟩
     ⟨53, by rw [polyA, hr, hs]; norm_num⟩
     (by rw [hr, hs]; norm_num [QuadElt.norm])
-    ⟨11, by dsimp [phi]; norm_num⟩
+    ⟨11, by dsimp [phi] <;> norm_num⟩
     (by rw [hr, hs]; apply QuadElt.ext <;> norm_num [QuadElt.mul, QuadElt.smul])
-    ⟨-2, by dsimp [phi]; norm_num⟩ hsol
+    ⟨-2, by dsimp [phi] <;> norm_num⟩ hsol
 
 theorem base_36_impossible {b k : ℕ} (hk : 2 ≤ k)
     (hsol : ((36 : ℤ) - 1) * (2 * b + 1) ^ 2 + (3 * 36 + 1)
@@ -560,14 +560,14 @@ theorem base_36_impossible {b k : ℕ} (hk : 2 ≤ k)
     ⟨1524579, by rw [polyA, hr, hs]; norm_num⟩
     ⟨5057484, by rw [hroot]; norm_num⟩
     (by rw [hr, hs]; norm_num [QuadElt.norm])
-    ⟨26, by dsimp [phi]; norm_num⟩
+    ⟨26, by dsimp [phi] <;> norm_num⟩
     ⟨60, by rw [polyA, hr, hs]; norm_num⟩
     ⟨-4, by rw [hroot]; norm_num⟩
     ⟨60, by rw [polyA, hr, hs]; norm_num⟩
     (by rw [hr, hs]; norm_num [QuadElt.norm])
-    ⟨1, by dsimp [phi]; norm_num⟩
+    ⟨1, by dsimp [phi] <;> norm_num⟩
     (by rw [hr, hs]; apply QuadElt.ext <;> norm_num [QuadElt.mul, QuadElt.smul])
-    ⟨0, by dsimp [phi]; norm_num⟩
+    ⟨0, by dsimp [phi] <;> norm_num⟩
     (by rw [hr, hs, hg1, haE]; apply QuadElt.ext <;> norm_num [powElt, QuadElt.mul, QuadElt.conj, QuadElt.smul])
     (by rw [hr, hs, haE]; apply QuadElt.ext <;> norm_num [powElt, QuadElt.mul, QuadElt.smul])
     (by omega) ⟨-1, by norm_num⟩ ⟨-22567, by norm_num⟩ hsol
@@ -592,14 +592,14 @@ theorem base_38_impossible {b k : ℕ} (hk : 2 ≤ k)
     ⟨207209, by rw [polyA, hr, hs]; norm_num⟩
     ⟨116522, by rw [hroot]; norm_num⟩
     (by rw [hr, hs]; norm_num [QuadElt.norm])
-    ⟨8, by dsimp [phi]; norm_num⟩
+    ⟨8, by dsimp [phi] <;> norm_num⟩
     ⟨41, by rw [polyA, hr, hs]; norm_num⟩
     ⟨10, by rw [hroot]; norm_num⟩
     ⟨64, by rw [polyA, hr, hs]; norm_num⟩
     (by rw [hr, hs]; norm_num [QuadElt.norm])
-    ⟨0, by dsimp [phi]; norm_num⟩
+    ⟨0, by dsimp [phi] <;> norm_num⟩
     (by rw [hr, hs]; apply QuadElt.ext <;> norm_num [QuadElt.mul, QuadElt.smul])
-    ⟨-1, by dsimp [phi]; norm_num⟩
+    ⟨-1, by dsimp [phi] <;> norm_num⟩
     (by rw [hr, hs, hg1, haE]; apply QuadElt.ext <;> norm_num [powElt, QuadElt.mul, QuadElt.conj, QuadElt.smul])
     (by rw [hr, hs, haE]; apply QuadElt.ext <;> norm_num [powElt, QuadElt.mul, QuadElt.smul])
     (by omega) ⟨-1, by norm_num⟩ ⟨3288289, by norm_num⟩ hsol
@@ -624,14 +624,14 @@ theorem base_39_impossible {b k : ℕ} (hk : 2 ≤ k)
     ⟨16920295458, by rw [polyA, hr, hs]; norm_num⟩
     ⟨7680977943, by rw [hroot]; norm_num⟩
     (by rw [hr, hs]; norm_num [QuadElt.norm])
-    ⟨3413, by dsimp [phi]; norm_num⟩
+    ⟨3413, by dsimp [phi] <;> norm_num⟩
     ⟨125, by rw [polyA, hr, hs]; norm_num⟩
     ⟨-6, by rw [hroot]; norm_num⟩
     ⟨125, by rw [polyA, hr, hs]; norm_num⟩
     (by rw [hr, hs]; norm_num [QuadElt.norm])
-    ⟨1, by dsimp [phi]; norm_num⟩
+    ⟨1, by dsimp [phi] <;> norm_num⟩
     (by rw [hr, hs]; apply QuadElt.ext <;> norm_num [QuadElt.mul, QuadElt.smul])
-    ⟨0, by dsimp [phi]; norm_num⟩
+    ⟨0, by dsimp [phi] <;> norm_num⟩
     (by rw [hr, hs, hg1, haE]; apply QuadElt.ext <;> norm_num [powElt, QuadElt.mul, QuadElt.conj, QuadElt.smul])
     (by rw [hr, hs, haE]; apply QuadElt.ext <;> norm_num [powElt, QuadElt.mul, QuadElt.smul])
     (by omega) ⟨-1, by norm_num⟩ ⟨181756681, by norm_num⟩ hsol
