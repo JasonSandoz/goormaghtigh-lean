@@ -206,3 +206,99 @@ These demos demonstrate the *established* uses in §2–§3; they do not
 validate the speculative directions in §4, and the pruning demo uses
 synthetic sign classes to illustrate the pattern, not the actual H2
 Pell classes.
+
+## 8. Real performance benchmarks (`benchmark.py`)
+
+Median wall times on this VM (throttled CPU — ratios and accuracy are
+the point, not absolutes), accuracy against analytic truth. Full data:
+`benchmark_results.json`, raw log `benchmark_output.log`. Reproduce:
+`python3 benchmark.py` (~25 s). Baselines are real: forward/central
+finite differences, complex-step, hand-coded reverse-mode (analytic)
+gradient, NumPy matrix batching. No JAX/PyTorch on this machine, so no
+compiled-AD comparison is claimed.
+
+### 8.1 Accuracy: dual is exact, FD has an error floor
+
+Derivative of $\sin(e^x)+x^3-2x$ at $x=0.7$, step-size sweep
+$h=10^{-1}\dots10^{-12}$:
+
+| method | best error over sweep | error at $h=10^{-12}$ | time/derivative |
+|---|---:|---:|---:|
+| dual (Python) | 0.0e+00 (exact, no $h$) | — | 7.8 µs |
+| forward FD | 7.8e-09 | 2.3e-04 | 0.6 µs |
+| central FD | 3.3e-11 | 1.2e-05 | 0.6 µs |
+| complex-step | 0.0e+00 | 0.0e+00 | — |
+
+FD error first falls with $h$, then *rises* (catastrophic cancellation):
+there is no step size that makes it exact. Dual and complex-step have no
+truncation error; dual additionally needs no complex-compatible code.
+Cost: pure-Python dual objects are ~13x slower per scalar derivative
+than float FD — implementation overhead, not algorithm.
+
+### 8.2 Gradient scaling: reverse mode wins for many inputs
+
+Rosenbrock gradient, max abs error vs analytic, median time:
+
+| $n$ | dual Python (fwd) | dual NumPy-vectorised | forward FD (NumPy) | analytic reverse (NumPy) |
+|---:|---:|---:|---:|---:|
+| 2 | 33.0 µs (err 0e+00) | 21.9 µs (err 0e+00) | 36.4 µs (err 1e-04) | 16.6 µs (err 0e+00) |
+| 8 | 748.9 µs (err 3e-14) | 144.8 µs (err 3e-14) | 106.0 µs (err 9e-04) | 14.3 µs (err 0e+00) |
+| 32 | 12.65 ms (err 2e-13) | 627.1 µs (err 2e-13) | 395.4 µs (err 3e-03) | 14.2 µs (err 0e+00) |
+| 128 | 210.08 ms (err 9e-13) | 2.77 ms (err 9e-13) | 1.68 ms (err 3e-03) | 14.7 µs (err 0e+00) |
+| 512 | 3.42 s (err 4e-12) | 15.72 ms (err 4e-12) | 7.98 ms (err 9e-03) | 17.8 µs (err 0e+00) |
+
+Forward mode costs one seeded pass per input, so dual gradient time
+grows ~$n^2$ here (function is $O(n)$); reverse mode is one pass
+regardless of $n$ and wins by orders of magnitude at $n=512$
+(17.8 µs vs
+15.72 ms vectorised dual,
+3.42 s Python dual).
+FD is ~2x faster than vectorised dual but its error is
+~9e-03 vs dual's
+~4e-12 (roundoff only).
+**Verdict: for training ML models (many parameters, one loss), dual /
+forward mode is the wrong tool — that is why frameworks use reverse
+mode. Dual wins on accuracy, not gradient speed.**
+
+### 8.3 Where forward mode does win: Jacobian-vector products
+
+One directional derivative $\nabla f\cdot v$ (Rosenbrock, vectorised
+dual arithmetic), exact in one pass at ~1.5x one function evaluation,
+independent of $n$ in pass count:
+
+| $n$ | function eval | dual JVP (err) | central FD JVP (err) |
+|---:|---:|---:|---:|
+| 128 | 11.5 µs | 16.6 µs (7e-13) | 27.0 µs (9e-06) |
+| 512 | 13.9 µs | 20.5 µs (1e-13) | 33.9 µs (2e-06) |
+| 4096 | 24.2 µs | 37.7 µs (2e-12) | 60.6 µs (2e-05) |
+
+Dual JVP is ~1.6x faster than central FD here *and* ~10^7x more
+accurate. This is the real niche: sensitivities / JVPs with few input
+directions, many outputs, or code that cannot be complex-stepped.
+
+### 8.4 Hessian, rigid transforms, pruning
+
+- **Hessian** ($n=8$ Rosenbrock): hyper-dual err
+  2e-13 in 15.60 ms vs FD Hessian err
+  8e-06 in 3.03 ms — ~10^7x more accurate, ~5x slower
+  in Python.
+- **Rigid transforms**: dual-quaternion Python loop
+  261.18 ms for 10000 points vs NumPy matrix batch
+  137.5 µs (~1899x slower; agreement
+  1e-15). Screw composition chain of 1000:
+  13.26 ms vs 1.84 ms matrix. Dual quaternions win on
+  representation (one algebra, no gimbal issues, smooth blending), not
+  on Python throughput vs batched BLAS.
+- **Quotient-prune** (sign-lock shape, toy Pell-orbit scan, $K=4000$):
+  exact scan 64.84 ms vs parity-pruned 41.91 ms
+  (1.55x) with identical output asserted.
+  Only the exact test is pruned (half the candidates; killed classes:
+  all), recurrence stepping is shared — in a real solver where the exact
+  check dominates, the saving approaches the pruned fraction.
+
+**Bottom line.** Dual numbers buy *exactness* (derivatives, Hessians,
+JVPs with no step-size tuning and no cancellation floor) and, in the
+sign-lock pattern, *sound pruning*. They do not beat reverse-mode AD
+for many-parameter gradients or batched matrices for transforms in
+Python. Anyone claiming a general speedup from dual numbers is selling
+something; the wins are accuracy and structure.
