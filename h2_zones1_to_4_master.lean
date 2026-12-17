@@ -47,7 +47,7 @@ theorem effectiveABC_third_of_real (h : EffectiveABCReal) : EffectiveABCThird :=
   · right
     have hpow : ((c : ℝ) ^ (3 : ℕ)) ≤ (((rad (a * b * c) : ℝ) ^ (1 + (1 : ℝ) / 3)) ^ (3 : ℕ)) :=
        pow_le_pow_left₀ (Nat.cast_nonneg c) hle_rad 3
-    rw [← Real.rpow_natCast, ← Real.rpow_mul (Nat.cast_nonneg _),
+    rw [← Real.rpow_natCast ((rad (a * b * c) : ℝ) ^ _), ← Real.rpow_mul (Nat.cast_nonneg _),
          show (1 + (1 : ℝ) / 3) * (3 : ℕ) = (4 : ℕ) by norm_num, Real.rpow_natCast] at hpow
     exact_mod_cast hpow
 

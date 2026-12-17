@@ -50,10 +50,11 @@ theorem h2_no_elem_norm_sub_one {y x t : ℕ} (hy : 2 ≤ y) (ht : 2 ≤ t)
   have hy0 : ζ.y = 0 := by
     by_contra hne
     have hy2 : 1 ≤ ζ.y ^ 2 := by
-      have : 1 ≤ |ζ.y| := by omega
-      have hsq : 1 * 1 ≤ |ζ.y| * |ζ.y| := mul_le_mul this this (by norm_num) (abs_nonneg _)
-      rw [← sq, sq_abs] at hsq
-      linarith
+      rcases lt_or_gt_of_ne hne with hlt | hgt
+      · have := mul_le_mul_of_nonpos_left (by omega : ζ.y ≤ -1) (by omega : ζ.y ≤ 0)
+        linarith [sq ζ.y]
+      · have := mul_le_mul_of_nonneg_left (by omega : (1 : ℤ) ≤ ζ.y) (by omega : (0 : ℤ) ≤ ζ.y)
+        linarith [sq ζ.y]
     have htr_nn : 0 ≤ (QuadElt.trace (rOf y) ζ) ^ 2 := sq_nonneg _
     have hterm : ((y : ℤ) - 1) * (3 * (y : ℤ) + 1)
         ≤ ((y : ℤ) - 1) * (3 * (y : ℤ) + 1) * ζ.y ^ 2 := by
@@ -61,7 +62,8 @@ theorem h2_no_elem_norm_sub_one {y x t : ℕ} (hy : 2 ≤ y) (ht : 2 ≤ t)
         mul_le_mul_of_nonneg_left hy2 (mul_nonneg (by omega) (by omega))
     have hgt : 4 * ((y : ℤ) - 1) < ((y : ℤ) - 1) * (3 * (y : ℤ) + 1) := by
       have h1 : (4 : ℤ) < 3 * (y : ℤ) + 1 := by omega
-      exact mul_lt_mul_of_pos_left h1 (by omega)
+      have h2 := mul_lt_mul_of_pos_left h1 (by omega : (0 : ℤ) < (y : ℤ) - 1)
+      linarith
     linarith
   have hsq : (y : ℤ) - 1 = ζ.x ^ 2 := by
     dsimp [QuadElt.norm] at hN
@@ -165,17 +167,10 @@ private theorem polyA_half_even {y : ℕ} (he : Even y) :
   have hhalf : (m + m) / 2 = m := by omega
   have hr : rOf (m + m) = 1 := by simp [rOf, he']
   have hs : sOf (m + m) = ((m : ℤ) * (3 * (m : ℤ) - 1)) := by
-    simp only [sOf, if_pos he']
-    have hdiv : (m + m) * (3 * (m + m) - 2) / 4 = m * (3 * m - 1) := by
-      rcases m with _ | m'
-      · norm_num
-      · have h1 : (m' + 1 + (m' + 1)) * (3 * (m' + 1 + (m' + 1)) - 2)
-            = 4 * ((m' + 1) * (3 * (m' + 1) - 1)) := by omega
-        omega
-    rw [hdiv]
-    rcases m with _ | m'
-    · norm_num
-    · push_cast [Nat.cast_sub (by omega : 1 ≤ 3 * (m' + 1))]; ring
+    simp only [sOf, ite_eq_left he']
+    have hmul : ((m + m : ℕ) : ℤ) * (3 * ((m + m : ℕ) : ℤ) - 2) = 4 * ((m : ℤ) * (3 * (m : ℤ) - 1)) := by
+      push_cast; ring
+    rw [hmul, Int.mul_ediv_cancel_left _ (by norm_num)]
   rw [polyA, hhalf, hr, hs]
   refine ⟨2 * (m : ℤ), ?_⟩
   push_cast; ring
@@ -188,15 +183,10 @@ private theorem sq_dvd_sub_one_of_phi_half {y : ℕ} (he : Even y) {η : QuadElt
   have hhalf : (m + m) / 2 = m := by omega
   have hr : rOf (m + m) = 1 := by simp [rOf, he']
   have hs : sOf (m + m) = (m : ℤ) * (3 * (m : ℤ) - 1) := by
-    simp only [sOf, if_pos he']
-    have hdiv : (m + m) * (3 * (m + m) - 2) / 4 = m * (3 * m - 1) := by
-      rcases m with _ | m'
-      · norm_num
-      · omega
-    rw [hdiv]
-    rcases m with _ | m'
-    · norm_num
-    · push_cast [Nat.cast_sub (by omega : 1 ≤ 3 * (m' + 1))]; ring
+    simp only [sOf, ite_eq_left he']
+    have hmul : ((m + m : ℕ) : ℤ) * (3 * ((m + m : ℕ) : ℤ) - 2) = 4 * ((m : ℤ) * (3 * (m : ℤ) - 1)) := by
+      push_cast; ring
+    rw [hmul, Int.mul_ediv_cancel_left _ (by norm_num)]
   rw [hhalf] at hphi
   obtain ⟨q, hq⟩ := hphi
   dsimp [phi] at hq
@@ -304,9 +294,10 @@ theorem h2_exists_eta_rho_of_split {y t A B : ℕ} (hy : 2 ≤ y) (he : Even y)
       mul_pow _ _ _
     have h2 : ((B : ℤ) ^ (2 * t)) ^ 2 * QuadElt.norm (rOf y) (sOf y) η
         = ((B : ℤ) ^ (2 * t)) ^ 2 * (((y : ℤ) - 1) * (A : ℤ) ^ (4 * t)) := by
-      linear_combination -h1 + ((y : ℤ) - 1) * ((A : ℤ) ^ (2 * t) * (B : ℤ) ^ (2 * t)) * hmp
-        + ((y : ℤ) - 1) * ((B : ℤ) ^ (2 * t)) ^ 2 * hpA
-        + ((y : ℤ) - 1) * ((A : ℤ) ^ (2 * t) * ((A : ℤ) ^ 2) ^ t) * hpB
+      rw [hyZ]
+      linear_combination -h1 + ((A : ℤ) * (B : ℤ) - 1) * ((A : ℤ) ^ (2 * t) * (B : ℤ) ^ (2 * t)) * hmp
+        + ((A : ℤ) * (B : ℤ) - 1) * ((B : ℤ) ^ (2 * t)) ^ 2 * hpA
+        + ((A : ℤ) * (B : ℤ) - 1) * ((A : ℤ) ^ (2 * t) * ((A : ℤ) ^ 2) ^ t) * hpB
     exact mul_left_cancel₀ (pow_ne_zero 2 (pow_ne_zero _ hB0)) h2
   have hη_A : (A : ℤ) ^ (4 * t) ∣ phi CA η := by
     have hW_A : (A : ℤ) ^ (4 * t) ∣ phi CA W := by
@@ -387,7 +378,7 @@ theorem h2_ruleA_kill_core {y x t A B d : ℕ} (hy : 2 ≤ y) (ht : 2 ≤ t) (he
     obtain ⟨k, hk⟩ := Nat.gcd_dvd_left (8 * t) d
     by_cases h2 : 2 ∣ k
     · obtain ⟨k', rfl⟩ := h2
-      exact ⟨k', by omega⟩
+      exact ⟨k', by linarith⟩
     · have hcop : Nat.Coprime 8 k := by
         have hcop2 : Nat.Coprime 2 k := Nat.prime_two.coprime_iff_not_dvd.mpr h2
         simpa [show (8 : ℕ) = 2 ^ 3 by norm_num] using hcop2.pow_left 3
@@ -450,7 +441,7 @@ theorem h2_ruleA_kill_core {y x t A B d : ℕ} (hy : 2 ≤ y) (ht : 2 ≤ t) (he
     exact mul_left_cancel₀ (pow_ne_zero 2 (pow_ne_zero _ hA0)) h2
   have hξ_A : (A : ℤ) ^ (4 * t) ∣ phi C ξ := by
     have hexp : (A : ℤ) ^ (xb * (8 * t)) = (A : ℤ) ^ (yb * d) * (A : ℤ) ^ (4 * t) := by
-      rw [← pow_add]; congr 1; omega
+      rw [← pow_add, hbez]
     rw [hξ, hexp] at hW_pos
     exact dvd_phi_cancel_smul (pow_ne_zero _ hA0) hW_pos
   -- Divide A^(4*t) out of η * conj(ξ) to obtain ζ of norm y - 1 ⟹ contradiction!

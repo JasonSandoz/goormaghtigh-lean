@@ -48,11 +48,10 @@ Entries are data, not theorems about Witt vectors: the audit claims
 at `η = 1/4`. The inequality between the claimed values is elementary. -/
 theorem smin_table_lt_manuscript :
     1800000 < 2 ^ (4 * 10 ^ 9) ∧ 512 < 1800000 ∧ 91000 < 1800000 := by
-  constructor
-  · calc (1800000 : ℕ) < 2 ^ 21 := by norm_num
-      _ ≤ 2 ^ (4 * 10 ^ 9) :=
-        Nat.pow_le_pow_right (by norm_num) (by norm_num)
-  · norm_num
+  refine ⟨?_, by norm_num, by norm_num⟩
+  have h1 : (1800000 : ℕ) < 2 ^ 21 := by norm_num
+  have h2 : 21 ≤ 4 * 10 ^ 9 := by norm_num
+  exact lt_of_lt_of_le h1 (pow_le_pow_right₀ (by norm_num) h2)
 
 /-! ## 4. Labelled hypotheses (not axioms, not proved) -/
 

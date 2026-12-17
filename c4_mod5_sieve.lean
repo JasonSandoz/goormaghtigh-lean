@@ -1,4 +1,6 @@
-import Mathlib
+import Mathlib.Data.ZMod.Basic
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 
 /-!
 # C_4 (`n = 8`, `t = 4`, genus 3) — Mod-5 Cantor Orbit Sieve & 5-adic Tail Bound
@@ -128,13 +130,13 @@ def onCurve5 (u0 v0 : F5) : Bool :=
 theorem c4_mod5_ord_53 :
     cantorMul5 53 divD0_5 = divZero5 ∧
     ∀ k ∈ List.range 53, k ≠ 0 → cantorMul5 k divD0_5 ≠ divZero5 := by
-  decide
+  decide +kernel
 
 theorem c4_mod5_orbit_curve_pts :
     ∀ u0 v0 : F5, onCurve5 u0 v0 = true →
        (∃ k ∈ List.range 53, cantorMul5 k divD0_5 = ptDiv5 u0 v0) →
        (u0 = 0 ∧ v0 = 4) ∨ (u0 = 0 ∧ v0 = 1) := by
-  decide
+  decide +kernel
 
 private theorem five_pow_ge : ∀ e : ℕ, 1 ≤ e → e + 2 ≤ 5 ^ e
   | 0, he => by omega

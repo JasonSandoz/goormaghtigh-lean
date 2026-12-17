@@ -28,32 +28,20 @@ open GoormaghtighH2RuleB
 
 private theorem succ_dvd_pow_add_one_of_odd {y t : ℕ} (ht : Odd t) : y + 1 ∣ y ^ t + 1 := by
   obtain ⟨k, rfl⟩ := ht
+  rcases Nat.eq_zero_or_pos y with rfl | hy
+  · simp
   induction k with
   | zero => simp
   | succ k ih =>
-    have hstep : y ^ (2 * (k + 1) + 1) + 1 = y ^ 2 * (y ^ (2 * k + 1) + 1) - (y ^ 2 - 1) := by
-       have : y ^ (2 * (k + 1) + 1) = y ^ 2 * y ^ (2 * k + 1) := by
-         rw [← pow_add]; congr 1; omega
-       have hy1 : 1 ≤ y ^ 2 := by
-         rcases Nat.eq_zero_or_pos y with rfl | hp
-         · simp at this ⊢; omega
-         · exact Nat.one_le_pow 2 y hp
-       zify [hy1]
-       rw [this]; push_cast; ring
+    have hy1 : 1 ≤ y ^ 2 := Nat.one_le_pow 2 y hy
     have h2 : y + 1 ∣ y ^ 2 - 1 := by
-       refine ⟨y - 1, ?_⟩
-       rcases Nat.eq_zero_or_pos y with rfl | hp
-       · simp
-       · zify [hp, show 1 ≤ y ^ 2 from Nat.one_le_pow 2 y hp]; ring
-    -- Avoid Nat subtraction by rewriting directly:
+      refine ⟨y - 1, ?_⟩
+      zify [hy, hy1]; ring
     have hadd : y ^ (2 * (k + 1) + 1) + 1 + (y ^ 2 - 1) = y ^ 2 * (y ^ (2 * k + 1) + 1) := by
-       rcases Nat.eq_zero_or_pos y with rfl | hp
-       · simp
-       · have hy1 : 1 ≤ y ^ 2 := Nat.one_le_pow 2 y hp
-         zify [hy1]
-         have : (y : ℤ) ^ (2 * (k + 1) + 1) = (y : ℤ) ^ 2 * (y : ℤ) ^ (2 * k + 1) := by
-           rw [← pow_add]; congr 1; omega
-         linear_combination this
+      zify [hy1]
+      have : (y : ℤ) ^ (2 * (k + 1) + 1) = (y : ℤ) ^ 2 * (y : ℤ) ^ (2 * k + 1) := by
+        rw [← pow_add]; congr 1; omega
+      linear_combination this
     exact (Nat.dvd_add_left h2).mp (hadd ▸ dvd_mul_of_dvd_right ih (y ^ 2))
 
 /-- Kills any H2 base `y ≡ 2 (mod 3)` when a prime `p ≡ 2 (mod 3)`
@@ -66,36 +54,7 @@ theorem h2_bad_prime_dvd_succ {x y t p : ℕ} (hy : 2 ≤ y) (hy2 : y % 3 = 2)
   rw [repunit_even_factor hy t] at hsol
   have hp_dvd_x : p ∣ x ^ 2 + x + 1 :=
     dvd_trans hpdvd (dvd_trans hfac ⟨repunit y t, hsol⟩)
-  haveI : Fact (Nat.Prime p) := ⟨hp⟩
-  have hodd_p : p ≠ 2 := by
-    intro h2; subst h2
-    have hodd : Odd (x ^ 2 + x + 1) := by
-       rcases Nat.even_or_odd x with ⟨k, rfl⟩ | ⟨k, rfl⟩
-       · exact ⟨2 * k ^ 2 + k, by ring⟩
-       · exact ⟨2 * k ^ 2 + 3 * k + 1, by ring⟩
-    exact (Nat.not_even_iff_odd.mpr hodd) (even_iff_two_dvd.mpr hp_dvd_x)
-  have hsq : IsSquare (-3 : ZMod p) := by
-    refine ⟨(2 * x + 1 : ZMod p), ?_⟩
-    have h4 : (p : ℤ) ∣ (2 * (x : ℤ) + 1) ^ 2 + 3 := by
-       obtain ⟨q, hq⟩ := hp_dvd_x
-       refine ⟨4 * (q : ℤ), ?_⟩
-       have hqZ : ((x ^ 2 + x + 1 : ℕ) : ℤ) = (p : ℤ) * (q : ℤ) := by exact_mod_cast hq
-       push_cast at hqZ; linear_combination 4 * hqZ
-    have h0 : ((2 * (x : ℤ) + 1) ^ 2 + 3 : ZMod p) = 0 :=
-       (ZMod.intCast_zmod_eq_zero_iff_dvd _ p).mpr h4
-    push_cast at h0; linear_combination -h0
-  have hleg1 : legendreSym p (-3) = 1 :=
-    (legendreSym.eq_one_iff_isSquare (p := p) (a := -3) (by
-       intro h3
-       have h3p : (p : ℤ) ∣ -3 := (ZMod.intCast_zmod_eq_zero_iff_dvd (-3) p).mp h3
-       have h3n : p ∣ 3 := by exact_mod_cast dvd_neg.mp h3p
-       have := Nat.le_of_dvd (by omega) h3n
-       have := hp.two_le; omega)).mpr hsq
-  have hneg3 := legendreSym.at_neg_three (p := p) hodd_p (by intro h3; subst h3; omega)
-  rw [hleg1] at hneg3
-  have hmod3 : (p : ZMod 3) = 2 := by rw [← Nat.mod_add_div p 3, hp2]; push_cast; ring
-  rw [hmod3] at hneg3
-  norm_num at hneg3
+  exact not_prime_mod_three_eq_two_dvd_quad hp hp2 hp_dvd_x
 
 /-! ## 2. Modular `powElt` for fast pronic residue verification -/
 
@@ -111,7 +70,7 @@ theorem powEltMod_congr (r s m : ℤ) (α : QuadElt) :
               m ∣ (powElt r s α n).y - (powEltMod r s m α n).y
   | 0 => by
     simp only [powElt, powEltMod, sub_self, dvd_zero, and_true]
-    exact ⟨1 / m, by linarith [Int.ediv_add_emod 1 m]⟩
+    exact ⟨1 / m, by linarith [Int.mul_ediv_add_emod 1 m]⟩
   | n + 1 => by
     obtain ⟨hx, hy⟩ := powEltMod_congr r s m α n
     obtain ⟨a, ha⟩ := hx
@@ -125,8 +84,8 @@ theorem powEltMod_congr (r s m : ℤ) (α : QuadElt) :
     have hqy : m ∣ (QuadElt.mul r s p α).y - q.y := by
        refine ⟨a * α.y + b * α.x + r * b * α.y, ?_⟩
        dsimp only [q, QuadElt.mul]; linear_combination α.y * ha + α.x * hb + r * α.y * hb
-    have hmx : m ∣ q.x - q.x % m := ⟨q.x / m, by linarith [Int.ediv_add_emod q.x m]⟩
-    have hmy : m ∣ q.y - q.y % m := ⟨q.y / m, by linarith [Int.ediv_add_emod q.y m]⟩
+    have hmx : m ∣ q.x - q.x % m := ⟨q.x / m, by linarith [Int.mul_ediv_add_emod q.x m]⟩
+    have hmy : m ∣ q.y - q.y % m := ⟨q.y / m, by linarith [Int.mul_ediv_add_emod q.y m]⟩
     exact ⟨by simpa [powElt, powEltMod] using dvd_add hqx hmx,
             by simpa [powElt, powEltMod] using dvd_add hqy hmy⟩
 
@@ -269,7 +228,7 @@ theorem h2_bezout_kill_core {y x t A B d : ℕ} (hy : 2 ≤ y) (ht : 2 ≤ t) (h
     exact mul_left_cancel₀ (pow_ne_zero 2 (pow_ne_zero _ hA0)) h2
   have hξ_A : (A : ℤ) ^ (4 * t) ∣ phi C ξ := by
     have hexp : (A : ℤ) ^ (xb * (8 * t)) = (A : ℤ) ^ (yb * d) * (A : ℤ) ^ (4 * t) := by
-       rw [← pow_add]; congr 1; omega
+       rw [← pow_add, hbez]
     rw [hξ, hexp] at hW_pos
     exact dvd_phi_cancel_smul (pow_ne_zero _ hA0) hW_pos
   have hη_C : (A : ℤ) ^ (4 * t) ∣ phi C η :=
@@ -292,6 +251,47 @@ theorem h2_bezout_kill_core {y x t A B d : ℕ} (hy : 2 ≤ y) (ht : 2 ≤ t) (h
     exact mul_left_cancel₀ (pow_ne_zero 2 (pow_ne_zero _ hA0)) h2
   exact h2_no_elem_norm_sub_one hy ht hsol hζ_norm
 
+/-- Universal 2-basis-vector Gauss-reduction non-principality proof for `modIdeal`. -/
+theorem nonprincipal_modIdeal_of_reduced {a KN JN : ℕ} (ha : 3 ≤ a)
+    (hKN : 0 < KN) (hJN1 : 1 < JN)
+    (hJNlt : 4 * (JN : ℤ) < ((a : ℤ) - 1) * (3 * a + 1))
+    {CK CJ : ℤ} (hCK : (KN : ℤ) ∣ polyA a CK) (hCJ : (JN : ℤ) ∣ polyA a CJ)
+    {μ τ2 : QuadElt}
+    (hμ_norm : QuadElt.norm (rOf a) (sOf a) μ = (KN : ℤ) * (JN : ℤ))
+    (hμ_mem : (JN : ℤ) ∣ phi CJ μ)
+    (hτ2_eq : QuadElt.mul (rOf a) (sOf a) μ ⟨-CK, 1⟩ = QuadElt.smul (KN : ℤ) τ2)
+    (hτ2_mem : (JN : ℤ) ∣ phi CJ τ2) :
+    ¬ (modIdeal a KN hKN CK hCK).IsPrincipal := by
+  refine nonprincipal_of_cert ha
+    (modIdeal a KN hKN CK hCK) (modIdeal a JN (by omega) CJ hCJ)
+    μ ⟨(KN : ℤ), 0⟩ ?_ ?_ ?_ hJN1 hJNlt
+  · intro h0
+    have hx := congrArg QuadElt.x h0
+    dsimp only at hx
+    omega
+  · dsimp only [modIdeal]
+    rw [hμ_norm]
+    dsimp [QuadElt.norm]
+    ring
+  · intro α hα
+    dsimp only [modIdeal] at hα ⊢
+    obtain ⟨k, hk⟩ := hα
+    refine ⟨QuadElt.add (QuadElt.smul k μ) (QuadElt.smul α.y τ2), ?_, ?_⟩
+    · have hlin : phi CJ (QuadElt.add (QuadElt.smul k μ) (QuadElt.smul α.y τ2))
+          = k * phi CJ μ + α.y * phi CJ τ2 := by
+        dsimp [phi, QuadElt.add, QuadElt.smul]; ring
+      rw [hlin]
+      exact dvd_add (dvd_mul_of_dvd_right hμ_mem k) (dvd_mul_of_dvd_right hτ2_mem α.y)
+    · have hτx := congrArg QuadElt.x hτ2_eq
+      have hτy := congrArg QuadElt.y hτ2_eq
+      dsimp [QuadElt.mul, QuadElt.smul] at hτx hτy
+      dsimp [phi] at hk
+      apply QuadElt.ext
+      · dsimp [QuadElt.mul, QuadElt.add, QuadElt.smul]
+        linear_combination μ.x * hk + α.y * hτx
+      · dsimp [QuadElt.mul, QuadElt.add, QuadElt.smul]
+        linear_combination μ.y * hk + α.y * hτy
+
 /-- Kills a strict divisor `g = Nat.gcd (8 * t) d` using a Gauss
 non-principality proof for `A^g`. -/
 theorem h2_gcd_nonprincipal_kill_core {y t A B d g : ℕ} (hy : 2 ≤ y) (ht : 2 ≤ t) (he : Even y)
@@ -308,7 +308,7 @@ theorem h2_gcd_nonprincipal_kill_core {y t A B d g : ℕ} (hy : 2 ≤ y) (ht : 2
     (hψ0_norm : QuadElt.norm (rOf y) (sOf y) ψ0 = (A : ℤ) ^ d)
     (hψ0_mem : (A : ℤ) ^ d ∣ phi Cd ψ0)
     (hCg_poly : (A : ℤ) ^ g ∣ polyA y Cg) (hCg_congr : (A : ℤ) ∣ Cg - root0 y)
-    (hnp : ¬ IsPrincipal y (modIdeal y (A ^ g) Cg) (A ^ g)) : False := by
+    (hnp : ¬ (modIdeal y (A ^ g) (pow_pos (by omega : 0 < A) g) Cg (by exact_mod_cast hCg_poly)).IsPrincipal) : False := by
   have hAa : A ∣ y := ⟨B, hAB⟩
   have hA0 : (A : ℤ) ≠ 0 := by omega
   have hg_pos : 1 ≤ g := by rw [← hg]; exact Nat.gcd_pos_of_pos_right _ (by omega)
@@ -366,14 +366,16 @@ theorem h2_gcd_nonprincipal_kill_core {y t A B d g : ℕ} (hy : 2 ≤ y) (ht : 2
     exact mul_left_cancel₀ (pow_ne_zero 2 (pow_ne_zero _ hA0)) h2
   have hξ_C : (A : ℤ) ^ g ∣ phi C ξ := by
     have hexp : (A : ℤ) ^ (xb * (8 * t)) = (A : ℤ) ^ (yb * d) * (A : ℤ) ^ g := by
-       rw [← pow_add]; congr 1; omega
+       rw [← pow_add, hbez]
     rw [hξ, hexp] at hW_pos
     exact dvd_phi_cancel_smul (pow_ne_zero _ hA0) hW_pos
   have hC_Cg : (A : ℤ) ^ g ∣ C - Cg :=
     hensel_unique hAa (dvd_trans (pow_dvd_pow (A : ℤ) (by omega)) hC_poly) hCg_poly hC_congr hCg_congr
   have hξ_Cg : (A : ℤ) ^ g ∣ phi Cg ξ := (dvd_phi_iff_of_congr hC_Cg ξ).mp hξ_C
+  have hcop_Cg : IsCoprime ((A ^ g : ℕ) : ℤ) (polyDerivA y Cg) := by
+    push_cast; exact isCoprime_pow_polyDerivA hAa hCg_congr g
   exact hnp (isPrincipal_of_mem_and_norm (pow_pos (by omega : 0 < A) g)
-    (by exact_mod_cast hCg_poly) (by exact_mod_cast hξ_Cg) (by exact_mod_cast hξ_norm))
+    (by exact_mod_cast hCg_poly) hcop_Cg (by exact_mod_cast hξ_Cg) (by exact_mod_cast hξ_norm))
 
 /-! ## 4. Two-Prime and Three-Prime Split Dispatchers for H2 -/
 
@@ -385,11 +387,10 @@ private theorem crt_combine_two_h2 {y M1 M2 : ℕ} (hM1 : M1 ∣ y) (hM2 : M2 �
     ∃ C : ℤ, ((M1 * M2 : ℕ) : ℤ) ^ e ∣ polyA y C ∧ ((M1 * M2 : ℕ) : ℤ) ∣ C - root0 y ∧
        ((M1 * M2 : ℕ) : ℤ) ^ e ∣ phi C γ := by
   have hcop_pow : IsCoprime ((M1 : ℤ) ^ e) ((M2 : ℤ) ^ e) := hcop.isCoprime.pow_left.pow_right
-  obtain ⟨C, hC1, hC2⟩ := crt_lift hcop_pow C1 C2
-  have hpoly1 : (M1 : ℤ) ^ e ∣ polyA y C := (dvd_polyA_iff_of_congr y hC1).mpr hC1_poly
-  have hpoly2 : (M2 : ℤ) ^ e ∣ polyA y C := (dvd_polyA_iff_of_congr y hC2).mpr hC2_poly
+  obtain ⟨C, hpoly_prod, hC1, hC2, _⟩ := crt_lift hcop_pow hC1_poly hC2_poly
+    (isCoprime_pow_polyDerivA hM1 hC1_congr e) (isCoprime_pow_polyDerivA hM2 hC2_congr e)
   have hpoly : ((M1 * M2 : ℕ) : ℤ) ^ e ∣ polyA y C := by
-    rw [Nat.cast_mul, mul_pow]; exact hcop_pow.mul_dvd hpoly1 hpoly2
+    rw [Nat.cast_mul, mul_pow]; exact hpoly_prod
   have hcongr1 : (M1 : ℤ) ∣ C - root0 y := by
     have h1' : (M1 : ℤ) ∣ C - C1 := dvd_trans (dvd_pow_self (M1 : ℤ) (by omega)) hC1
     have hsum := dvd_add h1' hC1_congr

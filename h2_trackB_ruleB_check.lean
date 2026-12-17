@@ -2,6 +2,7 @@ import Mathlib
 
 -- ===== quad_ideal_bridge.lean =====
 
+
 /-!
 # Quadratic-order bridge for H1 finite bases (5/6 core lemmas proved)
 
@@ -564,6 +565,7 @@ theorem spikeJ_nonprincipal : ¬ spikeJ.IsPrincipal :=
 end GoormaghtighQuadBridge
 
 -- ===== hensel_split_full.lean =====
+
 -- import quad_ideal_bridge (concatenated in check assemblies)
 
 /-!
@@ -2591,6 +2593,7 @@ end GoormaghtighHensel
 
 -- ===== h2_free_kills.lean =====
 
+
 /-!
 # Goormaghtigh H2 (`n = 2t ≥ 4`) — Universal Free Kills & Quadratic Bridge
 
@@ -2609,8 +2612,7 @@ Proves for any solution `x^2 + x + 1 = repunit y (2 * t)` (`y ≥ 2`, `t ≥ 2`)
 
 namespace GoormaghtighH2Free
 
-/-- Local repunit definition matching `Goormaghtigh.repunit` (swap to
-import if preferred). -/
+/-- Local repunit definition matching `Goormaghtigh.repunit`. -/
 def repunit (a n : ℕ) : ℕ := ∑ i ∈ Finset.range n, a ^ i
 
 theorem sub_one_mul_repunit_add_one {a : ℕ} (ha : 1 ≤ a) :
@@ -2659,27 +2661,86 @@ theorem h2_even_y {x y t : ℕ} (hy : 2 ≤ y)
   rw [← hsol] at heven_rhs
   exact (Nat.not_even_iff_odd.mpr hodd_lhs) heven_rhs
 
+/-- No prime `p ≡ 2 (mod 3)` divides `x^2 + x + 1`. -/
+theorem not_prime_mod_three_eq_two_dvd_quad {p x : ℕ} (hp : Nat.Prime p) (hp2 : p % 3 = 2) :
+    ¬ p ∣ x ^ 2 + x + 1 := by
+  intro hdvd
+  haveI : Fact p.Prime := ⟨hp⟩
+  set z : ZMod p := (x : ZMod p)
+  have hzeq : z ^ 2 + z + 1 = 0 := by
+    have h : ((x ^ 2 + x + 1 : ℕ) : ZMod p) = 0 :=
+      (ZMod.natCast_eq_zero_iff _ _).mpr hdvd
+    push_cast at h
+    exact h
+  have hz1 : z ≠ 1 := by
+    intro h1
+    rw [h1] at hzeq
+    have h3 : p ∣ 3 := (ZMod.natCast_eq_zero_iff 3 p).mp (by
+      push_cast
+      linear_combination hzeq)
+    have hp_eq : p = 3 := (Nat.prime_dvd_prime_iff_eq hp (by norm_num)).mp h3
+    omega
+  have hz3 : z ^ 3 = 1 := by
+    have h : z ^ 3 - 1 = (z - 1) * (z ^ 2 + z + 1) := by ring
+    rw [hzeq, mul_zero] at h
+    linear_combination h
+  set u : (ZMod p)ˣ := Units.mkOfMulEqOne z (-(z + 1)) (by linear_combination -hzeq)
+  have hu_pow : u ^ 3 = 1 := by
+    apply Units.ext
+    show z ^ 3 = 1
+    exact hz3
+  have hu_ne : u ≠ 1 := by
+    intro h1
+    apply hz1
+    have h2 : (u : ZMod p) = 1 := by rw [h1]; rfl
+    exact h2
+  have hord : orderOf u = 3 := by
+    have hdvd3 : orderOf u ∣ 3 := orderOf_dvd_iff_pow_eq_one.mpr hu_pow
+    have hne1 : orderOf u ≠ 1 := by
+      rw [Ne, orderOf_eq_one_iff]
+      exact hu_ne
+    have hle : orderOf u ≤ 3 := Nat.le_of_dvd (by norm_num) hdvd3
+    interval_cases h : orderOf u <;> simp_all
+  have hcard : orderOf u ∣ Fintype.card (ZMod p)ˣ := orderOf_dvd_card
+  rw [hord, ZMod.card_units_eq_totient, Nat.totient_prime hp] at hcard
+  obtain ⟨k, hk⟩ := hcard
+  omega
+
+private theorem no_dvd_mod_three_eq_two_of_quad (x : ℕ) :
+    ∀ d : ℕ, d ∣ x ^ 2 + x + 1 → d % 3 ≠ 2 := by
+  intro d
+  induction d using Nat.strong_induction_on with
+  | h d ih =>
+    intro hdvd hd2
+    have hd1 : 2 ≤ d := by omega
+    set p := Nat.minFac d
+    have hp : Nat.Prime p := Nat.minFac_prime (by omega)
+    obtain ⟨d', hd'⟩ := Nat.minFac_dvd d
+    have hp_dvd_x : p ∣ x ^ 2 + x + 1 := dvd_trans ⟨d', hd'⟩ hdvd
+    have hp_ne2 : p % 3 ≠ 2 := fun hp2 => not_prime_mod_three_eq_two_dvd_quad hp hp2 hp_dvd_x
+    have hd'_pos : 1 ≤ d' := by
+      rcases Nat.eq_zero_or_pos d' with rfl | hpos
+      · rw [Nat.mul_zero] at hd'; omega
+      · exact hpos
+    have hd'_lt : d' < d := by
+      rw [hd']
+      calc d' = 1 * d' := (Nat.one_mul d').symm
+        _ < p * d' := Nat.mul_lt_mul_of_pos_right hp.one_lt (by omega)
+    have hp_mod : p % 3 = 0 ∨ p % 3 = 1 := by omega
+    rcases hp_mod with hp0 | hp1
+    · have : d % 3 = 0 := by rw [hd', Nat.mul_mod, hp0]; norm_num
+      omega
+    · have hd'2 : d' % 3 = 2 := by
+        have : d % 3 = (p % 3 * (d' % 3)) % 3 := by rw [hd', Nat.mul_mod]
+        rw [hp1, Nat.one_mul, Nat.mod_mod] at this
+        omega
+      exact ih d' hd'_lt (dvd_trans ⟨p, by rw [hd', mul_comm]⟩ hdvd) hd'2
+
 /-- Free Kill 2 (Mod 3): `y % 3 ≠ 1`, eliminating all `y ≡ 4 (mod 6)`.
 -/
 theorem h2_not_mod_three_eq_one {x y t : ℕ} (hy : 2 ≤ y)
     (hsol : x ^ 2 + x + 1 = repunit y (2 * t)) : y % 3 ≠ 1 := by
   intro hy1
-  have hq := h2_quad_eq hy hsol
-  have hy3 : (3 : ℤ) ∣ (y : ℤ) - 1 := by omega
-  obtain ⟨k, hk⟩ := hy3
-  have hpow : (3 : ℤ) ∣ (y : ℤ) ^ (2 * t) - 1 := by
-    have h1 : (y : ℤ) % 3 = 1 := by omega
-    have hmod : ∀ n : ℕ, ((y : ℤ) ^ n) % 3 = 1 := by
-      intro n
-      induction n with
-      | zero => norm_num
-      | succ n ih => rw [pow_succ, Int.mul_emod, ih, h1]; norm_num
-    have := hmod (2 * t)
-    omega
-  obtain ⟨m, hm⟩ := hpow
-  -- From hq: 3*(y) + 1 ≡ 4 (mod 3), while 4*y^(2t) ≡ 4 (mod 3) — use factor directly!
-  -- Direct factor check: y^t + 1 ≡ 2 (mod 3), so some prime p ≡ 2 (mod 3) divides y^t + 1.
-  clear hq hk hm hpow
   rw [repunit_even_factor hy t] at hsol
   have hfac_mod : (y ^ t + 1) % 3 = 2 := by
     have hpow3 : ∀ n : ℕ, y ^ n % 3 = 1 := by
@@ -2688,78 +2749,8 @@ theorem h2_not_mod_three_eq_one {x y t : ℕ} (hy : 2 ≤ y)
       | zero => norm_num
       | succ n ih => rw [pow_succ, Nat.mul_mod, ih, hy1]
     rw [Nat.add_mod, hpow3 t]
-  -- Every prime factor of x^2 + x + 1 is 3 or ≡ 1 (mod 3), so no divisor can be ≡ 2 (mod 3).
   have hdiv : (y ^ t + 1) ∣ x ^ 2 + x + 1 := ⟨repunit y t, hsol⟩
-  have hno2 : ∀ d : ℕ, d ∣ x ^ 2 + x + 1 → d % 3 ≠ 2 := by
-    intro d
-    induction d using Nat.strong_induction_on with
-    | h d ih =>
-      intro hdvd hd2
-      have hd1 : 2 ≤ d := by omega
-      set p := Nat.minFac d
-      have hp : Nat.Prime p := Nat.minFac_prime (by omega)
-      obtain ⟨d', hd'⟩ := Nat.minFac_dvd d
-      have hp_dvd_x : p ∣ x ^ 2 + x + 1 := dvd_trans ⟨d', hd'⟩ hdvd
-      have hp_ne2 : p % 3 ≠ 2 := by
-        intro hp2
-        -- In ZMod p, (2*x + 1)^2 = -3, so (-3) is a square mod p; impossible for p ≡ 2 (mod 3).
-        haveI : Fact (Nat.Prime p) := ⟨hp⟩
-        have hodd_p : p ≠ 2 := by
-          intro h2; subst h2
-          have hodd : Odd (x ^ 2 + x + 1) := by
-            rcases Nat.even_or_odd x with ⟨k, rfl⟩ | ⟨k, rfl⟩
-            · exact ⟨2 * k ^ 2 + k, by ring⟩
-            · exact ⟨2 * k ^ 2 + 3 * k + 1, by ring⟩
-          exact (Nat.not_even_iff_odd.mpr hodd) (even_iff_two_dvd.mpr hp_dvd_x)
-        have hsq : IsSquare (-3 : ZMod p) := by
-          refine ⟨(2 * x + 1 : ZMod p), ?_⟩
-          have h4 : (p : ℤ) ∣ (2 * (x : ℤ) + 1) ^ 2 + 3 := by
-            obtain ⟨q, hq⟩ := hp_dvd_x
-            refine ⟨4 * (q : ℤ), ?_⟩
-            have hqZ : ((x ^ 2 + x + 1 : ℕ) : ℤ) = (p : ℤ) * (q : ℤ) := by exact_mod_cast hq
-            push_cast at hqZ
-            linear_combination 4 * hqZ
-          have h0 : ((2 * (x : ℤ) + 1) ^ 2 + 3 : ZMod p) = 0 :=
-            (ZMod.intCast_zmod_eq_zero_iff_dvd _ p).mpr h4
-          push_cast at h0
-          linear_combination -h0
-        have hleg := legendreSym.eq_one_iff_isSquare (p := p) (a := -3)
-          (by
-            intro h3
-            have h3p : (p : ℤ) ∣ -3 := (ZMod.intCast_zmod_eq_zero_iff_dvd (-3) p).mp h3
-            have h3n : p ∣ 3 := by exact_mod_cast dvd_neg.mp h3p
-            have := Nat.le_of_dvd (by omega) h3n
-            have := hp.two_le
-            omega)
-        have hleg1 : legendreSym p (-3) = 1 := hleg.mpr hsq
-        have hleg_val := legendreSym.mod_three_eq_neg_one (p := p) hp2
-        -- Direct Euler/quadratic reciprocity via legendreSym.at_neg_three:
-        have hneg3 := legendreSym.at_neg_three (p := p) hodd_p (by
-          intro h3; subst h3; omega)
-        rw [hleg1] at hneg3
-        have : (p % 3 : ZMod 3) = 2 := by rw [hp2]; rfl
-        have hmod3 : (p : ZMod 3) = 2 := by
-          rw [← Nat.mod_add_div p 3, hp2]; push_cast; ring
-        rw [hmod3] at hneg3
-        norm_num at hneg3
-      have hd'_pos : 1 ≤ d' := by
-        rcases Nat.eq_zero_or_pos d' with rfl | hpos
-        · rw [Nat.mul_zero] at hd'; omega
-        · exact hpos
-      have hd'_lt : d' < d := by
-        rw [hd']
-        calc d' = 1 * d' := (Nat.one_mul d').symm
-          _ < p * d' := Nat.mul_lt_mul_of_pos_right hp.one_lt (by omega)
-      have hp_mod : p % 3 = 0 ∨ p % 3 = 1 := by omega
-      rcases hp_mod with hp0 | hp1
-      · have : d % 3 = 0 := by rw [hd', Nat.mul_mod, hp0]; norm_num
-        omega
-      · have hd'2 : d' % 3 = 2 := by
-          have : d % 3 = (p % 3 * (d' % 3)) % 3 := by rw [hd', Nat.mul_mod]
-          rw [hp1, Nat.one_mul, Nat.mod_mod] at this
-          omega
-        exact ih d' hd'_lt (dvd_trans ⟨p, by rw [hd', mul_comm]⟩ hdvd) hd'2
-  exact hno2 (y ^ t + 1) hdiv hfac_mod
+  exact no_dvd_mod_three_eq_two_of_quad x (y ^ t + 1) hdiv hfac_mod
 
 /-- Free Kill 3: `y ≡ 2 (mod 3)` forces `Odd t`. -/
 theorem h2_odd_t_of_mod_three_eq_two {x y t : ℕ} (hy : 2 ≤ y) (hy2 : y % 3 = 2)
@@ -2769,83 +2760,17 @@ theorem h2_odd_t_of_mod_three_eq_two {x y t : ℕ} (hy : 2 ≤ y) (hy2 : y % 3 =
   obtain ⟨s, rfl⟩ := hnot
   have h2s : s + s = 2 * s := by omega
   rw [h2s] at hsol
-  -- For even t = 2s, y^(2s) ≡ 1 (mod 3), so y^(2s) + 1 ≡ 2 (mod 3).
   have hpow : ∀ n : ℕ, y ^ (2 * n) % 3 = 1 := by
     intro n
     induction n with
     | zero => norm_num
     | succ n ih =>
-      rw [show 2 * (n + 1) = 2 * n + 2 by omega, pow_add, pow_two, Nat.mul_mod, ih,
-          Nat.mul_mod, hy2]
-  have hq := h2_quad_eq hy hsol
-  -- Direct mod-9 check on (2x + 1)^2 + 3 = 4*(x^2 + x + 1) is unnecessary; reuse factor mod 3:
+      rw [show 2 * (n + 1) = 2 * n + 2 by omega, pow_add, pow_two, Nat.mul_mod, ih]
+      rw [Nat.mul_mod y y 3, hy2]
   rw [repunit_even_factor hy (2 * s)] at hsol
   have hfac : (y ^ (2 * s) + 1) % 3 = 2 := by rw [Nat.add_mod, hpow s]
-  -- Same prime-factor obstruction: y^(2s) + 1 ≡ 2 (mod 3) has a prime factor p ≡ 2 (mod 3).
   have hdiv : (y ^ (2 * s) + 1) ∣ x ^ 2 + x + 1 := ⟨repunit y (2 * s), hsol⟩
-  have hno2 : ∀ d : ℕ, d ∣ x ^ 2 + x + 1 → d % 3 ≠ 2 := by
-    intro d
-    induction d using Nat.strong_induction_on with
-    | h d ih =>
-      intro hdvd hd2
-      set p := Nat.minFac d
-      have hp : Nat.Prime p := Nat.minFac_prime (by omega)
-      obtain ⟨d', hd'⟩ := Nat.minFac_dvd d
-      have hp_dvd_x : p ∣ x ^ 2 + x + 1 := dvd_trans ⟨d', hd'⟩ hdvd
-      have hp_ne2 : p % 3 ≠ 2 := by
-        intro hp2
-        haveI : Fact (Nat.Prime p) := ⟨hp⟩
-        have hodd_p : p ≠ 2 := by
-          intro h2; subst h2
-          have hodd : Odd (x ^ 2 + x + 1) := by
-            rcases Nat.even_or_odd x with ⟨k, rfl⟩ | ⟨k, rfl⟩
-            · exact ⟨2 * k ^ 2 + k, by ring⟩
-            · exact ⟨2 * k ^ 2 + 3 * k + 1, by ring⟩
-          exact (Nat.not_even_iff_odd.mpr hodd) (even_iff_two_dvd.mpr hp_dvd_x)
-        have hsq : IsSquare (-3 : ZMod p) := by
-          refine ⟨(2 * x + 1 : ZMod p), ?_⟩
-          have h4 : (p : ℤ) ∣ (2 * (x : ℤ) + 1) ^ 2 + 3 := by
-            obtain ⟨q, hq⟩ := hp_dvd_x
-            refine ⟨4 * (q : ℤ), ?_⟩
-            have hqZ : ((x ^ 2 + x + 1 : ℕ) : ℤ) = (p : ℤ) * (q : ℤ) := by exact_mod_cast hq
-            push_cast at hqZ
-            linear_combination 4 * hqZ
-          have h0 : ((2 * (x : ℤ) + 1) ^ 2 + 3 : ZMod p) = 0 :=
-            (ZMod.intCast_zmod_eq_zero_iff_dvd _ p).mpr h4
-          push_cast at h0
-          linear_combination -h0
-        have hleg1 : legendreSym p (-3) = 1 :=
-          (legendreSym.eq_one_iff_isSquare (p := p) (a := -3) (by
-            intro h3
-            have h3p : (p : ℤ) ∣ -3 := (ZMod.intCast_zmod_eq_zero_iff_dvd (-3) p).mp h3
-            have h3n : p ∣ 3 := by exact_mod_cast dvd_neg.mp h3p
-            have := Nat.le_of_dvd (by omega) h3n
-            have := hp.two_le
-            omega)).mpr hsq
-        have hneg3 := legendreSym.at_neg_three (p := p) hodd_p (by intro h3; subst h3; omega)
-        rw [hleg1] at hneg3
-        have hmod3 : (p : ZMod 3) = 2 := by
-          rw [← Nat.mod_add_div p 3, hp2]; push_cast; ring
-        rw [hmod3] at hneg3
-        norm_num at hneg3
-      have hd'_pos : 1 ≤ d' := by
-        rcases Nat.eq_zero_or_pos d' with rfl | hpos
-        · rw [Nat.mul_zero] at hd'; omega
-        · exact hpos
-      have hd'_lt : d' < d := by
-        rw [hd']
-        calc d' = 1 * d' := (Nat.one_mul d').symm
-          _ < p * d' := Nat.mul_lt_mul_of_pos_right hp.one_lt (by omega)
-      have hp_mod : p % 3 = 0 ∨ p % 3 = 1 := by omega
-      rcases hp_mod with hp0 | hp1
-      · have : d % 3 = 0 := by rw [hd', Nat.mul_mod, hp0]; norm_num
-        omega
-      · have hd'2 : d' % 3 = 2 := by
-          have : d % 3 = (p % 3 * (d' % 3)) % 3 := by rw [hd', Nat.mul_mod]
-          rw [hp1, Nat.one_mul, Nat.mod_mod] at this
-          omega
-        exact ih d' hd'_lt (dvd_trans ⟨p, by rw [hd', mul_comm]⟩ hdvd) hd'2
-  exact hno2 (y ^ (2 * s) + 1) hdiv hfac
+  exact no_dvd_mod_three_eq_two_of_quad x (y ^ (2 * s) + 1) hdiv hfac
 
 /-- Free Kill 4 (Mod 9): `9 ∤ x^2 + x + 1`, hence `9 ∤ y^t + 1`. -/
 theorem h2_nine_not_dvd_factor {x y t : ℕ} (hy : 2 ≤ y)
@@ -2905,6 +2830,7 @@ end GoormaghtighH2Free
 
 -- ===== h2_trackB_engine.lean =====
 
+
 /-!
 # Goormaghtigh H2 (`n = 2t ≥ 4`) — Track B Engine in `O_y = ℤ[ω_y]`
 
@@ -2952,10 +2878,11 @@ theorem h2_no_elem_norm_sub_one {y x t : ℕ} (hy : 2 ≤ y) (ht : 2 ≤ t)
   have hy0 : ζ.y = 0 := by
     by_contra hne
     have hy2 : 1 ≤ ζ.y ^ 2 := by
-      have : 1 ≤ |ζ.y| := by omega
-      have hsq : 1 * 1 ≤ |ζ.y| * |ζ.y| := mul_le_mul this this (by norm_num) (abs_nonneg _)
-      rw [← sq, sq_abs] at hsq
-      linarith
+      rcases lt_or_gt_of_ne hne with hlt | hgt
+      · have := mul_le_mul_of_nonpos_left (by omega : ζ.y ≤ -1) (by omega : ζ.y ≤ 0)
+        linarith [sq ζ.y]
+      · have := mul_le_mul_of_nonneg_left (by omega : (1 : ℤ) ≤ ζ.y) (by omega : (0 : ℤ) ≤ ζ.y)
+        linarith [sq ζ.y]
     have htr_nn : 0 ≤ (QuadElt.trace (rOf y) ζ) ^ 2 := sq_nonneg _
     have hterm : ((y : ℤ) - 1) * (3 * (y : ℤ) + 1)
         ≤ ((y : ℤ) - 1) * (3 * (y : ℤ) + 1) * ζ.y ^ 2 := by
@@ -2963,7 +2890,8 @@ theorem h2_no_elem_norm_sub_one {y x t : ℕ} (hy : 2 ≤ y) (ht : 2 ≤ t)
         mul_le_mul_of_nonneg_left hy2 (mul_nonneg (by omega) (by omega))
     have hgt : 4 * ((y : ℤ) - 1) < ((y : ℤ) - 1) * (3 * (y : ℤ) + 1) := by
       have h1 : (4 : ℤ) < 3 * (y : ℤ) + 1 := by omega
-      exact mul_lt_mul_of_pos_left h1 (by omega)
+      have h2 := mul_lt_mul_of_pos_left h1 (by omega : (0 : ℤ) < (y : ℤ) - 1)
+      linarith
     linarith
   have hsq : (y : ℤ) - 1 = ζ.x ^ 2 := by
     dsimp [QuadElt.norm] at hN
@@ -3067,17 +2995,10 @@ private theorem polyA_half_even {y : ℕ} (he : Even y) :
   have hhalf : (m + m) / 2 = m := by omega
   have hr : rOf (m + m) = 1 := by simp [rOf, he']
   have hs : sOf (m + m) = ((m : ℤ) * (3 * (m : ℤ) - 1)) := by
-    simp only [sOf, if_pos he']
-    have hdiv : (m + m) * (3 * (m + m) - 2) / 4 = m * (3 * m - 1) := by
-      rcases m with _ | m'
-      · norm_num
-      · have h1 : (m' + 1 + (m' + 1)) * (3 * (m' + 1 + (m' + 1)) - 2)
-            = 4 * ((m' + 1) * (3 * (m' + 1) - 1)) := by omega
-        omega
-    rw [hdiv]
-    rcases m with _ | m'
-    · norm_num
-    · push_cast [Nat.cast_sub (by omega : 1 ≤ 3 * (m' + 1))]; ring
+    simp only [sOf, ite_eq_left he']
+    have hmul : ((m + m : ℕ) : ℤ) * (3 * ((m + m : ℕ) : ℤ) - 2) = 4 * ((m : ℤ) * (3 * (m : ℤ) - 1)) := by
+      push_cast; ring
+    rw [hmul, Int.mul_ediv_cancel_left _ (by norm_num)]
   rw [polyA, hhalf, hr, hs]
   refine ⟨2 * (m : ℤ), ?_⟩
   push_cast; ring
@@ -3090,15 +3011,10 @@ private theorem sq_dvd_sub_one_of_phi_half {y : ℕ} (he : Even y) {η : QuadElt
   have hhalf : (m + m) / 2 = m := by omega
   have hr : rOf (m + m) = 1 := by simp [rOf, he']
   have hs : sOf (m + m) = (m : ℤ) * (3 * (m : ℤ) - 1) := by
-    simp only [sOf, if_pos he']
-    have hdiv : (m + m) * (3 * (m + m) - 2) / 4 = m * (3 * m - 1) := by
-      rcases m with _ | m'
-      · norm_num
-      · omega
-    rw [hdiv]
-    rcases m with _ | m'
-    · norm_num
-    · push_cast [Nat.cast_sub (by omega : 1 ≤ 3 * (m' + 1))]; ring
+    simp only [sOf, ite_eq_left he']
+    have hmul : ((m + m : ℕ) : ℤ) * (3 * ((m + m : ℕ) : ℤ) - 2) = 4 * ((m : ℤ) * (3 * (m : ℤ) - 1)) := by
+      push_cast; ring
+    rw [hmul, Int.mul_ediv_cancel_left _ (by norm_num)]
   rw [hhalf] at hphi
   obtain ⟨q, hq⟩ := hphi
   dsimp [phi] at hq
@@ -3206,9 +3122,10 @@ theorem h2_exists_eta_rho_of_split {y t A B : ℕ} (hy : 2 ≤ y) (he : Even y)
       mul_pow _ _ _
     have h2 : ((B : ℤ) ^ (2 * t)) ^ 2 * QuadElt.norm (rOf y) (sOf y) η
         = ((B : ℤ) ^ (2 * t)) ^ 2 * (((y : ℤ) - 1) * (A : ℤ) ^ (4 * t)) := by
-      linear_combination -h1 + ((y : ℤ) - 1) * ((A : ℤ) ^ (2 * t) * (B : ℤ) ^ (2 * t)) * hmp
-        + ((y : ℤ) - 1) * ((B : ℤ) ^ (2 * t)) ^ 2 * hpA
-        + ((y : ℤ) - 1) * ((A : ℤ) ^ (2 * t) * ((A : ℤ) ^ 2) ^ t) * hpB
+      rw [hyZ]
+      linear_combination -h1 + ((A : ℤ) * (B : ℤ) - 1) * ((A : ℤ) ^ (2 * t) * (B : ℤ) ^ (2 * t)) * hmp
+        + ((A : ℤ) * (B : ℤ) - 1) * ((B : ℤ) ^ (2 * t)) ^ 2 * hpA
+        + ((A : ℤ) * (B : ℤ) - 1) * ((A : ℤ) ^ (2 * t) * ((A : ℤ) ^ 2) ^ t) * hpB
     exact mul_left_cancel₀ (pow_ne_zero 2 (pow_ne_zero _ hB0)) h2
   have hη_A : (A : ℤ) ^ (4 * t) ∣ phi CA η := by
     have hW_A : (A : ℤ) ^ (4 * t) ∣ phi CA W := by
@@ -3289,7 +3206,7 @@ theorem h2_ruleA_kill_core {y x t A B d : ℕ} (hy : 2 ≤ y) (ht : 2 ≤ t) (he
     obtain ⟨k, hk⟩ := Nat.gcd_dvd_left (8 * t) d
     by_cases h2 : 2 ∣ k
     · obtain ⟨k', rfl⟩ := h2
-      exact ⟨k', by omega⟩
+      exact ⟨k', by linarith⟩
     · have hcop : Nat.Coprime 8 k := by
         have hcop2 : Nat.Coprime 2 k := Nat.prime_two.coprime_iff_not_dvd.mpr h2
         simpa [show (8 : ℕ) = 2 ^ 3 by norm_num] using hcop2.pow_left 3
@@ -3352,7 +3269,7 @@ theorem h2_ruleA_kill_core {y x t A B d : ℕ} (hy : 2 ≤ y) (ht : 2 ≤ t) (he
     exact mul_left_cancel₀ (pow_ne_zero 2 (pow_ne_zero _ hA0)) h2
   have hξ_A : (A : ℤ) ^ (4 * t) ∣ phi C ξ := by
     have hexp : (A : ℤ) ^ (xb * (8 * t)) = (A : ℤ) ^ (yb * d) * (A : ℤ) ^ (4 * t) := by
-      rw [← pow_add]; congr 1; omega
+      rw [← pow_add, hbez]
     rw [hξ, hexp] at hW_pos
     exact dvd_phi_cancel_smul (pow_ne_zero _ hA0) hW_pos
   -- Divide A^(4*t) out of η * conj(ξ) to obtain ζ of norm y - 1 ⟹ contradiction!
@@ -3447,10 +3364,7 @@ theorem exists_prime_pow_mul_not_dvd {p : ℕ} (hp : Nat.Prime p) :
       refine ⟨f + 1, m, ?_, hndvd⟩
       rw [hfm, pow_succ]; ring
     · exact ⟨0, n, by rw [pow_zero, Nat.one_mul], hdiv⟩
-
 end GoormaghtighQAdic
-
--- ===== h2_trackB_ruleB.lean =====
 
 /-!
 # Goormaghtigh H2 — Track B Rule B Collapse, GCD Kill & Pronic p-adic Stride Kill
@@ -3641,14 +3555,34 @@ private theorem odd_prime_padic_kill {r s : ℤ} {p : ℕ} (hp : Nat.Prime p) (h
     set j := i + 2
     obtain ⟨e, u, hju, hndvd_u⟩ := exists_prime_pow_mul_not_dvd hp j (by omega)
     have hch : j * Nat.choose (q' + 1) j = (q' + 1) * Nat.choose q' (i + 1) := by
-     have := Nat.choose_succ_right_eq (q' + 1) (i + 1)
-     -- j * C(q' + 1, j) = (q' + 1) * C(q', i + 1)
-     rw [show j = (i + 1) + 1 by omega, mul_comm]
-     exact (Nat.succ_mul_choose_eq q' (i + 1)).symm |> fun h => by
-       have h1 := Nat.choose_mul_factorial_mul_factorial (show i + 2 ≤ q' + 1 by omega)
-       -- Use succ_mul_choose_eq directly: (q'+1) * C(q', i+1) = C(q'+1, i+2) * (i+2)
-       -- Wait: Nat.succ_mul_choose_eq is (n + 1) * C(n, k) = C(n + 1, k + 1) * (k + 1)
-       exact (Nat.succ_mul_choose_eq q' (i + 1)).symm
+     have hchoose : ∀ n k : ℕ, (k + 1) * Nat.choose (n + 1) (k + 1) = (n + 1) * Nat.choose n k := by
+       intro n
+       induction n with
+       | zero =>
+         intro k
+         cases k with
+         | zero => simp
+         | succ k => simp [Nat.choose_eq_zero_of_lt (by omega : 1 < k + 2)]
+       | succ n ih =>
+         intro k
+         cases k with
+         | zero => simp
+         | succ k =>
+           have h1 := ih k
+           have h2 := ih (k + 1)
+           have h3 : Nat.choose (n + 1) (k + 1) = Nat.choose n k + Nat.choose n (k + 1) :=
+             Nat.choose_succ_succ n k
+           rw [Nat.choose_succ_succ (n + 1) (k + 1)]
+           change (k + 1 + 1) * (Nat.choose (n + 1) (k + 1) + Nat.choose (n + 1) (k + 1 + 1)) =
+             (n + 1 + 1) * Nat.choose (n + 1) (k + 1)
+           have hstep :
+               (k + 1 + 1) * (Nat.choose (n + 1) (k + 1) + Nat.choose (n + 1) (k + 1 + 1)) =
+               (k + 1) * Nat.choose (n + 1) (k + 1) + Nat.choose (n + 1) (k + 1) +
+               (k + 1 + 1) * Nat.choose (n + 1) (k + 1 + 1) := by ring
+           rw [hstep, h1, h2, h3]
+           ring
+     rw [show j = (i + 1) + 1 by omega]
+     exact hchoose q' (i + 1)
     have hexp : e + (v + 3) ≤ v + 2 * j := by
      by_cases he0 : e = 0
      · omega
@@ -3678,9 +3612,11 @@ private theorem odd_prime_padic_kill {r s : ℤ} {p : ℕ} (hp : Nat.Prime p) (h
      rw [hrew]
      exact dvd_mul_of_dvd_left (pow_dvd_pow (p : ℤ) hexp) _
     obtain ⟨c, hc⟩ := hdvd_mul
-    rw [pow_add, mul_assoc] at hc
+    have hc' : (p : ℤ) ^ e * ((u : ℤ) * ((Nat.choose (q' + 1) j : ℤ) * ((p : ℤ) ^ 2) ^ j))
+       = (p : ℤ) ^ e * ((p : ℤ) ^ (v + 3) * c) := by
+     rw [hc, pow_add]; ring
     have hcancel : (u : ℤ) * ((Nat.choose (q' + 1) j : ℤ) * ((p : ℤ) ^ 2) ^ j)
-       = (p : ℤ) ^ (v + 3) * c := mul_left_cancel₀ (pow_ne_zero e hp0) hc
+       = (p : ℤ) ^ (v + 3) * c := mul_left_cancel₀ (pow_ne_zero e hp0) hc'
     have hcop_u : IsCoprime ((p : ℤ) ^ (v + 3)) (u : ℤ) :=
      (isCoprime_of_prime_not_dvd hp (fun h => hndvd_u (Int.ofNat_dvd.mp h))).pow_left
     exact dvd_mul_of_dvd_left (dvd_of_isCoprime_mul_left hcop_u ⟨c, hcancel⟩) _
@@ -3696,9 +3632,11 @@ private theorem odd_prime_padic_kill {r s : ℤ} {p : ℕ} (hp : Nat.Prime p) (h
     rw [pow_add]; ring
   rw [hfac] at hpos_dvd
   obtain ⟨c, hc⟩ := hpos_dvd
-  rw [show v + 3 = (v + 2) + 1 by omega, pow_succ, mul_assoc] at hc
+  have hc' : (p : ℤ) ^ (v + 2) * ((w : ℤ) * (QuadElt.mul r s Ψ Δ).y)
+     = (p : ℤ) ^ (v + 2) * ((p : ℤ) * c) := by
+    rw [hc, show v + 3 = (v + 2) + 1 by omega, pow_succ]; ring
   have hp_prod : (p : ℤ) ∣ (w : ℤ) * (QuadElt.mul r s Ψ Δ).y :=
-    ⟨c, mul_left_cancel₀ (pow_ne_zero (v + 2) hp0) hc⟩
+    ⟨c, mul_left_cancel₀ (pow_ne_zero (v + 2) hp0) hc'⟩
   rcases (Nat.prime_iff_prime_int.mp hp).dvd_or_dvd hp_prod with hw_d | hΔ_d
   · exact hndvd_w (Int.ofNat_dvd.mp hw_d)
   · exact hndvd hΔ_d
@@ -4065,8 +4003,7 @@ theorem h2_ruleB_collapse_core {y t A B m ℓ : ℕ} (hy : 3 ≤ y) (he : Even y
     exact smul_cancel (pow_ne_zero _ hy0) h1
   exact ⟨ζ, hζ_norm, hγ_eq⟩
 
+#print axioms h2_pronic_y_ne_pm_one
+#print axioms h2_ruleB_collapse_core
 
 end GoormaghtighH2RuleB
-
-#print axioms GoormaghtighH2RuleB.h2_pronic_y_ne_pm_one
-#print axioms GoormaghtighH2RuleB.h2_ruleB_collapse_core

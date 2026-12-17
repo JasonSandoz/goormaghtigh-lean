@@ -115,7 +115,7 @@ theorem zone5_not_zone1234 {y t : ℕ} (h5 : Zone5 y t) :
   refine ⟨?_, ?_, h3, ?_⟩
   · rintro ⟨-, h60, -⟩; omega
   · rintro ⟨-, ht'⟩; omega
-  · intro h4; exact absurd h4 (by omega)
+  · intro h4; unfold Zone4 at h4; omega
 
 /-- Labelled zone kills.  Each field is to be discharged by the file
 named in the header; none is proved here.  `zone5` is the open wall. -/

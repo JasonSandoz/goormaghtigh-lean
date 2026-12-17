@@ -40,10 +40,9 @@ theorem psi_y_dvd_phi_y {y s : ℤ} (hy : y - 1 ≠ 0) {Ψ Φ : QuadElt}
 theorem psi_y_dvd_pow_seq {r s : ℤ} {Ψ Φ : QuadElt} (hdvd : Ψ.y ∣ Φ.y) :
     ∀ ℓ : ℕ, Ψ.y ∣ (QuadElt.mul r s Ψ (powElt r s Φ ℓ)).y
   | 0 => by
-    simp only [powElt, QuadElt.mul, mul_zero, add_zero, mul_one]
-    exact dvd_refl _
+    simp [powElt, QuadElt.mul]
   | ℓ + 1 => by
-    have ih := psi_y_dvd_pow_seq hdvd ℓ
+    have ih := psi_y_dvd_pow_seq (r := r) (s := s) hdvd ℓ
     set P := powElt r s Φ ℓ
     have hassoc : QuadElt.mul r s Ψ (QuadElt.mul r s P Φ) =
          QuadElt.mul r s (QuadElt.mul r s Ψ P) Φ := by
@@ -132,7 +131,7 @@ private theorem pronicSeq_eq_binom (y M : ℤ) :
          dsimp only [wSeq]; ring
        dsimp only [pronicSeq]
        rw [ih0, ih1]
-       linear_combination -h2 - y ^ 2 * h1 - h3 + hrec + M * h1
+       linear_combination -h2 - h3 - hrec + (y ^ 2 - M) * h1
 
 private theorem wSeq_dvd (y M : ℤ) : ∀ j : ℕ, M ^ ((j + 1) / 2) ∣ wSeq y M j := by
   intro j
@@ -165,13 +164,13 @@ private theorem exists_pow_mul_not_dvd {p : ℕ} (hp : Nat.Prime p) :
     intro hn
     by_cases hpd : p ∣ n
     · obtain ⟨m, rfl⟩ := hpd
-       have hm1 : 1 ≤ m := by
-         rcases Nat.eq_zero_or_pos m with rfl | hm
-         · simp at hn
-         · exact hm
-       have hmlt : m < p * m := lt_mul_of_one_lt_left (by omega) hp.one_lt
-       obtain ⟨e, u, heq, hu⟩ := ih m hmlt hm1
-       exact ⟨e + 1, u, by rw [heq, pow_succ']; ring, hu⟩
+      have hm1 : 1 ≤ m := by
+        rcases Nat.eq_zero_or_pos m with rfl | hm
+        · simp at hn
+        · exact hm
+      have hmlt : m < p * m := lt_mul_of_one_lt_left (by omega) hp.one_lt
+      obtain ⟨e, u, heq, hu⟩ := ih m hmlt hm1
+      exact ⟨e + 1, u, by rw [heq, pow_succ']; ring, hu⟩
     · exact ⟨0, n, by simp, hpd⟩
 
 private theorem three_pow_ge : ∀ e : ℕ, 1 ≤ e → e + 2 ≤ 3 ^ e
@@ -188,14 +187,43 @@ private theorem pow_dvd_choose_mul_pow {p v ℓ j r e u : ℕ} (hp : Nat.Prime p
   have hchoose : ℓ * Nat.choose (ℓ - 1) (j - 1) = Nat.choose ℓ j * j := by
     obtain ⟨ℓ', rfl⟩ : ∃ ℓ', ℓ = ℓ' + 1 := ⟨ℓ - 1, by omega⟩
     obtain ⟨j', rfl⟩ : ∃ j', j = j' + 1 := ⟨j - 1, by omega⟩
-    simpa using Nat.succ_mul_choose_eq ℓ' j'
+    have hch : ∀ n k : ℕ, (n + 1) * Nat.choose n k = Nat.choose (n + 1) (k + 1) * (k + 1) := by
+      intro n
+      induction n with
+      | zero =>
+        intro k
+        cases k with
+        | zero => simp
+        | succ k => simp [Nat.choose_eq_zero_of_lt (by omega : 1 < k + 2)]
+      | succ n ih =>
+        intro k
+        cases k with
+        | zero => simp
+        | succ k =>
+          have h1 := ih k
+          have h2 := ih (k + 1)
+          have h3 : Nat.choose (n + 1) (k + 1) = Nat.choose n k + Nat.choose n (k + 1) :=
+            Nat.choose_succ_succ n k
+          rw [Nat.choose_succ_succ (n + 1) (k + 1)]
+          change (n + 1 + 1) * Nat.choose (n + 1) (k + 1) =
+            (Nat.choose (n + 1) (k + 1) + Nat.choose (n + 1) (k + 1 + 1)) * (k + 1 + 1)
+          have hstep :
+              (Nat.choose (n + 1) (k + 1) + Nat.choose (n + 1) (k + 1 + 1)) * (k + 1 + 1) =
+              Nat.choose (n + 1) (k + 1) * (k + 1) + Nat.choose (n + 1) (k + 1) +
+              Nat.choose (n + 1) (k + 1 + 1) * (k + 1 + 1) := by ring
+          rw [hstep, ← h1, ← h2, h3]
+          ring
+    simpa using hch ℓ' j'
   have hdvd_lhs : p ^ (e + (v + 2)) ∣ ℓ * Nat.choose (ℓ - 1) (j - 1) * p ^ r := by
     have h1 : p ^ v ∣ ℓ * Nat.choose (ℓ - 1) (j - 1) := dvd_mul_of_dvd_left hℓ_dvd _
     have h2 : p ^ (e + 2) ∣ p ^ r := pow_dvd_pow p hr
     have h3 : p ^ v * p ^ (e + 2) ∣ ℓ * Nat.choose (ℓ - 1) (j - 1) * p ^ r := mul_dvd_mul h1 h2
     rwa [← pow_add, show v + (e + 2) = e + (v + 2) by omega] at h3
-  rw [hchoose, hfac, pow_add] at hdvd_lhs
-  have hrew : Nat.choose ℓ j * (p ^ e * u) * p ^ r = p ^ e * (u * (Nat.choose ℓ j * p ^ r)) := by ring
+  rw [hchoose, pow_add] at hdvd_lhs
+  have hrew : Nat.choose ℓ j * j * p ^ r = p ^ e * (u * (Nat.choose ℓ j * p ^ r)) := by
+    calc Nat.choose ℓ j * j * p ^ r
+        = Nat.choose ℓ j * (p ^ e * u) * p ^ r := congrArg (fun t => Nat.choose ℓ j * t * p ^ r) hfac
+      _ = p ^ e * (u * (Nat.choose ℓ j * p ^ r)) := by ring
   rw [hrew] at hdvd_lhs
   have hcancel : p ^ (v + 2) ∣ u * (Nat.choose ℓ j * p ^ r) :=
     (mul_dvd_mul_iff_left (pow_ne_zero e hp.ne_zero)).mp hdvd_lhs
@@ -243,17 +271,9 @@ private theorem pronicSeq_sub_pow_dvd {y M : ℤ} {p v ℓ : ℕ} (hp : Nat.Prim
 private theorem four_y_pow_sub_one_dvd {y m : ℤ} {p v ℓ : ℕ} (hp : Nat.Prime p) (hp3 : 3 ≤ p)
     (hℓ_pos : 1 ≤ ℓ) (hℓ_dvd : p ^ v ∣ ℓ) (hpm : (p : ℤ) ∣ m) (h4y : 4 * y = m ^ 2 - 1) :
     (p : ℤ) ^ (v + 2) ∣ (4 * y) ^ (2 * ℓ) - 1 := by
-  have heven : (4 * y) ^ (2 * ℓ) = (1 + (-m ^ 2)) ^ (2 * ℓ) := by
-    rw [h4y, show m ^ 2 - 1 = -(1 + (-m ^ 2)) by ring, pow_mul, neg_sq, ← pow_mul]
-  rw [heven, add_pow,
-       Finset.sum_range_succ' (fun j => (1 : ℤ) ^ j * (-m ^ 2) ^ (2 * ℓ - j) * (Nat.choose (2 * ℓ) j : ℤ)) (2 * ℓ)]
-  -- Better: expand `((-m ^ 2) + 1) ^ (2 * ℓ)` so `j = 0` is `1`
-  clear heven
-  have heven2 : (4 * y) ^ (2 * ℓ) = ((-m ^ 2) + 1) ^ (2 * ℓ) := by
+  have heven : (4 * y) ^ (2 * ℓ) = ((-m ^ 2) + 1) ^ (2 * ℓ) := by
     rw [h4y, show m ^ 2 - 1 = -((-m ^ 2) + 1) by ring, pow_mul, neg_sq, ← pow_mul]
-  rw [← add_pow]
-  -- Restart cleanly with `((-m ^ 2) + 1) ^ (2 * ℓ)`:
-  rw [show (1 + (-m ^ 2)) ^ (2 * ℓ) = ((-m ^ 2) + 1) ^ (2 * ℓ) by ring, add_pow,
+  rw [heven, add_pow,
        Finset.sum_range_succ' (fun j => (-m ^ 2) ^ j * (1 : ℤ) ^ (2 * ℓ - j) * (Nat.choose (2 * ℓ) j : ℤ)) (2 * ℓ)]
   simp only [pow_zero, one_pow, mul_one, Nat.choose_zero_right, Nat.cast_one, add_sub_cancel_right]
   refine Finset.dvd_sum fun k _ => ?_
@@ -280,7 +300,7 @@ private theorem two_pow_eight_not_dvd {p v u : ℕ} (hp : Nat.Prime p) (hp3 : 3 
     (hu : ¬ p ∣ u) (hnw : ¬ p ^ 2 ∣ 2 ^ (p - 1) - 1) :
     ¬ ((p : ℤ) ^ (v + 2) ∣ (2 : ℤ) ^ (8 * (p ^ v * u)) - 1) := by
   intro hdvd
-  haveI : Fact (Nat.Prime p) := ⟨hp⟩
+  have : Fact (Nat.Prime p) := ⟨hp⟩
   have h2ne : (2 : ZMod p) ≠ 0 := by
     intro h0
     have h2p : p ∣ 2 := (ZMod.natCast_eq_zero_iff 2 p).mp h0
@@ -308,10 +328,11 @@ private theorem two_pow_eight_not_dvd {p v u : ℕ} (hp : Nat.Prime p) (hp3 : 3 
     exact Nat.mul_pos (by omega) (Nat.mul_pos (Nat.pow_pos hp.pos) hu1)
   have hbig : (p : ℤ) ^ (v + 2) ∣ ((p : ℤ) * (c : ℤ) + 1) ^ K - 1 := by
     rw [← h2pow, ← pow_mul, mul_comm (p - 1) K, pow_mul]
-    exact dvd_trans hdvd (sub_dvd_pow_sub_pow ((2 : ℤ) ^ K) 1 (p - 1))
+    exact dvd_trans hdvd (by simpa using sub_dvd_pow_sub_pow ((2 : ℤ) ^ K) 1 (p - 1))
   have hexpand : (p : ℤ) ^ (v + 2) ∣ ((p : ℤ) * (c : ℤ) + 1) ^ K - 1 - (K : ℤ) * (p : ℤ) * (c : ℤ) := by
     rw [add_pow]
-    obtain ⟨K', rfl⟩ : ∃ K', K = K' + 1 := ⟨K - 1, by omega⟩
+    obtain ⟨K', hK'⟩ : ∃ K', K = K' + 1 := ⟨K - 1, by omega⟩
+    rw [hK']
     rw [Finset.sum_range_succ' (fun j => ((p : ℤ) * (c : ℤ)) ^ j * (1 : ℤ) ^ (K' + 1 - j) * (Nat.choose (K' + 1) j : ℤ)) (K' + 1)]
     simp only [pow_zero, one_pow, mul_one, Nat.choose_zero_right, Nat.cast_one]
     rw [Finset.sum_range_succ' (fun j => ((p : ℤ) * (c : ℤ)) ^ (j + 1) * (Nat.choose (K' + 1) (j + 1) : ℤ)) K']
@@ -330,7 +351,7 @@ private theorem two_pow_eight_not_dvd {p v u : ℕ} (hp : Nat.Prime p) (hp3 : 3 
        · omega
        · exact odd_prime_exp_ge_add_two hp3 (by omega) hfac he1
     have hch : (p : ℤ) ^ (v + 2) ∣ (Nat.choose (K' + 1) j : ℤ) * (p : ℤ) ^ j := by
-       exact_mod_cast pow_dvd_choose_mul_pow hp (by omega) (by omega) hK_dvd hfac hu' hr
+       exact_mod_cast pow_dvd_choose_mul_pow hp (by omega) (by omega) (hK' ▸ hK_dvd) hfac hu' hr
     have hrew : ((p : ℤ) * (c : ℤ)) ^ j * (Nat.choose (K' + 1) j : ℤ) =
          ((Nat.choose (K' + 1) j : ℤ) * (p : ℤ) ^ j) * (c : ℤ) ^ j := by rw [mul_pow]; ring
     rw [hrew]
@@ -344,7 +365,8 @@ private theorem two_pow_eight_not_dvd {p v u : ℕ} (hp : Nat.Prime p) (hp3 : 3 
   have hpdvd : p ∣ 8 * u * c := (mul_dvd_mul_iff_left (pow_ne_zero (v + 1) hp.ne_zero)).mp hlin_nat
   have hp8 : ¬ p ∣ 8 := by
     intro h8
-    have h2 : p ∣ 2 := hp.dvd_of_dvd_pow (by simpa [show (8 : ℕ) = 2 ^ 3 by norm_num] using h8)
+    have h8' : p ∣ 2 ^ 3 := by simpa [show (8 : ℕ) = 2 ^ 3 by norm_num] using h8
+    have h2 : p ∣ 2 := hp.dvd_of_dvd_pow h8'
     have := Nat.le_of_dvd (by omega) h2; omega
   rcases hp.dvd_mul.mp hpdvd with h8u | hc_dvd
   · rcases hp.dvd_mul.mp h8u with h8 | hu_dvd
@@ -377,8 +399,8 @@ theorem h2_pronic_universal_non_wieferich {k p ℓ : ℕ} (hk : 2 ≤ k) (hp : N
   have hseq := pronicSeq_sub_pow_dvd (y := y) (M := M) hp hp3 hℓ hℓ_dvd hM
   have h4y_pow := four_y_pow_sub_one_dvd (y := y) (m := 2 * (k : ℤ) + 1) hp hp3 hℓ hℓ_dvd hpm h4y
   have h16 : (16 : ℤ) ^ ℓ * (y ^ 2) ^ ℓ = (4 * y) ^ (2 * ℓ) := by
-    rw [show (16 : ℤ) = 4 ^ 2 by norm_num, ← mul_pow, ← pow_mul, mul_comm 2 ℓ, pow_mul,
-         ← mul_pow]; ring
+    rw [show (16 : ℤ) ^ ℓ * (y ^ 2) ^ ℓ = ((4 * y) ^ 2) ^ ℓ by rw [← mul_pow]; congr 1; ring,
+        ← pow_mul]
   have hcomb : (p : ℤ) ^ (v + 2) ∣ (16 : ℤ) ^ ℓ * pronicSeq y M ℓ - 1 := by
     have h1 : (p : ℤ) ^ (v + 2) ∣ (16 : ℤ) ^ ℓ * (pronicSeq y M ℓ - (y ^ 2) ^ ℓ) :=
        dvd_mul_of_dvd_right hseq _
@@ -394,7 +416,7 @@ theorem h2_pronic_universal_non_wieferich {k p ℓ : ℕ} (hk : 2 ≤ k) (hp : N
     rw [h1, mul_one] at hcomb
     have h2 : (p : ℤ) ^ (v + 2) ∣ (16 : ℤ) ^ (2 * ℓ) - 1 := by
        have hfac16 : (16 : ℤ) ^ (2 * ℓ) - 1 = ((16 : ℤ) ^ ℓ - 1) * ((16 : ℤ) ^ ℓ + 1) := by
-         rw [pow_mul, mul_comm 2 ℓ, pow_mul]; ring
+         rw [mul_comm 2 ℓ, pow_mul]; ring
        rw [hfac16]; exact dvd_mul_of_dvd_left hcomb _
     rw [h16_sq] at h2; exact hnot h2
   · intro hm1
@@ -404,7 +426,7 @@ theorem h2_pronic_universal_non_wieferich {k p ℓ : ℕ} (hk : 2 ≤ k) (hp : N
        rw [this]; exact dvd_neg.mpr hcomb
     have h2 : (p : ℤ) ^ (v + 2) ∣ (16 : ℤ) ^ (2 * ℓ) - 1 := by
        have hfac16 : (16 : ℤ) ^ (2 * ℓ) - 1 = ((16 : ℤ) ^ ℓ - 1) * ((16 : ℤ) ^ ℓ + 1) := by
-         rw [pow_mul, mul_comm 2 ℓ, pow_mul]; ring
+         rw [mul_comm 2 ℓ, pow_mul]; ring
        rw [hfac16]; exact dvd_mul_of_dvd_right hneg _
     rw [h16_sq] at h2; exact hnot h2
 

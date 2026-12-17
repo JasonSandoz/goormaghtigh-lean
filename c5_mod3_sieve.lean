@@ -1,4 +1,6 @@
-import Mathlib
+import Mathlib.Data.ZMod.Basic
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 
 /-!
 # C_5 (`n = 10`, `t = 5`, genus 4) — Mod-3 Cantor Orbit Sieve & 3-adic Tail Bound
@@ -128,13 +130,13 @@ theorem c5_mod3_ord_36_and_d0 :
     cantorMul3 36 divD3_3 = divZero3 ∧
     cantorMul3 32 divD3_3 = divD0_3 ∧
     ∀ k ∈ List.range 36, k ≠ 0 → cantorMul3 k divD3_3 ≠ divZero3 := by
-  decide
+  decide +kernel
 
 theorem c5_mod3_orbit_curve_pts :
     ∀ u0 v0 : F3, onCurve3 u0 v0 = true →
        (∃ k ∈ List.range 36, cantorMul3 k divD3_3 = ptDiv3 u0 v0) →
        (u0 = 0 ∧ v0 = 1) ∨ (u0 = 0 ∧ v0 = 2) := by
-  decide
+  decide +kernel
 
 private theorem three_pow_ge : ∀ e : ℕ, 1 ≤ e → e + 2 ≤ 3 ^ e
   | 0, he => by omega

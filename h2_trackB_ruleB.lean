@@ -194,14 +194,34 @@ private theorem odd_prime_padic_kill {r s : ℤ} {p : ℕ} (hp : Nat.Prime p) (h
     set j := i + 2
     obtain ⟨e, u, hju, hndvd_u⟩ := exists_prime_pow_mul_not_dvd hp j (by omega)
     have hch : j * Nat.choose (q' + 1) j = (q' + 1) * Nat.choose q' (i + 1) := by
-     have := Nat.choose_succ_right_eq (q' + 1) (i + 1)
-     -- j * C(q' + 1, j) = (q' + 1) * C(q', i + 1)
-     rw [show j = (i + 1) + 1 by omega, mul_comm]
-     exact (Nat.succ_mul_choose_eq q' (i + 1)).symm |> fun h => by
-       have h1 := Nat.choose_mul_factorial_mul_factorial (show i + 2 ≤ q' + 1 by omega)
-       -- Use succ_mul_choose_eq directly: (q'+1) * C(q', i+1) = C(q'+1, i+2) * (i+2)
-       -- Wait: Nat.succ_mul_choose_eq is (n + 1) * C(n, k) = C(n + 1, k + 1) * (k + 1)
-       exact (Nat.succ_mul_choose_eq q' (i + 1)).symm
+     have hchoose : ∀ n k : ℕ, (k + 1) * Nat.choose (n + 1) (k + 1) = (n + 1) * Nat.choose n k := by
+       intro n
+       induction n with
+       | zero =>
+         intro k
+         cases k with
+         | zero => simp
+         | succ k => simp [Nat.choose_eq_zero_of_lt (by omega : 1 < k + 2)]
+       | succ n ih =>
+         intro k
+         cases k with
+         | zero => simp
+         | succ k =>
+           have h1 := ih k
+           have h2 := ih (k + 1)
+           have h3 : Nat.choose (n + 1) (k + 1) = Nat.choose n k + Nat.choose n (k + 1) :=
+             Nat.choose_succ_succ n k
+           rw [Nat.choose_succ_succ (n + 1) (k + 1)]
+           change (k + 1 + 1) * (Nat.choose (n + 1) (k + 1) + Nat.choose (n + 1) (k + 1 + 1)) =
+             (n + 1 + 1) * Nat.choose (n + 1) (k + 1)
+           have hstep :
+               (k + 1 + 1) * (Nat.choose (n + 1) (k + 1) + Nat.choose (n + 1) (k + 1 + 1)) =
+               (k + 1) * Nat.choose (n + 1) (k + 1) + Nat.choose (n + 1) (k + 1) +
+               (k + 1 + 1) * Nat.choose (n + 1) (k + 1 + 1) := by ring
+           rw [hstep, h1, h2, h3]
+           ring
+     rw [show j = (i + 1) + 1 by omega]
+     exact hchoose q' (i + 1)
     have hexp : e + (v + 3) ≤ v + 2 * j := by
      by_cases he0 : e = 0
      · omega
@@ -231,9 +251,11 @@ private theorem odd_prime_padic_kill {r s : ℤ} {p : ℕ} (hp : Nat.Prime p) (h
      rw [hrew]
      exact dvd_mul_of_dvd_left (pow_dvd_pow (p : ℤ) hexp) _
     obtain ⟨c, hc⟩ := hdvd_mul
-    rw [pow_add, mul_assoc] at hc
+    have hc' : (p : ℤ) ^ e * ((u : ℤ) * ((Nat.choose (q' + 1) j : ℤ) * ((p : ℤ) ^ 2) ^ j))
+       = (p : ℤ) ^ e * ((p : ℤ) ^ (v + 3) * c) := by
+     rw [hc, pow_add]; ring
     have hcancel : (u : ℤ) * ((Nat.choose (q' + 1) j : ℤ) * ((p : ℤ) ^ 2) ^ j)
-       = (p : ℤ) ^ (v + 3) * c := mul_left_cancel₀ (pow_ne_zero e hp0) hc
+       = (p : ℤ) ^ (v + 3) * c := mul_left_cancel₀ (pow_ne_zero e hp0) hc'
     have hcop_u : IsCoprime ((p : ℤ) ^ (v + 3)) (u : ℤ) :=
      (isCoprime_of_prime_not_dvd hp (fun h => hndvd_u (Int.ofNat_dvd.mp h))).pow_left
     exact dvd_mul_of_dvd_left (dvd_of_isCoprime_mul_left hcop_u ⟨c, hcancel⟩) _
@@ -249,9 +271,11 @@ private theorem odd_prime_padic_kill {r s : ℤ} {p : ℕ} (hp : Nat.Prime p) (h
     rw [pow_add]; ring
   rw [hfac] at hpos_dvd
   obtain ⟨c, hc⟩ := hpos_dvd
-  rw [show v + 3 = (v + 2) + 1 by omega, pow_succ, mul_assoc] at hc
+  have hc' : (p : ℤ) ^ (v + 2) * ((w : ℤ) * (QuadElt.mul r s Ψ Δ).y)
+     = (p : ℤ) ^ (v + 2) * ((p : ℤ) * c) := by
+    rw [hc, show v + 3 = (v + 2) + 1 by omega, pow_succ]; ring
   have hp_prod : (p : ℤ) ∣ (w : ℤ) * (QuadElt.mul r s Ψ Δ).y :=
-    ⟨c, mul_left_cancel₀ (pow_ne_zero (v + 2) hp0) hc⟩
+    ⟨c, mul_left_cancel₀ (pow_ne_zero (v + 2) hp0) hc'⟩
   rcases (Nat.prime_iff_prime_int.mp hp).dvd_or_dvd hp_prod with hw_d | hΔ_d
   · exact hndvd_w (Int.ofNat_dvd.mp hw_d)
   · exact hndvd hΔ_d

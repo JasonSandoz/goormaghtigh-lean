@@ -60,7 +60,7 @@ theorem effectiveABC_quarter_of_real (h : EffectiveABCReal) : EffectiveABCQuarte
   · right
     have hpow : ((c : ℝ) ^ (4 : ℕ)) ≤ (((rad (a * b * c) : ℝ) ^ (1 + (1 : ℝ) / 4)) ^ (4 : ℕ)) :=
       pow_le_pow_left₀ (Nat.cast_nonneg c) hle_rad 4
-    rw [← Real.rpow_natCast, ← Real.rpow_mul (Nat.cast_nonneg _),
+    rw [← Real.rpow_natCast ((rad (a * b * c) : ℝ) ^ _), ← Real.rpow_mul (Nat.cast_nonneg _),
         show (1 + (1 : ℝ) / 4) * (4 : ℕ) = (5 : ℕ) by norm_num, Real.rpow_natCast] at hpow
     exact_mod_cast hpow
 
@@ -112,7 +112,7 @@ theorem pell_triple_coprime {x y t : ℕ} (hy : 2 ≤ y) (heven : Even y)
     Nat.Coprime ((y - 1) * (2 * x + 1) ^ 2) (3 * y + 1) := by
   have hcop_y : Nat.Coprime (3 * y + 1) y := by
     rw [Nat.coprime_comm]
-    simpa [Nat.mul_comm] using (Nat.coprime_mul_left_add_right y 1 3).mpr (Nat.coprime_one_right y)
+    simp [Nat.mul_comm]
   have hodd : Odd (3 * y + 1) := by
     obtain ⟨k, rfl⟩ := heven
     exact ⟨3 * k, by ring⟩
@@ -123,8 +123,8 @@ theorem pell_triple_coprime {x y t : ℕ} (hy : 2 ≤ y) (heven : Even y)
     simpa [show (4 : ℕ) = 2 ^ 2 by norm_num] using hcop_2.pow_right 2
   have hcop_c : Nat.Coprime (3 * y + 1) (4 * y ^ (2 * t)) :=
     hcop_4.mul_right (hcop_y.pow_right (2 * t))
-  rw [← hpell, Nat.coprime_comm] at hcop_c
-  exact (Nat.coprime_add_self_right.mp hcop_c)
+  rw [← hpell] at hcop_c
+  exact (Nat.coprime_add_self_right.mp hcop_c).symm
 
 /-- Upper bound `rad(a * b * c) ≤ (y - 1) * (2 * x + 1) * (3 * y + 1) * y` for even `y ≥ 2`. -/
 theorem rad_pell_le {x y t : ℕ} (hy : 2 ≤ y) (heven : Even y) :
@@ -152,7 +152,8 @@ theorem rad_pell_le {x y t : ℕ} (hy : 2 ≤ y) (heven : Even y) :
           · exact dvd_mul_of_dvd_left (dvd_mul_of_dvd_left (dvd_mul_of_dvd_right (hpp.dvd_of_dvd_pow hx2) _) _) _
         · exact dvd_mul_of_dvd_left (dvd_mul_of_dvd_right h2 _) _
       · rcases hpp.dvd_mul.mp h3 with h4 | hyt
-        · have hp2 : p ∣ 2 := hpp.dvd_of_dvd_pow (by simpa [show (4 : ℕ) = 2 ^ 2 by norm_num] using h4)
+        · have h4' : p ∣ 2 ^ 2 := by simpa using h4
+          have hp2 : p ∣ 2 := hpp.dvd_of_dvd_pow h4'
           exact dvd_mul_of_dvd_right (dvd_trans hp2 h2y) _
         · exact dvd_mul_of_dvd_right (hpp.dvd_of_dvd_pow hyt) _
   exact Nat.le_of_dvd hM_pos hdvd

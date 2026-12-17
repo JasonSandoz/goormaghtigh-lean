@@ -40,8 +40,10 @@ theorem ct_mod2_exact_three {t : ℕ} (ht : 2 ≤ t) (y x : ZMod 2)
     (y = 0 ∧ x = 0) ∨ (y = 0 ∧ x = 1) := by
   have hlhs : x ^ 2 + x = 0 := by fin_cases x <;> decide
   rw [hlhs] at hpt
-  fin_cases y
-  · fin_cases x
+  have hy : y = 0 ∨ y = 1 := (by decide : ∀ z : ZMod 2, z = 0 ∨ z = 1) y
+  have hx : x = 0 ∨ x = 1 := (by decide : ∀ z : ZMod 2, z = 0 ∨ z = 1) x
+  rcases hy with rfl | rfl
+  · rcases hx with rfl | rfl
     · exact Or.inl ⟨rfl, rfl⟩
     · exact Or.inr ⟨rfl, rfl⟩
   · exfalso
@@ -55,18 +57,15 @@ theorem ct_mod2_exact_three {t : ℕ} (ht : 2 ≤ t) (y x : ZMod 2)
 /-- For every `k ≥ 1`, `2 ∣ Nat.choose (2 * k) k`. -/
 theorem central_binom_even {k : ℕ} (hk : 1 ≤ k) : 2 ∣ Nat.choose (2 * k) k := by
   obtain ⟨m, rfl⟩ : ∃ m, k = m + 1 := ⟨k - 1, by omega⟩
-  have h := Nat.succ_mul_choose_eq (2 * m + 1) m
-  have h2k : 2 * (m + 1) = (2 * m + 1) + 1 := by omega
-  have hmul : (m + 1) * Nat.choose (2 * (m + 1)) (m + 1) =
-      (m + 1) * (2 * Nat.choose (2 * m + 1) m) := by
-    rw [h2k]
-    calc (m + 1) * Nat.choose (2 * m + 1 + 1) (m + 1)
-        = Nat.choose (2 * m + 1 + 1) (m + 1) * (m + 1) := Nat.mul_comm _ _
-      _ = (2 * m + 1 + 1) * Nat.choose (2 * m + 1) m := h.symm
-      _ = (m + 1) * (2 * Nat.choose (2 * m + 1) m) := by ring
-  have heq : Nat.choose (2 * (m + 1)) (m + 1) = 2 * Nat.choose (2 * m + 1) m :=
-    Nat.eq_of_mul_eq_mul_left (by omega) hmul
-  exact ⟨Nat.choose (2 * m + 1) m, heq⟩
+  have hsymm : Nat.choose (2 * m + 1) (m + 1) = Nat.choose (2 * m + 1) m := by
+    have := Nat.choose_symm (show m ≤ 2 * m + 1 by omega)
+    simpa [show 2 * m + 1 - m = m + 1 by omega] using this
+  have hrec : Nat.choose (2 * (m + 1)) (m + 1) =
+      Nat.choose (2 * m + 1) m + Nat.choose (2 * m + 1) (m + 1) := by
+    rw [show 2 * (m + 1) = (2 * m + 1) + 1 by omega]
+    exact Nat.choose_succ_succ (2 * m + 1) m
+  rw [hrec, hsymm]
+  exact ⟨Nat.choose (2 * m + 1) m, by omega⟩
 
 /-! ## 3. Exact 2-adic Multi-Differential Valuation Bounds -/
 

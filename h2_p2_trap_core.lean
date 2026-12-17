@@ -78,16 +78,16 @@ theorem unit_inverse_of_root {z : ℤ} {m : ℕ} (hz : gPoly z m = 0) :
 
 /-- Eisenstein data at `p = 2`: constant term of `g_m` (`m ≥ 1`) is `4`,
 divisible by `4` but not by `8`; every non-leading coefficient is `4`. -/
-theorem gPoly_zero (m : ℕ) : gPoly 0 m = if m = 0 then 5 else 4 := by
+theorem gPoly_zero (m : ℕ) : gPoly 0 m = if m = 0 then 1 else 4 := by
   rcases Nat.eq_zero_or_pos m with rfl | hm
   · simp [gPoly, geomSum]
   · have : geomSum (0 : ℤ) m = 1 := by
       rw [geomSum]
       rw [Finset.sum_eq_single 0]
       · simp
-      · intro i _ hi; simp [pow_eq_zero_of_ne_zero hi]
+      · intro i _ hi; simp [zero_pow hi]
       · simp [hm.ne']
-    simp [gPoly, this, pow_eq_zero_of_ne_zero hm.ne']
+    simp [gPoly, this, zero_pow hm.ne', hm.ne']
 
 theorem four_dvd_const (m : ℕ) (hm : 1 ≤ m) : (4 : ℤ) ∣ gPoly 0 m := by
   rw [gPoly_zero]; simp [Nat.pos_iff_ne_zero.mp hm]
@@ -122,7 +122,7 @@ theorem three_pow_odd_mod_four (t : ℕ) (ht : 1 ≤ t) :
   rw [show 2 * (k + 1) - 1 = 2 * k + 1 by omega, pow_succ, pow_mul]
   have h : (3 ^ 2) ^ k % 4 = 1 := by
     have h2 := Nat.ModEq.pow k (show (9 : ℕ) ≡ 1 [MOD 4] by decide)
-    simpa using h2
+    simpa [Nat.ModEq] using h2
   rw [Nat.mul_mod, h]
 
 theorem five_pow_odd_mod_eight (t : ℕ) (ht : 1 ≤ t) :
@@ -131,7 +131,7 @@ theorem five_pow_odd_mod_eight (t : ℕ) (ht : 1 ≤ t) :
   rw [show 2 * (k + 1) - 1 = 2 * k + 1 by omega, pow_succ, pow_mul]
   have h : (5 ^ 2) ^ k % 8 = 1 := by
     have h2 := Nat.ModEq.pow k (show (25 : ℕ) ≡ 1 [MOD 8] by decide)
-    simpa using h2
+    simpa [Nat.ModEq] using h2
   rw [Nat.mul_mod, h]
 
 /-- Squares of odd integers are `≡ 1 (mod 8)`; hence `3^(2t-1)` and
@@ -140,7 +140,11 @@ theorem odd_sq_mod_eight {n : ℕ} (hn : Odd n) : n ^ 2 % 8 = 1 := by
   obtain ⟨k, rfl⟩ := hn
   have : (2 * k + 1) ^ 2 = 4 * (k * (k + 1)) + 1 := by ring
   rw [this]
-  rcases Nat.even_or_odd k with ⟨j, rfl⟩ | ⟨j, rfl⟩ <;> omega
+  rcases Nat.even_or_odd k with ⟨j, rfl⟩ | ⟨j, rfl⟩
+  · have h8 : 4 * ((j + j) * (j + j + 1)) = 8 * (j * (2 * j + 1)) := by ring
+    omega
+  · have h8 : 4 * ((2 * j + 1) * (2 * j + 1 + 1)) = 8 * ((2 * j + 1) * (j + 1)) := by ring
+    omega
 
 #print axioms neg_three_sub_mul_geom_correct
 #print axioms slot_count

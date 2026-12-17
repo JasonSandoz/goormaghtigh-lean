@@ -76,14 +76,17 @@ theorem repunit_six (y : ℕ) :
 /-- A putative `n = 6` solution lies on `C₃`. -/
 theorem curve_of_repunit_six {x y : ℕ}
     (hsol : x ^ 2 + x + 1 = repunit y 6) :
-    x ^ 2 + x = h y := by
+    (x : ℤ) ^ 2 + x = h (y : ℤ) := by
   rw [repunit_six] at hsol
+  have hsolZ : (x : ℤ) ^ 2 + x + 1
+      = (y : ℤ) ^ 5 + y ^ 4 + y ^ 3 + y ^ 2 + y + 1 := by
+    exact_mod_cast hsol
   unfold h
-  omega
+  linarith
 
 /-- The two known affine rational points lie on `C₃`. -/
 theorem known_points_on_curve :
-    (0 : ℤ) ^ 2 + 0 = h 0 ∧ (0 : ℤ) ^ 2 + 0 = h (-1) := by
+    (0 : ℤ) ^ 2 + 0 = h 0 ∧ (-1 : ℤ) ^ 2 + (-1) = h 0 := by
   norm_num [h]
 
 /-! ## Layer 1a: discriminant factorisation and smoothness at `2` -/
@@ -271,12 +274,14 @@ structure ChabautyHypotheses where
 /-! ## Layer 3: elementary consequences of layers 1+2 -/
 
 theorem rank_eq_one (H : ChabautyHypotheses) : H.rank = 1 := by
+  have hlo := H.rank_ge_one
   have h := H.rank_le_selmer
   rw [H.selmer_dim_eq_one] at h
   omega
 
 theorem rank_lt_genus (H : ChabautyHypotheses) : H.rank < 2 := by
   rw [rank_eq_one H]
+  omega
 
 theorem rational_points_subset (H : ChabautyHypotheses) :
     H.rational_points ⊆ {(0, 0), (0, -1)} :=

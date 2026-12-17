@@ -31,7 +31,7 @@ structure ArchAHypotheses (t : ℕ) where
   p2_trap : Prop
   /-- `dim Sel⁽²⁾ = τ(2t-1) - 1` (cyclotomic rank mechanism). -/
   selmer_dim : ℕ
-  selmer_dim_eq : selmer_dim = Nat.divisors (2 * t - 1) |>.card - 1
+  selmer_dim_eq : selmer_dim = (Nat.divisors (2 * t - 1)).card - 1
   /-- Rank bound from Selmer: `rank ≤ dim Sel⁽²⁾`. -/
   rank : ℕ
   rank_le_selmer : rank ≤ selmer_dim
@@ -55,11 +55,11 @@ theorem c5_gap {H : ArchAHypotheses 5} (hrank : H.rank = 2) :
     (5 - 1) - H.rank = 2 := by omega
 
 /-- `τ(9) - 1 = 2`: the cyclotomic prediction at `t = 5`. -/
-theorem tau_nine : Nat.divisors 9 |>.card - 1 = 2 := by decide
+theorem tau_nine : (Nat.divisors 9).card - 1 = 2 := by decide
 
 /-- `τ(5) - 1 = 1`, `τ(7) - 1 = 1`: predictions at `t = 3, 4`. -/
 theorem tau_five_seven :
-    Nat.divisors 5 |>.card - 1 = 1 ∧ Nat.divisors 7 |>.card - 1 = 1 := by
+    (Nat.divisors 5).card - 1 = 1 ∧ (Nat.divisors 7).card - 1 = 1 := by
   decide
 
 #print axioms no_solution_of_hypotheses

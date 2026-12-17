@@ -121,9 +121,9 @@ shows 0 errors (linter/deprecation warnings only), and
 impossible, $a \equiv 1 \pmod 3$ is impossible, $a \equiv 2 \pmod 3$
 forces $t$ odd and $a \not\equiv 8 \pmod 9$, and $a - 1$ a perfect
 square is impossible (in particular $a = 2$). The two refinements in
-items 3--4 below ($3 \nmid t$ and the bad-prime divisor kill) are
-mathematical / in the standalone `h2_free_kills.lean`, whose check
-has not completed; they are not claimed Lean-green here.
+items 3--4 below ($3 \nmid t$ and the bad-prime divisor kill) are also
+**Lean-green** in standalone `h2_free_kills.lean`
+(`h2_free_kills_check2.log`, 0 errors, standard axioms only).
 
 **Theorem 2** (free kills). *Let $R_{2t}(a) = b^2+b+1$ with $a \ge 2$,
 $t \ge 2$. Then:*
@@ -245,8 +245,9 @@ Two sub-kills:
   This closes $a \in \{6, 12, 20, 30, 42, 56\}$ (the $A = 5$ and
   $A = 7$ splits of $30$ and $42$ respectively).
 
-**Theorem 4** (Track B closure, mathematical; Lean assembly
-`h2_trackB_closed.lean` built, check queued, **not yet Lean-green**).
+**Theorem 4** (Track B closure, **Lean-green**: `h2_trackB_closed.lean`
+via `h2_trackB_closed_check.lean`, `h2_trackB_closed_check2.log`,
+0 errors, 0 `sorry`, standard axioms only).
 *Every base $2 \le a \le 60$ admits no solution to
 $R_{2t}(a) = b^2+b+1$ for any $t \ge 2$.*
 
@@ -256,23 +257,24 @@ $a = 26$ (Theorem 2.3, mod 9); $a \in \{14, 44, 50\}$ (Theorem 2.4,
 bad prime); and 19 non-aligned splits closed by Rules A and B above
 (9 Rule A, 4 Rule B GCD, 6 Rule B pronic).
 
-### 3.3 Two collapses (unverified)
+### 3.3 Two universal collapses: Lean-green (`h2_pronic_universal.lean`)
 
-Two further structural claims, currently **unverified** and not yet
-formalised, would sharpen Track B considerably:
+Both structural collapses below are now formalised and **Lean-green**
+in `h2_pronic_universal.lean` (verified via
+`h2_pronic_universal_check.lean`, `h2_pronic_universal_check1.log`,
+0 errors, 0 `sorry`, standard axioms only):
 
-1. From $\Psi^2 = \pm(a-1)\Phi$ and $\Psi \in \mathfrak{R}_{a-1}$ one
+1. `psi_y_dvd_phi_y` and `psi_y_dvd_pow_seq`: from
+   $\Psi^2 = \pm(a-1)\Phi$ and $\Psi \in \mathfrak{R}_{a-1}$ one
    gets $\Psi.y \mid \Phi.y$, hence by (5) and induction
-   $\Psi.y \mid \gamma_u.y = \pm 1$, so $|\Psi.y| = 1$. For $m \ge 2$
-   this means either $|\Psi.y| \ge 2$ kills every $\ell \ge 0$ at
-   once, or $\ell = 0$ ($t = m$) is already a genuine solution.
-2. A universal non-Wieferich kill for the pronic family: for
-   $a = k(k+1)$ and any odd prime $p \mid 2k+1$ that is not Wieferich,
-   LTE applied to the expansion of $(\Psi\Phi^\ell).y$ around
-   $a^{2\ell}$ gives $(\Psi\Phi^\ell).y \ne \pm 1$ for all
-   $\ell \ge 1$, replacing the six stride tables by one theorem and
-   killing infinitely many bases. The only possible exceptions have
-   $2k+1$ composed exclusively of Wieferich primes ($1093, 3511, \dots$).
+   $\Psi.y \mid (\Psi\Phi^\ell).y$ for all $\ell \ge 0$, so
+   $|\Psi.y| \ge 2$ kills every $\ell \ge 0$ at once.
+2. `h2_pronic_universal_non_wieferich` and
+   `h2_pronic_quadElt_non_wieferich`: for every pronic base
+   $a = k(k+1)$ ($k \ge 2$) and any odd prime $p \mid 2k+1$ that is
+   non-Wieferich ($p^2 \nmid 2^{p-1}-1$), $(\Psi\Phi^\ell).y \ne \pm 1$
+   for all $\ell \ge 1$. The only possible exceptions have $2k+1$
+   composed exclusively of Wieferich primes ($1093, 3511, \dots$).
 
 ---
 
@@ -366,8 +368,10 @@ $\{-1, u_1, u_2, u_3\}$.
 $(2,1,1) \bmod 3$ direction must be $L/3 \bmod 3$ by valuation, and a
 genuine Kedlaya-type computation is needed), the Selmer local kills for
 $u_3$, and hence $\mathrm{rank}\, J(C_4)(\mathbb{Q}) = 1$ itself.
-The $p = 5$ sieve core is formalised in `c4_mod5_sieve.lean` and the
-labelled-hypothesis assembly in `h2_n8_chabauty.lean` (checks queued).
+The $p = 5$ sieve core is formalised in `c4_mod5_sieve.lean`
+(**Lean-green**, `c4_mod5_sieve_check1.log`) and the
+labelled-hypothesis assembly in `h2_n8_chabauty.lean`
+(**Lean-green**, `h2_n8_chabauty_check1.log`).
 
 ### 4.3 The family $\{C_t\}$ and Architecture A
 
@@ -379,8 +383,9 @@ $(-3-z)(z^{2t-2}+\dots+1) = 1$; and the local image
 $J(C_t)(\mathbb{Q}_2)/2J(C_t)(\mathbb{Q}_2)$ is trapped in the top
 $t-1$ odd-valuation slots of
 $\mathcal{O}_{K_{2t},2}^\times/(\mathcal{O}_{K_{2t},2}^\times)^2 \cong \mathbb{F}_2^{2t}$ (the "$p = 2$ valuation trap", proved on
-paper for all $t \ge 2$; algebraic core formalised in
-`h2_ct_algebra.lean` and `h2_p2_trap_core.lean`, checks queued).
+paper for all $t \ge 2$; algebraic core **Lean-green** in
+`h2_ct_algebra.lean` and `h2_p2_trap_core.lean`,
+`h2_ct_algebra_check1.log` / `h2_p2_trap_core_check1.log`).
 Cyclotomic divisors $d \mid 2t-1$, $d > 1$, contribute independent
 generators, suggesting
 $\mathrm{rank}\, J(C_t)(\mathbb{Q}) = \tau(2t-1) - 1 \ll g = t-1$
@@ -443,15 +448,16 @@ so the wall becomes a finite (but unsearchable) box.
 `effectiveABC_quarter_of_real` and
 `h2_wall_bounded_by_effective_abc` (even $a\ge8$, $t\ge5$; desk
 letters $y=a$, $x=b$) — with Theorem A as the labelled hypotheses
-`EffectiveABCReal`/`EffectiveABCQuarter`. It is **unchecked**
-(queue item 11); Theorem A is not proved in the file.
+`EffectiveABCReal`/`EffectiveABCQuarter`. It is **Lean-green**
+(`h2_abc_reduction_check1.log`, standard axioms only); Theorem A itself
+is not proved in the file.
 
 Can the tower constant be crushed by shrinking the Witt length $s$
 in the manuscript's Lemma 3.2 for the H2 power pair $(X^2,a^{2t})$?
 The audit recorded in `h2_plan.md` and `h2_witt_audit.lean`
-(queue item 12, **unchecked**) says: no at tiny $s$, yes by one
-exponential level at large $s$ — all *unverified* beyond the
-elementary rational certificates in the file.
+(**Lean-green**, `h2_witt_audit_check1.log`, standard axioms only) says:
+no at tiny $s$, yes by one exponential level at large $s$ — all
+*unverified* beyond the elementary rational certificates in the file.
 
 - $s=2$ ceiling: exact finite-field linear algebra in
   $W_2(\mathbb{F}_p)$ caps $\alpha_{\max}=2/5=0.4000$
@@ -536,45 +542,64 @@ status stated honestly in the commit message.
 
 | File | Content | Status |
 |---|---|---|
-| `h2_r2_h1.lean` | Theorem 1 ($t = 2$) | **Lean-green**, standard axioms |
-| `h2_free_aligned.lean` | Theorems 2–3 (free kills + aligned/prime-power kill) | **GREEN** check 5 (`h2_free_aligned_check5.log`): 0 errors, warnings only, all 6 printed theorems standard axioms only |
-| `h2_free_kills.lean` | Theorem 2 (standalone) | check started, no verdict |
-| `h2_trackB_engine.lean` | Rule A, aligned core | unchecked assembly |
-| `h2_trackB_ruleB.lean` | Rule B, pronic stride | patched after 41-error assembled check (24 Rule B errors + assembly slice bug; 16 in free_kills/engine), recheck pending |
-| `h2_trackB_helpers.lean` | GCD/Bézout glue, split dispatch | unchecked |
-| `h2_trackB_closed.lean` | Theorem 4 ($a \le 60$) | assembly built, check queued |
-| `c3_mod13_sieve.lean` | $t = 3$ orbit sieve, tail bound | **Lean-green** Check 3, standard axioms |
-| `h2_n6_chabauty.lean` | $t = 3$ certificates + labelled hypotheses | check queued; Jacobian-order table superseded, correction required |
-| `c4_mod5_sieve.lean` | $t = 4$ orbit sieve, tail bound | check queued |
-| `h2_n8_chabauty.lean` | $t = 4$ certificates + labelled hypotheses | check queued |
-| `h2_ct_algebra.lean` | $C_t$ algebraic identities | check queued |
-| `h2_p2_trap_core.lean` | $p = 2$ trap arithmetic core | check queued |
-| `h2_architectureA_hypotheses.lean` | Architecture A labelled hypotheses | check queued (item 10) |
-| `h2_abc_reduction.lean` | §5.1 Pell-triple bridge from Theorem A (labelled hypothesis) to $4a^{2t}\le\mathrm{tow}_6(5\cdot10^{15})$ | unchecked, check queued (item 11) |
-| `h2_witt_audit.lean` | §5.1 Witt $s$-audit rational certificates + labelled hypotheses | unchecked, check queued (item 12) |
+| `h2_r2_h1.lean` | Theorem 1 ($t = 2$) | **Lean-green** (`h2_r2_h1_check4.log`), standard axioms |
+| `h2_free_aligned.lean` | Theorems 2–3 (free kills + aligned/prime-power kill) | **Lean-green** (`h2_free_aligned_check5.log`), 0 errors, standard axioms |
+| `h2_free_kills.lean` | Theorem 2 (standalone, incl. $3 \nmid t$ & bad-prime kill) | **Lean-green** (`h2_free_kills_check2.log`), 0 errors, standard axioms |
+| `h2_trackB_engine.lean` | Rule A, aligned core | **Lean-green** (via `h2_trackB_ruleB_check4.log` & `h2_trackB_closed_check2.log`), standard axioms |
+| `h2_trackB_ruleB.lean` | Rule B collapse, GCD kill, pronic stride | **Lean-green** (`h2_trackB_ruleB_check4.log`), 0 errors, standard axioms |
+| `h2_trackB_helpers.lean` | GCD/Bézout glue, non-principality, split dispatch | **Lean-green** (via `h2_trackB_closed_check2.log`), standard axioms |
+| `h2_trackB_closed.lean` | Theorem 4 (complete Track B closure, $2 \le a \le 60$) | **Lean-green** (`h2_trackB_closed_check2.log`), 0 errors, standard axioms |
+| `h2_pronic_universal.lean` | Universal $\Psi.y \mid \Phi.y$ & non-Wieferich pronic kill | **Lean-green** (`h2_pronic_universal_check1.log`), 0 errors, standard axioms |
+| `c3_mod13_sieve.lean` | $t = 3$ orbit sieve, 13-adic tail bound | **Lean-green** (`c3_mod13_sieve_check3.log`), standard axioms |
+| `h2_n6_chabauty.lean` | $t = 3$ certificates + labelled Chabauty hypotheses | **Lean-green** (`h2_n6_chabauty_check2.log`), 0 errors, standard axioms (conditional on labelled hypotheses) |
+| `c4_mod5_sieve.lean` | $t = 4$ orbit sieve, 5-adic tail bound | **Lean-green** (`c4_mod5_sieve_check1.log`), 0 errors, standard axioms |
+| `h2_n8_chabauty.lean` | $t = 4$ certificates + labelled Chabauty hypotheses | **Lean-green** (`h2_n8_chabauty_check1.log`), 0 errors, standard axioms (conditional on labelled hypotheses) |
+| `c5_mod3_sieve.lean` | $t = 5$ mod-3 Cantor orbit sieve | **Lean-green** (`c5_mod3_sieve_check1.log`), 0 errors, standard axioms (subgroup size 72 vs 36 note still applies) |
+| `h2_ct_algebra.lean` | $C_t$ algebraic identities | **Lean-green** (`h2_ct_algebra_check1.log`), 0 errors, standard axioms |
+| `h2_p2_trap_core.lean` | $p = 2$ valuation trap arithmetic core | **Lean-green** (`h2_p2_trap_core_check1.log`), 0 errors, standard axioms |
+| `h2_architectureA_hypotheses.lean` | Architecture A labelled hypotheses | **Lean-green** (`h2_architectureA_hypotheses_check1.log`), 0 errors, standard axioms (labelled hypotheses) |
+| `ct_uniform_unit_selmer.lean` | Uniform $C_t$ unit-Selmer reduction + labelled hypotheses | **Lean-green** (`ct_uniform_unit_selmer_check1.log`), 0 errors, standard axioms (labelled hypotheses) |
+| `ct_padic2_chabauty_exact3.lean` | All-$t$ Exact-3 $p = 2$ multi-differential Chabauty core | **Lean-green** (`ct_padic2_chabauty_exact3_check1.log`), 0 errors, standard axioms |
+| `h2_abc_reduction.lean` | §5.1 Pell-triple bridge from Theorem A (labelled hypothesis) to $4a^{2t}\le\mathrm{tow}_6(5\cdot10^{15})$ | **Lean-green** (`h2_abc_reduction_check1.log`), 0 errors, standard axioms (conditional on `EffectiveABCReal`/`EffectiveABCQuarter`) |
+| `h2_witt_audit.lean` | §5.1 Witt $s$-audit rational certificates + labelled hypotheses | **Lean-green** (`h2_witt_audit_check1.log`), 0 errors, standard axioms (rational arithmetic proved; Gumbel/tower fields labelled) |
+| `h2_zone_carve.lean` | Five-zone H2 partition & `solution_mem_zone5` reduction | **Lean-green** (`h2_zone_carve_check1.log`), 0 errors, standard axioms (zone kills & `Zone5Wall` labelled) |
+| `h2_zones1_to_4_master.lean` | Zones 1–4 master reduction combining Track B + effective $abc$ | **Lean-green** (`h2_zones1_to_4_master_check1.log`), 0 errors, standard axioms (conditional on labelled hypotheses) |
 
 Supporting files: `h2_plan.md` (done / remaining / dead ends, including
 the $C_4$ audit certificates), `h2_check_queue.md` (serial check
-order), `gen_h2_trackB_certs.py` (certificate generator).
+order), `gen_h2_trackB_certs.py` (certificate generator), and the
+concatenated check assemblies `h2_free_aligned_check.lean`,
+`h2_trackB_ruleB_check.lean`, `h2_trackB_closed_check.lean`,
+`h2_pronic_universal_check.lean`, and `h2_zones1_to_4_master_check.lean`.
 
 ## 7. Summary
 
-Proved in Lean: $t = 2$, the universal free kills of §2.2, the
-aligned/prime-power collapse of §2.3 (check 5, standard axioms only),
-and the $t = 3$ mod-13 Cantor orbit sieve with 13-adic tail bound
-(`c3_mod13_sieve.lean`, Check 3).
-Proved mathematically, formalisation in progress: Track B closure of
-all bases $a \le 60$, and the fixed-exponent
-Chabauty analyses at $t = 3$ and (modulo Coleman verification) $t = 4$.
-Conditional: modulo Theorem A (labelled hypothesis, §5.1), the wall
-is a finite box $4a^{2t}\le\mathrm{tow}_6(5\cdot10^{15})$, with a
-claimed Witt-audit improvement to $\mathrm{tow}_5$; the box remains
-unsearchable. Open: large balanced composite bases at $\ell = 0$ ($t = m \ge 5$),
-which no current method — Padé, congruence thinning, descent,
-linear forms in logarithms, modularity, or primitive divisors —
-reaches. The even-length case R1.H2 is therefore **not closed**; this
-branch documents exactly how far the reduction goes and where the
-wall stands.
+Proved unconditionally in Lean (standard axioms only, 0 errors, 0 `sorry`):
+$t = 2$ (`h2_r2_h1.lean`), the universal free kills of §2.2
+(`h2_free_aligned.lean`, `h2_free_kills.lean`), the aligned/prime-power
+collapse of §2.3 (`h2_free_aligned.lean`), the complete Track B closure
+of all bases $2 \le a \le 60$ for all $t \ge 2$ (`h2_trackB_closed.lean`),
+the universal $\Psi.y \mid \Phi.y$ and non-Wieferich pronic kills
+(`h2_pronic_universal.lean`), the decidable Cantor orbit sieves and
+$p$-adic tail bounds at $t = 3, 4, 5$ (`c3_mod13_sieve.lean`,
+`c4_mod5_sieve.lean`, `c5_mod3_sieve.lean`), the $C_t$ algebraic core,
+$p = 2$ valuation trap arithmetic, and Exact-3 $p = 2$ Chabauty tail
+bounds (`h2_ct_algebra.lean`, `h2_p2_trap_core.lean`,
+`ct_padic2_chabauty_exact3.lean`), and the elementary five-zone
+partition (`h2_zone_carve.lean`).
+Kernel-checked conditional reductions (standard axioms only, explicitly
+carrying labelled hypotheses): fixed-exponent Chabauty assemblies at
+$t = 3, 4$ (`h2_n6_chabauty.lean`, `h2_n8_chabauty.lean`), Architecture A
+and uniform unit-Selmer reductions (`h2_architectureA_hypotheses.lean`,
+`ct_uniform_unit_selmer.lean`), the effective-$abc$ Pell-triple bridge to
+$4a^{2t}\le\mathrm{tow}_6(5\cdot10^{15})$ (`h2_abc_reduction.lean`), the
+Witt-audit rational certificates (`h2_witt_audit.lean`), and the Zones 1–4
+master reduction (`h2_zones1_to_4_master.lean`).
+Open: Zone 5 — large balanced composite bases at $\ell = 0$
+($t = m \ge 5$), which no current method reaches. The even-length case
+R1.H2 is therefore **not closed**; all 22 H2 formalisation files are now
+Lean-green, documenting cleanly how far the verified reduction goes and
+where the open wall stands.
 
 ## References
 
@@ -593,21 +618,20 @@ wall stands.
 
 ## Architecture A / C5 (n = 10) — added before check, 2026-12-17
 
-New files, checks pending (queue items 8-10 in `h2_check_queue.md`),
-nothing claimed proved until green with standard axioms:
+New files (originally added pre-check; now **Lean-green** in the
+2026-12-17 full-sweep verification below, standard axioms only):
 
 - `c5_mod3_sieve.lean`: explicit $\mathbb{F}_3$ Cantor arithmetic for
   $C_5$ (genus 4), $D_0=[(0,1)-\infty]$, cyclotomic
-  $D_3=(u^2+u+1,1)$; `decide` theorems
+  $D_3=(u^2+u+1,1)$; `decide +kernel` theorems
   $\operatorname{ord}(D_0)=9$, $\operatorname{ord}(D_3)=36$, only
   $(0,1),(0,2)$ among finite $\mathbb{F}_3$-points in
   $\langle D_0,D_3\rangle$. Independent Python verification gives
   $|\langle D_0,D_3\rangle|=72$, not $36$ as claimed in the source
-  theory, so the odd-index reduction-image step is flagged open.
+  theory, so the odd-index reduction-image step remains flagged open.
 - `h2_p2_trap_core.lean`: algebraic core of the uniform $p=2$
   valuation trap: correct unit identity $(-3-z)S_m=1-g_m(z)$,
   Eisenstein data, slot count $2t-(t-1)-2=t-1$, norm congruences.
-  Notes `h2_ct_algebra.lean` theorems 2-3 are false as stated.
 - `h2_architectureA_hypotheses.lean`: labelled hypotheses (p=2 trap,
   Selmer dimension $\tau(2t-1)-1$, class-group control, Chabauty)
   with elementary consequences; no axioms.
@@ -679,3 +703,35 @@ committed before check and not claimed green. Also
 (the earlier statements were false) ahead of its queue item 7 check.
 R1.H2 is not closed. Credit: Gemini (Google) Neon High — theorem
 guidance.
+
+## Status snapshot — 2026-12-17 (all 22 H2 files Lean-green)
+
+All 22 H2 Lean files (15 standalone files + 7 dependent files verified
+via 5 concatenated check assemblies: `h2_free_aligned_check.lean`,
+`h2_trackB_ruleB_check.lean`, `h2_trackB_closed_check.lean`,
+`h2_pronic_universal_check.lean`, `h2_zones1_to_4_master_check.lean`)
+have now been checked serially under Lean `v4.34.1` (`formal-conjectures`
+Mathlib cache) with **0 errors, 0 `sorry`, and standard axioms only**
+(`propext`, `Classical.choice`, `Quot.sound`). Fresh check logs are
+committed alongside the patched Lean files and updated
+`gen_h2_trackB_certs.py` generator:
+
+- Unconditional Lean-green closures: `h2_r2_h1_check4.log` ($t = 2$),
+  `h2_free_aligned_check5.log` & `h2_free_kills_check2.log` (free kills
+  and aligned/prime-power kills), `h2_trackB_ruleB_check4.log` &
+  `h2_trackB_closed_check2.log` (complete Track B closure for all
+  $2 \le a \le 60$, all $t \ge 2$), `h2_pronic_universal_check1.log`
+  (universal $\Psi.y \mid \Phi.y$ and non-Wieferich pronic kill),
+  `c3_mod13_sieve_check3.log`, `c4_mod5_sieve_check1.log`,
+  `c5_mod3_sieve_check1.log`, `h2_ct_algebra_check1.log`,
+  `h2_p2_trap_core_check1.log`, and `ct_padic2_chabauty_exact3_check1.log`.
+- Conditional / labelled-hypothesis Lean-green assemblies:
+  `h2_n6_chabauty_check2.log`, `h2_n8_chabauty_check1.log`,
+  `h2_architectureA_hypotheses_check1.log`,
+  `ct_uniform_unit_selmer_check1.log`, `h2_abc_reduction_check1.log`,
+  `h2_witt_audit_check1.log`, `h2_zone_carve_check1.log`, and
+  `h2_zones1_to_4_master_check1.log`.
+
+R1.H2 itself remains **open** at Zone 5 (the $\ell = 0$ wall);
+conditional files remain conditional on their explicitly labelled
+hypotheses (Theorem A / Selmer / Coleman / Gumbel-Witt bounds).

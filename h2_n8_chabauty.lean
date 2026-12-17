@@ -84,7 +84,7 @@ theorem curve_of_repunit_eight {x y : ℕ}
   linarith
 
 theorem known_points_on_curve :
-    (0 : ℤ) ^ 2 + 0 = h 0 ∧ (0 : ℤ) ^ 2 + 0 = h (-1) := by
+    (0 : ℤ) ^ 2 + 0 = h 0 ∧ (-1 : ℤ) ^ 2 + (-1) = h 0 := by
   norm_num [h]
 
 /-! ## Layer 1a: discriminant factorisations -/
