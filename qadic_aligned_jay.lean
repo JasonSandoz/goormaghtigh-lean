@@ -98,11 +98,11 @@ theorem seqC_eq_binomTransform (a : ℤ) (k : ℕ) :
     seqC a k = binomTransform (seqU a) k := by
   symm
   refine eq_seqC ?_ ?_ ?_ k
-  · simp only [binomTransform, Finset.sum_range_one, Nat.choose_self, Nat.cast_one,
-      one_mul, seqU_zero]
+  · simp only [binomTransform, Nat.zero_add, Finset.sum_range_one, Nat.choose_self,
+      Nat.cast_one, one_mul, seqU_zero]
   · rw [binomTransform_succ]
-    simp only [binomTransform, Finset.sum_range_one, Nat.choose_self, Nat.cast_one,
-      one_mul, seqU_zero, seqU_one, add_zero]
+    simp only [binomTransform, Nat.zero_add, Finset.sum_range_one, Nat.choose_self,
+      Nat.cast_one, one_mul, seqU_zero, seqU_one, add_zero]
   · intro n
     have h1 := binomTransform_succ (seqU a) n
     have h2 := (binomTransform_succ (seqU a) (n + 1)).trans
@@ -127,9 +127,10 @@ theorem seqC_add_two_split (a : ℤ) (m : ℕ) :
       + ∑ i ∈ Finset.range m, (Nat.choose (m + 2) (i + 3) : ℤ) * seqU a (i + 3) := by
   rw [seqC_eq_binomTransform, binomTransform]
   rw [Finset.sum_range_succ', Finset.sum_range_succ', Finset.sum_range_succ']
-  simp only [Nat.choose_zero_right, Nat.cast_one, one_mul, seqU_zero, seqU_one, mul_zero,
-    seqU_two]
-  ring
+  simp only [Nat.zero_add, Nat.choose_zero_right, Nat.cast_one, one_mul, seqU_zero,
+    seqU_one, mul_zero]
+  have h2 := seqU_two a
+  linear_combination (Nat.choose (m + 2) 2 : ℤ) * h2
 
 /-! ## 2. Elementary binomial and prime-power arithmetic (zero `padicValNat`) -/
 
@@ -142,8 +143,12 @@ private theorem two_mul_choose_two : ∀ m : ℕ, 2 * Nat.choose (m + 2) 2 = (m 
 private theorem succ_mul_choose_eq_self :
     ∀ n r : ℕ, (n + 1) * Nat.choose n r = Nat.choose (n + 1) (r + 1) * (r + 1)
   | 0, 0 => by decide
-  | 0, r + 1 => by simp only [Nat.choose_eq_zero_of_lt (Nat.zero_lt_succ _), mul_zero, zero_mul]
-  | n + 1, 0 => by simp only [Nat.choose_zero_right, Nat.choose_one_right, mul_one]
+  | 0, r + 1 => by
+    rw [Nat.choose_eq_zero_of_lt (show 0 < r + 1 by omega)]
+    simp only [Nat.zero_add, Nat.choose_eq_zero_of_lt (show 1 < r + 1 + 1 by omega),
+      zero_mul, mul_zero]
+  | n + 1, 0 => by
+    simp only [Nat.choose_zero_right, Nat.zero_add, Nat.choose_one_right, mul_one]
   | n + 1, r + 1 => by
     have ih1 := succ_mul_choose_eq_self n r
     have ih2 := succ_mul_choose_eq_self n (r + 1)
@@ -198,7 +203,7 @@ theorem le_of_pow_dvd_pow_mul_not_dvd {p e f m : ℕ} (hp : Nat.Prime p)
   have h1 : p ^ (f + 1) ∣ p ^ f * m := dvd_trans (pow_dvd_pow p hfe) hdvd
   rw [pow_succ] at h1
   obtain ⟨k, hk⟩ := h1
-  have hm : m = p * k := Nat.eq_of_mul_eq_mul_left (Nat.pos_pow_of_pos f hp.pos)
+  have hm : m = p * k := Nat.eq_of_mul_eq_mul_left (pow_pos hp.pos f)
     (calc p ^ f * m = p ^ f * p * k := hk
       _ = p ^ f * (p * k) := by ring)
   exact hndvd ⟨k, hm⟩
@@ -263,14 +268,14 @@ private theorem exp_bound_qadic {q f r j : ℕ} (hq : Nat.Prime q) (hj : 3 ≤ j
         have h5 : 2 * r + 3 ≤ 5 ^ r := five_pow_ge r hr1
         omega
     exact le_trans hstep (Nat.le_mul_of_pos_left _ hf1)
-  · norm_num only
+  · rw [if_neg (by norm_num), Nat.zero_add]
     have hstep : r + 1 ≤ 2 * ((j + 1) / 2 - 1) := by
       by_cases hr2 : 2 ≤ r
       · have h3 := three_pow_ge r hr2
         omega
       · omega
     exact le_trans hstep (Nat.mul_le_mul_right _ hf2)
-  · norm_num only
+  · rw [if_pos rfl]
     have hstep : r ≤ 2 * ((j + 1) / 2 - 1) := by
       by_cases hr3 : 3 ≤ r
       · have h2 := two_pow_ge r hr3
@@ -399,8 +404,9 @@ theorem seqC_ne_one_of_qadic {a k q e : ℕ} (ha : 4 ≤ a) (hk : 2 ≤ k)
     obtain ⟨c, hc⟩ := hdvd_lhs
     rw [pow_add, mul_assoc] at hc
     have hcancel : (s : ℤ) * (2 * (Nat.choose (m + 2) j : ℤ) * seqU (a : ℤ) j)
-        = (q : ℤ) ^ (t + f + 1) * c :=
-      mul_left_cancel₀ (pow_ne_zero r hq0) hc
+        = (q : ℤ) ^ (t + f + 1) * c := by
+      apply mul_left_cancel₀ (pow_ne_zero r hq0)
+      linear_combination hc
     have hcop_s : IsCoprime ((q : ℤ) ^ (t + f + 1)) (s : ℤ) :=
       (isCoprime_of_prime_not_dvd hq (fun h => hndvd_s (Int.ofNat_dvd.mp h))).pow_left
     exact dvd_of_isCoprime_mul_left hcop_s ⟨c, hcancel⟩
@@ -415,7 +421,9 @@ theorem seqC_ne_one_of_qadic {a k q e : ℕ} (ha : 4 ≤ a) (hk : 2 ≤ k)
   obtain ⟨c, hc⟩ := hsum_dvd
   rw [pow_succ, mul_assoc] at hc
   have hq_prod : (q : ℤ) ∣ (w : ℤ) * (d' : ℤ) * (a : ℤ) :=
-    ⟨c, mul_left_cancel₀ (pow_ne_zero (t + f) hq0) hc⟩
+    ⟨c, by
+      apply mul_left_cancel₀ (pow_ne_zero (t + f) hq0)
+      linear_combination hc⟩
   have hq_int : Prime (q : ℤ) := Nat.prime_iff_prime_int.mp hq
   have hndvd_a : ¬ ((q : ℤ) ∣ (a : ℤ)) := by
     intro ⟨u, hu⟩
@@ -485,12 +493,14 @@ theorem exists_qadic_witness {a : ℕ} (ha : 3 ≤ a) (h3 : a ≠ 3) (h4 : a ≠
     by_contra hr
     apply hno4
     rw [hrs]
-    exact dvd_mul_of_dvd_left (by simpa using pow_dvd_pow 2 (by omega : 2 ≤ r)) _
+    exact dvd_mul_of_dvd_left
+      (dvd_trans (by norm_num : (4 : ℕ) ∣ 2 ^ 2) (pow_dvd_pow 2 (by omega : 2 ≤ r))) _
   have hs2 : s ≤ 1 := by
     by_contra hs
     apply hno9
     rw [hrs]
-    exact dvd_mul_of_dvd_right (by simpa using pow_dvd_pow 3 (by omega : 2 ≤ s)) _
+    exact dvd_mul_of_dvd_right
+      (dvd_trans (by norm_num : (9 : ℕ) ∣ 3 ^ 2) (pow_dvd_pow 3 (by omega : 2 ≤ s))) _
   have hrc : r = 0 ∨ r = 1 := by omega
   have hsc : s = 0 ∨ s = 1 := by omega
   rcases hrc with rfl | rfl <;> rcases hsc with rfl | rfl <;> (norm_num at hrs; omega)
