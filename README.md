@@ -1059,3 +1059,96 @@ must be quadratic residues (`IsSquare`). This is the local
 prime where any embedding is a non-residue kills that base.
 Zone 5 / R1.H2 remains open; this banks the algebraic engine,
 unchecked.
+
+## 18. Zone 5 Theorems T1-4 and T1-5: Dual-Number Sign Lock (UNVERIFIED, no Lean yet)
+
+**Status: UNVERIFIED theory/computation (2026-12-17). No Lean
+file yet; a roughly 80-line addition to
+`h2_real_quad_theory1.lean` is proposed. Nothing here is claimed
+LEAN-GREEN, and Zone 5 / R1.H2 remains open.**
+Credit: Gemini (Google) Neon High — theorem guidance.
+
+Claim: the last $4$ surviving bases in $[62,600]$ are dead for
+all $t\ge1$, hence all $30/30$ Zone 5 survivors — all $270$ even
+bases $62\le y\le600$ — are dead for every $t\ge1$.
+
+### 18.1 T1-4: the Dual-Number Sign Lock
+
+In $\mathbb{Z}[\sqrt{y-1}]$ write
+
+```math
+2y^t+X\sqrt{y-1}=\alpha_0\varepsilon_+^k,\qquad
+\alpha_0=u_0+v_0\sqrt{y-1},\quad N(\alpha_0)=3y+1,
+```
+```math
+\varepsilon_+=T+W\sqrt{y-1},\qquad N(\varepsilon_+)=+1,\quad T>0.
+```
+
+*Positivity lock.* Since $u_0^2-(y-1)v_0^2=3y+1>0$, both real
+embeddings $u_0\pm v_0\sqrt{y-1}$ share the sign of $u_0$.
+As $\varepsilon_+>0$ and $\bar\varepsilon_+>0$,
+$\operatorname{sgn}(U_k)=\operatorname{sgn}(u_0)$ for every
+$k\in\mathbb{Z}$; $U_k=2y^t>0$ forces $u_0>0$.
+
+*Dual-number collapse.* Modulo $y-1$ the radical squares to $0$:
+
+```math
+\mathbb{Z}[\sqrt{y-1}]/(y-1)\cong
+\bigl(\mathbb{Z}/(y-1)\mathbb{Z}\bigr)[\delta]/(\delta^2),
+\qquad \delta^2=0.
+```
+
+*Simultaneous sign system.* For every odd prime $q\mid(y-1)$,
+$T^2\equiv1\pmod q$ gives $\tau_q(\varepsilon_+)\in\{+1,-1\}$ and
+$u_0^2\equiv3y+1\equiv4\pmod q$ gives
+$u_0\equiv2\sigma_q(\alpha_0)\pmod q$,
+$\sigma_q\in\{+1,-1\}$. Every solution, any $t\ge1$, must satisfy
+the resulting simultaneous sign system (its display formula was
+truncated in the source message and is not reconstructed here).
+
+Claimed effect across the $24$ Theory-1 solvable bases in
+$[62,600]$: $9/24$ killed outright for all $t\ge1$
+($66,92,246,276,336,416,426,456,540$) and the parity of $k$
+locked on $11/24$ more.
+
+### 18.2 The four remaining survivors in $[62,600]$
+
+Combined with the auxiliary-prime circle sieve
+($U_k\bmod q\in2\langle y\rangle\subseteq\mathbb{F}_q^\times$):
+
+| $y$ | Claimed kill, all $t\ge1$ |
+|---|---|
+| $92$ ($D=7\cdot13$) | Sign lock alone: $\tau_7=-1$, $\tau_{13}=+1$; neither parity gives $+2\pmod{91}$ on either class |
+| $576$ ($D=5^2\cdot23$) | Parity collision: sign lock forces $k$ odd on both classes; Theory 1 mod $576$ and Theory 2 (CM) force $k$ even |
+| $542$ ($D=541$) | Auxiliary prime $q=7$, $\operatorname{ord}_7(\varepsilon_+)=1$, $\operatorname{lcm}=272$ — **row truncated in source; completion unknown** |
+| $596$ ($D=5\cdot7\cdot17$) | Auxiliary prime $q=61$, $\operatorname{ord}_{61}(\varepsilon_+)=6$, $\operatorname{lcm}=444$ — **row truncated in source; completion unknown** |
+
+The truncated rows must be supplied and verified before either
+kill is relied on; no completion is invented here.
+
+### 18.3 T1-5: non-principal classes on even square bases
+
+For $y=z^2$, $z\ge4$ even, $\varepsilon_+=z+\sqrt{z^2-1}$ and
+$U_k\equiv u_0z^k\pmod{z^2-1}$, while $2y^t\equiv2\pmod{z^2-1}$:
+
+```math
+k\ \text{even}\implies u_0\equiv2\pmod{z^2-1},\qquad
+k\ \text{odd}\implies u_0\equiv2z\pmod{z^2-1}.
+```
+
+Nagell's fundamental-domain bound gives a minimal positive
+representative with
+
+```math
+u_0^2\le\frac{(3z^2+1)(z+1)}{2}<(z^2-1)^2\qquad(z\ge4),
+```
+
+($122.5<225$ at $z=4$), so $0<u_0<z^2-1$ and the congruence is
+exact equality. Then $u_0=2$ gives $v_0^2=-3$, impossible, and
+$u_0=2z$ gives $v_0=\pm1$, the principal class only. Combined
+with the principal-class kills in `h2_real_quad_theory1.lean`
+(unchecked), every solution of $x^2+x+1=R_{2t}(z^2)$ with even
+$z\ge4$, $t\ge2$ would force $t\ge z^2=y$, with no
+principal-class caveat. A Richaud–Degert generalisation
+($y-1=m^2+r$, $r\mid4m$, Nagell bound $O(y^{3/4})<y-1$) is
+proposed next. Zone 5 / R1.H2 remains open.
