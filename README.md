@@ -540,7 +540,7 @@ status stated honestly in the commit message.
 | `h2_free_aligned.lean` | Theorems 2–3 (free kills + aligned/prime-power kill) | **GREEN** check 5 (`h2_free_aligned_check5.log`): 0 errors, warnings only, all 6 printed theorems standard axioms only |
 | `h2_free_kills.lean` | Theorem 2 (standalone) | check started, no verdict |
 | `h2_trackB_engine.lean` | Rule A, aligned core | unchecked assembly |
-| `h2_trackB_ruleB.lean` | Rule B, pronic stride | check running, log empty |
+| `h2_trackB_ruleB.lean` | Rule B, pronic stride | patched after 41-error assembled check (24 Rule B errors + assembly slice bug; 16 in free_kills/engine), recheck pending |
 | `h2_trackB_helpers.lean` | GCD/Bézout glue, split dispatch | unchecked |
 | `h2_trackB_closed.lean` | Theorem 4 ($a \le 60$) | assembly built, check queued |
 | `c3_mod13_sieve.lean` | $t = 3$ orbit sieve, tail bound | **Lean-green** Check 3, standard axioms |
@@ -625,10 +625,12 @@ committed on this branch. Honest check status at snapshot time:
   printed theorems standard axioms only (Checks 3–4 had 2 errors with
   `sorryAx` present; superseded by the completed Check 5 log
   `h2_free_aligned_check5.log`).
-- Not green: `h2_trackB_ruleB` Check 1 failed (1 error); later check
-  logs empty/running at snapshot. The updated
-  `h2_trackB_ruleB_check.lean` assembly is committed before its check
-  completes; nothing in it is claimed proved yet.
+- Not green: `h2_trackB_ruleB` assembled check
+  (`h2_trackB_ruleB_check7.log`) failed with 41 errors: 16 in
+  `h2_free_kills.lean`/`h2_trackB_engine.lean`, 1 assembly slice bug,
+  and 24 in `h2_trackB_ruleB.lean` itself. The Rule B patches
+  (624 lines) and rebuilt 4072-line assembly are committed before
+  the recheck completes; nothing in Rule B is claimed proved yet.
 - Empty logs (`h2_free_kills_check1.log`,
   `h2_trackB_closed_check1.log`, `h2_n6_chabauty_check1.log`) mean checks were running with no output
   yet, not passes.
