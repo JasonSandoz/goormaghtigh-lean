@@ -8,21 +8,21 @@ The Goormaghtigh equation asks for integers whose base-$a$ and base-$b$
 representations are both repunits, that is, strings consisting of a single
 repeated digit $1$. The two known nontrivial examples are
 
-$$
+```math
 31 = \frac{2^{5}-1}{2-1} = \frac{5^{3}-1}{5-1},
 \qquad
 8191 = \frac{2^{13}-1}{2-1} = \frac{90^{3}-1}{90-1}.
-$$
+```
 
 This repository contains a complete, unconditional, kernel-checked Lean 4
 proof of the odd-length case in which the shorter repunit has length $3$:
 if $a \ge 2$, $M \ge 5$ is odd, and
 
-$$
+```math
 R_M(a) = R_3(b),
 \qquad\text{where}\qquad
 R_n(x) = \sum_{i=0}^{n-1} x^i = \frac{x^n-1}{x-1},
-$$
+```
 
 then $(a,b,M) = (2,5,5)$ or $(a,b,M) = (2,90,13)$. No hypothesis is assumed:
 the proof uses neither the $abc$ conjecture, nor Baker-type bounds for
@@ -48,9 +48,9 @@ square-squeezing, respectively.
 For an integer $x \ge 2$ and a length $n \ge 1$, the repunit of length $n$
 in base $x$ is
 
-$$
+```math
 R_n(x) = 1 + x + x^2 + \cdots + x^{n-1} = \frac{x^n - 1}{x - 1}.
-$$
+```
 
 The Goormaghtigh conjecture asserts that the only integers admitting
 repunit representations of length at least $3$ in two distinct bases are
@@ -62,21 +62,21 @@ Throughout, the notation is fixed as follows: $a$ denotes the smaller
 base, carrying the longer length $M$, and $b$ denotes the larger base,
 carrying the shorter length $3$. The equation under study is therefore
 
-$$
+```math
 R_M(a) = R_3(b) = b^2 + b + 1,
-\qquad a \ge 2,\quad M \ge 5 \text{ odd}. \tag{1}
-$$
+\qquad a \ge 2,\quad M \ge 5 \text{ odd}. \qquad (\text{1})
+```
 
 ### 1.2. Main theorem
 
 **Theorem 1.1 (main theorem).** *Let $a, b, M$ be natural numbers with
 $a \ge 2$, $M \ge 5$, and $M$ odd. If $R_M(a) = R_3(b)$, then*
 
-$$
+```math
 (a, b, M) = (2, 5, 5)
 \qquad\text{or}\qquad
 (a, b, M) = (2, 90, 13).
-$$
+```
 
 In Lean, writing $M = 2m_0 + 1$, this is the theorem
 `h1_unconditional`:
@@ -98,10 +98,10 @@ axioms listed in the abstract.
 Multiplying (1) through by $a - 1$ gives $a^M = (a-1)(b^2+b+1) + 1$.
 Completing the square in $b$ yields the equivalent Diophantine equation
 
-$$
+```math
 (a-1)(2b+1)^2 + (3a+1) = 4a^{M},
-\qquad M = 2m_0 + 1. \tag{2}
-$$
+\qquad M = 2m_0 + 1. \qquad (\text{2})
+```
 
 Equation (2) exhibits the problem as a family of quadratic equations
 parametrised by $a$: for fixed $a$, the quantity $(2b+1)^2$ must take the
@@ -133,9 +133,9 @@ Section 5 describes the formalisation.
 
 Fix $a \ge 40$ and odd $M = 2m_0 + 1 \ge 15$, so $m_0 \ge 7$. From (2),
 
-$$
+```math
 (2b+1)^2 = \frac{4a^{2m_0+1} - 3a - 1}{a-1},
-$$
+```
 
 so $2b+1$ is an integer extremely close to
 $2a^{m_0}\sqrt{\frac{a}{a-1}}$. Writing $z = \frac{1}{a}$, the irrational
@@ -151,11 +151,11 @@ replaced by an elementary, kernel-checkable inequality.
 
 Set
 
-$$
+```math
 m_1 = \left\lfloor \frac{59\,m_0}{200} \right\rfloor,
 \qquad
 m_2 = m_1 + m_0.
-$$
+```
 
 The parameters $m_1$ and $m_2$ are the orders of the Padé approximant:
 $m_1$ measures the order of contact at $z = 0$ and $m_2$ the degree of
@@ -188,9 +188,9 @@ number modulo $4$.
 The analytic content of the method is a single identity: the Padé
 remainder $\Delta$ equals an integral of the form
 
-$$
+```math
 \Delta = C \int_0^{1/a} \frac{u^{m_1} (1-u)^{m_2}}{\sqrt{1-u}} \, du
-$$
+```
 
 for an explicit constant $C$ depending only on $m_1$ and $m_2$
 (`delta_eq_integral`). The identity is proved by repeated integration by
@@ -200,9 +200,9 @@ Since the integrand is positive on $(0, \frac{1}{a})$, one obtains
 $\Delta > 0$, and estimating the integrand pointwise gives a bound of
 Beta-function type,
 
-$$
+```math
 0 < \Delta \le \text{(explicit Beta bound in } a, m_1, m_2\text{)}
-$$
+```
 
 (`delta_abs_le_beta_bound`), where the Beta integrals that appear have
 natural-number parameters and are evaluated in closed form
@@ -311,9 +311,9 @@ $3 \le a \le 39$ and $M \ge 5$ odd.* In Lean this is `trackB_closed`.
 
 For $a = 2$, equation (1) becomes $2^M - 1 = b^2 + b + 1$, that is,
 
-$$
+```math
 (2b+1)^2 + 7 = 2^{M+2}.
-$$
+```
 
 This is the Ramanujan–Nagell equation $x^2 + 7 = 2^n$, whose solutions
 are classical: $n \in \{3, 4, 5, 7, 15\}$. The formalisation contains a
