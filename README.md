@@ -102,13 +102,21 @@ This closes the leaf R1.H2.R2.H1 of the reduction tree, with hypotheses
 strictly weaker than the leaf requires (no parity or lower-bound
 assumptions on $a$ are needed).
 
-### 2.2 Universal free kills: mathematical, Lean in check cycle
+### 2.2 Universal free kills: Lean-green (check 5)
 
-The following are proved mathematically and formalised in
-`h2_free_kills.lean` and `h2_free_aligned.lean`; at the time of writing
-the aligned file's check 4 stands at two tactic errors
-(`simp` no progress; an `omega` goal), and the free-kills check has not
-completed. They are therefore **not yet Lean-green**.
+The free kills below are formalised in `h2_free_aligned.lean`
+(446 lines) and are **Lean-green**: `h2_free_aligned_check5.log`
+shows 0 errors (linter/deprecation warnings only), and
+`not_odd_a`, `not_a_mod_three_eq_one`,
+`odd_t_of_a_mod_three_eq_two`, `not_a_mod_nine_eq_eight`, and
+`not_square_a_sub_one` each depend only on the standard axioms
+`propext`, `Classical.choice`, and `Quot.sound`. That is: $a$ odd is
+impossible, $a \equiv 1 \pmod 3$ is impossible, $a \equiv 2 \pmod 3$
+forces $t$ odd and $a \not\equiv 8 \pmod 9$, and $a - 1$ a perfect
+square is impossible (in particular $a = 2$). The two refinements in
+items 3--4 below ($3 \nmid t$ and the bad-prime divisor kill) are
+mathematical / in the standalone `h2_free_kills.lean`, whose check
+has not completed; they are not claimed Lean-green here.
 
 **Theorem 2** (free kills). *Let $R_{2t}(a) = b^2+b+1$ with $a \ge 2$,
 $t \ge 2$. Then:*
@@ -138,7 +146,7 @@ $a \equiv 2 \pmod 6$ with $t$ odd, $3 \nmid t$, $a \not\equiv 8 \pmod 9$, and no
 of the congruence kills alone are $a \equiv 0 \pmod 6$ together with
 $\{2, 20, 38, 56\}$.
 
-### 2.3 Aligned collapse and prime-power bases: mathematical, Lean in check cycle
+### 2.3 Aligned collapse and prime-power bases: Lean-green (check 5)
 
 Equation (2) says that the element $\gamma_u \in \mathcal{O}_a$
 attached to a solution (with $\gamma_u$'s second coordinate equal to
@@ -160,7 +168,12 @@ The mechanism is that alignment forces a square to divide a quantity
 whose exact valuation is odd, contradicting (3) together with the
 coordinate condition. This disposes of all prime-power bases
 $2, 4, 8, 16, 32, \dots$ without any appeal to Ramanujan–Nagell-type
-results.
+results. This aligned/prime-power kill is **Lean-green** in the same
+check 5: `prime_power_impossible_h2` (every prime power
+$a = p^e \ge 3$, $t \ge 2$, via `aligned_impossible_pos/neg`) depends
+only on `propext`, `Classical.choice`, and `Quot.sound`, with 0 errors
+in `h2_free_aligned_check5.log`; $a = 2$ is already killed by
+`not_square_a_sub_one` above.
 
 ---
 
@@ -445,7 +458,7 @@ status stated honestly in the commit message.
 | File | Content | Status |
 |---|---|---|
 | `h2_r2_h1.lean` | Theorem 1 ($t = 2$) | **Lean-green**, standard axioms |
-| `h2_free_aligned.lean` | Theorems 2–3 | **GREEN** check 5: 0 errors, standard axioms |
+| `h2_free_aligned.lean` | Theorems 2–3 (free kills + aligned/prime-power kill) | **GREEN** check 5 (`h2_free_aligned_check5.log`): 0 errors, warnings only, all 6 printed theorems standard axioms only |
 | `h2_free_kills.lean` | Theorem 2 (standalone) | check started, no verdict |
 | `h2_trackB_engine.lean` | Rule A, aligned core | unchecked assembly |
 | `h2_trackB_ruleB.lean` | Rule B, pronic stride | check running, log empty |
@@ -464,9 +477,10 @@ order), `gen_h2_trackB_certs.py` (certificate generator).
 
 ## 7. Summary
 
-Proved in Lean: $t = 2$. Proved mathematically, formalisation in
-progress: the universal free kills, the aligned/prime-power collapse,
-Track B closure of all bases $a \le 60$, and the fixed-exponent
+Proved in Lean: $t = 2$, the universal free kills of §2.2, and the
+aligned/prime-power collapse of §2.3 (check 5, standard axioms only).
+Proved mathematically, formalisation in progress: Track B closure of
+all bases $a \le 60$, and the fixed-exponent
 Chabauty analyses at $t = 3$ and (modulo Coleman verification) $t = 4$.
 Open: large balanced composite bases at $\ell = 0$ ($t = m \ge 5$),
 which no current method — Padé, congruence thinning, descent,
@@ -520,8 +534,10 @@ committed on this branch. Honest check status at snapshot time:
 - Green in Lean: `h2_r2_h1.lean` (t = 2) Check 4, standard axioms only.
   Earlier logs Check 1 (6 errors), Check 2 (6 errors), Check 3 (1 error)
   are included for the record.
-- Green: `h2_free_aligned` Check 5, 0 errors, standard axioms (Checks 3–4 had 2 errors with
-  `sorryAx` present; Check 5 running, log empty at snapshot.
+- Green: `h2_free_aligned` Check 5, 0 errors, warnings only, all 6
+  printed theorems standard axioms only (Checks 3–4 had 2 errors with
+  `sorryAx` present; superseded by the completed Check 5 log
+  `h2_free_aligned_check5.log`).
 - Not green: `h2_trackB_ruleB` Check 1 failed (1 error); later check
   logs empty/running at snapshot. The updated
   `h2_trackB_ruleB_check.lean` assembly is committed before its check
