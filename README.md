@@ -19,11 +19,12 @@ conjecture, to Baker-type lower bounds for linear forms in
 logarithms, or to the results of Le or Bugeaud-Shorey, was assembled
 and audited in December 2026 (Section 3). Formalization of that
 argument in Lean is in progress and is not complete: the stride
-argument for $a \in \{3, 4, 7\}$ has passed kernel checking;
-patches addressing every documented error in the first
-Bennett-Gherga-Kreso module and in the quadratic-order bridge have
-been applied and their rechecks were running at the time of
-writing; and the next two components exist as unchecked drafts
+argument for $a \in \{3, 4, 7\}$ and the first
+Bennett-Gherga-Kreso module have passed kernel checking; the
+quadratic-order bridge failed its second check with six errors,
+surgical patches addressing all six have been applied, and its
+third check was running at the time of writing; and the next two
+components exist as unchecked drafts
 with explicitly labelled unproved interfaces (Section 4).
 Cases H2 and H3 remain open, with partial reductions recorded in
 Section 5.
@@ -224,37 +225,15 @@ sources.
 | `h2mod5.lean` (126) | mod-5 exclusion for H2; subsumed by the upstream tree |
 | `jacobi257.lean` (178), `jacobi205.lean` (175) | Jacobi-symbol thinning for H2. Congruence methods of this type provably cannot close H2 (Chinese remainder and Hensel obstruction) and are not being extended |
 | `small_bases_3_4_7.lean` (376) | Section 3.2, mechanism 2: $2 \times 2$ integer matrices, the expansion $(I + qA)^m = I + mqA + q^2 B$, the general $p$-adic lifting lemma, the sequence $c_k$ and its matrix realization, and the three stride instances $a = 3, 4, 7$, excluding $c_k = \pm 1$ for $k \ge 2$. Passed checking with no errors and no `sorry`; six linter warnings concerning an unexecuted `norm_num` remain. See `small_bases2.log` |
+| `bgk1-jay.lean` (229) | Section 3.1, first module: Pell identity $a(2a^{m_0})^2 - (a-1)(2b+1)^2 = 3a + 1$, bounds $0 < \Lambda \le \dfrac{2}{a^{m_0}}$ and $Q \le 3a^{m_0}$, and the determinant lower bound for $\lvert Q_1 \rvert$ under oddness of $Q_1$ and $4 \mid t$ with $2 \le m_0$. Third check passed with no errors, no warnings, and standard axioms for `lambda_bounds`, `q1_lower_bound`, and `q1_lower_bound_of_four_dvd`. See `bgk1-jay3.log` |
 
 ### 4.2 Files under active development
 
-Two patched files and two unchecked drafts implement the next
-components of Section 3. None of the four has yet passed checking
-in full; the stride file of Section 4.1 is the first component of
-the Section 3 argument to do so.
+One patched file and two unchecked drafts implement the next
+components of Section 3. The stride file and the first
+Bennett-Gherga-Kreso module of Section 4.1 are the first
+components of the Section 3 argument to pass checking in full.
 
-- **`bgk1-jay.lean`** (229 lines) — Section 3.1, first module: the
-  Pell identity $a(2a^{m_0})^2 - (a-1)(2b+1)^2 = 3a + 1$, the
-  bounds $0 < \Lambda \le \dfrac{2}{a^{m_0}}$ and $Q \le 3a^{m_0}$, and the
-  determinant lower bound for $|Q_1|$ under the hypotheses that
-  $Q_1$ is odd and $4 \mid t$ (with $2 \le m_0$). The first check
-  failed with a single error (a redundant `simp only []` at line
-  139). After deletion of that line, the second check failed with
-  **3 errors**: `linarith` failure at line 188, "no goals" at line
-  204, and a type mismatch at line 207, all inside
-  `q1_lower_bound`. The declarations `pell_identity` and
-  `lambda_bounds` check cleanly with standard axioms; the two
-  lower-bound declarations depended on `sorryAx` through error
-  recovery in that check. Patches addressing all three errors
-  (reversal of the triangle-inequality step to the lower-bound
-  direction, removal of a trailing tactic after `field_simp`, and
-  a fully specified `mul_comm` rewrite) and three linter warnings
-  have since been applied; **the recheck was running at the time
-  of writing** and no verdict is recorded here. See
-  `bgk1-jay.log` and `bgk1-jay2.log` for the earlier checks.
-  The earlier draft `bgk1.lean` (and its copy `bgk1-orig.lean`)
-  contains two false statements — `pell_identity` missing a factor
-  of $a$, and `q1_lower_bound` false as stated — and is retained
-  only for the record. It should not be used.
 - **`quad_ideal_bridge.lean`** (569 lines) — Section 3.2, algebraic
   core: the order $\mathcal{O}_a$ as pairs of integers, norm,
   conjugation and trace; the discriminant identity; the six exact
@@ -278,9 +257,18 @@ the Section 3 argument to do so.
   $\gamma_u$, explicit trace arguments where a variable did not
   occur in a conclusion, left-identity lemmas for multiplication
   by $\pm 1$, and a substitution-based transport for the $a = 6$
-  example; **the recheck was running at the time of writing** and
-  no verdict is recorded here. See `quad_ideal_bridge.log` for
-  the first check. The superseded 324-line skeleton is
+  example. The second check failed with **6 errors** and no
+  warnings: `disc_eq`, `nonprincipal_of_cert`, and
+  `spikeJ_nonprincipal` checked with standard axioms, while four
+  unsolved $y$-component goals (lines 268, 287, 464, 469) and two
+  `omega` failures in the unit computation (lines 367-368)
+  remained. Three surgical swaps addressing all six errors have
+  since been applied: explicit `QuadElt.ext` constructions with
+  `rfl` $y$-components in the four $\gamma_1$ computations, and
+  explicit `QuadElt.ext` constructions in the two unit cases;
+  **the third check was running at the time of writing** and no
+  verdict is recorded here. See `quad_ideal_bridge.log` and
+  `quad_ideal_bridge2.log` for the first two checks. The superseded 324-line skeleton is
   `quad_ideal_bridge-skeleton.lean`.
 - **`qadic_aligned.lean`** (160 lines, unchecked draft) — Section
   3.2, mechanism 1, design skeleton: congruence ideals
@@ -310,8 +298,8 @@ the Section 3 argument to do so.
 
 ### 4.3 Remaining formalization work for H1
 
-- Verdicts on the rechecks of `bgk1-jay.lean` and
-  `quad_ideal_bridge.lean`, and repair of any residual errors.
+- Verdict on the third check of `quad_ideal_bridge.lean`, and
+  repair of any residual errors.
 - Section 3.1, remaining modules, drafted in `bgk2.lean`:
   construction of the Pade pair with $Q_1$ odd and $4 \mid t$;
   the Pfaff-identity upper bound for $Q_1$ with the binomial and
