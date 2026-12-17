@@ -917,3 +917,72 @@ standard axioms only) and wired into the tightened master reduction
    on the $\ell = 0$ wall ($\mathrm{ord}([\mathfrak{A}]) = 8t$),
    $8t \mid h(\mathcal{O}_y)$ (in particular $48 \mid h(\mathcal{O}_y)$
    for all $t \ge 6$).
+
+## 16. Theory 1: real-quadratic dual in $\mathbb{Z}[\sqrt{y-1}]$ — UNCHECKED
+
+**Credit: Gemini (Google) Neon High — theorem guidance.**
+
+New file `h2_real_quad_theory1.lean` (801 lines, self-contained, Mathlib only)
+banks Theory 1. **It has not been checked yet**: no Lean kernel check has
+been run on this file, so nothing in this section is claimed LEAN-GREEN.
+The source claims zero `sorry`, zero `nlinarith`, standard axioms only
+(the only `sorry` occurrence in the extracted file is in its doc comment);
+that claim awaits Check 1, including the five `#print axioms` lines at the
+end of the file. R1.H2 is not closed; Zone 5 remains open.
+
+### 16.1 The real-quadratic Pell form
+
+A solution of $x^2+x+1=R_{2t}(y)$ ($y\ge2$, $t\ge2$, desk letters) satisfies
+
+```math
+(2y^t)^2-(y-1)(2x+1)^2=3y+1,
+```
+
+i.e. $u^2-(y-1)v^2=3y+1$ with $u=2y^t$, $v=2x+1$ in
+$\mathbb{Z}[\sqrt{y-1}]$ (`pell_real_quad_eq`).
+
+### 16.2 Theorem T1-1: the family $y=m^2+1$ is impossible
+
+For every $m\ge1$ and $t\ge2$, $x^2+x+1\ne R_{2t}(m^2+1)$
+(`h2_square_plus_one_impossible`). Here $y-1=m^2$, so the Pell form
+factors over $\mathbb{Z}$:
+$(u-mv)(u+mv)=3y+1$ with $u=2y^t$, $v=2x+1$. But $u>3y+1$ for $t\ge2$,
+while $u-mv\ge1$ forces $u+mv\le(u-mv)(u+mv)=3y+1<u$, a contradiction.
+This kills the entire infinite family $y=m^2+1$ unconditionally
+(pending check).
+
+### 16.3 Theorem T1-2: circle-group period engine
+
+`realQuad_circle_period_kill` is a general modular engine in
+$\mathbb{Z}[\sqrt D]$: multiplication, norm, and powers are modelled as
+pairs $(u,v)$ (`rqMul`, `rqNorm`, `rqPow`) and reduced mod $M$
+(`rqMulMod`, `rqPowMod`, `rqCast`). If $\varepsilon^P\equiv(1,0)\pmod M$
+and no $r<P$ gives $M\mid U_r$ with $V_r$ odd, then no $k$ does either —
+period reduction in $(\mathrm{ZMod}\ M)^2$. This is the tool intended to
+discharge finite bases (e.g. mod-$y$ / mod-$2y^2$ kills in $[62,600]$) by
+`decide`, once checked. The modulus hypothesis is $1\le M$ (the $M=0$
+case, where $2\mid0$, is excluded explicitly); parity of $V_r$ is read off
+via `ZMod.natCast_zmod_val` and `ZMod.intCast_eq_intCast_iff_dvd_sub`
+when $2\mid M$.
+
+### 16.4 Theorem T1-3: even square bases $y=z^2$
+
+For even $z\ge2$ on the principal class in $\mathbb{Z}[\sqrt{z^2-1}]$:
+
+- `h2_square_base_odd_impossible`: odd Pell indices are always odd, hence
+  never equal $2z^{2t}$.
+- `h2_square_base_principal_pos_kill`: $U_{2r-2}(z)=2z^{2t}$ forces
+  $z^2\mid r$ and $z^2\le t$, killing all $2\le t<y$ on this branch.
+- `h2_square_base_principal_neg_kill`: $U_{-2r-2}(z)=2z^{2t}$ forces
+  $z^2\mid r$ and $z^2+2\le t$, killing all $2\le t\le y+1$ on this branch.
+
+The divisibility $z^2\mid r$ comes from a universal binomial-recurrence
+valuation theorem; the bound on $t$ is Archimedean growth of the Pell
+sequence. Together with T1-1 this attacks Zone 5 from the base side:
+square and square-plus-one bases are excluded or pushed to $t\ge y$.
+
+### 16.5 Status
+
+UNCHECKED — queued for Check 1 (`lake env lean h2_real_quad_theory1.lean`,
+then grep the log for `error`/`sorryAx`/axioms independently). Next
+planned theory: Theory 2, Eisenstein UFD in $\mathbb{Z}[\omega]$.
