@@ -149,7 +149,7 @@ theorem v2Fact_lt : ∀ n : ℕ, 1 ≤ n → v2Fact n < n := by
 /-- Exact denominator clearing factor `C(m2, 2) = 2^(m2 + v2(m2!))`. -/
 def Cm2 (m2 : ℕ) : ℕ := 2 ^ (m2 + v2Fact m2)
 
-theorem Cm2_pos (m2 : ℕ) : 0 < Cm2 m2 := Nat.pos_pow_of_pos _ (by omega)
+theorem Cm2_pos (m2 : ℕ) : 0 < Cm2 m2 := pow_pos (by omega : 0 < 2) _
 
 /-- Uniform tail bound: `2 * C(m2, 2) ≤ 4 ^ m2` for all `m2 ≥ 1`. -/
 theorem Cm2_le_half_four_pow {m2 : ℕ} (hm2 : 1 ≤ m2) : 2 * Cm2 m2 ≤ 4 ^ m2 := by
@@ -282,7 +282,9 @@ theorem oddFact_dvd_oddProd (n j : ℕ) : (oddFact j : ℤ) ∣ oddProd n j := b
   have hcop : IsCoprime (oddFact j : ℤ) ((2 : ℤ) ^ j) := by
     obtain ⟨k, hk⟩ := odd_oddFact j
     have hcop2 : IsCoprime (oddFact j : ℤ) (2 : ℤ) :=
-      ⟨1, -(k : ℤ), by have hkZ : (oddFact j : ℤ) = 2 * (k : ℤ) + 1 := by exact_mod_cast hk; linarith⟩
+      ⟨1, -(k : ℤ), by
+        have hkZ : (oddFact j : ℤ) = 2 * (k : ℤ) + 1 := by exact_mod_cast hk
+        linarith⟩
     exact hcop2.pow_right
   obtain ⟨u, v, huv⟩ := hcop
   obtain ⟨q, hq⟩ := hdvd
@@ -301,7 +303,8 @@ theorem odd_Ucoeff (n j : ℕ) : Odd (Ucoeff n j) := by
   rw [Int.not_odd_iff_even] at hnot
   obtain ⟨u, hu⟩ := hnot
   obtain ⟨v, hv⟩ := h
-  have : (oddFact j : ℤ) * (u + u) = 2 * v + 1 := by rw [← hu, hv]
+  have hthis : (oddFact j : ℤ) * (u + u) = 2 * v + 1 := by rw [← hu, hv]
+  obtain ⟨w, hw⟩ : Even ((oddFact j : ℤ) * (u + u)) := ⟨(oddFact j : ℤ) * u, by ring⟩
   omega
 
 theorem pos_Ucoeff {m2 j : ℕ} (hj : j ≤ m2) : 0 < Ucoeff (m2 + 1) j := by
@@ -423,8 +426,6 @@ private theorem oddProd_le_two_pow_fact_choose (m2 : ℕ) :
       mul_le_mul h1 hfac_le (by push_cast; omega)
         (mul_nonneg (mul_nonneg (pow_nonneg (by omega) _) (Nat.cast_nonneg _)) (Nat.cast_nonneg _))
     have hch : Nat.choose (m2 + 1) (j + 1) * (j + 1) = Nat.choose (m2 + 1) j * (m2 + 1 - j) := by
-      have h := Nat.succ_mul_choose_eq (m2 + 1) j
-      -- (m2 + 1) * C(m2, j)? Use factorial identity directly:
       have ha := Nat.choose_mul_factorial_mul_factorial (show j + 1 ≤ m2 + 1 by omega)
       have hb := Nat.choose_mul_factorial_mul_factorial (show j ≤ m2 + 1 by omega)
       have hsub : m2 + 1 - j = (m2 + 1 - (j + 1)) + 1 := by omega
@@ -440,7 +441,7 @@ private theorem oddProd_le_two_pow_fact_choose (m2 : ℕ) :
             rw [hsub, Nat.factorial_succ]
         _ = Nat.choose (m2 + 1) j * (m2 + 1 - j) * (j.factorial * (m2 + 1 - (j + 1)).factorial) := by
             ring
-    have hchZ : (Nat.choose (m2 + 1) (j + 1) : ℤ) * ((j + 1 : ℕ) : ℤ)
+    have hchZ : (Nat.choose (m2 + 1) (j + 1) : ℤ) * ((j : ℤ) + 1)
         = (Nat.choose (m2 + 1) j : ℤ) * ((m2 + 1 - j : ℕ) : ℤ) := by exact_mod_cast hch
     have hrhs : ((2 : ℤ) ^ j * (j.factorial : ℤ) * (Nat.choose (m2 + 1) j : ℤ))
           * (2 * ((m2 + 1 - j : ℕ) : ℤ))
@@ -555,7 +556,7 @@ theorem rising_zero (α : ℝ) : rising α 0 = 1 := rfl
 theorem rising_succ_left (α : ℝ) : ∀ n : ℕ, rising α (n + 1) = α * rising (α + 1) n
   | 0 => by simp [rising]
   | n + 1 => by
-    rw [rising, rising, rising_succ_left α n]
+    rw [rising, rising_succ_left α n, rising]
     push_cast; ring
 
 theorem rising_pos {α : ℝ} (hα : 0 < α) : ∀ n : ℕ, 0 < rising α n
@@ -563,7 +564,7 @@ theorem rising_pos {α : ℝ} (hα : 0 < α) : ∀ n : ℕ, 0 < rising α n
   | n + 1 => mul_pos (rising_pos hα n) (by positivity)
 
 /-- Half-integer `M + 1/2`, never an integer so `rising (halfInt M) n ≠ 0` always. -/
-def halfInt (M : ℤ) : ℝ := ((2 * M + 1 : ℤ) : ℝ) / 2
+noncomputable def halfInt (M : ℤ) : ℝ := ((2 * M + 1 : ℤ) : ℝ) / 2
 
 theorem halfInt_add_one (M : ℤ) : halfInt M + 1 = halfInt (M + 1) := by
   unfold halfInt; push_cast; ring
@@ -572,7 +573,7 @@ theorem halfInt_add_nat_ne_zero (M : ℤ) (k : ℕ) : halfInt M + (k : ℝ) ≠ 
   unfold halfInt
   intro h
   have h2 : ((2 * M + 1 + 2 * (k : ℤ) : ℤ) : ℝ) = 0 := by
-    push_cast; linarith
+    push_cast at h ⊢; linarith
   have hZ : 2 * M + 1 + 2 * (k : ℤ) = 0 := by exact_mod_cast h2
   omega
 
@@ -595,8 +596,9 @@ theorem rising_halfInt_split (m1 : ℕ) :
       rw [halfInt_add_one]; congr 1; push_cast; omega
     have hneg : halfInt (-((m1 + 1 : ℕ) : ℤ)) = -((1 / 2 : ℝ) + (m1 : ℝ)) := by
       unfold halfInt; push_cast; ring
-    rw [hstep, ih r, hneg, rising, pow_succ]
-    ring
+    rw [hstep, ih r, hneg, pow_succ]
+    simp only [rising]
+    push_cast; ring
 
 theorem rising_half_mul_oddProd (m2 : ℕ) :
     ∀ j : ℕ, j ≤ m2 →
@@ -609,7 +611,9 @@ theorem rising_half_mul_oddProd (m2 : ℕ) :
     intro hj
     have h1 := ih (by omega)
     have hsub : m2 - j + 1 = (m2 - (j + 1) + 1) + 1 := by omega
-    rw [hsub, rising] at h1
+    have hris : rising (1 / 2 : ℝ) (m2 - (j + 1) + 1 + 1)
+        = rising (1 / 2) (m2 - (j + 1) + 1) * (1 / 2 + ((m2 - (j + 1) + 1 : ℕ) : ℝ)) := rfl
+    rw [hsub, hris] at h1
     have hfac : ((1 / 2 : ℝ) + ((m2 - (j + 1) + 1 : ℕ) : ℝ))
         = (2 * ((m2 + 1 : ℕ) : ℝ) - 1 - 2 * (j : ℝ)) / 2 := by
       push_cast [Nat.cast_sub (by omega : j + 1 ≤ m2)]
@@ -619,13 +623,13 @@ theorem rising_half_mul_oddProd (m2 : ℕ) :
     push_cast; ring
 
 /-- `t = 0` boundary sum of `I(p, q, α, z)`. -/
-def ibpA (p q : ℕ) (α z : ℝ) : ℝ :=
+noncomputable def ibpA (p q : ℕ) (α z : ℝ) : ℝ :=
   ∑ j ∈ Finset.range (p + 1),
     (-1 : ℝ) ^ j * (Nat.choose p j : ℝ) * ((q + j).factorial : ℝ)
     / (z ^ (q + j + 1) * rising (α + 1) (q + j + 1))
 
 /-- `t = 1` boundary sum of `I(p, q, α, z)`. -/
-def ibpB (p q : ℕ) (α z : ℝ) : ℝ :=
+noncomputable def ibpB (p q : ℕ) (α z : ℝ) : ℝ :=
   ∑ k ∈ Finset.range (q + 1),
     (Nat.choose q k : ℝ) * ((p + k).factorial : ℝ) * (1 - z) ^ (α + (p + k + 1 : ℝ))
     / (z ^ (p + k + 1) * rising (α + 1) (p + k + 1))
@@ -634,10 +638,12 @@ private theorem hasDerivAt_one_sub_mul_rpow {z t α : ℝ} (hu : 0 < 1 - z * t) 
     HasDerivAt (fun x : ℝ => (1 - z * x) ^ (α + 1))
       ((α + 1) * (1 - z * t) ^ α * (-z)) t := by
   have h1 : HasDerivAt (fun x : ℝ => 1 - z * x) (-z) t := by
-    have := (hasDerivAt_id t).const_mul z
-    simpa using (hasDerivAt_const t (1 : ℝ)).sub this
+    have h := ((hasDerivAt_id t).const_mul z).const_sub (1 : ℝ)
+    simpa using h
   have h2 := (Real.hasDerivAt_rpow_const (p := α + 1) (Or.inl hu.ne')).comp t h1
-  simpa only [add_sub_cancel_right] using h2
+  have h2' : HasDerivAt (fun x : ℝ => (1 - z * x) ^ (α + 1))
+      ((α + 1) * (1 - z * t) ^ (α + 1 - 1) * (-z)) t := h2
+  rwa [add_sub_cancel_right] at h2'
 
 private theorem continuousOn_integrand {z α : ℝ} (hz0 : 0 < z) (hz1 : z < 1) (p q : ℕ) :
     ContinuousOn (fun t : ℝ => t ^ q * (1 - t) ^ p * (1 - z * t) ^ α) (Set.uIcc 0 1) := by
@@ -655,12 +661,14 @@ private theorem continuousOn_integrand {z α : ℝ} (hz0 : 0 < z) (hz1 : z < 1) 
 
 private theorem choose_succ_mul_fact (n k : ℕ) :
     (k + 1) * Nat.choose (n + 1) (k + 1) = (n + 1) * Nat.choose n k := by
-  rw [mul_comm, Nat.choose_succ_right_eq, mul_comm]
+  rw [mul_comm]
+  exact (Nat.add_one_mul_choose_eq n k).symm
 
 private theorem ibpA_zero_succ (q : ℕ) {α z : ℝ} (hz : z ≠ 0) (hα : α + 1 ≠ 0) :
     ibpA 0 (q + 1) α z = ((q + 1 : ℝ) / (z * (α + 1))) * ibpA 0 q (α + 1) z := by
   unfold ibpA
-  simp only [Finset.sum_range_one, pow_zero, Nat.choose_self, Nat.cast_one, one_mul, Nat.add_zero]
+  simp only [Nat.zero_add, Finset.sum_range_one, pow_zero, Nat.choose_self, Nat.cast_one, one_mul,
+    Nat.add_zero]
   rw [Nat.factorial_succ, pow_succ, rising_succ_left (α + 1) (q + 1)]
   push_cast; field_simp
 
@@ -673,7 +681,7 @@ private theorem ibpB_zero_succ (q : ℕ) {α z : ℝ} (hz : z ≠ 0) (hα : α +
   rw [add_comm]
   congr 1
   · simp only [Nat.choose_zero_right, Nat.cast_one, Nat.zero_add, Nat.factorial_zero, one_mul,
-      pow_one, rising, Nat.cast_zero, add_zero]
+      pow_one, rising, Nat.cast_zero, add_zero, zero_add]
   · apply Finset.sum_congr rfl
     intro k _
     have hch : ((k + 1 : ℕ) : ℝ) * (Nat.choose (q + 1) (k + 1) : ℝ)
@@ -681,15 +689,16 @@ private theorem ibpB_zero_succ (q : ℕ) {α z : ℝ} (hz : z ≠ 0) (hα : α +
       exact_mod_cast choose_succ_mul_fact q k
     have hfac : ((0 + (k + 1)).factorial : ℝ) = ((k + 1 : ℕ) : ℝ) * ((0 + k).factorial : ℝ) := by
       simp only [Nat.zero_add, Nat.factorial_succ]; push_cast; ring
-    have hexp : α + ((0 + (k + 1) + 1 : ℕ) : ℝ) = (α + 1) + ((0 + k + 1 : ℕ) : ℝ) := by
+    have hexp : α + (((0 : ℕ) : ℝ) + ((k + 1 : ℕ) : ℝ) + 1)
+        = (α + 1) + (((0 : ℕ) : ℝ) + (k : ℝ) + 1) := by
       push_cast; ring
     rw [hfac, hexp, show 0 + (k + 1) + 1 = (0 + k + 1) + 1 by omega,
         pow_succ, rising_succ_left (α + 1) (0 + k + 1)]
     have hnum : (Nat.choose (q + 1) (k + 1) : ℝ) * (((k + 1 : ℕ) : ℝ) * ((0 + k).factorial : ℝ))
         = ((q + 1 : ℕ) : ℝ) * (Nat.choose q k : ℝ) * ((0 + k).factorial : ℝ) := by
       linear_combination ((0 + k).factorial : ℝ) * hch
-    rw [← mul_assoc ((Nat.choose (q + 1) (k + 1) : ℝ)), hnum]
-    push_cast; ring
+    rw [hnum]
+    push_cast; field_simp
 
 private theorem ibpA_succ_zero (p : ℕ) {α z : ℝ} (hz : z ≠ 0) (hα : α + 1 ≠ 0) :
     ibpA (p + 1) 0 α z
@@ -721,13 +730,15 @@ private theorem ibpA_succ_zero (p : ℕ) {α z : ℝ} (hz : z ≠ 0) (hα : α +
           / (z ^ (0 + j + 1) * z * ((α + 1) * rising (α + 1 + 1) (0 + j + 1))) := by rw [hnum]
       _ = -(((p + 1 : ℝ) / (z * (α + 1)))
           * ((-1 : ℝ) ^ j * (Nat.choose p j : ℝ) * ((0 + j).factorial : ℝ)
-            / (z ^ (0 + j + 1) * rising (α + 1 + 1) (0 + j + 1)))) := by push_cast; ring
+            / (z ^ (0 + j + 1) * rising (α + 1 + 1) (0 + j + 1)))) := by push_cast; field_simp
 
 private theorem ibpB_succ_zero (p : ℕ) {α z : ℝ} (hz : z ≠ 0) (hα : α + 1 ≠ 0) :
     ibpB (p + 1) 0 α z = ((p + 1 : ℝ) / (z * (α + 1))) * ibpB p 0 (α + 1) z := by
   unfold ibpB
-  simp only [Finset.sum_range_one, Nat.choose_self, Nat.cast_one, one_mul, Nat.add_zero]
-  have hexp : α + ((p + 1 + 1 : ℕ) : ℝ) = (α + 1) + ((p + 1 : ℕ) : ℝ) := by push_cast; ring
+  simp only [Nat.zero_add, Finset.sum_range_one, Nat.choose_self, Nat.cast_one, one_mul, Nat.add_zero]
+  have hexp : α + (((p + 1 : ℕ) : ℝ) + ((0 : ℕ) : ℝ) + 1)
+      = (α + 1) + ((p : ℝ) + ((0 : ℕ) : ℝ) + 1) := by
+    push_cast; ring
   rw [Nat.factorial_succ, hexp, pow_succ z _, rising_succ_left (α + 1) (p + 1)]
   push_cast; field_simp
 
@@ -735,10 +746,6 @@ private theorem ibpA_succ_succ (p q : ℕ) {α z : ℝ} (hz : z ≠ 0) (hα : α
     ibpA (p + 1) (q + 1) α z
       = ((q + 1 : ℝ) / (z * (α + 1))) * ibpA (p + 1) q (α + 1) z
         - ((p + 1 : ℝ) / (z * (α + 1))) * ibpA p (q + 1) (α + 1) z := by
-  unfold ibpA
-  rw [Finset.sum_range_succ' (fun j => _), Finset.sum_range_succ' (fun j => _),
-      Finset.mul_sum, Finset.mul_sum]
-  rw [mul_add]
   have h0 : (-1 : ℝ) ^ 0 * (Nat.choose (p + 1) 0 : ℝ) * ((q + 1 + 0).factorial : ℝ)
       / (z ^ (q + 1 + 0 + 1) * rising (α + 1) (q + 1 + 0 + 1))
       = ((q + 1 : ℝ) / (z * (α + 1))) *
@@ -787,16 +794,39 @@ private theorem ibpA_succ_succ (p q : ℕ) {α z : ℝ} (hz : z ≠ 0) (hα : α
             / (z ^ (q + (j + 1) + 1) * rising (α + 1 + 1) (q + (j + 1) + 1)))
           - ((p : ℝ) + 1) / (z * (α + 1)) *
             ((-1 : ℝ) ^ j * (Nat.choose p j : ℝ) * ((q + (j + 1)).factorial : ℝ)
-            / (z ^ (q + (j + 1) + 1) * rising (α + 1 + 1) (q + (j + 1) + 1))) := by ring
-  linarith
+            / (z ^ (q + (j + 1) + 1) * rising (α + 1 + 1) (q + (j + 1) + 1))) := by
+            field_simp; ring
+  have hL : ibpA (p + 1) (q + 1) α z
+      = (-1 : ℝ) ^ 0 * (Nat.choose (p + 1) 0 : ℝ) * ((q + 1 + 0).factorial : ℝ)
+          / (z ^ (q + 1 + 0 + 1) * rising (α + 1) (q + 1 + 0 + 1))
+        + ∑ j ∈ Finset.range (p + 1),
+            (-1 : ℝ) ^ (j + 1) * (Nat.choose (p + 1) (j + 1) : ℝ)
+              * ((q + 1 + (j + 1)).factorial : ℝ)
+            / (z ^ (q + 1 + (j + 1) + 1) * rising (α + 1) (q + 1 + (j + 1) + 1)) := by
+    unfold ibpA
+    rw [Finset.sum_range_succ' _ (p + 1)]
+    ring
+  have hRq : ibpA (p + 1) q (α + 1) z
+      = (-1 : ℝ) ^ 0 * (Nat.choose (p + 1) 0 : ℝ) * ((q + 0).factorial : ℝ)
+          / (z ^ (q + 0 + 1) * rising (α + 1 + 1) (q + 0 + 1))
+        + ∑ j ∈ Finset.range (p + 1),
+            (-1 : ℝ) ^ (j + 1) * (Nat.choose (p + 1) (j + 1) : ℝ)
+              * ((q + (j + 1)).factorial : ℝ)
+            / (z ^ (q + (j + 1) + 1) * rising (α + 1 + 1) (q + (j + 1) + 1)) := by
+    unfold ibpA
+    rw [Finset.sum_range_succ' _ (p + 1)]
+    ring
+  have hRp : ibpA p (q + 1) (α + 1) z
+      = ∑ j ∈ Finset.range (p + 1),
+          (-1 : ℝ) ^ j * (Nat.choose p j : ℝ) * ((q + 1 + j).factorial : ℝ)
+          / (z ^ (q + 1 + j + 1) * rising (α + 1 + 1) (q + 1 + j + 1)) := rfl
+  rw [hL, hRq, hRp, mul_add (((q : ℝ) + 1) / (z * (α + 1))), Finset.mul_sum, Finset.mul_sum]
+  linear_combination h0 + hrest
 
 private theorem ibpB_succ_succ (p q : ℕ) {α z : ℝ} (hz : z ≠ 0) (hα : α + 1 ≠ 0) :
     ibpB (p + 1) (q + 1) α z
       = ((q + 1 : ℝ) / (z * (α + 1))) * ibpB (p + 1) q (α + 1) z
         + ((p + 1 : ℝ) / (z * (α + 1))) * ibpB p (q + 1) (α + 1) z := by
-  unfold ibpB
-  rw [Finset.sum_range_succ' (fun k => _), Finset.sum_range_succ' (fun k => _),
-      Finset.mul_sum, Finset.mul_sum, mul_add]
   have h0 : (Nat.choose (q + 1) 0 : ℝ) * ((p + 1 + 0).factorial : ℝ)
         * (1 - z) ^ (α + ((p + 1 + 0 + 1 : ℕ) : ℝ))
       / (z ^ (p + 1 + 0 + 1) * rising (α + 1) (p + 1 + 0 + 1))
@@ -851,8 +881,37 @@ private theorem ibpB_succ_succ (p q : ℕ) {α z : ℝ} (hz : z ≠ 0) (hα : α
             / (z ^ (p + (k + 1) + 1) * rising (α + 1 + 1) (p + (k + 1) + 1)))
           + ((p : ℝ) + 1) / (z * (α + 1)) *
             ((Nat.choose (q + 1) (k + 1) : ℝ) * ((p + (k + 1)).factorial : ℝ) * E
-            / (z ^ (p + (k + 1) + 1) * rising (α + 1 + 1) (p + (k + 1) + 1))) := by ring
-  linarith
+            / (z ^ (p + (k + 1) + 1) * rising (α + 1 + 1) (p + (k + 1) + 1))) := by field_simp
+  have hL : ibpB (p + 1) (q + 1) α z
+      = (Nat.choose (q + 1) 0 : ℝ) * ((p + 1 + 0).factorial : ℝ)
+          * (1 - z) ^ (α + (((p + 1 : ℕ) : ℝ) + ((0 : ℕ) : ℝ) + 1))
+          / (z ^ (p + 1 + 0 + 1) * rising (α + 1) (p + 1 + 0 + 1))
+        + ∑ k ∈ Finset.range (q + 1),
+            (Nat.choose (q + 1) (k + 1) : ℝ) * ((p + 1 + (k + 1)).factorial : ℝ)
+              * (1 - z) ^ (α + (((p + 1 : ℕ) : ℝ) + ((k + 1 : ℕ) : ℝ) + 1))
+            / (z ^ (p + 1 + (k + 1) + 1) * rising (α + 1) (p + 1 + (k + 1) + 1)) := by
+    unfold ibpB
+    rw [Finset.sum_range_succ' _ (q + 1)]
+    push_cast; ring
+  have hRq : ibpB (p + 1) q (α + 1) z
+      = ∑ k ∈ Finset.range (q + 1),
+          (Nat.choose q k : ℝ) * ((p + 1 + k).factorial : ℝ)
+            * (1 - z) ^ (α + 1 + (((p + 1 : ℕ) : ℝ) + (k : ℝ) + 1))
+          / (z ^ (p + 1 + k + 1) * rising (α + 1 + 1) (p + 1 + k + 1)) := rfl
+  have hRp : ibpB p (q + 1) (α + 1) z
+      = (Nat.choose (q + 1) 0 : ℝ) * ((p + 0).factorial : ℝ)
+          * (1 - z) ^ (α + 1 + ((p : ℝ) + ((0 : ℕ) : ℝ) + 1))
+          / (z ^ (p + 0 + 1) * rising (α + 1 + 1) (p + 0 + 1))
+        + ∑ k ∈ Finset.range (q + 1),
+            (Nat.choose (q + 1) (k + 1) : ℝ) * ((p + (k + 1)).factorial : ℝ)
+              * (1 - z) ^ (α + 1 + ((p : ℝ) + ((k + 1 : ℕ) : ℝ) + 1))
+            / (z ^ (p + (k + 1) + 1) * rising (α + 1 + 1) (p + (k + 1) + 1)) := by
+    unfold ibpB
+    rw [Finset.sum_range_succ' _ (q + 1)]
+    push_cast; ring
+  rw [hL, hRq, hRp, mul_add (((p : ℝ) + 1) / (z * (α + 1))), Finset.mul_sum, Finset.mul_sum]
+  simp only [Nat.cast_add, Nat.cast_one, Nat.cast_zero] at h0 hrest ⊢
+  linear_combination h0 + hrest
 
 /-- Master IBP Closed-Form Theorem for all `p, q : ℕ`, half-integer `α = halfInt M`, `0 < z < 1`. -/
 theorem integral_ibp_closed {z : ℝ} (hz0 : 0 < z) (hz1 : z < 1) :
@@ -897,9 +956,13 @@ theorem integral_ibp_closed {z : ℝ} (hz0 : 0 < z) (hz1 : z < 1) :
       have hne : z * (halfInt M + 1) ≠ 0 := mul_ne_zero hz0.ne' hα
       apply eq_div_of_mul_eq hne
       linarith
-    simp only [pow_zero, one_mul, ibpA, ibpB, Finset.sum_range_one, Nat.choose_self,
-      Nat.cast_one, Nat.add_zero, Nat.factorial_zero, pow_one, rising, Nat.cast_zero, add_zero]
-    rw [hI]; ring
+    have hA0 : ibpA 0 0 (halfInt M) z = 1 / (z * (halfInt M + 1)) := by
+      simp [ibpA, rising]
+    have hB0 : ibpB 0 0 (halfInt M) z
+        = (1 - z) ^ (halfInt M + 1) / (z * (halfInt M + 1)) := by
+      simp [ibpB, rising]
+    simp only [pow_zero, one_mul]
+    rw [hI, hA0, hB0]; field_simp
   | succ n ih =>
     intro p q hpq M
     have hα : halfInt M + 1 ≠ 0 := by
@@ -930,7 +993,9 @@ theorem integral_ibp_closed {z : ℝ} (hz0 : 0 < z) (hz1 : z < 1) :
               have h := continuousOn_integrand hz0 hz1 0 q' (α := halfInt M + 1)
               have h' : ContinuousOn (fun t : ℝ => t ^ q' * (1 - z * t) ^ (halfInt M + 1)) (Set.uIcc 0 1) := by
                 simpa only [pow_zero, mul_one] using h
-              simpa only [mul_assoc] using continuousOn_const.mul h'
+              refine ContinuousOn.congr ((continuousOn_const (c := ((q' : ℝ) + 1))).mul h') ?_
+              intro t _
+              simp only [Pi.mul_apply]; ring
             have hc2 : ContinuousOn (fun t : ℝ => t ^ (q' + 1) * ((halfInt M + 1) * (1 - z * t) ^ halfInt M * (-z)))
                 (Set.uIcc 0 1) := by
               have h := continuousOn_integrand hz0 hz1 0 (q' + 1) (α := halfInt M)
@@ -946,7 +1011,8 @@ theorem integral_ibp_closed {z : ℝ} (hz0 : 0 < z) (hz1 : z < 1) :
           have h := continuousOn_integrand hz0 hz1 0 q' (α := halfInt M + 1)
           have h' : ContinuousOn (fun t : ℝ => t ^ q' * (1 - z * t) ^ (halfInt M + 1)) (Set.uIcc 0 1) := by
             simpa only [pow_zero, mul_one] using h
-          exact (by simpa only [mul_assoc] using continuousOn_const.mul h').intervalIntegrable
+          exact (ContinuousOn.congr ((continuousOn_const (c := ((q' : ℝ) + 1))).mul h')
+            (fun t _ => by simp only [Pi.mul_apply]; ring)).intervalIntegrable
         have hint2 : IntervalIntegrable (fun t : ℝ => t ^ (q' + 1) * ((halfInt M + 1) * (1 - z * t) ^ halfInt M * (-z)))
             MeasureTheory.volume 0 1 := by
           have h := continuousOn_integrand hz0 hz1 0 (q' + 1) (α := halfInt M)
@@ -972,6 +1038,7 @@ theorem integral_ibp_closed {z : ℝ} (hz0 : 0 < z) (hz1 : z < 1) :
               + ((q' + 1 : ℝ) / (z * (halfInt M + 1)))
                 * ∫ t in (0 : ℝ)..1, t ^ q' * (1 - t) ^ 0 * (1 - z * t) ^ halfInt (M + 1) := by
           apply mul_left_cancel₀ hne
+          simp only [pow_zero, mul_one] at hftc ⊢
           field_simp; linarith
         rw [hstep, ih 0 q' (by omega) (M + 1), ← halfInt_add_one M,
             ibpA_zero_succ q' hz0.ne' hα, ibpB_zero_succ q' hz0.ne' hα]
@@ -992,9 +1059,9 @@ theorem integral_ibp_closed {z : ℝ} (hz0 : 0 < z) (hz1 : z < 1) :
             have hd1 : HasDerivAt (fun x : ℝ => (1 - x) ^ (p' + 1))
                 (-(p' + 1 : ℝ) * (1 - t) ^ p') t := by
               have hsub : HasDerivAt (fun x : ℝ => 1 - x) (-1) t := by
-                simpa using (hasDerivAt_const t (1 : ℝ)).sub (hasDerivAt_id t)
+                simpa using (hasDerivAt_id t).const_sub (1 : ℝ)
               have hc := (hasDerivAt_pow (p' + 1) (1 - t)).comp t hsub
-              convert hc using 1; push_cast; ring
+              exact hc.congr_deriv (by push_cast; ring)
             exact hd1.mul (hasDerivAt_one_sub_mul_rpow hu))
           (by
             have hc1 : ContinuousOn (fun t : ℝ => (-(p' + 1 : ℝ) * (1 - t) ^ p') * (1 - z * t) ^ (halfInt M + 1))
@@ -1002,7 +1069,9 @@ theorem integral_ibp_closed {z : ℝ} (hz0 : 0 < z) (hz1 : z < 1) :
               have h := continuousOn_integrand hz0 hz1 p' 0 (α := halfInt M + 1)
               have h' : ContinuousOn (fun t : ℝ => (1 - t) ^ p' * (1 - z * t) ^ (halfInt M + 1)) (Set.uIcc 0 1) := by
                 simpa only [pow_zero, one_mul] using h
-              simpa only [mul_assoc] using continuousOn_const.mul h'
+              refine ContinuousOn.congr ((continuousOn_const (c := (-((p' : ℝ) + 1)))).mul h') ?_
+              intro t _
+              simp only [Pi.mul_apply]; ring
             have hc2 : ContinuousOn (fun t : ℝ => (1 - t) ^ (p' + 1) * ((halfInt M + 1) * (1 - z * t) ^ halfInt M * (-z)))
                 (Set.uIcc 0 1) := by
               have h := continuousOn_integrand hz0 hz1 (p' + 1) 0 (α := halfInt M)
@@ -1018,7 +1087,8 @@ theorem integral_ibp_closed {z : ℝ} (hz0 : 0 < z) (hz1 : z < 1) :
           have h := continuousOn_integrand hz0 hz1 p' 0 (α := halfInt M + 1)
           have h' : ContinuousOn (fun t : ℝ => (1 - t) ^ p' * (1 - z * t) ^ (halfInt M + 1)) (Set.uIcc 0 1) := by
             simpa only [pow_zero, one_mul] using h
-          exact (by simpa only [mul_assoc] using continuousOn_const.mul h').intervalIntegrable
+          exact (ContinuousOn.congr ((continuousOn_const (c := (-((p' : ℝ) + 1)))).mul h')
+            (fun t _ => by simp only [Pi.mul_apply]; ring)).intervalIntegrable
         have hint2 : IntervalIntegrable (fun t : ℝ => (1 - t) ^ (p' + 1) * ((halfInt M + 1) * (1 - z * t) ^ halfInt M * (-z)))
             MeasureTheory.volume 0 1 := by
           have h := continuousOn_integrand hz0 hz1 (p' + 1) 0 (α := halfInt M)
@@ -1045,6 +1115,7 @@ theorem integral_ibp_closed {z : ℝ} (hz0 : 0 < z) (hz1 : z < 1) :
               - ((p' + 1 : ℝ) / (z * (halfInt M + 1)))
                 * ∫ t in (0 : ℝ)..1, t ^ 0 * (1 - t) ^ p' * (1 - z * t) ^ halfInt (M + 1) := by
           apply mul_left_cancel₀ hne
+          simp only [pow_zero, one_mul] at hftc ⊢
           field_simp; linarith
         rw [hstep, ih p' 0 (by omega) (M + 1), ← halfInt_add_one M,
             ibpA_succ_zero p' hz0.ne' hα, ibpB_succ_zero p' hz0.ne' hα, pow_succ (-1 : ℝ) p']
@@ -1066,17 +1137,18 @@ theorem integral_ibp_closed {z : ℝ} (hz0 : 0 < z) (hz1 : z < 1) :
             have hdp : HasDerivAt (fun x : ℝ => (1 - x) ^ (p' + 1))
                 (-(p' + 1 : ℝ) * (1 - t) ^ p') t := by
               have hsub : HasDerivAt (fun x : ℝ => 1 - x) (-1) t := by
-                simpa using (hasDerivAt_const t (1 : ℝ)).sub (hasDerivAt_id t)
+                simpa using (hasDerivAt_id t).const_sub (1 : ℝ)
               have hc := (hasDerivAt_pow (p' + 1) (1 - t)).comp t hsub
-              convert hc using 1; push_cast; ring
+              exact hc.congr_deriv (by push_cast; ring)
             exact (hdq.mul hdp).mul (hasDerivAt_one_sub_mul_rpow hu))
           (by
-            have h1 := (continuousOn_const.mul (continuousOn_integrand hz0 hz1 (p' + 1) q' (α := halfInt M + 1)))
-            have h2 := (continuousOn_const.mul (continuousOn_integrand hz0 hz1 p' (q' + 1) (α := halfInt M + 1)))
-            have h3 := (continuousOn_const.mul (continuousOn_integrand hz0 hz1 (p' + 1) (q' + 1) (α := halfInt M)))
+            have h1 := ((continuousOn_const (c := ((q' : ℝ) + 1))).mul (continuousOn_integrand hz0 hz1 (p' + 1) q' (α := halfInt M + 1)))
+            have h2 := ((continuousOn_const (c := (-((p' : ℝ) + 1)))).mul (continuousOn_integrand hz0 hz1 p' (q' + 1) (α := halfInt M + 1)))
+            have h3 := ((continuousOn_const (c := ((halfInt M + 1) * (-z)))).mul (continuousOn_integrand hz0 hz1 (p' + 1) (q' + 1) (α := halfInt M)))
             have hsum := ((h1.add h2).add h3)
             refine (ContinuousOn.congr hsum ?_).intervalIntegrable
-            intro t _; ring)
+            intro t _
+            simp only [Pi.add_apply, Pi.mul_apply]; ring)
         have hintA : IntervalIntegrable (fun t : ℝ => (q' + 1 : ℝ) * (t ^ q' * (1 - t) ^ (p' + 1) * (1 - z * t) ^ (halfInt M + 1)))
             MeasureTheory.volume 0 1 :=
           (continuousOn_const.mul (continuousOn_integrand hz0 hz1 (p' + 1) q' (α := halfInt M + 1))).intervalIntegrable
@@ -1121,7 +1193,7 @@ theorem integral_ibp_closed {z : ℝ} (hz0 : 0 < z) (hz1 : z < 1) :
         ring
 
 /-- Exact prefactor `K(m1, m2) = ((1/2)_{m1} / m1!) * ((1/2)_{m2+1} / m2!)`. -/
-def Kconst (m1 m2 : ℕ) : ℝ :=
+noncomputable def Kconst (m1 m2 : ℕ) : ℝ :=
   (rising (1 / 2) m1 / (m1.factorial : ℝ)) * (rising (1 / 2) (m2 + 1) / (m2.factorial : ℝ))
 
 theorem Kconst_pos (m1 m2 : ℕ) : 0 < Kconst m1 m2 := by
@@ -1234,11 +1306,10 @@ theorem delta_eq_integral {a m1 m2 : ℕ} (ha : 2 ≤ a) (hm : m1 ≤ m2) :
     have hpa1 : (a : ℝ) ^ (m1 + 1) ≠ 0 := pow_ne_zero _ ha_pos.ne'
     rw [hpow_z, hpow_a, hsign, hU, hCm2]
     field_simp
-    linear_combination (2 : ℝ) ^ (m2 - d + (v2Fact m2 - v2Fact d)) * (oddProd (m2 + 1) d : ℝ)
-      * (a : ℝ) ^ (m2 - m1) * (a : ℝ) ^ (m1 - d) * (-1 : ℝ) ^ d * hch
-      - (2 : ℝ) ^ (m2 - d + (v2Fact m2 - v2Fact d)) * (oddProd (m2 + 1) d : ℝ)
-        * (a : ℝ) ^ (m2 - m1) * (a : ℝ) ^ (m1 - d) * (-1 : ℝ) ^ d
-        * (Nat.choose m1 (m1 - d) : ℝ) * ((m1 + m2 - d).factorial : ℝ) * hfac_d
+    linear_combination
+      (oddProd (m2 + 1) d : ℝ) * hch
+      - ((oddProd (m2 + 1) d : ℝ)
+        * (Nat.choose m1 (m1 - d) : ℝ) * ((m1 + m2 - d).factorial : ℝ)) * hfac_d
   -- Match B-term with √((a-1)/a) * Q1Int:
   have hB_eq : ((Cm2 m2 : ℝ) * Kconst m1 m2 / (a : ℝ) ^ (m1 + 1))
         * ((-1 : ℝ) ^ m1 * ibpB m1 m2 (halfInt (-(m1 : ℤ) - 1)) z)
@@ -1265,9 +1336,9 @@ theorem delta_eq_integral {a m1 m2 : ℕ} (ha : 2 ≤ a) (hm : m1 ≤ m2) :
     have h1mz : 1 - z = ((a : ℝ) - 1) / (a : ℝ) := by
       dsimp only [z]; field_simp
     have h1mz_pos : 0 < 1 - z := by rw [h1mz]; exact div_pos ha1_pos ha_pos
-    have hrpow_k : (1 - z) ^ (halfInt (-(m1 : ℤ) - 1) + ((m1 + k + 1 : ℕ) : ℝ))
+    have hrpow_k : (1 - z) ^ (halfInt (-(m1 : ℤ) - 1) + ((m1 : ℝ) + (k : ℝ) + 1))
         = Real.sqrt ((a - 1 : ℝ) / a) * (((a : ℝ) - 1) ^ k / (a : ℝ) ^ k) := by
-      have hexp : halfInt (-(m1 : ℤ) - 1) + ((m1 + k + 1 : ℕ) : ℝ) = (1 / 2 : ℝ) + (k : ℝ) := by
+      have hexp : halfInt (-(m1 : ℤ) - 1) + ((m1 : ℝ) + (k : ℝ) + 1) = (1 / 2 : ℝ) + (k : ℝ) := by
         rw [hhalf_eq]; push_cast; ring
       rw [hexp, Real.rpow_add h1mz_pos, Real.rpow_natCast, ← Real.sqrt_eq_rpow, h1mz, div_pow]
     have hpow_z : z ^ (m1 + k + 1) = 1 / (a : ℝ) ^ (m1 + k + 1) := by
@@ -1287,14 +1358,18 @@ theorem delta_eq_integral {a m1 m2 : ℕ} (ha : 2 ≤ a) (hm : m1 ≤ m2) :
     have hpak : (a : ℝ) ^ k ≠ 0 := pow_ne_zero _ ha_pos.ne'
     rw [show m2 - j = k by omega] at hr2 ⊢
     rw [hrpow_k, hpow_z, hpow_a, hU, hCm2]
-    field_simp
     have hch' : (Nat.choose m2 k : ℝ) * ((m1 + k).factorial : ℝ) * (j.factorial : ℝ)
         = (m1.factorial : ℝ) * (m2.factorial : ℝ) * (Nat.choose (m1 + k) m1 : ℝ) := hch
-    linear_combination Real.sqrt (((a : ℝ) - 1) / (a : ℝ)) * (2 : ℝ) ^ (k + (v2Fact m2 - v2Fact j))
-      * (oddProd (m2 + 1) j : ℝ) * ((a : ℝ) - 1) ^ k * hch'
-      - Real.sqrt (((a : ℝ) - 1) / (a : ℝ)) * (2 : ℝ) ^ (k + (v2Fact m2 - v2Fact j))
+    have hkey : (Nat.choose m2 k : ℝ) * ((m1 + k).factorial : ℝ)
+          * (2 : ℝ) ^ v2Fact j * (oddFact j : ℝ)
+        = (m1.factorial : ℝ) * (m2.factorial : ℝ) * (Nat.choose (m1 + k) m1 : ℝ) := by
+      linear_combination hch'
+        - (Nat.choose m2 k : ℝ) * ((m1 + k).factorial : ℝ) * hfac_j
+    linear_combination (norm := field_simp)
+      (Real.sqrt (((a : ℝ) - 1) / (a : ℝ)) * (2 : ℝ) ^ (k + (v2Fact m2 - v2Fact j))
         * (oddProd (m2 + 1) j : ℝ) * ((a : ℝ) - 1) ^ k
-        * (Nat.choose m2 k : ℝ) * ((m1 + k).factorial : ℝ) * hfac_j
+        / ((m1.factorial : ℝ) * (m2.factorial : ℝ) * (oddFact j : ℝ))) * hkey
+    ring
   rw [hA_eq, hB_eq]
 
 /-! ## 5. Beta Integral Bound & One-Shot Bridge to `bgk1-jay.lean` -/
@@ -1311,7 +1386,10 @@ theorem integral_beta_nat : ∀ p q : ℕ,
       (fun t _ => by
         have h := (hasDerivAt_pow (q + 1) t).div_const (q + 1 : ℝ)
         have hne : (q + 1 : ℝ) ≠ 0 := by positivity
-        convert h using 1; field_simp)
+        exact h.congr_deriv (by
+          simp only [Nat.add_sub_cancel]
+          push_cast
+          exact mul_div_cancel_left₀ _ hne))
       ((continuous_pow q).continuousOn.intervalIntegrable)
     simp only [pow_zero, mul_one, hftc, one_pow, zero_pow (Nat.succ_ne_zero q), zero_div, sub_zero,
       Nat.zero_add, Nat.factorial_zero, Nat.cast_one, Nat.factorial_succ]
@@ -1330,10 +1408,10 @@ theorem integral_beta_nat : ∀ p q : ℕ,
           simpa using hasDerivAt_pow (q + 1) t
         have hdp : HasDerivAt (fun x : ℝ => (1 - x) ^ (p + 1)) (-(p + 1 : ℝ) * (1 - t) ^ p) t := by
           have hsub : HasDerivAt (fun x : ℝ => 1 - x) (-1) t := by
-            simpa using (hasDerivAt_const t (1 : ℝ)).sub (hasDerivAt_id t)
+            simpa using (hasDerivAt_id t).const_sub (1 : ℝ)
           have hc := (hasDerivAt_pow (p + 1) (1 - t)).comp t hsub
-          convert hc using 1; push_cast; ring
-        convert hdq.mul hdp using 1; ring)
+          exact hc.congr_deriv (by push_cast; ring)
+        exact (hdq.mul hdp).congr_deriv (by ring))
       (((continuous_const.mul ((continuous_pow q).mul ((continuous_const.sub continuous_id).pow (p + 1)))).add
         (continuous_const.mul ((continuous_pow (q + 1)).mul ((continuous_const.sub continuous_id).pow p)))).continuousOn.intervalIntegrable)
     have h1 : IntervalIntegrable (fun t : ℝ => (q + 1 : ℝ) * (t ^ q * (1 - t) ^ (p + 1)))
@@ -1357,7 +1435,7 @@ theorem integral_beta_nat : ∀ p q : ℕ,
     push_cast; field_simp
 
 /-- Closed-form Beta upper bound on `|δ|` exported to `bgk3.lean` and `bgk4.lean`. -/
-def deltaBetaBound (a m1 m2 : ℕ) : ℝ :=
+noncomputable def deltaBetaBound (a m1 m2 : ℕ) : ℝ :=
   (Cm2 m2 : ℝ) * Kconst m1 m2
     * ((m1.factorial : ℝ) * (m2.factorial : ℝ) / ((m1 + m2 + 1).factorial : ℝ))
     * ((a : ℝ) / ((a : ℝ) - 1)) ^ m1 * Real.sqrt ((a : ℝ) / ((a : ℝ) - 1))
@@ -1404,6 +1482,8 @@ theorem delta_abs_le_beta_bound {a m1 m2 : ℕ} (ha : 2 ≤ a) (hm : m1 ≤ m2) 
       have hc' : ContinuousOn (fun t : ℝ => t ^ m2 * (1 - t) ^ m1 * (1 - t / (a : ℝ)) ^ (-(m1 : ℝ) - 1 / 2))
           (Set.uIcc 0 1) := by
         refine hc.congr (fun t _ => ?_)
+        show t ^ m2 * (1 - t) ^ m1 * (1 - t / (a : ℝ)) ^ (-(m1 : ℝ) - 1 / 2)
+          = t ^ m2 * (1 - t) ^ m1 * (1 - 1 / (a : ℝ) * t) ^ (-(m1 : ℝ) - 1 / 2)
         rw [one_div_mul_eq_div]
       exact hc'.intervalIntegrable
     · exact (continuous_const.mul ((continuous_pow m2).mul ((continuous_const.sub continuous_id).pow m1))).continuousOn.intervalIntegrable
@@ -1416,7 +1496,8 @@ theorem delta_abs_le_beta_bound {a m1 m2 : ℕ} (ha : 2 ≤ a) (hm : m1 ≤ m2) 
       have hbase_pos : 0 < 1 - 1 / (a : ℝ) := by linarith
       have hrpow_le : (1 - t / (a : ℝ)) ^ (-(m1 : ℝ) - 1 / 2) ≤ M_bd := by
         rw [← hM_eq]
-        exact Real.rpow_le_rpow_of_nonpos hbase_pos hsub_le (by positivity : -(m1 : ℝ) - 1 / 2 ≤ 0)
+        exact Real.rpow_le_rpow_of_nonpos hbase_pos hsub_le
+          (by have hnn : (0 : ℝ) ≤ (m1 : ℝ) := Nat.cast_nonneg m1; linarith)
       calc t ^ m2 * (1 - t) ^ m1 * (1 - t / (a : ℝ)) ^ (-(m1 : ℝ) - 1 / 2)
           ≤ t ^ m2 * (1 - t) ^ m1 * M_bd := mul_le_mul_of_nonneg_left hrpow_le h1
         _ = M_bd * (t ^ m2 * (1 - t) ^ m1) := by ring
