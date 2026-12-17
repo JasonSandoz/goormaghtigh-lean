@@ -160,3 +160,17 @@ labelled open Prop (not assumed). Unchecked; appended queue item 13,
 existing order unchanged. h2_ct_algebra theorems 2-3 corrected to
 true identities before its queue item 7 check.
 Credit: Gemini (Google) Neon High — theorem guidance.
+
+## Architecture A all-t theorems (2026-12-17, Jay/Gemini, unverified)
+- Thm1 closed-form disc(g2t), v2 disc=4t-4, v2(d_K)=2t-2 all t>=2.
+- Thm2 square-closure: O_{K,2}=Z2[z]+(z^t/2)Z2[z], squares in Z2[z];
+  norm-+1 unit survives p=2 iff in Z[z]^x literally.
+- Thm3 universal half-integer unit v_t, N=+1, coeff -3/2.
+- Thm4 dim unit-Selmer <= t-2=g-1 all t; rank<=g-1 when 2∤h_K and
+  odd bad primes vanish (t=2,4,5,7,8 claimed).
+- C6 counterexample: non-cyclotomic unit in Z[z]^x passes p=2,3,47,8995391;
+  Thm4 still gives Chabauty. Remaining: Cl(K2t)[2] uniform, exact
+  3-disk zero count uniform.
+ct_uniform_unit_selmer.lean: square_closure_pow +
+universal_half_int_unit_identity verbatim, queue item 14, unchecked.
+Credit: Gemini (Google) Neon High — theorem guidance.
