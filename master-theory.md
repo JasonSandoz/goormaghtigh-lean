@@ -668,3 +668,45 @@ on labelled-hypothesis acceptance at submission.
   guidance, **Credit: Gemini (Google) Neon High**.
 - `lab/h2-trackb-audit.md`, `lab/c4-audit/` — independent audits.
 - Lean files listed in §12; check logs alongside them.
+
+---
+
+## 14. Route B audit, C6, Phi2 formal group, status (2026-12-17)
+
+Unverified (Jay/Gemini) unless noted. Credit: Gemini (Google)
+Neon High — theorem guidance.
+
+### Route B walls (ell=0)
+Diagonal Pade approximants of sqrt((1+3y)/(1-y)) satisfy
+(y-1)P_d^2+(3y+1)Q_d^2=4y^{2d+1} (d=1..6, growth ~1.57^d);
+single-place A-adic Pade ratio <1 for every proper A|y.
+Two-place auxiliary F vanishing at both +/-f(y) collapses to
+multiples of (y-1)X^2+(3y+1) — zero new inequality.
+Relative BHV/Bugeaud-Shorey stalls: p|t implies p|h(O_y)
+(t=ord(A)/8 divides h/8), forcing Hilbert class field of
+degree 2h~y with no uniform primitive-divisor theorem.
+
+### C6 (t=6, n=12, genus 5)
+Point counts N=[3,9,3,9,13], c=[0,2,-2,0,-8];
+ord_{F5}(D0)=1406=2*19*37, gcd(33,1406)=1; 33D0/66D0
+2-adic valuations mixed; dim(unit Selmer)=3=g-2 with
+non-cyclotomic w=u2*u3; full closure needs 4-descent /
+Sha[2] check before 2-adic integral on all generators.
+
+### Phi2 formal group (correction)
+Phi2 is not additive in full: exact law
+x star y = (x+y)/(1+lambda xy), lambda=z+...+z^{t-2}
+mod (2,z^{t-1}), exponent-2 abelian; first two coordinates
+(z^0,z^1) are XOR-linear, Phi2(v_t)=(1,0).
+`ct_phi2_formal_group.lean` (o2Mul square-closure, phi2_mul,
+star_self, phi2_vt_eq_one, phi2_deg1_linear) queued item 20,
+unchecked, nothing claimed green.
+
+### Status
+R1.H2 not completely solved. Zone 1 green in Lean; Zone 2
+Lean written ready Check 1; Zone 3 math claimed, Lean
+Jacobian/ClassGroup/2-Selmer/Coleman + bnfcertify
+h_{K8}=h_{K10}=1 remain; Zone 4 conditional on abc
+Theorem A, tow6(4*10^15); Zone 5 open — Blocker A1
+uniform Sel^(2)<=g-2 / Cl(K_{2t})[2], Route B walls above,
+finite box unsearchable.

@@ -196,3 +196,25 @@ ct_padic2_chabauty_exact3.lean: ct_mod2_exact_three +
 central_binom_even + padic2_tail_strict_deg1..4 verbatim,
 queue item 19, unchecked. Nothing claimed green.
 Credit: Gemini (Google) Neon High — theorem guidance.
+
+## Zone 5 Route B audit + C6 + Phi2 + status (2026-12-17, Jay/Gemini, unverified)
+Route B walls on ell=0 (y-1)X^2+(3y+1)=4y^{2t}:
+- Diagonal Pade of sqrt((1+3y)/(1-y)): (y-1)P_d^2+(3y+1)Q_d^2=4y^{2d+1},
+  d=1..6, coeff growth ~1.57^d; single-place A-adic ratio <1 for A<y.
+- Two-place F vanishing at +/-f collapses to multiples of
+  (y-1)X^2+(3y+1): zero new inequality (claimed proved).
+- Relative BHV stalls: p|t => p|h(O_y) since t=ord(A)/8 | h/8;
+  Hilbert class field degree 2h~y, no uniform primitive divisor.
+C6 (t=6,n=12,g=5): N=[3,9,3,9,13], c=[0,2,-2,0,-8];
+ord_F5(D0)=1406=2*19*37, gcd(33,1406)=1; 2-adic 33/66 D0 valuations
+mixed; dim unit Selmer=3=g-2, w=u2*u3; closure needs Sha[2]/4-descent.
+Phi2 correction: Phi2(P+z^t/2 R)=R P^{-1} mod (2,z^{t-1}) is NOT
+additive in full; exact law x*y=(x+y)/(1+lambda xy),
+lambda=z+...+z^{t-2}, exponent-2; (z^0,z^1) coords XOR-linear,
+Phi2(v_t)=(1,0). Verified t=3..6 claimed.
+ct_phi2_formal_group.lean verbatim, queue item 20, unchecked.
+Status: R1.H2 NOT solved. Zone1 green; Zone2 Lean written;
+Zone3 math claimed, Jacobian/Selmer/Coleman + bnfcertify remain;
+Zone4 conditional abc tow6(4e15); Zone5 open (Blocker A1
+Sel^(2)<=g-2 / Cl(K_{2t})[2], Route B walls, box unsearchable).
+Credit: Gemini (Google) Neon High — theorem guidance.
