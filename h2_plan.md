@@ -174,3 +174,25 @@ Credit: Gemini (Google) Neon High — theorem guidance.
 ct_uniform_unit_selmer.lean: square_closure_pow +
 universal_half_int_unit_identity verbatim, queue item 14, unchecked.
 Credit: Gemini (Google) Neon High — theorem guidance.
+
+## Zones1-4 status (Jay)
+Math solved claimed; Lean checks + h certs + Chabauty formalization remain.
+
+Coordination: another agent shares GitHub; fetch before commit, no force-push, avoid clobber.
+
+## Zone 5 Route A Blocker A2 / Exact-3 p=2 (2026-12-17, Jay/Gemini, unverified)
+- Exactly 3 F2-disks all t>=2: {infty,(0,0),(0,-1)}, no extra disks.
+- Disk infty zero-collision all t; disks (0,0),(0,-1) multi-differential
+  Newton intersection t>=4 (single / two-differential b!=2(a+1) /
+  third-differential resonance breaker).
+- C4 (n=8) claimed closed at p=2 alone: a=1,b=1!=4,c2 odd.
+  C3 dim Vann=1 leaves spurious 2-adic root v2(y)=3: g-r>=2 threshold.
+- C5 (n=10) claimed sealed at p=3, annihilator contains
+  (1+2u^2+u^3)du/(2v) mod 3.
+- Remaining Blocker A1: uniform dim Sel^(2) <= g-2 (from <=g-1),
+  Cl(K_{2t})[2] uniform in t, one more unit/bad-prime obstruction;
+  v_t unique sparse universal half-integer unit (t=4,5,6 search).
+ct_padic2_chabauty_exact3.lean: ct_mod2_exact_three +
+central_binom_even + padic2_tail_strict_deg1..4 verbatim,
+queue item 19, unchecked. Nothing claimed green.
+Credit: Gemini (Google) Neon High — theorem guidance.
