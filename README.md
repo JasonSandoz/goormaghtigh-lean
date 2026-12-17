@@ -18,9 +18,13 @@ complete paper argument closing H1, with no appeal to the abc
 conjecture, to Baker-type lower bounds for linear forms in
 logarithms, or to the results of Le or Bugeaud-Shorey, was assembled
 and audited in December 2026 (Section 3). Formalization of that
-argument in Lean is in progress and is not complete: two of its
-component files currently fail kernel checking with documented
-errors, and several components remain to be written (Section 4).
+argument in Lean is in progress and is not complete: the stride
+argument for $a \in \{3, 4, 7\}$ has passed kernel checking;
+patches addressing every documented error in the first
+Bennett-Gherga-Kreso module and in the quadratic-order bridge have
+been applied and their rechecks were running at the time of
+writing; and the next two components exist as unchecked drafts
+with explicitly labelled unproved interfaces (Section 4).
 Cases H2 and H3 remain open, with partial reductions recorded in
 Section 5.
 
@@ -219,13 +223,16 @@ sources.
 | `abc-nat1.lean` (184), `abc2.lean` (1012) | conditional finiteness modulo an explicit abc-type hypothesis. A bound, not a classification |
 | `h2mod5.lean` (126) | mod-5 exclusion for H2; subsumed by the upstream tree |
 | `jacobi257.lean` (178), `jacobi205.lean` (175) | Jacobi-symbol thinning for H2. Congruence methods of this type provably cannot close H2 (Chinese remainder and Hensel obstruction) and are not being extended |
+| `small_bases_3_4_7.lean` (376) | Section 3.2, mechanism 2: $2 \times 2$ integer matrices, the expansion $(I + qA)^m = I + mqA + q^2 B$, the general $p$-adic lifting lemma, the sequence $c_k$ and its matrix realization, and the three stride instances $a = 3, 4, 7$, excluding $c_k = \pm 1$ for $k \ge 2$. Passed checking with no errors and no `sorry`; six linter warnings concerning an unexecuted `norm_num` remain. See `small_bases2.log` |
 
 ### 4.2 Files under active development
 
-Three files implement the first components of Section 3. None has
-yet passed checking in full.
+Two patched files and two unchecked drafts implement the next
+components of Section 3. None of the four has yet passed checking
+in full; the stride file of Section 4.1 is the first component of
+the Section 3 argument to do so.
 
-- **`bgk1-jay.lean`** (230 lines) — Section 3.1, first module: the
+- **`bgk1-jay.lean`** (229 lines) — Section 3.1, first module: the
   Pell identity $a(2a^{m_0})^2 - (a-1)(2b+1)^2 = 3a + 1$, the
   bounds $0 < \Lambda \le \dfrac{2}{a^{m_0}}$ and $Q \le 3a^{m_0}$, and the
   determinant lower bound for $|Q_1|$ under the hypotheses that
@@ -236,13 +243,19 @@ yet passed checking in full.
   204, and a type mismatch at line 207, all inside
   `q1_lower_bound`. The declarations `pell_identity` and
   `lambda_bounds` check cleanly with standard axioms; the two
-  lower-bound declarations currently depend on `sorryAx` through
-  error recovery. See `bgk1-jay.log` and `bgk1-jay2.log`.
+  lower-bound declarations depended on `sorryAx` through error
+  recovery in that check. Patches addressing all three errors
+  (reversal of the triangle-inequality step to the lower-bound
+  direction, removal of a trailing tactic after `field_simp`, and
+  a fully specified `mul_comm` rewrite) and three linter warnings
+  have since been applied; **the recheck was running at the time
+  of writing** and no verdict is recorded here. See
+  `bgk1-jay.log` and `bgk1-jay2.log` for the earlier checks.
   The earlier draft `bgk1.lean` (and its copy `bgk1-orig.lean`)
   contains two false statements — `pell_identity` missing a factor
   of $a$, and `q1_lower_bound` false as stated — and is retained
   only for the record. It should not be used.
-- **`quad_ideal_bridge.lean`** (553 lines) — Section 3.2, algebraic
+- **`quad_ideal_bridge.lean`** (569 lines) — Section 3.2, algebraic
   core: the order $\mathcal{O}_a$ as pairs of integers, norm,
   conjugation and trace; the discriminant identity; the six exact
   identities for $\gamma_u$, $\gamma_1$, $\bar\alpha_a$ and
@@ -258,33 +271,57 @@ yet passed checking in full.
   lemmas (lines 189-208), `linarith` failures (lines 353, 406), a
   failed rewrite (line 454), four `omega` failures (line 507), and
   transport errors in the $a = 6$ example (lines 542-543). Only
-  `disc_eq` currently checks with standard axioms. See
-  `quad_ideal_bridge.log`. The superseded 324-line skeleton is
+  `disc_eq` checked with standard axioms in that run. Patches
+  addressing all 22 errors and the associated warnings have since
+  been applied: direct rewriting in the six parity-reduction
+  lemmas, a factored lemma for the $\omega_a$-coefficient of
+  $\gamma_u$, explicit trace arguments where a variable did not
+  occur in a conclusion, left-identity lemmas for multiplication
+  by $\pm 1$, and a substitution-based transport for the $a = 6$
+  example; **the recheck was running at the time of writing** and
+  no verdict is recorded here. See `quad_ideal_bridge.log` for
+  the first check. The superseded 324-line skeleton is
   `quad_ideal_bridge-skeleton.lean`.
-- **`small_bases_3_4_7.lean`** (376 lines) — Section 3.2,
-  mechanism 2: $2 \times 2$ integer matrices, the expansion
-  $(I + qA)^m = I + mqA + q^2 B$, the general lifting lemma, the
-  sequence $c_k$ and its matrix realization, and the three stride
-  instances $a = 3, 4, 7$. The first check failed with 5
-  tactic-level errors (namespace shadowing of `one_mul`, `pow_mul`
-  and `pow_add` inside the matrix namespace; a missing second
-  rewrite with the induction hypothesis; and `omega` applied to a
-  goal containing a nonlinear atom). Patches for all five errors
-  and four linter warnings have been applied; **the recheck was
-  running at the time of writing** and no verdict is recorded here.
-  See `small_bases.log`; `small_bases2.log` holds the recheck log.
+- **`qadic_aligned.lean`** (160 lines, unchecked draft) — Section
+  3.2, mechanism 1, design skeleton: congruence ideals
+  $\mathfrak{P}_p = \{x + y\omega_a : p \mid x + cy\}$ above
+  primes $p \mid a$ with explicit roots by parity and unit
+  derivative, so that Hensel lifting is elementary and no
+  Dedekind-domain or class-group API is required. The open steps
+  are recorded as explicitly labelled interface fields: split
+  root, Hensel lift, congruence-prime property, prime-power
+  alignment, aligned composite pattern, identification of the
+  $\omega_a$-coefficient with $c_k$, and the generic q-adic
+  exclusion for $a \notin \{2, 3, 4, 7\}$. No proof is claimed
+  for any interface field. Design note:
+  `lab/qadic-aligned-design.md`.
+- **`bgk2.lean`** (217 lines, unchecked draft) — Section 3.1,
+  second module, design skeleton at the $a \ge 40$ cutoff with
+  $m_1 = \lceil 59 m_0 / 200 \rceil$: Pade coefficient
+  definitions in convolution form, the bridge assembling oddness
+  of $Q_1$, the factorization $C_0P_1 = a^{m_0} t$ with
+  $4 \mid t$, and the approximation estimate into the
+  determinant lower bound of `bgk1-jay.lean`. Integrality and
+  parity of the Pade coefficients, the series estimates, and the
+  Pfaff-identity upper bound with its numerical table and tail
+  induction are recorded as explicitly labelled unproved
+  interfaces. No proof is claimed for any interface field.
+  Design note: `lab/bgk2-design.md`.
 
 ### 4.3 Remaining formalization work for H1
 
-- Repair of the three files above.
-- Section 3.1, remaining modules: construction of the Pade pair
-  with $Q_1$ odd and $4 \mid t$; the Pfaff-identity upper bound
-  for $Q_1$ with the binomial and AM-GM estimates; the integer
-  table for $7 \le m_0 \le 4999$ and the tail induction.
-- Section 3.2, remaining layers: the prime-ideal factorization
-  over $p \mid a$ via Hensel-lifted congruence conditions; the
-  generic q-adic exclusion for prime powers and the aligned
-  composite pattern; generation of the 19 composite certificates.
+- Verdicts on the rechecks of `bgk1-jay.lean` and
+  `quad_ideal_bridge.lean`, and repair of any residual errors.
+- Section 3.1, remaining modules, drafted in `bgk2.lean`:
+  construction of the Pade pair with $Q_1$ odd and $4 \mid t$;
+  the Pfaff-identity upper bound for $Q_1$ with the binomial and
+  AM-GM estimates; the integer table for $7 \le m_0 \le 4999$
+  and the tail induction.
+- Section 3.2, remaining layers, drafted in `qadic_aligned.lean`:
+  the prime-ideal factorization over $p \mid a$ via
+  Hensel-lifted congruence conditions; the generic q-adic
+  exclusion for prime powers and the aligned composite pattern;
+  generation of the 19 composite certificates.
 - Assembly with the boundary cases of Section 2, giving H1
   unconditionally on the three standard axioms.
 
