@@ -451,7 +451,7 @@ theorem coeff_Qpoly (k a : ℕ) :
     (Qpoly k).coeff a = (qcoeff k a : ℤ) := by
   unfold Qpoly
   rw [finsetSum_coeff]
-  simp only [coeff_monomial_apply, Finset.sum_ite_eq', Finset.mem_range]
+  simp only [coeff_monomial, Finset.sum_ite_eq', Finset.mem_range]
   by_cases ha : a ≤ k
   · rw [if_pos (by omega : a < k + 1)]
   · rw [if_neg (by omega : ¬ a < k + 1)]
@@ -464,7 +464,7 @@ theorem coeff_Rpoly (k n : ℕ) :
       = if n = 0 then 1 else if n ≤ 2 * k then 4 else 0 := by
   unfold Rpoly
   rw [coeff_sub, coeff_C_mul, finsetSum_coeff]
-  simp only [coeff_monomial_apply, Finset.sum_ite_eq', Finset.mem_range,
+  simp only [coeff_monomial, Finset.sum_ite_eq', Finset.mem_range,
     coeff_C]
   split_ifs <;> omega
 
@@ -670,7 +670,7 @@ theorem Dpoly_eq_sum {k : ℕ} (hk : 2 ≤ k) :
   have hcoeffRHS : (∑ i ∈ Finset.range k, monomial i (rungeE k i : ℤ)).coeff n
       = if n < k then (rungeE k n : ℤ) else 0 := by
     rw [finsetSum_coeff]
-    simp only [coeff_monomial_apply, Finset.sum_ite_eq', Finset.mem_range]
+    simp only [coeff_monomial, Finset.sum_ite_eq', Finset.mem_range]
   rw [hcoeffD, hcoeffRHS, coeff_Rpoly]
   by_cases hn : n < k
   · rw [if_pos hn]
