@@ -50,7 +50,14 @@ module) completed with exit status 0, no errors, no `sorry`, and
 standard axioms for `Cm2_le_half_four_pow`, `odd_Q1Int`,
 `four_dvd_tInt`, `Q1Int_upper_bound`, `delta_eq_integral`,
 `delta_abs_le_beta_bound`, and `bgk_contradiction_of_bounds`
-(`bgk2_check7.log`). The remaining files are
+(`bgk2_check7.log`). The composite-base layer has likewise
+passed kernel checking: the second check of the assembled
+Track B file (quadratic-order bridge, stride file, Hensel
+layer, q-adic layer, composite helpers, generated
+certificates; 4733 lines) completed with exit status 0, no
+errors, no `sorry`, and standard axioms for `trackB_closed`
+(`trackB_check2.log`), excluding every solution with
+$3 \le a \le 39$ at odd $M \ge 5$. The remaining files are
 queued in dependency order (Section 4).
 Cases H2 and H3 remain open, with partial reductions recorded in
 Section 5.
@@ -259,15 +266,18 @@ sources.
 | `qadic_aligned_jay.lean` (568) | Section 3.2, mechanism 1: auxiliary sequence $u_j$ with $u_0 = 1$, $u_1 = 0$, $u_{j+2} = (a-1)u_{j+1} - (a-1)au_j$, its binomial-transform relation to $c_k$, and $(a-1)^{\lceil j/2 \rceil} \mid u_j$; exact $q$-adic valuation comparisons excluding $c_k = \pm 1$ ($k \ge 2$) whenever a prime power $q \ge 5$, $9$, or $4$ divides $a - 1$, with such a witness for every $a \notin \{3, 4, 7\}$; combined with the stride instances and aligned collapse, exclusion of all aligned solutions for $a \ge 3$ (`aligned_impossible`) and of every prime-power base $a = p^e \ge 3$ at odd $M \ge 5$ (`prime_power_impossible`), with $a = 6$ end to end (`six_impossible`). Third check passed with no errors, no `sorry`, only linter warnings, and standard axioms for all four principal declarations. See `qadic_check3.log` |
 | `bgk2_jay.lean` (1546) | Section 3.1, second module at the floor schedule $m_1 = \lfloor 59 m_0 / 200 \rfloor$, $m_2 = m_1 + m_0$: self-contained $2$-adic factorial split with exact denominator-clearing factor $C(m_2, 2) = 2^{m_2 + v_2(m_2!)}$ and $2\,C(m_2, 2) \le 4^{m_2}$; exact integer approximants $Q_1$, $t$, $C_0P_1$ in all-positive Pfaff form, with $Q_1$ odd, $4 \mid t$, $Q_1 > 0$, and the Pfaff upper bound; a single integration-by-parts master theorem by the fundamental theorem of calculus in the two exponents, giving the exact integral representation of $\delta = C_0P_1 - \sqrt{\frac{a-1}{a}}\,Q_1$ and the elementary Beta upper bound; and the bridge `bgk_contradiction_of_bounds` into the first module. Seventh check passed with exit status 0, no errors, no `sorry`, and standard axioms for all seven principal declarations. See `bgk2_check7.log` |
 
+| `composite_helpers.lean` (535), `gen_composite_certs.py` (502), `composite_certs.lean` (684) | Section 3.2, mechanism 3: Gauss-reduction non-principality of congruence ideals from reduced data, two-prime Chinese-remainder combination, and two- and three-prime aligned-collapse, Rule A, and Rule B kill wrappers; the generator, with all exact-integer assertions passing, produces 21 splits over the 19 composite non-prime-power bases in $[6, 39]$ (15 Rule A, 6 Rule B at $a = 18, 24, 28, 36, 38, 39$), and the generated certificates prove one `base_<a>_impossible` theorem per composite base, assembled with `prime_power_impossible` into `trackB_closed`: no solution with $3 \le a \le 39$ and odd $M = 2m_0 + 1 \ge 5$. Second check of the assembled 4733-line Track B file passed with exit status 0, no errors, no `sorry`, and standard axioms for `trackB_closed`. See `trackB_check2.log` |
+
 ### 4.2 Files under active development
 
 All remaining components of Section 3 are written in full with
-no `sorry`. The Hensel layer, the q-adic layer, and the second
-Bennett-Gherga-Kreso module have passed kernel
+no `sorry`. The Hensel layer, the q-adic layer, the second
+Bennett-Gherga-Kreso module, and the composite-base layer
+(helpers, generator, and generated certificates, assembled
+as the 4733-line Track B file) have passed kernel
 checking in full (Section 4.1); the rest are awaiting
-kernel-check verdicts, in the order composite helpers and
-certificates,
-Bennett-Gherga-Kreso modules, and final assembly. The three
+kernel-check verdicts, in the order the remaining
+Bennett-Gherga-Kreso modules and final assembly. The three
 foundation files of Section 4.1 --- the stride file, the first
 Bennett-Gherga-Kreso module, and the quadratic-order bridge ---
 have likewise passed checking in full.
@@ -332,8 +342,10 @@ have likewise passed checking in full.
   $a = p^e \ge 3$ at odd $M \ge 5$
   (`prime_power_impossible`), with $a = 6$ as a worked instance
   (`six_impossible`).
-- **`composite_helpers.lean`** (535 lines, no `sorry`,
-  unchecked) --- Section 3.2, mechanism 3 infrastructure: a
+- **`composite_helpers.lean`** (535 lines, no `sorry`;
+  second kernel check of the assembled Track B file passed
+  with exit status 0 and no errors, recorded in
+  `trackB_check2.log`) --- Section 3.2, mechanism 3 infrastructure: a
   universal two-basis-vector Gauss-reduction lemma giving
   non-principality of congruence ideals from reduced data
   (`nonprincipal_modIdeal_of_reduced`); two-prime
@@ -342,7 +354,9 @@ have likewise passed checking in full.
   three-prime aligned-collapse, Rule A, and Rule B kill
   wrappers consumed by the generated certificates.
 - **`gen_composite_certs.py`** (502 lines) and
-  **`composite_certs.lean`** (684 lines, no `sorry`, unchecked)
+  **`composite_certs.lean`** (684 lines, no `sorry`; same
+  passing Track B check, with standard axioms for
+  `trackB_closed`)
   --- the certificate generator and its output. The generator
   ran cleanly with all exact-integer assertions passing,
   producing 21 splits over the 19 composite non-prime-power
@@ -423,8 +437,7 @@ have likewise passed checking in full.
 ### 4.3 Remaining formalization work for H1
 
 - Kernel-check verdicts, in dependency order, for
-  `composite_helpers.lean` with `composite_certs.lean`,
-  `bgk3_jay.lean` with `bgk4_jay.lean`, and
+  `bgk3_jay.lean` with `bgk4_jay.lean` and
   `h1_complete_jay.lean`, repairing any further localized
   tactic errors the checks report.
 - Instantiation of the `TrackCMain` interface in
