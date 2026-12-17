@@ -29,17 +29,17 @@ private theorem choose_le_inv_pow {x : ℝ} (hx0 : 0 < x) (hx1 : x < 1) (p q : �
     (Nat.choose (p + q) p : ℝ) ≤ (1 / x) ^ p * (1 / (1 - x)) ^ q := by
   have h1x : 0 < 1 - x := by linarith
   have hbin := add_pow x (1 - x) (p + q)
-  have hsum_eq : (x + (1 - x)) ^ (p + q) = 1 := by ring_nf; exact one_pow _
+  have hsum_eq : (x + (1 - x)) ^ (p + q) = 1 := by ring_nf
   rw [hsum_eq] at hbin
   have hterm_le : x ^ p * (1 - x) ^ q * (Nat.choose (p + q) p : ℝ) ≤ 1 := by
-    rw [hbin]
     have hmem : p ∈ Finset.range (p + q + 1) := Finset.mem_range.mpr (by omega)
     have hsub := Finset.single_le_sum
       (f := fun m => x ^ m * (1 - x) ^ (p + q - m) * (Nat.choose (p + q) m : ℝ))
       (fun m _ => mul_nonneg (mul_nonneg (pow_nonneg hx0.le m) (pow_nonneg h1x.le _))
         (Nat.cast_nonneg _))
       hmem
-    simpa only [Nat.add_sub_cancel_left] using hsub
+    rw [Nat.add_sub_cancel_left] at hsub
+    exact hsub.trans (le_of_eq hbin.symm)
   have hpos : 0 < x ^ p * (1 - x) ^ q := mul_pos (pow_pos hx0 p) (pow_pos h1x q)
   have hdiv := (le_div_iff₀' hpos).mpr (by linarith : (x ^ p * (1 - x) ^ q) * (Nat.choose (p + q) p : ℝ) ≤ 1)
   have hrhs : 1 / (x ^ p * (1 - x) ^ q) = (1 / x) ^ p * (1 / (1 - x)) ^ q := by
@@ -95,7 +95,9 @@ theorem Q_bound_all {a m0 : ℕ} (ha : 40 ≤ a) (hm0 : 7 ≤ m0) :
           ≤ (40 / 39 : ℝ) ^ 10 * ((b0 ^ 10) ^ m0 * (b1 ^ 3) ^ m0) := by
         have hnn : 0 ≤ (40 / 39 : ℝ) ^ 10 * (b0 ^ 10) ^ m0 := by dsimp only [b0]; positivity
         rw [mul_assoc]
-        exact mul_le_mul_of_nonneg_left hb1_le (by dsimp only [b0]; positivity)
+        exact mul_le_mul_of_nonneg_left
+          (mul_le_mul_of_nonneg_left hb1_le (by dsimp only [b0]; positivity))
+          (by positivity)
       rw [hrho_eq] at hstep1
       have hstep2 : (40 / 39 : ℝ) ^ 10 * (b0 ^ 10 * b1 ^ 3) ^ m0
           ≤ (40 / 39 : ℝ) ^ 10 * (b0 ^ 10 * b1 ^ 3) ^ 4 :=
@@ -115,7 +117,7 @@ theorem Q_bound_all {a m0 : ℕ} (ha : 40 ≤ a) (hm0 : 7 ≤ m0) :
         ≤ (4 : ℝ) ^ m2 * (40 / 39 : ℝ) * ((16 / 3 : ℝ) ^ m1 * (16 / 13 : ℝ) ^ m2) := by
       have ha_frac := div_sub_one_antitone ha
       have h1a : 2 * (Cm2 m2 : ℝ) * ((a : ℝ) / ((a : ℝ) - 1)) ≤ (4 : ℝ) ^ m2 * (40 / 39 : ℝ) :=
-        mul_le_mul hCm2 ha_frac (by positivity) (by positivity)
+        mul_le_mul hCm2 ha_frac (div_nonneg (Nat.cast_nonneg a) (by linarith)) (by positivity)
       exact mul_le_mul h1a hchoose (Nat.cast_nonneg _) (by positivity)
     have h2 : (4 : ℝ) ^ m2 * (40 / 39 : ℝ) * ((16 / 3 : ℝ) ^ m1 * (16 / 13 : ℝ) ^ m2)
         = (40 : ℝ) ^ (m0 - m1) * ((40 / 39 : ℝ) * b0 ^ m0 * b1 ^ m1) := by
@@ -142,7 +144,7 @@ theorem Q_bound_all {a m0 : ℕ} (ha : 40 ≤ a) (hm0 : 7 ≤ m0) :
 /-! ## 2. Coarse `δ` upper bound, `a ≥ 40` monotonicity, and step-(1,1) contraction -/
 
 /-- Coarse `δ` upper bound at `a = 40` (replaces `Cm2 m2` by `4^m2 / 2`). -/
-def deltaCoarse (m1 m2 : ℕ) : ℝ :=
+noncomputable def deltaCoarse (m1 m2 : ℕ) : ℝ :=
   (1 / 2 : ℝ) * (4 : ℝ) ^ m2
     * rising (1 / 2) m1 * rising (1 / 2) (m2 + 1)
     / ((m1 + m2 + 1).factorial : ℝ)
@@ -216,10 +218,14 @@ theorem deltaCoarse_step_1_1 (m1 m2 : ℕ) :
         * ((4 / 39 : ℝ) * (((1 / 2 : ℝ) + (m1 : ℝ)) / ((m1 + m2 + 2 : ℕ) : ℝ))
           * (((1 / 2 : ℝ) + ((m2 + 1 : ℕ) : ℝ)) / ((m1 + m2 + 3 : ℕ) : ℝ))) := by
     unfold deltaCoarse
+    have hr1 : rising (1 / 2) (m1 + 1)
+        = rising (1 / 2) m1 * ((1 / 2 : ℝ) + (m1 : ℝ)) := rfl
+    have hr2 : rising (1 / 2) ((m2 + 1) + 1)
+        = rising (1 / 2) (m2 + 1) * ((1 / 2 : ℝ) + ((m2 + 1 : ℕ) : ℝ)) := rfl
     rw [show (m1 + 1) + (m2 + 1) + 1 = ((m1 + m2 + 1) + 1) + 1 by omega,
         Nat.factorial_succ, Nat.factorial_succ,
         pow_succ (4 : ℝ), pow_succ (40 / 39 : ℝ), pow_succ (40 : ℝ) (m1 + 1),
-        rising (1 / 2) m1, rising (1 / 2) (m2 + 1)]
+        hr1, hr2]
     have hf : ((m1 + m2 + 1).factorial : ℝ) ≠ 0 := by exact_mod_cast (Nat.factorial_pos _).ne'
     have h2 : ((m1 + m2 + 2 : ℕ) : ℝ) ≠ 0 := by positivity
     have h3 : ((m1 + m2 + 3 : ℕ) : ℝ) ≠ 0 := by positivity
@@ -370,8 +376,7 @@ theorem deltaCoarse_step_17 {m0 : ℕ} (hm0 : 24 ≤ m0) :
     have hD_ne : (∏ k ∈ Finset.range 27, gD k) ≠ 0 := hD_pos.ne'
     have h40 : (40 : ℝ) ^ (m1 + 1) ≠ 0 := pow_ne_zero _ (by norm_num)
     dsimp only [fA, fB, gD]
-    field_simp
-    ring
+    field_simp <;> ring
   rw [hratio_eq]
   have hdiv_le : (∏ i ∈ Finset.range 5, fA i) * (∏ j ∈ Finset.range 22, fB j)
       / (∏ k ∈ Finset.range 27, gD k)
@@ -438,8 +443,8 @@ theorem deltaCoarse_le_one_sixth_of_nat_check {m0 : ℕ} (hm0 : 2 ≤ m0)
       have h4_eq : (4 : ℝ) ^ m2 = (2 : ℝ) ^ (2 * m2) := by
         rw [show (4 : ℝ) = (2 : ℝ) ^ 2 by norm_num, ← pow_mul]
       have h2_split : (2 : ℝ) ^ (2 * m2)
-          = (2 : ℝ) ^ (m0 - 1) * (2 : ℝ) * (2 : ℝ) ^ m1 * (2 : ℝ) ^ (m2 + 1) := by
-        rw [← pow_succ, ← pow_add, ← pow_add]; congr 1; omega
+          = (2 : ℝ) ^ (m0 - 1) * (2 : ℝ) ^ m1 * (2 : ℝ) ^ (m2 + 1) := by
+        rw [← pow_add, ← pow_add]; congr 1; omega
       have h40_split : (40 : ℝ) ^ (m1 + 1) = (40 : ℝ) ^ m1 * 40 := by rw [pow_succ]
       have hsqrt_sq : (Real.sqrt (40 / 39)) ^ 2 = 40 / 39 := Real.sq_sqrt (by norm_num)
       have hf : ((m1 + m2 + 1).factorial : ℝ) ≠ 0 := by exact_mod_cast (Nat.factorial_pos _).ne'
@@ -449,14 +454,14 @@ theorem deltaCoarse_le_one_sixth_of_nat_check {m0 : ℕ} (hm0 : 2 ≤ m0)
       have hp40 : (40 : ℝ) ^ m1 ≠ 0 := pow_ne_zero _ (by norm_num)
       rw [h4_eq, h2_split, h40_split, div_pow]
       have hsq_expand : (6 * ((1 / 2 : ℝ)
-            * ((2 : ℝ) ^ (m0 - 1) * 2 * (2 : ℝ) ^ m1 * (2 : ℝ) ^ (m2 + 1))
+            * ((2 : ℝ) ^ (m0 - 1) * (2 : ℝ) ^ m1 * (2 : ℝ) ^ (m2 + 1))
             * ((oddDoubleFact m1 : ℝ) / (2 : ℝ) ^ m1)
             * ((oddDoubleFact (m2 + 1) : ℝ) / (2 : ℝ) ^ (m2 + 1))
             / ((m1 + m2 + 1).factorial : ℝ)
             * ((40 : ℝ) ^ m1 / (39 : ℝ) ^ m1) * Real.sqrt (40 / 39)
             / ((40 : ℝ) ^ m1 * 40))) ^ 2
           = (6 * ((1 / 2 : ℝ)
-            * ((2 : ℝ) ^ (m0 - 1) * 2 * (2 : ℝ) ^ m1 * (2 : ℝ) ^ (m2 + 1))
+            * ((2 : ℝ) ^ (m0 - 1) * (2 : ℝ) ^ m1 * (2 : ℝ) ^ (m2 + 1))
             * ((oddDoubleFact m1 : ℝ) / (2 : ℝ) ^ m1)
             * ((oddDoubleFact (m2 + 1) : ℝ) / (2 : ℝ) ^ (m2 + 1))
             / ((m1 + m2 + 1).factorial : ℝ)
