@@ -756,3 +756,52 @@ Combined with principal pos/neg kills (unchecked Lean):
 x^2+x+1=R_{2t}(z^2), even z>=4, t>=2 => t>=z^2=y.
 Proposed next: Richaud-Degert y-1=m^2+r, r|4m, Nagell
 O(y^{3/4})<y-1 generalisation. R1.H2 not closed.
+
+## 16. Theory 2 scorecard + H2 progress estimate (2026-12-17)
+
+**Status: UNVERIFIED/CONDITIONAL as labelled. Percentages are
+Jay/Gemini estimate, not verified. R1.H2 not closed, Zone 5
+open. No Lean check run for this update.**
+Credit: Gemini (Google) Neon High — theorem guidance.
+
+Theory 2 recap: even y, gcd(y^t+1,R_t(y))=1, Eisenstein lift;
+L=Q(omega,sqrt(y-1)) CM biquadratic, unit rank 1. Three
+subfield norms (K^+, K^-, K0) collapse; Z*Zbar=3y+1;
+(3y+1)Xi^2=(2y^t-(2x+1)sqrt(y-1))(2-sqrt(-3(y-1)))Z
+(Lean unchecked, h2_cm_biquad_theory2.lean). With Theory 1
+alpha0 eps_+^k, global square test in L^x/(L^x)^2, Z choices
+2^{omega(3y+1)+1} up to mu6 squares.
+
+CM audit claimed (24 Theory-1 solvable bases [62,600], 30
+split primes): killed 4/24 all t>=1 (66,336,372,456) via
+Cl(L)[2] order-2 ideal, subfield norms principal;
+parity-locked 12/24 (92,162,180,192,200,312,330,416,432,
+540,576,596; 576 even both); both parities 8/24 (126,246,
+276,366,426,510,522,542; eps_+ square in K^+, N(eps_-)=-1
+or D square factor). Survivors 92/542/576/596: CM parity
+matches circle hits, Theory 2 alone does not kill them
+(§18 sign lock/aux primes claimed; 542/596 rows truncated).
+Ceiling: rank O_L^x=1, regulator R_y=log eps_+~sqrt(y) same
+as Theory 1; principal case 20/24 allows k=0 window
+6<=t<~sqrt(y)/2, Baker bottleneck; local Hilbert conditions
+already satisfied on circle hits.
+
+Zone 5 scorecard: Route A (square-closure/v_t/Phi2/exact-3,
+Blocker A1 Cl(K2t)[2] uniform; v_t mechanism repair flag);
+Route B (Pade collapse, p|t => p|h(O_y)); ATG/Hermite
+(tow6 conditional, Gumbel tow5 claimed, Sylvester-Fredholm
+tower lock); Thue-Minkowski (q~y^0.69-0.96 cancels Matveev);
+Theory 1 (m^2+1, square bases, 26/30 [62,600] claimed,
+R_y ceiling); Theory 2 (identity + 4/24 Cl(L)[2], same R_y);
+Theory 3 BGK (conjugate cancels).
+
+Progress estimate 85-90% H2: Zone1 t=2 100% Lean-green;
+Zone2 ~95% math claimed/Lean checks pending; Zone3 t=3,4,5
+~85% Chabauty claimed, Jacobian/Selmer/Coleman Lean +
+class-number cert remain; Zone4 ~90% conditional abc
+Theorem A, tow6(4*10^15), wiring remains; Zone5 ~65-70%,
+y>=62 even composite t>=6 ell=0 in box, cut by Z5/sign/
+square/CM claims, genuinely open. Reduction to Zone 5 is
+conditional on abc + t=3,4,5 closures. 100% = uniform Zone 5
+breakthrough or finish checks/formalisation zero sorry
+standard axioms.
