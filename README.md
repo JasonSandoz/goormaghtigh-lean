@@ -1,5 +1,7 @@
 # The Even-Length Case of the Goormaghtigh Equation
 
+**Left to Solve problem:** `Goormaghtigh.goormaghtigh_conjecture.R1.H2`
+
 ## Status, theory, and theorems for $R_{2t}(a) = R_3(b)$
 
 ### Abstract
