@@ -22,15 +22,22 @@ argument in Lean is in progress and is not complete: all three
 foundation components --- the stride argument for
 $a \in \{3, 4, 7\}$, the first Bennett-Gherga-Kreso module, and
 the quadratic-order bridge --- have passed kernel checking with
-standard axioms. The Hensel prime-splitting layer
-(`hensel_split_full.lean`, 2122 lines, no `sorry`) is written in
-full --- aligned collapse, order-divisibility with the Rule A
-kill, Rule B collapse with the valuation kill, and an end-to-end
-$a = 6$ test --- and its first kernel check is in progress; no
-verdict is claimed for it yet. The remaining components exist as
-unchecked drafts with explicitly labelled unproved interfaces,
-and the composite-base certificate data for $6 \le a \le 39$ has
-been computed and verified in exact integer arithmetic
+standard axioms. Every remaining component of the H1 argument is
+now written in full with no `sorry`: the Hensel prime-splitting
+layer (`hensel_split_full.lean`, 2037 lines), the q-adic
+prime-power exclusion (`qadic_aligned_jay.lean`, 558 lines), the
+composite-base helpers and generated certificates
+(`composite_helpers.lean`, 535 lines; `composite_certs.lean`,
+684 lines, closing $3 \le a \le 39$), the remaining
+Bennett-Gherga-Kreso modules (`bgk2_jay.lean`, 1465 lines;
+`bgk3_jay.lean`, 503 lines; `bgk4_jay.lean`, 41 lines, closing
+$a \ge 40$ for odd $M \ge 15$), and the final assembly
+(`h1_complete_jay.lean`, 227 lines), which reduces H1 to three
+boundary theorems already established upstream. None of these
+files has yet passed kernel checking: the second Hensel check
+reported 14 localized tactic errors, patches addressing all 14
+have been applied, and a third check is in progress with no
+verdict claimed; the remaining files are queued behind it
 (Section 4).
 Cases H2 and H3 remain open, with partial reductions recorded in
 Section 5.
@@ -238,15 +245,21 @@ sources.
 
 ### 4.2 Files under active development
 
-The Hensel layer is written in full and awaiting its first check
-verdict; two further unchecked drafts implement the next
-components of Section 3. The three foundation files of
+All remaining components of Section 3 are written in full with
+no `sorry` and are awaiting kernel-check verdicts, in the order
+Hensel layer, q-adic layer, composite helpers and certificates,
+Bennett-Gherga-Kreso modules, and final assembly. The three
+foundation files of
 Section 4.1 --- the stride file, the first
 Bennett-Gherga-Kreso module, and the quadratic-order bridge ---
 have passed checking in full.
 
-- **`hensel_split_full.lean`** (2122 lines, no `sorry`, first
-  kernel check in progress, no verdict claimed) --- Section 3.2,
+- **`hensel_split_full.lean`** (2037 lines, no `sorry`; second
+  kernel check reported 14 localized tactic errors, recorded in
+  `hensel_full_check2.log`, with `hensel_lift`, `hensel_unique`,
+  and `ruleB_gcd_kill` already on standard axioms; patches
+  addressing all 14 errors have been applied and a third check
+  is in progress, no verdict claimed) --- Section 3.2,
   prime-splitting layer built directly on `QuadElt` and
   `IdealCert` from `quad_ideal_bridge.lean`, with no
   Dedekind-domain or class-group API. The canonical root
@@ -281,82 +294,121 @@ have passed checking in full.
   Axiom checks for the principal declarations are included in
   the file; their output will be recorded when the check
   completes.
-- **`qadic_aligned.lean`** (172 lines, unchecked draft) ---
-  Section 3.2, mechanism 1, design skeleton: congruence ideals
-  $\mathfrak{P}_p = \{x + y\omega_a : p \mid x + cy\}$ above
-  primes $p \mid a$. The split-root interface field now uses
-  the bridge parameters $r_a, s_a$ with derivative $2c - r_a$;
-  an earlier placeholder at $r = s = 0$ was unsatisfiable for
-  prime $p$ and has been corrected, with the parity roots
-  discharging the corrected field on paper since the
-  discriminant is $\equiv 1 \pmod p$. The open steps remain
-  explicitly labelled interface fields: Hensel lift,
-  congruence-prime property, prime-power alignment, aligned
-  composite pattern, identification of the $\omega_a$-coefficient
-  with $c_k$, and the generic q-adic exclusion for
-  $a \notin \{2, 3, 4, 7\}$. No proof is claimed for any
-  interface field. Design note: `lab/qadic-aligned-design.md`.
-- **`bgk2.lean`** (267 lines, unchecked draft) --- Section 3.1,
-  second module, design skeleton at the $a \ge 40$ cutoff with
-  $m_1 = \lfloor 59 m_0 / 200 \rfloor$. The floor replaces an
-  earlier ceiling: exact-integer audit showed the ceiling form
-  of the numerical interface is false at 19 values
-  $m_0 \le 58$ at $a = 40$, while the floor form holds
-  throughout $7 \le m_0 \le 5000$, keeps
-  $\lambda = m_1/m_0 \le 0.295$ so the $Q_1$ exponent bound
-  clears uniformly, and confines the finite table to
-  $7 \le m_0 \le 199$ with the analytic tail from
-  $m_0 \ge 200$, where $0.290 \le \lambda \le 0.295$. On the
-  finite table the exact central-binomial value is required
-  (at $m_0 = 10$ the coarse bound gives
-  $\lvert\delta\rvert \le 0.292 > \frac{1}{6}$, while the
-  exact value gives $0.146 < \frac{1}{6}$); the coarse
-  binomial and AM-GM estimate is retained for the tail.
-  Pade coefficient definitions in convolution form, the bridge
-  assembling oddness of $Q_1$, the factorization
-  $C_0P_1 = a^{m_0} t$ with $4 \mid t$, and the approximation
-  estimate into the determinant lower bound of `bgk1-jay.lean`
-  are recorded; integrality and parity of the Pade
-  coefficients, the series estimates, and the Pfaff-identity
-  upper bound with its table and tail are explicitly labelled
-  unproved interfaces. No proof is claimed for any interface
-  field. Design note: `lab/bgk2-design.md`.
-- **Composite certificates** (`lab/composite_certs.py`,
-  `lab/composite-certs-dump.md`,
-  `lab/composite-certs-dump.json`) --- exact-integer computation
-  over the 19 composite non-prime-power bases in $[6, 39]$,
-  giving 21 non-aligned splits ($a = 30$ contributes three):
-  15 Rule A splits (even order $t_A$) and 6 Rule B splits
-  ($a = 18, 24, 28, 36, 38, 39$, odd $t_A$), with 27
-  prime-divisor certificates. Each certificate records the
-  order $t_A$ of $\mathfrak{A}^2$ in the class group of
-  $\mathcal{O}_a$, a generator $\psi_0$ of
-  $\mathfrak{A}^{2t_A}$, and for each prime $q \mid t_A$ a
-  Gauss-reduced primitive ideal $\mathfrak{J}_q$ with
-  $1 < N(\mathfrak{J}_q) < \frac{(a-1)(3a+1)}{4}$ and
-  multipliers $\mu, \nu$ satisfying the norm-balance identity
-  required by `nonprincipal_of_cert`. Every Rule B split has
-  $\gcd(\Psi_y, \Phi_y) > 1$, so the valuation kill covers
-  all of them and no matrix-recurrence witness is needed.
-  All norm, membership, and minimality assertions were
-  verified in exact integer arithmetic; transcription into
-  Lean (`composite_certs.lean`) remains to be done.
+- **`qadic_aligned_jay.lean`** (558 lines, no `sorry`,
+  unchecked, queued behind the Hensel check) --- Section 3.2,
+  mechanism 1 in full, superseding the earlier
+  `qadic_aligned.lean` design skeleton. The sequence $u_j$ with
+  $u_0 = 1$, $u_1 = 0$,
+  $u_{j+2} = (a-1)u_{j+1} - (a-1)au_j$ and its binomial-transform
+  relation to $c_k$; the divisibility
+  $(a-1)^{\lceil j/2 \rceil} \mid u_j$; exact $q$-adic valuation
+  comparisons excluding $c_k = 1$ when a prime power
+  $q \ge 5$, $9$, or $4$ divides $a - 1$, and $c_k = -1$ for
+  $a \ge 4$; existence of such a witness for every
+  $a \notin \{3, 4, 7\}$ (`seqC_ne_pm_one_all`,
+  `aligned_impossible`); and, combined with aligned collapse
+  from the Hensel layer, exclusion of every prime-power base
+  $a = p^e \ge 3$ at odd $M \ge 5$
+  (`prime_power_impossible`), with $a = 6$ as a worked instance
+  (`six_impossible`).
+- **`composite_helpers.lean`** (535 lines, no `sorry`,
+  unchecked) --- Section 3.2, mechanism 3 infrastructure: a
+  universal two-basis-vector Gauss-reduction lemma giving
+  non-principality of congruence ideals from reduced data
+  (`nonprincipal_modIdeal_of_reduced`); two-prime
+  Chinese-remainder combination (`crt_combine_two`, with the
+  `dvd_pow_self` divisibility form); and the two- and
+  three-prime aligned-collapse, Rule A, and Rule B kill
+  wrappers consumed by the generated certificates.
+- **`gen_composite_certs.py`** (502 lines) and
+  **`composite_certs.lean`** (684 lines, no `sorry`, unchecked)
+  --- the certificate generator and its output. The generator
+  ran cleanly with all exact-integer assertions passing,
+  producing 21 splits over the 19 composite non-prime-power
+  bases in $[6, 39]$: 15 Rule A splits with even order $t_A$
+  and 6 Rule B splits ($a = 18, 24, 28, 36, 38, 39$) with odd
+  $t_A$ and valuation-kill gcds $g = 4759$, $199105619$,
+  $318655$, $52079$, $1505899$, $11106071$ respectively. The
+  generated file proves one `base_<a>_impossible` theorem per
+  composite base and assembles them with
+  `prime_power_impossible` into `trackB_closed`: no solution
+  with $3 \le a \le 39$ and odd $M = 2m_0 + 1 \ge 5$
+  ($m_0 \ge 2$), in the quadratic form
+  $(a-1)(2b+1)^2 + (3a+1) = 4a^{2m_0+1}$.
+- **`bgk2_jay.lean`** (1465 lines, no `sorry`, unchecked) ---
+  Section 3.1, second module in full at the floor schedule
+  $m_1 = \lfloor 59 m_0 / 200 \rfloor$, $m_2 = m_1 + m_0$,
+  superseding the `bgk2.lean` design skeleton. A self-contained
+  $2$-adic factorial split (no `padicValNat`) giving the exact
+  denominator-clearing factor
+  $C(m_2, 2) = 2^{m_2 + v_2(m_2!)}$ with
+  $2\,C(m_2, 2) \le 4^{m_2}$; Pascal integrality of the odd
+  falling products, defining the exact integer approximants
+  $Q_1$, $t$, and $C_0P_1 = a^{m_0} t$ directly in all-positive
+  Pfaff form, with $Q_1$ odd unconditionally, $2^{m_0} \mid t$
+  hence $4 \mid t$, $Q_1 > 0$, and the Pfaff upper bound
+  $Q_1 \le C(m_2, 2)\,a^{m_2}\,\frac{a}{a-1}\binom{m_1+m_2}{m_1}$.
+  A single integration-by-parts master theorem, proved by the
+  fundamental theorem of calculus inductively in the two
+  exponents with no Gamma or Beta imports, gives the exact
+  integral representation of
+  $\delta = C_0P_1 - \sqrt{\frac{a-1}{a}}\,Q_1$ and the
+  elementary Beta upper bound `deltaBetaBound`, together with
+  the one-shot bridge `bgk_contradiction_of_bounds` into
+  `q1_lower_bound_of_four_dvd` from `bgk1-jay.lean`.
+- **`bgk3_jay.lean`** (503 lines, no `sorry`, unchecked) ---
+  Section 3.1, analytic bounds. The $Q_1$ bound holds for all
+  $a \ge 40$ and all $m_0 \ge 7$ with no finite table
+  (`Q_bound_all`): the binomial estimate at $x = \frac{3}{16}$
+  with $10 m_1 \le 3 m_0$ reduces it to the single rational
+  inequality
+  $\left(\frac{40}{39}\right)^{10}
+  \left(\left(\frac{8}{65}\right)^{10}
+  \left(\frac{40960}{39}\right)^3\right)^4 < 1$.
+  For $\delta$, monotonicity in $a \ge 40$ and
+  $C(m_2, 2) \le \frac{1}{2}4^{m_2}$ give a coarse bound at
+  $a = 40$; an exact 27-slot rational contraction shows the
+  coarse bound does not increase under $m_0 \mapsto m_0 + 17$
+  for $m_0 \ge 24$ (five slots bounded by $\frac{59}{318}$,
+  twenty-two by $\frac{268}{318}$), reducing
+  $\lvert\delta\rvert \le \frac{1}{6}$ for all $a \ge 40$,
+  $m_0 \ge 7$ to a pure natural-number check on the 34 values
+  $7 \le m_0 \le 40$ (`delta_bound_of_table`).
+- **`bgk4_jay.lean`** (41 lines, no `sorry`, unchecked) ---
+  the 34-integer table discharged by `decide`
+  (`delta_table_7_40`), giving `delta_bound_all`, and the
+  complete large-base closure `trackA_closed`: no solution
+  $\mathrm{repunit}\ a\ (2m_0+1) = \mathrm{repunit}\ b\ 3$
+  with $a \ge 40$ and $m_0 \ge 7$, i.e. odd $M \ge 15$.
+- **`h1_complete_jay.lean`** (227 lines, no `sorry`,
+  unchecked) --- final assembly. The algebraic bridges between
+  the repunit, geometric
+  $(a-1)(b^2+b+1)+1 = a^M$, and quadratic forms; inline Runge
+  squeezes excluding $M = 5$ for $a \ge 3$ and $M = 7, 9$ for
+  $a \ge 40$ by consecutive-square comparison; and
+  `h1_complete` / `h1_complete_geom`, which combine
+  `trackA_closed`, `trackB_closed`, and the inline squeezes to
+  reduce H1 to a three-field interface `TrackCMain` carrying
+  the boundary theorems already established upstream:
+  $a = 2$ (Ramanujan-Nagell, giving $(b, M) = (5, 5)$ and
+  $(90, 13)$), $M = 11$ at $a \ge 40$, and $M = 13$ at
+  $a \ge 40$. Instantiating that interface and passing kernel
+  checking would close H1 unconditionally on the three
+  standard axioms; neither step is claimed here.
 
 ### 4.3 Remaining formalization work for H1
 
-- Section 3.1, remaining modules, drafted in `bgk2.lean`:
-  construction of the Pade pair with $Q_1$ odd and $4 \mid t$;
-  the Pfaff-identity upper bound for $Q_1$ with the binomial and
-  AM-GM estimates; the integer table for $7 \le m_0 \le 199$
-  with exact central-binomial values and the tail induction
-  from $m_0 \ge 200$.
-- Section 3.2, remaining layers: kernel-check verdict for
-  `hensel_split_full.lean`; the generic q-adic exclusion for
-  prime powers and the aligned composite pattern, drafted in
-  `qadic_aligned.lean`; transcription of the computed
-  21-split composite certificate data into Lean.
-- Assembly with the boundary cases of Section 2, giving H1
-  unconditionally on the three standard axioms.
+- Kernel-check verdicts, in dependency order, for
+  `hensel_split_full.lean` (third check in progress after the
+  14-error second check), `qadic_aligned_jay.lean`,
+  `composite_helpers.lean` with `composite_certs.lean`,
+  `bgk2_jay.lean`, `bgk3_jay.lean` with `bgk4_jay.lean`, and
+  `h1_complete_jay.lean`, repairing any further localized
+  tactic errors the checks report.
+- Instantiation of the `TrackCMain` interface in
+  `h1_complete_jay.lean` with the three boundary theorems
+  already established upstream ($a = 2$, $M = 11$, $M = 13$),
+  giving H1 unconditionally on the three standard axioms.
 
 ## 5. Submission status and the remaining cases
 
