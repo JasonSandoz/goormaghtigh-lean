@@ -1,4 +1,6 @@
-import Mathlib
+import Mathlib.Data.ZMod.Basic
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 
 /-!
 # C_4 (`n = 8`, `t = 4`) — Module 1: Mod-5 Cantor Orbit Sieve & 5-adic Tail Bound
