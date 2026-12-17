@@ -29,7 +29,7 @@ prime-power exclusion (`qadic_aligned_jay.lean`, 568 lines), the
 composite-base helpers and generated certificates
 (`composite_helpers.lean`, 535 lines; `composite_certs.lean`,
 684 lines, closing $3 \le a \le 39$), the remaining
-Bennett-Gherga-Kreso modules (`bgk2_jay.lean`, 1465 lines;
+Bennett-Gherga-Kreso modules (`bgk2_jay.lean`, 1546 lines;
 `bgk3_jay.lean`, 503 lines; `bgk4_jay.lean`, 41 lines, closing
 $a \ge 40$ for odd $M \ge 15$), and the final assembly
 (`h1_complete_jay.lean`, 227 lines), which reduces H1 to three
@@ -43,8 +43,15 @@ q-adic layer) completed with no errors, no `sorry`, only linter
 warnings, and standard axioms for `seqC_ne_pm_one_all`,
 `aligned_impossible`, `prime_power_impossible`, and
 `six_impossible` (`qadic_check3.log`), closing every prime-power
-base $a = p^e \ge 3$ at odd $M \ge 5$. The remaining files are
-queued behind it in dependency order (Section 4).
+base $a = p^e \ge 3$ at odd $M \ge 5$. The second
+Bennett-Gherga-Kreso module has likewise passed kernel checking:
+the seventh check of the assembled file (first module, second
+module) completed with exit status 0, no errors, no `sorry`, and
+standard axioms for `Cm2_le_half_four_pow`, `odd_Q1Int`,
+`four_dvd_tInt`, `Q1Int_upper_bound`, `delta_eq_integral`,
+`delta_abs_le_beta_bound`, and `bgk_contradiction_of_bounds`
+(`bgk2_check7.log`). The remaining files are
+queued in dependency order (Section 4).
 Cases H2 and H3 remain open, with partial reductions recorded in
 Section 5.
 
@@ -250,11 +257,13 @@ sources.
 | `quad_ideal_bridge.lean` (569) | Section 3.2, algebraic core: the order $\mathcal{O}_a$ as pairs of integers with norm, conjugation, and trace; discriminant identity $\operatorname{disc}(\mathcal{O}_a) = -(a-1)(3a+1)$; the six exact identities for $\gamma_u$, $\gamma_1$, $\bar\alpha_a$, and $\beta_\pm$; $N(\beta_\pm) = a^{2k+2}$ on a solution; unit group $\{\pm 1\}$ for $a \ge 3$; certificate non-principality under the norm-balance hypothesis $N(\mu)\,N(\mathfrak{K}) = N(\nu)\,N(\mathfrak{J})$; the $yCoeff$ recurrence; and non-principality of $\mathfrak{P}_2^4$ at $a = 6$. Third check passed with no errors and standard axioms for `disc_eq`, `gamma_identities`, `beta_norms`, `units`, `nonprincipal_of_cert`, `aligned_yCoeff_eq_pm_one`, and `spikeJ_nonprincipal`. See `quad_ideal_bridge3.log` |
 | `hensel_split_full.lean` (2040) | Section 3.2, prime-splitting layer on `QuadElt`/`IdealCert` with no Dedekind-domain or class-group API: canonical root $c_0 = \lfloor a/2 \rfloor + 1$ with $f_a(c_0) = a^2$, $f_a'(c_0) = a + 1$; Hensel lift and uniqueness; exclusive prime-power dichotomy for $\phi_c(\gamma_u)$; congruence ideals, principality from a norm-matching member, and Chinese-remainder lifting; Master Theorems 1--3 (aligned collapse, order-divisibility with Rule A kills, Rule B collapse and valuation kill); and the end-to-end $a = 6$ test. Sixth check passed with exit status 0, no errors, no `sorry`, and standard axioms for all 15 principal declarations. See `hensel_full_check6.log` |
 | `qadic_aligned_jay.lean` (568) | Section 3.2, mechanism 1: auxiliary sequence $u_j$ with $u_0 = 1$, $u_1 = 0$, $u_{j+2} = (a-1)u_{j+1} - (a-1)au_j$, its binomial-transform relation to $c_k$, and $(a-1)^{\lceil j/2 \rceil} \mid u_j$; exact $q$-adic valuation comparisons excluding $c_k = \pm 1$ ($k \ge 2$) whenever a prime power $q \ge 5$, $9$, or $4$ divides $a - 1$, with such a witness for every $a \notin \{3, 4, 7\}$; combined with the stride instances and aligned collapse, exclusion of all aligned solutions for $a \ge 3$ (`aligned_impossible`) and of every prime-power base $a = p^e \ge 3$ at odd $M \ge 5$ (`prime_power_impossible`), with $a = 6$ end to end (`six_impossible`). Third check passed with no errors, no `sorry`, only linter warnings, and standard axioms for all four principal declarations. See `qadic_check3.log` |
+| `bgk2_jay.lean` (1546) | Section 3.1, second module at the floor schedule $m_1 = \lfloor 59 m_0 / 200 \rfloor$, $m_2 = m_1 + m_0$: self-contained $2$-adic factorial split with exact denominator-clearing factor $C(m_2, 2) = 2^{m_2 + v_2(m_2!)}$ and $2\,C(m_2, 2) \le 4^{m_2}$; exact integer approximants $Q_1$, $t$, $C_0P_1$ in all-positive Pfaff form, with $Q_1$ odd, $4 \mid t$, $Q_1 > 0$, and the Pfaff upper bound; a single integration-by-parts master theorem by the fundamental theorem of calculus in the two exponents, giving the exact integral representation of $\delta = C_0P_1 - \sqrt{\frac{a-1}{a}}\,Q_1$ and the elementary Beta upper bound; and the bridge `bgk_contradiction_of_bounds` into the first module. Seventh check passed with exit status 0, no errors, no `sorry`, and standard axioms for all seven principal declarations. See `bgk2_check7.log` |
 
 ### 4.2 Files under active development
 
 All remaining components of Section 3 are written in full with
-no `sorry`. The Hensel and q-adic layers have passed kernel
+no `sorry`. The Hensel layer, the q-adic layer, and the second
+Bennett-Gherga-Kreso module have passed kernel
 checking in full (Section 4.1); the rest are awaiting
 kernel-check verdicts, in the order composite helpers and
 certificates,
@@ -347,7 +356,10 @@ have likewise passed checking in full.
   with $3 \le a \le 39$ and odd $M = 2m_0 + 1 \ge 5$
   ($m_0 \ge 2$), in the quadratic form
   $(a-1)(2b+1)^2 + (3a+1) = 4a^{2m_0+1}$.
-- **`bgk2_jay.lean`** (1465 lines, no `sorry`, unchecked) ---
+- **`bgk2_jay.lean`** (1546 lines, no `sorry`; seventh
+  kernel check passed with exit status 0 and no errors, recorded
+  in `bgk2_check7.log`, with standard axioms for all seven
+  principal declarations) ---
   Section 3.1, second module in full at the floor schedule
   $m_1 = \lfloor 59 m_0 / 200 \rfloor$, $m_2 = m_1 + m_0$,
   superseding the `bgk2.lean` design skeleton. A self-contained
@@ -412,7 +424,7 @@ have likewise passed checking in full.
 
 - Kernel-check verdicts, in dependency order, for
   `composite_helpers.lean` with `composite_certs.lean`,
-  `bgk2_jay.lean`, `bgk3_jay.lean` with `bgk4_jay.lean`, and
+  `bgk3_jay.lean` with `bgk4_jay.lean`, and
   `h1_complete_jay.lean`, repairing any further localized
   tactic errors the checks report.
 - Instantiation of the `TrackCMain` interface in
