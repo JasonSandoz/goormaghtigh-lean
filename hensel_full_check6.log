@@ -1,0 +1,18 @@
+/home/hatch/workspace/goormaghtigh/hensel_full_check.lean:668:49: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'GoormaghtighHensel.hensel_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighHensel.hensel_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighHensel.gamma_split_at_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighHensel.isPrincipal_of_mem_and_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighHensel.crt_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighHensel.aligned_eq_of_prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighHensel.order_dvd_of_nonprincipal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighHensel.ruleA_kill_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighHensel.ruleA_kill_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighHensel.order_prime_pow_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighHensel.ruleB_collapse_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighHensel.ruleB_gcd_kill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighHensel.six_implies_aligned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighHensel.ruleB_kill_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighHensel.ruleB_kill_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
