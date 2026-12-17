@@ -49,6 +49,12 @@ def trace (r : ℤ) (α : QuadElt) : ℤ := 2 * α.x + r * α.y
 theorem mul_one_right (r s : ℤ) (α : QuadElt) : mul r s α ⟨1, 0⟩ = α := by
   ext <;> dsimp [mul] <;> ring
 
+theorem mul_one_left (r s : ℤ) (α : QuadElt) : mul r s ⟨1, 0⟩ α = α := by
+  ext <;> dsimp [mul] <;> ring
+
+theorem mul_neg_one_left (r s : ℤ) (α : QuadElt) : mul r s ⟨-1, 0⟩ α = neg α := by
+  ext <;> dsimp [mul, neg] <;> ring
+
 theorem mul_assoc (r s : ℤ) (α β γ : QuadElt) :
     mul r s (mul r s α β) γ = mul r s α (mul r s β γ) := by
   ext <;> dsimp [mul] <;> ring
@@ -138,6 +144,11 @@ def gammaElt (a b : ℕ) : QuadElt :=
 
 def gamma1 (a : ℕ) : QuadElt := gammaElt a 0
 
+theorem gammaElt_y (a b : ℕ) : (gammaElt a b).y = 1 := by
+  by_cases he : Even a
+  · simp only [gammaElt, if_pos he]
+  · simp only [gammaElt, if_neg he]
+
 def alphaBar (a : ℕ) : QuadElt :=
   if Even a then ⟨((a : ℤ) + 2) / 2, -1⟩
   else ⟨((a : ℤ) + 1) / 2, -1⟩
@@ -173,43 +184,39 @@ private theorem gammaElt_even {a m : ℕ} (he : Even a) (hm : a = m + m) (b : �
     gammaElt a b = ⟨(2 * (m : ℤ) - 1) * b + ((m : ℤ) - 1), 1⟩ := by
   simp only [gammaElt, if_pos he]
   have hdiv : ((a : ℤ) - 2) / 2 = (m : ℤ) - 1 := ediv2_eq (by subst hm; push_cast; ring)
-  ext <;> dsimp
-  · rw [hdiv]; subst hm; push_cast; ring
-  · rfl
+  rw [hdiv]; subst hm; congr 1; push_cast; ring
 
 private theorem gammaElt_odd {a m : ℕ} (ho : ¬ Even a) (hm : a = 2 * m + 1) (b : ℕ) :
     gammaElt a b = ⟨(m : ℤ) * (2 * b + 1), 1⟩ := by
   simp only [gammaElt, if_neg ho]
   have hdiv : ((a : ℤ) - 1) / 2 = (m : ℤ) := ediv2_eq (by subst hm; push_cast; ring)
-  ext <;> dsimp
-  · rw [hdiv]
-  · rfl
+  rw [hdiv]
 
 private theorem alphaBar_even {a m : ℕ} (he : Even a) (hm : a = m + m) :
     alphaBar a = ⟨(m : ℤ) + 1, -1⟩ := by
   simp only [alphaBar, if_pos he]
   have hdiv : ((a : ℤ) + 2) / 2 = (m : ℤ) + 1 := ediv2_eq (by subst hm; push_cast; ring)
-  ext <;> dsimp [hdiv]
+  rw [hdiv]
 
 private theorem alphaBar_odd {a m : ℕ} (ho : ¬ Even a) (hm : a = 2 * m + 1) :
     alphaBar a = ⟨(m : ℤ) + 1, -1⟩ := by
   simp only [alphaBar, if_neg ho]
   have hdiv : ((a : ℤ) + 1) / 2 = (m : ℤ) + 1 := ediv2_eq (by subst hm; push_cast; ring)
-  ext <;> dsimp [hdiv]
+  rw [hdiv]
 
 private theorem betaMinus_even {a m : ℕ} (he : Even a) (hm : a = m + m) (b : ℕ) :
     betaMinus a b = ⟨(m : ℤ) * (b + 2), -(b : ℤ)⟩ := by
   simp only [betaMinus, if_pos he]
   have hdiv : (a : ℤ) * (b + 2) / 2 = (m : ℤ) * (b + 2) :=
     ediv2_eq (by subst hm; push_cast; ring)
-  ext <;> dsimp [hdiv]
+  rw [hdiv]
 
 private theorem betaMinus_odd {a m : ℕ} (ho : ¬ Even a) (hm : a = 2 * m + 1) (b : ℕ) :
     betaMinus a b = ⟨(m : ℤ) * b + 2 * m + 1, -(b : ℤ)⟩ := by
   simp only [betaMinus, if_neg ho]
   have hdiv : ((a : ℤ) * b + 2 * a - b) / 2 = (m : ℤ) * b + 2 * m + 1 :=
     ediv2_eq (by subst hm; push_cast; ring)
-  ext <;> dsimp [hdiv]
+  rw [hdiv]
 
 theorem betaPlus_eq_conj_betaMinus (a b : ℕ) :
     betaPlus a b = QuadElt.conj (rOf a) (betaMinus a b) := by
@@ -259,7 +266,7 @@ theorem gamma_identities (a b : ℕ) :
     have hs := sOf_even he' hm
     have hg := gammaElt_even he' hm b
     have hg1 : gamma1 a = ⟨(m : ℤ) - 1, 1⟩ := by
-      unfold gamma1; rw [gammaElt_even he' hm 0]; ext <;> dsimp <;> ring
+      unfold gamma1; rw [gammaElt_even he' hm 0]; ext; dsimp; ring
     have haB := alphaBar_even he' hm
     have hbm := betaMinus_even he' hm b
     have hbp : betaPlus a b = ⟨(m : ℤ) * (b + 2) - b, (b : ℤ)⟩ := by
@@ -267,18 +274,18 @@ theorem gamma_identities (a b : ℕ) :
     rw [hr, hs, hg, hg1, haB, hbm, hbp]
     subst hm
     refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
-    · dsimp [QuadElt.norm]; push_cast; ring
-    · dsimp [QuadElt.norm]; push_cast; ring
-    · ext <;> dsimp [QuadElt.mul, QuadElt.smul] <;> push_cast <;> ring
-    · dsimp [QuadElt.trace]; push_cast; ring
-    · ext <;> dsimp [QuadElt.mul, QuadElt.conj, QuadElt.smul] <;> push_cast <;> ring
-    · ext <;> dsimp [QuadElt.mul, QuadElt.conj, QuadElt.smul] <;> push_cast <;> ring
+    · dsimp [QuadElt.norm]; ring
+    · dsimp [QuadElt.norm]; ring
+    · ext <;> dsimp [QuadElt.mul, QuadElt.smul] <;> ring
+    · dsimp [QuadElt.trace]; ring
+    · ext <;> dsimp [QuadElt.mul, QuadElt.conj, QuadElt.smul] <;> ring
+    · ext <;> dsimp [QuadElt.mul, QuadElt.conj, QuadElt.smul] <;> ring
   · obtain ⟨m, hm⟩ := Nat.not_even_iff_odd.mp he
     have hr : rOf a = 0 := by simp only [rOf, if_neg he]
     have hs := sOf_odd he hm
     have hg := gammaElt_odd he hm b
     have hg1 : gamma1 a = ⟨(m : ℤ), 1⟩ := by
-      unfold gamma1; rw [gammaElt_odd he hm 0]; ext <;> dsimp <;> ring
+      unfold gamma1; rw [gammaElt_odd he hm 0]; ext; dsimp; ring
     have haB := alphaBar_odd he hm
     have hbm := betaMinus_odd he hm b
     have hbp : betaPlus a b = ⟨(m : ℤ) * b + 2 * m + 1, (b : ℤ)⟩ := by
@@ -286,12 +293,12 @@ theorem gamma_identities (a b : ℕ) :
     rw [hr, hs, hg, hg1, haB, hbm, hbp]
     subst hm
     refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
-    · dsimp [QuadElt.norm]; push_cast; ring
-    · dsimp [QuadElt.norm]; push_cast; ring
-    · ext <;> dsimp [QuadElt.mul, QuadElt.smul] <;> push_cast <;> ring
-    · dsimp [QuadElt.trace]; push_cast; ring
-    · ext <;> dsimp [QuadElt.mul, QuadElt.conj, QuadElt.smul] <;> push_cast <;> ring
-    · ext <;> dsimp [QuadElt.mul, QuadElt.conj, QuadElt.smul] <;> push_cast <;> ring
+    · dsimp [QuadElt.norm]; ring
+    · dsimp [QuadElt.norm]; ring
+    · ext <;> dsimp [QuadElt.mul, QuadElt.smul] <;> ring
+    · dsimp [QuadElt.trace]; ring
+    · ext <;> dsimp [QuadElt.mul, QuadElt.conj, QuadElt.smul] <;> ring
+    · ext <;> dsimp [QuadElt.mul, QuadElt.conj, QuadElt.smul] <;> ring
 
 theorem trace_gammaElt (a b : ℕ) :
     QuadElt.trace (rOf a) (gammaElt a b) = ((a : ℤ) - 1) * (2 * b + 1) := by
@@ -309,8 +316,7 @@ theorem beta_norms {a : ℕ} (ha : 3 ≤ a) (b k : ℕ)
         = 4 * (a : ℤ) ^ (2 * k + 1)) :
     QuadElt.norm (rOf a) (sOf a) (betaMinus a b) = (a : ℤ) ^ (2 * k + 2) ∧
     QuadElt.norm (rOf a) (sOf a) (betaPlus a b) = (a : ℤ) ^ (2 * k + 2) := by
-  have hgy : (gammaElt a b).y = 1 := by
-    by_cases he : Even a <;> simp only [gammaElt, if_pos, if_neg, he]
+  have hgy : (gammaElt a b).y = 1 := gammaElt_y a b
   have hN_gamma : QuadElt.norm (rOf a) (sOf a) (gammaElt a b)
       = ((a : ℤ) - 1) * (a : ℤ) ^ (2 * k + 1) := by
     have h4 := four_mul_norm (rOf a) (sOf a) (gammaElt a b)
@@ -347,7 +353,7 @@ theorem units {a : ℕ} (ha : 3 ≤ a) (ζ : QuadElt)
   have h4 := four_mul_norm (rOf a) (sOf a) ζ
   rw [h] at h4
   have hlt : 4 < -disc (rOf a) (sOf a) := by rw [disc_eq a]; linarith
-  have hzy : ζ.y = 0 := eq_zero_of_sq_add_lt hD (by
+  have hzy : ζ.y = 0 := eq_zero_of_sq_add_lt (x := QuadElt.trace (rOf a) ζ) hD (by
     have hring : QuadElt.trace (rOf a) ζ ^ 2 + (-disc (rOf a) (sOf a)) * ζ.y ^ 2
         = QuadElt.trace (rOf a) ζ ^ 2 - disc (rOf a) (sOf a) * ζ.y ^ 2 := by ring
     linarith)
@@ -400,11 +406,11 @@ theorem nonprincipal_of_cert {a : ℕ} (ha : 3 ≤ a)
   rw [hτN] at h4
   have hlt_disc : 4 * (𝔍.N : ℤ) < -disc (rOf a) (sOf a) := by
     rw [disc_eq a]; linarith
-  have hτy : τ.y = 0 := eq_zero_of_sq_add_lt hD (by
+  have hτy : τ.y = 0 := eq_zero_of_sq_add_lt (x := QuadElt.trace (rOf a) τ) hD (by
     have hring : QuadElt.trace (rOf a) τ ^ 2 + (-disc (rOf a) (sOf a)) * τ.y ^ 2
         = QuadElt.trace (rOf a) τ ^ 2 - disc (rOf a) (sOf a) * τ.y ^ 2 := by ring
     linarith)
-  have hτ_eq : τ = ⟨τ.x, 0⟩ := by ext; rfl; exact hτy
+  have hτ_eq : τ = ⟨τ.x, 0⟩ := QuadElt.ext rfl hτy
   have hτx_sq : τ.x ^ 2 = (𝔍.N : ℤ) := by
     have hsimp : τ.x ^ 2 + rOf a * τ.x * 0 + sOf a * 0 ^ 2 = τ.x ^ 2 := by ring
     dsimp [QuadElt.norm] at hτN
@@ -447,21 +453,21 @@ theorem alphaBar_cayley_hamilton (a : ℕ) :
 theorem yCoeff_zero (a : ℕ) : yCoeff a 0 = 1 := by
   unfold yCoeff powElt
   rw [QuadElt.mul_one_right]
-  by_cases he : Even a <;> simp only [gamma1, gammaElt, if_pos, if_neg, he]
+  exact gammaElt_y a 0
 
 theorem yCoeff_one (a : ℕ) : yCoeff a 1 = 1 := by
-  unfold yCoeff powElt
-  rw [QuadElt.mul_one_right]
+  dsimp only [yCoeff, powElt]
+  rw [QuadElt.mul_one_left]
   by_cases he : Even a
   · obtain ⟨m, hm⟩ := he
     have he' : Even a := ⟨m, hm⟩
     have hg1 : gamma1 a = ⟨(m : ℤ) - 1, 1⟩ := by
-      unfold gamma1; rw [gammaElt_even he' hm 0]; ext <;> dsimp <;> ring
+      unfold gamma1; rw [gammaElt_even he' hm 0]; ext; dsimp; ring
     rw [rOf, if_pos he', hg1, alphaBar_even he' hm]
     dsimp [QuadElt.mul]; ring
   · obtain ⟨m, hm⟩ := Nat.not_even_iff_odd.mp he
     have hg1 : gamma1 a = ⟨(m : ℤ), 1⟩ := by
-      unfold gamma1; rw [gammaElt_odd he hm 0]; ext <;> dsimp <;> ring
+      unfold gamma1; rw [gammaElt_odd he hm 0]; ext; dsimp; ring
     rw [rOf, if_neg he, hg1, alphaBar_odd he hm]
     dsimp [QuadElt.mul]; ring
 
@@ -495,16 +501,25 @@ theorem aligned_yCoeff_eq_pm_one {a : ℕ} (ha : 3 ≤ a) (b k : ℕ)
             (powElt (rOf a) (sOf a) (alphaBar a) k)))) :
     yCoeff a k = 1 ∨ yCoeff a k = -1 := by
   obtain ⟨ζ, hζN, hor⟩ := haligned
-  have hgy : (gammaElt a b).y = 1 := by
-    by_cases he : Even a <;> simp only [gammaElt, if_pos, if_neg, he]
   have hcg : (QuadElt.conj (rOf a) (gammaElt a b)).y = -1 := by
-    dsimp [QuadElt.conj]; omega
-  rcases units ha ζ hζN with rfl | rfl <;>
-    rcases hor with heq | heq <;>
-    (have hy := congrArg QuadElt.y heq;
-     dsimp [QuadElt.mul] at hy;
-     unfold yCoeff;
-     omega)
+    dsimp [QuadElt.conj]; rw [gammaElt_y]
+  rcases units ha ζ hζN with rfl | rfl
+  · rcases hor with heq | heq
+    · rw [QuadElt.mul_one_left] at heq
+      left; exact (congrArg QuadElt.y heq).symm.trans (gammaElt_y a b)
+    · rw [QuadElt.mul_one_left] at heq
+      right; exact (congrArg QuadElt.y heq).symm.trans hcg
+  · rcases hor with heq | heq
+    · rw [QuadElt.mul_neg_one_left] at heq
+      right
+      have hy := congrArg QuadElt.y heq
+      dsimp only [QuadElt.neg] at hy
+      rw [gammaElt_y] at hy; unfold yCoeff; omega
+    · rw [QuadElt.mul_neg_one_left] at heq
+      left
+      have hy := congrArg QuadElt.y heq
+      dsimp only [QuadElt.neg] at hy
+      rw [hcg] at hy; unfold yCoeff; omega
 
 /-! ## `a = 6` spike data (with direct non-principality proof!) -/
 
@@ -531,16 +546,17 @@ def spikeJ : IdealCert 1 24 where
     rw [hx]; ring
 
 theorem spike_gen_norm : QuadElt.norm 1 24 ⟨8, -3⟩ = 256 := by
-  dsimp [QuadElt.norm]; norm_num
+  norm_num [QuadElt.norm]
 
 /-- Immediate spike smoke test: `𝔓₂^4` (`spikeJ`) is non-principal in `O_6`. -/
-theorem spikeJ_nonprincipal : ¬ spikeJ.IsPrincipal := by
-  have hr6 : rOf 6 = 1 := by decide
-  have hs6 : sOf 6 = 24 := by decide
-  have h := nonprincipal_of_cert (a := 6) (by omega)
-    (hr6 ▸ hs6 ▸ spikeJ) (hr6 ▸ hs6 ▸ spikeJ) ⟨1, 0⟩ ⟨1, 0⟩
-    (by decide) rfl (fun α hα => ⟨α, hα, rfl⟩) (by norm_num) (by norm_num)
-  simpa [hr6, hs6] using h
+private theorem spikeJ_nonprincipal_aux {r s : ℤ} (hr : r = rOf 6) (hs : s = sOf 6)
+    (J : IdealCert r s) (hN : J.N = 16) : ¬ J.IsPrincipal := by
+  subst hr; subst hs
+  exact nonprincipal_of_cert (a := 6) (by omega) J J ⟨1, 0⟩ ⟨1, 0⟩
+    (by decide) rfl (fun α hα => ⟨α, hα, rfl⟩) (by omega) (by omega)
+
+theorem spikeJ_nonprincipal : ¬ spikeJ.IsPrincipal :=
+  spikeJ_nonprincipal_aux (by decide) (by decide) spikeJ rfl
 
 #print axioms disc_eq
 #print axioms gamma_identities
