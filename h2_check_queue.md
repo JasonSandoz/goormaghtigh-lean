@@ -10,3 +10,4 @@ Patch/restart each, commit h2 before+after green detailed+README.
 8. c5_mod3_sieve
 9. h2_p2_trap_core
 10. h2_architectureA_hypotheses
+11. h2_abc_reduction
