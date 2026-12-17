@@ -104,7 +104,15 @@ no `sorry`, and standard axioms
 {`propext`, `Classical.choice`, `Quot.sound`} for
 `GoormaghtighH2R2H1.H1`. This closes only the $t = 2$ leaf;
 H2 for $t \ge 3$ remains open. See also the audit note
-`lab/h2-trackb-audit.md`.
+`lab/h2-trackb-audit.md`. Two further H2 files,
+`h2_free_kills.lean` (320 lines) and `h2_trackB_engine.lean`
+(530 lines), have been extracted in token-verified form and
+committed to this branch before kernel checking: their check
+is pending, and no result from either file is claimed as
+proved until that check passes with no errors, no `sorry`,
+and standard axioms. Even conditional on a passing check,
+they would not close H2 in general: the large-$a$ wall
+described in Section 5 remains open.
 
 A result is described as proved in this document only when the
 corresponding Lean file has passed kernel checking with no errors,
@@ -502,6 +510,49 @@ have likewise passed checking in full.
   errors and standard axioms, closing H1 unconditionally
   (`h1_unconditional_check2.log`).
 
+- **`h2_free_kills.lean`** (320 lines; extracted,
+  token-verified, **unchecked --- kernel check pending**) ---
+  H2 universal exclusions and the quadratic bridge. In this
+  file the letters are $(x, y) = (b, a)$ in the notation of
+  Section 1, so a solution is written
+  $b^2 + b + 1 = R_{2t}(a)$ with $a \ge 2$ and $t \ge 2$.
+  The stated contents are the even-length factorisation
+  $$R_{2t}(a) = (a^t + 1)\,R_t(a),$$
+  the quadratic-order equation
+  $$(a - 1)(2b + 1)^2 + (3a + 1) = 4a^{2t},$$
+  and the exclusions: $a$ is even; $a \not\equiv 1 \pmod 3$
+  (with parity, $a \not\equiv 4 \pmod 6$);
+  $a \equiv 2 \pmod 3$ forces $t$ odd, the proof using the
+  prime-factor obstruction at primes $p \equiv 2 \pmod 3$
+  via $\left(\frac{-3}{p}\right) = -1$; $9 \nmid a^t + 1$;
+  and $a - 1$ is not a square. These are statements of the
+  extracted file, not checked results, until the pending
+  kernel check passes.
+- **`h2_trackB_engine.lean`** (530 lines; extracted,
+  token-verified, **unchecked --- kernel check pending**) ---
+  the H2 Track B engine in the quadratic order
+  $\mathcal{O}_a$, importing `quad_ideal_bridge.lean`,
+  `hensel_split.lean`, and `h2_free_kills.lean`, with the
+  same letter convention $(x, y) = (b, a)$. The stated
+  contents are: $N(\gamma) = (a - 1)a^{2t}$ on a solution
+  of $(a - 1)(2b + 1)^2 + (3a + 1) = 4a^{2t}$; no element
+  $\zeta \in \mathcal{O}_a$ has $N(\zeta) = a - 1$;
+  aligned branches and prime-power bases $a = p^e$ are
+  excluded (`h2_aligned_impossible_core`,
+  `h2_prime_power_impossible`), in particular every
+  $a = 2^e$ without recourse to Ramanujan-Nagell; on a
+  non-aligned split $a = AB$ with $a$ even, elements
+  $\eta$ and $\rho = \eta^2/(a - 1)$ are constructed with
+  $$N(\eta) = (a - 1)A^{4t}, \qquad N(\rho) = A^{8t};$$
+  and a one-element Rule A exclusion
+  (`h2_ruleA_kill_core`, `h2_ruleA_kill_pos`,
+  `h2_ruleA_kill_neg`) applies to any split carrying an
+  element $\psi_0$ of norm $A^d$ in the corresponding
+  congruence ideal with $8 \nmid d$, with no class-group
+  input and no Gauss reduction. As with
+  `h2_free_kills.lean`, none of this is claimed as proved
+  until the pending kernel check passes.
+
 ### 4.3 Remaining formalization work for H1
 
 None. The `TrackCMain` interface is instantiated in
@@ -544,11 +595,43 @@ permitted.
   hypotheses); the corrected specification is analysed in
   `lab/bs-leaf-spec-audit.md`.
 
-For **H2**, the $t = 2$ leaf ($M = 2t = 4$, upstream
-`R1.H2.R2.H1`) is closed on this branch by `h2_r2_h1.lean`
-(Section 4.1); $t \ge 3$ remains open. In general the open
-branches are $a \equiv 0 \pmod 6$ and
-$a \equiv 2 \pmod{18}$. Planned approaches include descents at
+For **H2** ($N = 3$, $M = 2t$ even, $t \ge 2$), the
+$t = 2$ leaf ($M = 2t = 4$, upstream `R1.H2.R2.H1`) is
+closed on this branch by `h2_r2_h1.lean` (Section 4.1):
+its check is green, with exit status 0, no errors, no
+`sorry`, and standard axioms. The case $t \ge 3$ remains
+open. In general the open branches are
+$a \equiv 0 \pmod 6$ and $a \equiv 2 \pmod{18}$.
+
+Two H2 files have now been extracted in token-verified
+form and committed to this branch ahead of kernel
+checking (Section 4.2): `h2_free_kills.lean` (320 lines),
+stating the factorisation $R_{2t}(a) = (a^t + 1)R_t(a)$,
+the bridge $(a - 1)(2b + 1)^2 + (3a + 1) = 4a^{2t}$, and
+the universal exclusions $2 \mid a$,
+$a \not\equiv 1 \pmod 3$, $a \equiv 2 \pmod 3 \Rightarrow
+2 \nmid t$, $9 \nmid a^t + 1$, and $a - 1 \ne c^2$; and
+`h2_trackB_engine.lean` (530 lines), stating the Track B
+engine in $\mathcal{O}_a$: $N(\gamma) = (a - 1)a^{2t}$,
+the impossibility of $N(\zeta) = a - 1$, exclusion of
+aligned branches and of prime-power bases $a = p^e$, the
+elements $\eta$, $\rho$ with $N(\eta) = (a - 1)A^{4t}$
+and $N(\rho) = A^{8t}$ on a non-aligned split $a = AB$,
+and the one-element Rule A exclusion when a norm-$A^d$
+element exists with $8 \nmid d$. The kernel check of
+both files is pending; until it passes with no errors,
+no `sorry`, and axioms contained in
+{`propext`, `Classical.choice`, `Quot.sound`}, these
+statements carry the status of extracted, unchecked
+formalization, and no H2 result beyond the $t = 2$ leaf
+is claimed.
+
+Conditional on that check passing, the residual problem
+is the large-$a$ wall: no bound of the form $a \le a_0$,
+and no exclusion of general large $a$ in the branches
+$a \equiv 0 \pmod 6$ and $a \equiv 2 \pmod{18}$ at
+$t \ge 3$, is presently available, and neither extracted
+file supplies one. Planned approaches include descents at
 $a = t^2$ and $a = t^2 - 1$, an orbit classification for
 $a \le 1000$, and a Bugeaud-Laurent type argument beginning at
 $a = 12$; the matrix lifting lemma and the non-principality lemma
