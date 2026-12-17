@@ -1,0 +1,21 @@
+[1_oscillator] ok in 5.19s
+[2_projectile_drag] ok in 12.01s
+[3_lorenz_chaos] ok in 7.42s
+[4_sir_epidemic] ok in 5.53s
+[5_neural_ode_fit] ok in 2.27s
+
+=== Headline numbers (see results.json for full data) ===
+1 oscillator dx/dzeta dual=-3.6236585456 err_vs_analytic=6.82e-11 dual/float cost=18.27x
+2 projectile dy/dc dual=-579.431990 best FD err vs dual=2.49e-07 nodrag dy err=2.81e-12
+3 Lorenz T=1.0: |tangent|=1.658 growth/time=0.505 dual-vs-variational rel=1.67e-17 FD rel errs={'h0.0001': '4.2e-10', 'h1e-06': '1.4e-09', 'h1e-08': '1.8e-07'}
+3 Lorenz T=2.0: |tangent|=17.83 growth/time=1.440 dual-vs-variational rel=1.62e-15 FD rel errs={'h0.0001': '2.1e-07', 'h1e-06': '2.8e-09', 'h1e-08': '9.0e-07'}
+3 Lorenz T=5.0: |tangent|=112.3 growth/time=0.944 dual-vs-variational rel=5.38e-15 FD rel errs={'h0.0001': '2.9e-08', 'h1e-06': '5.3e-09', 'h1e-08': '8.5e-07'}
+3 Lorenz T=10.0: |tangent|=8305 growth/time=0.902 dual-vs-variational rel=1.00e-14 FD rel errs={'h0.0001': '3.2e-02', 'h1e-06': '3.0e-06', 'h1e-08': '8.6e-07'}
+4 SIR peak I=0.303812 at t=26.7 dpeak/dbeta dual=1.204603 FD=1.204603 dRinf/dbeta dual=0.671941 analytic=0.671925
+5 pendulum fit noiseless/dual: g=9.81000000 err=1.78e-15 iters=5 mse=1.28e-31 time=156.7ms
+5 pendulum fit noiseless/central_fd: g=9.81000000 err=1.78e-15 iters=5 mse=1.28e-31 time=32.0ms
+5 pendulum fit noise_sigma_1e-3/dual: g=9.81005636 err=5.64e-05 iters=7 mse=6.86e-07 time=185.5ms
+5 pendulum fit noise_sigma_1e-3/central_fd: g=9.81005636 err=5.64e-05 iters=11 mse=6.86e-07 time=67.4ms
+5 Jacobian cost: dual=25.14ms centralFD=3.36ms float=1.68ms dual/float=15.00x
+
+wrote /home/hatch/workspace/goormaghtigh/dual-number-sign-lock-cs-ai/batch7/results.json

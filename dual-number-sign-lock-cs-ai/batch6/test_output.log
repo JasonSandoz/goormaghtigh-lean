@@ -1,0 +1,11 @@
+test_demo1_methods_agree (test_batch6.TestBatch6.test_demo1_methods_agree) ... ok
+test_demo1_quotient_identity (test_batch6.TestBatch6.test_demo1_quotient_identity) ... ok
+test_demo2_abstract_sound (test_batch6.TestBatch6.test_demo2_abstract_sound) ... ok
+test_demo3_parity_prop_sound (test_batch6.TestBatch6.test_demo3_parity_prop_sound) ... ok
+test_demo4_sieve_sound_small (test_batch6.TestBatch6.test_demo4_sieve_sound_small) ... ok
+test_demo5_abstraction_exact (test_batch6.TestBatch6.test_demo5_abstraction_exact) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 5.967s
+
+OK

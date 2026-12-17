@@ -1,0 +1,10 @@
+test_lorenz_tangent_grows_and_matches_variational (test_batch7.TestBatch7.test_lorenz_tangent_grows_and_matches_variational) ... ok
+test_oscillator_matches_analytic (test_batch7.TestBatch7.test_oscillator_matches_analytic) ... ok
+test_pendulum_fit_recovers_g (test_batch7.TestBatch7.test_pendulum_fit_recovers_g) ... ok
+test_projectile_nodrag_anchor (test_batch7.TestBatch7.test_projectile_nodrag_anchor) ... ok
+test_sir_final_size_and_peak (test_batch7.TestBatch7.test_sir_final_size_and_peak) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 28.207s
+
+OK

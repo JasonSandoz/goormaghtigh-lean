@@ -1,0 +1,432 @@
+{
+  "demo1_hessian_accuracy": {
+    "accuracy_n8": {
+      "hyperdual_max_err": 2.2737367544323206e-13,
+      "hyperdual_grad_max_err": 2.842170943040401e-14,
+      "hyperdual_passes": 36,
+      "hyperdual_time_ms": 1.6556000000491622,
+      "fd_sweep": [
+        {
+          "h": 0.1,
+          "max_err": 2.000000000003638,
+          "time_ms": 1.6002160000425647
+        },
+        {
+          "h": 0.01,
+          "max_err": 0.020000000858772182,
+          "time_ms": 1.6128949999938413
+        },
+        {
+          "h": 0.001,
+          "max_err": 0.0002000742124437238,
+          "time_ms": 1.598793999960435
+        },
+        {
+          "h": 0.0001,
+          "max_err": 1.054081599249912e-05,
+          "time_ms": 1.578262999942126
+        },
+        {
+          "h": 1e-05,
+          "max_err": 0.0010356724697260233,
+          "time_ms": 1.5711830000100235
+        },
+        {
+          "h": 1e-06,
+          "max_err": 0.0698162092912753,
+          "time_ms": 1.6016390000004321
+        },
+        {
+          "h": 1e-07,
+          "max_err": 12.165866419081794,
+          "time_ms": 1.593355999943924
+        }
+      ],
+      "fd_best": {
+        "h": 0.0001,
+        "max_err": 1.054081599249912e-05,
+        "time_ms": 1.578262999942126
+      }
+    },
+    "scaling": [
+      {
+        "n": 2,
+        "passes": 3,
+        "hyperdual_ms": 0.029434999987643096,
+        "hyperdual_err": 2.2737367544323206e-13,
+        "analytic_ms": 0.00446700005340972,
+        "fd_ms": 0.10724100002335035,
+        "fd_err_h1e-4": 1.1190775239811046e-05
+      },
+      {
+        "n": 4,
+        "passes": 10,
+        "hyperdual_ms": 0.20785100002740364,
+        "hyperdual_err": 9.094947017729282e-13,
+        "analytic_ms": 0.009153000064543448,
+        "fd_ms": 0.3994979999788484,
+        "fd_err_h1e-4": 2.3242319002747536e-05
+      },
+      {
+        "n": 8,
+        "passes": 36,
+        "hyperdual_ms": 1.6431399999419227,
+        "hyperdual_err": 2.2737367544323206e-13,
+        "analytic_ms": 0.018227000055048848,
+        "fd_ms": 1.5991149999763365,
+        "fd_err_h1e-4": 3.025786645594053e-05
+      },
+      {
+        "n": 16,
+        "passes": 136,
+        "hyperdual_ms": 12.704305000056593,
+        "hyperdual_err": 1.1368683772161603e-13,
+        "analytic_ms": 0.03747599998860096,
+        "fd_ms": 6.482807999987017,
+        "fd_err_h1e-4": 2.465164334353176e-05
+      },
+      {
+        "n": 32,
+        "passes": 528,
+        "hyperdual_ms": 162.69607399999586,
+        "hyperdual_err": 4.547473508864641e-13,
+        "analytic_ms": 0.07837700002255588,
+        "fd_ms": 25.897991999954684,
+        "fd_err_h1e-4": 0.0002859621881725616
+      }
+    ],
+    "verdict": "Exactness win, not a speed win: roundoff-level Hessian error with no h, at O(n^2)-pass pure-Python cost.",
+    "_wall_seconds": 0.8
+  },
+  "demo2_newton_vs_gd_bfgs": {
+    "quadratic_kappa1000_n20": {
+      "gd_bb_analytic_grad": {
+        "iters": 2000,
+        "f_evals": 2527,
+        "final_f": 2.1006503141643844e-11,
+        "converged": false,
+        "time_ms": 48.80439400005798,
+        "grad_inf": 2.606467344317151e-06
+      },
+      "bfgs_analytic_grad": {
+        "iters": 30,
+        "f_evals": 121,
+        "final_f": 1.6476840808053627e-19,
+        "converged": true,
+        "time_ms": 2.5881259999778194,
+        "grad_inf": 1.6364356731119363e-09
+      },
+      "newton_hyperdual": {
+        "iters": 1,
+        "f_evals": 2,
+        "hessian_evals": 2,
+        "hyperdual_passes": 420,
+        "final_f": 4.940053775145065e-21,
+        "converged": true,
+        "time_ms": 269.61392099997283,
+        "grad_inf": 1.3037221169404424e-10
+      }
+    },
+    "rosenbrock_n10": {
+      "gd_bb_analytic_grad": {
+        "iters": 2000,
+        "f_evals": 3849,
+        "final_f": 3.191279513956368e-09,
+        "converged": false,
+        "time_ms": 114.95610399992984,
+        "grad_inf": 4.8903831517677077e-05
+      },
+      "bfgs_analytic_grad": {
+        "iters": 87,
+        "f_evals": 177,
+        "final_f": 3.348959643896093e-20,
+        "converged": true,
+        "time_ms": 7.176256999969155,
+        "grad_inf": 3.961222905243001e-09
+      },
+      "newton_hyperdual": {
+        "iters": 44,
+        "f_evals": 54,
+        "hessian_evals": 45,
+        "hyperdual_passes": 2475,
+        "final_f": 4.708513528037914e-29,
+        "converged": true,
+        "time_ms": 156.85618899999554,
+        "grad_inf": 4.485301019485631e-14
+      }
+    },
+    "logistic_d10_N200": {
+      "gd_bb_analytic_grad": {
+        "iters": 26,
+        "f_evals": 33,
+        "final_f": 0.3368485651549735,
+        "converged": true,
+        "time_ms": 1.8659339999658187,
+        "grad_inf": 2.1619423677503302e-09
+      },
+      "bfgs_analytic_grad": {
+        "iters": 62,
+        "f_evals": 63,
+        "final_f": 0.336848565154975,
+        "converged": true,
+        "time_ms": 4.356904000019313,
+        "grad_inf": 9.28770287029557e-09
+      },
+      "newton_hyperdual": {
+        "iters": 6,
+        "f_evals": 7,
+        "hessian_evals": 7,
+        "hyperdual_passes": 462,
+        "final_f": 0.3368485651549734,
+        "converged": true,
+        "time_ms": 1765.64977299995,
+        "grad_inf": 3.061448664021249e-13
+      }
+    },
+    "verdict": "Newton/hyper-dual: fewest iterations, zero derivation, but per-iteration O(n^2)-pass cost; BFGS+analytic grad often wins wall time; GD-BB slow under kappa=1000.",
+    "_wall_seconds": 7.0
+  },
+  "demo3_hvp_sharpness": {
+    "logistic_full_hessian": {
+      "max_err": 1.1102230246251565e-16,
+      "passes": 66,
+      "time_ms": 414.29412600007254,
+      "lambda_max": 0.18280535243262042,
+      "lambda_min": 0.03857569120900961,
+      "trace": 1.2375688073462596
+    },
+    "quadratic_form": {
+      "hyperdual": 0.1338153688685558,
+      "analytic": 0.13381536886855586,
+      "err": 5.551115123125783e-17,
+      "time_ms": 3.7418129999196026
+    },
+    "hutchinson_trace": {
+      "probes": 200,
+      "estimate": 1.2352069930024274,
+      "true": 1.2375688073462596,
+      "rel_err": 0.0019084307311337963,
+      "rel_err_20_probes": 0.012922176400152046,
+      "se_of_mean": 0.014512583920697384
+    },
+    "hvp": {
+      "hyperdual_max_err": 4.163336342344337e-17,
+      "hyperdual_passes": 11,
+      "hyperdual_time_ms": 91.25338000001193,
+      "fd_sweep": [
+        {
+          "h": 0.001,
+          "max_err": 1.1218667245183056e-08
+        },
+        {
+          "h": 0.0001,
+          "max_err": 1.1226412854892232e-10
+        },
+        {
+          "h": 1e-05,
+          "max_err": 1.3586978764301705e-12
+        },
+        {
+          "h": 1e-06,
+          "max_err": 1.2266687665629661e-11
+        }
+      ],
+      "fd_best": {
+        "h": 1e-05,
+        "max_err": 1.3586978764301705e-12
+      }
+    },
+    "sharpness_lanczos": {
+      "lambda_max_true": 0.18280535243262042,
+      "hyperdual_hvp": 0.1828053524326203,
+      "hyperdual_err": 1.1102230246251565e-16,
+      "fd_hvp_h1e-5": 0.18280535243363807,
+      "fd_err": 1.0176581799470341e-12,
+      "lanczos_steps": 11
+    },
+    "sam_sharpness_rho0.1": {
+      "predicted": 0.0009140267621631022,
+      "actual": 0.0009121350279024942,
+      "ratio": 0.997930329461983
+    },
+    "rosenbrock_n32": {
+      "hvp_err": 2.2737367544323206e-13,
+      "hvp_time_ms": 6.538810999927591,
+      "quad_form_time_ms": 0.34733999996205966
+    },
+    "verdict": "v^T H v / Hutchinson: exact, 1 pass, genuinely useful. HVP: exact but n passes; FD HVP error is small enough that sharpness estimates barely differ on this problem.",
+    "_wall_seconds": 4.3
+  },
+  "demo4_laplace_uncertainty": {
+    "fit": {
+      "newton_iters": 6,
+      "time_ms": 1482.8579980000995,
+      "w_map_err_norm": 0.6926203847664251,
+      "posterior_sd_min": 0.24867371245829514,
+      "posterior_sd_max": 0.3127370521029091
+    },
+    "plug-in (no uncertainty)": {
+      "logloss": 0.5108446678985482,
+      "brier": 0.16912834141460495,
+      "accuracy": 0.754,
+      "ece": 0.06062187539388678
+    },
+    "Laplace full Hessian": {
+      "logloss": 0.5053252880706387,
+      "brier": 0.16799362454663627,
+      "accuracy": 0.754,
+      "ece": 0.05234885023214276
+    },
+    "Laplace diagonal Hessian": {
+      "logloss": 0.5058967207641107,
+      "brier": 0.16814307040063964,
+      "accuracy": 0.754,
+      "ece": 0.05419205454900318
+    },
+    "true weights (oracle)": {
+      "logloss": 0.4726820235182871,
+      "brier": 0.1558172962696375,
+      "accuracy": 0.775,
+      "ece": 0.014163611872125711
+    },
+    "ood": {
+      "mean_logit_var_id": 0.6842081394740642,
+      "mean_logit_var_ood_x3": 5.607262856930239,
+      "entropy_plugin_ood": 0.20051185453768802,
+      "entropy_laplace_ood": 0.3163600658927733
+    },
+    "coverage_90ci": {
+      "trials": 60,
+      "covered": 329,
+      "total": 360,
+      "rate": 0.9138888888888889,
+      "nominal": 0.9
+    },
+    "verdict": "One hyper-dual Hessian at MAP -> posterior covariance; small ID log-loss gain, real OOD uncertainty signal, coverage reported empirically vs nominal 90%.",
+    "_wall_seconds": 26.9
+  },
+  "demo5_hessian_pruning": {
+    "n_params": 65,
+    "scales": [
+      10.0,
+      3.0,
+      1.0,
+      1.0,
+      0.3,
+      0.1
+    ],
+    "seeds": [
+      {
+        "seed": 0,
+        "base_test_mse": 0.13033996770670905,
+        "diag_time_ms": 2642.469010999889,
+        "grad_max_err": 9.43689570931383e-16,
+        "diag_fd_max_diff": 4.731753605602407e-08,
+        "h_ii_min": 0.0003075803795130461,
+        "h_ii_max": 362.41166537888716,
+        "pruned": {
+          "hessian_saliency": {
+            "0.1": 0.1314763862803973,
+            "0.2": 0.13542565268383588,
+            "0.3": 0.14653111665008967,
+            "0.5": 0.4993283412733011
+          },
+          "magnitude": {
+            "0.1": 0.17036086127083536,
+            "0.2": 0.3444439445955933,
+            "0.3": 0.7879224641423258,
+            "0.5": 1.9087709845054806
+          },
+          "random": {
+            "0.1": 1.3727593185248461,
+            "0.2": 12.142037478738919,
+            "0.3": 2.964166229419061,
+            "0.5": 1.8717241441741328
+          }
+        }
+      },
+      {
+        "seed": 1,
+        "base_test_mse": 0.026381152501871542,
+        "diag_time_ms": 2186.0203779999665,
+        "grad_max_err": 3.7192471324942744e-15,
+        "diag_fd_max_diff": 3.8707784755231955e-09,
+        "h_ii_min": 0.00020482760432437994,
+        "h_ii_max": 1213.896194632286,
+        "pruned": {
+          "hessian_saliency": {
+            "0.1": 0.02636733595565783,
+            "0.2": 0.027495458513773344,
+            "0.3": 0.03270476271649226,
+            "0.5": 0.08884849328273989
+          },
+          "magnitude": {
+            "0.1": 0.04409630939273278,
+            "0.2": 0.29182348905159405,
+            "0.3": 0.48067024168905187,
+            "0.5": 1.1684886327856125
+          },
+          "random": {
+            "0.1": 0.582103264599268,
+            "0.2": 9.378594801768271,
+            "0.3": 26.756908117345883,
+            "0.5": 3.450523396366765
+          }
+        }
+      },
+      {
+        "seed": 2,
+        "base_test_mse": 0.10300341615762543,
+        "diag_time_ms": 2122.06178200006,
+        "grad_max_err": 2.1371793224034263e-15,
+        "diag_fd_max_diff": 0.0001361967703701339,
+        "h_ii_min": 3.579004288444113e-05,
+        "h_ii_max": 872.9984215285142,
+        "pruned": {
+          "hessian_saliency": {
+            "0.1": 0.10326301714166236,
+            "0.2": 0.1143173093889804,
+            "0.3": 0.1296912500173728,
+            "0.5": 0.40930228808991254
+          },
+          "magnitude": {
+            "0.1": 0.40685373655350016,
+            "0.2": 0.6899900172562484,
+            "0.3": 1.1632718208819377,
+            "0.5": 2.60500548170077
+          },
+          "random": {
+            "0.1": 0.22000368011516702,
+            "0.2": 0.2564317152397812,
+            "0.3": 1.30547541706415,
+            "0.5": 2.4890358373837485
+          }
+        }
+      }
+    ],
+    "mean_base_test_mse": 0.086574845455402,
+    "mean_pruned_test_mse": {
+      "hessian_saliency": {
+        "0.1": 0.08703557979257248,
+        "0.2": 0.09241280686219654,
+        "0.3": 0.10297570979465158,
+        "0.5": 0.3324930408819845
+      },
+      "magnitude": {
+        "0.1": 0.20710363573902277,
+        "0.2": 0.44208581696781196,
+        "0.3": 0.8106215089044385,
+        "0.5": 1.894088366330621
+      },
+      "random": {
+        "0.1": 0.7249554210797604,
+        "0.2": 7.259021331915657,
+        "0.3": 10.342183254609699,
+        "0.5": 2.603761125974882
+      }
+    },
+    "verdict": "Compare mean MSE table: Hessian saliency vs magnitude vs random under disclosed mis-scaling; diagonal-only, no retraining, 3 seeds.",
+    "_wall_seconds": 8.6
+  },
+  "_total_wall_seconds": 47.7
+}

@@ -1,0 +1,46 @@
+== Demo1: 6-DOF FK, dual quaternion vs 4x4 matrix ==
+2000 random configs: max |pos err| = 5.55e-16, max |R entry err| = 1.11e-15
+FK CPU time/eval: DQ 304.0 us vs matrix 190.3 us
+orthonormality drift after 1000 compositions ||R^T R-I||_F: DQ raw 2.36e-16, DQ renorm/50 1.11e-16, matrix raw 5.53e-15, matrix SVD/50 1.52e-15
+renormalise CPU cost: DQ 14.16 us vs matrix SVD 13.69 us
+storage: 8 floats/pose (DQ) vs 16 (4x4) / 12 (3x4)
+
+== Demo2: DQS vs LBS candy-wrapper (50/50 blend, twist about x) ==
+twist_deg  LBS r/r0  LBS area  DQS r/r0  DQS area
+        0    1.0000    1.0000    1.0000    1.0000
+       30    0.9659    0.9330    1.0000    1.0000
+       60    0.8660    0.7500    1.0000    1.0000
+       90    0.7071    0.5000    1.0000    1.0000
+      120    0.5000    0.2500    1.0000    1.0000
+      150    0.2588    0.0670    1.0000    1.0000
+      180    0.0000    0.0000    1.0000    1.0000
+sign lock: naive 0.5q+0.5(-q) norm = 0.0e+00 (collapse); sign-aligned blend err vs q = 0.00e+00
+20k-vertex mesh, twist 150deg: mid-blend radius ratio LBS 0.2649 vs DQS 1.0000; CPU time LBS 3.11 ms vs DQS 5.32 ms (NumPy)
+
+== Demo3: ScLERP vs decoupled slerp+lerp vs matrix lerp ==
+method                     orth err    |det-1|  path len   ang CV  dev vs ScLERP
+sclerp                     1.10e-15   6.66e-16    1.3970 2.84e-13         0.0000
+decoupled_slerp_lerp       1.42e-15   8.88e-16    1.1180 4.49e-13         0.3534
+matrix_lerp                1.23e+00   8.69e-01    1.1180 3.01e-01         0.3534
+ScLERP pitch: mean 0.178174 m/rad, std 8.90e-14 (constant screw); step theta std 6.01e-15 rad
+
+== Demo4: point-cloud transform throughput (median CPU ms) ==
+       N   py-loop DQ   numpy DQ  numpy mat    f32 mat   max err DQ  max err f32
+    1000         2.66      0.186      0.039      0.056     8.88e-16     3.19e-07
+   10000        27.15      0.496      0.245      0.321     8.88e-16     5.39e-07
+  100000       capped     10.434      8.012      9.899     1.78e-15     7.11e-07
+ 1000000       capped     93.786     36.679     49.526     1.78e-15     6.55e-07
+storage/pose (f32): DQ 32 B vs 3x4 matrix 48 B vs 4x4 64 B (10k poses: 320 KB vs 480 KB vs 640 KB)
+
+== Demo5: dual-number AD through dual-quaternion FK ==
+Jacobian max err dual vs analytic geometric: 2.22e-16
+  central FD h=1e-02: max err 1.22e-05
+  central FD h=1e-04: max err 1.22e-09
+  central FD h=1e-06: max err 1.88e-10
+  central FD h=1e-08: max err 1.67e-08
+  central FD h=1e-10: max err 1.81e-06
+loss gradient max err dual vs analytic: 4.16e-17
+IK (damped LS, dual Jacobian): 6 iters, final |p-target| = 2.80e-11 m
+Jacobian CPU time: dual 3169 us (6 seeded passes) vs central FD 3676 us (12 FK) vs analytic 610 us
+
+wrote /home/hatch/workspace/goormaghtigh/dual-number-sign-lock-cs-ai/batch5/results.json

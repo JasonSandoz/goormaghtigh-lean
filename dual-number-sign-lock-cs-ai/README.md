@@ -302,3 +302,229 @@ sign-lock pattern, *sound pruning*. They do not beat reverse-mode AD
 for many-parameter gradients or batched matrices for transforms in
 Python. Anyone claiming a general speedup from dual numbers is selling
 something; the wins are accuracy and structure.
+
+## 9. The 50-benchmark synthesis (batches 1–10, 2026-12-17)
+
+**Credit: Gemini (Google) Neon High — theorem guidance** for the
+Dual-Number Sign Lock that motivated this folder. The 50 demos below
+(5 per batch, `batch1/` … `batch10/`, each with its own README/RESULTS,
+`results.json`, log, `run_all.py`, and tests where present) test the
+underlying algebra and the quotient–constrain–prune pattern against
+real baselines: forward/central finite differences (FD) with step-size
+sweeps, complex-step, hand-coded analytic/reverse-mode derivatives,
+BFGS, batched NumPy/BLAS matrices, bump-and-revalue, sphere tracing,
+bisection, and brute-force exact search. Every number quoted here is
+taken from those batch records; nothing is extrapolated beyond them.
+
+| Batch | Domain | The 5 demos |
+|---|---|---|
+| 1 | AD accuracy/speed variants | scalar h-sweep (incl. sin 50x, steep softplus); many-output JVP; Rosenbrock gradient scaling n=2…512; hyper-dual Hessian h-sweep; MLP gradient check with injected backprop bug + training cost |
+| 2 | JVP / sensitivity | Lorenz chaotic-ODE sensitivity; NN Jacobian + HVP; implicit-layer (equilibrium) sensitivity; Gauss–Newton least squares; transformer attention JVP |
+| 3 | Hessian / second order | Hessian accuracy & scaling; Newton vs GD-BB vs BFGS; HVP sharpness + Hutchinson trace; Laplace uncertainty; Hessian-saliency pruning |
+| 4 | ML gradients & optimisation | GD exact vs FD (incl. 1e8 loss offset); MLP training with no adjoint code; hyper-dual Newton; Hessian-vector products; hypergradients through unrolled GD |
+| 5 | Dual quaternions, robotics/graphics | FK chain; DQS vs LBS skinning (candy-wrapper); screw interpolation; point-cloud throughput; differentiable FK Jacobian (dual through dual quaternion) |
+| 6 | Sign-lock quotient–prune | Pell-orbit sign-lock prune; abstract interpretation; XOR/parity SAT propagation; modular repunit sieve; state-abstraction planning |
+| 7 | Physics / ODE sensitivity | damped oscillator; projectile with drag; Lorenz chaos horizon; SIR epidemic; pendulum identification (differentiable physics) |
+| 8 | Finance Greeks & risk | Black–Scholes Greeks; delta hedging; bond/rates risk (DV01, convexity); Monte Carlo pathwise Greeks; implied vol + Taylor P&L explain |
+| 9 | Geometry / CAD / implicit | implicit-surface normals; ray–torus dual Newton; Bézier tangent/curvature/patch; CSG smooth-min sensitivity; implicit curvature |
+| 10 | Root-finding / Newton / intervals | scalar Newton; multivariate Newton; interval Newton (certified completeness); differentiable root (implicit vs unrolled vs FD); Halley via hyper-duals |
+
+### 9.1 Advanced scientific understanding: one algebra, four readings
+
+The 50 results cohere because `a + bε, ε² = 0` is not a trick but a
+quotient ring, and each domain reads the same quotient differently.
+
+**(a) Tangent bundle / 1-jet.** `ℝ[ε]/(ε²)` is the ring of functions on
+a first-order infinitesimal neighbourhood; evaluating `f` there is
+exactly the tangent map `Tf`. That is why dual error is *roundoff
+only* (0 to ~1e-16 in batch 1; JVP relative error 1e-15…1e-17 in
+batch 2) while every FD variant has a U-shaped error curve —
+truncation falling with `h`, then catastrophic cancellation rising
+(forward FD best 7.8e-09, error 2.3e-04 at `h=1e-12`; high-frequency
+sin 50x: best 3.3e-06). There is no good `h` to find; the dual
+computation never forms a difference quotient, so the cancellation
+term does not exist. Complex-step shares the exactness but needs
+complex-compatible code and gives no second derivative; dual seeding
+needs neither.
+
+**(b) Complexity is directional, not universal.** Forward mode costs
+one seeded pass per *input* direction and returns all outputs;
+reverse mode costs one adjoint pass per *output*. The benchmarks are
+this theorem made visible: a JVP is ~1.4–4x one primal evaluation
+independent of `n` in pass count and ~1.6x faster than central FD at
+~1e7x the accuracy (§8.3), while a full Rosenbrock gradient at
+`n=512` costs 15.72 ms vectorised-dual / 3.42 s pure-Python dual
+against 17.8 µs analytic reverse (§8.2). Dual numbers do not make
+differentiation cheaper in general; they make the *few-inputs /
+many-outputs* corner exact and cheap, and the many-inputs corner
+(the ML-training corner) is precisely where they lose. Any claim
+that ignores which corner you are in is wrong in one direction or
+the other.
+
+**(c) Hyper-duals are 2-jets, and second derivatives are where FD
+dies first.** With `ε₁²=ε₂²=0, ε₁ε₂≠0`, the `ε₁ε₂` coefficient is an
+exact mixed partial. FD Hessians pay the cancellation penalty
+squared: Rosenbrock `n=8` hyper-dual max error 2.3e-13 vs FD 8e-06
+(§8.4), U-shaped in `h` up to error 12.2 at `h=1e-7` (batch 3);
+bond convexity bump error floors at 2.6e-04 (batch 8); implicit
+curvature FD bottoms near `h=1e-4` and rises again (batch 9). The
+best cost/accuracy point found anywhere in the 50 is the *one-pass
+quadratic form* — `vᵀHv`, curvature, Hutchinson trace, saliency —
+exact second-order information without the `O(n²)` passes a full
+Hessian needs (batch 3). Full Hessians are exact but `O(n²)`-pass;
+HVPs are the scalable form.
+
+**(d) The sign lock is the same quotient read as abstract
+interpretation.** AD keeps the `ε` coefficient to *extract* a
+derivative; the sign lock quotients `ℤ[√(y−1)]` by `(y−1)` so
+`δ²=0` and *discards* everything except a decidable sign condition
+`σ_q τ_q^k = 1`. Batch 6 shows both the power and the exact
+boundary of that reading: quotient–prune removed 91.67% (Pell-orbit
+shape) and 93.77% (repunit sieve) of exact checks and cut search
+nodes 2.75x–27.7x, yet wall time improved only when the quotient
+check was genuinely cheaper than the exact check — a modular
+recurrence, a saturating modulus, and a naively implemented sieve
+each *lost* to the baseline despite pruning more. Soundness
+(prune only what the necessary condition forbids) is free and
+certifiable; speed is an implementation inequality, not a theorem.
+
+Two further structural readings recur. **Dual quaternions** are
+`SE(3)` as one algebra (8 floats/pose vs 16 for a 4x4 matrix):
+exactly-rigid skinning where LBS collapses radius 1.0000 → 0,
+constant-screw interpolation with pitch std 8.9e-14, and — composed
+with scalar duals — exact kinematic Jacobians (2.2e-16 vs FD floor
+1.9e-10), at 1.6–2.6x *slower* throughput than batched matrices
+(batch 5). **Implicit differentiation** is the quotient idea applied
+to solvers: differentiate the fixed-point equation, not the
+iterations. Batch 10 measured the gap directly — after 5 Newton
+iterations the root error was 1.1e-16 while the unrolled derivative
+error was still 8.2e-12; the implicit derivative was exact (error
+0.0) from one solve plus two dual evaluations. Truncated solvers
+give truncated derivatives, worse than the root suggests; the same
+warning applies to unrolled hypergradients (batch 4: exact derivative
+of the 100-step *procedure*, not of the optimum) and truncated
+implicit layers (batch 2).
+
+### 9.2 Actual help, ranked
+
+Ranked by measured benefit over the best real baseline in each demo —
+exactness gained, evaluations saved, failure modes removed — discounted
+by cost and by whether a better tool already exists.
+
+1. **Jacobian-vector products / few-direction sensitivity** (batches
+   1, 2, 7, 9; §8.3). The clearest win in the suite: exact-to-roundoff
+   directional derivatives at 1.4–4x primal cost, all outputs at once,
+   no step size — through chaotic ODEs (Lorenz), attention, implicit
+   surfaces, and RK4 physics where FD has no good `h` at all. This is
+   the production niche of forward mode.
+2. **Gradient checking / debugging hand-written adjoints** (batch 1
+   demo 5, batch 4). Dual gradients exposed an injected backprop bug
+   that an FD check (max diff floor 1.0e-06) could hide, and trained
+   an MLP to identical loss with no adjoint code written. Cheap
+   insurance exactly where silent wrongness is most expensive.
+3. **Exact second-order information via hyper-duals, especially
+   one-pass HVPs / quadratic forms** (batches 3, 4, 8, 9). Hessians,
+   sharpness, Laplace covariances, pruning saliencies, gamma/convexity:
+   ~1e7x more accurate than FD Hessians, no derivation, no `h`. Full
+   Hessians cost `O(n²)` passes; the quadratic form is the sweet spot.
+4. **Quotient–constrain–prune with a certifiable necessary condition**
+   (batch 6; the sign lock itself). 91–94% of exact checks pruned,
+   2.75x–27.7x fewer search nodes, and a Lean-checked algebraic core
+   behind the pruning rule. Ranked below the AD wins only because
+   wall-time payoff is conditional (see §9.1d) and instances here are
+   synthetic/toy; it is, however, the one item that is not classical
+   AD — the apparently novel combination in the H2 Pell-orbit context.
+5. **Differentiable physics and implicit/root sensitivity**
+   (batches 7, 10, 2). Exact discretised sensitivities through RK4
+   (error set by integrator truncation 1e-10…1e-5, not by `h`),
+   Gauss–Newton identification, implicit root/equilibrium derivatives
+   exact where unrolled and FD both lag or floor. Interval Newton
+   added certified completeness at 15–49x fewer boxes than
+   exclusion+bisection (batch 10) — paying boxes for proof.
+6. **Dual-quaternion structure for rigid motion** (batch 5).
+   Exactly-rigid blending, screw interpolation, compact poses, exact
+   Jacobians through kinematics. A representation win, honestly
+   1.6–2.6x slower than matrices/LBS/BLAS in Python/NumPy.
+7. **Finance Greeks from the same pricer code** (batch 8). Exact
+   delta/gamma/convexity and cross-Greeks with no bump tuning —
+   decisive where bump error floors (convexity 2.6e-04) — but analytic
+   formulas are faster, adjoint wins many-factor risk, exact delta did
+   not hedge measurably better than a sane bump (discrete gamma error
+   and costs dominate), and pathwise dual Greeks return exactly 0 for
+   discontinuous payoffs, where likelihood-ratio/bump-CRN is required.
+8. **Geometry/CAD normals, curvature, design sensitivity** (batch 9).
+   Exact gradients/curvature and parameter seeding with evaluation
+   economy (1 dual eval per Newton step, 3x fewer than FD Newton),
+   but FD is genuinely fine for C¹ fields at modest accuracy and for
+   low-degree polynomials (central second differences of a cubic are
+   truncation-exact); throughput in Python often loses.
+9. **Derivative-free Newton/Halley** (batch 10). Fewer iterations
+   (Halley cubic convergence; FD Jacobian cost exactly 1 extra Newton
+   iteration at every `n`) and no hand-derived `f′`/`f″` — but dual
+   objects cost ~10–15x a float evaluation, so for cheap `f` in
+   Python analytic and even FD solves are faster on wall time. Wins
+   when `f` is expensive or `f′` is unavailable/unreliable.
+10. **Many-parameter training gradients and bulk transforms — the
+    anti-win** (batches 1, 4, 5; §8.2, §8.4). Forward mode is the
+    wrong tool: reverse mode wins by orders of magnitude at `n=512`,
+    dual training gradients run 10²–10³x slower than NumPy baselines,
+    and batched BLAS beats dual quaternions ~1899x on 10,000-point
+    transforms in the parent benchmark. Listed last deliberately:
+    knowing where dual numbers *hurt* is part of the result.
+
+### 9.3 Honest limits of the whole suite
+
+- **Classical, not new.** Dual numbers (Clifford, 1873), hyper-duals,
+  dual quaternions, forward-mode AD, Newton/Halley, interval methods,
+  and abstract interpretation all predate this work. The sign lock is
+  an apparently novel combination/application in the H2 context, not
+  a new fundamental theorem or CS algorithm (§4–§5 stand).
+- **Exactness, not speed, in this implementation.** Pure-Python dual
+  objects cost ~10–15x a float evaluation and 10²–10³x NumPy analytic
+  baselines in ML demos. No JAX/PyTorch/TensorFlow is installed on
+  this machine, so **no compiled-AD comparison is claimed**; a JIT
+  forward-mode implementation would narrow or invert several
+  wall-time losses, and these benchmarks cannot say by how much.
+- **Timing is ratio-grade only.** The VM is CPU-throttled and shared;
+  batches report median CPU time where wall time proved unstable.
+  Errors, iteration counts, node counts, and prune fractions are
+  exact and reproducible; absolute microseconds are not portable.
+- **Smoothness is assumed.** Dual derivatives are exact for the
+  program as written, including at kinks where they return a
+  one-sided/subgradient artefact: discontinuous payoffs give pathwise
+  Greek exactly 0 (batch 8), CSG min/max kinks are not handled by
+  seeding (batch 9), and ReLU-type non-smoothness inherits whatever
+  branch the primal took. Exactness of the tangent map is not
+  correctness of the model.
+- **Discretisation error survives.** Dual seeding through RK4 gives
+  the exact derivative of the *discretised* map; integrator truncation
+  (1e-10…1e-5 by `dt`) remains, and agreement with a variational
+  equation using the same discretisation is not independent validation
+  (batch 7). Likewise unrolled derivatives are exact for the truncated
+  procedure, not the converged object (batches 2, 4, 10).
+- **Certificates have boundaries.** Interval Newton here uses no
+  outward rounding, so completeness holds only up to endpoint
+  roundoff, and one root on a bisection boundary was enclosed but not
+  certified unique (batch 10). The sign lock's Lean certificate covers
+  the algebraic core; Pell-class decomposition and the Nagell minimal
+  representative remain hypotheses, the `[62,600]` base computation is
+  not formalised, and **Zone 5 / R1.H2 remains open**.
+- **Toy scale.** MLPs of 65–161 parameters, one attention head, scalar
+  and 2D implicit systems, synthetic sign classes and planning
+  instances where the quotient is exact by construction (batch 6).
+  Scaling behaviour is argued from pass counts (`O(n)` forward,
+  `O(n²)` full Hessian, `O(1)` reverse), not measured at production
+  scale.
+- **Where FD/analytic/adjoint is already good, duals add little:**
+  well-posed fits (optimum unchanged, batch 2), sane-bump hedging
+  (batch 8), C¹ geometry at modest accuracy (batch 9), cheap scalar
+  Newton (batch 10), many-factor risk (adjoint, batch 8).
+
+**One-sentence verdict.** Across 50 benchmarks, dual numbers and the
+sign-lock quotient buy *exactness, structure, and sound pruning* —
+roundoff-level derivatives/Hessians/JVPs with no step size, rigid
+screw geometry, and 91–94% of exact search work pruned behind a
+checkable condition — and they do not buy general speed: reverse-mode
+AD, analytic derivatives, and batched BLAS win their corners by
+orders of magnitude, and the quotient only pays when its check is
+genuinely cheaper than the work it removes.

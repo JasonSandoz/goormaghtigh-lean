@@ -1,0 +1,77 @@
+
+===== demo1_hessian_accuracy =====
+[demo1] Rosenbrock n=8 at random x (seed 0)
+  hyper-dual Hessian: max|err|=2.274e-13  grad max|err|=2.842e-14  passes=36 (=n(n+1)/2)  median time=1.66 ms
+  FD Hessian h=1e-01: max|err|=2.000e+00  median time=1.60 ms
+  FD Hessian h=1e-02: max|err|=2.000e-02  median time=1.61 ms
+  FD Hessian h=1e-03: max|err|=2.001e-04  median time=1.60 ms
+  FD Hessian h=1e-04: max|err|=1.054e-05  median time=1.58 ms
+  FD Hessian h=1e-05: max|err|=1.036e-03  median time=1.57 ms
+  FD Hessian h=1e-06: max|err|=6.982e-02  median time=1.60 ms
+  FD Hessian h=1e-07: max|err|=1.217e+01  median time=1.59 ms
+  -> best FD over sweep: h=1e-04 err=1.054e-05; hyper-dual is 4.64e+07x more accurate with no h to tune
+[demo1] scaling (median ms, max Hessian error vs analytic):
+  n= 2 passes=   3  hyper-dual     0.03 ms err=2.27e-13 | analytic   0.004 ms | FD     0.11 ms err=1.12e-05
+  n= 4 passes=  10  hyper-dual     0.21 ms err=9.09e-13 | analytic   0.009 ms | FD     0.40 ms err=2.32e-05
+  n= 8 passes=  36  hyper-dual     1.64 ms err=2.27e-13 | analytic   0.018 ms | FD     1.60 ms err=3.03e-05
+  n=16 passes= 136  hyper-dual    12.70 ms err=1.14e-13 | analytic   0.037 ms | FD     6.48 ms err=2.47e-05
+  n=32 passes= 528  hyper-dual   162.70 ms err=4.55e-13 | analytic   0.078 ms | FD    25.90 ms err=2.86e-04
+  Honest read: hyper-dual error is roundoff-level at every n and needs no step size, but cost grows as O(n^2) seeded passes in pure Python; a hand-derived analytic Hessian (when available) is far faster, and FD is competitive on time at large n while carrying a truncation/cancellation error floor.
+----- demo1_hessian_accuracy done in 0.8 s -----
+
+===== demo2_newton_vs_gd_bfgs =====
+[demo2] ill-conditioned quadratic n=20, kappa=1000  (stop ||grad||_inf < 1e-08)
+  gd_bb_analytic_grad    iters=  2000 f_evals=  2527 final_f=2.100650e-11 |grad|inf=2.61e-06 converged=False time=48.8 ms
+  bfgs_analytic_grad     iters=    30 f_evals=   121 final_f=1.647684e-19 |grad|inf=1.64e-09 converged=True time=2.6 ms
+  newton_hyperdual       iters=     1 f_evals=     2 hess_evals=2 passes=420 final_f=4.940054e-21 |grad|inf=1.30e-10 converged=True time=269.6 ms
+  known optimum f* = 0.000000e+00
+[demo2] Rosenbrock n=10  (stop ||grad||_inf < 1e-08)
+  gd_bb_analytic_grad    iters=  2000 f_evals=  3849 final_f=3.191280e-09 |grad|inf=4.89e-05 converged=False time=115.0 ms
+  bfgs_analytic_grad     iters=    87 f_evals=   177 final_f=3.348960e-20 |grad|inf=3.96e-09 converged=True time=7.2 ms
+  newton_hyperdual       iters=    44 f_evals=    54 hess_evals=45 passes=2475 final_f=4.708514e-29 |grad|inf=4.49e-14 converged=True time=156.9 ms
+  known optimum f* = 0.000000e+00
+[demo2] logistic regression d=10+1, N=200, L2=1  (stop ||grad||_inf < 1e-08)
+  gd_bb_analytic_grad    iters=    26 f_evals=    33 final_f=3.368486e-01 |grad|inf=2.16e-09 converged=True time=1.9 ms
+  bfgs_analytic_grad     iters=    62 f_evals=    63 final_f=3.368486e-01 |grad|inf=9.29e-09 converged=True time=4.4 ms
+  newton_hyperdual       iters=     6 f_evals=     7 hess_evals=7 passes=462 final_f=3.368486e-01 |grad|inf=3.06e-13 converged=True time=1765.6 ms
+  Honest read: Newton converges in far fewer iterations (1 step on the quadratic, quadratic convergence near the optimum) and needs no hand-derived Hessian, but each iteration costs n(n+1)/2 hyper-dual passes in pure Python, so wall time can lose to BFGS with an analytic gradient. GD-BB is iteration-crippled by ill-conditioning exactly as theory predicts.
+----- demo2_newton_vs_gd_bfgs done in 7.0 s -----
+
+===== demo3_hvp_sharpness =====
+[demo3] logistic d=10+1 N=200 at optimum: |grad|inf=1.08e-17
+  analytic Hessian: lambda_max=0.182805 lambda_min=0.038576 trace=1.237569
+  hyper-dual full Hessian: max|err|=1.110e-16 passes=66 time=414.3 ms
+  one-pass v^T H v: hyper-dual=0.1338153689 analytic=0.1338153689 err=5.551e-17 time=3.74 ms (1 pass)
+  Hutchinson trace (200 Rademacher probes, 1 pass each): est=1.2352 true=1.2376 rel_err=0.191% (SE of mean=0.0145); after 20 probes rel_err=1.292%
+  HVP Hv: hyper-dual max|err|=4.163e-17 (11 passes, 91.3 ms) vs best FD-gradient HVP err=1.359e-12 at h=1e-05 (2 analytic grad evals)
+  sharpness lambda_max by Lanczos (11 HVP steps, n=11): hyper-dual HVP=0.182805 (err 1.110e-16), FD HVP h=1e-5=0.182805 (err 1.018e-12), analytic=0.182805  (steps=n here, so Lanczos spans the whole space and exactness is by construction; at large n one uses steps<<n and gets an approximation)
+  SAM-style sharpness rho=0.1: quadratic prediction (rho^2/2)*lambda_max=9.140268e-04, actual loss increase along top eigenvector=9.121350e-04 (ratio 0.998; !=1 because higher-order terms at finite rho)
+  Rosenbrock n=32: HVP err=2.274e-13 time=6.5 ms (32 passes); one-pass v^T H v time=0.35 ms
+  Honest read: the one-pass quadratic form is the sweet spot (exact curvature / Hutchinson trace at function-eval cost x small constant). Full HVP via hyper-duals costs n passes -- exact, but a framework's reverse-over-forward HVP is O(1) passes and FD gradient HVP is 2 grad evals with ~1e-12 error here, often good enough for Lanczos.
+----- demo3_hvp_sharpness done in 4.3 s -----
+
+===== demo4_laplace_uncertainty =====
+[demo4] Laplace logistic regression d=8+1, N_train=120, N_test=4000, prior var=4.0
+  MAP fit: Newton iters=6, fit time (median)=1483 ms, ||w_map-w_true||=0.693
+  posterior sd per weight: min=0.249 max=0.313
+  plug-in (no uncertainty)     logloss=0.5108 brier=0.1691 acc=0.7540 ECE=0.0606
+  Laplace full Hessian         logloss=0.5053 brier=0.1680 acc=0.7540 ECE=0.0523
+  Laplace diagonal Hessian     logloss=0.5059 brier=0.1681 acc=0.7540 ECE=0.0542
+  true weights (oracle)        logloss=0.4727 brier=0.1558 acc=0.7750 ECE=0.0142
+  OOD x3 inputs: mean predictive logit-var 0.684 -> 5.607; mean entropy plug-in 0.201 vs Laplace 0.316 (Laplace should be less overconfident OOD)
+  coverage: 60 trials x 6 weights, 90% Laplace CI covered true weight 329/360 = 0.914 (nominal 0.90; binomial SE ~0.016)
+  Honest read: Laplace costs one exact Hessian at the MAP (already computed by Newton) and buys calibrated-ish predictive uncertainty + OOD entropy growth; gains in log loss over plug-in are typically small in-distribution and the diagonal approximation captures much of it. Coverage is an empirical check, not a guarantee -- Laplace is a Gaussian approximation to a non-Gaussian posterior.
+----- demo4_laplace_uncertainty done in 26.9 s -----
+
+===== demo5_hessian_pruning =====
+[demo5] seed=0 base test MSE=0.1303 hyper-dual diag Hessian: 65 passes, 2642 ms, grad max|err| vs analytic=9.437e-16, diag vs FD (every 8th) max diff=4.732e-08, H_ii range [3.076e-04, 3.624e+02]
+[demo5] seed=1 base test MSE=0.0264 hyper-dual diag Hessian: 65 passes, 2186 ms, grad max|err| vs analytic=3.719e-15, diag vs FD (every 8th) max diff=3.871e-09, H_ii range [2.048e-04, 1.214e+03]
+[demo5] seed=2 base test MSE=0.1030 hyper-dual diag Hessian: 65 passes, 2122 ms, grad max|err| vs analytic=2.137e-15, diag vs FD (every 8th) max diff=1.362e-04, H_ii range [3.579e-05, 8.730e+02]
+[demo5] mean test MSE over 3 seeds (base=0.0866), no retraining after pruning:
+  hessian_saliency   10% pruned: 0.0870  20% pruned: 0.0924  30% pruned: 0.1030  50% pruned: 0.3325
+  magnitude          10% pruned: 0.2071  20% pruned: 0.4421  30% pruned: 0.8106  50% pruned: 1.8941
+  random             10% pruned: 0.7250  20% pruned: 7.2590  30% pruned: 10.3422  50% pruned: 2.6038
+  Honest read: diagonal Hessian saliency is exact-curvature-aware pruning at n hyper-dual passes; it is expected to beat magnitude mainly when feature/weight scales are misleading (constructed here, disclosed). It ignores Hessian off-diagonals, so it is not full OBS, and without retraining all methods degrade as the pruned fraction grows.
+----- demo5_hessian_pruning done in 8.6 s -----
+
+All 5 demos done in 47.7 s; wrote results.json

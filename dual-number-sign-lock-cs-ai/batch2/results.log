@@ -1,0 +1,58 @@
+
+=== demo1_lorenz_sensitivity ===
+Lorenz JVP: tangent wrt (x0 direction v, rho) seeded together
+    T    |tangent|  dual vs var.  central FD err  best FD h
+  1.0        1.042     4.829e-16       1.010e-10      1e-04
+  2.0        1.786     7.278e-16       1.484e-10      1e-04
+  5.0        1.882     5.308e-16       1.010e-09      1e-04
+ 10.0        5.523     1.947e-15       5.815e-10      1e-05
+T=5 timing: primal 93.0 ms, dual JVP 129.1 ms (1.39x primal), central FD (2 primals) 379.9 ms
+[demo1_lorenz_sensitivity ok in 7.6s]
+
+=== demo2_nn_jacobian_hvp ===
+MLP Jacobian R^n -> R^128: dual (multi-tangent) vs FD vs analytic
+n_in=  2  dual err 1.92e-16 (0.098 ms)   FD err 2.09e-10 (0.127 ms)
+n_in=  4  dual err 1.97e-16 (0.115 ms)   FD err 3.01e-10 (0.257 ms)
+n_in=  8  dual err 2.01e-16 (0.104 ms)   FD err 6.34e-10 (0.329 ms)
+n_in= 32  dual err 1.94e-16 (0.327 ms)   FD err 1.18e-09 (1.507 ms)
+HVP: n_par=577, |Hv|=0.9965, symmetry |v'Hw-w'Hv|=4.16e-17, best FD-of-grad rel err 8.65e-11 (h=1e-05)
+timing: grad 0.122 ms, dual HVP 0.203 ms (1.67x grad), FD HVP 0.252 ms
+[demo2_nn_jacobian_hvp ok in 0.3s]
+
+=== demo3_implicit_newton ===
+Equilibrium x=tanh(Ax+p), n=60, |dx/dp . u| = 0.8417 (IFT reference)
+  dual unrolled K=  5: rel err vs IFT 2.010e-03
+  dual unrolled K= 10: rel err vs IFT 3.832e-06
+  dual unrolled K= 20: rel err vs IFT 1.989e-11
+  dual unrolled K= 40: rel err vs IFT 8.927e-16
+  dual unrolled K= 80: rel err vs IFT 8.928e-16
+  central FD (re-solve): best rel err 3.231e-11 at h=1e-05
+Scaling (median ms): IFT solve vs dual-unrolled K=40 vs FD re-solve
+  n=  30: IFT   0.252  dualK40   0.411  FD   0.425
+  n=  60: IFT   0.485  dualK40   0.691  FD   0.586
+  n= 120: IFT   1.677  dualK40   1.744  FD   1.432
+  n= 240: IFT  11.856  dualK40   7.317  FD   7.619
+[demo3_implicit_newton ok in 1.1s]
+
+=== demo4_gauss_newton ===
+Jacobian at start: dual rel err 7.57e-17, central FD rel err 1.80e-10
+Jacobian timing: dual 0.224 ms, FD 0.442 ms
+GN[dual    ] iters=9 rms=0.02056 |theta-theta_true|=0.0057 theta=[1.9952 0.7971 1.5012 3.0003 0.4001]
+GN[fd      ] iters=9 rms=0.02056 |theta-theta_true|=0.0057 theta=[1.9952 0.7971 1.5012 3.0003 0.4001]
+GN[analytic] iters=9 rms=0.02056 |theta-theta_true|=0.0057 theta=[1.9952 0.7971 1.5012 3.0003 0.4001]
+Linearised param std errors (dual J): [0.0057 0.0032 0.0022 0.0012 0.0029]; actual errors [0.0048 0.0029 0.0012 0.0003 0.0001]
+[demo4_gauss_newton ok in 0.1s]
+
+=== demo5_attention_jvp ===
+Attention JVP vs central FD (d=64)
+L=  16 |dout|/|U|=0.608  FD best err 5.13e-11 (h=1e-04)  primal 0.285 ms  dual 0.631 ms (2.22x)  FD 0.595 ms
+L=  64 |dout|/|U|=0.365  FD best err 7.76e-11 (h=1e-04)  primal 1.518 ms  dual 6.664 ms (4.39x)  FD 5.048 ms
+L= 256 |dout|/|U|=0.227  FD best err 1.06e-10 (h=1e-04)  primal 17.126 ms  dual 180.260 ms (10.53x)  FD 194.152 ms
+Temperature sweep (L=64): sensitivity amplification
+  temp=2.00: |dout|/|U| = 0.197
+  temp=1.00: |dout|/|U| = 0.334
+  temp=0.50: |dout|/|U| = 0.852
+  temp=0.25: |dout|/|U| = 2.021
+[demo5_attention_jvp ok in 10.5s]
+
+wrote results.json

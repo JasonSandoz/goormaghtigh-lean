@@ -1,0 +1,76 @@
+== Demo 1: Black-Scholes Greeks (S=K=100,T=1,r=5%,vol=20%) ==
+price=10.4505835722
+  delta  dual= 0.6368306512  analytic= 0.6368306512  |err|=3.33e-16
+  vega   dual= 37.5240346917  analytic= 37.5240346917  |err|=1.42e-14
+  rho    dual= 53.2324815454  analytic= 53.2324815454  |err|=0.00e+00
+  dVdT   dual= 6.4140275464  analytic= 6.4140275464  |err|=8.88e-16
+  gamma  dual= 0.0187620173  analytic= 0.0187620173  |err|=1.04e-17
+  vanna  dual=-0.2814302602  analytic=-0.2814302602  |err|=1.11e-15
+  volga  dual= 9.8500591066  analytic= 9.8500591066  |err|=1.05e-13
+bump-and-revalue delta error:
+  h=   1e+00  central=8.60e-05  forward=9.29e-03
+  h=   1e-01  central=8.60e-07  forward=9.37e-04
+  h=   1e-02  central=8.60e-09  forward=9.38e-05
+  h=   1e-04  central=6.08e-12  forward=9.38e-07
+  h=   1e-06  central=2.52e-09  forward=1.17e-08
+  h=   1e-08  central=3.29e-07  forward=3.29e-07
+book n=200000: dual price+delta 309.5 ms | analytic delta 88.9 ms | price only 135.9 ms | FD central delta 221.8 ms
+  dual delta max err 4.22e-15; FD(h=0.01) max err 1.58e-06, rms 1.88e-08
+  4 Greeks by dual (4 seeded passes): 867.0 ms  (9.8x one analytic-delta pass)
+[demo1_bs_greeks done in 12.5s]
+
+== Demo 2: delta hedging (4000 paths x 252 steps, short ATM call, premium 10.4506) ==
+  unhedged               mean=+0.0587 std=15.5774 rmse=15.5775 p5=-31.970 p95=+10.986 turnover=$0
+  dual_delta             mean=-0.0007 std=0.4355 rmse=0.4355 p5=-0.714 p95=+0.720 turnover=$552
+  fd_delta_h1.0          mean=-0.0008 std=0.4361 rmse=0.4361 p5=-0.710 p95=+0.723 turnover=$552
+  fd_delta_h0.01         mean=-0.0007 std=0.4355 rmse=0.4355 p5=-0.714 p95=+0.720 turnover=$552
+  dual_delta_5bp_cost    mean=-0.2845 std=0.4494 rmse=0.5319 p5=-1.081 p95=+0.379 turnover=$552
+  dual vs FD(h=0.01) hedge-std relative difference: 0.00%  (discrete gamma error dominates; exact delta is not magic)
+[demo2_delta_hedging done in 4.3s]
+
+== Demo 3a: 30y 4% semiannual bond @ 4.5% yield ==
+  price=91.812762  mod.duration=16.7874  DV01 dual=0.154130 (err 0.00e+00)  convexity dual=400.2330 (err 0.00e+00)
+  bump h=1e-02: DV01 err=1.66e-03  convexity err=2.60e+00
+  bump h=1e-04: DV01 err=1.65e-07  convexity err=2.58e-04
+  bump h=1e-06: DV01 err=3.86e-11  convexity err=6.33e-04
+  bump h=1e-08: DV01 err=1.12e-09  convexity err=2.20e+00
+== Demo 3b: key-rate DV01s (10 tenors) ==
+  0.5y:-0.0001  1y:-0.0002  2y:-0.0004  3y:-0.0005  5y:-0.0008  7y:-0.0011  10y:-0.0013  15y:-0.0015  20y:-0.0015  30y:-0.0506
+  price=30.7739  sum key-rate DV01=-0.0581 (= -parallel DV01 0.0581)  max |dual-bump(h=1e-6)|=7.58e-12
+  n_tenors=  5: dual(python)     0.17 ms  dual(numpy)     0.04 ms  bump(python float)     0.02 ms  (all O(n^2) in passes; adjoint would be O(n))
+  n_tenors= 10: dual(python)     0.71 ms  dual(numpy)     0.09 ms  bump(python float)     0.07 ms  (all O(n^2) in passes; adjoint would be O(n))
+  n_tenors= 20: dual(python)     5.73 ms  dual(numpy)     0.17 ms  bump(python float)     0.25 ms  (all O(n^2) in passes; adjoint would be O(n))
+  n_tenors= 40: dual(python)    82.29 ms  dual(numpy)     0.35 ms  bump(python float)     0.89 ms  (all O(n^2) in passes; adjoint would be O(n))
+  n_tenors= 80: dual(python)   205.46 ms  dual(numpy)     0.71 ms  bump(python float)     7.72 ms  (all O(n^2) in passes; adjoint would be O(n))
+[demo3_bond_risk done in 3.2s]
+
+== Demo 4: MC Greeks (N=200000 paths) ==
+vanilla call price MC 10.4479 +- 0.0329 (true 10.4506)
+  delta true 0.636831
+  pathwise(dual) 0.637043 +- 0.001289
+  bump CRN h=1.0: 0.637014 +- 0.001277 | bump indep: 0.6312 +- 0.0233
+  bump CRN h=0.1: 0.637078 +- 0.001287 | bump indep: 0.9127 +- 0.2325
+  bump CRN h=0.01: 0.637043 +- 0.001288 | bump indep: -1.4660 +- 2.3182
+  vega true 37.5240; pathwise 37.4979 +- 0.1691
+digital call price true 0.5323, delta true 0.018762
+  pathwise(dual) 0.000000 +- 0.000000   <-- WRONG: payoff derivative is 0 a.e.; dual cannot see the jump
+  bump CRN h=1.0: 0.018773 +- 0.000207
+  bump CRN h=0.1: 0.018787 +- 0.000667
+  bump CRN h=0.01: 0.017360 +- 0.002031
+  likelihood-ratio 0.018755 +- 0.000062
+timing: pathwise estimator 3.1 ms vs bump-CRN 4.1 ms (excl. shared path generation)
+[demo4_mc_pathwise_greeks done in 0.5s]
+
+== Demo 5a: implied-vol Newton (28 options, true vol 20%, tol 1e-12) ==
+  dual    price-converged 28/28  failures 0  vol-unidentified 4  mean pricer evals 5.18  max 10  max |sigma-0.20| (identified) 9.50e-10
+  fd_fwd  price-converged 27/28  failures 1  vol-unidentified 3  mean pricer evals 11.04  max 20  max |sigma-0.20| (identified) 1.30e-09
+  fd_cen  price-converged 27/28  failures 1  vol-unidentified 3  mean pricer evals 15.44  max 30  max |sigma-0.20| (identified) 8.31e-10
+  dual-Newton problem cases (vega~0, short-dated far-from-strike; price tol met at wrong vol or no convergence): K=60,T=0.02,price=4.01e+01, K=80,T=0.02,price=2.01e+01, K=125,T=0.02,price=5.77e-15, K=150,T=0.02,price=0.00e+00
+== Demo 5b: Taylor P&L explain vs full reval (spot +-20%, vol +-10pts, 861 shocks) ==
+  delta                  max err $6.8392  rms err $2.6548  (option price $10.45)
+  delta_gamma            max err $3.7939  rms err $1.9345  (option price $10.45)
+  dg_vega                max err $2.4336  rms err $0.5660  (option price $10.45)
+  dg_vega_vanna_volga    max err $2.9472  rms err $0.5602  (option price $10.45)
+[demo5_implied_vol_taylor_pnl done in 0.0s]
+
+wrote /home/hatch/workspace/goormaghtigh/dual-number-sign-lock-cs-ai/batch8/results.json
