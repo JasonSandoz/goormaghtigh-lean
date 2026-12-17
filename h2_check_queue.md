@@ -1,0 +1,9 @@
+# H2 Check Queue (serial, in order)
+1. h2_free_aligned Check5+ (Check4: 2 errors)
+2. h2_trackB_ruleB_check
+3. h2_trackB_closed_check
+4. c3_mod13_sieve
+5. c4_mod5_sieve / h2_n8_chabauty
+6. h2_n6_chabauty
+7. h2_ct_algebra
+Patch/restart each, commit h2 before+after green detailed+README.
