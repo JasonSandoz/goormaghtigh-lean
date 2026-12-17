@@ -553,6 +553,28 @@ have likewise passed checking in full.
   `h2_free_kills.lean`, none of this is claimed as proved
   until the pending kernel check passes.
 
+- **`h2_trackB_ruleB.lean`** (605 lines; extracted from PDF,
+  **unchecked --- kernel check pending**) --- H2 Rule B
+  collapse and the pronic $p$-adic stride kill, importing
+  `quad_ideal_bridge.lean`, `hensel_split.lean`,
+  `qadic_aligned.lean`, `h2_free_kills.lean`, and
+  `h2_trackB_engine.lean`, with letters $(x, y) = (b, a)$.
+  The stated contents are `h2_pronic_y_ne_pm_one`, excluding
+  $(\Psi\Phi^\ell).y = \pm 1$ for $\ell \ge 1$ under a
+  prime $p \ge 3$, a stride $r$ with
+  $\Phi^r \equiv \langle 1, 0\rangle \pmod{p^2}$,
+  $p \nmid (\Psi\Delta).y$, and no intermediate residue hit
+  modulo $p^2$, by exact $p$-adic valuation of the binomial
+  expansion; and `h2_ruleB_collapse_core`, collapsing
+  $\gamma = \zeta\Psi\Phi^\ell$ with $N(\zeta) = 1$ from
+  $t = m(2\ell + 1)$ and exact generators of norms
+  $(a - 1)A^{4m}$ and $A^{8m}$. The header also names
+  gcd and pronic kill wrappers and a certificate generator
+  for bases $2 \le a \le 60$; those wrappers and the
+  generator are not in the extracted file, and nothing in
+  this file is claimed as proved until the pending kernel
+  check of the assembled imports passes.
+
 ### 4.3 Remaining formalization work for H1
 
 None. The `TrackCMain` interface is instantiated in
