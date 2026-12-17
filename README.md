@@ -328,7 +328,11 @@ The decidable core — Cantor arithmetic over $\mathbb{F}_{13}$ proving
 $\mathrm{ord}(D_0) = 26$ and the orbit sieve, plus the 13-adic tail
 inequality $nk \ge k + e + 1$ for $n \ge 2$, $13^e \mid n$ that
 replaces Strassmann's theorem on simple-zero disks — is formalised in
-`c3_mod13_sieve.lean` (check queued).
+`c3_mod13_sieve.lean` (**Lean-green**, Check 3
+`c3_mod13_sieve_check3.log`: 0 errors, 0 `sorry`, standard axioms
+only; `decide +kernel` for the orbit theorems, narrow Mathlib
+imports). Module 1 of 4; Modules 2--4 (Jacobian via `ClassGroup`,
+algebraic 2-Selmer, 13-adic formal logarithm) are not yet written.
 
 ### 4.2 $t = 4$ ($n = 8$, genus 3): largely verified computationally
 
@@ -464,7 +468,7 @@ status stated honestly in the commit message.
 | `h2_trackB_ruleB.lean` | Rule B, pronic stride | check running, log empty |
 | `h2_trackB_helpers.lean` | GCD/Bézout glue, split dispatch | unchecked |
 | `h2_trackB_closed.lean` | Theorem 4 ($a \le 60$) | assembly built, check queued |
-| `c3_mod13_sieve.lean` | $t = 3$ orbit sieve, tail bound | check queued |
+| `c3_mod13_sieve.lean` | $t = 3$ orbit sieve, tail bound | **Lean-green** Check 3, standard axioms |
 | `h2_n6_chabauty.lean` | $t = 3$ certificates + labelled hypotheses | check queued; Jacobian-order table superseded, correction required |
 | `c4_mod5_sieve.lean` | $t = 4$ orbit sieve, tail bound | check queued |
 | `h2_n8_chabauty.lean` | $t = 4$ certificates + labelled hypotheses | check queued |
@@ -477,8 +481,10 @@ order), `gen_h2_trackB_certs.py` (certificate generator).
 
 ## 7. Summary
 
-Proved in Lean: $t = 2$, the universal free kills of §2.2, and the
-aligned/prime-power collapse of §2.3 (check 5, standard axioms only).
+Proved in Lean: $t = 2$, the universal free kills of §2.2, the
+aligned/prime-power collapse of §2.3 (check 5, standard axioms only),
+and the $t = 3$ mod-13 Cantor orbit sieve with 13-adic tail bound
+(`c3_mod13_sieve.lean`, Check 3).
 Proved mathematically, formalisation in progress: Track B closure of
 all bases $a \le 60$, and the fixed-exponent
 Chabauty analyses at $t = 3$ and (modulo Coleman verification) $t = 4$.
@@ -543,8 +549,7 @@ committed on this branch. Honest check status at snapshot time:
   `h2_trackB_ruleB_check.lean` assembly is committed before its check
   completes; nothing in it is claimed proved yet.
 - Empty logs (`h2_free_kills_check1.log`,
-  `h2_trackB_closed_check1.log`, `c3_mod13_sieve_check1.log`,
-  `h2_n6_chabauty_check1.log`) mean checks were running with no output
+  `h2_trackB_closed_check1.log`, `h2_n6_chabauty_check1.log`) mean checks were running with no output
   yet, not passes.
 - Track B bases up to 60, Chabauty at t = 3, 4, 5, Architecture A, and
   the collapses remain as labelled in `h2_plan.md`: mathematical /
