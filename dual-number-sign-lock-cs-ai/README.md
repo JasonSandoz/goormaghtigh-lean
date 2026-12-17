@@ -180,3 +180,29 @@ those threads together — with its limits stated as plainly as its uses.
   $X^2-DY^2=1$ in $\mathbb Z[\sqrt D]/\langle D\rangle$. *Integers* 22.
 - Companion folder: `../dual-number-sign-lock/` (statement, novelty audit,
   Lean proof `h2_dual_number_sign_lock.lean`, check5 log).
+
+## 7. Runnable code demos (verified)
+
+Actual CS/AI use-case code in this folder — pure Python 3, no dependencies:
+
+| File | Use case | Checked against |
+|---|---|---|
+| `dual_numbers.py` | `Dual` (forward-mode AD), `HyperDual` (exact Hessians), `DualQuaternion` (screw motion) | — |
+| `demo_ad_ml.py` | Exact derivative vs finite differences; exact gradient of a neural-net loss; hyper-dual second derivative + Hessian | Closed-form analytic values (AD error ~1e-15; finite differences ~1e-8–1e-10) |
+| `demo_pruning.py` | Quotient–constrain–prune: sign-lock parity pruning (killed/locked/open classes), search-space reduction, pruning-certificate producer/checker with tamper rejection | Recomputation by the independent checker; synthetic classes labelled as such |
+| `demo_robotics.py` | Dual-quaternion rigid transform + composition of two screws | Independent Rodrigues rotation-matrix computation |
+| `test_demos.py` | 9 unit tests over all of the above | `python3 -m unittest -v` |
+| `run_all.py` | Runs every demo | — |
+
+Run them:
+
+```bash
+python3 run_all.py
+python3 -m unittest -v
+```
+
+Verified output is in `demo_output.log` (all demos passed, 9 tests OK).
+These demos demonstrate the *established* uses in §2–§3; they do not
+validate the speculative directions in §4, and the pruning demo uses
+synthetic sign classes to illustrate the pattern, not the actual H2
+Pell classes.
