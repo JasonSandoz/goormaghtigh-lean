@@ -835,3 +835,17 @@ prime-power, mod-9 and bad-prime kills. The generator
 self-verifies all 19 splits in Python. **Lean check pending at
 this commit; nothing is claimed proved until the assembled
 check passes with standard axioms only.**
+
+### C4 (`n = 8`, `t = 4`) Chabauty files — added before check, not yet green
+
+- `c4_mod5_sieve.lean` (195 lines): explicit `ZMod 5` Cantor arithmetic for
+  $v^2 = F_8(u)$, $D_0 = [(0,64)-\infty]$.  `decide` theorems stated:
+  $\operatorname{ord}_5(D_0) = 53$ and the only finite $C_4(\mathbb{F}_5)$
+  points in $\langle D_0 \bmod 5\rangle$ are $(0,4)$ and $(0,1)$, plus the
+  5-adic tail inequality.  Orbit cross-checked in Python; Lean check queued
+  behind the current H2 checks.  Nothing claimed proved until green.
+- `h2_n8_chabauty.lean` (223 lines): verified finite certificates
+  (discriminant factorisations, $\#C_4(\mathbb{F}_p) = 3,4,5,10$,
+  $\gcd(11,32)=1$, bad-prime data at $23$ and $282809$) plus explicitly
+  labelled Selmer/Chabauty hypotheses — including $h_{K_8}=1$ **pending
+  `bnfcertify`** — and the conditional $n=8$ consequence.  Not yet checked.
