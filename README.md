@@ -699,9 +699,10 @@ lake env lean ~/workspace/goormaghtigh/<file>.lean > <log> 2>&1
 15. ~~`h2_pronic_universal.lean`~~ **LEAN-GREEN** (via `h2_pronic_universal_check.lean`, `h2_pronic_universal_check1.log`)
 16. ~~`c4_mod5_sieve.lean` (recheck)~~ **LEAN-GREEN** (`c4_mod5_sieve_check1.log`)
 17. ~~`c5_mod3_sieve.lean` (recheck)~~ **LEAN-GREEN** (`c5_mod3_sieve_check1.log`)
-18. ~~`h2_zones1_to_4_master.lean`~~ **LEAN-GREEN** (via `h2_zones1_to_4_master_check.lean`, `h2_zones1_to_4_master_check1.log`; conditional on labelled hypotheses)
+18. ~~`h2_zones1_to_4_master.lean`~~ **LEAN-GREEN** (via `h2_zones1_to_4_master_check.lean`, `h2_zones1_to_4_master_check2.log`; tightened with Z5-1..Z5-3, conditional on labelled hypotheses)
 19. ~~`ct_padic2_chabauty_exact3.lean`~~ **LEAN-GREEN** (`ct_padic2_chabauty_exact3_check1.log`)
 20. ~~`ct_phi2_formal_group.lean`~~ **LEAN-GREEN** (`ct_phi2_formal_group_check1.log`; §14)
+21. ~~`h2_zone5_cuts.lean`~~ **LEAN-GREEN** (`h2_zone5_cuts_check1.log`; Theorems Z5-1..Z5-4, §15)
 
 Supporting files (all **LEAN-GREEN**): `h2_free_kills.lean`
 (`h2_free_kills_check2.log`), `h2_trackB_engine.lean` &
@@ -880,3 +881,39 @@ $\mathrm{Cl}(K_{2t})[2]$ control) and on Route B by the three walls of
 alternative — pivoting to R1.H3 past R1.H3.R4, where unconditional
 leaves remain open without a $\mathrm{tow}_5$ gap — is a decision for
 the project lead, recorded here without prejudice.
+
+---
+
+## 15. Zone 5 Unconditional Cuts (Theorems Z5-1 through Z5-4) — LEAN-GREEN
+
+Formalised unconditionally in `h2_zone5_cuts.lean` (**LEAN-GREEN**,
+`h2_zone5_cuts_check1.log`, 0 errors, 0 `sorry`, zero `nlinarith`,
+standard axioms only) and wired into the tightened master reduction
+`h2_zones1_to_4_tight_zone5` in `h2_zones1_to_4_master.lean`
+(**LEAN-GREEN**, `h2_zones1_to_4_master_check2.log`):
+
+1. **Theorem Z5-1 (`z5_one_add_not_nine_dvd`, `z5_one_add_prime_kill`):**
+   $(y + 1) \mid R_{2t}(y) = x^2 + x + 1$, so $9 \nmid (y + 1)$ and
+   every prime $q \mid (y + 1)$ satisfies $q = 3$ or $q \equiv 1 \pmod 3$.
+2. **Theorem Z5-2 (`z5_three_y_add_one_prime_kill`):**
+   Every prime $q \mid (3y + 1)$ satisfies $q \equiv 1 \pmod 3$.
+3. **Theorem Z5-3 (`z5_mod_three_eq_two_lock`):**
+   When $y \equiv 2 \pmod 3$: $t$ is odd, $y \not\equiv 8 \pmod 9$,
+   $3 \nmid t$, and $\frac{y + 1}{3} \cdot t \equiv 1 \pmod 3$.
+4. **Theorem Z5-4 (`z5_disc_mod_eight`, `z5_unsplit_form_disc`,
+   `z5_ideal_collapse_sl2`, `z5_class_group_unsplit_dead`,
+   `z5_class_group_order_structure`, `z5_ell0_class_number_dvd`):**
+   For even $y \ge 2$, $\Delta_y = -(y - 1)(3y + 1) \equiv 1 \pmod 8$,
+   $(y + 1)^2 - \Delta_y = 4y^2$, and the unimodular $\mathrm{SL}_2(\mathbb{Z})$
+   change of variables $(u, v) = (U + V, -U)$ maps the unsplit form
+   $(y, y + 1, y)$ identically to the ramified form $(y - 1, y - 1, y) = \mathfrak{D}$.
+   In any finite abelian group modeling $\mathrm{Cl}(\mathcal{O}_y)$ with
+   $[\mathfrak{D}]$ of order $2$ and $[\mathfrak{Y}] = [\mathfrak{D}]$:
+   the unsplit case ($B = 1$) is unconditionally impossible; every
+   nontrivial split forces $[\mathfrak{D}] = [\mathfrak{A}]^{4t}$,
+   $\mathrm{ord}([\mathfrak{A}]) \mid 8t$,
+   $\mathrm{ord}([\mathfrak{A}]) \nmid 4t$, $8 \mid h(\mathcal{O}_y)$,
+   and $\mathrm{ord}([\mathfrak{A}]) = 8m$ with $t = m(2\ell + 1)$; and
+   on the $\ell = 0$ wall ($\mathrm{ord}([\mathfrak{A}]) = 8t$),
+   $8t \mid h(\mathcal{O}_y)$ (in particular $48 \mid h(\mathcal{O}_y)$
+   for all $t \ge 6$).

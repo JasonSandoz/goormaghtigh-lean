@@ -1,0 +1,16 @@
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_zone5_cuts.lean:404:31: warning: Variable name `ht` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ht
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'GoormaghtighH2Zone5Cuts.z5_one_add_not_nine_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2Zone5Cuts.z5_one_add_prime_kill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2Zone5Cuts.z5_three_y_add_one_prime_kill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2Zone5Cuts.z5_mod_three_eq_two_lock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2Zone5Cuts.z5_disc_mod_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2Zone5Cuts.z5_unsplit_form_disc' depends on axioms: [propext, Quot.sound]
+'GoormaghtighH2Zone5Cuts.z5_ideal_collapse_sl2' depends on axioms: [propext, Quot.sound]
+'GoormaghtighH2Zone5Cuts.z5_class_group_unsplit_dead' depends on axioms: [propext]
+'GoormaghtighH2Zone5Cuts.z5_class_group_order_structure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2Zone5Cuts.z5_ell0_class_number_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]

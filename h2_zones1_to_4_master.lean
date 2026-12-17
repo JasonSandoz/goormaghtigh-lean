@@ -3,6 +3,7 @@ import h2_free_kills
 import h2_trackB_engine
 import h2_trackB_closed
 import h2_abc_reduction
+import h2_zone5_cuts
 
 /-!
 # Goormaghtigh H2 (`n = 2t ≥ 4`) — Master Zones 1–4 Reduction to Zone 5
@@ -14,10 +15,9 @@ Combines:
   * **Zone 2** (`h2_trackB_closed` for `2 ≤ y ≤ 60`, free kills, prime-power elimination)
   * **Zone 3** (`t = 3, 4, 5` Chabauty closures)
   * **Zone 4** (tightened `ε = 1/3`, `N = 4` Theorem A cutoff `4 * y^(2t) ≤ tow 6 (4 * 10^15)` for `t ≥ 6`)
+  * **Zone 5 Unconditional Cuts** (`h2_zone5_cuts`: Theorems Z5-1 through Z5-3)
 
-Proves `h2_zones1_to_4_reduction`: every H2 solution `(x, y, t)` with `y ≥ 2, t ≥ 2` is forced into the exact **Zone 5** finite box:
-  `62 ≤ y ∧ Even y ∧ y % 3 ≠ 1 ∧ (∀ p e, Nat.Prime p → 1 ≤ e → y ≠ p ^ e) ∧
-   6 ≤ t ∧ 4 * y ^ (2 * t) ≤ tow 6 (4 * 10 ^ 15)`. -/
+Proves `h2_zones1_to_4_reduction` and the tightened `h2_zones1_to_4_tight_zone5`. -/
 
 namespace GoormaghtighH2Master
 
@@ -25,6 +25,7 @@ open GoormaghtighH2Free
 open GoormaghtighH2TrackB
 open GoormaghtighH2TrackBClosed
 open GoormaghtighH2ABCReduction
+open GoormaghtighH2Zone5Cuts
 
 /-! ## 1. Tightened Zone 4 Cutoff for `t ≥ 6` (`ε = 1/3`, `N = 4`) -/
 
@@ -145,8 +146,41 @@ theorem h2_zones1_to_4_reduction
        (by rwa [← hrep_eq])
   exact ⟨hy62, heven, hmod3, hnot_pp, ht6, hbound⟩
 
+/-- **Tightened Master Zones 1–4 → Zone 5 Reduction**:
+    Augments `h2_zones1_to_4_reduction` with the unconditional Zone 5 cuts
+    (Theorems Z5-1, Z5-2, Z5-3 from `h2_zone5_cuts.lean`):
+    * `¬ (9 ∣ y + 1)` and every prime `q ∣ (y + 1)` has `q = 3 ∨ q % 3 = 1` (Z5-1),
+    * every prime `q ∣ (3 * y + 1)` has `q % 3 = 1` (Z5-2),
+    * when `y % 3 = 2`, `Odd t ∧ y % 9 ≠ 8 ∧ t % 3 ≠ 0 ∧ ((y + 1) / 3 * t) % 3 = 1` (Z5-3). -/
+theorem h2_zones1_to_4_tight_zone5
+    (h_zone1_t2 : ∀ x y : ℕ, 2 ≤ y → x ^ 2 + x + 1 = GoormaghtighH2Free.repunit y 4 → False)
+    (h_zone3_t3 : ∀ x y : ℕ, 2 ≤ y → x ^ 2 + x + 1 = GoormaghtighH2Free.repunit y 6 → False)
+    (h_zone3_t4 : ∀ x y : ℕ, 2 ≤ y → x ^ 2 + x + 1 = GoormaghtighH2Free.repunit y 8 → False)
+    (h_zone3_t5 : ∀ x y : ℕ, 2 ≤ y → x ^ 2 + x + 1 = GoormaghtighH2Free.repunit y 10 → False)
+    (h_zone4_abc : EffectiveABCReal)
+    (hrep_eq : ∀ y n : ℕ, GoormaghtighH2Free.repunit y n = GoormaghtighH2ABCReduction.repunit y n)
+    {x y t : ℕ} (hy : 2 ≤ y) (ht : 2 ≤ t)
+    (hsol : x ^ 2 + x + 1 = GoormaghtighH2Free.repunit y (2 * t)) :
+    62 ≤ y ∧ Even y ∧ y % 3 ≠ 1 ∧
+      ¬ (9 ∣ y + 1) ∧
+      (∀ q : ℕ, Nat.Prime q → q ∣ y + 1 → q = 3 ∨ q % 3 = 1) ∧
+      (∀ q : ℕ, Nat.Prime q → q ∣ 3 * y + 1 → q % 3 = 1) ∧
+      (y % 3 = 2 → Odd t ∧ y % 9 ≠ 8 ∧ t % 3 ≠ 0 ∧ ((y + 1) / 3 * t) % 3 = 1) ∧
+      (∀ p e : ℕ, Nat.Prime p → 1 ≤ e → y ≠ p ^ e) ∧
+      6 ≤ t ∧ 4 * y ^ (2 * t) ≤ tow 6 (4 * 10 ^ 15) := by
+  obtain ⟨hy62, heven, hmod3, hnot_pp, ht6, hbound⟩ :=
+    h2_zones1_to_4_reduction h_zone1_t2 h_zone3_t3 h_zone3_t4 h_zone3_t5 h_zone4_abc hrep_eq hy ht hsol
+  have hsol' : x ^ 2 + x + 1 = GoormaghtighH2Zone5Cuts.repunit y (2 * t) := hsol
+  refine ⟨hy62, heven, hmod3,
+    z5_one_add_not_nine_dvd hy hsol',
+    fun q hq hdvd => z5_one_add_prime_kill hy hsol' hq hdvd,
+    fun q hq hdvd => z5_three_y_add_one_prime_kill hy hsol' hq hdvd,
+    fun hy2 => z5_mod_three_eq_two_lock hy (by omega) hy2 hsol',
+    hnot_pp, ht6, hbound⟩
+
 #print axioms effectiveABC_third_of_real
 #print axioms h2_wall_bounded_t6
 #print axioms h2_zones1_to_4_reduction
+#print axioms h2_zones1_to_4_tight_zone5
 
 end GoormaghtighH2Master
