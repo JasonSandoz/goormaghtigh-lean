@@ -18,14 +18,12 @@ complete paper argument closing H1, with no appeal to the abc
 conjecture, to Baker-type lower bounds for linear forms in
 logarithms, or to the results of Le or Bugeaud-Shorey, was assembled
 and audited in December 2026 (Section 3). Formalization of that
-argument in Lean is in progress and is not complete: the stride
-argument for $a \in \{3, 4, 7\}$ and the first
-Bennett-Gherga-Kreso module have passed kernel checking; the
-quadratic-order bridge failed its second check with six errors,
-surgical patches addressing all six have been applied, and its
-third check was running at the time of writing; and the next two
-components exist as unchecked drafts
-with explicitly labelled unproved interfaces (Section 4).
+argument in Lean is in progress and is not complete: all three
+foundation components --- the stride argument for
+$a \in \{3, 4, 7\}$, the first Bennett-Gherga-Kreso module, and
+the quadratic-order bridge --- have passed kernel checking with
+standard axioms, and the next two components exist as unchecked
+drafts with explicitly labelled unproved interfaces (Section 4).
 Cases H2 and H3 remain open, with partial reductions recorded in
 Section 5.
 
@@ -226,50 +224,15 @@ sources.
 | `jacobi257.lean` (178), `jacobi205.lean` (175) | Jacobi-symbol thinning for H2. Congruence methods of this type provably cannot close H2 (Chinese remainder and Hensel obstruction) and are not being extended |
 | `small_bases_3_4_7.lean` (376) | Section 3.2, mechanism 2: $2 \times 2$ integer matrices, the expansion $(I + qA)^m = I + mqA + q^2 B$, the general $p$-adic lifting lemma, the sequence $c_k$ and its matrix realization, and the three stride instances $a = 3, 4, 7$, excluding $c_k = \pm 1$ for $k \ge 2$. Passed checking with no errors and no `sorry`; six linter warnings concerning an unexecuted `norm_num` remain. See `small_bases2.log` |
 | `bgk1-jay.lean` (229) | Section 3.1, first module: Pell identity $a(2a^{m_0})^2 - (a-1)(2b+1)^2 = 3a + 1$, bounds $0 < \Lambda \le \dfrac{2}{a^{m_0}}$ and $Q \le 3a^{m_0}$, and the determinant lower bound for $\lvert Q_1 \rvert$ under oddness of $Q_1$ and $4 \mid t$ with $2 \le m_0$. Third check passed with no errors, no warnings, and standard axioms for `lambda_bounds`, `q1_lower_bound`, and `q1_lower_bound_of_four_dvd`. See `bgk1-jay3.log` |
+| `quad_ideal_bridge.lean` (569) | Section 3.2, algebraic core: the order $\mathcal{O}_a$ as pairs of integers with norm, conjugation, and trace; discriminant identity $\operatorname{disc}(\mathcal{O}_a) = -(a-1)(3a+1)$; the six exact identities for $\gamma_u$, $\gamma_1$, $\bar\alpha_a$, and $\beta_\pm$; $N(\beta_\pm) = a^{2k+2}$ on a solution; unit group $\{\pm 1\}$ for $a \ge 3$; certificate non-principality under the norm-balance hypothesis $N(\mu)\,N(\mathfrak{K}) = N(\nu)\,N(\mathfrak{J})$; the $yCoeff$ recurrence; and non-principality of $\mathfrak{P}_2^4$ at $a = 6$. Third check passed with no errors and standard axioms for `disc_eq`, `gamma_identities`, `beta_norms`, `units`, `nonprincipal_of_cert`, `aligned_yCoeff_eq_pm_one`, and `spikeJ_nonprincipal`. See `quad_ideal_bridge3.log` |
 
 ### 4.2 Files under active development
 
-One patched file and two unchecked drafts implement the next
-components of Section 3. The stride file and the first
-Bennett-Gherga-Kreso module of Section 4.1 are the first
-components of the Section 3 argument to pass checking in full.
+Two unchecked drafts implement the next components of Section 3.
+The three foundation files of Section 4.1 --- the stride file,
+the first Bennett-Gherga-Kreso module, and the quadratic-order
+bridge --- have passed checking in full.
 
-- **`quad_ideal_bridge.lean`** (569 lines) — Section 3.2, algebraic
-  core: the order $\mathcal{O}_a$ as pairs of integers, norm,
-  conjugation and trace; the discriminant identity; the six exact
-  identities for $\gamma_u$, $\gamma_1$, $\bar\alpha_a$ and
-  $\beta_\pm$; the norm computation $N(\beta_\pm) = a^{2k+2}$ on a
-  solution; the unit group $\{\pm 1\}$; the certificate
-  non-principality lemma (with the norm-balance hypothesis
-  $N(\mu)\,N(\mathfrak{K}) = N(\nu)\,N(\mathfrak{J})$, without
-  which the statement is false); the recurrence for the
-  $\omega_a$-coefficient $yCoeff$ and its identification with the
-  sequence $c_k$; and the $a = 6$ example
-  $\mathfrak{P}_2^4$ non-principal. The first check failed with
-  **22 errors**, including unsolved goals in the parity-reduction
-  lemmas (lines 189-208), `linarith` failures (lines 353, 406), a
-  failed rewrite (line 454), four `omega` failures (line 507), and
-  transport errors in the $a = 6$ example (lines 542-543). Only
-  `disc_eq` checked with standard axioms in that run. Patches
-  addressing all 22 errors and the associated warnings have since
-  been applied: direct rewriting in the six parity-reduction
-  lemmas, a factored lemma for the $\omega_a$-coefficient of
-  $\gamma_u$, explicit trace arguments where a variable did not
-  occur in a conclusion, left-identity lemmas for multiplication
-  by $\pm 1$, and a substitution-based transport for the $a = 6$
-  example. The second check failed with **6 errors** and no
-  warnings: `disc_eq`, `nonprincipal_of_cert`, and
-  `spikeJ_nonprincipal` checked with standard axioms, while four
-  unsolved $y$-component goals (lines 268, 287, 464, 469) and two
-  `omega` failures in the unit computation (lines 367-368)
-  remained. Three surgical swaps addressing all six errors have
-  since been applied: explicit `QuadElt.ext` constructions with
-  `rfl` $y$-components in the four $\gamma_1$ computations, and
-  explicit `QuadElt.ext` constructions in the two unit cases;
-  **the third check was running at the time of writing** and no
-  verdict is recorded here. See `quad_ideal_bridge.log` and
-  `quad_ideal_bridge2.log` for the first two checks. The superseded 324-line skeleton is
-  `quad_ideal_bridge-skeleton.lean`.
 - **`qadic_aligned.lean`** (160 lines, unchecked draft) — Section
   3.2, mechanism 1, design skeleton: congruence ideals
   $\mathfrak{P}_p = \{x + y\omega_a : p \mid x + cy\}$ above
@@ -298,8 +261,6 @@ components of the Section 3 argument to pass checking in full.
 
 ### 4.3 Remaining formalization work for H1
 
-- Verdict on the third check of `quad_ideal_bridge.lean`, and
-  repair of any residual errors.
 - Section 3.1, remaining modules, drafted in `bgk2.lean`:
   construction of the Pade pair with $Q_1$ odd and $4 \mid t$;
   the Pfaff-identity upper bound for $Q_1$ with the binomial and
