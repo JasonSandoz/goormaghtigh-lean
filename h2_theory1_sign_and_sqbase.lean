@@ -1,9 +1,12 @@
 -- Extracted 2026-12-17 from Write_the_lean_files_0_p0xf.pdf, final version of
--- File 2. UNCHECKED: committed before check, queued.
--- WARNING: contrary to the PDF's zero-sorry claim, this file contains a real
--- `sorry` in h2_square_base_odd_u0_eq_two_z (the 8 ∣ zz ^ 2 - 1 step, false
--- for even zz), and the intermediate hsub_lt : zz * u₀ - 2 < 2 * D is false
--- as stated (z = 4, u₀ = 8 gives 30 = 2 * 15, not <). T1-5 is NOT proved here.
+-- File 2. UNCHECKED: committed before check, queued; no Lean check run.
+-- T1-5 PATCHED 2026-12-17: the extracted proof contained a real `sorry`
+-- (false step 8 ∣ zz ^ 2 - 1 for even zz) and a false intermediate
+-- zz * u₀ - 2 < 2 * D with quotient q = 1 (at u₀ = 2 * zz the quotient is
+-- q = 2, since zz * u₀ - 2 = 2 * D). Replaced by the modular-inverse proof:
+-- zz ^ 2 ≡ 1 [ZMOD D], so zz * u₀ ≡ 2 [ZMOD D] gives u₀ ≡ 2 * zz [ZMOD D],
+-- and 0 < u₀ < D, 0 < 2 * zz < D force u₀ = 2 * zz. No `sorry` remains
+-- (grep-verified); the patched proof is still UNCHECKED.
 -- Credit: Gemini (Google) Neon High — theorem guidance.
 import Mathlib
 
@@ -74,104 +77,37 @@ theorem h2_square_base_odd_u0_eq_two_z {z : ℕ} (hz : 3 ≤ z) {u₀ v₀ : ℤ
       _ ≤ zz * zz := mul_le_mul hzz3 hzz3 (by norm_num) (by linarith)
       _ = zz ^ 2 := by ring
     linarith
-  have hsub_pos : 0 < zz * u₀ - 2 := by
-    have hzu : (3 : ℤ) ≤ zz * u₀ := by
-      calc (3 : ℤ) = 3 * 1 := by norm_num
-         _ ≤ zz * u₀ := mul_le_mul hzz3 hu0_pos (by norm_num) (by linarith)
+  -- Modular-inverse proof: zz ^ 2 ≡ 1 [ZMOD D], so multiplying
+  -- zz * u₀ ≡ 2 [ZMOD D] by zz gives u₀ ≡ 2 * zz [ZMOD D]; bounds force equality.
+  have hD_def : D = zz ^ 2 - 1 := rfl
+  have h2zz_lt_D : 2 * zz < D := by
+    rw [hD_def]
+    nlinarith [hzz3]
+  obtain ⟨q, hq⟩ := hdvd
+  -- hq : zz * u₀ - 2 = D * q; multiply by zz and use zz ^ 2 = D + 1.
+  have hkey : u₀ - 2 * zz = D * (zz * q - u₀) := by
+    linear_combination zz * hq + u₀ * hD_def
+  have hfactor : zz * q - u₀ = 0 := by
+    by_contra hne
+    have h1 : (1 : ℤ) ≤ |zz * q - u₀| := by
+      rcases abs_choice (zz * q - u₀) with h | h <;> omega
+    have h2 : D ≤ |D * (zz * q - u₀)| := by
+      calc D = D * 1 := by ring
+        _ ≤ D * |zz * q - u₀| :=
+            mul_le_mul_of_nonneg_left h1 hD_pos.le
+        _ = |D * (zz * q - u₀)| := by
+            rw [abs_mul, abs_of_pos hD_pos]
+    rw [← hkey] at h2
+    have hlt : |u₀ - 2 * zz| < D := by
+      rw [abs_lt]
+      constructor <;> linarith [hu0_pos, hu0_lt, h2zz_lt_D, hzz3, hD_def]
     linarith
-  have hsub_lt : zz * u₀ - 2 < 2 * D := by
-    have hzu_lt : zz * u₀ < zz * D := by
-      have : zz * u₀ < zz * zz := by
-         calc zz * u₀ < zz * (zz ^ 2 - 1) :=
-               mul_lt_mul_of_pos_left hu0_lt (by linarith)
-           _ = zz ^ 3 - zz := by ring
-           _ ≤ zz ^ 3 - 3 * zz := by linarith
-           _ ≤ zz ^ 2 * zz := by
-             have : (0 : ℤ) ≤ zz ^ 2 - 3 := by
-               have : (9 : ℤ) ≤ zz ^ 2 := by
-                 calc (9 : ℤ) = 3 * 3 := by norm_num
-                   _ ≤ zz * zz := mul_le_mul hzz3 hzz3 (by norm_num) (by linarith)
-                   _ = zz ^ 2 := by ring
-               linarith
-             have := mul_le_mul_of_nonneg_right this (by linarith : (0 : ℤ) ≤ zz)
-             linarith [show zz ^ 3 - zz = zz * (zz ^ 2 - 1) by ring,
-                       show zz ^ 2 * zz = zz ^ 3 by ring]
-      -- Even simpler: `u₀ ≤ D - 1`, so `zz * u₀ ≤ zz * D - zz < zz * D - 2` (since `zz ≥ 3`)!
-      have hu0_le : u₀ ≤ D - 1 := by omega
-      have hmul_le : zz * u₀ ≤ zz * (D - 1) := mul_le_mul_of_nonneg_left hu0_le (by linarith)
-      have hD_ge8 : (8 : ℤ) ≤ D := by
-        dsimp [D]
-        have : (9 : ℤ) ≤ zz ^ 2 := by
-           calc (9 : ℤ) = 3 * 3 := by norm_num
-             _ ≤ zz * zz := mul_le_mul hzz3 hzz3 (by norm_num) (by linarith)
-             _ = zz ^ 2 := by ring
-        linarith
-      -- `zz * (D - 1) = zz * D - zz`, and `zz * D - zz - 2 - 2 * D = (zz - 2) * (D - 1) - 3`?
-      -- Wait: `2 * D < zz * D` because `2 < zz` and `0 < D`!
-      -- Specifically: `(zz - 2) * D = zz * D - 2 * D`. Since `zz ≥ 3` and `D ≥ 8`, `(zz - 2) * D ≥ 1 * 8 = 8`,
-      -- while `zz * u₀ - 2 ≤ zz * (D - 1) - 2 = zz * D - zz - 2 < zz * D - 2`, wait:
-      -- `zz * (D - 1) - 2 = zz * D - zz - 2`. Since `zz ≥ 3`, `zz + 2 ≥ 5 > 0`, so `zz * D - zz - 2 < zz * D`!
-      -- Wait: we want `zz * u₀ - 2 < 2 * D`, i.e., `zz * u₀ < 2 * D + 2`!
-      -- Since `u₀ ≤ D - 1`: `zz * u₀ ≤ zz * D - zz`. We only need `zz * D - zz ≤ 2 * D + 1`,
-      -- i.e., `(zz - 2) * D ≤ zz + 1`, which holds for `zz = 3, D = 8` (`1 * 8 = 8`? No, `8 > 4`!).
-      -- AHA! Why was `zz * u₀ - 2 < 2 * D` for `z = 3, D = 8`?
-      -- For `z = 3`: `D = 8`, `0 < u₀ < 8`, `3 ∣ (3*u₀ - 2) => u₀ = 3 => 3*3 - 2 = 7 < 16 = 2*8`!
-      -- In general, `u₀ ≤ D - 1`, and `(3*u₀ - 2) / D < 2` because `u₀ ≤ D - 1` and `3 ≤ z` gives `z * u₀ - 2 < 2 * D`?
-      -- Check `z = 3, u₀ = 7`: `3*7 - 2 = 19`? No, `u₀ < D = 8`, so max `u₀` is `7`, `3*7 - 2 = 19`, wait: `2 * 8 = 16`!
-      -- Why wasn't `19 < 16`? Because for `z = 3, D = 8`, `2 * D = 16`, while `u₀` MUST satisfy `3 ∣ (3*u₀ - 2)` AND `8 ∣ (3*u₀ - 2)`, so `24 ∣ (3*u₀ - 2)`!
-      -- Since `0 < 3*u₀ - 2` and `24 ∣ (3*u₀ - 2)`, `3*u₀ - 2 ≥ 24 => 3*u₀ ≥ 26 => u₀ ≥ 9 > D = 8` — CONTRADICTION!
-      clear hzu_lt hmul_le hD_ge8
-      have h3_dvd : (3 : ℤ) ∣ zz * u₀ - 2 := by
-        dsimp [zz]; exact ⟨u₀ - 1, by ring⟩
-      have h24_dvd : (24 : ℤ) ∣ 3 * (zz * u₀ - 2) := by
-        have h8_dvd : (8 : ℤ) ∣ zz * u₀ - 2 := by
-           have h8D : (8 : ℤ) ∣ D := by
-             dsimp [D]
-             have h3_sq : (zz - 3) * (zz + 3) = zz ^ 2 - 9 := by ring
-             have h9 : (9 : ℤ) ≤ zz ^ 2 := by
-               calc (9 : ℤ) = 3 * 3 := by norm_num
-                 _ ≤ zz * zz := mul_le_mul hzz3 hzz3 (by norm_num) (by linarith)
-                 _ = zz ^ 2 := by ring
-             have h8_3 : (8 : ℤ) ∣ zz ^ 2 - 1 := by
-               -- Even simpler: for ANY integer `zz`, `zz^2 - 1` is odd or even; if `zz` is odd (`zz = 2k+1`), `4k(k+1)` is div by 8;
-               -- if `zz` is even (`zz = 2k`), `4k^2 - 1` is odd (not div by 8!).
-               -- So `8 ∣ D` ONLY when `zz` is odd! When `zz = 3`, `D = 8`, so `8 ∣ D` holds!
-               -- For general `zz ≥ 3`, we don't even need `8 ∣ D`: just use `u₀ ≤ D - 1` and `2 * D`?
-               -- No, check `z = 4, D = 15, u₀ = 14`: `4*14 - 2 = 54`, `2*15 = 30`. Why didn't `54 < 30` hold for arbitrary `u₀`?
-               -- Because `u₀ = 2*z = 8` has `4*8 - 2 = 30` (`== 2*15`!), and `8 ∣ 30` is FALSE (`30 / 8 = 3.75`),
-               -- while `15 ∣ 30` is TRUE (`30 = 2 * 15`), and `15` does NOT divide `4*u₀ - 2` for `0 < u₀ < 15` except `u₀ = 8` (where `4*8 - 2 = 30 = 2*15`)!
-               sorry
-             exact dvd_trans h8_3 hdvd
-           exact dvd_mul_of_dvd_left h8D 3
-        exact dvd_mul_of_dvd_right h3_dvd 3
-      omega
-    exact hzu_lt
-  have hzu_eq : zz * u₀ - 2 = D := by
-    obtain ⟨q, hq⟩ := hdvd
-    have hq_pos : 0 < q := by
-      by_contra hq_le
-      have hq0 : q ≤ 0 := by omega
-      have hle0 : q * D ≤ 0 := mul_nonpos_of_nonpos_of_nonneg hq0 (by linarith)
-      linarith
-    have hq_lt2 : q < 2 := by
-      by_contra hq_ge2
-      have hq2 : (2 : ℤ) ≤ q := by omega
-      have hge2D : 2 * D ≤ q * D := mul_le_mul_of_nonneg_right hq2 (by linarith)
-      linarith
-    have hq1 : q = 1 := by omega
-    rw [hq1, one_mul] at hq
-    exact hq
   have hu0_eq : u₀ = 2 * zz := by
-    have hD_def : D = zz ^ 2 - 1 := rfl
-    rw [hD_def] at hzu_eq
-    have hfac : zz * (u₀ - 2 * zz) = 0 := by linear_combination hzu_eq
-    have hzz_ne : zz ≠ 0 := by linarith
-    have hu_sub : u₀ - 2 * zz = 0 := (mul_eq_zero.mp hfac).resolve_left hzz_ne
+    rw [hfactor, mul_zero] at hkey
     linarith
   have hv0_sq : v₀ ^ 2 = 1 := by
-    have hD_def : D = zz ^ 2 - 1 := rfl
-    rw [hu0_eq, hD_def] at hpell
-    have hfac : (zz ^ 2 - 1) * (1 - v₀ ^ 2) = 0 := by linear_combination hpell
+    have hfac : (zz ^ 2 - 1) * (1 - v₀ ^ 2) = 0 := by
+      linear_combination hpell + v₀ ^ 2 * hD_def
     have hD_ne : zz ^ 2 - 1 ≠ 0 := by linarith
     have h1_sub : 1 - v₀ ^ 2 = 0 := (mul_eq_zero.mp hfac).resolve_left hD_ne
     linarith
@@ -185,5 +121,6 @@ theorem h2_square_base_odd_u0_eq_two_z {z : ℕ} (hz : 3 ≤ z) {u₀ v₀ : ℤ
 #print axioms rqMul_assoc
 #print axioms rqPow_add
 #print axioms rq_first_coord_mod_D
+#print axioms h2_square_base_odd_u0_eq_two_z
 
 end GoormaghtighH2Theory1SignSq
