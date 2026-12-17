@@ -1,0 +1,8 @@
+/home/hatch/workspace/goormaghtigh/gap2.lean:158:52: warning: Variable name `ha` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'GoormaghtighGapTwo.pell_no_exactly_one_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighGapTwo.gap_two_even_even' depends on axioms: [propext, Classical.choice, Quot.sound]
