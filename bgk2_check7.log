@@ -1,0 +1,21 @@
+/home/hatch/workspace/goormaghtigh/bgk2_check.lean:827:4: warning: Unused tactic linter: `push_cast` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/hatch/workspace/goormaghtigh/bgk2_check.lean:909:52: warning: This simp argument is unused:
+  Nat.zero_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Nat.choose_zero_right, Nat.cast_one, Nat.factorial_zero, one_mul, pow_one, rising, Nat.cast_zero,
+    add_zero, zero_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/hatch/workspace/goormaghtigh/bgk2_check.lean:1568:23: warning: Unused tactic linter: `push_cast` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'GoormaghtighBGK2.Cm2_le_half_four_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighBGK2.odd_Q1Int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighBGK2.four_dvd_tInt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighBGK2.Q1Int_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighBGK2.delta_eq_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighBGK2.delta_abs_le_beta_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighBGK2.bgk_contradiction_of_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
