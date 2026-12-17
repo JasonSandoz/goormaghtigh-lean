@@ -22,8 +22,16 @@ argument in Lean is in progress and is not complete: all three
 foundation components --- the stride argument for
 $a \in \{3, 4, 7\}$, the first Bennett-Gherga-Kreso module, and
 the quadratic-order bridge --- have passed kernel checking with
-standard axioms, and the next two components exist as unchecked
-drafts with explicitly labelled unproved interfaces (Section 4).
+standard axioms. The Hensel prime-splitting layer
+(`hensel_split_full.lean`, 2122 lines, no `sorry`) is written in
+full --- aligned collapse, order-divisibility with the Rule A
+kill, Rule B collapse with the valuation kill, and an end-to-end
+$a = 6$ test --- and its first kernel check is in progress; no
+verdict is claimed for it yet. The remaining components exist as
+unchecked drafts with explicitly labelled unproved interfaces,
+and the composite-base certificate data for $6 \le a \le 39$ has
+been computed and verified in exact integer arithmetic
+(Section 4).
 Cases H2 and H3 remain open, with partial reductions recorded in
 Section 5.
 
@@ -109,9 +117,11 @@ estimate, together with a sharp binomial bound at the retuned
 parameter $\lambda \approx 0.295$ and an AM-GM estimate for the
 remainder $\delta$. At $a = 40$ the resulting exponents are
 $E_Q = +0.0427$ and $E_\delta = +0.0229$ (natural-log units per
-$m_0$), and the finite range $7 \le m_0 \le 4999$ is verified by an
-integer table whose worst margin is a log-ratio of $1.629$ at
-$m_0 = 13$; a tail induction covers $m_0 \ge 5000$. No result of
+$m_0$). With $m_1 = \lfloor 59 m_0 / 200 \rfloor$ the finite
+range is $7 \le m_0 \le 199$, verified by an integer table
+with exact central-binomial values; for $m_0 \ge 200$ one has
+$0.290 \le m_1/m_0 \le 0.295$ and both exponents remain
+strictly positive, so a tail induction covers that range. No result of
 Baker type and no computer algebra system is required for the
 bound; this is the point at which the argument departs from [1],
 where the residual small bases are treated by elliptic-curve
@@ -228,49 +238,123 @@ sources.
 
 ### 4.2 Files under active development
 
-Two unchecked drafts implement the next components of Section 3.
-The three foundation files of Section 4.1 --- the stride file,
-the first Bennett-Gherga-Kreso module, and the quadratic-order
-bridge --- have passed checking in full.
+The Hensel layer is written in full and awaiting its first check
+verdict; two further unchecked drafts implement the next
+components of Section 3. The three foundation files of
+Section 4.1 --- the stride file, the first
+Bennett-Gherga-Kreso module, and the quadratic-order bridge ---
+have passed checking in full.
 
-- **`qadic_aligned.lean`** (160 lines, unchecked draft) — Section
-  3.2, mechanism 1, design skeleton: congruence ideals
+- **`hensel_split_full.lean`** (2122 lines, no `sorry`, first
+  kernel check in progress, no verdict claimed) --- Section 3.2,
+  prime-splitting layer built directly on `QuadElt` and
+  `IdealCert` from `quad_ideal_bridge.lean`, with no
+  Dedekind-domain or class-group API. The canonical root
+  $c_0 = \lfloor a/2 \rfloor + 1$ satisfies
+  $f_a(c_0) = a^2$ and $f_a'(c_0) = a + 1$ for
+  $f_a(T) = T^2 - r_a T + s_a$, so Hensel lifting at every
+  divisor $d \mid a$ starts pre-lifted with unit derivative.
+  Contents: the four exact evaluation identities for
+  $\phi_c(x + y\omega_a) = x + cy$ and exact divisibility
+  (`dvd_of_phi_both`); Hensel lift and uniqueness
+  (`hensel_lift`, `hensel_unique`); the exclusive prime-power
+  dichotomy $p^{e(2k+1)} \mid \phi_c(\gamma_u)$ or
+  $p^{e(2k+1)} \mid \phi_{\bar c}(\gamma_u)$
+  (`gamma_split_at_prime`); congruence ideals `modIdeal` with
+  principality from a norm-matching member
+  (`isPrincipal_of_mem_and_norm`) and Chinese-remainder lifting
+  (`crt_lift`); Master Theorem 1, aligned collapse
+  (`aligned_eq_of_dvd_phi_pos`, `aligned_eq_of_dvd_phi_neg`,
+  `aligned_eq_of_prime_power`); Master Theorem 2,
+  order-divisibility by Bezout elimination
+  (`exists_rho_of_split`, `order_dvd_of_nonprincipal`) with the
+  Rule A kill in both orientations (`ruleA_kill_pos`,
+  `ruleA_kill_neg`) and prime-power order divisibility
+  (`order_prime_pow_dvd`); Master Theorem 3, Rule B collapse
+  $\gamma = \zeta \Psi \Phi^\ell$ with $N(\zeta) = 1$
+  (`ruleB_collapse_pos`, `ruleB_collapse_neg`) and the valuation
+  kill from a common divisor $g \ge 2$ of $\Psi$ and $\Phi$
+  $y$-coordinates (`ruleB_gcd_kill`, `ruleB_kill_pos`,
+  `ruleB_kill_neg`); and the end-to-end $a = 6$ test
+  (`six_implies_aligned`), in which both non-aligned splits die
+  by Rule A from the non-principality of $\mathfrak{P}_2^4$.
+  Axiom checks for the principal declarations are included in
+  the file; their output will be recorded when the check
+  completes.
+- **`qadic_aligned.lean`** (172 lines, unchecked draft) ---
+  Section 3.2, mechanism 1, design skeleton: congruence ideals
   $\mathfrak{P}_p = \{x + y\omega_a : p \mid x + cy\}$ above
-  primes $p \mid a$ with explicit roots by parity and unit
-  derivative, so that Hensel lifting is elementary and no
-  Dedekind-domain or class-group API is required. The open steps
-  are recorded as explicitly labelled interface fields: split
-  root, Hensel lift, congruence-prime property, prime-power
-  alignment, aligned composite pattern, identification of the
-  $\omega_a$-coefficient with $c_k$, and the generic q-adic
-  exclusion for $a \notin \{2, 3, 4, 7\}$. No proof is claimed
-  for any interface field. Design note:
-  `lab/qadic-aligned-design.md`.
-- **`bgk2.lean`** (217 lines, unchecked draft) — Section 3.1,
+  primes $p \mid a$. The split-root interface field now uses
+  the bridge parameters $r_a, s_a$ with derivative $2c - r_a$;
+  an earlier placeholder at $r = s = 0$ was unsatisfiable for
+  prime $p$ and has been corrected, with the parity roots
+  discharging the corrected field on paper since the
+  discriminant is $\equiv 1 \pmod p$. The open steps remain
+  explicitly labelled interface fields: Hensel lift,
+  congruence-prime property, prime-power alignment, aligned
+  composite pattern, identification of the $\omega_a$-coefficient
+  with $c_k$, and the generic q-adic exclusion for
+  $a \notin \{2, 3, 4, 7\}$. No proof is claimed for any
+  interface field. Design note: `lab/qadic-aligned-design.md`.
+- **`bgk2.lean`** (267 lines, unchecked draft) --- Section 3.1,
   second module, design skeleton at the $a \ge 40$ cutoff with
-  $m_1 = \lceil 59 m_0 / 200 \rceil$: Pade coefficient
-  definitions in convolution form, the bridge assembling oddness
-  of $Q_1$, the factorization $C_0P_1 = a^{m_0} t$ with
-  $4 \mid t$, and the approximation estimate into the
-  determinant lower bound of `bgk1-jay.lean`. Integrality and
-  parity of the Pade coefficients, the series estimates, and the
-  Pfaff-identity upper bound with its numerical table and tail
-  induction are recorded as explicitly labelled unproved
-  interfaces. No proof is claimed for any interface field.
-  Design note: `lab/bgk2-design.md`.
+  $m_1 = \lfloor 59 m_0 / 200 \rfloor$. The floor replaces an
+  earlier ceiling: exact-integer audit showed the ceiling form
+  of the numerical interface is false at 19 values
+  $m_0 \le 58$ at $a = 40$, while the floor form holds
+  throughout $7 \le m_0 \le 5000$, keeps
+  $\lambda = m_1/m_0 \le 0.295$ so the $Q_1$ exponent bound
+  clears uniformly, and confines the finite table to
+  $7 \le m_0 \le 199$ with the analytic tail from
+  $m_0 \ge 200$, where $0.290 \le \lambda \le 0.295$. On the
+  finite table the exact central-binomial value is required
+  (at $m_0 = 10$ the coarse bound gives
+  $\lvert\delta\rvert \le 0.292 > \frac{1}{6}$, while the
+  exact value gives $0.146 < \frac{1}{6}$); the coarse
+  binomial and AM-GM estimate is retained for the tail.
+  Pade coefficient definitions in convolution form, the bridge
+  assembling oddness of $Q_1$, the factorization
+  $C_0P_1 = a^{m_0} t$ with $4 \mid t$, and the approximation
+  estimate into the determinant lower bound of `bgk1-jay.lean`
+  are recorded; integrality and parity of the Pade
+  coefficients, the series estimates, and the Pfaff-identity
+  upper bound with its table and tail are explicitly labelled
+  unproved interfaces. No proof is claimed for any interface
+  field. Design note: `lab/bgk2-design.md`.
+- **Composite certificates** (`lab/composite_certs.py`,
+  `lab/composite-certs-dump.md`,
+  `lab/composite-certs-dump.json`) --- exact-integer computation
+  over the 19 composite non-prime-power bases in $[6, 39]$,
+  giving 21 non-aligned splits ($a = 30$ contributes three):
+  15 Rule A splits (even order $t_A$) and 6 Rule B splits
+  ($a = 18, 24, 28, 36, 38, 39$, odd $t_A$), with 27
+  prime-divisor certificates. Each certificate records the
+  order $t_A$ of $\mathfrak{A}^2$ in the class group of
+  $\mathcal{O}_a$, a generator $\psi_0$ of
+  $\mathfrak{A}^{2t_A}$, and for each prime $q \mid t_A$ a
+  Gauss-reduced primitive ideal $\mathfrak{J}_q$ with
+  $1 < N(\mathfrak{J}_q) < \frac{(a-1)(3a+1)}{4}$ and
+  multipliers $\mu, \nu$ satisfying the norm-balance identity
+  required by `nonprincipal_of_cert`. Every Rule B split has
+  $\gcd(\Psi_y, \Phi_y) > 1$, so the valuation kill covers
+  all of them and no matrix-recurrence witness is needed.
+  All norm, membership, and minimality assertions were
+  verified in exact integer arithmetic; transcription into
+  Lean (`composite_certs.lean`) remains to be done.
 
 ### 4.3 Remaining formalization work for H1
 
 - Section 3.1, remaining modules, drafted in `bgk2.lean`:
   construction of the Pade pair with $Q_1$ odd and $4 \mid t$;
   the Pfaff-identity upper bound for $Q_1$ with the binomial and
-  AM-GM estimates; the integer table for $7 \le m_0 \le 4999$
-  and the tail induction.
-- Section 3.2, remaining layers, drafted in `qadic_aligned.lean`:
-  the prime-ideal factorization over $p \mid a$ via
-  Hensel-lifted congruence conditions; the generic q-adic
-  exclusion for prime powers and the aligned composite pattern;
-  generation of the 19 composite certificates.
+  AM-GM estimates; the integer table for $7 \le m_0 \le 199$
+  with exact central-binomial values and the tail induction
+  from $m_0 \ge 200$.
+- Section 3.2, remaining layers: kernel-check verdict for
+  `hensel_split_full.lean`; the generic q-adic exclusion for
+  prime powers and the aligned composite pattern, drafted in
+  `qadic_aligned.lean`; transcription of the computed
+  21-split composite certificate data into Lean.
 - Assembly with the boundary cases of Section 2, giving H1
   unconditionally on the three standard axioms.
 
