@@ -31,6 +31,6 @@ congruence to `u0=2` impossible or `u0=2z, v0=+-1` principal only.
 ## Lean
 
 `h2_dual_number_sign_lock.lean` — algebraic core, Mathlib only.
-Status: see check log in this folder. Boundaries: Pell-class
+Status: LEAN-GREEN, check5.log (0 errors, standard axioms). Boundaries: Pell-class
 decomposition and Nagell minimal representative are hypotheses, not
 formalised; [62,600] computation not formalised. Zone 5/R1.H2 open.
