@@ -653,3 +653,27 @@ green; Theorem A and the Witt/Gumbel claims remain labelled
 hypotheses/unverified as in §5.1. R1.H2 is not closed; the
 $\ell=0$ wall remains. Credit: Gemini (Google) Neon High — theorem
 guidance.
+
+## Status snapshot — 2026-12-17 (five-zone carve, pre-check)
+
+`h2_zone_carve.lean` (appended as queue item 13; existing serial
+order unchanged) partitions H2 (desk letters: $y$ small base,
+$x^2+x+1=R_{2t}(y)$) into five zones: Zone 1 small bases
+$2\le y\le60$ (Track B, queue item 3, not green); Zone 2 small
+exponents $t\in\{2,3,4,5\}$ ($t=2$ green, $t=3$ sieve green,
+$t=4,5$ queued with labelled Selmer/Coleman hypotheses); Zone 3
+free-kill/aligned families ($y$ odd, $y\equiv1\pmod3$, $y-1$ square,
+$y$ prime power; green, Check 5); Zone 4 asymptotic
+$\mathrm{tow}_6(5\cdot10^{15})<4y^{2t}$ (conditional $abc$ bridge,
+queue item 11); and Zone 5, the carved-out open wall:
+$62\le y$, $y$ even, $6\le t$, $4y^{2t}\le\mathrm{tow}_6(5\cdot10^{15})$,
+outside Zone 3 (expected $\ell=0$, $t=m\ge5$, $|\Psi.y|\ge2$;
+unverified reduction, not part of the definition). The file proves
+the elementary partition, Zone 5 disjointness, and the reduction
+`solution_mem_zone5`; zone kills are labelled `ZoneKills` fields and
+`Zone5Wall` is a labelled open proposition, not assumed. It is
+committed before check and not claimed green. Also
+`h2_ct_algebra.lean` theorems 2–3 were corrected to true identities
+(the earlier statements were false) ahead of its queue item 7 check.
+R1.H2 is not closed. Credit: Gemini (Google) Neon High — theorem
+guidance.
