@@ -1084,12 +1084,12 @@ theorem exists_rho_of_split {a k A B : ℕ} (ha : 3 ≤ a)
       have hpB : (B : ℤ) ^ (2 * k + 2) * ((B : ℤ) ^ 2) ^ (k + 1)
           = ((B : ℤ) ^ (2 * k + 2)) ^ 2 := by
         rw [← pow_mul, ← pow_mul, ← pow_add]; congr 1; omega
+      have hmp : ((A : ℤ) ^ 2 * (B : ℤ) ^ 2) ^ (k + 1)
+          = ((A : ℤ) ^ 2) ^ (k + 1) * ((B : ℤ) ^ 2) ^ (k + 1) := mul_pow _ _ _
       linear_combination -(A : ℤ) ^ 2 * h1 + ((A : ℤ) ^ 2 * (B : ℤ) ^ 2) ^ (k + 1) * hδ_norm
         + ((B : ℤ) ^ (2 * k + 2)) ^ 2 * hpA
         + (A : ℤ) ^ (2 * k + 2) * ((A : ℤ) ^ 2) ^ (k + 1) * hpB
-        - ((A : ℤ) ^ (2 * k + 2) * (B : ℤ) ^ (2 * k + 2)) *
-          (show ((A : ℤ) ^ 2 * (B : ℤ) ^ 2) ^ (k + 1)
-            = ((A : ℤ) ^ 2) ^ (k + 1) * ((B : ℤ) ^ 2) ^ (k + 1) from mul_pow _ _ _)
+        + ((A : ℤ) ^ (2 * k + 2) * (B : ℤ) ^ (2 * k + 2)) * hmp
     have hne : (A : ℤ) ^ 2 * ((B : ℤ) ^ (2 * k + 2)) ^ 2 ≠ 0 :=
       mul_ne_zero (pow_ne_zero 2 hA0) (pow_ne_zero 2 (pow_ne_zero _ hB0))
     exact mul_left_cancel₀ hne hscale
@@ -1125,7 +1125,7 @@ theorem order_dvd_of_nonprincipal {a A M t s : ℕ}
     (hψ0_norm : QuadElt.norm (rOf a) (sOf a) ψ0 = (A : ℤ) ^ (2 * t))
     (hψ0_mem : (A : ℤ) ^ (2 * t) ∣ phi Ct ψ0)
     (hCs_poly : (A : ℤ) ^ (2 * s) ∣ polyA a Cs) (hCs_congr : (A : ℤ) ∣ Cs - root0 a)
-    (hnp : ¬ (modIdeal a (A ^ (2 * s)) (Nat.pos_pow_of_pos _ (by omega)) Cs
+    (hnp : ¬ (modIdeal a (A ^ (2 * s)) (pow_pos (by omega : 0 < A) (2 * s)) Cs
       (by exact_mod_cast hCs_poly)).IsPrincipal) :
     ¬ (Nat.gcd M t ∣ s) := by
   intro hdvd
@@ -1202,7 +1202,7 @@ theorem order_dvd_of_nonprincipal {a A M t s : ℕ}
   have hcop_s : IsCoprime ((A ^ (2 * s) : ℕ) : ℤ) (polyDerivA a C) := by
     push_cast; exact isCoprime_pow_polyDerivA hAa hC_congr (2 * s)
   have hprin_C := isPrincipal_of_mem_and_norm (a := a) (N := A ^ (2 * s))
-    (Nat.pos_pow_of_pos _ (by omega)) hC_poly_s hcop_s
+    (pow_pos (by omega : 0 < A) (2 * s)) hC_poly_s hcop_s
     (by push_cast; exact hη_phi) (by push_cast; exact hη_norm)
   have hC_Cs : ((A ^ (2 * s) : ℕ) : ℤ) ∣ C - Cs := by
     push_cast
@@ -1226,7 +1226,7 @@ theorem ruleA_kill_core {a k A B s : ℕ} (ha : 3 ≤ a)
     (hψ0_norm : QuadElt.norm (rOf a) (sOf a) ψ0 = (A : ℤ) ^ (2 * (2 * s)))
     (hψ0_mem : (A : ℤ) ^ (2 * (2 * s)) ∣ phi Ct ψ0)
     (hCs_poly : (A : ℤ) ^ (2 * s) ∣ polyA a Cs) (hCs_congr : (A : ℤ) ∣ Cs - root0 a)
-    (hnp : ¬ (modIdeal a (A ^ (2 * s)) (Nat.pos_pow_of_pos _ (by omega)) Cs
+    (hnp : ¬ (modIdeal a (A ^ (2 * s)) (pow_pos (by omega : 0 < A) (2 * s)) Cs
       (by exact_mod_cast hCs_poly)).IsPrincipal) :
     False := by
   have hAa : A ∣ a := ⟨B, hAB⟩
@@ -1273,7 +1273,7 @@ theorem ruleA_kill_pos {a b k A B s : ℕ} (ha : 3 ≤ a)
     (hψ0_norm : QuadElt.norm (rOf a) (sOf a) ψ0 = (A : ℤ) ^ (2 * (2 * s)))
     (hψ0_mem : (A : ℤ) ^ (2 * (2 * s)) ∣ phi Ct ψ0)
     (hCs_poly : (A : ℤ) ^ (2 * s) ∣ polyA a Cs) (hCs_congr : (A : ℤ) ∣ Cs - root0 a)
-    (hnp : ¬ (modIdeal a (A ^ (2 * s)) (Nat.pos_pow_of_pos _ (by omega)) Cs
+    (hnp : ¬ (modIdeal a (A ^ (2 * s)) (pow_pos (by omega : 0 < A) (2 * s)) Cs
       (by exact_mod_cast hCs_poly)).IsPrincipal) :
     False :=
   ruleA_kill_core ha hAB hcopAB hA hs (norm_gammaElt hsol)
@@ -1296,7 +1296,7 @@ theorem ruleA_kill_neg {a b k A B s : ℕ} (ha : 3 ≤ a)
     (hψ0_norm : QuadElt.norm (rOf a) (sOf a) ψ0 = (A : ℤ) ^ (2 * (2 * s)))
     (hψ0_mem : (A : ℤ) ^ (2 * (2 * s)) ∣ phi Ct ψ0)
     (hCs_poly : (A : ℤ) ^ (2 * s) ∣ polyA a Cs) (hCs_congr : (A : ℤ) ∣ Cs - root0 a)
-    (hnp : ¬ (modIdeal a (A ^ (2 * s)) (Nat.pos_pow_of_pos _ (by omega)) Cs
+    (hnp : ¬ (modIdeal a (A ^ (2 * s)) (pow_pos (by omega : 0 < A) (2 * s)) Cs
       (by exact_mod_cast hCs_poly)).IsPrincipal) :
     False := by
   have hN : QuadElt.norm (rOf a) (sOf a) (QuadElt.conj (rOf a) (gammaElt a b))
@@ -1324,7 +1324,7 @@ theorem order_prime_pow_dvd {a A M t q e s : ℕ}
     (hψ0_norm : QuadElt.norm (rOf a) (sOf a) ψ0 = (A : ℤ) ^ (2 * t))
     (hψ0_mem : (A : ℤ) ^ (2 * t) ∣ phi Ct ψ0)
     (hCs_poly : (A : ℤ) ^ (2 * s) ∣ polyA a Cs) (hCs_congr : (A : ℤ) ∣ Cs - root0 a)
-    (hnp : ¬ (modIdeal a (A ^ (2 * s)) (Nat.pos_pow_of_pos _ (by omega)) Cs
+    (hnp : ¬ (modIdeal a (A ^ (2 * s)) (pow_pos (by omega : 0 < A) (2 * s)) Cs
       (by exact_mod_cast hCs_poly)).IsPrincipal) :
     q ^ e ∣ M := by
   have ht_pos : 0 < t := by
@@ -1907,14 +1907,17 @@ theorem ruleB_kill_neg {a b k A B t0 : ℕ} (ha : 3 ≤ a)
 /-! ## 11. End-to-end `a = 6` smoke test (Rule A kills both non-aligned splits) -/
 
 private theorem modIdeal_six_16_nonprincipal (hC8 : ((2 ^ (2 * 2) : ℕ) : ℤ) ∣ polyA 6 8) :
-    ¬ (modIdeal 6 (2 ^ (2 * 2)) (Nat.pos_pow_of_pos _ (by omega)) 8 hC8).IsPrincipal := by
+    ¬ (modIdeal 6 (2 ^ (2 * 2)) (pow_pos (by omega : 0 < 2) (2 * 2)) 8 hC8).IsPrincipal := by
   intro ⟨α, hαN, hαmem⟩
   dsimp only [modIdeal] at hαmem
   have hr6 : rOf 6 = 1 := by decide
   have hs6 : sOf 6 = 24 := by decide
-  rw [hr6, hs6] at hαN hαmem
+  rw [hr6, hs6] at hαmem
   apply spikeJ_nonprincipal
-  refine ⟨α, by simpa using hαN, fun β => ?_⟩
+  refine ⟨α, by
+    show QuadElt.norm (rOf 6) (sOf 6) α
+      = ((modIdeal 6 (2 ^ (2 * 2)) (pow_pos (by omega : 0 < 2) (2 * 2)) 8 hC8).N : ℤ)
+    exact hαN, fun β => ?_⟩
   have hiff : (16 : ℤ) ∣ β.x - 8 * β.y ↔ ((2 ^ (2 * 2) : ℕ) : ℤ) ∣ phi 8 β := by
     norm_num [phi]
     constructor
