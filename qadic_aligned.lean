@@ -50,13 +50,24 @@ namespace GoormaghtighQadic
 Names below are stated against those definitions at assembly time;
 in this standalone skeleton they are parameters of the interface. -/
 
+/-- Order parameters copied from `quad_ideal_bridge.lean` so this
+    skeleton is self-contained; at assembly these are the bridge's
+    `rOf`/`sOf` in namespace `GoormaghtighQuadBridge`. -/
+def rOf (a : ℕ) : ℤ := if Even a then 1 else 0
+
+def sOf (a : ℕ) : ℤ :=
+  if Even a then (a : ℤ) * (3 * a - 2) / 4
+  else ((a : ℤ) - 1) * (3 * a + 1) / 4
+
 /-- A root of the defining polynomial `X² - rX + s` modulo `m`. -/
 def IsRootMod (r s m c : ℤ) : Prop := m ∣ c ^ 2 - r * c + s
 
 /-- Membership in the congruence ideal `𝔓 = {x + yω : m ∣ x + c·y}`,
-    i.e. the kernel of `O_a → ℤ/m`, `ω ↦ -c`. (Sign convention: with
-    `ω ≡ -c`, the root condition is on `-c`; assembly must fix one
-    convention and use it consistently — see risks in the design note.) -/
+    i.e. the kernel of `O_a → ℤ/m`, `ω ↦ c` (since `x + yω ↦ x + c·y`),
+    where `c` is a root of `X² - rX + s` modulo `m`
+    (`IsRootMod r s m c`). One convention throughout: root `c`,
+    membership `m ∣ x + c·y`, conjugate root `r - c` with membership
+    `m ∣ x + (r-c)·y`. -/
 def MemCong (m c x y : ℤ) : Prop := m ∣ x + c * y
 
 /-- The conjugate root: if `c` is a root then `r - c` is the other root,
@@ -75,7 +86,8 @@ structure QadicInterface where
       Even `a`: `c ∈ {0,1}`; odd `a`: `c² ≡ 1/4`. Stated existentially so
       the parity case split lives in the discharge, not the interface. -/
   split_root : ∀ (a p : ℕ), 3 ≤ a → Nat.Prime p → p ∣ a →
-    ∃ c : ℤ, IsRootMod (0 : ℤ) 0 (p : ℤ) c ∧ ¬ (p : ℤ) ∣ (2 * c)
+    ∃ c : ℤ, IsRootMod (rOf a) (sOf a) (p : ℤ) c
+      ∧ ¬ (p : ℤ) ∣ (2 * c - rOf a)
   /-- (H2) Hensel lift: a root mod `p` with unit derivative lifts to
       `p^n` for every `n`. Elementary Newton iteration
       `c ↦ c - f(c)/f'(c)`; stated for the abstract polynomial data
