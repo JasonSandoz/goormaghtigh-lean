@@ -1,0 +1,266 @@
+{
+  "machine_note": "median wall times on this VM (throttled CPU); ratios/accuracy are the point, not absolutes",
+  "A_accuracy": {
+    "x": 0.7,
+    "true_derivative": -1.393119361037622,
+    "sweep": [
+      {
+        "h": 0.1,
+        "forward_fd_err": 0.0197305542865438,
+        "central_fd_err": 0.0037851831995088236,
+        "complex_step_err": 0.0040619516729247795,
+        "dual_err": 0.0
+      },
+      {
+        "h": 0.01,
+        "forward_fd_err": 0.001673566718572328,
+        "central_fd_err": 3.922744444651016e-05,
+        "complex_step_err": 3.925512183133861e-05,
+        "dual_err": 0.0
+      },
+      {
+        "h": 0.001,
+        "forward_fd_err": 0.00016386491327002872,
+        "central_fd_err": 3.9241140159518295e-07,
+        "complex_step_err": 3.924142213396209e-07,
+        "dual_err": 0.0
+      },
+      {
+        "h": 0.0001,
+        "forward_fd_err": 1.6351211127751952e-05,
+        "central_fd_err": 3.9231600190703375e-09,
+        "complex_step_err": 3.9241283555924156e-09,
+        "dual_err": 0.0
+      },
+      {
+        "h": 1e-05,
+        "forward_fd_err": 1.6347475242373122e-06,
+        "central_fd_err": 3.293831873918407e-11,
+        "complex_step_err": 3.924061076077123e-11,
+        "dual_err": 0.0
+      },
+      {
+        "h": 1e-06,
+        "forward_fd_err": 1.6336894992363682e-07,
+        "central_fd_err": 5.5143001276292125e-11,
+        "complex_step_err": 3.921307722976053e-13,
+        "dual_err": 0.0
+      },
+      {
+        "h": 1e-07,
+        "forward_fd_err": 1.4377020018940811e-08,
+        "central_fd_err": 5.587930118622353e-11,
+        "complex_step_err": 4.218847493575595e-15,
+        "dual_err": 0.0
+      },
+      {
+        "h": 1e-08,
+        "forward_fd_err": 7.82744047356232e-09,
+        "central_fd_err": 3.274789772689246e-09,
+        "complex_step_err": 4.440892098500626e-16,
+        "dual_err": 0.0
+      },
+      {
+        "h": 1e-09,
+        "forward_fd_err": 1.8546312441358737e-07,
+        "central_fd_err": 7.444082195107171e-08,
+        "complex_step_err": 2.220446049250313e-16,
+        "dual_err": 0.0
+      },
+      {
+        "h": 1e-10,
+        "forward_fd_err": 2.6279537785889318e-06,
+        "central_fd_err": 4.075077293386187e-07,
+        "complex_step_err": 2.220446049250313e-16,
+        "dual_err": 0.0
+      },
+      {
+        "h": 1e-11,
+        "forward_fd_err": 1.1509737975590184e-05,
+        "central_fd_err": 4.075077293386187e-07,
+        "complex_step_err": 2.220446049250313e-16,
+        "dual_err": 0.0
+      },
+      {
+        "h": 1e-12,
+        "forward_fd_err": 0.0002335543429006215,
+        "central_fd_err": 1.1509737975590184e-05,
+        "complex_step_err": 0.0,
+        "dual_err": 0.0
+      }
+    ],
+    "time_per_derivative_s": {
+      "dual_python": 7.806622000316566e-06,
+      "forward_fd": 5.810855000163428e-07,
+      "central_fd": 6.137744999250572e-07
+    }
+  },
+  "B_gradient_rosenbrock": [
+    {
+      "n": 2,
+      "methods": {
+        "dual_python_forward": {
+          "time_s": 3.29593500282499e-05,
+          "max_abs_err": 0.0
+        },
+        "dual_numpy_vectorised": {
+          "time_s": 2.1884799980398385e-05,
+          "max_abs_err": 0.0
+        },
+        "forward_fd_numpy": {
+          "time_s": 3.635345001384849e-05,
+          "max_abs_err": 9.999971671348362e-05
+        },
+        "analytic_reverse_numpy": {
+          "time_s": 1.6637950011499925e-05,
+          "max_abs_err": 0.0
+        }
+      }
+    },
+    {
+      "n": 8,
+      "methods": {
+        "dual_python_forward": {
+          "time_s": 0.0007489080999675934,
+          "max_abs_err": 2.842170943040401e-14
+        },
+        "dual_numpy_vectorised": {
+          "time_s": 0.00014481649996014311,
+          "max_abs_err": 2.842170943040401e-14
+        },
+        "forward_fd_numpy": {
+          "time_s": 0.00010601585004224034,
+          "max_abs_err": 0.0009317937710875412
+        },
+        "analytic_reverse_numpy": {
+          "time_s": 1.42839000091044e-05,
+          "max_abs_err": 0.0
+        }
+      }
+    },
+    {
+      "n": 32,
+      "methods": {
+        "dual_python_forward": {
+          "time_s": 0.012647526666720902,
+          "max_abs_err": 2.2737367544323206e-13
+        },
+        "dual_numpy_vectorised": {
+          "time_s": 0.0006271463331965302,
+          "max_abs_err": 2.2737367544323206e-13
+        },
+        "forward_fd_numpy": {
+          "time_s": 0.00039537266669261345,
+          "max_abs_err": 0.0033891045559357735
+        },
+        "analytic_reverse_numpy": {
+          "time_s": 1.420466651325114e-05,
+          "max_abs_err": 0.0
+        }
+      }
+    },
+    {
+      "n": 128,
+      "methods": {
+        "dual_python_forward": {
+          "time_s": 0.21008465700015222,
+          "max_abs_err": 9.094947017729282e-13
+        },
+        "dual_numpy_vectorised": {
+          "time_s": 0.00276630166687634,
+          "max_abs_err": 9.094947017729282e-13
+        },
+        "forward_fd_numpy": {
+          "time_s": 0.00168270466656395,
+          "max_abs_err": 0.0033900140506375465
+        },
+        "analytic_reverse_numpy": {
+          "time_s": 1.4675333356232537e-05,
+          "max_abs_err": 0.0
+        }
+      }
+    },
+    {
+      "n": 512,
+      "methods": {
+        "dual_python_forward": {
+          "time_s": 3.4188413069996386,
+          "max_abs_err": 3.637978807091713e-12
+        },
+        "dual_numpy_vectorised": {
+          "time_s": 0.015718788666466327,
+          "max_abs_err": 3.637978807091713e-12
+        },
+        "forward_fd_numpy": {
+          "time_s": 0.00797971966676414,
+          "max_abs_err": 0.009116430246649543
+        },
+        "analytic_reverse_numpy": {
+          "time_s": 1.7839999903420296e-05,
+          "max_abs_err": 0.0
+        }
+      }
+    }
+  ],
+  "C_hessian": {
+    "n": 8,
+    "hyperdual_max_abs_err": 2.2737367544323206e-13,
+    "fd_max_abs_err": 8.017002073756885e-06,
+    "hyperdual_time_s": 0.015597509999982625,
+    "fd_time_s": 0.0030331680000017514
+  },
+  "D_rigid": [
+    {
+      "points": 100,
+      "dual_quaternion_python_s": 0.0026037120005639736,
+      "numpy_matrix_batch_s": 4.042099999423954e-06,
+      "max_abs_err_first50": 8.881784197001252e-16
+    },
+    {
+      "points": 10000,
+      "dual_quaternion_python_s": 0.2611756879996392,
+      "numpy_matrix_batch_s": 0.0001375039999402361,
+      "max_abs_err_first50": 1.3322676295501878e-15
+    },
+    {
+      "chain_length": 1000,
+      "dual_quaternion_python_s": 0.01325635239991243,
+      "numpy_matrix_s": 0.0018381059999228455
+    }
+  ],
+  "E_pruning": {
+    "K": 4000,
+    "exact_scan_s": 0.0648398109997288,
+    "parity_pruned_scan_s": 0.0419076309999582,
+    "note": "recurrence stepping is shared; only the big-int exact test is pruned (half the candidates; killed classes: all of them). Real solver exact checks are typically far more expensive relative to stepping than this toy."
+  },
+  "F_jvp": [
+    {
+      "n": 128,
+      "dual_jvp_err": 6.821210263296962e-13,
+      "central_fd_jvp_err": 9.392720357936923e-06,
+      "function_eval_s": 1.1516060003486928e-05,
+      "dual_jvp_s": 1.663934001044254e-05,
+      "central_fd_jvp_s": 2.7011879992642208e-05,
+      "full_gradient_reverse_s": 1.5091599998413585e-05
+    },
+    {
+      "n": 512,
+      "dual_jvp_err": 1.1368683772161603e-13,
+      "central_fd_jvp_err": 2.3941332756294287e-06,
+      "function_eval_s": 1.3891020007577026e-05,
+      "dual_jvp_s": 2.0547579988487997e-05,
+      "central_fd_jvp_s": 3.394023999135243e-05,
+      "full_gradient_reverse_s": 2.058926000245265e-05
+    },
+    {
+      "n": 4096,
+      "dual_jvp_err": 1.7195134205394424e-12,
+      "central_fd_jvp_err": 1.9832731922519997e-05,
+      "function_eval_s": 2.415560000372352e-05,
+      "dual_jvp_s": 3.765721998206573e-05,
+      "central_fd_jvp_s": 6.059540000933339e-05,
+      "full_gradient_reverse_s": 3.336838000905118e-05
+    }
+  ]
+}
