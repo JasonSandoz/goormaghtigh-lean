@@ -30,7 +30,7 @@ composite-base helpers and generated certificates
 (`composite_helpers.lean`, 535 lines; `composite_certs.lean`,
 684 lines, closing $3 \le a \le 39$), the remaining
 Bennett-Gherga-Kreso modules (`bgk2_jay.lean`, 1546 lines;
-`bgk3_jay.lean`, 503 lines; `bgk4_jay.lean`, 41 lines, closing
+`bgk3_jay.lean`, 508 lines; `bgk4_jay.lean`, 41 lines, closing
 $a \ge 40$ for odd $M \ge 15$), and the final assembly
 (`h1_complete_jay.lean`, 227 lines), which reduces H1 to three
 boundary theorems already established upstream. The Hensel layer
@@ -57,7 +57,15 @@ layer, q-adic layer, composite helpers, generated
 certificates; 4733 lines) completed with exit status 0, no
 errors, no `sorry`, and standard axioms for `trackB_closed`
 (`trackB_check2.log`), excluding every solution with
-$3 \le a \le 39$ at odd $M \ge 5$. The remaining files are
+$3 \le a \le 39$ at odd $M \ge 5$. The third and fourth
+Bennett-Gherga-Kreso modules have likewise passed kernel
+checking: the third check of the assembled file (first,
+second, third, and fourth modules; 2307 lines) completed
+with exit status 0, no errors, no `sorry`, and standard
+axioms for `delta_bound_all` and `trackA_closed`, with
+`delta_table_7_40` depending only on `propext`
+(`bgk34_check3.log`), excluding every solution with
+$a \ge 40$ at odd $M \ge 15$. The remaining file is
 queued in dependency order (Section 4).
 Cases H2 and H3 remain open, with partial reductions recorded in
 Section 5.
@@ -267,17 +275,21 @@ sources.
 | `bgk2_jay.lean` (1546) | Section 3.1, second module at the floor schedule $m_1 = \lfloor 59 m_0 / 200 \rfloor$, $m_2 = m_1 + m_0$: self-contained $2$-adic factorial split with exact denominator-clearing factor $C(m_2, 2) = 2^{m_2 + v_2(m_2!)}$ and $2\,C(m_2, 2) \le 4^{m_2}$; exact integer approximants $Q_1$, $t$, $C_0P_1$ in all-positive Pfaff form, with $Q_1$ odd, $4 \mid t$, $Q_1 > 0$, and the Pfaff upper bound; a single integration-by-parts master theorem by the fundamental theorem of calculus in the two exponents, giving the exact integral representation of $\delta = C_0P_1 - \sqrt{\frac{a-1}{a}}\,Q_1$ and the elementary Beta upper bound; and the bridge `bgk_contradiction_of_bounds` into the first module. Seventh check passed with exit status 0, no errors, no `sorry`, and standard axioms for all seven principal declarations. See `bgk2_check7.log` |
 
 | `composite_helpers.lean` (535), `gen_composite_certs.py` (502), `composite_certs.lean` (684) | Section 3.2, mechanism 3: Gauss-reduction non-principality of congruence ideals from reduced data, two-prime Chinese-remainder combination, and two- and three-prime aligned-collapse, Rule A, and Rule B kill wrappers; the generator, with all exact-integer assertions passing, produces 21 splits over the 19 composite non-prime-power bases in $[6, 39]$ (15 Rule A, 6 Rule B at $a = 18, 24, 28, 36, 38, 39$), and the generated certificates prove one `base_<a>_impossible` theorem per composite base, assembled with `prime_power_impossible` into `trackB_closed`: no solution with $3 \le a \le 39$ and odd $M = 2m_0 + 1 \ge 5$. Second check of the assembled 4733-line Track B file passed with exit status 0, no errors, no `sorry`, and standard axioms for `trackB_closed`. See `trackB_check2.log` |
+| `bgk3_jay.lean` (508), `bgk4_jay.lean` (41) | Section 3.1, third and fourth modules: the $Q_1$ bound for all $a \ge 40$, $m_0 \ge 7$ with no finite table (`Q_bound_all`), reduced to the single rational inequality $\left(\frac{40}{39}\right)^{10}\left(\left(\frac{8}{65}\right)^{10}\left(\frac{40960}{39}\right)^3\right)^4 < 1$; the coarse $\delta$ bound at $a = 40$ with an exact 27-slot rational contraction under $m_0 \mapsto m_0 + 17$ for $m_0 \ge 24$, reducing $\lvert\delta\rvert \le \frac{1}{6}$ to the 34 values $7 \le m_0 \le 40$; that table discharged by `decide` (`delta_table_7_40`, `propext` only), giving `delta_bound_all` and the complete large-base closure `trackA_closed`: no solution with $a \ge 40$ at odd $M \ge 15$. Third check of the assembled 2307-line Track A file passed with exit status 0, no errors, no `sorry`, and standard axioms. See `bgk34_check3.log` |
 
 ### 4.2 Files under active development
 
 All remaining components of Section 3 are written in full with
 no `sorry`. The Hensel layer, the q-adic layer, the second
-Bennett-Gherga-Kreso module, and the composite-base layer
+Bennett-Gherga-Kreso module, the composite-base layer
 (helpers, generator, and generated certificates, assembled
-as the 4733-line Track B file) have passed kernel
-checking in full (Section 4.1); the rest are awaiting
-kernel-check verdicts, in the order the remaining
-Bennett-Gherga-Kreso modules and final assembly. The three
+as the 4733-line Track B file), and the third and fourth
+Bennett-Gherga-Kreso modules (assembled as the 2307-line
+Track A file) have passed kernel
+checking in full (Section 4.1); the remaining
+Bennett-Gherga-Kreso modules have likewise passed checking
+in full, and only the final assembly is awaiting a
+kernel-check verdict. The three
 foundation files of Section 4.1 --- the stride file, the first
 Bennett-Gherga-Kreso module, and the quadratic-order bridge ---
 have likewise passed checking in full.
@@ -394,7 +406,10 @@ have likewise passed checking in full.
   elementary Beta upper bound `deltaBetaBound`, together with
   the one-shot bridge `bgk_contradiction_of_bounds` into
   `q1_lower_bound_of_four_dvd` from `bgk1-jay.lean`.
-- **`bgk3_jay.lean`** (503 lines, no `sorry`, unchecked) ---
+- **`bgk3_jay.lean`** (508 lines, no `sorry`; third
+  kernel check of the assembled Track A file passed with
+  exit status 0 and no errors, recorded in
+  `bgk34_check3.log`) ---
   Section 3.1, analytic bounds. The $Q_1$ bound holds for all
   $a \ge 40$ and all $m_0 \ge 7$ with no finite table
   (`Q_bound_all`): the binomial estimate at $x = \frac{3}{16}$
@@ -412,7 +427,10 @@ have likewise passed checking in full.
   $\lvert\delta\rvert \le \frac{1}{6}$ for all $a \ge 40$,
   $m_0 \ge 7$ to a pure natural-number check on the 34 values
   $7 \le m_0 \le 40$ (`delta_bound_of_table`).
-- **`bgk4_jay.lean`** (41 lines, no `sorry`, unchecked) ---
+- **`bgk4_jay.lean`** (41 lines, no `sorry`; same
+  passing Track A check, with standard axioms for
+  `delta_bound_all` and `trackA_closed` and only `propext`
+  for `delta_table_7_40`) ---
   the 34-integer table discharged by `decide`
   (`delta_table_7_40`), giving `delta_bound_all`, and the
   complete large-base closure `trackA_closed`: no solution
@@ -436,10 +454,9 @@ have likewise passed checking in full.
 
 ### 4.3 Remaining formalization work for H1
 
-- Kernel-check verdicts, in dependency order, for
-  `bgk3_jay.lean` with `bgk4_jay.lean` and
-  `h1_complete_jay.lean`, repairing any further localized
-  tactic errors the checks report.
+- A kernel-check verdict for `h1_complete_jay.lean`,
+  repairing any further localized tactic errors the check
+  reports.
 - Instantiation of the `TrackCMain` interface in
   `h1_complete_jay.lean` with the three boundary theorems
   already established upstream ($a = 2$, $M = 11$, $M = 13$),
