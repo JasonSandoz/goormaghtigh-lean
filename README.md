@@ -510,3 +510,30 @@ nothing claimed proved until green with standard axioms:
 - `h2_architectureA_hypotheses.lean`: labelled hypotheses (p=2 trap,
   Selmer dimension $\tau(2t-1)-1$, class-group control, Chabauty)
   with elementary consequences; no axioms.
+
+## Status snapshot — 2026-12-17 09:55 PST (pre-check commit)
+
+All current H2 files, `h2_plan.md`, `h2_check_queue.md`, check logs,
+`research-record.md`, and `lab/c4-audit/` scripts/certificates are
+committed on this branch. Honest check status at snapshot time:
+
+- Green in Lean: `h2_r2_h1.lean` (t = 2) Check 4, standard axioms only.
+  Earlier logs Check 1 (6 errors), Check 2 (6 errors), Check 3 (1 error)
+  are included for the record.
+- Not green: `h2_free_aligned` Check 3 and Check 4 each 2 errors with
+  `sorryAx` present; Check 5 running, log empty at snapshot.
+- Not green: `h2_trackB_ruleB` Check 1 failed (1 error); later check
+  logs empty/running at snapshot. The updated
+  `h2_trackB_ruleB_check.lean` assembly is committed before its check
+  completes; nothing in it is claimed proved yet.
+- Empty logs (`h2_free_kills_check1.log`,
+  `h2_trackB_closed_check1.log`, `c3_mod13_sieve_check1.log`,
+  `h2_n6_chabauty_check1.log`) mean checks were running with no output
+  yet, not passes.
+- Track B bases up to 60, Chabauty at t = 3, 4, 5, Architecture A, and
+  the collapses remain as labelled in `h2_plan.md`: mathematical /
+  computational / unverified as stated there, not Lean-green.
+  R1.H2 is not closed; the ell = 0 wall remains.
+- `lab/c4-audit/` contains the exact-Python C4 audit scripts and
+  `k8_prime_generators.json` certificates (h_K8 = 1, u3, saturation);
+  Coleman values remain unverified as flagged in `h2_plan.md`.

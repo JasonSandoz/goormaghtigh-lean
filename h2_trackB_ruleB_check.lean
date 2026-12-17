@@ -3545,6 +3545,7 @@ Proves for any solution `x^2 + x + 1 = repunit y (2 * t)` (`y ≥ 2`, `t ≥ 2`)
 namespace GoormaghtighH2Free
 
 /-- Local repunit definition matching `Goormaghtigh.repunit` (swap to
+import if preferred). -/
 def repunit (a n : ℕ) : ℕ := ∑ i ∈ Finset.range n, a ^ i
 
 theorem sub_one_mul_repunit_add_one {a : ℕ} (ha : 1 ≤ a) :

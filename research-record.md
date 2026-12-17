@@ -886,3 +886,15 @@ Checks spent: 1 of 8 budget — bgk1.lean check killed at ~22m wall on Jay order
 - H1 residue now: a>=3,b>a,M odd>=15,a|b(b+1),R_M(a)=b^2+b+1. After BGK+Runge:
   a in [3,100] (98 bases), M odd>=15. H1 closure Phase One <2%; BGK leaf in
   ~24 checks 35-50%. Le text still dominates expected value.
+
+## 2026-12-17 Path1A n=6 Chabauty claim (Jay/Gemini, unverified)
+rank J(C3)=1<g=2, Selmer dim1, torsion trivial via gcd(7,23,24,109)=1, Chabauty p=5/2 next.
+
+## 2026-12-17 n=6 p=13 Chabauty claim corrected orders (Jay/Gemini unverified)
+J orders 7,35,120,133,208; ord13 D0=26; ratio 4 mod13; 13 disks empty.
+
+## 2026-12-17 Path1B Laurent bound (Jay/Gemini unverified)
+t/m <=20295, ell<=10147, ell=0 untouched, not worth formalizing.
+
+## 2026-12-17 Path2 dead end (Jay/Gemini)
+Composite t no descent; n=8 genus3 Chabauty viable rank<=2.

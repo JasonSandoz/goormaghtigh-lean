@@ -1,0 +1,9 @@
+/home/hatch/workspace/goormaghtigh/h2_r2_h1.lean:37:56: error: Application type mismatch: The argument
+  hmul
+has type
+  a = 1 ∧ b = 1
+but is expected to have type
+  ?m.227 * a = 1
+in the application
+  Nat.eq_one_of_mul_eq_one_left hmul
+'GoormaghtighH2R2H1.H1' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

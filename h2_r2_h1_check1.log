@@ -1,0 +1,24 @@
+/home/hatch/workspace/goormaghtigh/h2_r2_h1.lean:30:41: error(lean.unknownIdentifier): Unknown constant `Nat.coprime_zero_left.mp`
+/home/hatch/workspace/goormaghtigh/h2_r2_h1.lean:30:34: error: unsolved goals
+b : ℕ
+ih : ∀ m < 0, ∀ (a b : ℕ), a.Coprime b → a * b = m ^ 3 → ∃ u v, a = u ^ 3 ∧ b = v ^ 3
+hcop : Nat.Coprime 0 b
+hmul : 0 * b = 0
+⊢ b = 1 ^ 3
+/home/hatch/workspace/goormaghtigh/h2_r2_h1.lean:31:28: error(lean.unknownIdentifier): Unknown constant `Nat.coprime_zero_right.mp`
+/home/hatch/workspace/goormaghtigh/h2_r2_h1.lean:31:21: error: unsolved goals
+a : ℕ
+ih : ∀ m < 0, ∀ (a b : ℕ), a.Coprime b → a * b = m ^ 3 → ∃ u v, a = u ^ 3 ∧ b = v ^ 3
+hcop : a.Coprime 0
+hmul : a * 0 = 0
+⊢ a = 1 ^ 3
+/home/hatch/workspace/goormaghtigh/h2_r2_h1.lean:32:6: error: `simp` made no progress
+/home/hatch/workspace/goormaghtigh/h2_r2_h1.lean:130:26: error: Application type mismatch: The argument
+  hd1
+has type
+  (2 * y + 1).gcd y ∣ 2 * y + 1
+but is expected to have type
+  (2 * y + (2 * y + 1 - 2 * y)).gcd y ∣ 2 * y + 1
+in the application
+  Nat.dvd_sub hd1
+'GoormaghtighH2R2H1.H1' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

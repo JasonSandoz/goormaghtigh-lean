@@ -1,0 +1,22 @@
+/home/hatch/workspace/goormaghtigh/h2_trackB_ruleB_check.lean:868:86: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/home/hatch/workspace/goormaghtigh/h2_trackB_ruleB_check.lean:868:86: warning: Unused tactic linter: `norm_num` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/hatch/workspace/goormaghtigh/h2_trackB_ruleB_check.lean:893:86: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/home/hatch/workspace/goormaghtigh/h2_trackB_ruleB_check.lean:893:86: warning: Unused tactic linter: `norm_num` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/hatch/workspace/goormaghtigh/h2_trackB_ruleB_check.lean:917:86: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/home/hatch/workspace/goormaghtigh/h2_trackB_ruleB_check.lean:917:86: warning: Unused tactic linter: `norm_num` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/hatch/workspace/goormaghtigh/h2_trackB_ruleB_check.lean:1044:49: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/home/hatch/workspace/goormaghtigh/h2_trackB_ruleB_check.lean:4964:0: error: unterminated comment
