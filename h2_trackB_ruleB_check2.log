@@ -1,0 +1,872 @@
+/home/hatch/workspace/goormaghtigh/h2_trackB_ruleB_check.lean:671:49: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/home/hatch/workspace/goormaghtigh/h2_trackB_ruleB_check.lean:2682:17: error(lean.unknownIdentifier): Unknown identifier `hpow`
+/home/hatch/workspace/goormaghtigh/h2_trackB_ruleB_check.lean:2779:23: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  y % 3
+in the target expression
+  1 % 3 * (y * y % 3 % 3) % 3 = 1
+
+case succ
+x y : ℕ
+hy : 2 ≤ y
+hy2 : y % 3 = 2
+s : ℕ
+hsol : x ^ 2 + x + 1 = repunit y (2 * (2 * s))
+h2s : s + s = 2 * s
+n : ℕ
+ih : y ^ (2 * n) % 3 = 1
+⊢ 1 % 3 * (y * y % 3 % 3) % 3 = 1
+/home/hatch/workspace/goormaghtigh/h2_trackB_ruleB_check.lean:2797:8: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/home/hatch/workspace/goormaghtigh/h2_trackB_ruleB_check.lean:2799:20: error: Tactic `subst` failed: invalid equality proof, it is not of the form (x = t) or (t = x)
+  p = 2
+
+x y : ℕ
+hy : 2 ≤ y
+hy2 : y % 3 = 2
+s : ℕ
+hsol : x ^ 2 + x + 1 = (y ^ (2 * s) + 1) * repunit y (2 * s)
+h2s : s + s = 2 * s
+hpow : ∀ (n : ℕ), y ^ (2 * n) % 3 = 1
+hq : (↑y - 1) * (2 * ↑x + 1) ^ 2 + (3 * ↑y + 1) = 4 * ↑y ^ (2 * (2 * s))
+hfac : (y ^ (2 * s) + 1) % 3 = 2
+hdiv : y ^ (2 * s) + 1 ∣ x ^ 2 + x + 1
+d : ℕ
+ih : ∀ m < d, m ∣ x ^ 2 + x + 1 → m % 3 ≠ 2
+hdvd : d ∣ x ^ 2 + x + 1
+hd2 : d % 3 = 2
+p : ℕ := d.minFac
+hp : Nat.Prime p
+d' : ℕ
+hd' : d = d.minFac * d'
+hp_dvd_x : p ∣ x ^ 2 + x + 1
+hp2 : p % 3 = 2
+this : Fact (Nat.Prime p)
+h2 : p = 2
+⊢ False
+/home/hatch/workspace/goormaghtigh/h2_trackB_ruleB_check.lean:2814:12: error: Type mismatch
+  (ZMod.intCast_zmod_eq_zero_iff_dvd ((2 * ↑x + 1) ^ 2 + 3) p).mpr h4
+has type
+  ↑((2 * ↑x + 1) ^ 2 + 3) = 0
+but is expected to have type
+  (2 * ↑↑x + 1) ^ 2 + 3 = 0
+/home/hatch/workspace/goormaghtigh/h2_trackB_ruleB_check.lean:2818:11: error(lean.unknownIdentifier): Unknown constant `legendreSym.eq_one_iff_isSquare`
+/home/hatch/workspace/goormaghtigh/h2_trackB_ruleB_check.lean:2825:22: error(lean.unknownIdentifier): Unknown constant `legendreSym.at_neg_three`
+/home/hatch/workspace/goormaghtigh/h2_trackB_ruleB_check.lean:2955:29: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  d ≤ -1
+  c ≤ 0
+  b ≥ 1
+  a ≥ 2
+where
+ a := ↑t
+ b := QuadElt.norm (rOf y) (sOf y) ζ
+ c := |ζ.y|
+ d := ζ.y
+/home/hatch/workspace/goormaghtigh/h2_trackB_ruleB_check.lean:2957:16: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  |?a| ^ 2
+in the target expression
+  1 ^ 2 ≤ |ζ.y| * |ζ.y|
+
+y x t : ℕ
+hy : 2 ≤ y
+ht : 2 ≤ t
+hsol : (↑y - 1) * (2 * ↑x + 1) ^ 2 + (3 * ↑y + 1) = 4 * ↑y ^ (2 * t)
+ζ : QuadElt
+hN : QuadElt.norm (rOf y) (sOf y) ζ = ↑y - 1
+h4 : 4 * (↑y - 1) = QuadElt.trace (rOf y) ζ ^ 2 - -(↑y - 1) * (3 * ↑y + 1) * ζ.y ^ 2
+hne : ¬ζ.y = 0
+this : 1 ≤ |ζ.y|
+hsq : 1 ^ 2 ≤ |ζ.y| * |ζ.y|
+⊢ 1 ≤ ζ.y ^ 2
+/home/hatch/workspace/goormaghtigh/h2_trackB_ruleB_check.lean:2966:42: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  h ≤ -1
+  g ≤ 0
+  e - f ≥ 0
+  d ≥ 1
+  b ≥ 1
+  4*b + c ≥ 0
+  a ≥ 2
+where
+ a := ↑t
+ b := QuadElt.norm (rOf y) (sOf y) ζ
+ c := -(↑y - 1) * (3 * ↑y + 1) * ζ.y ^ 2
+ d := ζ.y ^ 2
+ e := (↑y - 1) * (3 * ↑y + 1) * ζ.y ^ 2
+ f := (↑y - 1) * (3 * ↑y + 1)
+ g := ?m.383
+ h := ζ.y
+/home/hatch/workspace/goormaghtigh/h2_trackB_ruleB_check.lean:3075:56: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  c ≥ 0
+  b ≥ 0
+  4*b - c ≥ 1
+  a ≥ 0
+where
+ a := ↑m'
+ b := ↑(m' + 1) * ↑(3 * (m' + 1) - 1)
+ c := ↑(m' + 1 + (m' + 1)) * ↑(3 * (m' + 1 + (m' + 1)) - 2)
+/home/hatch/workspace/goormaghtigh/h2_trackB_ruleB_check.lean:3077:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (m + m) * (3 * (m + m) - 2) / 4
+in the target expression
+  ↑(m + m) * (3 * ↑(m + m) - 2) / 4 = ↑m * (3 * ↑m - 1)
+
+m : ℕ
+he' : Even (m + m)
+hhalf : (m + m) / 2 = m
+hr : rOf (m + m) = 1
+hdiv : (m + m) * (3 * (m + m) - 2) / 4 = m * (3 * m - 1)
+⊢ ↑(m + m) * (3 * ↑(m + m) - 2) / 4 = ↑m * (3 * ↑m - 1)
+/home/hatch/workspace/goormaghtigh/h2_trackB_ruleB_check.lean:3097:8: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  d ≥ 0
+  -3 ≤ 4*c - d ≤ 0
+  b ≥ 0
+  b - c ≥ 1
+  a ≥ 0
+where
+ a := ↑m'
+ b := ↑(m' + 1) * ↑(3 * (m' + 1) - 1)
+ c := ↑((m' + 1 + (m' + 1)) * (3 * (m' + 1 + (m' + 1)) - 2)) / 4
+ d := ↑(m' + 1 + (m' + 1)) * ↑(3 * (m' + 1 + (m' + 1)) - 2)
+/home/hatch/workspace/goormaghtigh/h2_trackB_ruleB_check.lean:3098:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (m + m) * (3 * (m + m) - 2) / 4
+in the target expression
+  ↑(m + m) * (3 * ↑(m + m) - 2) / 4 = ↑m * (3 * ↑m - 1)
+
+η : QuadElt
+m : ℕ
+hphi : ↑(m + m) - 1 ∣ phi (↑((m + m) / 2)) η
+he' : Even (m + m)
+hhalf : (m + m) / 2 = m
+hr : rOf (m + m) = 1
+hdiv : (m + m) * (3 * (m + m) - 2) / 4 = m * (3 * m - 1)
+⊢ ↑(m + m) * (3 * ↑(m + m) - 2) / 4 = ↑m * (3 * ↑m - 1)
+/home/hatch/workspace/goormaghtigh/h2_trackB_ruleB_check.lean:3209:6: error: ring failed, ring expressions not equal
+y t A B : ℕ
+hy : 2 ≤ y
+he : Even y
+hAB : y = A * B
+hcopAB : A.Coprime B
+γ : QuadElt
+CA CB : ℤ
+hN : QuadElt.norm (rOf y) (sOf y) γ = (↑y - 1) * ↑y ^ (2 * t)
+hR : ↑y - 1 ∣ phi (↑(y / 2)) γ
+hCA_poly : ↑A ^ (8 * t) ∣ polyA y CA
+hCA_congr : ↑A ∣ CA - root0 y
+hCB_poly : ↑B ^ (2 * t) ∣ polyA y CB
+hCB_congr : ↑B ∣ CB - root0 y
+hA : ↑A ^ (2 * t) ∣ phi CA γ
+hB : ↑B ^ (2 * t) ∣ phi (conjRoot y CB) γ
+hAa : A ∣ y
+hBa : B ∣ y
+hB0 : ↑B ≠ 0
+hy10 : ↑y - 1 ≠ 0
+hyZ : ↑y = ↑A * ↑B
+hcopAB_Z : IsCoprime ↑A ↑B
+W : QuadElt := ⋯
+hW_B_neg : ↑B ^ (2 * t) ∣ phi (conjRoot y CB) W
+hW_B_pos : ↑B ^ (2 * t) ∣ phi CB W
+η : QuadElt
+hη : W = QuadElt.smul (↑B ^ (2 * t)) η
+h1 :
+  (↑A * ↑B - 1) * (↑A ^ (2 * t) * ↑B ^ (2 * t)) * (↑A ^ 2 * ↑B ^ 2) ^ t =
+    (↑B ^ (2 * t)) ^ 2 * QuadElt.norm (rOf y) (sOf y) η
+hpA : ↑A ^ (2 * t) * (↑A ^ 2) ^ t = ↑A ^ (4 * t)
+hpB : ↑B ^ (2 * t) * (↑B ^ 2) ^ t = (↑B ^ (2 * t)) ^ 2
+hmp : (↑A ^ 2 * ↑B ^ 2) ^ t = (↑A ^ 2) ^ t * (↑B ^ 2) ^ t
+⊢ ↑B * ↑B ^ (t * 4) * ↑A * ↑A ^ (t * 4) - ↑B ^ (t * 4) * ↑A ^ (t * 4) * ↑y = 0
+/home/hatch/workspace/goormaghtigh/h2_trackB_ruleB_check.lean:3292:20: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  g ≥ 0
+  e ≥ 1
+  1 ≤ e - 8*f ≤ 7
+  c ≥ 1
+  b ≥ 2
+  a ≥ 2
+  a ≥ 0
+  4*a - g ≤ -1
+where
+ a := ↑t
+ b := ↑A * ↑B
+ c := ↑A
+ e := ↑d
+ f := ↑d / 8
+ g := ↑((8 * t).gcd d) * ↑k'
+/home/hatch/workspace/goormaghtigh/h2_trackB_ruleB_check.lean:3355:31: error: No goals to be solved
+/home/hatch/workspace/goormaghtigh/h2_trackB_ruleB_check.lean:3451:70: error: unexpected token 'end'; expected ':'
+/home/hatch/workspace/goormaghtigh/h2_trackB_ruleB_check.lean:3516:9: error: unsolved goals
+r s c : ℤ
+Ψ Δ : QuadElt
+⊢ Ψ.y = ∑ i ∈ Finset.range (0 + 1), ↑(Nat.choose 0 i) * c ^ i * (QuadElt.mul r s Ψ (powElt r s Δ i)).y
+/home/hatch/workspace/goormaghtigh/h2_trackB_ruleB_check.lean:3529:28: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  QuadElt.mul ?r ?s (QuadElt.mul ?r ?s ?α ?β) ?γ
+in the target expression
+  QuadElt.smul c (QuadElt.mul r s Ψ (QuadElt.mul r s (powElt r s ({ x := 1, y := 0 }.add (QuadElt.smul c Δ)) q) Δ)) =
+    QuadElt.smul c (QuadElt.mul r s Ψ (QuadElt.mul r s Δ (powElt r s ({ x := 1, y := 0 }.add (QuadElt.smul c Δ)) q)))
+
+case e_β
+r s c : ℤ
+Ψ Δ : QuadElt
+q : ℕ
+ih :
+  (QuadElt.mul r s Ψ (powElt r s ({ x := 1, y := 0 }.add (QuadElt.smul c Δ)) q)).y =
+    ∑ i ∈ Finset.range (q + 1), ↑(q.choose i) * c ^ i * (QuadElt.mul r s Ψ (powElt r s Δ i)).y
+ihΔ :
+  (QuadElt.mul r s (QuadElt.mul r s Ψ Δ) (powElt r s ({ x := 1, y := 0 }.add (QuadElt.smul c Δ)) q)).y =
+    ∑ i ∈ Finset.range (q + 1), ↑(q.choose i) * c ^ i * (QuadElt.mul r s (QuadElt.mul r s Ψ Δ) (powElt r s Δ i)).y
+⊢ QuadElt.smul c (QuadElt.mul r s Ψ (QuadElt.mul r s (powElt r s ({ x := 1, y := 0 }.add (QuadElt.smul c Δ)) q) Δ)) =
+    QuadElt.smul c (QuadElt.mul r s Ψ (QuadElt.mul r s Δ (powElt r s ({ x := 1, y := 0 }.add (QuadElt.smul c Δ)) q)))
+/home/hatch/workspace/goormaghtigh/h2_trackB_ruleB_check.lean:3517:46: warning: This simp argument is unused:
+  Finset.sum_range_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [powElt, QuadElt.mul_one_right, Nat.choose_self, Nat.cast_one, pow_zero, one_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/hatch/workspace/goormaghtigh/h2_trackB_ruleB_check.lean:3517:68: warning: This simp argument is unused:
+  Nat.choose_self
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [powElt, QuadElt.mul_one_right, Finset.sum_range_one, Nat.cast_one, pow_zero, one_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/hatch/workspace/goormaghtigh/h2_trackB_ruleB_check.lean:3518:5: warning: This simp argument is unused:
+  Nat.cast_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [powElt, QuadElt.mul_one_right, Finset.sum_range_one, Nat.choose_self, pow_zero, one_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/hatch/workspace/goormaghtigh/h2_trackB_ruleB_check.lean:3518:19: warning: This simp argument is unused:
+  pow_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [powElt, QuadElt.mul_one_right, Finset.sum_range_one, Nat.choose_self, Nat.cast_one, one_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/hatch/workspace/goormaghtigh/h2_trackB_ruleB_check.lean:3518:29: warning: This simp argument is unused:
+  one_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [powElt, QuadElt.mul_one_right, Finset.sum_range_one, Nat.choose_self, Nat.cast_one, pow_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/hatch/workspace/goormaghtigh/h2_trackB_ruleB_check.lean:3552:11: warning: This simp argument is unused:
+  Nat.choose_eq_zero_of_lt (Nat.lt_succ_self q)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/hatch/workspace/goormaghtigh/h2_trackB_ruleB_check.lean:3603:69: error: linarith failed to find a contradiction
+case h1
+r s : ℤ
+p : ℕ
+hp : Nat.Prime p
+hp3 : 3 ≤ p
+Ψ Δ : QuadElt
+hΨy : Ψ.y = 1
+hndvd : ¬↑p ∣ (QuadElt.mul r s Ψ Δ).y
+q : ℕ
+hq : 1 ≤ q
+hbin :
+  -1 =
+    ∑ k ∈ Finset.range q,
+        ↑(q.choose (k + 1)) * (↑p ^ 2) ^ (k + 1) * (QuadElt.mul r s Ψ (QuadElt.mul r s (powElt r s Δ k) Δ)).y +
+      1
+hm1 : (QuadElt.mul r s Ψ (powElt r s ({ x := 1, y := 0 }.add (QuadElt.smul (↑p ^ 2) Δ)) q)).y = -1
+hsum :
+  ↑p ^ 2 ∣ ∑ i ∈ Finset.range q, ↑(q.choose (i + 1)) * (↑p ^ 2) ^ (i + 1) * (QuadElt.mul r s Ψ (powElt r s Δ (i + 1))).y
+a✝ : ∑ i ∈ Finset.range q, ↑(q.choose (i + 1)) * (↑p ^ 2) ^ (i + 1) * (QuadElt.mul r s Ψ (powElt r s Δ (i + 1))).y < -2
+⊢ False
+failed
+/home/hatch/workspace/goormaghtigh/h2_trackB_ruleB_check.lean:3622:2: error: `simp` made no progress
+/home/hatch/workspace/goormaghtigh/h2_trackB_ruleB_check.lean:3730:27: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  e ≥ 1
+  d ≤ 0
+  c ≥ 0
+  c ≥ 1
+  b ≥ 1
+  b ≥ 1
+  a ≥ 3
+where
+ a := ↑p
+ b := ↑rad
+ c := ↑rad * ↑q
+ d := ↑ℓ / ↑rad
+ e := (QuadElt.mul r s Ψ Δ).y % ↑p
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/home/hatch/workspace/goormaghtigh/h2_trackB_ruleB_check.lean:3744:15: error: unsolved goals
+r s : ℤ
+p rad : ℕ
+hp : Nat.Prime p
+hp3 : 3 ≤ p
+hrad : 1 ≤ rad
+Ψ Φ Δ : QuadElt
+hΨy : Ψ.y = 1
+hΦr : powElt r s Φ rad = { x := 1, y := 0 }.add (QuadElt.smul (↑p ^ 2) Δ)
+hndvd : ¬↑p ∣ (QuadElt.mul r s Ψ Δ).y
+hres :
+  ∀ (j : ℕ),
+    1 ≤ j →
+      j < rad →
+        ¬↑p ^ 2 ∣ (QuadElt.mul r s Ψ (powElt r s Φ j)).y - 1 ∧ ¬↑p ^ 2 ∣ (QuadElt.mul r s Ψ (powElt r s Φ j)).y + 1
+ℓ : ℕ
+hℓ : 1 ≤ ℓ
+q : ℕ := ℓ / rad
+j : ℕ := ℓ % rad
+hdiv : ℓ = rad * q + j
+hj_lt : j < rad
+hj1 : j > 0
+n : ℕ
+ih : ↑p ^ 2 ∣ (powElt r s (powElt r s Φ rad) n).x - 1 ∧ ↑p ^ 2 ∣ (powElt r s (powElt r s Φ rad) n).y - 0
+⊢ -1 + Δ.x = Δ.x * ↑p ^ 2
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/home/hatch/workspace/goormaghtigh/h2_trackB_ruleB_check.lean:3745:15: error: unsolved goals
+r s : ℤ
+p rad : ℕ
+hp : Nat.Prime p
+hp3 : 3 ≤ p
+hrad : 1 ≤ rad
+Ψ Φ Δ : QuadElt
+hΨy : Ψ.y = 1
+hΦr : powElt r s Φ rad = { x := 1, y := 0 }.add (QuadElt.smul (↑p ^ 2) Δ)
+hndvd : ¬↑p ∣ (QuadElt.mul r s Ψ Δ).y
+hres :
+  ∀ (j : ℕ),
+    1 ≤ j →
+      j < rad →
+        ¬↑p ^ 2 ∣ (QuadElt.mul r s Ψ (powElt r s Φ j)).y - 1 ∧ ¬↑p ^ 2 ∣ (QuadElt.mul r s Ψ (powElt r s Φ j)).y + 1
+ℓ : ℕ
+hℓ : 1 ≤ ℓ
+q : ℕ := ℓ / rad
+j : ℕ := ℓ % rad
+hdiv : ℓ = rad * q + j
+hj_lt : j < rad
+hj1 : j > 0
+n : ℕ
+ih : ↑p ^ 2 ∣ (powElt r s (powElt r s Φ rad) n).x - 1 ∧ ↑p ^ 2 ∣ (powElt r s (powElt r s Φ rad) n).y - 0
+⊢ Δ.y = Δ.y * ↑p ^ 2
+/home/hatch/workspace/goormaghtigh/h2_trackB_ruleB_check.lean:3746:7: error: Type mismatch: After simplification, term
+  hstep
+ has type
+  ↑p ^ 2 ∣ (powElt r s (powElt r s Φ rad) n).x * Δ.x - s * (powElt r s (powElt r s Φ rad) n).y * Δ.y - 1 ∧
+    ↑p ^ 2 ∣
+      (powElt r s (powElt r s Φ rad) n).x * Δ.y + (powElt r s (powElt r s Φ rad) n).y * Δ.x +
+        r * (powElt r s (powElt r s Φ rad) n).y * Δ.y
+but is expected to have type
+  ↑p ^ 2 ∣
+      (powElt r s ({ x := 1, y := 0 }.add (QuadElt.smul (↑p ^ 2) Δ)) n).x *
+            ({ x := 1, y := 0 }.add (QuadElt.smul (↑p ^ 2) Δ)).x -
+          s * (powElt r s ({ x := 1, y := 0 }.add (QuadElt.smul (↑p ^ 2) Δ)) n).y *
+            ({ x := 1, y := 0 }.add (QuadElt.smul (↑p ^ 2) Δ)).y -
+        1 ∧
+    ↑p ^ 2 ∣
+      (powElt r s ({ x := 1, y := 0 }.add (QuadElt.smul (↑p ^ 2) Δ)) n).x *
+            ({ x := 1, y := 0 }.add (QuadElt.smul (↑p ^ 2) Δ)).y +
+          (powElt r s ({ x := 1, y := 0 }.add (QuadElt.smul (↑p ^ 2) Δ)) n).y *
+            ({ x := 1, y := 0 }.add (QuadElt.smul (↑p ^ 2) Δ)).x +
+        r * (powElt r s ({ x := 1, y := 0 }.add (QuadElt.smul (↑p ^ 2) Δ)) n).y *
+          ({ x := 1, y := 0 }.add (QuadElt.smul (↑p ^ 2) Δ)).y
+/home/hatch/workspace/goormaghtigh/h2_trackB_ruleB_check.lean:3753:45: error: `simp` made no progress
+/home/hatch/workspace/goormaghtigh/h2_trackB_ruleB_check.lean:3753:55: error: `simp` made no progress
+/home/hatch/workspace/goormaghtigh/h2_trackB_ruleB_check.lean:3757:4: error: unsolved goals
+case inr.left
+r s : ℤ
+p rad : ℕ
+hp : Nat.Prime p
+hp3 : 3 ≤ p
+hrad : 1 ≤ rad
+Ψ Φ Δ : QuadElt
+hΨy : Ψ.y = 1
+hΦr : powElt r s Φ rad = { x := 1, y := 0 }.add (QuadElt.smul (↑p ^ 2) Δ)
+hndvd : ¬↑p ∣ (QuadElt.mul r s Ψ Δ).y
+hres :
+  ∀ (j : ℕ),
+    1 ≤ j →
+      j < rad →
+        ¬↑p ^ 2 ∣ (QuadElt.mul r s Ψ (powElt r s Φ j)).y - 1 ∧ ¬↑p ^ 2 ∣ (QuadElt.mul r s Ψ (powElt r s Φ j)).y + 1
+ℓ : ℕ
+hℓ : 1 ≤ ℓ
+q : ℕ := ℓ / rad
+j : ℕ := ℓ % rad
+hdiv : ℓ = rad * q + j
+hj_lt : j < rad
+hj1 : j > 0
+hpow_congr :
+  ∀ (n : ℕ), ↑p ^ 2 ∣ (powElt r s (powElt r s Φ rad) n).x - 1 ∧ ↑p ^ 2 ∣ (powElt r s (powElt r s Φ rad) n).y - 0
+hcongr_y : ↑p ^ 2 ∣ (QuadElt.mul r s Ψ (powElt r s Φ ℓ)).y - (QuadElt.mul r s Ψ (powElt r s Φ j)).y
+hres_j : ¬↑p ^ 2 ∣ (QuadElt.mul r s Ψ (powElt r s Φ j)).y - 1 ∧ ¬↑p ^ 2 ∣ (QuadElt.mul r s Ψ (powElt r s Φ j)).y + 1
+h1 : (QuadElt.mul r s Ψ (powElt r s Φ ℓ)).y = 1
+⊢ False
+/home/hatch/workspace/goormaghtigh/h2_trackB_ruleB_check.lean:3733:2: error: unsolved goals
+case inr.right
+r s : ℤ
+p rad : ℕ
+hp : Nat.Prime p
+hp3 : 3 ≤ p
+hrad : 1 ≤ rad
+Ψ Φ Δ : QuadElt
+hΨy : Ψ.y = 1
+hΦr : powElt r s Φ rad = { x := 1, y := 0 }.add (QuadElt.smul (↑p ^ 2) Δ)
+hndvd : ¬↑p ∣ (QuadElt.mul r s Ψ Δ).y
+hres :
+  ∀ (j : ℕ),
+    1 ≤ j →
+      j < rad →
+        ¬↑p ^ 2 ∣ (QuadElt.mul r s Ψ (powElt r s Φ j)).y - 1 ∧ ¬↑p ^ 2 ∣ (QuadElt.mul r s Ψ (powElt r s Φ j)).y + 1
+ℓ : ℕ
+hℓ : 1 ≤ ℓ
+q : ℕ := ⋯
+j : ℕ := ⋯
+hdiv : ℓ = rad * q + j
+hj_lt : j < rad
+hj1 : j > 0
+hpow_congr :
+  ∀ (n : ℕ), ↑p ^ 2 ∣ (powElt r s (powElt r s Φ rad) n).x - 1 ∧ ↑p ^ 2 ∣ (powElt r s (powElt r s Φ rad) n).y - 0
+hcongr_y : ↑p ^ 2 ∣ (QuadElt.mul r s Ψ (powElt r s Φ ℓ)).y - (QuadElt.mul r s Ψ (powElt r s Φ j)).y
+hres_j : ¬↑p ^ 2 ∣ (QuadElt.mul r s Ψ (powElt r s Φ j)).y - 1 ∧ ¬↑p ^ 2 ∣ (QuadElt.mul r s Ψ (powElt r s Φ j)).y + 1
+⊢ (QuadElt.mul r s Ψ (powElt r s Φ ℓ)).y ≠ -1
+/home/hatch/workspace/goormaghtigh/h2_trackB_ruleB_check.lean:3758:5: error: unexpected identifier; expected command
+/home/hatch/workspace/goormaghtigh/h2_trackB_ruleB_check.lean:3798:69: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Neg ℕ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/home/hatch/workspace/goormaghtigh/h2_trackB_ruleB_check.lean:3835:56: error: unsolved goals
+case e_a
+y t A B m ℓ : ℕ
+hy : 3 ≤ y
+he : Even y
+hAB : y = A * B
+hcopAB : A.Coprime B
+hm : 1 ≤ m
+ht_eq : t = m * (2 * ℓ + 1)
+γ η0 ψ0 Ψ Φ : QuadElt
+CA0 CB0 C4m C8m : ℤ
+hN : QuadElt.norm (rOf y) (sOf y) γ = (↑y - 1) * ↑y ^ (2 * t)
+hR : ↑y - 1 ∣ phi (↑(y / 2)) γ
+hCA0_poly : ↑A ^ (2 * t) ∣ polyA y CA0
+hCA0_congr : ↑A ∣ CA0 - root0 y
+hCB0_poly : ↑B ^ (2 * t) ∣ polyA y CB0
+hCB0_congr : ↑B ∣ CB0 - root0 y
+hA_mem : ↑A ^ (2 * t) ∣ phi CA0 γ
+hB_mem : ↑B ^ (2 * t) ∣ phi (conjRoot y CB0) γ
+hC4m_poly : ↑A ^ (4 * m) ∣ polyA y C4m
+hC4m_congr : ↑A ∣ C4m - root0 y
+hη0_norm : QuadElt.norm (rOf y) (sOf y) η0 = (↑y - 1) * ↑A ^ (4 * m)
+hη0_R : ↑y - 1 ∣ phi (↑(y / 2)) η0
+hη0_A : ↑A ^ (4 * m) ∣ phi C4m η0
+hC8m_poly : ↑A ^ (8 * m) ∣ polyA y C8m
+hC8m_congr : ↑A ∣ C8m - root0 y
+hψ0_norm : QuadElt.norm (rOf y) (sOf y) ψ0 = ↑A ^ (8 * m)
+hψ0_A : ↑A ^ (8 * m) ∣ phi C8m ψ0
+hΨ_eq : QuadElt.smul (↑A ^ (2 * m)) Ψ = QuadElt.mul (rOf y) (sOf y) η0 (powElt (rOf y) (sOf y) (alphaElt y) m)
+hΦ_eq : QuadElt.smul (↑A ^ (4 * m)) Φ = QuadElt.mul (rOf y) (sOf y) ψ0 (powElt (rOf y) (sOf y) (alphaElt y) (2 * m))
+ht_split : 4 * m * ℓ + 2 * m = 2 * t
+hAa : A ∣ y
+hBa : B ∣ y
+hy0 : ↑y ≠ 0
+hy10 : ↑y - 1 ≠ 0
+hA0 : ↑A ≠ 0
+hB0 : ↑B ≠ 0
+hyZ : ↑y = ↑A * ↑B
+hcopAB_Z : IsCoprime ↑A ↑B
+CA : ℤ
+hCA_poly : ↑A ^ (8 * m + 2 * t) ∣ polyA y CA
+hCA_congr : ↑A ∣ CA - root0 y
+CB : ℤ
+hCB_poly : ↑B ^ (4 * m + 2 * t) ∣ polyA y CB
+hCB_congr : ↑B ∣ CB - root0 y
+hγ_A : ↑A ^ (2 * t) ∣ phi CA γ
+hγ_B : ↑B ^ (2 * t) ∣ phi (conjRoot y CB) γ
+hη0_CA : ↑A ^ (4 * m) ∣ phi CA η0
+hψ0_CA : ↑A ^ (8 * m) ∣ phi CA ψ0
+h1 : (↑A ^ (4 * m)) ^ 2 * QuadElt.norm (rOf y) (sOf y) Φ = ↑A ^ (8 * m) * (↑y ^ 2) ^ (2 * m)
+⊢ ↑y ^ (2 * (2 * m)) = ↑y ^ (4 * m)
+/home/hatch/workspace/goormaghtigh/h2_trackB_ruleB_check.lean:3866:45: error: Tactic `assumption` failed
+
+y t A B m ℓ : ℕ
+hy : 3 ≤ y
+he : Even y
+hAB : y = A * B
+hcopAB : A.Coprime B
+hm : 1 ≤ m
+ht_eq : t = m * (2 * ℓ + 1)
+γ η0 ψ0 Ψ Φ : QuadElt
+CA0 CB0 C4m C8m : ℤ
+hN : QuadElt.norm (rOf y) (sOf y) γ = (↑y - 1) * ↑y ^ (2 * t)
+hR : ↑y - 1 ∣ phi (↑(y / 2)) γ
+hCA0_poly : ↑A ^ (2 * t) ∣ polyA y CA0
+hCA0_congr : ↑A ∣ CA0 - root0 y
+hCB0_poly : ↑B ^ (2 * t) ∣ polyA y CB0
+hCB0_congr : ↑B ∣ CB0 - root0 y
+hA_mem : ↑A ^ (2 * t) ∣ phi CA0 γ
+hB_mem : ↑B ^ (2 * t) ∣ phi (conjRoot y CB0) γ
+hC4m_poly : ↑A ^ (4 * m) ∣ polyA y C4m
+hC4m_congr : ↑A ∣ C4m - root0 y
+hη0_norm : QuadElt.norm (rOf y) (sOf y) η0 = (↑y - 1) * ↑A ^ (4 * m)
+hη0_R : ↑y - 1 ∣ phi (↑(y / 2)) η0
+hη0_A : ↑A ^ (4 * m) ∣ phi C4m η0
+hC8m_poly : ↑A ^ (8 * m) ∣ polyA y C8m
+hC8m_congr : ↑A ∣ C8m - root0 y
+hψ0_norm : QuadElt.norm (rOf y) (sOf y) ψ0 = ↑A ^ (8 * m)
+hψ0_A : ↑A ^ (8 * m) ∣ phi C8m ψ0
+hΨ_eq : QuadElt.smul (↑A ^ (2 * m)) Ψ = QuadElt.mul (rOf y) (sOf y) η0 (powElt (rOf y) (sOf y) (alphaElt y) m)
+hΦ_eq : QuadElt.smul (↑A ^ (4 * m)) Φ = QuadElt.mul (rOf y) (sOf y) ψ0 (powElt (rOf y) (sOf y) (alphaElt y) (2 * m))
+ht_split : 4 * m * ℓ + 2 * m = 2 * t
+hAa : A ∣ y
+hBa : B ∣ y
+hy0 : ↑y ≠ 0
+hy10 : ↑y - 1 ≠ 0
+hA0 : ↑A ≠ 0
+hB0 : ↑B ≠ 0
+hyZ : ↑y = ↑A * ↑B
+hcopAB_Z : IsCoprime ↑A ↑B
+CA : ℤ
+hCA_poly : ↑A ^ (8 * m + 2 * t) ∣ polyA y CA
+hCA_congr : ↑A ∣ CA - root0 y
+CB : ℤ
+hCB_poly : ↑B ^ (4 * m + 2 * t) ∣ polyA y CB
+hCB_congr : ↑B ∣ CB - root0 y
+hγ_A : ↑A ^ (2 * t) ∣ phi CA γ
+hγ_B : ↑B ^ (2 * t) ∣ phi (conjRoot y CB) γ
+hη0_CA : ↑A ^ (4 * m) ∣ phi CA η0
+hψ0_CA : ↑A ^ (8 * m) ∣ phi CA ψ0
+hΦ_norm : QuadElt.norm (rOf y) (sOf y) Φ = ↑y ^ (4 * m)
+hΨ_norm : QuadElt.norm (rOf y) (sOf y) Ψ = (↑y - 1) * ↑y ^ (2 * m)
+hΦ_A : ↑A ^ (4 * m) ∣ phi CA Φ
+hB2_alpha : ↑B ^ 2 ∣ phi (conjRoot y CB) (alphaElt y)
+hpoly : ↑B ^ (2 * (2 * m)) ∣ polyA y (conjRoot y CB)
+hα : ↑B ^ (4 * m) ∣ phi (conjRoot y CB) (powElt (rOf y) (sOf y) (alphaElt y) (2 * m))
+⊢ ↑B ^ (4 * m) ∣ polyA y (conjRoot y CB)
+/home/hatch/workspace/goormaghtigh/h2_trackB_ruleB_check.lean:3933:49: error: Ambiguous term
+  smul_mul_smul
+Possible interpretations:
+  _root_.smul_mul_smul : ∀ (a : ?m.2807) (b : ?m.2808) (c : ?m.2807) (d : ?m.2808), a • b * c • d = (a * c) • (b * d)
+  
+  GoormaghtighHensel.smul_mul_smul : ∀ (c1 c2 : ℤ) (α : QuadElt),
+    QuadElt.smul c1 (QuadElt.smul c2 α) = QuadElt.smul (c1 * c2) α
+/home/hatch/workspace/goormaghtigh/h2_trackB_ruleB_check.lean:3940:83: error: Ambiguous term
+  smul_mul_smul
+Possible interpretations:
+  _root_.smul_mul_smul : ∀ (a : ?m.2913) (b : ?m.2914) (c : ?m.2913) (d : ?m.2914), a • b * c • d = (a * c) • (b * d)
+  
+  GoormaghtighHensel.smul_mul_smul : ∀ (c1 c2 : ℤ) (α : QuadElt),
+    QuadElt.smul c1 (QuadElt.smul c2 α) = QuadElt.smul (c1 * c2) α
+/home/hatch/workspace/goormaghtigh/h2_trackB_ruleB_check.lean:3979:9: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  h ≥ 1
+  g ≥ 1
+  f ≥ 0
+  -3 ≤ 4*e - f ≤ 0
+  d ≥ 0
+  d - e ≥ 1
+  c ≥ 1
+  b ≥ 0
+  a ≥ 1
+  a - b ≤ 0
+  a ≥ 0
+where
+ a := ↑m
+ b := ↑m * ↑(2 * ℓ + 1)
+ c := ↑m''
+ d := ↑(m'' + 1) * ↑(3 * (m'' + 1) - 1)
+ e := ↑((m'' + 1 + (m'' + 1)) * (3 * (m'' + 1 + (m'' + 1)) - 2)) / 4
+ f := ↑(m'' + 1 + (m'' + 1)) * ↑(3 * (m'' + 1 + (m'' + 1)) - 2)
+ g := ↑B
+ h := ↑A
+/home/hatch/workspace/goormaghtigh/h2_trackB_ruleB_check.lean:3980:9: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (m' + m') * (3 * (m' + m') - 2) / 4
+in the target expression
+  ↑(m' + m') * (3 * ↑(m' + m') - 2) / 4 = ↑m' * (3 * ↑m' - 1)
+
+y t A B m ℓ : ℕ
+hy : 3 ≤ y
+hAB : y = A * B
+hcopAB : A.Coprime B
+hm : 1 ≤ m
+ht_eq : t = m * (2 * ℓ + 1)
+γ η0 ψ0 Ψ Φ : QuadElt
+CA0 CB0 C4m C8m : ℤ
+hN : QuadElt.norm (rOf y) (sOf y) γ = (↑y - 1) * ↑y ^ (2 * t)
+hR : ↑y - 1 ∣ phi (↑(y / 2)) γ
+hCA0_poly : ↑A ^ (2 * t) ∣ polyA y CA0
+hCA0_congr : ↑A ∣ CA0 - root0 y
+hCB0_poly : ↑B ^ (2 * t) ∣ polyA y CB0
+hCB0_congr : ↑B ∣ CB0 - root0 y
+hA_mem : ↑A ^ (2 * t) ∣ phi CA0 γ
+hB_mem : ↑B ^ (2 * t) ∣ phi (conjRoot y CB0) γ
+hC4m_poly : ↑A ^ (4 * m) ∣ polyA y C4m
+hC4m_congr : ↑A ∣ C4m - root0 y
+hη0_norm : QuadElt.norm (rOf y) (sOf y) η0 = (↑y - 1) * ↑A ^ (4 * m)
+hη0_R : ↑y - 1 ∣ phi (↑(y / 2)) η0
+hη0_A : ↑A ^ (4 * m) ∣ phi C4m η0
+hC8m_poly : ↑A ^ (8 * m) ∣ polyA y C8m
+hC8m_congr : ↑A ∣ C8m - root0 y
+hψ0_norm : QuadElt.norm (rOf y) (sOf y) ψ0 = ↑A ^ (8 * m)
+hψ0_A : ↑A ^ (8 * m) ∣ phi C8m ψ0
+hΨ_eq : QuadElt.smul (↑A ^ (2 * m)) Ψ = QuadElt.mul (rOf y) (sOf y) η0 (powElt (rOf y) (sOf y) (alphaElt y) m)
+hΦ_eq : QuadElt.smul (↑A ^ (4 * m)) Φ = QuadElt.mul (rOf y) (sOf y) ψ0 (powElt (rOf y) (sOf y) (alphaElt y) (2 * m))
+ht_split : 4 * m * ℓ + 2 * m = 2 * t
+hAa : A ∣ y
+hBa : B ∣ y
+hy0 : ↑y ≠ 0
+hy10 : ↑y - 1 ≠ 0
+hA0 : ↑A ≠ 0
+hB0 : ↑B ≠ 0
+hyZ : ↑y = ↑A * ↑B
+hcopAB_Z : IsCoprime ↑A ↑B
+CA : ℤ
+hCA_poly : ↑A ^ (8 * m + 2 * t) ∣ polyA y CA
+hCA_congr : ↑A ∣ CA - root0 y
+CB : ℤ
+hCB_poly : ↑B ^ (4 * m + 2 * t) ∣ polyA y CB
+hCB_congr : ↑B ∣ CB - root0 y
+hγ_A : ↑A ^ (2 * t) ∣ phi CA γ
+hγ_B : ↑B ^ (2 * t) ∣ phi (conjRoot y CB) γ
+hη0_CA : ↑A ^ (4 * m) ∣ phi CA η0
+hψ0_CA : ↑A ^ (8 * m) ∣ phi CA ψ0
+hΦ_norm : QuadElt.norm (rOf y) (sOf y) Φ = ↑y ^ (4 * m)
+hΨ_norm : QuadElt.norm (rOf y) (sOf y) Ψ = (↑y - 1) * ↑y ^ (2 * m)
+hΦ_A : ↑A ^ (4 * m) ∣ phi CA Φ
+hB2_alpha : ↑B ^ 2 ∣ phi (conjRoot y CB) (alphaElt y)
+hΦ_B : ↑B ^ (4 * m) ∣ phi (conjRoot y CB) Φ
+hΨ_A : ↑A ^ (2 * m) ∣ phi CA Ψ
+hΨ_B : ↑B ^ (2 * m) ∣ phi (conjRoot y CB) Ψ
+P : QuadElt := QuadElt.mul (rOf y) (sOf y) γ (powElt (rOf y) (sOf y) (QuadElt.conj (rOf y) Φ) ℓ)
+hle_4mℓ : 4 * m * ℓ ≤ 2 * t
+hP_A : ∃ wA, P = QuadElt.smul (↑A ^ (4 * m * ℓ)) wA
+hP_B : ∃ wB, P = QuadElt.smul (↑B ^ (4 * m * ℓ)) wB
+η : QuadElt
+hη : P = QuadElt.smul (↑y ^ (4 * m * ℓ)) η
+hη_norm : QuadElt.norm (rOf y) (sOf y) η = (↑y - 1) * ↑y ^ (2 * m)
+hη_A : ↑A ^ (2 * m) ∣ phi CA η
+hη_B : ↑B ^ (2 * m) ∣ phi (conjRoot y CB) η
+Q : QuadElt := QuadElt.mul (rOf y) (sOf y) η (QuadElt.conj (rOf y) Ψ)
+hQ_A : ∃ w1, Q = QuadElt.smul (↑A ^ (2 * m)) w1
+hQ_B : ∃ w2, Q = QuadElt.smul (↑B ^ (2 * m)) w2
+hQ_y2m : ∃ w3, Q = QuadElt.smul (↑y ^ (2 * m)) w3
+m' : ℕ
+hm' : y = m' + m'
+he' : Even (m' + m')
+hr : rOf y = 1
+hdiv : (m' + m') * (3 * (m' + m') - 2) / 4 = m' * (3 * m' - 1)
+⊢ ↑(m' + m') * (3 * ↑(m' + m') - 2) / 4 = ↑m' * (3 * ↑m' - 1)
+/home/hatch/workspace/goormaghtigh/h2_trackB_ruleB_check.lean:4019:56: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Ψc.x
+in the target expression
+  ((2 * ↑m' - 1) * q1 - ↑m' * η.y) * (QuadElt.conj 1 Ψ).x - ↑m' * (3 * ↑m' - 1) * η.y * (QuadElt.conj 1 Ψ).y =
+    (2 * ↑m' - 1) * ((2 * ↑m' - 1) * q1 * q2 - ↑m' * (q1 * Ψc.y + q2 * η.y) - ↑m' * η.y * Ψc.y)
+
+case x
+y t A B m ℓ : ℕ
+hy : 3 ≤ y
+hAB : y = A * B
+hcopAB : A.Coprime B
+hm : 1 ≤ m
+ht_eq : t = m * (2 * ℓ + 1)
+γ η0 ψ0 Ψ Φ : QuadElt
+CA0 CB0 C4m C8m : ℤ
+hN : QuadElt.norm (rOf y) (sOf y) γ = (↑y - 1) * ↑y ^ (2 * t)
+hR : ↑y - 1 ∣ phi (↑(y / 2)) γ
+hCA0_poly : ↑A ^ (2 * t) ∣ polyA y CA0
+hCA0_congr : ↑A ∣ CA0 - root0 y
+hCB0_poly : ↑B ^ (2 * t) ∣ polyA y CB0
+hCB0_congr : ↑B ∣ CB0 - root0 y
+hA_mem : ↑A ^ (2 * t) ∣ phi CA0 γ
+hB_mem : ↑B ^ (2 * t) ∣ phi (conjRoot y CB0) γ
+hC4m_poly : ↑A ^ (4 * m) ∣ polyA y C4m
+hC4m_congr : ↑A ∣ C4m - root0 y
+hη0_norm : QuadElt.norm (rOf y) (sOf y) η0 = (↑y - 1) * ↑A ^ (4 * m)
+hη0_R : ↑y - 1 ∣ phi (↑(y / 2)) η0
+hη0_A : ↑A ^ (4 * m) ∣ phi C4m η0
+hC8m_poly : ↑A ^ (8 * m) ∣ polyA y C8m
+hC8m_congr : ↑A ∣ C8m - root0 y
+hψ0_norm : QuadElt.norm (rOf y) (sOf y) ψ0 = ↑A ^ (8 * m)
+hψ0_A : ↑A ^ (8 * m) ∣ phi C8m ψ0
+hΨ_eq : QuadElt.smul (↑A ^ (2 * m)) Ψ = QuadElt.mul (rOf y) (sOf y) η0 (powElt (rOf y) (sOf y) (alphaElt y) m)
+hΦ_eq : QuadElt.smul (↑A ^ (4 * m)) Φ = QuadElt.mul (rOf y) (sOf y) ψ0 (powElt (rOf y) (sOf y) (alphaElt y) (2 * m))
+ht_split : 4 * m * ℓ + 2 * m = 2 * t
+hAa : A ∣ y
+hBa : B ∣ y
+hy0 : ↑y ≠ 0
+hy10 : ↑y - 1 ≠ 0
+hA0 : ↑A ≠ 0
+hB0 : ↑B ≠ 0
+hyZ : ↑y = ↑A * ↑B
+hcopAB_Z : IsCoprime ↑A ↑B
+CA : ℤ
+hCA_poly : ↑A ^ (8 * m + 2 * t) ∣ polyA y CA
+hCA_congr : ↑A ∣ CA - root0 y
+CB : ℤ
+hCB_poly : ↑B ^ (4 * m + 2 * t) ∣ polyA y CB
+hCB_congr : ↑B ∣ CB - root0 y
+hγ_A : ↑A ^ (2 * t) ∣ phi CA γ
+hγ_B : ↑B ^ (2 * t) ∣ phi (conjRoot y CB) γ
+hη0_CA : ↑A ^ (4 * m) ∣ phi CA η0
+hψ0_CA : ↑A ^ (8 * m) ∣ phi CA ψ0
+hΦ_norm : QuadElt.norm (rOf y) (sOf y) Φ = ↑y ^ (4 * m)
+hΨ_norm : QuadElt.norm (rOf y) (sOf y) Ψ = (↑y - 1) * ↑y ^ (2 * m)
+hΦ_A : ↑A ^ (4 * m) ∣ phi CA Φ
+hB2_alpha : ↑B ^ 2 ∣ phi (conjRoot y CB) (alphaElt y)
+hΦ_B : ↑B ^ (4 * m) ∣ phi (conjRoot y CB) Φ
+hΨ_A : ↑A ^ (2 * m) ∣ phi CA Ψ
+hΨ_B : ↑B ^ (2 * m) ∣ phi (conjRoot y CB) Ψ
+P : QuadElt := QuadElt.mul (rOf y) (sOf y) γ (powElt (rOf y) (sOf y) (QuadElt.conj (rOf y) Φ) ℓ)
+hle_4mℓ : 4 * m * ℓ ≤ 2 * t
+hP_A : ∃ wA, P = QuadElt.smul (↑A ^ (4 * m * ℓ)) wA
+hP_B : ∃ wB, P = QuadElt.smul (↑B ^ (4 * m * ℓ)) wB
+η : QuadElt
+hη : P = QuadElt.smul (↑y ^ (4 * m * ℓ)) η
+hη_norm : QuadElt.norm (rOf y) (sOf y) η = (↑y - 1) * ↑y ^ (2 * m)
+hη_A : ↑A ^ (2 * m) ∣ phi CA η
+hη_B : ↑B ^ (2 * m) ∣ phi (conjRoot y CB) η
+Q : QuadElt := QuadElt.mul (rOf y) (sOf y) η (QuadElt.conj (rOf y) Ψ)
+hQ_A : ∃ w1, Q = QuadElt.smul (↑A ^ (2 * m)) w1
+hQ_B : ∃ w2, Q = QuadElt.smul (↑B ^ (2 * m)) w2
+hQ_y2m : ∃ w3, Q = QuadElt.smul (↑y ^ (2 * m)) w3
+m' : ℕ
+hm' : y = m' + m'
+he' : Even (m' + m')
+hr : rOf y = 1
+hs : sOf y = ↑m' * (3 * ↑m' - 1)
+hhalf : y / 2 = m'
+hpolyR : ↑y - 1 ∣ polyA y ↑(y / 2)
+hΨ_R : ↑y - 1 ∣ phi (↑(y / 2)) Ψ
+q1 : ℤ
+hq1 : η.x + ↑m' * η.y = (↑y - 1) * q1
+q2 : ℤ
+hy_m : ↑y = 2 * ↑m'
+Ψc : QuadElt := QuadElt.conj (rOf y) Ψ
+hq2 : Ψc.x + ↑m' * Ψc.y = (↑y - 1) * q2
+hx1 : η.x = (2 * ↑m' - 1) * q1 - ↑m' * η.y
+hx2 : Ψc.x = (2 * ↑m' - 1) * q2 - ↑m' * Ψc.y
+⊢ ((2 * ↑m' - 1) * q1 - ↑m' * η.y) * (QuadElt.conj 1 Ψ).x - ↑m' * (3 * ↑m' - 1) * η.y * (QuadElt.conj 1 Ψ).y =
+    (2 * ↑m' - 1) * ((2 * ↑m' - 1) * q1 * q2 - ↑m' * (q1 * Ψc.y + q2 * η.y) - ↑m' * η.y * Ψc.y)
+/home/hatch/workspace/goormaghtigh/h2_trackB_ruleB_check.lean:4020:56: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Ψc.x
+in the target expression
+  ((2 * ↑m' - 1) * q1 - ↑m' * η.y) * (QuadElt.conj 1 Ψ).y + η.y * (QuadElt.conj 1 Ψ).x +
+      1 * η.y * (QuadElt.conj 1 Ψ).y =
+    (2 * ↑m' - 1) * (q1 * Ψc.y + q2 * η.y - η.y * Ψc.y)
+
+case y
+y t A B m ℓ : ℕ
+hy : 3 ≤ y
+hAB : y = A * B
+hcopAB : A.Coprime B
+hm : 1 ≤ m
+ht_eq : t = m * (2 * ℓ + 1)
+γ η0 ψ0 Ψ Φ : QuadElt
+CA0 CB0 C4m C8m : ℤ
+hN : QuadElt.norm (rOf y) (sOf y) γ = (↑y - 1) * ↑y ^ (2 * t)
+hR : ↑y - 1 ∣ phi (↑(y / 2)) γ
+hCA0_poly : ↑A ^ (2 * t) ∣ polyA y CA0
+hCA0_congr : ↑A ∣ CA0 - root0 y
+hCB0_poly : ↑B ^ (2 * t) ∣ polyA y CB0
+hCB0_congr : ↑B ∣ CB0 - root0 y
+hA_mem : ↑A ^ (2 * t) ∣ phi CA0 γ
+hB_mem : ↑B ^ (2 * t) ∣ phi (conjRoot y CB0) γ
+hC4m_poly : ↑A ^ (4 * m) ∣ polyA y C4m
+hC4m_congr : ↑A ∣ C4m - root0 y
+hη0_norm : QuadElt.norm (rOf y) (sOf y) η0 = (↑y - 1) * ↑A ^ (4 * m)
+hη0_R : ↑y - 1 ∣ phi (↑(y / 2)) η0
+hη0_A : ↑A ^ (4 * m) ∣ phi C4m η0
+hC8m_poly : ↑A ^ (8 * m) ∣ polyA y C8m
+hC8m_congr : ↑A ∣ C8m - root0 y
+hψ0_norm : QuadElt.norm (rOf y) (sOf y) ψ0 = ↑A ^ (8 * m)
+hψ0_A : ↑A ^ (8 * m) ∣ phi C8m ψ0
+hΨ_eq : QuadElt.smul (↑A ^ (2 * m)) Ψ = QuadElt.mul (rOf y) (sOf y) η0 (powElt (rOf y) (sOf y) (alphaElt y) m)
+hΦ_eq : QuadElt.smul (↑A ^ (4 * m)) Φ = QuadElt.mul (rOf y) (sOf y) ψ0 (powElt (rOf y) (sOf y) (alphaElt y) (2 * m))
+ht_split : 4 * m * ℓ + 2 * m = 2 * t
+hAa : A ∣ y
+hBa : B ∣ y
+hy0 : ↑y ≠ 0
+hy10 : ↑y - 1 ≠ 0
+hA0 : ↑A ≠ 0
+hB0 : ↑B ≠ 0
+hyZ : ↑y = ↑A * ↑B
+hcopAB_Z : IsCoprime ↑A ↑B
+CA : ℤ
+hCA_poly : ↑A ^ (8 * m + 2 * t) ∣ polyA y CA
+hCA_congr : ↑A ∣ CA - root0 y
+CB : ℤ
+hCB_poly : ↑B ^ (4 * m + 2 * t) ∣ polyA y CB
+hCB_congr : ↑B ∣ CB - root0 y
+hγ_A : ↑A ^ (2 * t) ∣ phi CA γ
+hγ_B : ↑B ^ (2 * t) ∣ phi (conjRoot y CB) γ
+hη0_CA : ↑A ^ (4 * m) ∣ phi CA η0
+hψ0_CA : ↑A ^ (8 * m) ∣ phi CA ψ0
+hΦ_norm : QuadElt.norm (rOf y) (sOf y) Φ = ↑y ^ (4 * m)
+hΨ_norm : QuadElt.norm (rOf y) (sOf y) Ψ = (↑y - 1) * ↑y ^ (2 * m)
+hΦ_A : ↑A ^ (4 * m) ∣ phi CA Φ
+hB2_alpha : ↑B ^ 2 ∣ phi (conjRoot y CB) (alphaElt y)
+hΦ_B : ↑B ^ (4 * m) ∣ phi (conjRoot y CB) Φ
+hΨ_A : ↑A ^ (2 * m) ∣ phi CA Ψ
+hΨ_B : ↑B ^ (2 * m) ∣ phi (conjRoot y CB) Ψ
+P : QuadElt := QuadElt.mul (rOf y) (sOf y) γ (powElt (rOf y) (sOf y) (QuadElt.conj (rOf y) Φ) ℓ)
+hle_4mℓ : 4 * m * ℓ ≤ 2 * t
+hP_A : ∃ wA, P = QuadElt.smul (↑A ^ (4 * m * ℓ)) wA
+hP_B : ∃ wB, P = QuadElt.smul (↑B ^ (4 * m * ℓ)) wB
+η : QuadElt
+hη : P = QuadElt.smul (↑y ^ (4 * m * ℓ)) η
+hη_norm : QuadElt.norm (rOf y) (sOf y) η = (↑y - 1) * ↑y ^ (2 * m)
+hη_A : ↑A ^ (2 * m) ∣ phi CA η
+hη_B : ↑B ^ (2 * m) ∣ phi (conjRoot y CB) η
+Q : QuadElt := QuadElt.mul (rOf y) (sOf y) η (QuadElt.conj (rOf y) Ψ)
+hQ_A : ∃ w1, Q = QuadElt.smul (↑A ^ (2 * m)) w1
+hQ_B : ∃ w2, Q = QuadElt.smul (↑B ^ (2 * m)) w2
+hQ_y2m : ∃ w3, Q = QuadElt.smul (↑y ^ (2 * m)) w3
+m' : ℕ
+hm' : y = m' + m'
+he' : Even (m' + m')
+hr : rOf y = 1
+hs : sOf y = ↑m' * (3 * ↑m' - 1)
+hhalf : y / 2 = m'
+hpolyR : ↑y - 1 ∣ polyA y ↑(y / 2)
+hΨ_R : ↑y - 1 ∣ phi (↑(y / 2)) Ψ
+q1 : ℤ
+hq1 : η.x + ↑m' * η.y = (↑y - 1) * q1
+q2 : ℤ
+hy_m : ↑y = 2 * ↑m'
+Ψc : QuadElt := QuadElt.conj (rOf y) Ψ
+hq2 : Ψc.x + ↑m' * Ψc.y = (↑y - 1) * q2
+hx1 : η.x = (2 * ↑m' - 1) * q1 - ↑m' * η.y
+hx2 : Ψc.x = (2 * ↑m' - 1) * q2 - ↑m' * Ψc.y
+⊢ ((2 * ↑m' - 1) * q1 - ↑m' * η.y) * (QuadElt.conj 1 Ψ).y + η.y * (QuadElt.conj 1 Ψ).x +
+      1 * η.y * (QuadElt.conj 1 Ψ).y =
+    (2 * ↑m' - 1) * (q1 * Ψc.y + q2 * η.y - η.y * Ψc.y)
+/home/hatch/workspace/goormaghtigh/h2_trackB_ruleB_check.lean:4037:9: error: Ambiguous term
+  smul_eq_mul
+Possible interpretations:
+  _root_.smul_eq_mul : ∀ (a b : ?m.4193), a • b = a * b
+  
+  GoormaghtighHensel.smul_eq_mul : ∀ (r s c : ℤ) (α : QuadElt), QuadElt.smul c α = QuadElt.mul r s { x := c, y := 0 } α
+/home/hatch/workspace/goormaghtigh/h2_trackB_ruleB_check.lean:4046:9: error: Ambiguous term
+  smul_eq_mul
+Possible interpretations:
+  _root_.smul_eq_mul : ∀ (a b : ?m.4257), a • b = a * b
+  
+  GoormaghtighHensel.smul_eq_mul : ∀ (r s c : ℤ) (α : QuadElt), QuadElt.smul c α = QuadElt.mul r s { x := c, y := 0 } α
+'GoormaghtighH2RuleB.h2_pronic_y_ne_pm_one' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GoormaghtighH2RuleB.h2_ruleB_collapse_core' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
