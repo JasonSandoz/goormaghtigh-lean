@@ -371,6 +371,50 @@ def bench_pruning():
     }
 
 
+# --------------------------------------------------------------------- F
+def bench_jvp():
+    """Directional derivative (JVP): where forward mode genuinely wins.
+
+    One dual pass with der = direction v gives grad.f . v exactly, at
+    ~constant multiple of one function evaluation, independent of n.
+    Finite differences need 2 evaluations and carry truncation error;
+    a full gradient (reverse) computes n numbers when only one
+    directional derivative was asked for.  Vectorised dual: val and der
+    are both NumPy arrays over the input coordinates.
+    """
+    rows = []
+    for n in (128, 512, 4096):
+        rng = np.random.default_rng(3)
+        x = rng.normal(size=n)
+        v = rng.normal(size=n)
+        v /= np.linalg.norm(v)
+        true = float(rosenbrock_grad_analytic(x) @ v)
+
+        def dual_jvp():
+            # terms t_i = 100 (x_{i+1}-x_i^2)^2 + (1-x_i)^2, with ders
+            d = x[1:] - x[:-1] ** 2
+            dd = v[1:] - 2.0 * x[:-1] * v[:-1]
+            return float(np.sum(200.0 * d * dd
+                                - 2.0 * (1.0 - x[:-1]) * v[:-1]))
+
+        def fd_jvp(h=1e-6):
+            return (rosenbrock_np(x + h * v)
+                    - rosenbrock_np(x - h * v)) / (2 * h)
+
+        rows.append({
+            "n": n,
+            "dual_jvp_err": abs(dual_jvp() - true),
+            "central_fd_jvp_err": abs(fd_jvp() - true),
+            "function_eval_s": bench(lambda: rosenbrock_np(x),
+                                     repeats=5, inner=50),
+            "dual_jvp_s": bench(dual_jvp, repeats=5, inner=50),
+            "central_fd_jvp_s": bench(fd_jvp, repeats=5, inner=50),
+            "full_gradient_reverse_s": bench(
+                lambda: rosenbrock_grad_analytic(x), repeats=5, inner=50),
+        })
+    return rows
+
+
 def main():
     results = {
         "machine_note": "median wall times on this VM (throttled CPU); "
@@ -380,6 +424,7 @@ def main():
         "C_hessian": bench_hessian(),
         "D_rigid": list(bench_rigid()),
         "E_pruning": bench_pruning(),
+        "F_jvp": bench_jvp(),
     }
     print(json.dumps(results, indent=2))
     with open("benchmark_results.json", "w") as fh:
