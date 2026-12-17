@@ -1,40 +1,26 @@
 import Mathlib
--- quad_ideal_bridge contents are concatenated ahead of this file in hensel_check.lean
+-- import quad_ideal_bridge (concatenated in check assemblies)
 
 /-!
 # Hensel prime-splitting layer for H1 finite bases — Part 1 of 2
 
-Built directly on `QuadElt` and `IdealCert` from
-`quad_ideal_bridge.lean`
-(zero `Ideal`, `IsDedekindDomain`, or `ClassGroup` imports; zero
-`nlinarith`).
+Built directly on `QuadElt` and `IdealCert` from `quad_ideal_bridge.lean` (zero `Ideal`, `IsDedekindDomain`, or `ClassGroup` imports; zero `nlinarith`).
 
 Part 1 proves:
-1. Elementary `QuadElt` & `powElt` ring laws + domain cancellation
-2. Minimal polynomial `polyA`, canonical root `root0 a = (alphaBar
-a).x`
-with `polyA a (root0 a) = a^2` and `polyDerivA a (root0 a) = a +
-1`
-3. Evaluation map `phi c α = α.x + c * α.y`, its four exact
-`ℤ`-identities,
-multiplicativity (`dvd_phi_mul_of_dvd`, `dvd_phi_pow_of_dvd`),
-and
-exact divisibility (`dvd_of_phi_both`)
-4. Hensel lift & uniqueness for any divisor `d ∣ a` (`hensel_lift`,
-`hensel_unique`)
-
-5. Primitive-element prime dichotomy (`gamma_split_at_prime`,
-`gamma_split_exclusive`)
-6. `modIdeal` (`IdealCert`), `isPrincipal_of_mem_and_norm`,
-congruence transfer,
-and `crt_lift`.
+  1. Elementary `QuadElt` & `powElt` ring laws + domain cancellation
+  2. Minimal polynomial `polyA`, canonical root `root0 a = (alphaBar a).x`
+     with `polyA a (root0 a) = a^2` and `polyDerivA a (root0 a) = a + 1`
+  3. Evaluation map `phi c α = α.x + c * α.y`, its four exact `ℤ`-identities,
+     multiplicativity (`dvd_phi_mul_of_dvd`, `dvd_phi_pow_of_dvd`), and
+     exact divisibility (`dvd_of_phi_both`)
+  4. Hensel lift & uniqueness for any divisor `d ∣ a` (`hensel_lift`, `hensel_unique`)
+  5. Primitive-element prime dichotomy (`gamma_split_at_prime`, `gamma_split_exclusive`)
+  6. `modIdeal` (`IdealCert`), `isPrincipal_of_mem_and_norm`, congruence transfer,
+     and `crt_lift`.
 
 Part 2 appends right before `end GoormaghtighHensel`:
-`betaSame`, Master Theorems 1–3 (Aligned Collapse,
-Order-Divisibility / Rule A,
-Rule B Collapse & Valuation Kill), and the end-to-end `a = 6` smoke
-test.
--/
+  `betaSame`, Master Theorems 1–3 (Aligned Collapse, Order-Divisibility / Rule A,
+  Rule B Collapse & Valuation Kill), and the end-to-end `a = 6` smoke test. -/
 
 namespace GoormaghtighHensel
 
@@ -43,113 +29,99 @@ open GoormaghtighQuadBridge
 /-! ## 1. Elementary `QuadElt` & `powElt` algebra -/
 
 theorem mul_comm_qe (r s : ℤ) (α β : QuadElt) :
-QuadElt.mul r s α β = QuadElt.mul r s β α := by
-ext <;> dsimp [QuadElt.mul] <;> ring
+    QuadElt.mul r s α β = QuadElt.mul r s β α := by
+  ext <;> dsimp [QuadElt.mul] <;> ring
 
 theorem conj_mul_qe (r s : ℤ) (α β : QuadElt) :
-QuadElt.conj r (QuadElt.mul r s α β)
-= QuadElt.mul r s (QuadElt.conj r α) (QuadElt.conj r β) := by
-ext <;> dsimp [QuadElt.conj, QuadElt.mul] <;> ring
+    QuadElt.conj r (QuadElt.mul r s α β)
+      = QuadElt.mul r s (QuadElt.conj r α) (QuadElt.conj r β) := by
+  ext <;> dsimp [QuadElt.conj, QuadElt.mul] <;> ring
 
 theorem mul_smul_left (r s c : ℤ) (α β : QuadElt) :
-QuadElt.mul r s (QuadElt.smul c α) β = QuadElt.smul c (QuadElt.mul
-r s α β) := by
-ext <;> dsimp [QuadElt.mul, QuadElt.smul] <;> ring
+    QuadElt.mul r s (QuadElt.smul c α) β = QuadElt.smul c (QuadElt.mul r s α β) := by
+  ext <;> dsimp [QuadElt.mul, QuadElt.smul] <;> ring
 
 theorem mul_smul_right (r s c : ℤ) (α β : QuadElt) :
-QuadElt.mul r s α (QuadElt.smul c β) = QuadElt.smul c (QuadElt.mul
-r s α β) := by
-ext <;> dsimp [QuadElt.mul, QuadElt.smul] <;> ring
+    QuadElt.mul r s α (QuadElt.smul c β) = QuadElt.smul c (QuadElt.mul r s α β) := by
+  ext <;> dsimp [QuadElt.mul, QuadElt.smul] <;> ring
 
 theorem smul_mul_smul (c1 c2 : ℤ) (α : QuadElt) :
-QuadElt.smul c1 (QuadElt.smul c2 α) = QuadElt.smul (c1 * c2) α :=
-by
-ext <;> dsimp [QuadElt.smul] <;> ring
+    QuadElt.smul c1 (QuadElt.smul c2 α) = QuadElt.smul (c1 * c2) α := by
+  ext <;> dsimp [QuadElt.smul] <;> ring
 
 theorem smul_one_eq (α : QuadElt) : QuadElt.smul 1 α = α := by
-ext <;> dsimp [QuadElt.smul] <;> ring
+  ext <;> dsimp [QuadElt.smul] <;> ring
 
 theorem smul_eq_mul (r s c : ℤ) (α : QuadElt) :
-QuadElt.smul c α = QuadElt.mul r s ⟨c, 0⟩ α := by
-
-ext <;> dsimp [QuadElt.smul, QuadElt.mul] <;> ring
-
+    QuadElt.smul c α = QuadElt.mul r s ⟨c, 0⟩ α := by
+  ext <;> dsimp [QuadElt.smul, QuadElt.mul] <;> ring
 
 theorem conj_smul (r c : ℤ) (α : QuadElt) :
-QuadElt.conj r (QuadElt.smul c α) = QuadElt.smul c (QuadElt.conj r
-α) := by
-ext <;> dsimp [QuadElt.conj, QuadElt.smul] <;> ring
+    QuadElt.conj r (QuadElt.smul c α) = QuadElt.smul c (QuadElt.conj r α) := by
+  ext <;> dsimp [QuadElt.conj, QuadElt.smul] <;> ring
 
 theorem smul_cancel {c : ℤ} (hc : c ≠ 0) {α β : QuadElt}
-(h : QuadElt.smul c α = QuadElt.smul c β) : α = β := by
-have hx : c * α.x = c * β.x := congrArg QuadElt.x h
-have hy : c * α.y = c * β.y := congrArg QuadElt.y h
-exact QuadElt.ext (mul_left_cancel₀ hc hx) (mul_left_cancel₀ hc hy)
+    (h : QuadElt.smul c α = QuadElt.smul c β) : α = β := by
+  have hx : c * α.x = c * β.x := congrArg QuadElt.x h
+  have hy : c * α.y = c * β.y := congrArg QuadElt.y h
+  exact QuadElt.ext (mul_left_cancel₀ hc hx) (mul_left_cancel₀ hc hy)
 
 theorem mul_left_cancel_qe {r s : ℤ} (hD : disc r s < 0)
-{γ α β : QuadElt} (hγ : γ ≠ ⟨0, 0⟩)
-(h : QuadElt.mul r s γ α = QuadElt.mul r s γ β) : α = β := by
-have hNpos : 0 < QuadElt.norm r s γ := norm_pos_of_ne_zero hD hγ
-have h1 := congrArg (QuadElt.mul r s (QuadElt.conj r γ)) h
-rw [← QuadElt.mul_assoc, ← QuadElt.mul_assoc,
-mul_comm_qe r s (QuadElt.conj r γ) γ, QuadElt.mul_conj,
-← smul_eq_mul, ← smul_eq_mul] at h1
-exact smul_cancel (by omega) h1
+    {γ α β : QuadElt} (hγ : γ ≠ ⟨0, 0⟩)
+    (h : QuadElt.mul r s γ α = QuadElt.mul r s γ β) : α = β := by
+  have hNpos : 0 < QuadElt.norm r s γ := norm_pos_of_ne_zero hD hγ
+  have h1 := congrArg (QuadElt.mul r s (QuadElt.conj r γ)) h
+  rw [← QuadElt.mul_assoc, ← QuadElt.mul_assoc,
+      mul_comm_qe r s (QuadElt.conj r γ) γ, QuadElt.mul_conj,
+      ← smul_eq_mul, ← smul_eq_mul] at h1
+  exact smul_cancel (by omega) h1
 
-theorem powElt_zero (r s : ℤ) (α : QuadElt) : powElt r s α 0 = ⟨1, 0⟩
-:= rfl
+theorem powElt_zero (r s : ℤ) (α : QuadElt) : powElt r s α 0 = ⟨1, 0⟩ := rfl
 
 theorem powElt_one (r s : ℤ) (α : QuadElt) : powElt r s α 1 = α :=
-QuadElt.mul_one_left r s α
+  QuadElt.mul_one_left r s α
 
 theorem powElt_add (r s : ℤ) (α : QuadElt) (m n : ℕ) :
-powElt r s α (m + n)
-= QuadElt.mul r s (powElt r s α m) (powElt r s α n) := by
-induction n with
-| zero => simp only [Nat.add_zero, powElt, QuadElt.mul_one_right]
-| succ n ih => rw [← Nat.add_assoc, powElt, powElt, ih,
-QuadElt.mul_assoc]
+    powElt r s α (m + n)
+      = QuadElt.mul r s (powElt r s α m) (powElt r s α n) := by
+  induction n with
+  | zero => simp only [Nat.add_zero, powElt, QuadElt.mul_one_right]
+  | succ n ih => rw [← Nat.add_assoc, powElt, powElt, ih, QuadElt.mul_assoc]
 
 theorem powElt_mul (r s : ℤ) (α : QuadElt) (m n : ℕ) :
-powElt r s α (m * n) = powElt r s (powElt r s α m) n := by
-induction n with
-| zero => simp only [Nat.mul_zero, powElt]
-| succ n ih => rw [Nat.mul_succ, powElt_add, powElt, ih]
+    powElt r s α (m * n) = powElt r s (powElt r s α m) n := by
+  induction n with
+  | zero => simp only [Nat.mul_zero, powElt]
+  | succ n ih => rw [Nat.mul_succ, powElt_add, powElt, ih]
 
 theorem norm_powElt (r s : ℤ) (α : QuadElt) (n : ℕ) :
-QuadElt.norm r s (powElt r s α n) = (QuadElt.norm r s α) ^ n := by
-induction n with
-| zero => dsimp [powElt, QuadElt.norm]; ring
-| succ n ih => rw [powElt, QuadElt.norm_mul, ih, pow_succ]
-
+    QuadElt.norm r s (powElt r s α n) = (QuadElt.norm r s α) ^ n := by
+  induction n with
+  | zero => dsimp [powElt, QuadElt.norm]; ring
+  | succ n ih => rw [powElt, QuadElt.norm_mul, ih, pow_succ]
 
 theorem conj_powElt (r s : ℤ) (α : QuadElt) (n : ℕ) :
-QuadElt.conj r (powElt r s α n) = powElt r s (QuadElt.conj r α) n
-:= by
-induction n with
-| zero => ext <;> dsimp [powElt, QuadElt.conj] <;> ring
-| succ n ih => rw [powElt, powElt, conj_mul_qe, ih]
+    QuadElt.conj r (powElt r s α n) = powElt r s (QuadElt.conj r α) n := by
+  induction n with
+  | zero => ext <;> dsimp [powElt, QuadElt.conj] <;> ring
+  | succ n ih => rw [powElt, powElt, conj_mul_qe, ih]
 
 theorem powElt_mul_distr (r s : ℤ) (α β : QuadElt) (n : ℕ) :
-powElt r s (QuadElt.mul r s α β) n
-= QuadElt.mul r s (powElt r s α n) (powElt r s β n) := by
-induction n with
-| zero => dsimp [powElt]; rw [QuadElt.mul_one_left]
-| succ n ih =>
-rw [powElt, powElt, powElt, ih, QuadElt.mul_assoc,
-QuadElt.mul_assoc]
-congr 1
-rw [← QuadElt.mul_assoc, mul_comm_qe r s (powElt r s β n) α,
-QuadElt.mul_assoc]
+    powElt r s (QuadElt.mul r s α β) n
+      = QuadElt.mul r s (powElt r s α n) (powElt r s β n) := by
+  induction n with
+  | zero => dsimp [powElt]; rw [QuadElt.mul_one_left]
+  | succ n ih =>
+    rw [powElt, powElt, powElt, ih, QuadElt.mul_assoc, QuadElt.mul_assoc]
+    congr 1
+    rw [← QuadElt.mul_assoc, mul_comm_qe r s (powElt r s β n) α, QuadElt.mul_assoc]
 
 theorem powElt_smul (r s c : ℤ) (α : QuadElt) (n : ℕ) :
-powElt r s (QuadElt.smul c α) n = QuadElt.smul (c ^ n) (powElt r s
-α n) := by
-induction n with
-| zero => dsimp [powElt]; rw [pow_zero, smul_one_eq]
-| succ n ih =>
-rw [powElt, powElt, ih, mul_smul_left, mul_smul_right,
-smul_mul_smul, pow_succ]
+    powElt r s (QuadElt.smul c α) n = QuadElt.smul (c ^ n) (powElt r s α n) := by
+  induction n with
+  | zero => dsimp [powElt]; rw [pow_zero, smul_one_eq]
+  | succ n ih =>
+    rw [powElt, powElt, ih, mul_smul_left, mul_smul_right, smul_mul_smul, pow_succ]
 
 /-! ## 2. Minimal polynomial, canonical root `root0`, and evaluation
 `phi` -/
@@ -170,524 +142,473 @@ def conjRoot (a : ℕ) (c : ℤ) : ℤ := rOf a - c
 c·y`. -/
 def phi (c : ℤ) (α : QuadElt) : ℤ := α.x + c * α.y
 
-
 theorem alphaBar_y (a : ℕ) : (alphaBar a).y = -1 := by
-by_cases he : Even a
-· simp only [alphaBar, if_pos he]
-· simp only [alphaBar, if_neg he]
+  by_cases he : Even a
+  · simp only [alphaBar, if_pos he]
+  · simp only [alphaBar, if_neg he]
 
 /-- `f_a(c₀) = N(ᾱ_a) = a²`, directly from `gamma_identities`. -/
 theorem polyA_root0 (a : ℕ) : polyA a (root0 a) = (a : ℤ) ^ 2 := by
-have hN := (gamma_identities a 0).2.1
-have hy := alphaBar_y a
-dsimp [QuadElt.norm] at hN
-rw [hy] at hN
-dsimp [polyA, root0]
-linear_combination hN
+  have hN := (gamma_identities a 0).2.1
+  have hy := alphaBar_y a
+  dsimp [QuadElt.norm] at hN
+  rw [hy] at hN
+  dsimp [polyA, root0]
+  linear_combination hN
 
 /-- `f_a'(c₀) = Tr(ᾱ_a) = a + 1`, directly from `gamma_identities`. -/
-theorem polyDerivA_root0 (a : ℕ) : polyDerivA a (root0 a) = (a : ℤ) + 1
-:= by
-have htr := (gamma_identities a 0).2.2.2.1
-have hy := alphaBar_y a
-dsimp [QuadElt.trace] at htr
-rw [hy] at htr
-dsimp [polyDerivA, root0]
-linear_combination htr
+theorem polyDerivA_root0 (a : ℕ) : polyDerivA a (root0 a) = (a : ℤ) + 1 := by
+  have htr := (gamma_identities a 0).2.2.2.1
+  have hy := alphaBar_y a
+  dsimp [QuadElt.trace] at htr
+  rw [hy] at htr
+  dsimp [polyDerivA, root0]
+  linear_combination htr
 
-theorem polyA_conjRoot (a : ℕ) (c : ℤ) : polyA a (conjRoot a c) = polyA
-a c := by
-dsimp [polyA, conjRoot]; ring
+theorem polyA_conjRoot (a : ℕ) (c : ℤ) : polyA a (conjRoot a c) = polyA a c := by
+  dsimp [polyA, conjRoot]; ring
 
 theorem polyDerivA_conjRoot (a : ℕ) (c : ℤ) :
-polyDerivA a (conjRoot a c) = -polyDerivA a c := by
-dsimp [polyDerivA, conjRoot]; ring
+    polyDerivA a (conjRoot a c) = -polyDerivA a c := by
+  dsimp [polyDerivA, conjRoot]; ring
 
-theorem conjRoot_conjRoot (a : ℕ) (c : ℤ) : conjRoot a (conjRoot a c) =
-c := by
-dsimp [conjRoot]; ring
+theorem conjRoot_conjRoot (a : ℕ) (c : ℤ) : conjRoot a (conjRoot a c) = c := by
+  dsimp [conjRoot]; ring
 
 theorem polyA_sub_dvd (a : ℕ) {N c1 c2 : ℤ} (h : N ∣ c1 - c2) :
-N ∣ polyA a c1 - polyA a c2 := by
-obtain ⟨k, hk⟩ := h
-refine ⟨k * (c1 + c2 - rOf a), ?_⟩
-dsimp [polyA]
-linear_combination (c1 + c2 - rOf a) * hk
+    N ∣ polyA a c1 - polyA a c2 := by
+  obtain ⟨k, hk⟩ := h
+  refine ⟨k * (c1 + c2 - rOf a), ?_⟩
+  dsimp [polyA]
+  linear_combination (c1 + c2 - rOf a) * hk
 
 theorem polyDerivA_sub_dvd (a : ℕ) {N c1 c2 : ℤ} (h : N ∣ c1 - c2) :
-N ∣ polyDerivA a c1 - polyDerivA a c2 := by
-obtain ⟨k, hk⟩ := h
-refine ⟨2 * k, ?_⟩
-dsimp [polyDerivA]
-
-linear_combination 2 * hk
-
+    N ∣ polyDerivA a c1 - polyDerivA a c2 := by
+  obtain ⟨k, hk⟩ := h
+  refine ⟨2 * k, ?_⟩
+  dsimp [polyDerivA]
+  linear_combination 2 * hk
 
 /-- Identity (1): `φ_c(αβ) = φ_c(α)φ_c(β) - (c² - r·c + s)·α.y·β.y`.
 -/
 theorem phi_mul (r s c : ℤ) (α β : QuadElt) :
-phi c (QuadElt.mul r s α β)
-= phi c α * phi c β - (c ^ 2 - r * c + s) * α.y * β.y := by
-dsimp [phi, QuadElt.mul]; ring
+    phi c (QuadElt.mul r s α β)
+      = phi c α * phi c β - (c ^ 2 - r * c + s) * α.y * β.y := by
+  dsimp [phi, QuadElt.mul]; ring
 
 /-- Identity (2): `N(α) = φ_c(α)·φ_{r-c}(α) + (c² - r·c + s)·α.y²`. -/
 theorem norm_eq_phi_mul (r s c : ℤ) (α : QuadElt) :
-QuadElt.norm r s α
-= phi c α * phi (r - c) α + (c ^ 2 - r * c + s) * α.y ^ 2 := by
-dsimp [phi, QuadElt.norm]; ring
+    QuadElt.norm r s α
+      = phi c α * phi (r - c) α + (c ^ 2 - r * c + s) * α.y ^ 2 := by
+  dsimp [phi, QuadElt.norm]; ring
 
 /-- Identity (3): `φ_c(ᾱ) = φ_{r-c}(α)`. -/
 theorem phi_conj (r c : ℤ) (α : QuadElt) :
-phi c (QuadElt.conj r α) = phi (r - c) α := by
-dsimp [phi, QuadElt.conj]; ring
+    phi c (QuadElt.conj r α) = phi (r - c) α := by
+  dsimp [phi, QuadElt.conj]; ring
 
 /-- Identity (4): `φ_c(α) - φ_{r-c}(α) = (2c - r)·α.y`. -/
 theorem phi_sub_conj (r c : ℤ) (α : QuadElt) :
-phi c α - phi (r - c) α = (2 * c - r) * α.y := by
-dsimp [phi]; ring
+    phi c α - phi (r - c) α = (2 * c - r) * α.y := by
+  dsimp [phi]; ring
 
 theorem phi_smul (c k : ℤ) (α : QuadElt) :
-phi c (QuadElt.smul k α) = k * phi c α := by
-dsimp [phi, QuadElt.smul]; ring
+    phi c (QuadElt.smul k α) = k * phi c α := by
+  dsimp [phi, QuadElt.smul]; ring
 
 theorem phi_one (c : ℤ) : phi c ⟨1, 0⟩ = 1 := by
-dsimp [phi]; ring
+  dsimp [phi]; ring
 
 theorem phi_congr {N c1 c2 : ℤ} (h : N ∣ c1 - c2) (α : QuadElt) :
-N ∣ phi c1 α - phi c2 α := by
-obtain ⟨k, hk⟩ := h
-exact ⟨k * α.y, by dsimp [phi]; linear_combination α.y * hk⟩
+    N ∣ phi c1 α - phi c2 α := by
+  obtain ⟨k, hk⟩ := h
+  exact ⟨k * α.y, by dsimp [phi]; linear_combination α.y * hk⟩
 
-theorem dvd_phi_iff_of_congr {N c1 c2 : ℤ} (h : N ∣ c1 - c2) (α :
-QuadElt) :
-N ∣ phi c1 α ↔ N ∣ phi c2 α := by
-obtain ⟨k, hk⟩ := phi_congr h α
-constructor
-· intro ⟨m, hm⟩
-exact ⟨m - k, by linear_combination -hk + hm⟩
-· intro ⟨m, hm⟩
-exact ⟨m + k, by linear_combination hk + hm⟩
+theorem dvd_phi_iff_of_congr {N c1 c2 : ℤ} (h : N ∣ c1 - c2) (α : QuadElt) :
+    N ∣ phi c1 α ↔ N ∣ phi c2 α := by
+  obtain ⟨k, hk⟩ := phi_congr h α
+  constructor
+  · intro ⟨m, hm⟩
+    exact ⟨m - k, by linear_combination -hk + hm⟩
+  · intro ⟨m, hm⟩
+    exact ⟨m + k, by linear_combination hk + hm⟩
 
-theorem phi_root0_alphaBar (a : ℕ) : phi (root0 a) (alphaBar a) = 0 :=
+theorem phi_root0_alphaBar (a : ℕ) : phi (root0 a) (alphaBar a) = 0 := by
+  dsimp [phi, root0]; rw [alphaBar_y]; ring
 
-by
-dsimp [phi, root0]; rw [alphaBar_y]; ring
-
-theorem phi_root0_gamma1 (a : ℕ) : phi (root0 a) (gamma1 a) = (a : ℤ)
-:= by
-by_cases he : Even a
-· obtain ⟨m, hm⟩ := he
-have he' : Even a := ⟨m, hm⟩
-simp only [phi, root0, gamma1, gammaElt, alphaBar, if_pos he',
-Nat.cast_zero, mul_zero, zero_add, mul_one]
-subst hm; push_cast; omega
-· obtain ⟨m, hm⟩ := Nat.not_even_iff_odd.mp he
-simp only [phi, root0, gamma1, gammaElt, alphaBar, if_neg he,
-Nat.cast_zero, mul_zero, zero_add, mul_one]
-subst hm; push_cast; omega
+theorem phi_root0_gamma1 (a : ℕ) : phi (root0 a) (gamma1 a) = (a : ℤ) := by
+  by_cases he : Even a
+  · obtain ⟨m, hm⟩ := he
+    have he' : Even a := ⟨m, hm⟩
+    simp only [phi, root0, gamma1, gammaElt, alphaBar, if_pos he',
+      Nat.cast_zero, mul_zero, zero_add, mul_one]
+    subst hm; push_cast; omega
+  · obtain ⟨m, hm⟩ := Nat.not_even_iff_odd.mp he
+    simp only [phi, root0, gamma1, gammaElt, alphaBar, if_neg he,
+      Nat.cast_zero, mul_zero, zero_add, mul_one]
+    subst hm; push_cast; omega
 
 /-! ## 3. Multiplicativity of `N ∣ phi c _` and exact divisibility in
 `O_a` -/
 
 theorem dvd_of_isCoprime_mul_left {N x y : ℤ} (hcop : IsCoprime N x)
-(h : N ∣ x * y) : N ∣ y := by
-obtain ⟨u, v, huv⟩ := hcop
-obtain ⟨k, hk⟩ := h
-exact ⟨u * y + v * k, by linear_combination -y * huv + v * hk⟩
+    (h : N ∣ x * y) : N ∣ y := by
+  obtain ⟨u, v, huv⟩ := hcop
+  obtain ⟨k, hk⟩ := h
+  exact ⟨u * y + v * k, by linear_combination -y * huv + v * hk⟩
 
 theorem dvd_of_isCoprime_mul_right {N x y : ℤ} (hcop : IsCoprime N y)
-(h : N ∣ x * y) : N ∣ x :=
-dvd_of_isCoprime_mul_left hcop (by rw [mul_comm]; exact h)
+    (h : N ∣ x * y) : N ∣ x :=
+  dvd_of_isCoprime_mul_left hcop (by rw [mul_comm]; exact h)
 
 theorem mul_dvd_of_isCoprime {N1 N2 z : ℤ} (hcop : IsCoprime N1 N2)
-(h1 : N1 ∣ z) (h2 : N2 ∣ z) : N1 * N2 ∣ z := by
-obtain ⟨k1, hk1⟩ := h1
-have h2' : N2 ∣ N1 * k1 := by rw [← hk1]; exact h2
-obtain ⟨k2, hk2⟩ := dvd_of_isCoprime_mul_left hcop.symm h2'
-exact ⟨k2, by rw [hk1, hk2]; ring⟩
+    (h1 : N1 ∣ z) (h2 : N2 ∣ z) : N1 * N2 ∣ z := by
+  obtain ⟨k1, hk1⟩ := h1
+  have h2' : N2 ∣ N1 * k1 := by rw [← hk1]; exact h2
+  obtain ⟨k2, hk2⟩ := dvd_of_isCoprime_mul_left hcop.symm h2'
+  exact ⟨k2, by rw [hk1, hk2]; ring⟩
 
 theorem isCoprime_of_dvd_sub {N x y : ℤ} (hcop : IsCoprime N x)
-(hsub : N ∣ y - x) : IsCoprime N y := by
-obtain ⟨u, v, huv⟩ := hcop
-obtain ⟨k, hk⟩ := hsub
-exact ⟨u - v * k, v, by linear_combination huv + v * hk⟩
+    (hsub : N ∣ y - x) : IsCoprime N y := by
+  obtain ⟨u, v, huv⟩ := hcop
+  obtain ⟨k, hk⟩ := hsub
+  exact ⟨u - v * k, v, by linear_combination huv + v * hk⟩
 
 theorem isCoprime_of_prime_not_dvd {p : ℕ} (hp : Nat.Prime p) {x : ℤ}
-(hndvd : ¬ ((p : ℤ) ∣ x)) : IsCoprime (p : ℤ) x := by
-have hnat : Nat.Coprime p x.natAbs := by
-rw [hp.coprime_iff_not_dvd]
-intro ⟨q, hq⟩
-apply hndvd
-
-rcases Int.natAbs_eq x with hpos | hneg
-· exact ⟨(q : ℤ), by rw [hpos, hq]; push_cast; ring⟩
-· have hqZ : (x.natAbs : ℤ) = (p : ℤ) * (q : ℤ) := by
-exact_mod_cast hq
-exact ⟨-(q : ℤ), by linear_combination hneg - hqZ⟩
-have hcop : IsCoprime (p : ℤ) (x.natAbs : ℤ) := hnat.isCoprime
-obtain ⟨u, v, huv⟩ := hcop
-rcases Int.natAbs_eq x with hpos | hneg
-· exact ⟨u, v, by rw [← hpos]; exact huv⟩
-· exact ⟨u, -v, by linear_combination huv - v * hneg⟩
+    (hndvd : ¬ ((p : ℤ) ∣ x)) : IsCoprime (p : ℤ) x := by
+  have hnat : Nat.Coprime p x.natAbs := by
+    rw [hp.coprime_iff_not_dvd]
+    intro ⟨q, hq⟩
+    apply hndvd
+    rcases Int.natAbs_eq x with hpos | hneg
+    · exact ⟨(q : ℤ), by rw [hpos, hq]; push_cast; ring⟩
+    · have hqZ : (x.natAbs : ℤ) = (p : ℤ) * (q : ℤ) := by exact_mod_cast hq
+      exact ⟨-(q : ℤ), by linear_combination hneg - hqZ⟩
+  have hcop : IsCoprime (p : ℤ) (x.natAbs : ℤ) := hnat.isCoprime
+  obtain ⟨u, v, huv⟩ := hcop
+  rcases Int.natAbs_eq x with hpos | hneg
+  · exact ⟨u, v, by rw [hpos]; exact huv⟩
+  · exact ⟨u, -v, by linear_combination huv - v * hneg⟩
 
 theorem not_dvd_of_isCoprime_prime {p : ℕ} (hp : Nat.Prime p) {x : ℤ}
-(hcop : IsCoprime (p : ℤ) x) : ¬ ((p : ℤ) ∣ x) := by
-intro ⟨k, hk⟩
-obtain ⟨u, v, huv⟩ := hcop
-have h1 : (p : ℤ) ∣ 1 := ⟨u + v * k, by linear_combination -huv + v *
-hk⟩
-have hle := Int.le_of_dvd (by omega : (0 : ℤ) < 1) h1
-have hp2 : (2 : ℤ) ≤ (p : ℤ) := by exact_mod_cast hp.two_le
-omega
+    (hcop : IsCoprime (p : ℤ) x) : ¬ ((p : ℤ) ∣ x) := by
+  intro ⟨k, hk⟩
+  obtain ⟨u, v, huv⟩ := hcop
+  have h1 : (p : ℤ) ∣ 1 := ⟨u + v * k, by linear_combination -huv + v * hk⟩
+  have hle := Int.le_of_dvd (by omega : (0 : ℤ) < 1) h1
+  have hp2 : (2 : ℤ) ≤ (p : ℤ) := by exact_mod_cast hp.two_le
+  omega
 
 theorem dvd_phi_mul_of_dvd {a : ℕ} {N1 N2 c : ℤ}
-(hpoly : N1 * N2 ∣ polyA a c) {α β : QuadElt}
-(hα : N1 ∣ phi c α) (hβ : N2 ∣ phi c β) :
-N1 * N2 ∣ phi c (QuadElt.mul (rOf a) (sOf a) α β) := by
-have hEq := phi_mul (rOf a) (sOf a) c α β
-obtain ⟨k1, hk1⟩ := hα
-obtain ⟨k2, hk2⟩ := hβ
-obtain ⟨kp, hkp⟩ := hpoly
-refine ⟨k1 * k2 - kp * α.y * β.y, ?_⟩
-dsimp [polyA] at hkp
-linear_combination hEq + phi c β * hk1 + (N1 * k1) * hk2 - α.y * β.y
-* hkp
+    (hpoly : N1 * N2 ∣ polyA a c) {α β : QuadElt}
+    (hα : N1 ∣ phi c α) (hβ : N2 ∣ phi c β) :
+    N1 * N2 ∣ phi c (QuadElt.mul (rOf a) (sOf a) α β) := by
+  have hEq := phi_mul (rOf a) (sOf a) c α β
+  obtain ⟨k1, hk1⟩ := hα
+  obtain ⟨k2, hk2⟩ := hβ
+  obtain ⟨kp, hkp⟩ := hpoly
+  refine ⟨k1 * k2 - kp * α.y * β.y, ?_⟩
+  dsimp [polyA] at hkp
+  linear_combination hEq + phi c β * hk1 + (N1 * k1) * hk2 - α.y * β.y * hkp
 
 theorem dvd_phi_mul_left {a : ℕ} {N c : ℤ} (hpoly : N ∣ polyA a c)
-{α : QuadElt} (hα : N ∣ phi c α) (β : QuadElt) :
-N ∣ phi c (QuadElt.mul (rOf a) (sOf a) α β) := by
-have h := dvd_phi_mul_of_dvd (N1 := N) (N2 := 1) (by simpa only
-[mul_one] using hpoly)
-hα (one_dvd _)
-simpa only [mul_one] using h
+    {α : QuadElt} (hα : N ∣ phi c α) (β : QuadElt) :
+    N ∣ phi c (QuadElt.mul (rOf a) (sOf a) α β) := by
+  have h := dvd_phi_mul_of_dvd (a := a) (N1 := N) (N2 := 1) (β := β)
+    (by simpa only [mul_one] using hpoly) hα (one_dvd (phi c β))
+  simpa only [mul_one] using h
 
 theorem dvd_phi_mul_right {a : ℕ} {N c : ℤ} (hpoly : N ∣ polyA a c)
-(α : QuadElt) {β : QuadElt} (hβ : N ∣ phi c β) :
-N ∣ phi c (QuadElt.mul (rOf a) (sOf a) α β) := by
-rw [mul_comm_qe]
-exact dvd_phi_mul_left hpoly hβ α
-
+    (α : QuadElt) {β : QuadElt} (hβ : N ∣ phi c β) :
+    N ∣ phi c (QuadElt.mul (rOf a) (sOf a) α β) := by
+  rw [mul_comm_qe]
+  exact dvd_phi_mul_left hpoly hβ α
 
 theorem dvd_phi_pow_of_dvd {a : ℕ} {N c : ℤ} {α : QuadElt} :
-∀ n : ℕ, N ^ n ∣ polyA a c → N ∣ phi c α →
-N ^ n ∣ phi c (powElt (rOf a) (sOf a) α n)
-| 0, _, _ => by rw [pow_zero]; exact one_dvd _
-| n + 1, hpoly, hα => by
-rw [pow_succ] at hpoly ⊢
-have hpoly_n : N ^ n ∣ polyA a c := dvd_trans (dvd_mul_right (N ^
-n) N) hpoly
-exact dvd_phi_mul_of_dvd hpoly (dvd_phi_pow_of_dvd n hpoly_n hα)
-hα
+    ∀ n : ℕ, N ^ n ∣ polyA a c → N ∣ phi c α →
+      N ^ n ∣ phi c (powElt (rOf a) (sOf a) α n)
+  | 0, _, _ => by rw [pow_zero]; exact one_dvd _
+  | n + 1, hpoly, hα => by
+    rw [pow_succ] at hpoly ⊢
+    have hpoly_n : N ^ n ∣ polyA a c := dvd_trans (dvd_mul_right (N ^ n) N) hpoly
+    exact dvd_phi_mul_of_dvd hpoly (dvd_phi_pow_of_dvd n hpoly_n hα) hα
 
 /-- Exact divisibility in `O_a`: vanishing under both `φ_c` and
 `φ_{c̄}`
-with `IsCoprime N f_a'(c)` forces `N ∣ α` coordinatewise. -/
+    with `IsCoprime N f_a'(c)` forces `N ∣ α` coordinatewise. -/
 theorem dvd_of_phi_both {a : ℕ} {N c : ℤ} {α : QuadElt}
-(h1 : N ∣ phi c α) (h2 : N ∣ phi (conjRoot a c) α)
-(hcop : IsCoprime N (polyDerivA a c)) :
-∃ α' : QuadElt, α = QuadElt.smul N α' := by
-have hdiff : N ∣ polyDerivA a c * α.y := by
-have hsub : N ∣ phi c α - phi (conjRoot a c) α := dvd_sub h1 h2
-rw [conjRoot, phi_sub_conj] at hsub
-exact hsub
-obtain ⟨y', hy'⟩ := dvd_of_isCoprime_mul_left hcop hdiff
-obtain ⟨z, hz⟩ := h1
-refine ⟨⟨z - c * y', y'⟩, QuadElt.ext ?_ ?_⟩
-· dsimp [QuadElt.smul]
-dsimp [phi] at hz
-linear_combination hz - c * hy'
-· dsimp [QuadElt.smul]; exact hy'
+    (h1 : N ∣ phi c α) (h2 : N ∣ phi (conjRoot a c) α)
+    (hcop : IsCoprime N (polyDerivA a c)) :
+    ∃ α' : QuadElt, α = QuadElt.smul N α' := by
+  have hdiff : N ∣ polyDerivA a c * α.y := by
+    have hsub : N ∣ phi c α - phi (conjRoot a c) α := dvd_sub h1 h2
+    rw [conjRoot, phi_sub_conj] at hsub
+    exact hsub
+  obtain ⟨y', hy'⟩ := dvd_of_isCoprime_mul_left hcop hdiff
+  obtain ⟨z, hz⟩ := h1
+  refine ⟨⟨z - c * y', y'⟩, QuadElt.ext ?_ ?_⟩
+  · dsimp [QuadElt.smul]
+    dsimp [phi] at hz
+    linear_combination hz - c * hy'
+  · dsimp [QuadElt.smul]; exact hy'
 
 /-! ## 4. Hensel lifting and uniqueness for any divisor `d ∣ a` -/
 
 theorem isCoprime_dvd_polyDerivA_root0 {a d : ℕ} (hda : d ∣ a) :
-IsCoprime (d : ℤ) (polyDerivA a (root0 a)) := by
-obtain ⟨q, hq⟩ := hda
-refine ⟨-(q : ℤ), 1, ?_⟩
-rw [polyDerivA_root0, hq]; push_cast; ring
+    IsCoprime (d : ℤ) (polyDerivA a (root0 a)) := by
+  obtain ⟨q, hq⟩ := hda
+  refine ⟨-(q : ℤ), 1, ?_⟩
+  rw [polyDerivA_root0, hq]; push_cast; ring
 
 theorem isCoprime_pow_polyDerivA {a d : ℕ} (hda : d ∣ a) {c : ℤ}
-(hcongr : (d : ℤ) ∣ c - root0 a) (n : ℕ) :
-IsCoprime ((d : ℤ) ^ n) (polyDerivA a c) :=
-(isCoprime_of_dvd_sub (isCoprime_dvd_polyDerivA_root0 hda)
-(polyDerivA_sub_dvd a hcongr)).pow_left
+    (hcongr : (d : ℤ) ∣ c - root0 a) (n : ℕ) :
+    IsCoprime ((d : ℤ) ^ n) (polyDerivA a c) :=
+  (isCoprime_of_dvd_sub (isCoprime_dvd_polyDerivA_root0 hda)
+    (polyDerivA_sub_dvd a hcongr)).pow_left
 
 private theorem hensel_lift_succ {a d : ℕ} (hda : d ∣ a) :
-∀ m : ℕ, ∃ c : ℤ, (d : ℤ) ^ (m + 1) ∣ polyA a c ∧ (d : ℤ) ∣ c root0 a
-| 0 => by
-
-refine ⟨root0 a, ?_, by rw [sub_self]; exact dvd_zero _⟩
-rw [pow_one, polyA_root0]
-obtain ⟨q, hq⟩ := hda
-exact ⟨(q : ℤ) * (a : ℤ), by rw [hq]; push_cast; ring⟩
-| m + 1 => by
-obtain ⟨c, hc_poly, hc_congr⟩ := hensel_lift_succ hda m
-obtain ⟨q, hq⟩ := hc_poly
-have hcop_d : IsCoprime (d : ℤ) (polyDerivA a c) :=
-isCoprime_of_dvd_sub (isCoprime_dvd_polyDerivA_root0 hda)
-(polyDerivA_sub_dvd a hc_congr)
-obtain ⟨v, u, huv⟩ := hcop_d
-set t : ℤ := (d : ℤ) ^ (m + 1) * (u * q)
-refine ⟨c - t, ?_, ?_⟩
-· refine ⟨q * v + (d : ℤ) ^ m * (u * q) ^ 2, ?_⟩
-have hexp : polyA a (c - t) = polyA a c - t * polyDerivA a c + t
-^ 2 := by
-dsimp [polyA, polyDerivA]; ring
-have hpow1 : (d : ℤ) ^ (m + 2) = (d : ℤ) ^ (m + 1) * (d : ℤ) :=
-by
-rw [pow_succ]
-have hpow2 : ((d : ℤ) ^ (m + 1)) ^ 2 = (d : ℤ) ^ (m + 2) * (d :
-ℤ) ^ m := by
-rw [← pow_mul, mul_comm (m + 1) 2,
-show 2 * (m + 1) = (m + 2) + m by omega, pow_add]
-dsimp only [t] at hexp ⊢
-linear_combination hexp + hq - (d : ℤ) ^ (m + 1) * q * huv
-+ (u * q) ^ 2 * hpow2 - q * v * hpow1
-· obtain ⟨k, hk⟩ := hc_congr
-have hd_pow : (d : ℤ) ∣ (d : ℤ) ^ (m + 1) := dvd_pow_self (d : ℤ)
-(by omega)
-obtain ⟨w, hw⟩ := hd_pow
-refine ⟨k - w * (u * q), ?_⟩
-dsimp only [t]
-linear_combination hk - (u * q) * hw
+    ∀ m : ℕ, ∃ c : ℤ, (d : ℤ) ^ (m + 1) ∣ polyA a c ∧ (d : ℤ) ∣ c - root0 a
+  | 0 => by
+    refine ⟨root0 a, ?_, by rw [sub_self]; exact dvd_zero _⟩
+    rw [pow_one, polyA_root0]
+    obtain ⟨q, hq⟩ := hda
+    exact ⟨(q : ℤ) * (a : ℤ), by rw [hq]; push_cast; ring⟩
+  | m + 1 => by
+    obtain ⟨c, hc_poly, hc_congr⟩ := hensel_lift_succ hda m
+    obtain ⟨q, hq⟩ := hc_poly
+    have hcop_d : IsCoprime (d : ℤ) (polyDerivA a c) :=
+      isCoprime_of_dvd_sub (isCoprime_dvd_polyDerivA_root0 hda)
+        (polyDerivA_sub_dvd a hc_congr)
+    obtain ⟨v, u, huv⟩ := hcop_d
+    set t : ℤ := (d : ℤ) ^ (m + 1) * (u * q)
+    refine ⟨c - t, ?_, ?_⟩
+    · refine ⟨q * v + (d : ℤ) ^ m * (u * q) ^ 2, ?_⟩
+      have hexp : polyA a (c - t) = polyA a c - t * polyDerivA a c + t ^ 2 := by
+        dsimp [polyA, polyDerivA]; ring
+      have hpow1 : (d : ℤ) ^ (m + 2) = (d : ℤ) ^ (m + 1) * (d : ℤ) := by
+        rw [pow_succ]
+      have hpow2 : ((d : ℤ) ^ (m + 1)) ^ 2 = (d : ℤ) ^ (m + 2) * (d : ℤ) ^ m := by
+        rw [← pow_mul, mul_comm (m + 1) 2,
+            show 2 * (m + 1) = (m + 2) + m by omega, pow_add]
+      dsimp only [t] at hexp ⊢
+      linear_combination hexp + hq - (d : ℤ) ^ (m + 1) * q * huv
+        + (u * q) ^ 2 * hpow2 - q * v * hpow1
+    · obtain ⟨k, hk⟩ := hc_congr
+      have hd_pow : (d : ℤ) ∣ (d : ℤ) ^ (m + 1) := dvd_pow_self (d : ℤ) (by omega)
+      obtain ⟨w, hw⟩ := hd_pow
+      refine ⟨k - w * (u * q), ?_⟩
+      dsimp only [t]
+      linear_combination hk - (u * q) * hw
 
 /-- Hensel lift to arbitrary precision `d^n` for any `d ∣ a` (prime or
 composite). -/
 theorem hensel_lift {a d : ℕ} (hda : d ∣ a) :
-∀ n : ℕ, ∃ c : ℤ, (d : ℤ) ^ n ∣ polyA a c ∧ (d : ℤ) ∣ c - root0 a
-| 0 => ⟨root0 a, by rw [pow_zero]; exact one_dvd _, by rw
-[sub_self]; exact dvd_zero _⟩
-| m + 1 => hensel_lift_succ hda m
+    ∀ n : ℕ, ∃ c : ℤ, (d : ℤ) ^ n ∣ polyA a c ∧ (d : ℤ) ∣ c - root0 a
+  | 0 => ⟨root0 a, by rw [pow_zero]; exact one_dvd _, by rw [sub_self]; exact dvd_zero _⟩
+  | m + 1 => hensel_lift_succ hda m
 
 /-- Uniqueness of Hensel lifts mod `d^n`: links any lift to concrete
 certificate roots. -/
 theorem hensel_unique {a d n : ℕ} (hda : d ∣ a) {c1 c2 : ℤ}
-(h1 : (d : ℤ) ^ n ∣ polyA a c1) (h2 : (d : ℤ) ^ n ∣ polyA a c2)
-(hc1 : (d : ℤ) ∣ c1 - root0 a) (hc2 : (d : ℤ) ∣ c2 - root0 a) :
-
-(d : ℤ) ^ n ∣ c1 - c2 := by
-have hprod : (d : ℤ) ^ n ∣ (c1 - c2) * (c1 + c2 - rOf a) := by
-have hsub : (d : ℤ) ^ n ∣ polyA a c1 - polyA a c2 := dvd_sub h1 h2
-have hfac : polyA a c1 - polyA a c2 = (c1 - c2) * (c1 + c2 - rOf
-a) := by
-dsimp [polyA]; ring
-rwa [hfac] at hsub
-have hsum_congr : (d : ℤ) ∣ (c1 + c2 - rOf a) - polyDerivA a (root0
-a) := by
-have hadd := dvd_add hc1 hc2
-have heq : (c1 - root0 a) + (c2 - root0 a)
-= (c1 + c2 - rOf a) - polyDerivA a (root0 a) := by
-dsimp [polyDerivA]; ring
-rwa [heq] at hadd
-have hcop : IsCoprime ((d : ℤ) ^ n) (c1 + c2 - rOf a) :=
-(isCoprime_of_dvd_sub (isCoprime_dvd_polyDerivA_root0 hda)
-hsum_congr).pow_left
-exact dvd_of_isCoprime_mul_right hcop hprod
+    (h1 : (d : ℤ) ^ n ∣ polyA a c1) (h2 : (d : ℤ) ^ n ∣ polyA a c2)
+    (hc1 : (d : ℤ) ∣ c1 - root0 a) (hc2 : (d : ℤ) ∣ c2 - root0 a) :
+    (d : ℤ) ^ n ∣ c1 - c2 := by
+  have hprod : (d : ℤ) ^ n ∣ (c1 - c2) * (c1 + c2 - rOf a) := by
+    have hsub : (d : ℤ) ^ n ∣ polyA a c1 - polyA a c2 := dvd_sub h1 h2
+    have hfac : polyA a c1 - polyA a c2 = (c1 - c2) * (c1 + c2 - rOf a) := by
+      dsimp [polyA]; ring
+    rwa [hfac] at hsub
+  have hsum_congr : (d : ℤ) ∣ (c1 + c2 - rOf a) - polyDerivA a (root0 a) := by
+    have hadd := dvd_add hc1 hc2
+    have heq : (c1 - root0 a) + (c2 - root0 a)
+        = (c1 + c2 - rOf a) - polyDerivA a (root0 a) := by
+      dsimp [polyDerivA]; ring
+    rwa [heq] at hadd
+  have hcop : IsCoprime ((d : ℤ) ^ n) (c1 + c2 - rOf a) :=
+    (isCoprime_of_dvd_sub (isCoprime_dvd_polyDerivA_root0 hda) hsum_congr).pow_left
+  exact dvd_of_isCoprime_mul_right hcop hprod
 
 /-! ## 5. Primitive-element prime dichotomy on H1 solutions -/
 
 /-- Norm of `γ_u` on an H1 solution: `N(γ_u) = (a - 1) · a^(2k + 1)`.
 -/
 theorem norm_gammaElt {a b k : ℕ}
-(hsol : ((a : ℤ) - 1) * (2 * b + 1) ^ 2 + (3 * a + 1)
-= 4 * (a : ℤ) ^ (2 * k + 1)) :
-QuadElt.norm (rOf a) (sOf a) (gammaElt a b)
-= ((a : ℤ) - 1) * (a : ℤ) ^ (2 * k + 1) := by
-have h4 := four_mul_norm (rOf a) (sOf a) (gammaElt a b)
-rw [trace_gammaElt, disc_eq, gammaElt_y] at h4
-have h4' : 4 * QuadElt.norm (rOf a) (sOf a) (gammaElt a b)
-= 4 * (((a : ℤ) - 1) * (a : ℤ) ^ (2 * k + 1)) := by
-linear_combination h4 + ((a : ℤ) - 1) * hsol
-linarith
+    (hsol : ((a : ℤ) - 1) * (2 * b + 1) ^ 2 + (3 * a + 1)
+        = 4 * (a : ℤ) ^ (2 * k + 1)) :
+    QuadElt.norm (rOf a) (sOf a) (gammaElt a b)
+      = ((a : ℤ) - 1) * (a : ℤ) ^ (2 * k + 1) := by
+  have h4 := four_mul_norm (rOf a) (sOf a) (gammaElt a b)
+  rw [trace_gammaElt, disc_eq, gammaElt_y] at h4
+  have h4' : 4 * QuadElt.norm (rOf a) (sOf a) (gammaElt a b)
+      = 4 * (((a : ℤ) - 1) * (a : ℤ) ^ (2 * k + 1)) := by
+    linear_combination h4 + ((a : ℤ) - 1) * hsol
+  linarith
 
 /-- General prime-power split: if `p^n ∣ N(α)`, `p^n ∣ f_a(c)`, and `p
 ∤ f_a'(c)·α.y`,
-then `p^n` divides either `φ_c(α)` or `φ_{c̄}(α)`. -/
+    then `p^n` divides either `φ_c(α)` or `φ_{c̄}(α)`. -/
 theorem prime_pow_split_of_norm {a p n : ℕ} (hp : Nat.Prime p)
-{α : QuadElt} {c : ℤ}
-(hnorm : (p : ℤ) ^ n ∣ QuadElt.norm (rOf a) (sOf a) α)
-(hpoly : (p : ℤ) ^ n ∣ polyA a c)
-(hndvd_diff : ¬ ((p : ℤ) ∣ polyDerivA a c * α.y)) :
-(p : ℤ) ^ n ∣ phi c α ∨ (p : ℤ) ^ n ∣ phi (conjRoot a c) α := by
-have hprod : (p : ℤ) ^ n ∣ phi c α * phi (conjRoot a c) α := by
-have hEq := norm_eq_phi_mul (rOf a) (sOf a) c α
-obtain ⟨k1, hk1⟩ := hnorm
-obtain ⟨k2, hk2⟩ := hpoly
-
-refine ⟨k1 - k2 * α.y ^ 2, ?_⟩
-dsimp [polyA, conjRoot] at hk2 ⊢
-linear_combination -hEq + hk1 - α.y ^ 2 * hk2
-by_cases h1 : (p : ℤ) ∣ phi c α
-· left
-have h2 : ¬ ((p : ℤ) ∣ phi (conjRoot a c) α) := by
-intro h2'
-apply hndvd_diff
-have hsub : (p : ℤ) ∣ phi c α - phi (conjRoot a c) α := dvd_sub
-h1 h2'
-rw [conjRoot, phi_sub_conj] at hsub
-exact hsub
-exact dvd_of_isCoprime_mul_right (isCoprime_of_prime_not_dvd hp
-h2).pow_left hprod
-· right
-exact dvd_of_isCoprime_mul_left (isCoprime_of_prime_not_dvd hp
-h1).pow_left hprod
+    {α : QuadElt} {c : ℤ}
+    (hnorm : (p : ℤ) ^ n ∣ QuadElt.norm (rOf a) (sOf a) α)
+    (hpoly : (p : ℤ) ^ n ∣ polyA a c)
+    (hndvd_diff : ¬ ((p : ℤ) ∣ polyDerivA a c * α.y)) :
+    (p : ℤ) ^ n ∣ phi c α ∨ (p : ℤ) ^ n ∣ phi (conjRoot a c) α := by
+  have hprod : (p : ℤ) ^ n ∣ phi c α * phi (conjRoot a c) α := by
+    have hEq := norm_eq_phi_mul (rOf a) (sOf a) c α
+    obtain ⟨k1, hk1⟩ := hnorm
+    obtain ⟨k2, hk2⟩ := hpoly
+    refine ⟨k1 - k2 * α.y ^ 2, ?_⟩
+    dsimp [polyA, conjRoot] at hk2 ⊢
+    linear_combination -hEq + hk1 - α.y ^ 2 * hk2
+  by_cases h1 : (p : ℤ) ∣ phi c α
+  · left
+    have h2 : ¬ ((p : ℤ) ∣ phi (conjRoot a c) α) := by
+      intro h2'
+      apply hndvd_diff
+      have hsub : (p : ℤ) ∣ phi c α - phi (conjRoot a c) α := dvd_sub h1 h2'
+      rw [conjRoot, phi_sub_conj] at hsub
+      exact hsub
+    exact dvd_of_isCoprime_mul_right (isCoprime_of_prime_not_dvd hp h2).pow_left hprod
+  · right
+    exact dvd_of_isCoprime_mul_left (isCoprime_of_prime_not_dvd hp h1).pow_left hprod
 
 /-- H1 prime dichotomy: for any prime `p` with `p^e ∣ a` (`e ≥ 1`),
-`p^(e*(2k+1))` divides either `φ_c(γ_u)` or `φ_{c̄}(γ_u)`. -/
+    `p^(e*(2k+1))` divides either `φ_c(γ_u)` or `φ_{c̄}(γ_u)`. -/
 theorem gamma_split_at_prime {a b k p e : ℕ} (hp : Nat.Prime p)
-(he : 1 ≤ e) (hpe : p ^ e ∣ a)
-(hsol : ((a : ℤ) - 1) * (2 * b + 1) ^ 2 + (3 * a + 1)
-= 4 * (a : ℤ) ^ (2 * k + 1))
-{c : ℤ} (hpoly : (p : ℤ) ^ (e * (2 * k + 1)) ∣ polyA a c)
-(hcongr : (p : ℤ) ∣ c - root0 a) :
-(p : ℤ) ^ (e * (2 * k + 1)) ∣ phi c (gammaElt a b) ∨
-(p : ℤ) ^ (e * (2 * k + 1)) ∣ phi (conjRoot a c) (gammaElt a b) :=
-by
-have hpa : p ∣ a := dvd_trans (dvd_pow_self p (by omega)) hpe
-have hcop : IsCoprime (p : ℤ) (polyDerivA a c) :=
-isCoprime_of_dvd_sub (isCoprime_dvd_polyDerivA_root0 hpa)
-(polyDerivA_sub_dvd a hcongr)
-have hndvd : ¬ ((p : ℤ) ∣ polyDerivA a c * (gammaElt a b).y) := by
-rw [gammaElt_y, mul_one]
-exact not_dvd_of_isCoprime_prime hp hcop
-have hnorm : (p : ℤ) ^ (e * (2 * k + 1))
-∣ QuadElt.norm (rOf a) (sOf a) (gammaElt a b) := by
-rw [norm_gammaElt hsol]
-have hpeZ : (p : ℤ) ^ e ∣ (a : ℤ) := by exact_mod_cast hpe
-have hpow : (p : ℤ) ^ (e * (2 * k + 1)) ∣ (a : ℤ) ^ (2 * k + 1) :=
-by
-rw [pow_mul]
-exact pow_dvd_pow_of_dvd hpeZ (2 * k + 1)
-exact dvd_mul_of_dvd_right hpow _
-exact prime_pow_split_of_norm hp hnorm hpoly hndvd
+    (he : 1 ≤ e) (hpe : p ^ e ∣ a)
+    (hsol : ((a : ℤ) - 1) * (2 * b + 1) ^ 2 + (3 * a + 1)
+        = 4 * (a : ℤ) ^ (2 * k + 1))
+    {c : ℤ} (hpoly : (p : ℤ) ^ (e * (2 * k + 1)) ∣ polyA a c)
+    (hcongr : (p : ℤ) ∣ c - root0 a) :
+    (p : ℤ) ^ (e * (2 * k + 1)) ∣ phi c (gammaElt a b) ∨
+    (p : ℤ) ^ (e * (2 * k + 1)) ∣ phi (conjRoot a c) (gammaElt a b) := by
+  have hpa : p ∣ a := dvd_trans (dvd_pow_self p (by omega)) hpe
+  have hcop : IsCoprime (p : ℤ) (polyDerivA a c) :=
+    isCoprime_of_dvd_sub (isCoprime_dvd_polyDerivA_root0 hpa)
+      (polyDerivA_sub_dvd a hcongr)
+  have hndvd : ¬ ((p : ℤ) ∣ polyDerivA a c * (gammaElt a b).y) := by
+    rw [gammaElt_y, mul_one]
+    exact not_dvd_of_isCoprime_prime hp hcop
+  have hnorm : (p : ℤ) ^ (e * (2 * k + 1))
+      ∣ QuadElt.norm (rOf a) (sOf a) (gammaElt a b) := by
+    rw [norm_gammaElt hsol]
+    have hpeZ : (p : ℤ) ^ e ∣ (a : ℤ) := by exact_mod_cast hpe
+    have hpow : (p : ℤ) ^ (e * (2 * k + 1)) ∣ (a : ℤ) ^ (2 * k + 1) := by
+      rw [pow_mul]
+      exact pow_dvd_pow_of_dvd hpeZ (2 * k + 1)
+    exact dvd_mul_of_dvd_right hpow _
+  exact prime_pow_split_of_norm hp hnorm hpoly hndvd
 
 /-- Mutual exclusivity of the two branches at any prime `p ∣ a`. -/
-
-theorem gamma_split_exclusive {a b p : ℕ} (hp : Nat.Prime p) (hpa : p ∣
-a)
-{c : ℤ} (hcongr : (p : ℤ) ∣ c - root0 a) :
-¬ ((p : ℤ) ∣ phi c (gammaElt a b) ∧ (p : ℤ) ∣ phi (conjRoot a c)
-(gammaElt a b)) := by
-rintro ⟨h1, h2⟩
-have hcop : IsCoprime (p : ℤ) (polyDerivA a c) :=
-isCoprime_of_dvd_sub (isCoprime_dvd_polyDerivA_root0 hpa)
-(polyDerivA_sub_dvd a hcongr)
-have hsub : (p : ℤ) ∣ phi c (gammaElt a b) - phi (conjRoot a c)
-(gammaElt a b) :=
-dvd_sub h1 h2
-rw [conjRoot, phi_sub_conj, gammaElt_y, mul_one] at hsub
-exact not_dvd_of_isCoprime_prime hp hcop hsub
+theorem gamma_split_exclusive {a b p : ℕ} (hp : Nat.Prime p) (hpa : p ∣ a)
+    {c : ℤ} (hcongr : (p : ℤ) ∣ c - root0 a) :
+    ¬ ((p : ℤ) ∣ phi c (gammaElt a b) ∧ (p : ℤ) ∣ phi (conjRoot a c) (gammaElt a b)) := by
+  rintro ⟨h1, h2⟩
+  have hcop : IsCoprime (p : ℤ) (polyDerivA a c) :=
+    isCoprime_of_dvd_sub (isCoprime_dvd_polyDerivA_root0 hpa)
+      (polyDerivA_sub_dvd a hcongr)
+  have hsub : (p : ℤ) ∣ phi c (gammaElt a b) - phi (conjRoot a c) (gammaElt a b) :=
+    dvd_sub h1 h2
+  rw [conjRoot, phi_sub_conj, gammaElt_y, mul_one] at hsub
+  exact not_dvd_of_isCoprime_prime hp hcop hsub
 
 /-! ## 6. Modular ideals `modIdeal`, principality witness, and CRT
 lift -/
 
 /-- Congruence ideal `{ α ∈ O_a : N ∣ φ_C(α) }` as an `IdealCert`. -/
-def modIdeal (a N : ℕ) (hN : 0 < N) (C : ℤ) (hC : (N : ℤ) ∣ polyA a C)
-:
-IdealCert (rOf a) (sOf a) where
-N := N
-hN := hN
-mem := fun α => (N : ℤ) ∣ phi C α
-primitive := by
-intro m hm
-dsimp [phi] at hm
-simpa only [mul_zero, add_zero] using hm
-norm_dvd := by
-intro α hα
-have hEq := norm_eq_phi_mul (rOf a) (sOf a) C α
-obtain ⟨k1, hk1⟩ := hα
-obtain ⟨k2, hk2⟩ := hC
-refine ⟨k1 * phi (rOf a - C) α + k2 * α.y ^ 2, ?_⟩
-dsimp [polyA] at hk2
-linear_combination hEq + phi (rOf a - C) α * hk1 + α.y ^ 2 * hk2
+def modIdeal (a N : ℕ) (hN : 0 < N) (C : ℤ) (hC : (N : ℤ) ∣ polyA a C) :
+    IdealCert (rOf a) (sOf a) where
+  N := N
+  hN := hN
+  mem := fun α => (N : ℤ) ∣ phi C α
+  primitive := by
+    intro m hm
+    dsimp [phi] at hm
+    simpa only [mul_zero, add_zero] using hm
+  norm_dvd := by
+    intro α hα
+    have hEq := norm_eq_phi_mul (rOf a) (sOf a) C α
+    obtain ⟨k1, hk1⟩ := hα
+    obtain ⟨k2, hk2⟩ := hC
+    refine ⟨k1 * phi (rOf a - C) α + k2 * α.y ^ 2, ?_⟩
+    dsimp [polyA] at hk2
+    linear_combination hEq + phi (rOf a - C) α * hk1 + α.y ^ 2 * hk2
 
 /-- Any element `η ∈ modIdeal a N hN C hC` of exact norm `N` generates
 the ideal. -/
 theorem isPrincipal_of_mem_and_norm {a N : ℕ} (hN : 0 < N) {C : ℤ}
-(hC : (N : ℤ) ∣ polyA a C)
-(hcop : IsCoprime (N : ℤ) (polyDerivA a C))
-{η : QuadElt} (hmem : (N : ℤ) ∣ phi C η)
-(hnorm : QuadElt.norm (rOf a) (sOf a) η = (N : ℤ)) :
-(modIdeal a N hN C hC).IsPrincipal := by
-refine ⟨η, hnorm, fun β => ?_⟩
-dsimp only [modIdeal]
-
-constructor
-· intro hβ
-have h1 : (N : ℤ) ∣ phi C (QuadElt.mul (rOf a) (sOf a) β
-(QuadElt.conj (rOf a) η)) :=
-dvd_phi_mul_left hC hβ (QuadElt.conj (rOf a) η)
-have h2 : (N : ℤ) ∣ phi (conjRoot a C)
-(QuadElt.mul (rOf a) (sOf a) β (QuadElt.conj (rOf a) η)) := by
-have hCbar : (N : ℤ) ∣ polyA a (conjRoot a C) := by
-rw [polyA_conjRoot]; exact hC
-have hmem_bar : (N : ℤ) ∣ phi (conjRoot a C) (QuadElt.conj (rOf
-a) η) := by
-rw [phi_conj, show rOf a - conjRoot a C = C by dsimp
-[conjRoot]; ring]
-exact hmem
-exact dvd_phi_mul_right hCbar β hmem_bar
-obtain ⟨γ, hγ⟩ := dvd_of_phi_both h1 h2 hcop
-have hmul := congrArg (fun x => QuadElt.mul (rOf a) (sOf a) x η)
-hγ
-dsimp only at hmul
-rw [QuadElt.mul_assoc, mul_comm_qe (rOf a) (sOf a) (QuadElt.conj
-(rOf a) η) η,
-QuadElt.mul_conj, hnorm, mul_comm_qe (rOf a) (sOf a) β ⟨(N :
-ℤ), 0⟩,
-← smul_eq_mul, mul_smul_left, mul_comm_qe (rOf a) (sOf a) γ η]
-at hmul
-have hN0 : (N : ℤ) ≠ 0 := by exact_mod_cast (by omega : N ≠ 0)
-exact ⟨γ, smul_cancel hN0 hmul⟩
-· rintro ⟨γ, rfl⟩
-exact dvd_phi_mul_left hC hmem γ
+    (hC : (N : ℤ) ∣ polyA a C)
+    (hcop : IsCoprime (N : ℤ) (polyDerivA a C))
+    {η : QuadElt} (hmem : (N : ℤ) ∣ phi C η)
+    (hnorm : QuadElt.norm (rOf a) (sOf a) η = (N : ℤ)) :
+    (modIdeal a N hN C hC).IsPrincipal := by
+  refine ⟨η, hnorm, fun β => ?_⟩
+  dsimp only [modIdeal]
+  constructor
+  · intro hβ
+    have h1 : (N : ℤ) ∣ phi C (QuadElt.mul (rOf a) (sOf a) β (QuadElt.conj (rOf a) η)) :=
+      dvd_phi_mul_left hC hβ (QuadElt.conj (rOf a) η)
+    have h2 : (N : ℤ) ∣ phi (conjRoot a C)
+        (QuadElt.mul (rOf a) (sOf a) β (QuadElt.conj (rOf a) η)) := by
+      have hCbar : (N : ℤ) ∣ polyA a (conjRoot a C) := by
+        rw [polyA_conjRoot]; exact hC
+      have hmem_bar : (N : ℤ) ∣ phi (conjRoot a C) (QuadElt.conj (rOf a) η) := by
+        rw [phi_conj, show rOf a - conjRoot a C = C by dsimp [conjRoot]; ring]
+        exact hmem
+      exact dvd_phi_mul_right hCbar β hmem_bar
+    obtain ⟨γ, hγ⟩ := dvd_of_phi_both h1 h2 hcop
+    have hmul := congrArg (fun x => QuadElt.mul (rOf a) (sOf a) x η) hγ
+    rw [QuadElt.mul_assoc, mul_comm_qe (rOf a) (sOf a) (QuadElt.conj (rOf a) η) η,
+        QuadElt.mul_conj, hnorm, mul_comm_qe (rOf a) (sOf a) β ⟨(N : ℤ), 0⟩,
+        ← smul_eq_mul, mul_smul_left, mul_comm_qe (rOf a) (sOf a) γ η] at hmul
+    have hN0 : (N : ℤ) ≠ 0 := by exact_mod_cast (by omega : N ≠ 0)
+    exact ⟨γ, smul_cancel hN0 hmul⟩
+  · rintro ⟨γ, rfl⟩
+    exact dvd_phi_mul_left hC hmem γ
 
 /-- Principality of `modIdeal` depends only on `C (mod N)`. -/
 theorem isPrincipal_modIdeal_iff_of_congr {a N : ℕ} (hN : 0 < N)
-{C1 C2 : ℤ} (hC1 : (N : ℤ) ∣ polyA a C1) (hC2 : (N : ℤ) ∣ polyA a
-C2)
-(hcongr : (N : ℤ) ∣ C1 - C2) :
-(modIdeal a N hN C1 hC1).IsPrincipal ↔ (modIdeal a N hN C2
-hC2).IsPrincipal := by
-constructor
-· rintro ⟨α, hαN, hαmem⟩
-refine ⟨α, hαN, fun β => ?_⟩
-dsimp only [modIdeal] at hαmem ⊢
-exact (dvd_phi_iff_of_congr hcongr β).symm.trans (hαmem β)
-· rintro ⟨α, hαN, hαmem⟩
-refine ⟨α, hαN, fun β => ?_⟩
-dsimp only [modIdeal] at hαmem ⊢
-exact (dvd_phi_iff_of_congr hcongr β).trans (hαmem β)
+    {C1 C2 : ℤ} (hC1 : (N : ℤ) ∣ polyA a C1) (hC2 : (N : ℤ) ∣ polyA a C2)
+    (hcongr : (N : ℤ) ∣ C1 - C2) :
+    (modIdeal a N hN C1 hC1).IsPrincipal ↔ (modIdeal a N hN C2 hC2).IsPrincipal := by
+  constructor
+  · rintro ⟨α, hαN, hαmem⟩
+    refine ⟨α, hαN, fun β => ?_⟩
+    dsimp only [modIdeal] at hαmem ⊢
+    exact (dvd_phi_iff_of_congr hcongr β).symm.trans (hαmem β)
+  · rintro ⟨α, hαN, hαmem⟩
+    refine ⟨α, hαN, fun β => ?_⟩
+    dsimp only [modIdeal] at hαmem ⊢
+    exact (dvd_phi_iff_of_congr hcongr β).trans (hαmem β)
 
 /-- CRT combiner for coprime moduli `N1, N2`. -/
-
 theorem crt_lift {a : ℕ} {N1 N2 C1 C2 : ℤ}
-(hcopN : IsCoprime N1 N2)
-(h1 : N1 ∣ polyA a C1) (h2 : N2 ∣ polyA a C2)
-(hcop1 : IsCoprime N1 (polyDerivA a C1))
-(hcop2 : IsCoprime N2 (polyDerivA a C2)) :
-∃ C : ℤ, N1 * N2 ∣ polyA a C ∧ N1 ∣ C - C1 ∧ N2 ∣ C - C2 ∧
-IsCoprime (N1 * N2) (polyDerivA a C) := by
-obtain ⟨u, v, huv⟩ := hcopN
-set C : ℤ := C1 * (v * N2) + C2 * (u * N1)
-have hsub1 : N1 ∣ C - C1 :=
-⟨(C2 - C1) * u, by dsimp only [C]; linear_combination C1 * huv⟩
-have hsub2 : N2 ∣ C - C2 :=
-⟨(C1 - C2) * v, by dsimp only [C]; linear_combination C2 * huv⟩
-have hpoly1 : N1 ∣ polyA a C := by
-obtain ⟨k1, hk1⟩ := polyA_sub_dvd a hsub1
-obtain ⟨k2, hk2⟩ := h1
-exact ⟨k1 + k2, by linear_combination hk1 + hk2⟩
-have hpoly2 : N2 ∣ polyA a C := by
-obtain ⟨k1, hk1⟩ := polyA_sub_dvd a hsub2
-obtain ⟨k2, hk2⟩ := h2
-exact ⟨k1 + k2, by linear_combination hk1 + hk2⟩
-have hcop1' : IsCoprime N1 (polyDerivA a C) :=
-isCoprime_of_dvd_sub hcop1 (polyDerivA_sub_dvd a hsub1)
-have hcop2' : IsCoprime N2 (polyDerivA a C) :=
-isCoprime_of_dvd_sub hcop2 (polyDerivA_sub_dvd a hsub2)
-exact ⟨C, mul_dvd_of_isCoprime hcopN hpoly1 hpoly2, hsub1, hsub2,
-hcop1'.mul_left hcop2'⟩
+    (hcopN : IsCoprime N1 N2)
+    (h1 : N1 ∣ polyA a C1) (h2 : N2 ∣ polyA a C2)
+    (hcop1 : IsCoprime N1 (polyDerivA a C1))
+    (hcop2 : IsCoprime N2 (polyDerivA a C2)) :
+    ∃ C : ℤ, N1 * N2 ∣ polyA a C ∧ N1 ∣ C - C1 ∧ N2 ∣ C - C2 ∧
+      IsCoprime (N1 * N2) (polyDerivA a C) := by
+  have ⟨u, v, huv⟩ := hcopN
+  set C : ℤ := C1 * (v * N2) + C2 * (u * N1)
+  have hsub1 : N1 ∣ C - C1 :=
+    ⟨(C2 - C1) * u, by dsimp only [C]; linear_combination C1 * huv⟩
+  have hsub2 : N2 ∣ C - C2 :=
+    ⟨(C1 - C2) * v, by dsimp only [C]; linear_combination C2 * huv⟩
+  have hpoly1 : N1 ∣ polyA a C := by
+    obtain ⟨k1, hk1⟩ := polyA_sub_dvd a hsub1
+    obtain ⟨k2, hk2⟩ := h1
+    exact ⟨k1 + k2, by linear_combination hk1 + hk2⟩
+  have hpoly2 : N2 ∣ polyA a C := by
+    obtain ⟨k1, hk1⟩ := polyA_sub_dvd a hsub2
+    obtain ⟨k2, hk2⟩ := h2
+    exact ⟨k1 + k2, by linear_combination hk1 + hk2⟩
+  have hcop1' : IsCoprime N1 (polyDerivA a C) :=
+    isCoprime_of_dvd_sub hcop1 (polyDerivA_sub_dvd a hsub1)
+  have hcop2' : IsCoprime N2 (polyDerivA a C) :=
+    isCoprime_of_dvd_sub hcop2 (polyDerivA_sub_dvd a hsub2)
+  exact ⟨C, mul_dvd_of_isCoprime hcopN hpoly1 hpoly2, hsub1, hsub2,
+    hcop1'.mul_left hcop2'⟩
 
 #print axioms hensel_lift
 #print axioms hensel_unique
@@ -706,7 +627,7 @@ theorem norm_alphaElt (a : ℕ) :
   exact (gamma_identities a 0).2.1
 
 theorem powElt_int (r s c : ℤ) : ∀ n : ℕ, powElt r s ⟨c, 0⟩ n = ⟨c ^ n, 0⟩
-  | 0 => rfl
+  | 0 => by simp [powElt]
   | n + 1 => by
     rw [powElt, powElt_int r s c n]
     apply QuadElt.ext <;> dsimp [QuadElt.mul] <;> ring
@@ -923,7 +844,7 @@ theorem aligned_eq_of_dvd_phi_core {a k : ℕ} (ha : 3 ≤ a) {γ : QuadElt} {C 
         = ((a : ℤ) ^ (2 * k)) ^ 2 * (((a : ℤ) - 1) * (a : ℤ)) := by
       have hp1 : ((a : ℤ) ^ (2 * k)) ^ 2 * (a : ℤ)
           = (a : ℤ) ^ (2 * k + 1) * ((a : ℤ) ^ 2) ^ k := by
-        rw [← pow_mul, ← pow_mul, pow_succ, ← pow_add]
+        rw [← pow_mul, ← pow_mul, ← pow_succ, ← pow_add]
         congr 1; omega
       linear_combination -h1 + ((a : ℤ) - 1) * hp1
     exact mul_left_cancel₀ (pow_ne_zero 2 ha2k0) hpow_eq
@@ -933,7 +854,7 @@ theorem aligned_eq_of_dvd_phi_core {a k : ℕ} (ha : 3 ≤ a) {γ : QuadElt} {C 
   -- Step 3: (a - 1) * a divides η * conj(γ₁).
   set Q := QuadElt.mul (rOf a) (sOf a) η (QuadElt.conj (rOf a) (gamma1 a))
   have hpoly1 : (a : ℤ) ∣ polyA a C :=
-    dvd_trans (pow_dvd_pow (a : ℤ) (by omega : 1 ≤ 2 * k + 1)) (by simpa only [pow_one] using hpoly)
+    dvd_trans (dvd_pow_self (a : ℤ) (by omega)) hpoly
   have hQ_a : ∃ w1, Q = QuadElt.smul (a : ℤ) w1 := by
     have h1 : (a : ℤ) ∣ phi C Q := dvd_phi_mul_left hpoly1 hη_phi _
     have h2 : (a : ℤ) ∣ phi (conjRoot a C) Q := by
@@ -1093,8 +1014,7 @@ theorem exists_rho_of_split {a k A B : ℕ} (ha : 3 ≤ a)
   have hCA_polyM : (A : ℤ) ^ (2 * k + 1) ∣ polyA a CA :=
     dvd_trans (pow_dvd_pow (A : ℤ) (by omega : 2 * k + 1 ≤ 2 * (2 * k + 1))) hCA_poly
   have hCA_poly1 : (A : ℤ) ∣ polyA a CA :=
-    dvd_trans (pow_dvd_pow (A : ℤ) (by omega : 1 ≤ 2 * k + 1))
-      (by simpa only [pow_one] using hCA_polyM)
+    dvd_trans (dvd_pow_self (A : ℤ) (by omega)) hCA_polyM
   have hβ_A_pos : (A : ℤ) ^ (2 * k + 1) ∣ phi CA β := by
     have h1 : (A : ℤ) ^ (2 * k + 1) ∣ phi CA (QuadElt.smul ((a : ℤ) - 1) β) := by
       rw [← hβ]; exact dvd_phi_mul_left hCA_polyM hA _
@@ -1108,8 +1028,7 @@ theorem exists_rho_of_split {a k A B : ℕ} (ha : 3 ≤ a)
     rw [phi_smul] at h1
     exact dvd_of_isCoprime_mul_left (isCoprime_sub_one_of_dvd hAa).symm h1
   obtain ⟨δ, hδ⟩ := dvd_of_phi_both
-    (dvd_trans (pow_dvd_pow (A : ℤ) (by omega : 1 ≤ 2 * k + 1))
-      (by simpa only [pow_one] using hβ_A_pos))
+    (dvd_trans (dvd_pow_self (A : ℤ) (by omega)) hβ_A_pos)
     hβ_A_neg (by simpa only [pow_one] using isCoprime_pow_polyDerivA hAa hCA_congr 1)
   have hδ_A : (A : ℤ) ^ (2 * k) ∣ phi CA δ := by
     rw [hδ, show (A : ℤ) ^ (2 * k + 1) = (A : ℤ) * (A : ℤ) ^ (2 * k) by
@@ -1333,7 +1252,7 @@ theorem ruleA_kill_core {a k A B s : ℕ} (ha : 3 ≤ a)
     hCs_poly hCs_congr hnp
   apply hndvd
   have hodd_gcd : Nat.Coprime (Nat.gcd (2 * k + 1) (2 * s)) 2 := by
-    rw [Nat.coprime_two_right]
+    rw [Nat.coprime_comm, Nat.prime_two.coprime_iff_not_dvd]
     intro h2
     have h2M : 2 ∣ 2 * k + 1 := dvd_trans h2 (Nat.gcd_dvd_left _ _)
     omega
@@ -2036,7 +1955,7 @@ theorem six_implies_aligned (b k : ℕ)
   have hψ0_norm : QuadElt.norm (rOf 6) (sOf 6) ⟨8, -3⟩ = (2 : ℤ) ^ (2 * (2 * 2)) := by
     rw [hr6, hs6]; exact spike_gen_norm
   have hψ0_mem : (2 : ℤ) ^ (2 * (2 * 2)) ∣ phi 88 ⟨8, -3⟩ :=
-    ⟨-1, by dsimp [phi]; norm_num⟩
+    ⟨-1, by norm_num [phi]⟩
   have hCs_poly : (2 : ℤ) ^ (2 * 2) ∣ polyA 6 8 := by
     rw [polyA, hr6, hs6]; exact ⟨5, by norm_num⟩
   have hCs_congr : (2 : ℤ) ∣ 8 - root0 6 := by rw [hroot6]; exact ⟨2, by norm_num⟩
@@ -2052,15 +1971,11 @@ theorem six_implies_aligned (b k : ℕ)
     rwa [h6]
   have hC_congr : (6 : ℤ) ∣ C - root0 6 := by
     have h2 : (2 : ℤ) ∣ C - root0 6 := by
-      have h1 : (2 : ℤ) ∣ C - c2 :=
-        dvd_trans (pow_dvd_pow (2 : ℤ) (by omega : 1 ≤ M))
-          (by simpa only [pow_one] using hC_c2)
+      have h1 : (2 : ℤ) ∣ C - c2 := dvd_trans (dvd_pow_self (2 : ℤ) (by omega)) hC_c2
       have := dvd_add h1 hc2_congr
       simpa only [sub_add_sub_cancel] using this
     have h3 : (3 : ℤ) ∣ C - root0 6 := by
-      have h1 : (3 : ℤ) ∣ C - c3 :=
-        dvd_trans (pow_dvd_pow (3 : ℤ) (by omega : 1 ≤ M))
-          (by simpa only [pow_one] using hC_c3)
+      have h1 : (3 : ℤ) ∣ C - c3 := dvd_trans (dvd_pow_self (3 : ℤ) (by omega)) hC_c3
       have := dvd_add h1 hc3_congr
       simpa only [sub_add_sub_cancel] using this
     have h6 : (6 : ℤ) = (2 : ℤ) * (3 : ℤ) := by norm_num
@@ -2075,7 +1990,7 @@ theorem six_implies_aligned (b k : ℕ)
         have h6 : (6 : ℤ) ^ M = (2 : ℤ) ^ M * (3 : ℤ) ^ M := by
           rw [← mul_pow]; norm_num
         rw [h6]; exact mul_dvd_of_isCoprime hcop23 h2C h3C
-      obtain ⟨ζ, hζN, hζeq⟩ := aligned_eq_of_dvd_phi_pos (by omega) hsol hC_poly hC_congr h6C
+      obtain ⟨ζ, hζN, hζeq⟩ := aligned_eq_of_dvd_phi_pos (a := 6) (by omega) hsol hC_poly hC_congr h6C
       exact ⟨ζ, hζN, Or.inl hζeq⟩
     · -- (2+, 3-): killed by Rule A
       exact False.elim (ruleA_kill_pos (a := 6) (A := 2) (B := 3) (s := 2)
@@ -2105,7 +2020,7 @@ theorem six_implies_aligned (b k : ℕ)
         have h6 : (6 : ℤ) ^ M = (2 : ℤ) ^ M * (3 : ℤ) ^ M := by
           rw [← mul_pow]; norm_num
         rw [h6]; exact mul_dvd_of_isCoprime hcop23 h2C h3C
-      obtain ⟨ζ, hζN, hζeq⟩ := aligned_eq_of_dvd_phi_neg (by omega) hsol hC_poly hC_congr h6C
+      obtain ⟨ζ, hζN, hζeq⟩ := aligned_eq_of_dvd_phi_neg (a := 6) (by omega) hsol hC_poly hC_congr h6C
       exact ⟨ζ, hζN, Or.inr hζeq⟩
 
 #print axioms aligned_eq_of_prime_power
