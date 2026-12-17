@@ -1060,12 +1060,13 @@ prime where any embedding is a non-residue kills that base.
 Zone 5 / R1.H2 remains open; this banks the algebraic engine,
 unchecked.
 
-## 18. Zone 5 Theorems T1-4 and T1-5: Dual-Number Sign Lock (UNVERIFIED, no Lean yet)
+## 18. Zone 5 Theorems T1-4 and T1-5: Dual-Number Sign Lock (Lean written, UNCHECKED)
 
-**Status: UNVERIFIED theory/computation (2026-12-17). No Lean
-file yet; a roughly 80-line addition to
-`h2_real_quad_theory1.lean` is proposed. Nothing here is claimed
-LEAN-GREEN, and Zone 5 / R1.H2 remains open.**
+**Status: theory/computation UNVERIFIED (2026-12-17); Lean
+algebraic core now written in `h2_dual_number_sign_lock.lean`
+(346 lines, §18.4) but UNCHECKED — pushed before any Lean check
+was run. Nothing here is claimed LEAN-GREEN, and Zone 5 / R1.H2
+remains open.**
 Credit: Gemini (Google) Neon High — theorem guidance.
 
 Claim: the last $4$ surviving bases in $[62,600]$ are dead for
@@ -1152,3 +1153,46 @@ $z\ge4$, $t\ge2$ would force $t\ge z^2=y$, with no
 principal-class caveat. A Richaud–Degert generalisation
 ($y-1=m^2+r$, $r\mid4m$, Nagell bound $O(y^{3/4})<y-1$) is
 proposed next. Zone 5 / R1.H2 remains open.
+
+### 18.4 Lean formalisation: `h2_dual_number_sign_lock.lean` (UNCHECKED)
+
+**Pushed before check; not LEAN-GREEN.** Self-contained
+(Mathlib only), namespace `GoormaghtighH2DualSignLock`, queued
+for Check 1 (queue item 21). Credit: Gemini (Google) Neon High
+— theorem guidance.
+
+Banked algebraic core:
+
+- `positivity_lock_sq`, `positivity_lock_embeddings`: from
+  $u_0^2-(y-1)v_0^2=3y+1$, $(y-1)v_0^2<u_0^2$, and for $u_0>0$
+  both real embeddings $u_0\pm v_0\sqrt{y-1}$ are positive.
+- `dnPow_first_dvd`, `dual_number_first_dvd`: dual-number
+  collapse $U_k\equiv u_0T^k\pmod{y-1}$.
+- `alpha_norm_congr`, `eps_norm_congr`:
+  $u_0^2\equiv4$, $T^2\equiv1\pmod{y-1}$.
+- `sign_lock_congr`: a solution first component $2y^t$ forces
+
+```math
+u_0T^k\equiv2\pmod{y-1}\qquad\text{for every }t.
+```
+
+- `sign_cases_zmod`, `sign_lock_zmod`: at an odd prime
+  $q\mid y-1$, $(u_0,T^k)\equiv(2,1)$ or $(-2,-1)\pmod q$ —
+  the simultaneous sign system.
+- `nagell_bound_lt`: $(3z^2+1)(z+1)<2(z^2-1)^2$ for $z\ge4$.
+- `eq_of_dvd_sub_of_bounds`, `t15_collapse`: given a
+  Nagell-minimal representative $0<u_0<z^2-1$ (hypothesis) with
+  $u_0\equiv2$ or $2z\pmod{z^2-1}$, exact collapse to
+  $u_0=2z$, $v_0=\pm1$; $u_0=2$ is impossible.
+- `t15_parity_congr`: even $k$ gives $u_0\equiv2$, odd $k$
+  gives $u_0\equiv2z\pmod{z^2-1}$ on square bases.
+- `t15_nonprincipal_kill`: conditional non-principal class
+  kill — any such representative hitting $2(z^2)^t$ is the
+  principal class only.
+
+Not formalised: existence of the Pell-class decomposition
+$\alpha_0\varepsilon_+^k$ and of the Nagell minimal
+representative; the $[62,600]$ survivor computation (truncated
+$y=542$, $y=596$ rows still flagged in §18.2); principal-class
+$t\ge z^2$ kills (in `h2_real_quad_theory1.lean`, unchecked).
+Zone 5 / R1.H2 remains open.
