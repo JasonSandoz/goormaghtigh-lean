@@ -710,3 +710,49 @@ h_{K8}=h_{K10}=1 remain; Zone 4 conditional on abc
 Theorem A, tow6(4*10^15); Zone 5 open — Blocker A1
 uniform Sel^(2)<=g-2 / Cl(K_{2t})[2], Route B walls above,
 finite box unsearchable.
+
+## 15. T1-4/T1-5 Dual-Number Sign Lock, [62,600] survivors (2026-12-17)
+
+**Status: UNVERIFIED (Jay/Gemini). No Lean file yet; proposed
+~80-line addition to `h2_real_quad_theory1.lean`. Zone 5 open.**
+Credit: Gemini (Google) Neon High — theorem guidance.
+
+Claim: all 4 remaining bases in [62,600] dead for all t>=1;
+all 30/30 survivors, i.e. all 270 even bases 62<=y<=600, dead.
+
+### T1-4 Dual-Number Sign Lock
+2y^t+X sqrt(y-1)=alpha0 eps_+^k, alpha0=u0+v0 sqrt(y-1),
+N(alpha0)=3y+1, eps_+=T+W sqrt(y-1), N(eps_+)=+1, T>0.
+- Positivity: u0^2-(y-1)v0^2=3y+1>0, so both embeddings
+  u0+-v0 sqrt(y-1) share sgn(u0); eps_+,conj(eps_+)>0 gives
+  sgn(U_k)=sgn(u0) all k; U_k=2y^t>0 forces u0>0.
+- Dual numbers: Z[sqrt(y-1)]/(y-1) cong (Z/(y-1))[delta]/(delta^2).
+- Odd q|(y-1): tau_q(eps_+) in {+1,-1} (T^2=1 mod q),
+  u0=2 sigma_q mod q (u0^2=3y+1=4 mod q); simultaneous sign
+  system (display formula truncated in source) for all t>=1.
+Claimed effect on 24 Theory-1 solvable bases in [62,600]:
+9/24 killed outright (66,92,246,276,336,416,426,456,540),
+k parity locked on 11/24 more.
+
+Survivors (claimed, with auxiliary-prime circle sieve
+U_k mod q in 2<y> in F_q^x):
+- y=92 (D=7*13): sign lock alone, tau7=-1, tau13=+1, neither
+  parity gives +2 mod 91 on either class.
+- y=576 (D=5^2*23): sign lock forces k odd both classes;
+  Theory 1 mod 576 and Theory 2 CM force k even; empty.
+- y=542 (D=541): aux q=7, ord7(eps_+)=1, lcm=272 —
+  **table row truncated in source message; completion unknown.**
+- y=596 (D=5*7*17): aux q=61, ord61(eps_+)=6, lcm=444 —
+  **table row truncated in source message; completion unknown.**
+
+### T1-5 Non-principal kill, even square bases y=z^2, z>=4
+eps_+=z+sqrt(z^2-1); U_k=u0 z^k mod z^2-1; 2y^t=2 mod z^2-1:
+k even => u0=2 mod z^2-1; k odd => u0=2z mod z^2-1.
+Nagell fundamental domain: minimal positive representative
+u0^2 <= (3z^2+1)(z+1)/2 < (z^2-1)^2 for z>=4 (122.5<225 at
+z=4), so 0<u0<z^2-1 and congruence is exact equality.
+u0=2 => v0^2=-3 impossible; u0=2z => v0=+-1, principal only.
+Combined with principal pos/neg kills (unchecked Lean):
+x^2+x+1=R_{2t}(z^2), even z>=4, t>=2 => t>=z^2=y.
+Proposed next: Richaud-Degert y-1=m^2+r, r|4m, Nagell
+O(y^{3/4})<y-1 generalisation. R1.H2 not closed.
