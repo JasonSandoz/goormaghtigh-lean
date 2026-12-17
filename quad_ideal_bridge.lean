@@ -266,7 +266,7 @@ theorem gamma_identities (a b : ℕ) :
     have hs := sOf_even he' hm
     have hg := gammaElt_even he' hm b
     have hg1 : gamma1 a = ⟨(m : ℤ) - 1, 1⟩ := by
-      unfold gamma1; rw [gammaElt_even he' hm 0]; ext; dsimp; ring
+      unfold gamma1; rw [gammaElt_even he' hm 0]; exact QuadElt.ext (by dsimp; ring) rfl
     have haB := alphaBar_even he' hm
     have hbm := betaMinus_even he' hm b
     have hbp : betaPlus a b = ⟨(m : ℤ) * (b + 2) - b, (b : ℤ)⟩ := by
@@ -285,7 +285,7 @@ theorem gamma_identities (a b : ℕ) :
     have hs := sOf_odd he hm
     have hg := gammaElt_odd he hm b
     have hg1 : gamma1 a = ⟨(m : ℤ), 1⟩ := by
-      unfold gamma1; rw [gammaElt_odd he hm 0]; ext; dsimp; ring
+      unfold gamma1; rw [gammaElt_odd he hm 0]; exact QuadElt.ext (by dsimp; ring) rfl
     have haB := alphaBar_odd he hm
     have hbm := betaMinus_odd he hm b
     have hbp : betaPlus a b = ⟨(m : ℤ) * b + 2 * m + 1, (b : ℤ)⟩ := by
@@ -364,8 +364,8 @@ theorem units {a : ℕ} (ha : 3 ≤ a) (ζ : QuadElt)
     linarith
   have hfac : (ζ.x - 1) * (ζ.x + 1) = 0 := by linear_combination hzx2
   rcases mul_eq_zero.mp hfac with h1 | h2
-  · left; ext <;> omega
-  · right; ext <;> omega
+  · left; exact QuadElt.ext (by dsimp; omega) hzy
+  · right; exact QuadElt.ext (by dsimp; omega) hzy
 
 /-! ## Primitive ideals & (5) fixed certificate non-principality -/
 
@@ -462,12 +462,12 @@ theorem yCoeff_one (a : ℕ) : yCoeff a 1 = 1 := by
   · obtain ⟨m, hm⟩ := he
     have he' : Even a := ⟨m, hm⟩
     have hg1 : gamma1 a = ⟨(m : ℤ) - 1, 1⟩ := by
-      unfold gamma1; rw [gammaElt_even he' hm 0]; ext; dsimp; ring
+      unfold gamma1; rw [gammaElt_even he' hm 0]; exact QuadElt.ext (by dsimp; ring) rfl
     rw [rOf, if_pos he', hg1, alphaBar_even he' hm]
     dsimp [QuadElt.mul]; ring
   · obtain ⟨m, hm⟩ := Nat.not_even_iff_odd.mp he
     have hg1 : gamma1 a = ⟨(m : ℤ), 1⟩ := by
-      unfold gamma1; rw [gammaElt_odd he hm 0]; ext; dsimp; ring
+      unfold gamma1; rw [gammaElt_odd he hm 0]; exact QuadElt.ext (by dsimp; ring) rfl
     rw [rOf, if_neg he, hg1, alphaBar_odd he hm]
     dsimp [QuadElt.mul]; ring
 
