@@ -1,0 +1,67 @@
+
+======================================================================
+demo_ad_ml
+======================================================================
+== Exact derivative vs finite differences ==
+f(1.3)        = 4.429500015424517
+AD  f'(1.3)   = 7.999501473864060   error 8.882e-16
+FD  h=1e-04    = 7.999501442936818   error 3.093e-08
+FD  h=1e-06    = 7.999501473232584   error 6.315e-10
+FD  h=1e-08    = 7.999501416833255   error 5.703e-08
+
+== Exact gradient of a neural-net loss (backprop check) ==
+AD gradient       = [0.258445556138, -0.51139888997, 0.254922223054]
+analytic gradient = [0.258445556138, -0.51139888997, 0.254922223054]
+
+== Hyper-dual: exact second derivative + Hessian ==
+g(0.5)=0.206090158838  g'=1.442631111863  g''=7.625335876988  (all exact)
+Hessian           = [[3.6848446883, 1.9498588076], [1.9498588076, 0.0]]
+
+All AD/ML checks passed.
+
+======================================================================
+demo_pruning
+======================================================================
+== Sign-lock pruning (synthetic classes, labelled as such) ==
+class A (killed)       -> killed allowed parities []
+class B (odd only)     -> locked allowed parities [1]
+class C (even only)    -> locked allowed parities [0]
+class D (open)         -> open   allowed parities [0, 1]
+
+== Search-space reduction ==
+brute force pairs: 4000, after pruning: 2000 (50.0% of exact checks avoided)
+
+== Pruning certificate: producer / checker split ==
+genuine certificate: True ok
+tampered certificate: False class A (killed): certificate does not recompute
+
+All pruning checks passed.
+
+======================================================================
+demo_robotics
+======================================================================
+dual-quaternion transform: (3.103486489577, -2.976185990154, 1.666295163577)
+Rodrigues matrix transform: (3.103486489577, -2.976185990154, 1.666295163577)
+
+== Composition: two screws = one product ==
+composed  : (1.699518936276, -2.949803390577, 2.666295163577)
+sequential: (1.699518936276, -2.949803390577, 2.666295163577)
+
+All robotics checks passed.
+
+All demos passed.
+
+test_eps_squared_zero (test_demos.TestDualAD.test_eps_squared_zero) ... ok
+test_exact_derivative (test_demos.TestDualAD.test_exact_derivative) ... ok
+test_gradient_quadratic (test_demos.TestDualAD.test_gradient_quadratic) ... ok
+test_hessian_symmetric (test_demos.TestDualAD.test_hessian_symmetric) ... ok
+test_hyperdual_second_derivative (test_demos.TestDualAD.test_hyperdual_second_derivative) ... ok
+test_identity (test_demos.TestDualQuaternion.test_identity) ... ok
+test_matches_rodrigues (test_demos.TestDualQuaternion.test_matches_rodrigues) ... ok
+test_certificate_roundtrip_and_tamper (test_demos.TestPruning.test_certificate_roundtrip_and_tamper) ... ok
+test_killed_locked_open (test_demos.TestPruning.test_killed_locked_open) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.001s
+
+OK
