@@ -849,3 +849,20 @@ check passes with standard axioms only.**
   $\gcd(11,32)=1$, bad-prime data at $23$ and $282809$) plus explicitly
   labelled Selmer/Chabauty hypotheses — including $h_{K_8}=1$ **pending
   `bnfcertify`** — and the conditional $n=8$ consequence.  Not yet checked.
+
+### C_t algebraic core (`h2_ct_algebra.lean`) — added before check, not yet green
+
+- `h2_ct_algebra.lean` (45 lines): algebraic identities behind the
+  uniform $p = 2$ valuation trap for the family
+  $C_t : x^2 + x = y^{2t-1} + \dots + y$ (genus $t-1$), with
+  $K_{2t} = \mathbb{Q}[z]/(g_{2t}(z))$,
+  $g_{2t}(z) = z^{2t-1} + 4(z^{2t-2} + \dots + 1)$.
+  Theorems stated: `quad_plus_three_eq`
+  ($4(x^2+x+1) = (2x+1)^2+3$), `neg_three_sub_mul_geom`
+  ($(-3-z)\sum_{i<m} z^i = 1-(z+4)\sum_{i<m} z^i$, showing $-3-z$
+  inverts $\sum_{i<2t-1} z^i$ modulo $g_{2t}$), and
+  `g_even_poly_rewrite`
+  ($g_{2t}(z) = (z+4)\sum_{i<2t-1} z^i - 3$).
+  Queued last (item 7) in `h2_check_queue.md`, behind the current
+  H2 checks.  **Lean check pending at this commit; nothing is
+  claimed proved until it passes with standard axioms only.**
