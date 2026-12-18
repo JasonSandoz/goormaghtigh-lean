@@ -250,3 +250,18 @@ Next claimed: bank T1-4/T1-5 Lean (~80 lines, not yet written);
 Richaud-Degert y-1=m^2+r, r|4m generalisation proposed.
 Status: UNVERIFIED computation/theory, Zone 5 / R1.H2 still open.
 Credit: Gemini (Google) Neon High — theorem guidance.
+
+## Frontier [62, 2000] + Angle 1 & Angle 3 Audit (2026-12-17)
+- Written (UNCHECKED): `h2_zone5_cuts_and_nagell.lean`,
+  `gen_h2_frontier_2000.py`, `h2_frontier_62_to_2000_rq.lean` (863/970
+  even bases in [62, 2000]; remainder: 2 square, 37 pronic, 68 huge-T).
+- Angle 1 (even t=2r, y≡0 mod 6): 2-power cyclotomic cuts y^(2^a)+1 |
+  x^2+x+1 cut t≡2 mod 4 (36/87 survive) and t≡4 mod 8 (31/87 survive);
+  3|t gives no cut. Zsigmondy (only q≡1 mod 12r) and Cohn quartic
+  2-descent (12/25 bases have T≡1 mod 4 => T_{2^j}≡1 mod 4) do not
+  close even t uniformly.
+- Angle 3 (multi-prime p-adic linear forms over p|y): Bugeaud-Laurent
+  p^{f_p}/(log p)^4 makes summing over p|y strictly worse than p=2
+  alone; generic h(alpha_0) ~ R_y/2 gives A_1 A_2 ~ R_y^2 ~ y(log y)^2
+  which fails to beat t_imag <= 0.14 y log y.
+- Zone 5 (y > 2000, t >= 6, ell = 0, T >= y - 1) remains open.

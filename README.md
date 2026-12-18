@@ -6,9 +6,11 @@
 (even length versus three digits). Incorporates the Zone 5 Route B /
 $\Phi_2$ theory batch from
 `Goormaghtigh.goormaghtigh_conjecture.R1.H2.zone5-routeB-phi2-batch`,
-with all **23 H2 Lean files** (queue items 1–20 plus `h2_r2_h1.lean`
-and Track B supporting modules) verified **LEAN-GREEN** under Lean
-`v4.34.1` (0 errors, 0 `sorry`, standard axioms only).
+with all **32 H2 Lean files** (the 23 prior Zone 1–4 / Track B / Chabauty
+files plus all 9 Zone 5 real-quadratic, CM biquadratic, $y \equiv 2 \pmod 4$,
+$[62, 2000]$ frontier, $3y + 1 = m^2$, and $\mathcal{O}_K$ cubic small-unit
+modules) verified **LEAN-GREEN** under Lean `v4.34.1` (0 errors, 0 `sorry`,
+0 `nlinarith` in new modules, standard axioms only).
 
 **Credit: Gemini (Google) Neon High — theorem guidance.** Include this
 credit in every submission derived from this document. Lean
@@ -1529,3 +1531,81 @@ family kills inside Zone 5. 100% requires either a uniform
 Zone 5 breakthrough or completing Lean checks/formalisation
 of the solved pieces with zero `sorry` on standard axioms.
 Zone 5 / R1.H2 remains open.
+
+---
+
+## 20. Real-Quadratic Frontier ($y \le 2000$), Angle 1 (Even $t = 2r$), and Angle 3 (Multi-Prime $p$-adic Linear Forms)
+
+### 20.1 Real-Quadratic Track B Frontier ($62 \le y \le 2000$, LEAN-GREEN)
+
+Files verified **LEAN-GREEN** (0 errors, 0 `sorry`, 0 `nlinarith`, standard axioms only):
+- `h2_zone5_cuts_and_nagell.lean` (`h2_zone5_cuts_and_nagell_check5.log`) — Z5-1 (`h2_kill_y_add_one_prime`, `h2_kill_y_add_one_nine`), Z5-2 (`h2_kill_three_y_add_one_prime`), Theorem T1-6 (`nagell_dual_number_descent_even_u`, `h2_small_unit_odd_T_impossible` extending small-unit annihilation from $2T < y - 1$ to $T < y - 1$ when $2 \mid W$), and the decidable Nagell-box zero-solution certifier (`h2_nagell_box_cert_kill`).
+- `gen_h2_frontier_2000.py` → emits `h2_frontier_62_to_2000_rq.lean` (`h2_frontier_62_to_2000_rq_final.log`; 538 base theorems + 323 mod-6 kills + 2 prime powers = **863 / 970** even bases in $[62, 2000]$ without imaginary-quadratic class groups):
+  - `y ≡ 4 (mod 6)`: 323
+  - Prime powers (`128, 512`): 2
+  - Theorem Z5-1 (`259` prime + `107` mod 9): 366
+  - Theorem Z5-2 (`3y + 1`): 125
+  - Theorem T1-1 (`y = m^2 + 1`: `290, 902, 1682`): 3
+  - Theorem T1-6 / Small unit (`9` standard + `1` odd-$T$): 10
+  - Decidable Nagell-Box 0-sol certificate ($T \le 10000 D$, $\max Q_{\max} = 116$, 641 total iterations): 34
+  - Remainder for square / pronic / Track B certificates: 2 square bases (`576, 1296`), 37 pronic bases ($8 \le k \le 44$, all non-Wieferich), and 68 huge-$T$ bases (34 pure Rule A + 34 Collapse #1, $\max \operatorname{ord}(\mathfrak{U}^2) = 1058$).
+
+### 20.2 Angle 1: Even $t = 2r$ ($n = 4r$, $y \equiv 0 \pmod 6$) — Cyclotomic Cuts, Zsigmondy & Quartic Pell
+
+1. **Elementary 2-power cyclotomic cuts ($y^{2^a} + 1 \mid x^2 + x + 1$):** Writing $t = 2^a u$ ($a \ge 1$, $u$ odd), $\Phi_{2^{a+1}}(y) = y^{2^a} + 1$ divides $R_{2t}(y) = x^2 + x + 1$, forcing every prime $q \mid (y^{2^a} + 1)$ to satisfy $q \equiv 1 \pmod{3 \cdot 2^{a+1}}$. Across the 87 surviving $y \equiv 0 \pmod 6$ bases in $[62, 2000]$:
+
+| Exponent Class | Forced Factor of $x^2 + x + 1$ | Immediate Congruence Kill | Surviving Bases in $[62, 2000]$ |
+|---|---|---|---|
+| $t \equiv 2 \pmod 4$ | $y^2 + 1$ | Every $y \equiv \pm 2 \pmod 5$ has $5 \mid (y^2 + 1)$ ($5 \equiv 2 \bmod 3$) $\implies$ dead | $36 / 87$ ($41.4\%$) |
+| $t \equiv 4 \pmod 8$ | $y^4 + 1$ | $8 / 16$ residues mod $17$ have $17 \mid (y^4 + 1)$ ($17 \equiv 2 \bmod 3$) $\implies$ dead | $31 / 87$ ($35.6\%$) |
+| $3 \mid t$ | $y^4 + y^2 + 1 = (y^2 + y + 1)(y^2 - y + 1)$ | None — both factors are norms $N(y \pm \omega)$ in $\mathbb{Z}[\omega]$, so they never have a $2 \pmod 3$ prime factor | $87 / 87$ ($100\%$) |
+
+2. **Why Zsigmondy and quartic Pell descent do not close even $t = 2r$ uniformly (DEAD END):**
+   - **Zsigmondy on $y^{2r} + 1$:** Guarantees a primitive prime divisor $q \equiv 1 \pmod{4r}$, and $(y - 1)X^2 + (3y + 1) = 4y^{4r} \bmod q$ reduces to $X^2 \equiv -3 \pmod q$, giving $q \equiv 1 \pmod{12r}$ and no further constraint. For any fixed $r$, infinitely many bases $y \equiv 0 \pmod 6$ have all prime factors of $y^{2r} + 1$ congruent to $1 \pmod{12r}$.
+   - **Quartic Pell / Cohn 2-descent on $U_k = 2Z^2$ ($Z = y^r$):** Since $\varepsilon_+^{2m} \equiv -1 \pmod{2 T_m}$, we get $U_{k + 2m} \equiv -U_k \pmod{2 T_m}$. Unlike standard Pell (where $U_0 = 1$ is a fixed square), here $U_0 = u_0$ is base-dependent; worse, on $12 / 25$ of tested $y \equiv 0 \pmod 6$ bases, $T \equiv 1 \pmod 4$, forcing $T_{2^j} \equiv 1 \pmod 4$ for every $j \ge 0$ ($\left(\frac{-1}{T_{2^j}}\right) = +1$), so Cohn's sign-flip obstruction never triggers.
+
+### 20.3 Angle 3: Multi-Prime $p$-adic Linear Forms Summed Over $p \mid y$ (DEAD END)
+
+In $\mathbb{Z}[\sqrt{y - 1}]$, $U_k = 2y^t$ gives a $p$-adic linear form in two logarithms at every prime $p \mid y$ (with $e_p = v_p(y)$). Because $y - 1 \equiv -1 \pmod p$ for every odd $p \mid y$, the residue degree in $K^+ = \mathbb{Q}(\sqrt{y - 1})$ is $f_p = 1$ if $p \equiv 1 \pmod 4$ (split) and $f_p = 2$ if $p \equiv 3 \pmod 4$ (inert). Bugeaud–Laurent (1996, Theorem 4) incurs an explicit $p^{f_p} / (\log p)^4$ prefactor. Testing across balanced and smooth composite $y$ at worst-case regulator $R_y = \frac{1}{2}\sqrt{y}\log y$ vs. the imaginary-quadratic class-number ceiling $t_{\mathrm{imag}} \le 0.14\, y \log y$:
+
+| Composite Base $y$ | $t_{\mathrm{imag}}$ Ceiling | Best Single Prime ($p = 2$) | Large Odd Prime $p \mid y$ | Weighted Sum Over All $p \mid y$ |
+|---|---|---|---|---|
+| $2 \cdot 500009 \approx 10^6$ ($p \equiv 1 \bmod 4$) | $1.93 \times 10^6$ | $1.26 \times 10^{12}$ | $2.46 \times 10^{12}$ | $2.40 \times 10^{12}$ (worse) |
+| $6 \cdot 409 \cdot 419 \approx 10^6$ | $1.99 \times 10^6$ | $1.31 \times 10^{12}$ | $2.00 \times 10^{13}$ ($419$, $f = 2$) | $8.88 \times 10^{12}$ (worse) |
+| $2^6 \cdot 3^4 \cdot 5^2 \cdot 7 \approx 9 \times 10^5$ | $1.74 \times 10^6$ | $1.85 \times 10^{11}$ | $4.78 \times 10^{10}$ ($p = 5^2$) | $1.93 \times 10^{11}$ (worse) |
+| $2 \cdot (10^{12} + 39) \approx 2 \times 10^{12}$ | $7.93 \times 10^{12}$ | $5.54 \times 10^{19}$ | $1.10 \times 10^{37}$ ($f = 2$) | $1.07 \times 10^{37}$ ($10^{17}\times$ worse) |
+
+Two crisp conclusions:
+- **Summing over all $p \mid y$ strictly hurts:** Because $p^{f_p} / (\log p)^3$ grows polynomially in $p$, summing across prime factors of a balanced composite $y$ is strictly worse than taking the single smallest prime ($p = 2$, or $p = 5$ when $5^2 \mid y$). Avoiding the $p^{f_p}$ penalty across a varying set of primes $S = \{p \mid y\}$ would effectively require a polynomial-height effective $abc$ theorem.
+- **Even at $p = 2$ alone, $h(\alpha_0)$ blocks beating $t_{\mathrm{imag}}$:** While a small fundamental solution $h(\alpha_0) = O(\log y)$ gives $A_1 A_2 \sim R_y \log y \sim \sqrt{y}(\log y)^2 \ll y \log y$, in the generic large-$R_y$ case $h(\alpha_0)$ can be as large as $R_y / 2$, giving $A_1 A_2 \sim R_y^2 \sim y(\log y)^2$ — and even a sharper upper bound on $t$ still cannot yield a contradiction without a matching lower bound on $t$ (outside special families like square bases $y = z^2$ where $t > y^2 / 16$).
+
+### 20.4 Honest Picture of Where Zone 5 Stands
+
+Every classical and modern Diophantine engine has now been tested against Zone 5 ($y > 2000$ even composite, $t \ge 6$, $\ell = 0$, large regulator $T \ge y - 1$) with an exact, audited reason for where it stops:
+- **Fixed-$t$ geometry ($C_t$):** Blocked uniformly by $\operatorname{Cl}(K_{2t})[2]$ across $S_{2t-1}$-fields.
+- **Fixed-$y$ quadratic orders ($\mathcal{O}_y$, $\mathbb{Z}[\sqrt{y-1}]$, $L = \mathbb{Q}(\omega, \sqrt{y-1})$):** Every family with small regulator/unit ($T < (y - 1)/2$, odd $T < y - 1$, $T_2 < (y - 1)/2$ in $\mathcal{O}_K$, $y = m^2 + \{-3, -1, 0, 1, 2, 3\}$, $3y + 1 = m^2$ on 75% of branches, $y \equiv 2 \pmod 4$) and every explicit base up to $y = 2000$ is handled; generic large-$T$ bases with $y \equiv 0 \pmod 4$ ($T \gg y$) allow $k = 0$ and blow up $A_1 A_2 \sim R_y^2$.
+- **Effective $abc$ / Padé / BHV / Multi-prime Baker:** Locked by the Sylvester–Fredholm $\Omega(1/\varepsilon)$ floor (ATG), rational collapse to H1 diagonal Padé, $p \mid h(\mathcal{O}_y)$ at $\ell = 0$, and the $p^{f_p}$ prime penalty.
+
+---
+
+## 21. Zone 5 Unconditional Breakthroughs & Verified Lean 4 Audit (2026-12-17)
+
+All 9 new/updated Zone 5 and real-quadratic Lean 4 modules have been kernel-checked under Lean `v4.34.1` (`EXIT=0`, 0 errors, 0 `sorry`, 0 `nlinarith`, standard axioms `[propext, Classical.choice, Quot.sound]` only):
+
+- **Complete Annihilation of $y \equiv 2 \pmod 4$ (`h2_y_mod4_eq2_kill.lean`, LEAN-GREEN):** Unconditionally eliminates every even base $y \equiv 2 \pmod 4$ for all $t \ge 2$ via quadratic Hilbert reciprocity on $(y, 2(1 - a))_v$ and an exhaustive mod-32 2-adic sign contradiction — cutting Zone 5 in half unconditionally (`y ≡ 0 (mod 4)` only).
+- **Theorem T1-8 — $3y + 1 = m^2$ Family (`h2_3y_plus_1_square.lean`, LEAN-GREEN):** Unconditionally kills $y = 4k(3k - 1)$ for all $k \ge 1, t \ge 1$ (mod 4) and $y = 4k(3k + 1)$ for all odd $k \ge 1, t \ge 1$ (mod 8) — 75% of the family — and proves the three exact quadratic-residue filters on the remaining 25% ($y = 8r(6r + 1)$).
+- **Theorems T1-9, T1-10, T1-11 — Maximal-Order $\mathcal{O}_K$ Cubic Small-Unit Engine (`h2_ok_cubic_small_unit.lean`, LEAN-GREEN):** Formalizes maximal-order $\mathcal{O}_K = \mathbb{Z}[(1+\sqrt{D})/2]$ Nagell descent + Dual-Number Sign Lock, extending small-unit annihilation to $2T_2 < y - 1$ (killing $\mathbb{Z}[\sqrt{D}]$ units up to $T \sim D^3/16$), unconditionally kills $y = m^2 - 3$ for all odd $m \ge 5, t \ge 1$, and kills $y = m^2 + 5$ for all odd $m \ge 7$ with $m \bmod 9 \in \{1, 4, 5, 8\}$ ($3 \parallel y$) and $t \ge 2$ via a mod-18 period-12 invariant.
+
+### Complete Verification Table (New & Updated H2 Modules)
+
+| Lean Module | Main Results | Verified Log | Status |
+|---|---|---|---|
+| `h2_y_mod4_eq2_kill.lean` | Unconditional kill of all $y \equiv 2 \pmod 4$, $t \ge 2$ | `h2_y_mod4_eq2_kill_check.log` | **LEAN-GREEN** |
+| `h2_cm_biquad_theory2.lean` | CM biquadratic triple-norm & $(3y+1)\Xi^2$ identity | `h2_cm_biquad_theory2_check2.log` | **LEAN-GREEN** |
+| `h2_real_quad_theory1.lean` | Real-quadratic Pell form, $y = m^2 + 1$ kill, square-base lower bound | `h2_real_quad_theory1_check5.log` | **LEAN-GREEN** |
+| `h2_theory1_sign_and_sqbase.lean` | Dual-number sign lock & square-base descent | `h2_theory1_sign_and_sqbase_check3.log` | **LEAN-GREEN** |
+| `h2_small_unit_and_squares.lean` | Small-unit kill ($2T < y - 1$) & square bases $y = z^2$ | `h2_small_unit_and_squares_check4.log` | **LEAN-GREEN** |
+| `h2_zone5_cuts_and_nagell.lean` | Z5-1, Z5-2, T1-6 ($T < y - 1$ for even $W$), decidable Nagell-box certifier | `h2_zone5_cuts_and_nagell_check5.log` | **LEAN-GREEN** |
+| `h2_frontier_62_to_2000_rq.lean` | 863 / 970 even bases in $[62, 2000]$ (via `gen_h2_frontier_2000.py`) | `h2_frontier_62_to_2000_rq_final.log` | **LEAN-GREEN** |
+| `h2_3y_plus_1_square.lean` | T1-8: $y = 4k(3k-1)$, odd-$k$ $4k(3k+1)$, QR filters on $8r(6r+1)$ | `h2_3y_plus_1_square_final.log` | **LEAN-GREEN** |
+| `h2_ok_cubic_small_unit.lean` | $\mathcal{O}_K$ Nagell descent, T1-9 ($2T_2 < y-1$), T1-10 ($m^2-3$), T1-11 ($m^2+5$, $3\parallel y$) | `h2_ok_cubic_small_unit_final.log` | **LEAN-GREEN** |

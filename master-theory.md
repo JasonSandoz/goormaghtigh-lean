@@ -805,3 +805,31 @@ square/CM claims, genuinely open. Reduction to Zone 5 is
 conditional on abc + t=3,4,5 closures. 100% = uniform Zone 5
 breakthrough or finish checks/formalisation zero sorry
 standard axioms.
+
+---
+
+## 19. Real-Quadratic Frontier [62, 2000], Angle 1 (Even t=2r), and Angle 3 (Multi-Prime Baker)
+
+- **Frontier [62, 2000] (UNCHECKED):** `h2_zone5_cuts_and_nagell.lean` +
+  `gen_h2_frontier_2000.py` -> `h2_frontier_62_to_2000_rq.lean` covers
+  863/970 even bases in [62, 2000] directly (323 mod-6, 2 prime powers,
+  366 Z5-1, 125 Z5-2, 3 T1-1, 10 T1-6/small-unit, 34 decidable
+  Nagell-Box 0-sol certs), leaving 2 square + 37 pronic + 68 huge-T
+  Track B bases.
+- **Angle 1 (Even t = 2r, y ≡ 0 mod 6):** 2-power cyclotomic cuts
+  y^(2^a)+1 | x^2+x+1 kill y ≡ +-2 (mod 5) at t ≡ 2 (mod 4) (36/87
+  survive in [62,2000]) and 8/16 residues mod 17 at t ≡ 4 (mod 8)
+  (31/87 survive); 3|t gives no cut (norms in Z[omega]). Zsigmondy
+  forces only q ≡ 1 (mod 12r); Cohn quartic 2-descent stalls because
+  12/25 tested bases have T ≡ 1 (mod 4) => T_{2^j} ≡ 1 (mod 4).
+- **Angle 3 (Multi-prime p-adic linear forms over p|y):** Bugeaud-Laurent
+  Theorem 4 incurs p^{f_p}/(log p)^4 (f_p=1 if p≡1 mod 4, f_p=2 if
+  p≡3 mod 4). Summing over all p|y strictly hurts vs single smallest
+  prime p=2 (up to 10^17x worse at y ~ 2*10^12). Even at p=2 alone,
+  generic h(alpha_0) ~ R_y/2 yields A_1 A_2 ~ R_y^2 ~ y(log y)^2,
+  failing to beat t_imag <= 0.14 y log y.
+- **Zone 5 wall (y > 2000 even composite, t >= 6, ell = 0, T >= y - 1):**
+  Audited blocked across fixed-t C_t (Cl(K_{2t})[2]), fixed-y quadratic
+  orders (k=0 window & A_1 A_2 ~ R_y^2), and abc/Pade/BHV/multi-prime
+  Baker (Sylvester-Fredholm Omega(1/eps), H1 diagonal Pade collapse,
+  p | h(O_y), p^{f_p} penalty).
