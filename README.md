@@ -6,11 +6,12 @@
 (even length versus three digits). Incorporates the Zone 5 Route B /
 $\Phi_2$ theory batch from
 `Goormaghtigh.goormaghtigh_conjecture.R1.H2.zone5-routeB-phi2-batch`,
-with all **36 H2 Lean files** (the 23 prior Zone 1–4 / Track B / Chabauty
-files plus all 13 Zone 5 real-quadratic, CM biquadratic, $y \equiv 2 \pmod 4$,
+with all **38 H2 Lean files** (the 23 prior Zone 1–4 / Track B / Chabauty
+files plus all 15 Zone 5 real-quadratic, CM biquadratic, $y \equiv 2 \pmod 4$,
 $[62, 2000]$ frontier, $3y + 1 = m^2$, $\mathcal{O}_K$ cubic/sextic small-unit,
 complete $y = m^2 + 5$ Richaud–Degert closure, arbitrary-degree conductor
-descent, and inert-prime Eisenstein reciprocity lock modules) verified
+descent, inert-prime and split-prime Eisenstein reciprocity locks, odd-trace
+ternary form, and $4 \mid y$ local-image dichotomy modules) verified
 **LEAN-GREEN** under Lean `v4.34.1` (0 errors, 0 `sorry`, 0 `nlinarith` in
 new modules, standard axioms only).
 
@@ -1592,10 +1593,12 @@ Every classical and modern Diophantine engine has now been tested against Zone 5
 
 ## 21. Zone 5 Unconditional Breakthroughs & Verified Lean 4 Audit (2026-12-17)
 
-All 13 new/updated Zone 5 and real-quadratic Lean 4 modules have been kernel-checked under Lean `v4.34.1` (`EXIT=0`, 0 errors, 0 `sorry`, 0 `nlinarith`, standard axioms `[propext, Classical.choice, Quot.sound]` only):
+All 15 new/updated Zone 5 and real-quadratic Lean 4 modules have been kernel-checked under Lean `v4.34.1` (`EXIT=0`, 0 errors, 0 `sorry`, 0 `nlinarith`, standard axioms `[propext, Classical.choice, Quot.sound]` only):
 
 - **Theorem Z5-13 — Complete Annihilation of $y \equiv 2 \pmod 4$ (`h2_y_mod4_eq2_kill.lean`, LEAN-GREEN):** Unconditionally eliminates every even base $y \equiv 2 \pmod 4$ for all $t \ge 2$ via quadratic Hilbert reciprocity and an exhaustive 2-adic sign contradiction — cutting Zone 5 in half unconditionally (`y ≡ 0 (mod 4)` only, including all $y \equiv 2 \pmod 4$ pronics such as Wieferich $p = 1093$, $y = 298{,}662$).
 - **Theorems Z5-11 & Z5-12 — Inert-Prime Eisenstein Reciprocity Locks (`h2_eisenstein_inert_locks.lean`, LEAN-GREEN):** Formalizes the Frobenius identity $z^p = \bar{z}$, $z^{p+1} = N(z)$ in $\mathbb{Z}[\omega]/(p) \cong \mathbb{F}_{p^2}$ for odd inert primes $p \equiv 2 \pmod 3$, proving $Z^{(p+1)/2} = 2$ for every odd $p \equiv 2 \pmod 3$ dividing $y - 1$ (**Z5-11**) and $Z^{(p+1)/2} = (-1)^{(p+1)/2}$ for every odd $p \equiv 2 \pmod 3$ dividing $y$ (**Z5-12**). Combined with Z5-13, the zero-Pell-unit Eisenstein engine kills $279 / 298$ ($93.62\%$) of surviving Z5-1/Z5-2 bases in $[62, 5000]$ ($100\%$ of $y \equiv 2 \pmod 4$, $130 / 149 = 87.25\%$ of $y \equiv 0 \pmod 4$, leaving only 19 bases in $[62, 5000]$ and 1 base, $596$, in $[62, 600]$).
+- **Theorems Z5-6 & Z5-7 + Odd-Trace Ternary Form (`h2_eisenstein_split_and_ternary.lean`, LEAN-GREEN):** Formalizes the split-prime homomorphism $\varphi_{\omega_p} : \mathbb{Z}[\omega] \to \mathbb{Z}/p\mathbb{Z}$ for primes $p \equiv 1 \pmod 3$, proving $\varphi_{\omega_p}(Z)$ is a square for $p \mid y - 1$ (**Z5-6**) and $-\varphi_{\omega_p}(Z)$ is a nonzero square for $p \mid y$ (**Z5-7**), and derives for ALL even $y \ge 2, t \ge 1$ (including the $4 \mid y$ slice) the odd-trace ternary form $C(3C - 4) + B^2 = 4y$ ($C$ odd nonzero) together with the full-spectrum Legendre lock $\left(\frac{C}{p}\right) = +1$ at every odd prime $p \mid y$ with $p \nmid C$ (combining split and inert primes).
+- **$4 \mid y$ Local-Image Dichotomy (`h2_y_mod4_eq0_local_obstruction.lean`, LEAN-GREEN):** Formalizes the exact local-square obstruction explaining why local congruences on $Z$ kill $100\%$ of $y \equiv 2 \pmod 4$ ($t \ge 2$) yet cannot kill all $4 \mid y$: in $\mathbb{Z}[\omega]/(8)$, both $1 = 1^2$ and $5 = (1 + 2\omega)^2$ are squares, so for every $4 \mid y$ and $t \ge 2$, $R_t(y) \equiv 1 \text{ or } 5 \pmod 8$ is a local square in $\mathbb{Z}[\omega]/(8)$ and in $\mathbb{Z}/p\mathbb{Z}$ for every $p \mid y$ (matching $R_1(y) = 1$), whereas for $y \equiv 2 \pmod 4$, $R_t(y) \equiv 3 \pmod 4$ is never a square in $\mathbb{Z}[\omega]/(4)$.
 - **Theorem T1-8 — $3y + 1 = m^2$ Family (`h2_3y_plus_1_square.lean`, LEAN-GREEN):** Unconditionally kills $y = 4k(3k - 1)$ for all $k \ge 1, t \ge 1$ (mod 4) and $y = 4k(3k + 1)$ for all odd $k \ge 1, t \ge 1$ (mod 8) — 75% of the family — and proves the three exact quadratic-residue filters on the remaining 25% ($y = 8r(6r + 1)$).
 - **Theorems T1-9, T1-10, T1-11 — Maximal-Order $\mathcal{O}_K$ Cubic Small-Unit Engine (`h2_ok_cubic_small_unit.lean`, LEAN-GREEN):** Formalizes maximal-order $\mathcal{O}_K = \mathbb{Z}[(1+\sqrt{D})/2]$ Nagell descent + Dual-Number Sign Lock, extending small-unit annihilation to $2T_2 < y - 1$ (killing $\mathbb{Z}[\sqrt{D}]$ units up to $T \sim D^3/16$), unconditionally kills $y = m^2 - 3$ for all odd $m \ge 5, t \ge 1$, and kills $y = m^2 + 5$ for all odd $m \ge 7$ with $m \bmod 9 \in \{1, 4, 5, 8\}$ ($3 \parallel y$) and $t \ge 2$ via a mod-18 period-12 invariant.
 - **Moonshot 1 — 100% Complete Closure of $y = m^2 + 5$ & All Richaud–Degert Bases (`h2_m2_add_five_complete.lean`, LEAN-GREEN):** Combines the $\mathcal{O}_K$ Dual-Number Sign Lock (forcing even $k$) with a mod-16 period-12 `decide` invariant for $m \equiv 1, 7 \pmod 8$ and the Lucas recurrence collapse $y \mid L_{2n} = L_n^2 + 2$ ($n$ odd, contradicting $(y/2) \equiv 7 \pmod 8$ via `legendreSym.at_neg_two`) for $m \equiv 3, 5 \pmod 8$. Closes 100% of $y = m^2 + 5$ (all odd $m \ge 7$, all $t \ge 2$) and, together with Breakthrough 1 / T1-6 / T1-9 / T1-10, unconditionally closes **100% of all Richaud–Degert bases** $y - 1 = m^2 + r$ ($r \mid 4m$).
@@ -1613,12 +1616,25 @@ All 13 new/updated Zone 5 and real-quadratic Lean 4 modules have been kernel-che
 | Theorem T1-14 | $T_D \sim D^{f/2}$ (arbitrary degree via conductor $f^2 \mid D$) | All $y = f^2(m^2 - 1) + 1$ ($2m \ge 3f^2 + 5$, $f \ge 2$) |
 | Moonshot 1 ($m^2 + 5$) | Mod-16 + Lucas $L_{2n} = L_n^2 + 2$ | 100% of all Richaud–Degert bases closed |
 
+### Updated Final Map of H2 (`n = 2t ≥ 4`)
+
+| Slice of H2 | Status | Mechanism |
+|---|---|---|
+| Odd $y \ge 3$, $y \equiv 4 \pmod 6$, prime powers $y = p^e$ | **CLOSED (LEAN-GREEN)** | `h2_free_kills.lean` |
+| ALL $y \equiv 2 \pmod 4$, ALL $t \ge 2$ | **CLOSED (LEAN-GREEN)** | Theorem Z5-13 (`h2_y_mod4_eq2_kill.lean`) |
+| ALL $y \le 2000$ (including $[62, 2000]$ RQ frontier) | **CLOSED (LEAN-GREEN)** | `h2_y_le_60`, `h2_frontier_62_to_2000_rq.lean` + Track B |
+| Remaining 19 surviving $4 \mid y$ bases in $[2002, 5000]$ | **UNVERIFIED (computation)** | Reported closed via Track B / Real-Quadratic Engine (e.g. $y = 3260$, $T \sim 10^{57}$ via $q = 13, L = 164$); not yet in Lean |
+| ALL Richaud–Degert $y - 1 = m^2 + r$ ($r \mid 4m$), square $y = z^2$, $75\%$ of $3y + 1 = m^2$, $T \lesssim D^6$, conductor $T_D \sim D^{f/2}$ | **CLOSED (LEAN-GREEN)** | `h2_m2_add_five_complete.lean`, `h2_neg_norm_nagell.lean`, `h2_conductor_descent.lean`, `h2_3y_plus_1_square.lean`, `h2_small_unit_and_squares.lean` |
+| **Open remainder:** $4 \mid y$ ($y > 2000$ Lean / $> 5000$ comp.), passing Z5-1 through Z5-12, huge regulator $T > D^6$, $6 \le t \le \min(h(\mathcal{O}_y)/8, \mathrm{tow}_6)$ | **OPEN (density 0)** | ~0.70% of even bases through $y = 20{,}000$, shrinking as $(\log y)^{-c} \to 0$; immune to pure local congruences on $Z$ (`h2_y_mod4_eq0_local_obstruction.lean`) |
+
 ### Complete Verification Table (New & Updated H2 Modules)
 
 | Lean Module | Main Results | Verified Log | Status |
 |---|---|---|---|
 | `h2_y_mod4_eq2_kill.lean` | Theorem Z5-13: Unconditional kill of all $y \equiv 2 \pmod 4$, $t \ge 2$ | `h2_y_mod4_eq2_kill_check.log` | **LEAN-GREEN** |
 | `h2_eisenstein_inert_locks.lean` | Theorems Z5-11 & Z5-12: Inert-prime ($p \equiv 2 \bmod 3$) Frobenius $(p+1)/2$ locks | `h2_eisenstein_inert_locks_check4.log` | **LEAN-GREEN** |
+| `h2_eisenstein_split_and_ternary.lean` | Theorems Z5-6 & Z5-7 (split primes $p \equiv 1 \bmod 3$), odd-trace ternary form $C(3C-4)+B^2=4y$ & full-spectrum Legendre lock $\left(\frac{C}{p}\right)=1$ | `h2_eisenstein_split_and_ternary_check5.log` | **LEAN-GREEN** |
+| `h2_y_mod4_eq0_local_obstruction.lean` | $4 \mid y$ local-image dichotomy ($5 = (1+2\omega)^2$ in $\mathbb{Z}[\omega]/(8)$ vs $3 \notin (\mathbb{Z}[\omega]/(4))^2$) | `h2_y_mod4_eq0_local_obstruction_check4.log` | **LEAN-GREEN** |
 | `h2_cm_biquad_theory2.lean` | CM biquadratic triple-norm & $(3y+1)\Xi^2$ identity | `h2_cm_biquad_theory2_check2.log` | **LEAN-GREEN** |
 | `h2_real_quad_theory1.lean` | Real-quadratic Pell form, $y = m^2 + 1$ kill, square-base lower bound | `h2_real_quad_theory1_check5.log` | **LEAN-GREEN** |
 | `h2_theory1_sign_and_sqbase.lean` | Dual-number sign lock & square-base descent | `h2_theory1_sign_and_sqbase_check3.log` | **LEAN-GREEN** |
