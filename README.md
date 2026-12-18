@@ -6,11 +6,12 @@
 (even length versus three digits). Incorporates the Zone 5 Route B /
 $\Phi_2$ theory batch from
 `Goormaghtigh.goormaghtigh_conjecture.R1.H2.zone5-routeB-phi2-batch`,
-with all **32 H2 Lean files** (the 23 prior Zone 1–4 / Track B / Chabauty
-files plus all 9 Zone 5 real-quadratic, CM biquadratic, $y \equiv 2 \pmod 4$,
-$[62, 2000]$ frontier, $3y + 1 = m^2$, and $\mathcal{O}_K$ cubic small-unit
-modules) verified **LEAN-GREEN** under Lean `v4.34.1` (0 errors, 0 `sorry`,
-0 `nlinarith` in new modules, standard axioms only).
+with all **35 H2 Lean files** (the 23 prior Zone 1–4 / Track B / Chabauty
+files plus all 12 Zone 5 real-quadratic, CM biquadratic, $y \equiv 2 \pmod 4$,
+$[62, 2000]$ frontier, $3y + 1 = m^2$, $\mathcal{O}_K$ cubic/sextic small-unit,
+complete $y = m^2 + 5$ Richaud–Degert closure, and arbitrary-degree conductor
+descent modules) verified **LEAN-GREEN** under Lean `v4.34.1` (0 errors,
+0 `sorry`, 0 `nlinarith` in new modules, standard axioms only).
 
 **Credit: Gemini (Google) Neon High — theorem guidance.** Include this
 credit in every submission derived from this document. Lean
@@ -1590,11 +1591,25 @@ Every classical and modern Diophantine engine has now been tested against Zone 5
 
 ## 21. Zone 5 Unconditional Breakthroughs & Verified Lean 4 Audit (2026-12-17)
 
-All 9 new/updated Zone 5 and real-quadratic Lean 4 modules have been kernel-checked under Lean `v4.34.1` (`EXIT=0`, 0 errors, 0 `sorry`, 0 `nlinarith`, standard axioms `[propext, Classical.choice, Quot.sound]` only):
+All 12 new/updated Zone 5 and real-quadratic Lean 4 modules have been kernel-checked under Lean `v4.34.1` (`EXIT=0`, 0 errors, 0 `sorry`, 0 `nlinarith`, standard axioms `[propext, Classical.choice, Quot.sound]` only):
 
 - **Complete Annihilation of $y \equiv 2 \pmod 4$ (`h2_y_mod4_eq2_kill.lean`, LEAN-GREEN):** Unconditionally eliminates every even base $y \equiv 2 \pmod 4$ for all $t \ge 2$ via quadratic Hilbert reciprocity on $(y, 2(1 - a))_v$ and an exhaustive mod-32 2-adic sign contradiction — cutting Zone 5 in half unconditionally (`y ≡ 0 (mod 4)` only).
 - **Theorem T1-8 — $3y + 1 = m^2$ Family (`h2_3y_plus_1_square.lean`, LEAN-GREEN):** Unconditionally kills $y = 4k(3k - 1)$ for all $k \ge 1, t \ge 1$ (mod 4) and $y = 4k(3k + 1)$ for all odd $k \ge 1, t \ge 1$ (mod 8) — 75% of the family — and proves the three exact quadratic-residue filters on the remaining 25% ($y = 8r(6r + 1)$).
 - **Theorems T1-9, T1-10, T1-11 — Maximal-Order $\mathcal{O}_K$ Cubic Small-Unit Engine (`h2_ok_cubic_small_unit.lean`, LEAN-GREEN):** Formalizes maximal-order $\mathcal{O}_K = \mathbb{Z}[(1+\sqrt{D})/2]$ Nagell descent + Dual-Number Sign Lock, extending small-unit annihilation to $2T_2 < y - 1$ (killing $\mathbb{Z}[\sqrt{D}]$ units up to $T \sim D^3/16$), unconditionally kills $y = m^2 - 3$ for all odd $m \ge 5, t \ge 1$, and kills $y = m^2 + 5$ for all odd $m \ge 7$ with $m \bmod 9 \in \{1, 4, 5, 8\}$ ($3 \parallel y$) and $t \ge 2$ via a mod-18 period-12 invariant.
+- **Moonshot 1 — 100% Complete Closure of $y = m^2 + 5$ & All Richaud–Degert Bases (`h2_m2_add_five_complete.lean`, LEAN-GREEN):** Combines the $\mathcal{O}_K$ Dual-Number Sign Lock (forcing even $k$) with a mod-16 period-12 `decide` invariant for $m \equiv 1, 7 \pmod 8$ and the Lucas recurrence collapse $y \mid L_{2n} = L_n^2 + 2$ ($n$ odd, contradicting $(y/2) \equiv 7 \pmod 8$ via `legendreSym.at_neg_two`) for $m \equiv 3, 5 \pmod 8$. Closes 100% of $y = m^2 + 5$ (all odd $m \ge 7$, all $t \ge 2$) and, together with Breakthrough 1 / T1-6 / T1-9 / T1-10, unconditionally closes **100% of all Richaud–Degert bases** $y - 1 = m^2 + r$ ($r \mid 4m$).
+- **Moonshot 2 — Theorems T1-12 & T1-13: Quadratic ($T \lesssim \frac{2}{25}D^2$) & Sextic ($T \lesssim D^6 / (2 \cdot 8^6)$) Negative-Norm Nagell Kills (`h2_neg_norm_nagell.lean`, LEAN-GREEN):** Symmetric $\pm N$ / $\pm 4N$ Nagell descent using norm-$-1$ units in $\mathbb{Z}[\sqrt{D}]$ ($4 \le T_1$, $5 T_1 \le D$, zero exceptions) and norm-$-4$ units in $\mathcal{O}_K$ ($4 \le T_1$, $8 T_1 \le D$, $W_1 \ge 2$, zero exceptions — killing units up to $T \approx T_1^6/2$, e.g. $T = 2.26 \times 10^{22}$ at $y = 42{,}366$).
+- **Moonshot 3 — Theorem T1-14: Arbitrary-Degree Conductor Descent ($D = f^2 d_0$, $T_D \sim D^{f/2}$) (`h2_conductor_descent.lean`, LEAN-GREEN):** Descends in the core order $\mathbb{Z}[\sqrt{d_0}]$ to bypass conductor unit blowup; unconditionally kills the explicit arbitrary-degree family $y = f^2(m^2 - 1) + 1$ for all $f \ge 2$ and $2m \ge 3f^2 + 5$ ($T_D \sim (2m)^f \sim D^{f/2}$).
+
+### Small-Unit & Infinite-Family Ladder on Zone 5 (All LEAN-GREEN)
+
+| Theorem | Unconditional Ceiling on $T$ (in $\mathbb{Z}[\sqrt{y - 1}]$) | Families / Regime Closed |
+|---|---|---|
+| Breakthrough 1 + T1-6 | $T < D/2$ (all $y$), $T < D$ ($2 \mid W$ / all $y \equiv 2 \bmod 4$) | All $r \mid 2m$ Richaud–Degert |
+| Theorem T1-12 | $T \lesssim \frac{2}{25} D^2$ (quadratic, norm $-1$ in $\mathbb{Z}[\sqrt{D}]$) | Zero exceptions; subsumes $m^2 + 2$ ($m \ge 6$) |
+| Theorem T1-9 | $T < D^3 / 16$ (cubic, norm $+1$ in $\mathcal{O}_K$) | $m^2 - 3$ (T1-10), all $r = \pm 4d$ Richaud–Degert |
+| Theorem T1-13 | $T \lesssim D^6 / (5.2 \times 10^5)$ (sextic, norm $-4$ in $\mathcal{O}_K$) | Zero exceptions ($W_1 \ge 2$); kills $T = 2.26 \times 10^{22}$ at $y = 42{,}366$ |
+| Theorem T1-14 | $T_D \sim D^{f/2}$ (arbitrary degree via conductor $f^2 \mid D$) | All $y = f^2(m^2 - 1) + 1$ ($2m \ge 3f^2 + 5$, $f \ge 2$) |
+| Moonshot 1 ($m^2 + 5$) | Mod-16 + Lucas $L_{2n} = L_n^2 + 2$ | 100% of all Richaud–Degert bases closed |
 
 ### Complete Verification Table (New & Updated H2 Modules)
 
@@ -1609,3 +1624,6 @@ All 9 new/updated Zone 5 and real-quadratic Lean 4 modules have been kernel-chec
 | `h2_frontier_62_to_2000_rq.lean` | 863 / 970 even bases in $[62, 2000]$ (via `gen_h2_frontier_2000.py`) | `h2_frontier_62_to_2000_rq_final.log` | **LEAN-GREEN** |
 | `h2_3y_plus_1_square.lean` | T1-8: $y = 4k(3k-1)$, odd-$k$ $4k(3k+1)$, QR filters on $8r(6r+1)$ | `h2_3y_plus_1_square_final.log` | **LEAN-GREEN** |
 | `h2_ok_cubic_small_unit.lean` | $\mathcal{O}_K$ Nagell descent, T1-9 ($2T_2 < y-1$), T1-10 ($m^2-3$), T1-11 ($m^2+5$, $3\parallel y$) | `h2_ok_cubic_small_unit_final.log` | **LEAN-GREEN** |
+| `h2_m2_add_five_complete.lean` | Moonshot 1: 100% closure of $y = m^2 + 5$ (all odd $m \ge 7$, $t \ge 2$) & all Richaud–Degert | `h2_m2_add_five_complete_check2.log` | **LEAN-GREEN** |
+| `h2_neg_norm_nagell.lean` | Moonshot 2: T1-12 quadratic norm-$-1$ ($5T_1 \le D$) & T1-13 sextic $\mathcal{O}_K$ norm-$-4$ ($8T_1 \le D$) | `h2_neg_norm_nagell_check2.log` | **LEAN-GREEN** |
+| `h2_conductor_descent.lean` | Moonshot 3: T1-14 conductor descent ($D = f^2 d_0$) & family $y = f^2(m^2 - 1) + 1$ ($T_D \sim D^{f/2}$) | `h2_conductor_descent_check2.log` | **LEAN-GREEN** |
