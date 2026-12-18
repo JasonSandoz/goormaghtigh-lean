@@ -6,12 +6,13 @@
 (even length versus three digits). Incorporates the Zone 5 Route B /
 $\Phi_2$ theory batch from
 `Goormaghtigh.goormaghtigh_conjecture.R1.H2.zone5-routeB-phi2-batch`,
-with all **35 H2 Lean files** (the 23 prior Zone 1–4 / Track B / Chabauty
-files plus all 12 Zone 5 real-quadratic, CM biquadratic, $y \equiv 2 \pmod 4$,
+with all **36 H2 Lean files** (the 23 prior Zone 1–4 / Track B / Chabauty
+files plus all 13 Zone 5 real-quadratic, CM biquadratic, $y \equiv 2 \pmod 4$,
 $[62, 2000]$ frontier, $3y + 1 = m^2$, $\mathcal{O}_K$ cubic/sextic small-unit,
-complete $y = m^2 + 5$ Richaud–Degert closure, and arbitrary-degree conductor
-descent modules) verified **LEAN-GREEN** under Lean `v4.34.1` (0 errors,
-0 `sorry`, 0 `nlinarith` in new modules, standard axioms only).
+complete $y = m^2 + 5$ Richaud–Degert closure, arbitrary-degree conductor
+descent, and inert-prime Eisenstein reciprocity lock modules) verified
+**LEAN-GREEN** under Lean `v4.34.1` (0 errors, 0 `sorry`, 0 `nlinarith` in
+new modules, standard axioms only).
 
 **Credit: Gemini (Google) Neon High — theorem guidance.** Include this
 credit in every submission derived from this document. Lean
@@ -1591,9 +1592,10 @@ Every classical and modern Diophantine engine has now been tested against Zone 5
 
 ## 21. Zone 5 Unconditional Breakthroughs & Verified Lean 4 Audit (2026-12-17)
 
-All 12 new/updated Zone 5 and real-quadratic Lean 4 modules have been kernel-checked under Lean `v4.34.1` (`EXIT=0`, 0 errors, 0 `sorry`, 0 `nlinarith`, standard axioms `[propext, Classical.choice, Quot.sound]` only):
+All 13 new/updated Zone 5 and real-quadratic Lean 4 modules have been kernel-checked under Lean `v4.34.1` (`EXIT=0`, 0 errors, 0 `sorry`, 0 `nlinarith`, standard axioms `[propext, Classical.choice, Quot.sound]` only):
 
-- **Complete Annihilation of $y \equiv 2 \pmod 4$ (`h2_y_mod4_eq2_kill.lean`, LEAN-GREEN):** Unconditionally eliminates every even base $y \equiv 2 \pmod 4$ for all $t \ge 2$ via quadratic Hilbert reciprocity on $(y, 2(1 - a))_v$ and an exhaustive mod-32 2-adic sign contradiction — cutting Zone 5 in half unconditionally (`y ≡ 0 (mod 4)` only).
+- **Theorem Z5-13 — Complete Annihilation of $y \equiv 2 \pmod 4$ (`h2_y_mod4_eq2_kill.lean`, LEAN-GREEN):** Unconditionally eliminates every even base $y \equiv 2 \pmod 4$ for all $t \ge 2$ via quadratic Hilbert reciprocity and an exhaustive 2-adic sign contradiction — cutting Zone 5 in half unconditionally (`y ≡ 0 (mod 4)` only, including all $y \equiv 2 \pmod 4$ pronics such as Wieferich $p = 1093$, $y = 298{,}662$).
+- **Theorems Z5-11 & Z5-12 — Inert-Prime Eisenstein Reciprocity Locks (`h2_eisenstein_inert_locks.lean`, LEAN-GREEN):** Formalizes the Frobenius identity $z^p = \bar{z}$, $z^{p+1} = N(z)$ in $\mathbb{Z}[\omega]/(p) \cong \mathbb{F}_{p^2}$ for odd inert primes $p \equiv 2 \pmod 3$, proving $Z^{(p+1)/2} = 2$ for every odd $p \equiv 2 \pmod 3$ dividing $y - 1$ (**Z5-11**) and $Z^{(p+1)/2} = (-1)^{(p+1)/2}$ for every odd $p \equiv 2 \pmod 3$ dividing $y$ (**Z5-12**). Combined with Z5-13, the zero-Pell-unit Eisenstein engine kills $279 / 298$ ($93.62\%$) of surviving Z5-1/Z5-2 bases in $[62, 5000]$ ($100\%$ of $y \equiv 2 \pmod 4$, $130 / 149 = 87.25\%$ of $y \equiv 0 \pmod 4$, leaving only 19 bases in $[62, 5000]$ and 1 base, $596$, in $[62, 600]$).
 - **Theorem T1-8 — $3y + 1 = m^2$ Family (`h2_3y_plus_1_square.lean`, LEAN-GREEN):** Unconditionally kills $y = 4k(3k - 1)$ for all $k \ge 1, t \ge 1$ (mod 4) and $y = 4k(3k + 1)$ for all odd $k \ge 1, t \ge 1$ (mod 8) — 75% of the family — and proves the three exact quadratic-residue filters on the remaining 25% ($y = 8r(6r + 1)$).
 - **Theorems T1-9, T1-10, T1-11 — Maximal-Order $\mathcal{O}_K$ Cubic Small-Unit Engine (`h2_ok_cubic_small_unit.lean`, LEAN-GREEN):** Formalizes maximal-order $\mathcal{O}_K = \mathbb{Z}[(1+\sqrt{D})/2]$ Nagell descent + Dual-Number Sign Lock, extending small-unit annihilation to $2T_2 < y - 1$ (killing $\mathbb{Z}[\sqrt{D}]$ units up to $T \sim D^3/16$), unconditionally kills $y = m^2 - 3$ for all odd $m \ge 5, t \ge 1$, and kills $y = m^2 + 5$ for all odd $m \ge 7$ with $m \bmod 9 \in \{1, 4, 5, 8\}$ ($3 \parallel y$) and $t \ge 2$ via a mod-18 period-12 invariant.
 - **Moonshot 1 — 100% Complete Closure of $y = m^2 + 5$ & All Richaud–Degert Bases (`h2_m2_add_five_complete.lean`, LEAN-GREEN):** Combines the $\mathcal{O}_K$ Dual-Number Sign Lock (forcing even $k$) with a mod-16 period-12 `decide` invariant for $m \equiv 1, 7 \pmod 8$ and the Lucas recurrence collapse $y \mid L_{2n} = L_n^2 + 2$ ($n$ odd, contradicting $(y/2) \equiv 7 \pmod 8$ via `legendreSym.at_neg_two`) for $m \equiv 3, 5 \pmod 8$. Closes 100% of $y = m^2 + 5$ (all odd $m \ge 7$, all $t \ge 2$) and, together with Breakthrough 1 / T1-6 / T1-9 / T1-10, unconditionally closes **100% of all Richaud–Degert bases** $y - 1 = m^2 + r$ ($r \mid 4m$).
@@ -1615,7 +1617,8 @@ All 12 new/updated Zone 5 and real-quadratic Lean 4 modules have been kernel-che
 
 | Lean Module | Main Results | Verified Log | Status |
 |---|---|---|---|
-| `h2_y_mod4_eq2_kill.lean` | Unconditional kill of all $y \equiv 2 \pmod 4$, $t \ge 2$ | `h2_y_mod4_eq2_kill_check.log` | **LEAN-GREEN** |
+| `h2_y_mod4_eq2_kill.lean` | Theorem Z5-13: Unconditional kill of all $y \equiv 2 \pmod 4$, $t \ge 2$ | `h2_y_mod4_eq2_kill_check.log` | **LEAN-GREEN** |
+| `h2_eisenstein_inert_locks.lean` | Theorems Z5-11 & Z5-12: Inert-prime ($p \equiv 2 \bmod 3$) Frobenius $(p+1)/2$ locks | `h2_eisenstein_inert_locks_check4.log` | **LEAN-GREEN** |
 | `h2_cm_biquad_theory2.lean` | CM biquadratic triple-norm & $(3y+1)\Xi^2$ identity | `h2_cm_biquad_theory2_check2.log` | **LEAN-GREEN** |
 | `h2_real_quad_theory1.lean` | Real-quadratic Pell form, $y = m^2 + 1$ kill, square-base lower bound | `h2_real_quad_theory1_check5.log` | **LEAN-GREEN** |
 | `h2_theory1_sign_and_sqbase.lean` | Dual-number sign lock & square-base descent | `h2_theory1_sign_and_sqbase_check3.log` | **LEAN-GREEN** |
