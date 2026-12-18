@@ -1,0 +1,46 @@
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_half_period_nagell_check.lean:87:58: warning: Unused tactic linter: `push_cast` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_half_period_nagell_check.lean:187:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_half_period_nagell_check.lean:532:61: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_half_period_nagell_check.lean:537:25: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_half_period_nagell_check.lean:539:27: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_half_period_nagell_check.lean:495:18: warning: Variable name `heven` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _heven
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_half_period_nagell_check.lean:865:57: warning: Variable name `hy` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hy
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_half_period_nagell_check.lean:1291:18: warning: Variable name `ht` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ht
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'GoormaghtighH2HalfPeriod.half_period_two_state_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2HalfPeriod.h2_half_period_general_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2HalfPeriod.h2_half_period_norm_pos2_impossible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GoormaghtighH2HalfPeriod.h2_half_period_norm_neg2_impossible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GoormaghtighH2HalfPeriod.h2_family_9k2_plus_10k_add_4_impossible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GoormaghtighH2HalfPeriod.h2_family_49k2_plus_20k_add_3_impossible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
