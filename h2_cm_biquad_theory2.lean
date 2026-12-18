@@ -72,7 +72,7 @@ theorem repunit_coprime_add_one {y t : ℕ} (hy : 2 ≤ y) (heven : Even y) (ht 
     have hz : ((y : ℤ) - 1) * (repunit y t : ℤ) + 1 = (y : ℤ) ^ t := by
       zify [show 1 ≤ y by omega] at hrep; exact hrep
     have htwo : ((y : ℤ) ^ t + 1) - ((y : ℤ) - 1) * (repunit y t : ℤ) = 2 := by
-      linear_combination hz
+      linear_combination -hz
     rwa [htwo] at hsub
   have hd_two_nat : d ∣ 2 := Int.natCast_dvd_natCast.mp hd_two
   have hd_le : d ≤ 2 := Nat.le_of_dvd (by omega) hd_two_nat

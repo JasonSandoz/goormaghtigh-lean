@@ -132,8 +132,8 @@ private theorem two_mul_pow_sub_two_dvd {y t : ℕ} (hy : 2 ≤ y) :
 private theorem sq_sub_sq_ne_mod4_two {a b c : ℤ} (hc : c % 4 = 2) :
     a ^ 2 - b ^ 2 ≠ c := by
   intro heq
-  have ha : a = 2 * (a / 2) + a % 2 := (Int.ediv_add_emod a 2).symm
-  have hb : b = 2 * (b / 2) + b % 2 := (Int.ediv_add_emod b 2).symm
+  have ha : a = 2 * (a / 2) + a % 2 := (Int.mul_ediv_add_emod a 2).symm
+  have hb : b = 2 * (b / 2) + b % 2 := (Int.mul_ediv_add_emod b 2).symm
   have hra : a % 2 = 0 ∨ a % 2 = 1 := by omega
   have hrb : b % 2 = 0 ∨ b % 2 = 1 := by omega
   rcases hra with ha0 | ha1 <;> rcases hrb with hb0 | hb1
@@ -198,7 +198,7 @@ theorem h2_small_unit_impossible {x y t : ℕ} {T W : ℤ} (hy : 4 ≤ y) (heven
     have hN_eq : N = 3 * D + 4 := by dsimp [N, D]; ring
     have h1 : 4 * u₀ ^ 2 ≤ (3 * D + 4) * (D + 1) := by
       calc 4 * u₀ ^ 2 = 2 * (2 * u₀ ^ 2) := by ring
-        _ ≤ 2 * ((3 * D + 4) * (T + 1)) := by rw [← hN_eq]; omega
+        _ ≤ 2 * ((3 * D + 4) * (T + 1)) := by rw [← hN_eq]; linarith
         _ = (3 * D + 4) * (2 * (T + 1)) := by ring
         _ ≤ (3 * D + 4) * (D + 1) := mul_le_mul_of_nonneg_left h2T (by omega)
     set k : ℤ := D - 9
@@ -293,14 +293,15 @@ theorem h2_m2_sub_one_impossible {x m t : ℕ} (hm : 3 ≤ m) (hodd : Odd m) (ht
       have : 0 < 5 * k ^ 4 + 60 * k ^ 3 + 240 * k ^ 2 + 360 * k + 167 := by positivity
       linarith
     exact sq_lt_of_pos hu₀_pos.le (by dsimp [D]; omega) hsq
+  have hD_nn : 0 ≤ D := by dsimp [D]; omega
   obtain ⟨q, hq⟩ := hD_dvd
   have hq01 : q = 0 ∨ q = 1 := by
     by_cases hq2 : 2 ≤ q
-    · have : 2 * D ≤ D * q := mul_le_mul_of_nonneg_left hq2 (by dsimp [D]; omega)
+    · have : D * 2 ≤ D * q := mul_le_mul_of_nonneg_left hq2 hD_nn
       omega
     · by_cases hqn : q ≤ -1
       · have : D * q ≤ -D := by
-          have := mul_le_mul_of_nonneg_left hqn (by dsimp [D]; omega); linarith
+          have := mul_le_mul_of_nonneg_left hqn hD_nn; linarith
         omega
       · omega
   rcases hq01 with rfl | rfl
@@ -360,18 +361,19 @@ theorem h2_m2_add_two_impossible {x m t : ℕ} (hm : 4 ≤ m) (heven : Even m) (
       have : 0 < 2 * k ^ 4 + 32 * k ^ 3 + 172 * k ^ 2 + 352 * k + 178 := by positivity
       linarith
     exact sq_lt_of_pos hu₀_pos.le (by dsimp [D]; omega) hsq
+  have hD_nn : 0 ≤ D := by dsimp [D]; omega
   rcases hpm with ⟨q, hq⟩ | ⟨q, hq⟩
   · have hq01 : q = 0 ∨ q = 1 := by
       by_cases hq2 : 2 ≤ q
-      · have : 2 * D ≤ D * q := mul_le_mul_of_nonneg_left hq2 (by dsimp [D]; omega); omega
+      · have : D * 2 ≤ D * q := mul_le_mul_of_nonneg_left hq2 hD_nn; omega
       · by_cases hqn : q ≤ -1
-        · have := mul_le_mul_of_nonneg_left hqn (by dsimp [D]; omega); omega
+        · have := mul_le_mul_of_nonneg_left hqn hD_nn; omega
         · omega
     rcases hq01 with rfl | rfl
     · have hu2 : u₀ = 2 := by omega
       rw [hu2] at hnorm₀
       have hv_neg : D * v₀ ^ 2 = -3 * D := by dsimp [N, D] at hnorm₀ ⊢; linarith
-      have hv_nn : 0 ≤ D * v₀ ^ 2 := mul_nonneg (by dsimp [D]; omega) (sq_nonneg v₀)
+      have hv_nn : 0 ≤ D * v₀ ^ 2 := mul_nonneg hD_nn (sq_nonneg v₀)
       omega
     · have huD2 : u₀ = D + 2 := by omega
       rw [huD2] at hnorm₀
@@ -380,9 +382,9 @@ theorem h2_m2_add_two_impossible {x m t : ℕ} (hm : 4 ≤ m) (heven : Even m) (
       exact sq_sub_sq_ne_mod4_two (a := v₀) (b := (m : ℤ)) (c := 2) (by norm_num) (by linarith)
   · have hq1 : q = 1 := by
       by_cases hq2 : 2 ≤ q
-      · have : 2 * D ≤ D * q := mul_le_mul_of_nonneg_left hq2 (by dsimp [D]; omega); omega
+      · have : D * 2 ≤ D * q := mul_le_mul_of_nonneg_left hq2 hD_nn; omega
       · by_cases hq0 : q ≤ 0
-        · have := mul_le_mul_of_nonneg_left hq0 (by dsimp [D]; omega); omega
+        · have := mul_le_mul_of_nonneg_left hq0 hD_nn; omega
         · omega
     have huDm2 : u₀ = D - 2 := by rw [hq1] at hq; omega
     rw [huDm2] at hnorm₀
@@ -425,18 +427,19 @@ theorem h2_m2_add_three_impossible {x m t : ℕ} (hm : 5 ≤ m) (hodd : Odd m) (
       have : 0 < 5 * k ^ 4 + 100 * k ^ 3 + 750 * k ^ 2 + 2500 * k + 3113 := by positivity
       linarith
     exact sq_lt_of_pos hu₀_pos.le (by dsimp [D]; omega) hsq
+  have hD_nn : 0 ≤ D := by dsimp [D]; omega
   rcases hpm with ⟨q, hq⟩ | ⟨q, hq⟩
   · have hq01 : q = 0 ∨ q = 1 := by
       by_cases hq2 : 2 ≤ q
-      · have : 2 * D ≤ D * q := mul_le_mul_of_nonneg_left hq2 (by dsimp [D]; omega); omega
+      · have : D * 2 ≤ D * q := mul_le_mul_of_nonneg_left hq2 hD_nn; omega
       · by_cases hqn : q ≤ -1
-        · have := mul_le_mul_of_nonneg_left hqn (by dsimp [D]; omega); omega
+        · have := mul_le_mul_of_nonneg_left hqn hD_nn; omega
         · omega
     rcases hq01 with rfl | rfl
     · have hu2 : u₀ = 2 := by omega
       rw [hu2] at hnorm₀
       have hv_neg : D * v₀ ^ 2 = -3 * D := by dsimp [N, D] at hnorm₀ ⊢; linarith
-      have hv_nn : 0 ≤ D * v₀ ^ 2 := mul_nonneg (by dsimp [D]; omega) (sq_nonneg v₀)
+      have hv_nn : 0 ≤ D * v₀ ^ 2 := mul_nonneg hD_nn (sq_nonneg v₀)
       omega
     · have huD2 : u₀ = D + 2 := by omega
       rw [huD2] at hnorm₀
@@ -453,9 +456,9 @@ theorem h2_m2_add_three_impossible {x m t : ℕ} (hm : 5 ≤ m) (hodd : Odd m) (
         linarith
   · have hq1 : q = 1 := by
       by_cases hq2 : 2 ≤ q
-      · have : 2 * D ≤ D * q := mul_le_mul_of_nonneg_left hq2 (by dsimp [D]; omega); omega
+      · have : D * 2 ≤ D * q := mul_le_mul_of_nonneg_left hq2 hD_nn; omega
       · by_cases hq0 : q ≤ 0
-        · have := mul_le_mul_of_nonneg_left hq0 (by dsimp [D]; omega); omega
+        · have := mul_le_mul_of_nonneg_left hq0 hD_nn; omega
         · omega
     have huDm2 : u₀ = D - 2 := by rw [hq1] at hq; omega
     rw [huDm2] at hnorm₀
@@ -487,12 +490,14 @@ theorem h2_square_base_nonprincipal_elim {x z t : ℕ} (hz : 4 ≤ z) (ht : 1 �
     calc 16 = 4 * 4 := by norm_num
       _ ≤ z * z := Nat.mul_le_mul hz hz
       _ = z ^ 2 := by ring
+  have hz2_z : (16 : ℤ) ≤ (z : ℤ) ^ 2 := by exact_mod_cast hz2
   set D : ℤ := (z : ℤ) ^ 2 - 1
   set N : ℤ := 3 * (z : ℤ) ^ 2 + 1
+  have hD_nn : 0 ≤ D := by dsimp [D]; omega
   have hunit : (z : ℤ) ^ 2 - D * 1 ^ 2 = 1 := by dsimp [D]; ring
   have hpell := pell_real_quad_eq (by omega) hsol
   have hcong : D ∣ 2 * ((z ^ 2 : ℕ) : ℤ) ^ t - 2 := by
-    have hDz : ((z ^ 2 : ℕ) : ℤ) - 1 = D := by dsimp [D]; push_cast; ring
+    have hDz : ((z ^ 2 : ℕ) : ℤ) - 1 = D := by simp [D]
     rw [← hDz]; exact two_mul_pow_sub_two_dvd (by omega)
   have hpell' : (2 * ((z ^ 2 : ℕ) : ℤ) ^ t) ^ 2 - D * (2 * (x : ℤ) + 1) ^ 2 = N := by
     simpa [D, N] using hpell
@@ -508,7 +513,7 @@ theorem h2_square_base_nonprincipal_elim {x z t : ℕ} (hz : 4 ≤ z) (ht : 1 �
     have hsq : u₀ ^ 2 < D ^ 2 := by
       have : 0 < 2 * k ^ 4 + 29 * k ^ 3 + 149 * k ^ 2 + 311 * k + 205 := by positivity
       linarith
-    exact sq_lt_of_pos hu₀_pos.le (by dsimp [D]; omega) hsq
+    exact sq_lt_of_pos hu₀_pos.le hD_nn hsq
   have h2z_lt_D : 2 * (z : ℤ) < D := by
     set k : ℤ := (z : ℤ) - 4
     have hk : 0 ≤ k := by omega
@@ -518,22 +523,22 @@ theorem h2_square_base_nonprincipal_elim {x z t : ℕ} (hz : 4 ≤ z) (ht : 1 �
   rcases hcong₀ with ⟨q, hq⟩ | ⟨q, hq⟩
   · have hq0 : q = 0 := by
       by_cases hqp : 1 ≤ q
-      · have : D ≤ D * q := by simpa using mul_le_mul_of_nonneg_left hqp (by dsimp [D]; omega)
+      · have : D ≤ D * q := by simpa using mul_le_mul_of_nonneg_left hqp hD_nn
         omega
       · by_cases hqn : q ≤ -1
-        · have := mul_le_mul_of_nonneg_left hqn (by dsimp [D]; omega); omega
+        · have := mul_le_mul_of_nonneg_left hqn hD_nn; omega
         · omega
     have hu2 : u₀ = 2 := by rw [hq0] at hq; omega
     rw [hu2] at hnorm₀
     have hv_neg : D * v₀ ^ 2 = -3 * D := by dsimp [N, D] at hnorm₀ ⊢; linarith
-    have hv_nn : 0 ≤ D * v₀ ^ 2 := mul_nonneg (by dsimp [D]; omega) (sq_nonneg v₀)
+    have hv_nn : 0 ≤ D * v₀ ^ 2 := mul_nonneg hD_nn (sq_nonneg v₀)
     omega
   · have hq0 : q = 0 := by
       by_cases hqp : 1 ≤ q
-      · have : D ≤ D * q := by simpa using mul_le_mul_of_nonneg_left hqp (by dsimp [D]; omega)
+      · have : D ≤ D * q := by simpa using mul_le_mul_of_nonneg_left hqp hD_nn
         omega
       · by_cases hqn : q ≤ -1
-        · have := mul_le_mul_of_nonneg_left hqn (by dsimp [D]; omega); omega
+        · have := mul_le_mul_of_nonneg_left hqn hD_nn; omega
         · omega
     have hu2z : u₀ = 2 * (z : ℤ) := by rw [hq0] at hq; omega
     rw [hu2z] at hnorm₀
@@ -651,25 +656,42 @@ private theorem sqAuxSeq_even_dvd (z a1 : ℤ) :
     change 2 * z ∣ 2 * z * sqAuxSeq z a1 (2 * k + 1) - sqAuxSeq z a1 (2 * k)
     exact dvd_sub (dvd_mul_right _ _) ih
 
+private theorem succ_mul_choose_eq_local :
+    ∀ a b : ℕ, (a + 1) * Nat.choose a b = Nat.choose (a + 1) (b + 1) * (b + 1)
+  | 0, 0 => by simp
+  | 0, b + 1 => by simp [Nat.choose_eq_zero_of_lt]
+  | a + 1, 0 => by simp [Nat.choose_one_right]
+  | a + 1, b + 1 => by
+    have h1 := succ_mul_choose_eq_local a b
+    have h2 := succ_mul_choose_eq_local a (b + 1)
+    have h3 : Nat.choose (a + 1) (b + 1) = Nat.choose a b + Nat.choose a (b + 1) :=
+      Nat.choose_succ_succ a b
+    rw [Nat.choose_succ_succ (a + 1) (b + 1), Nat.choose_succ_succ a b]
+    simp only [Nat.succ_eq_add_one]
+    zify at h1 h2 h3 ⊢
+    linear_combination h1 + h2 + ((b : ℤ) + 1) * h3
+
 private theorem choose_two_mul_two (r : ℕ) (hr : 2 ≤ r) :
     2 * Nat.choose r 2 = r * (r - 1) := by
   obtain ⟨k, rfl⟩ : ∃ k, r = k + 2 := ⟨r - 2, by omega⟩
-  have h := Nat.succ_mul_choose_eq (k + 1) 1
+  have h := succ_mul_choose_eq_local (k + 1) 1
   rw [Nat.choose_one_right] at h
   have hcomm : 2 * Nat.choose (k + 2) 2 = Nat.choose (k + 2) 2 * 2 := Nat.mul_comm _ _
-  rw [hcomm, ← h]; omega
+  rw [hcomm, ← h, show k + 2 - 1 = k + 1 by omega]
 
 private theorem choose_three_mul_six (r : ℕ) (hr : 3 ≤ r) :
     6 * Nat.choose r 3 = r * (r - 1) * (r - 2) := by
   obtain ⟨k, rfl⟩ : ∃ k, r = k + 3 := ⟨r - 3, by omega⟩
-  have h3 := Nat.succ_mul_choose_eq (k + 2) 2
+  have h3 := succ_mul_choose_eq_local (k + 2) 2
   have h2 := choose_two_mul_two (k + 2) (by omega)
   calc 6 * Nat.choose (k + 3) 3
       = 2 * (Nat.choose (k + 3) 3 * 3) := by ring
     _ = 2 * ((k + 3) * Nat.choose (k + 2) 2) := by rw [← h3]
     _ = (k + 3) * (2 * Nat.choose (k + 2) 2) := by ring
     _ = (k + 3) * ((k + 2) * (k + 2 - 1)) := by rw [h2]
-    _ = (k + 3) * (k + 3 - 1) * (k + 3 - 2) := by omega
+    _ = (k + 3) * (k + 3 - 1) * (k + 3 - 2) := by
+        rw [show k + 2 - 1 = k + 1 by omega, show k + 3 - 1 = k + 2 by omega,
+            show k + 3 - 2 = k + 1 by omega]; ring
 
 private theorem exists_pow_mul_not_dvd_local {p : ℕ} (hp : Nat.Prime p) :
     ∀ n : ℕ, 1 ≤ n → ∃ a u : ℕ, n = p ^ a * u ∧ ¬ p ∣ u := by
@@ -800,14 +822,16 @@ private theorem level2_val_gap {p e j a u : ℕ} (hp : Nat.Prime p) (he : 1 ≤ 
 private theorem nat_dvd_int_of_prime_pow {K : ℕ} {X : ℤ} (hK : K ≠ 0)
     (h : ∀ p : ℕ, Nat.Prime p → (p : ℤ) ^ (K.factorization p) ∣ X) :
     (K : ℤ) ∣ X := by
-  rw [← Int.ofNat_dvd_left]
+  rw [Int.ofNat_dvd_left]
   by_cases hX : X.natAbs = 0
   · rw [hX]; exact dvd_zero K
   · rw [← Nat.factorization_le_iff_dvd hK hX]
     intro p
     by_cases hp : Nat.Prime p
     · have h1 : p ^ (K.factorization p) ∣ X.natAbs := by
-        simpa [Int.ofNat_dvd_left] using h p hp
+        have hp' := h p hp
+        rw [← Nat.cast_pow, Int.ofNat_dvd_left] at hp'
+        exact hp'
       exact (hp.pow_dvd_iff_le_factorization hX).mp h1
     · rw [Nat.factorization_eq_zero_of_not_prime K hp]; exact Nat.zero_le _
 
@@ -847,53 +871,40 @@ private theorem K_factorization_eq {z p : ℕ} (hz : 4 ≤ z) (heven : Even z) (
   rw [Nat.factorization_mul hg5_ne hK_ne, Nat.factorization_mul (by norm_num) (pow_ne_zero 7 (by omega)),
       Nat.factorization_pow, Finsupp.add_apply, Finsupp.add_apply, Finsupp.smul_apply, smul_eq_mul] at hfac_eq
   have h8 : (8 : ℕ).factorization p = if p = 2 then 3 else 0 := by
-    rw [show (8 : ℕ) = 2 ^ 3 by norm_num, Nat.factorization_pow, Finsupp.smul_apply, smul_eq_mul,
-        Nat.Prime.factorization_self (by decide : Nat.Prime 2), Finsupp.single_apply]
-    split_ifs with h
-    · subst h; norm_num
-    · rw [if_neg (Ne.symm h)]; norm_num
-    · rw [if_pos (Eq.symm h)]; norm_num
-    · norm_num
-  -- Wait: simplify `h8` cleanly with `by_cases hp2 : p = 2`:
-  clear h8
-  have h8 : (8 : ℕ).factorization p = if p = 2 then 3 else 0 := by
-    by_cases hp2 : p = 2
-    · subst hp2; rw [if_pos rfl, show (8 : ℕ) = 2 ^ 3 by norm_num,
-        Nat.Prime.factorization_pow (by decide : Nat.Prime 2), Finsupp.single_eq_same]
-    · rw [if_neg hp2, show (8 : ℕ) = 2 ^ 3 by norm_num,
-        Nat.Prime.factorization_pow (by decide : Nat.Prime 2), Finsupp.single_eq_of_ne (Ne.symm hp2)]
+    rw [show (8 : ℕ) = 2 ^ 3 by norm_num, Nat.Prime.factorization_pow (by decide : Nat.Prime 2),
+        Finsupp.single_apply]
+    split_ifs <;> omega
   rw [h8] at hfac_eq
   constructor
   · intro hndvd
     have hp2 : p ≠ 2 := by
       intro h; subst h; obtain ⟨w, rfl⟩ := heven; exact hndvd ⟨w, by ring⟩
-    rw [if_neg hp2, Nat.factorization_eq_zero_of_not_dvd hndvd] at hfac_eq
+    simp only [hp2, ite_false, Nat.factorization_eq_zero_of_not_dvd hndvd] at hfac_eq
     omega
   · intro hpz
     by_cases hp2 : p = 2
     · subst hp2
       have hnd2 : ¬ 2 ∣ Nat.gcd 5 z := by
         intro h2; have := dvd_trans h2 (Nat.gcd_dvd_left 5 z); norm_num at this
-      rw [if_pos rfl, Nat.factorization_eq_zero_of_not_dvd hnd2] at hfac_eq
+      simp only [ite_true, Nat.factorization_eq_zero_of_not_dvd hnd2] at hfac_eq ⊢
       omega
     · by_cases hp5 : p = 5
       · subst hp5
         have hg5_eq : Nat.gcd 5 z = 5 :=
           Nat.dvd_antisymm (Nat.gcd_dvd_left 5 z) (Nat.dvd_gcd (dvd_refl 5) hpz)
-        rw [if_neg (by decide : 5 ≠ 2), hg5_eq,
-            Nat.Prime.factorization_self (by decide : Nat.Prime 5), Finsupp.single_eq_same] at hfac_eq
+        have h5f : (5 : ℕ).factorization 5 = 1 := Nat.Prime.factorization_self (by decide : Nat.Prime 5)
+        simp only [show (5 : ℕ) ≠ 2 by decide, ite_false, ite_true, hg5_eq, h5f] at hfac_eq ⊢
         omega
       · have hndp : ¬ p ∣ Nat.gcd 5 z := by
           intro hp_g
           have h5 := dvd_trans hp_g (Nat.gcd_dvd_left 5 z)
           exact hp5 ((Nat.prime_dvd_prime_iff_eq hp (by decide : Nat.Prime 5)).mp h5)
-        rw [if_neg hp2, Nat.factorization_eq_zero_of_not_dvd hndp] at hfac_eq
-        rw [if_neg hp2, if_neg hp5]
+        simp only [hp2, hp5, ite_false, Nat.factorization_eq_zero_of_not_dvd hndp] at hfac_eq ⊢
         omega
 
 private theorem level2_tail_dvd {z s : ℕ} {a1 : ℤ} (hz : 4 ≤ z) (heven : Even z) (hs : 1 ≤ s) :
-    let r := s * z ^ 2
-    let K := 2 * z ^ 3 * Mz z
+    let r : ℕ := s * z ^ 2
+    let K : ℕ := 2 * z ^ 3 * Mz z
     (K : ℤ) ∣ 3 * ∑ x ∈ Finset.range (r - 3),
       (Nat.choose r (x + 4) : ℤ) * (-1) ^ (r - (x + 4)) * (2 * (z : ℤ)) ^ (x + 4) *
         sqAuxSeq (z : ℤ) a1 (x + 4) := by
@@ -913,16 +924,15 @@ private theorem level2_tail_dvd {z s : ℕ} {a1 : ℤ} (hz : 4 ≤ z) (heven : E
   by_cases hpz : p ∣ z
   · rw [hyes hpz]
     set e := z.factorization p
-    have he1 : 1 ≤ e :=
-      Nat.pos_of_ne_zero (((hp.dvd_iff_one_le_factorization (by omega)).mp hpz).ne')
+    have he1 : 1 ≤ e := (hp.dvd_iff_one_le_factorization (by omega)).mp hpz
     have hp_ez : p ^ e ∣ z := Nat.ordProj_dvd z p
     set m := if p = 2 then e + 1 else e
     have hpm_2z : (p : ℤ) ^ m ∣ 2 * (z : ℤ) := by
       by_cases hp2 : p = 2
       · subst hp2
-        dsimp [m]; rw [if_pos rfl, pow_succ']
+        dsimp [m]; rw [pow_succ']
         exact mul_dvd_mul (dvd_refl 2) (Int.natCast_dvd_natCast.mpr hp_ez)
-      · dsimp [m]; rw [if_neg hp2]
+      · dsimp [m]; simp only [hp2, ite_false]
         exact dvd_mul_of_dvd_right (Int.natCast_dvd_natCast.mpr hp_ez) 2
     obtain ⟨a, u, hfac, hu⟩ := exists_pow_mul_not_dvd_local hp j (by omega)
     have hgap := level2_val_gap hp he1 (by omega : 4 ≤ j) hfac hu
@@ -938,12 +948,13 @@ private theorem level2_tail_dvd {z s : ℕ} {a1 : ℤ} (hz : 4 ≤ z) (heven : E
     -- 2. `r * C(r - 1, j - 1) = C(r, j) * j` gives `p^(2*e + j*m + ex3 + exA) ∣ 3 * C(r, j) * (2z)^j * a_j * j`?
     -- Cleaner: prove `p^targ ∣ 3 * C(r, j) * (2z)^j * a_j` directly via `p^(a + targ) ∣ j * (...)`!
     have hr1 : 1 ≤ r := by
-      have : 1 ≤ z ^ 2 := by positivity
+      have : 1 ≤ z ^ 2 := Nat.one_le_pow 2 z (by omega)
       exact Nat.mul_pos hs this
     have hchoose : r * Nat.choose (r - 1) (j - 1) = Nat.choose r j * j := by
-      obtain ⟨r', rfl⟩ : ∃ r', r = r' + 1 := ⟨r - 1, by omega⟩
-      obtain ⟨j', rfl⟩ : ∃ j', j = j' + 1 := ⟨j - 1, by omega⟩
-      simpa using Nat.succ_mul_choose_eq r' j'
+      obtain ⟨r', hr'⟩ : ∃ r', r = r' + 1 := ⟨r - 1, by omega⟩
+      obtain ⟨j', hj'⟩ : ∃ j', j = j' + 1 := ⟨j - 1, by omega⟩
+      rw [hr', hj']
+      simpa using succ_mul_choose_eq_local r' j'
     have hd_3 : (p : ℤ) ^ ex3 ∣ 3 := by
       dsimp [ex3]; split_ifs with h3
       · subst h3; simp
@@ -954,14 +965,17 @@ private theorem level2_tail_dvd {z s : ℕ} {a1 : ℤ} (hz : 4 ≤ z) (heven : E
       rw [pow_mul']; exact pow_dvd_pow_of_dvd hpm_2z j
     have hd_aj : (p : ℤ) ^ exA ∣ sqAuxSeq (z : ℤ) a1 j := by
       dsimp [exA]; split_ifs with hev
-      · obtain ⟨k, rfl⟩ := hev
-        rw [← two_mul]
+      · obtain ⟨k, hk⟩ := hev
+        rw [hk, ← two_mul]
         exact dvd_trans hpm_2z (sqAuxSeq_even_dvd (z : ℤ) a1 k)
       · simp
     have hprod_dvd : (p : ℤ) ^ (ex3 + 2 * e + j * m + exA) ∣
         3 * ((r : ℤ) * (Nat.choose (r - 1) (j - 1) : ℤ)) *
           ((2 * (z : ℤ)) ^ j * sqAuxSeq (z : ℤ) a1 j) := by
-      rw [pow_add, pow_add, pow_add]
+      have hpow_assoc : (p : ℤ) ^ (ex3 + 2 * e + j * m + exA) =
+          ((p : ℤ) ^ ex3 * (p : ℤ) ^ (2 * e)) * ((p : ℤ) ^ (j * m) * (p : ℤ) ^ exA) := by
+        rw [pow_add, pow_add, pow_add]; ring
+      rw [hpow_assoc]
       exact mul_dvd_mul (mul_dvd_mul hd_3 hd_ch) (mul_dvd_mul hd_2zj hd_aj)
     have hprod_targ : (p : ℤ) ^ (a + targ) ∣
         3 * ((Nat.choose r j : ℤ) * (j : ℤ)) *
@@ -997,7 +1011,7 @@ private theorem level2_Mz_divides_squeeze {z s r : ℕ} (hz : 4 ≤ z) (hs : 1 �
     (hbound : Mz z ≤ (5 * z ^ 2 + 3) * s + 3) :
     z ^ 4 < 16 * r := by
   have h5M : 4 * z ^ 4 ≤ 5 * Mz z := Mz_ge_four_fifths z
-  have h1 : 4 * z ^ 4 ≤ 5 * (5 * z ^ 2 + 3) * s + 15 := by omega
+  have h1 : 4 * z ^ 4 ≤ 5 * (5 * z ^ 2 + 3) * s + 15 := by linarith [h5M, hbound]
   have h2 : (4 * z ^ 4 - 15) * (16 * z ^ 2) ≤ 5 * (5 * z ^ 2 + 3) * (16 * r) := by
     have hsub : 4 * z ^ 4 - 15 ≤ 5 * (5 * z ^ 2 + 3) * s := by omega
     have hmul := Nat.mul_le_mul_right (16 * z ^ 2) hsub
@@ -1046,9 +1060,17 @@ private theorem binomAlt_split4 (a : ℕ → ℤ) (c : ℤ) {r : ℕ} (hr : 4 �
   dsimp only [binomAlt]
   rw [show r + 1 = m + 5 by omega]
   rw [Finset.sum_range_succ', Finset.sum_range_succ', Finset.sum_range_succ', Finset.sum_range_succ']
-  simp only [Nat.choose_zero_right, Nat.choose_one_right, Nat.cast_one, one_mul, pow_zero, pow_one,
-    Nat.sub_zero]
-  rw [← hsub, he0, he1, he2, he3]
+  simp only [Nat.choose_zero_right, Nat.cast_one, one_mul, pow_zero, Nat.sub_zero]
+  rw [← hsub, he0, he1, he2, he3, Nat.choose_one_right]
+  have hsum_eq :
+      ∑ x ∈ Finset.range (r - 3),
+        (Nat.choose r (x + 1 + 1 + 1 + 1) : ℤ) * (-1) ^ (r - (x + 1 + 1 + 1 + 1)) *
+          c ^ (x + 1 + 1 + 1 + 1) * a (x + 1 + 1 + 1 + 1) =
+      ∑ x ∈ Finset.range (r - 3),
+        (Nat.choose r (x + 4) : ℤ) * (-1) ^ (r - (x + 4)) * c ^ (x + 4) * a (x + 4) := by
+    refine Finset.sum_congr rfl fun x _ => ?_
+    rfl
+  rw [hsum_eq]
   ring
 
 /-- **Breakthrough 2b (Positive Branch Level-2 `z^4`-adic Squeeze)**:
@@ -1072,9 +1094,6 @@ theorem h2_square_base_level2_pos_squeeze {z t r : ℕ} (hz : 4 ≤ z) (heven : 
     calc 16 = 4 * 4 := by norm_num
       _ ≤ z * z := Nat.mul_le_mul hz hz
       _ = z ^ 2 := by ring
-  have hr4 : 4 ≤ r := by rw [hr_eq]; nlinarith [Nat.le_mul_of_pos_left (z ^ 2) hs1]
-  -- Avoid nlinarith:
-  clear hr4
   have hr4 : 4 ≤ r := by
     have : z ^ 2 ≤ s * z ^ 2 := Nat.le_mul_of_pos_left _ hs1
     omega
@@ -1097,7 +1116,7 @@ theorem h2_square_base_level2_pos_squeeze {z t r : ℕ} (hz : 4 ≤ z) (heven : 
       obtain ⟨q, hq⟩ := h4z2
       exact ⟨q, by linear_combination 2 * (z : ℤ) ^ 7 * hq⟩
     have hz9_zt : 2 * (z : ℤ) ^ 9 ∣ 2 * (z : ℤ) ^ (2 * t) :=
-      dvd_mul_of_dvd_right (pow_dvd_pow (z : ℤ) (by omega)) 2
+      mul_dvd_mul_left 2 (pow_dvd_pow (z : ℤ) (by omega))
     exact dvd_mul_of_dvd_right (dvd_trans hK_dvd_8z7 (dvd_trans h8z7_z9 hz9_zt)) 3
   have hK_tail := level2_tail_dvd (a1 := (z : ℤ) ^ 2 + 1) hz ⟨w, hw⟩ hs1
   rw [← hr_eq] at hK_tail
@@ -1154,7 +1173,7 @@ theorem h2_square_base_level2_pos_squeeze {z t r : ℕ} (hz : 4 ≤ z) (heven : 
          18 * (s : ℤ) ^ 2 * (w : ℤ) ^ 2 - 3 * (s : ℤ)) := dvd_mul_of_dvd_left hK_dvd_8z7 _
     simpa only [add_sub_cancel_right] using dvd_sub hsub1 hK_q
   have hMz_dvd : (Mz z : ℤ) ∣ 5 * (s : ℤ) * (z : ℤ) ^ 2 + 3 * (s : ℤ) - 3 := by
-    have hK_fac : (K : ℤ) = (2 * (z : ℤ) ^ 3) * (Mz z : ℤ) := by dsimp [K]; push_cast; ring
+    have hK_fac : (K : ℤ) = (2 * (z : ℤ) ^ 3) * (Mz z : ℤ) := by simp [K]
     rw [hK_fac] at hK_lin
     have h1 := (mul_dvd_mul_iff_left (by positivity : (2 * (z : ℤ) ^ 3) ≠ 0)).mp hK_lin
     simpa [show -(3 - 3 * (s : ℤ) - 5 * (s : ℤ) * (z : ℤ) ^ 2) =
@@ -1261,7 +1280,7 @@ theorem h2_square_base_level2_neg_squeeze {z t r : ℕ} (hz : 4 ≤ z) (heven : 
       obtain ⟨q, hq⟩ := h4z2
       exact ⟨q, by linear_combination 2 * (z : ℤ) ^ 7 * hq⟩
     have hz9_zt : 2 * (z : ℤ) ^ 9 ∣ 2 * (z : ℤ) ^ (2 * t) :=
-      dvd_mul_of_dvd_right (pow_dvd_pow (z : ℤ) (by omega)) 2
+      mul_dvd_mul_left 2 (pow_dvd_pow (z : ℤ) (by omega))
     exact dvd_mul_of_dvd_right (dvd_trans hK_dvd_8z7 (dvd_trans h8z7_z9 hz9_zt)) 3
   set a1 : ℤ := 4 * (z : ℤ) ^ 4 - (z : ℤ) ^ 2 - 1
   have hK_tail := level2_tail_dvd (a1 := a1) hz ⟨w, hw⟩ hs1
@@ -1312,7 +1331,7 @@ theorem h2_square_base_level2_neg_squeeze {z t r : ℕ} (hz : 4 ≤ z) (heven : 
     rw [hrem] at hsub1
     simpa only [add_sub_cancel_right] using dvd_sub hsub1 (dvd_mul_of_dvd_left hK_dvd_8z7 Qneg)
   have hMz_dvd : (Mz z : ℤ) ∣ 5 * (s : ℤ) * (z : ℤ) ^ 2 + 3 * (s : ℤ) + 3 := by
-    have hK_fac : (K : ℤ) = (2 * (z : ℤ) ^ 3) * (Mz z : ℤ) := by dsimp [K]; push_cast; ring
+    have hK_fac : (K : ℤ) = (2 * (z : ℤ) ^ 3) * (Mz z : ℤ) := by simp [K]
     rw [hK_fac] at hK_lin
     have h1 := (mul_dvd_mul_iff_left (by positivity : (2 * (z : ℤ) ^ 3) ≠ 0)).mp hK_lin
     simpa [show 3 + 3 * (s : ℤ) + 5 * (s : ℤ) * (z : ℤ) ^ 2 =
@@ -1381,7 +1400,8 @@ theorem reduced_forms_count_lt {y : ℕ} (hy : 2 ≤ y) :
     2 * (∑ a ∈ Finset.Ico 1 y, a) < y ^ 2 := by
   have hsum : 2 * (∑ a ∈ Finset.Ico 1 y, a) = y * (y - 1) := by
     have h0 : ∑ a ∈ Finset.Ico 1 y, a = ∑ a ∈ Finset.range y, a := by
-      rw [← Finset.sum_Ico_add_eq_sum_range (show 1 ≤ y by omega)]
+      symm
+      rw [← Nat.Ico_zero_eq_range, Finset.sum_eq_sum_Ico_succ_bot (by omega : 0 < y)]
       simp
     rw [h0, mul_comm, Finset.sum_range_id_mul_two]
   rw [hsum, sq]

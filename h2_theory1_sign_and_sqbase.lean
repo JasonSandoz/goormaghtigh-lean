@@ -45,10 +45,10 @@ theorem rq_first_coord_mod_D {D : ℤ} {M : ℕ} (hM : 1 ≤ M) (hMD : (M : ℤ)
     ring
   | k + 1 => by
     have ih := rq_first_coord_mod_D hM hMD α₀ T W k
-    have hD_zm : (D : ZMod M) = 0 := (ZMod.intCast_zmod_eq_zero_iff D M).mpr hMD
+    have hD_zm : (D : ZMod M) = 0 := (ZMod.intCast_zmod_eq_zero_iff_dvd D M).mpr hMD
     have hcomm_pow : rqPow D (T, W) (k + 1) = rqMul D (rqPow D (T, W) k) (T, W) := rfl
     have hassoc : rqMul D α₀ (rqMul D (rqPow D (T, W) k) (T, W)) =
-         rqMul D (rqMul D α₀ (rqPow D (T, W) k)) (T, W) := rqMul_assoc D α₀ _ _
+         rqMul D (rqMul D α₀ (rqPow D (T, W) k)) (T, W) := (rqMul_assoc D α₀ _ _).symm
     have hlhs : ((rqMul D α₀ (rqPow D (T, W) (k + 1))).1 : ZMod M) =
          ((rqMul D α₀ (rqPow D (T, W) k)).1 : ZMod M) * (T : ZMod M) := by
       rw [hcomm_pow, hassoc]
@@ -71,26 +71,29 @@ theorem h2_square_base_odd_u0_eq_two_z {z : ℕ} (hz : 3 ≤ z) {u₀ v₀ : ℤ
     u₀ = 2 * (z : ℤ) ∧ (v₀ = 1 ∨ v₀ = -1) := by
   set D : ℤ := (z : ℤ) ^ 2 - 1
   set zz : ℤ := (z : ℤ)
-  have hzz3 : (3 : ℤ) ≤ zz := by exact_mod_cast hz
-  have hD_pos : 0 < D := by dsimp [D]; have : (9 : ℤ) ≤ zz ^ 2 := by
-    calc (9 : ℤ) = 3 * 3 := by norm_num
-      _ ≤ zz * zz := mul_le_mul hzz3 hzz3 (by norm_num) (by linarith)
-      _ = zz ^ 2 := by ring
+  have hzz3 : (3 : ℤ) ≤ zz := by dsimp [zz]; exact_mod_cast hz
+  have hD_pos : 0 < D := by
+    have h9 : (9 : ℤ) ≤ zz ^ 2 := by
+      calc (9 : ℤ) = 3 * 3 := by norm_num
+        _ ≤ zz * zz := mul_le_mul hzz3 hzz3 (by norm_num) (by linarith)
+        _ = zz ^ 2 := by ring
+    dsimp [D, zz] at h9 ⊢
     linarith
   -- Modular-inverse proof: zz ^ 2 ≡ 1 [ZMOD D], so multiplying
   -- zz * u₀ ≡ 2 [ZMOD D] by zz gives u₀ ≡ 2 * zz [ZMOD D]; bounds force equality.
   have hD_def : D = zz ^ 2 - 1 := rfl
   have h2zz_lt_D : 2 * zz < D := by
     rw [hD_def]
-    nlinarith [hzz3]
+    have hmul : 3 * zz ≤ zz * zz := mul_le_mul_of_nonneg_right hzz3 (by omega)
+    have hsq : zz ^ 2 = zz * zz := sq zz
+    linarith
   obtain ⟨q, hq⟩ := hdvd
   -- hq : zz * u₀ - 2 = D * q; multiply by zz and use zz ^ 2 = D + 1.
   have hkey : u₀ - 2 * zz = D * (zz * q - u₀) := by
     linear_combination zz * hq + u₀ * hD_def
   have hfactor : zz * q - u₀ = 0 := by
     by_contra hne
-    have h1 : (1 : ℤ) ≤ |zz * q - u₀| := by
-      rcases abs_choice (zz * q - u₀) with h | h <;> omega
+    have h1 : (1 : ℤ) ≤ |zz * q - u₀| := Int.one_le_abs hne
     have h2 : D ≤ |D * (zz * q - u₀)| := by
       calc D = D * 1 := by ring
         _ ≤ D * |zz * q - u₀| :=
