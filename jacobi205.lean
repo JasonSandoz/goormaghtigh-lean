@@ -1,4 +1,9 @@
-import Mathlib
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Data.Nat.Prime.Basic
+import Mathlib.Data.ZMod.Basic
+import Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 
 /- H2 Jacobi extensions, odd cyclotomic moduli (Round 8):
    x^2 + x + 1 = R_{2t}(y), y even.

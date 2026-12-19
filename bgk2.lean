@@ -1,4 +1,12 @@
-import Mathlib
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Positivity
+import Mathlib.Data.Nat.Choose.Basic
+import Mathlib.Data.Real.Sqrt
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Data.Finset.Range
+import Mathlib.RingTheory.Binomial
+import Mathlib.Topology.Algebra.InfiniteSum.Basic
 
 /-!
 # BGK Module B skeleton: Pade approximants, Q1 odd, 4 ∣ t

@@ -1,0 +1,33 @@
+/home/hatch/workspace/goormaghtigh/runge1.lean:32:2: warning: Unused tactic linter: `push_cast` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/hatch/workspace/goormaghtigh/runge1.lean:43:18: warning: This simp argument is unused:
+  Ring.choose_zero_right
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/hatch/workspace/goormaghtigh/runge1.lean:71:24: warning: This simp argument is unused:
+  Int.cast_negOnePow
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Units.smul_def]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/hatch/workspace/goormaghtigh/runge1.lean:166:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/home/hatch/workspace/goormaghtigh/runge1.lean:170:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+'GoormaghtighRunge.centralBinom_convolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighRunge.no_solution_m13_of_check' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,4 +1,12 @@
-import Mathlib
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Algebra.Ring.GeomSum
+import Mathlib.Algebra.Ring.Parity
+import Mathlib.Data.Int.Lemmas
 
 /- Chunk 1 (scratch): Jay Case 3, R_5(x) = R_3(y) only solution x = 2, y = 5,
    by square-squeezing. Stretch: repunit API basics, closed form,
