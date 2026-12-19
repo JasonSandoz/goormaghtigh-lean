@@ -1,5 +1,0 @@
-1 scalar deriv: dual 63.9 ns err 2.22e-16 | central FD 96.8 ns err 1.09e-10 | dual/FD time 0.66x
-2 Lorenz RK4 sensitivity (2000 steps): dual 151.4 us | central FD 270.2 us | dual/FD 0.56x | FD rel err vs dual 4.00e-08
-3 MLP 64-64-64 JVP: dual 13.00 us | central FD 19.43 us | dual/FD 0.67x | FD max err vs dual 2.87e-09
-4 Rosenbrock n=128 full gradient: dual-per-coordinate 40.19 us | analytic/reverse 0.235 us | dual/analytic 171.1x | max grad diff 7.11e-15
-sink=3.02546e+10
