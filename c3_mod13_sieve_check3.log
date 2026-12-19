@@ -1,3 +1,0 @@
-'GoormaghtighC3Mod13.c3_mod13_ord_26' depends on axioms: [propext, Quot.sound]
-'GoormaghtighC3Mod13.c3_mod13_orbit_curve_pts' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GoormaghtighC3Mod13.padic13_tail_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
