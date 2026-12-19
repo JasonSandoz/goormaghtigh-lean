@@ -1,4 +1,0 @@
-'GoormaghtighH2WittAudit.s2_alpha_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GoormaghtighH2WittAudit.s2_cap_below_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GoormaghtighH2WittAudit.weight_exponent_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GoormaghtighH2WittAudit.smin_table_lt_manuscript' depends on axioms: [propext, Classical.choice, Quot.sound]
