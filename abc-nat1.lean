@@ -1,4 +1,12 @@
-import Mathlib
+import Mathlib.Data.Nat.PrimeFin
+import Mathlib.Data.Nat.Factorization.Basic
+import Mathlib.Data.Nat.GCD.Basic
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.GCongr
+import Mathlib.Tactic.Linarith
 
 /- Pure-natural-number abc chunk 1 (scratch, NOT yet Lean-checked;
    coordinator sequences checks).  Contents: the radical function and
