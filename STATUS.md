@@ -13,5 +13,5 @@ Single source of truth. Update on every material change; README/plan.md link her
 Never write "proved/closed/green" without a check log from this branch. Labelled hypotheses stay labelled in README, plan.md, and Lean structures. GRH-conditional computations are hypotheses, never absorbed.
 
 ## Corrections log
-- 2026-12-18: y≤2000 not single theorem (52-base gap); BHV hypothesis false as formalized (Q≠0 missing); branch B t∈{6..21} not {7,13,19} (no preload on this leaf); t=22 range y≤3640 sieve-killed in draft. See dead_end.md.
-- 2026-12-18: PARI certified h_K=1 unconditional: C6 deg11, C7 deg13, zone3 t=3,4,5.
+- 2026-12-18: y≤2000 not single theorem (52-base gap); BHV hypothesis false as formalized (Q≠0 missing); branch B {7,13,19} DERIVABLE from equation (t≡1 mod 6, y≡20 mod 36; leaf map Python-verified, Lean owed) — earlier wider claim corrected; t=22 range y≤3640 sieve-killed in draft. See dead_end.md.
+- 2026-12-18: PARI certified h_K=1 unconditional: C6 deg11, C7 deg13, zone3 t=3,4,5. C13 deg25: bnfinit h_K=1 unit rank 12, bnfcertify NOT returned ~10min — GRH-conditional label.

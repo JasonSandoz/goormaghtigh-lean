@@ -94,3 +94,9 @@ Corrections to the sections above, from the 2026-12-18 swarm
   axioms, no sorry; then push branch + Left-to-Solve agent.
   Credits: JasonSandoz; Gemini (Google) Neon High — theorem
   guidance; OpenAI cyclic spectral inequality; Tariolle.
+
+- CORRECTION (leaf map 2026-12-18): branch B preloads are
+  derivable from the equation (t≡1 mod 6, divisors likewise,
+  y≡20 mod 36), so branch B t∈{7,13,19}; assembly draft can
+  narrow. C13 deg25 bnfinit h_K=1 unit rank 12 regulator
+  ~1.98e13, bnfcertify pending — GRH-conditional until returns.

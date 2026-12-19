@@ -75,9 +75,14 @@ The q = 7/4 spectral-tail adapter bounds that remainder to `t ≤ 22`
 (conditional only on the upstream global cyclic inequality `hg`;
 closure build in progress), `t ≤ 21` for `log y ≥ 8.2`; `t = 22` is
 sieve-killed in draft over the full formalized range `y ≤ 3640`.
-Note this leaf has no `t ≡ 1 (mod 6)` preload (unlike R1.H2.R1), so
-branch `y ≡ 8 (mod 12)` needs all `t ∈ {6,…,21}`, not just
-`{7,13,19}`. Remaining: finitely many fixed-`t` curves
+This leaf has no `t ≡ 1 (mod 6)` preload (unlike R1.H2.R1), but
+the equation derives it on branch `y ≡ 8 (mod 12)`: divisors of
+`x²+x+1` are `0,1 mod 3`, `9 ∤ x²+x+1`, and `R_{2t}(y)=(y+1)S_t`
+forces `t ≡ 1 (mod 6)`, every divisor of `t` likewise, and
+`y ≡ 20 (mod 36)` (2026-12-18 leaf map, Python-verified,
+Lean formalization owed). So branch B is `t ∈ {7,13,19}` after
+the tail; branch A (`y ≡ 0 mod 12`) keeps `t ∈ {6,…,21}` plus
+zone-3 `t ∈ {3,4,5}`. Remaining: finitely many fixed-`t` curves
 `C_t : x²+x+1 = R_{2t}(y)` of genus `t − 1`, plus the small-`t`
 (`t = 3, 4, 5`) zone. PARI (cypari2) certified class number 1
 unconditionally for the C₆ (deg 11), C₇ (deg 13) and zone-3
