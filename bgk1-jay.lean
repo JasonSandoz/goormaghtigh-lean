@@ -1,4 +1,12 @@
-import Mathlib
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Algebra.Order.GroupWithZero.Basic
+import Mathlib.Algebra.Order.Ring.Cast
+import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Ring
 
 /- Round 13 BGK d=2 engine, Module A + determinant/lower-bound skeleton.
    H1: R_M(a) = b^2+b+1, M = 2*m0+1 odd, a smaller base.

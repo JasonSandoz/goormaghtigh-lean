@@ -1,4 +1,6 @@
-import Mathlib
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Ring
 
 /-!
 # Goormaghtigh H2 (`n = 2t ≥ 4`) — Uniform `p = 2` Square-Closure & Universal Half-Integer Unit

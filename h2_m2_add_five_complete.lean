@@ -1,4 +1,14 @@
-import Mathlib
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Zify
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.ByContra
+import Mathlib.NumberTheory.LegendreSymbol.Basic
+import Mathlib.Data.ZMod.Basic
+import Mathlib.RingTheory.Coprime.Basic
+import Mathlib.Algebra.Ring.Parity
+import Mathlib.Algebra.Group.Even
 import h2_real_quad_theory1
 import h2_ok_cubic_small_unit
 

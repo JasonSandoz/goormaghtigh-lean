@@ -1,5 +1,19 @@
 import OMAReductions.R_Goormaghtigh_goormaghtigh_conjecture_R1
-import Mathlib
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.NormNum.Prime
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Data.Nat.Prime.Basic
+import Mathlib.Data.Nat.GCD.Basic
+import Mathlib.Data.ZMod.Basic
+import Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
+import Mathlib.Data.Nat.ModEq
+import Mathlib.Data.Int.GCD
 
 -- Reduction Goormaghtigh.goormaghtigh_conjecture.R1.H2.R1 of step Goormaghtigh.goormaghtigh_conjecture.R1.H2
 -- Credit: @rickmanelius

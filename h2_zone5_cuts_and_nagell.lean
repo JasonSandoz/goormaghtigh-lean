@@ -1,4 +1,14 @@
-import Mathlib
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Positivity
+import Mathlib.Data.Nat.Prime.Basic
+import Mathlib.Data.Nat.Sqrt
+import Mathlib.Data.ZMod.Basic
+import Mathlib.FieldTheory.Finite.Basic
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Data.Finset.Range
+import Mathlib.Algebra.Ring.Parity
 import h2_real_quad_theory1
 import h2_small_unit_and_squares
 

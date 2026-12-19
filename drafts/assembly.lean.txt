@@ -1,0 +1,85 @@
+/- Draft: final assembly section for h2_spectral_adapter.lean.
+   Append inside `namespace GoormaghtighH2Spectral`, after the
+   `light_D_of_sol` / `inactive_N_of_sol` / `primeSum_lower_of_sol`
+   sections and before the `#print axioms` block (renumber the
+   section header on integration). Assumes those three theorems
+   exist with statements exactly matching the corresponding
+   `AdapterInputs` fields. Not compile-checked by the drafter;
+   main agent serializes checks. -/
+
+/-! ## Final assembly: conditional only on `hg`
+
+All ten `AdapterInputs` fields are now discharged
+unconditionally (§7: `arch`, `envelope`, `gain_finite`,
+`log_y`; §8: `active_y`; §9: `three_X`, `other`; plus
+`inactive_N`, `light_D`, `primeSum_lower`), so the spectral
+tail bound for the open H2 slice (`4 ∣ y`, `y > 2000`,
+`y % 12 ∈ {0, 8}`, `t ≥ 6`) is conditional on the single
+hypothesis `hg : Global Shape.Local`:
+
+* `t_le_22`: `t ≤ 22` on the whole open remainder;
+* `t_le_21`: `t ≤ 21` once `log y ≥ 8.2` (in particular
+  `y > 3700`; with exact unrounded constants the audit
+  threshold is `y > ~3010`, but the rounded constants in
+  this file prove the stated one).
+
+Discharging `hg` itself is upstream work, deliberately not
+imported here: at openai/math `d8a83e95f278` it is
+`global_of_spectral @Spectral.inequality localBridge`,
+mirroring Tariolle's `lean/Conditional.lean`
+(arXiv:2612.26449v1). Wiring that in means importing the
+spectral-inequality and local-bridge modules and supplying
+that term for `hg`; nothing else in this file changes.
+
+This does not close R1.H2. It reduces the open remainder to
+finitely many fixed-`t` curves `x^2 + x + 1 = R_{2t}(y)`
+with `6 ≤ t ≤ 22` (and `t ≤ 21` for `log y ≥ 8.2`); on
+`y ≡ 8 (mod 12)`, where every prime factor of `t` is
+`≡ 1 (mod 6)`, only `t ∈ {7, 13, 19}` survive. Composite
+`t` do not pull back to lower curves (`d ∣ t` gives
+divisibility `R_{2d}(y) ∣ x^2 + x + 1`, not equality on
+the lower curve), so each remaining `t` still needs its
+own argument. -/
+
+/-- All adapter inputs, assembled from the discharged fields.
+Field order in `AdapterInputs`: `active_y`, `inactive_N`,
+`light_D`, `three_X`, `other`, `arch`, `envelope`,
+`gain_finite`, `primeSum_lower`, `log_y`. -/
+theorem adapter_inputs_of_sol (s : Sol) : AdapterInputs s where
+  active_y := active_y_of_sol s
+  inactive_N := inactive_N_of_sol s
+  light_D := light_D_of_sol s
+  three_X := three_X_of_sol s
+  other := other_of_sol s
+  arch := arch_of_sol s
+  envelope := envelope_of_sol s
+  gain_finite := gain_finite_of_sol s
+  primeSum_lower := primeSum_lower_of_sol s
+  log_y := log_y_of_sol s
+
+/-- The spectral inequality conditional only on
+`hg : Global Shape.Local`. -/
+theorem spectral_ineq (hg : Global Shape.Local) (s : Sol) :
+    (slopeLB - 2 / 3) * (s.t : ℝ) * Real.log s.y
+      ≤ (7 / 6 + radLossUB / (2 * (s.t : ℝ) - 1)) * Real.log s.y
+        + constUB :=
+  spectral_ineq_of_global hg s (adapter_inputs_of_sol s)
+
+/-- Tail bound on the whole open remainder, conditional only
+on `hg : Global Shape.Local`: `t ≤ 22`. -/
+theorem t_le_22 (hg : Global Shape.Local) (s : Sol) :
+    s.t ≤ 22 :=
+  t_le_22_of_global hg s (adapter_inputs_of_sol s)
+
+/-- Sharper tail bound once `log y ≥ 8.2` (e.g. `y > 3700`),
+conditional only on `hg : Global Shape.Local`: `t ≤ 21`.
+On `y ≡ 8 (mod 12)` this leaves `t ∈ {7, 13, 19}` given
+every prime factor of `t` is `≡ 1 (mod 6)` (leaf H2). -/
+theorem t_le_21 (hg : Global Shape.Local) (s : Sol)
+    (hlog : 82 / 10 ≤ Real.log s.y) : s.t ≤ 21 :=
+  t_le_21_of_global hg s (adapter_inputs_of_sol s) hlog
+
+#print axioms adapter_inputs_of_sol
+#print axioms spectral_ineq
+#print axioms t_le_22
+#print axioms t_le_21

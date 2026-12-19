@@ -1,4 +1,10 @@
-import Mathlib
+import Mathlib.Data.Nat.Choose.Basic
+import Mathlib.Data.Nat.Prime.Basic
+import Mathlib.Data.Nat.Prime.Int
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.LinearCombination
 import quad_ideal_bridge
 import hensel_split
 import qadic_aligned

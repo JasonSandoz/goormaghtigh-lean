@@ -1,4 +1,7 @@
-import Mathlib
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Data.Nat.Prime.Basic
+import Mathlib.Data.Nat.GCD.Basic
 import small_bases_3_4_7
 import quad_ideal_bridge
 import hensel_split

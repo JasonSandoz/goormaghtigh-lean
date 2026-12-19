@@ -1,0 +1,182 @@
+-- DRAFT (unchecked, no Lean run): section to append inside
+-- namespace GoormaghtighH2Spectral, before the #print axioms lines.
+-- New imports needed: NONE (Jets.Cast and
+-- Mathlib.Data.Nat.Factorization.Basic already imported).
+-- Suggested addition after appending:
+--   #print axioms light_D_of_sol
+
+/-! ## 10. Local class: Light at `p ∣ D`
+
+For `p ∣ D = y - 1` with `¬ p ∣ y`, `¬ p ∣ N`: `p` is odd
+(`4 ∣ y`, so `D` is odd) and `p ≠ 3` (`y % 12 ∈ {0, 8}`, so
+`3 ∤ y - 1`). Light long side (`short = false`) with
+`m = v_p(D)/2`: `z₁ + 1 = 2Xδ / b₁`, `JExact (σ δ) m (m - 1)`
+via `JExact.of_pow` (loss `v_p(2) = 0`), `b₁` a unit with
+derivative bound `min (m - 1) 0 ≥ -1`, so division keeps
+`JBound (z₁ + 1) m (m - 1)`. Gain `min 0 (m - 1)` matches
+`2 * vf + min 0 (depth - 1)` since `vd = wild = vf = 0`
+(`p ≠ 3`) and `depth = m`. -/
+
+/-- `light_D`: Light long side at `p ∣ D`. -/
+theorem light_D_of_sol (s : Sol) :
+    ∀ (p : Nat.Primes) (σ : Qbar →+* PadicAlgCl p.val)
+      (δ : Qbar), δ ^ 2 = ((D s : ℕ) : Qbar) → ¬ p.val ∣ s.y →
+      ¬ p.val ∣ N s → p.val ∣ D s →
+      Shape.Local Shape.hex p (7 / 4) (σ (a1 s δ) / σ (b1 s δ))
+          (gain s p)
+        ∧ Shape.hex.padMin (σ (a1 s δ)) (σ (b1 s δ)) = 0 := by
+  intro p σ δ hδ hpy hpN hpD
+  have : Fact p.val.Prime := ⟨p.property⟩
+  have hp : p.val.Prime := p.property
+  have hD0 : D s ≠ 0 := by unfold D; have := s.hy; omega
+  have hN0 : N s ≠ 0 := by unfold N; omega
+  -- `p` is odd and `p ≠ 3`
+  have hp2 : p.val ≠ 2 := by
+    intro h
+    rw [h] at hpD
+    unfold D at hpD
+    have h4 := s.h4
+    have hy := s.hy
+    omega
+  have hp3 : p.val ≠ 3 := by
+    intro h
+    rw [h] at hpD
+    unfold D at hpD
+    have hmod := s.hmod
+    have hy := s.hy
+    omega
+  have hp2ndvd : ¬ p.val ∣ 2 := by
+    intro h
+    exact hp2 ((Nat.prime_dvd_prime_iff_eq hp Nat.prime_two).mp h)
+  -- `m = v_p(D)/2 ≥ 1/2`
+  set m : ℝ := ((D s).factorization p.val : ℝ) / 2 with hm
+  have hk1 : 1 ≤ (D s).factorization p.val :=
+    hp.factorization_pos_of_dvd hD0 hpD
+  have hkR : (1 : ℝ) ≤ ((D s).factorization p.val : ℝ) := by
+    exact_mod_cast hk1
+  have hmpos : 0 < m := by rw [hm]; linarith
+  have hmhalf : 1 / 2 ≤ m := by rw [hm]; linarith
+  -- `JExact (σ δ) m (m - 1)` via `of_pow`, loss `v_p(2) = 0`
+  have hδJ : JExact (σ δ) m (m - 1) := by
+    have hDcast : JExact ((D s : ℕ) : PadicAlgCl p.val)
+        ((D s).factorization p.val : ℝ)
+        (((D s).factorization p.val : ℝ) - 1) := by
+      have h := JExact.natCast (p := p.val) hD0
+      rwa [← Nat.factorization_def (D s) hp] at h
+    have hσδ2 : (σ δ) ^ 2 = ((D s : ℕ) : PadicAlgCl p.val) := by
+      rw [← map_pow, hδ]
+      simp
+    have h2V : VExact p.val ((2 : ℕ) : PadicAlgCl p.val) 0 := by
+      have h := VExact.natCast (p := p.val) (by norm_num : (2 : ℕ) ≠ 0)
+      rw [padicValNat.eq_zero_of_not_dvd hp2ndvd] at h
+      exact_mod_cast h
+    have h := JExact.of_pow (x := σ δ) (n := 2)
+      (a := ((D s).factorization p.val : ℝ)) (d := 1)
+      (by rwa [hσδ2]) h2V
+    simpa only [Nat.cast_ofNat, sub_zero, ← hm] using h
+  -- `JBound (X σ δ) m (m - 1)` and numerator `2X σ δ`
+  have hXδ : JBound ((X s : PadicAlgCl p.val) * σ δ) m (m - 1) := by
+    have h := (JBound.natCast (X s)).mul hδJ.bound
+    simpa [min_eq_left (show m - 1 ≤ m by linarith)] using h
+  have hnum : JBound (((2 * X s : ℕ) : PadicAlgCl p.val) * σ δ)
+      m (m - 1) := by
+    have h := (JBound.natCast (2 * X s)).mul hδJ.bound
+    simpa [min_eq_left (show m - 1 ≤ m by linarith)] using h
+  -- `JBound (σ a₁) 0 (min (m-1) 0)`, same for `σ b₁`
+  have hσa : σ (a1 s δ)
+      = (X s : PadicAlgCl p.val) * σ δ
+        + ((2 * s.y ^ s.t : ℕ) : PadicAlgCl p.val) := by
+    unfold a1
+    simp [map_add, map_mul, map_pow, map_natCast, map_ofNat]
+  have hσb : σ (b1 s δ)
+      = (X s : PadicAlgCl p.val) * σ δ
+        - ((2 * s.y ^ s.t : ℕ) : PadicAlgCl p.val) := by
+    unfold b1
+    simp [map_sub, map_mul, map_pow, map_natCast, map_ofNat]
+  have hJa : JBound (σ (a1 s δ)) 0 (min (m - 1) 0) := by
+    rw [hσa]
+    have h := hXδ.add_min (JBound.natCast (2 * s.y ^ s.t))
+    simpa [min_eq_right hmpos.le] using h
+  have hJb : JBound (σ (b1 s δ)) 0 (min (m - 1) 0) := by
+    rw [hσb]
+    have h := hXδ.sub_min (JBound.natCast (2 * s.y ^ s.t))
+    simpa [min_eq_right hmpos.le] using h
+  -- both are units: `σ a₁ * σ b₁ = -N`, `p ∤ N` (as in §9)
+  have hVprod : VExact p.val (σ (a1 s δ) * σ (b1 s δ)) 0 := by
+    have heq : σ (a1 s δ) * σ (b1 s δ)
+        = -((N s : ℕ) : PadicAlgCl p.val) := by
+      rw [← map_mul, a1_mul_b1 s hδ]
+      simp
+    rw [heq]
+    apply VExact.neg
+    have h := VExact.natCast (p := p.val) hN0
+    rw [padicValNat.eq_zero_of_not_dvd hpN] at h
+    exact_mod_cast h
+  have hnorm_prod : ‖σ (a1 s δ)‖ * ‖σ (b1 s δ)‖ = 1 := by
+    have h := hVprod
+    unfold VExact at h
+    rw [norm_mul] at h
+    simpa using h
+  have hna_le : ‖σ (a1 s δ)‖ ≤ 1 := by
+    have h := hJa.val
+    unfold VBound at h
+    simpa using h
+  have hnb_le : ‖σ (b1 s δ)‖ ≤ 1 := by
+    have h := hJb.val
+    unfold VBound at h
+    simpa using h
+  have hna : ‖σ (a1 s δ)‖ = 1 := by
+    apply le_antisymm hna_le
+    have h := mul_le_mul_of_nonneg_left hnb_le
+      (norm_nonneg (σ (a1 s δ)))
+    rw [mul_one, hnorm_prod] at h
+    exact h
+  have hnb : ‖σ (b1 s δ)‖ = 1 := by
+    apply le_antisymm hnb_le
+    have h := mul_le_mul_of_nonneg_right hna_le
+      (norm_nonneg (σ (b1 s δ)))
+    rw [one_mul, hnorm_prod] at h
+    exact h
+  have hVb : VExact p.val (σ (b1 s δ)) 0 := by
+    unfold VExact
+    simp [hnb]
+  have hJbExact : JExact (σ (b1 s δ)) 0 (min (m - 1) 0) :=
+    hJb.exact hVb
+  -- `JBound (z₁ + 1) m (m - 1)`
+  have hb0 : σ (b1 s δ) ≠ 0 := hVb.ne
+  have hJz : JBound (σ (a1 s δ) / σ (b1 s δ) - Shape.ε false)
+      m (m - 1) := by
+    have heq : σ (a1 s δ) / σ (b1 s δ) - Shape.ε false
+        = ((2 * X s : ℕ) : PadicAlgCl p.val) * σ δ
+          / σ (b1 s δ) := by
+      have hε : Shape.ε false = (-1 : PadicAlgCl p.val) := by
+        simp [Shape.ε]
+      rw [hε, sub_neg_eq_add, div_add_one hb0]
+      congr 1
+      rw [← map_add, a1_add_b1]
+      simp only [map_mul, map_natCast, map_ofNat,
+        Nat.cast_mul, Nat.cast_ofNat]
+    rw [heq]
+    have h := hnum.div hJbExact
+    apply h.mono (by simp) _
+    simp only [neg_zero, zero_add, mul_zero, sub_zero]
+    refine le_min ?_ le_rfl
+    have he : (-1 : ℝ) ≤ min (m - 1) 0 :=
+      le_min (by linarith) (by norm_num)
+    linarith
+  refine ⟨?_, ?_⟩
+  · apply Shape.Local.light false (m := m)
+    · exact hJz
+    · unfold Shape.vd Shape.wild Shape.n
+      simp [hp3]
+      exact hmpos
+    · have hgain : gain s p = min 0 (m - 1) := by
+        unfold gain
+        rw [ite_eq_right hpy, ite_eq_right hpN, ite_eq_left hpD]
+        simp only [← hm]
+      rw [hgain]
+      unfold Shape.depth Shape.vf Shape.vd Shape.wild Shape.n
+      simp [hp3]
+  · unfold Shape.padMin padVal
+    rw [hna, hnb]
+    simp

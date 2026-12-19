@@ -1,4 +1,6 @@
-import Mathlib
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Data.Nat.Prime.Basic
+import Mathlib.Tactic.Push
 
 /-!
 # Goormaghtigh H2 — five-zone carve-out (Zone 5 = the remaining wall)

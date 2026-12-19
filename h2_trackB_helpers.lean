@@ -1,4 +1,11 @@
-import Mathlib
+import Mathlib.Data.Nat.GCD.Basic
+import Mathlib.Data.Nat.Prime.Basic
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Push
+import Mathlib.Tactic.Zify
+import Mathlib.Tactic.LinearCombination
 import quad_ideal_bridge
 import hensel_split
 import h2_free_kills

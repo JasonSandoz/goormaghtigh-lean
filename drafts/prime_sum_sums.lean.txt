@@ -1,0 +1,405 @@
+/-! ## 10. Prime-sum infrastructure (draft, UNCHECKED)
+
+Support lemmas for `primeSum_lower`: factorisation-log identity,
+class splitting of `primeSum (gain s)`, and the `p ∣ N` / `p ∣ D`
+class cost bounds. To be appended inside
+`namespace GoormaghtighH2Spectral`, before the `#print axioms` lines.
+
+Imports: everything used should already arrive transitively
+(`Mathlib.Data.Nat.Factorization.Basic` is imported directly;
+`Real.log_prod`, `finsum_eq_sum_of_support_subset`, `Finset.sum_union`
+via `Cyclic.Global` / `ExponentialBounds`). If a name is not found,
+the likely additions are `Mathlib.Data.Nat.PrimeFin` (for
+`Nat.mem_primeFactors`) and
+`Mathlib.Analysis.SpecialFunctions.Log.Basic` (for `Real.log_prod`).
+No new OAI imports.
+
+UNCERTAIN (flagged for the serialized check):
+* `primeDivisors` def: `Nat.Primes` is a plain `def` for
+  `{p // p.Prime}`, so the `Finset.subtype` result needs defeq
+  unfolding to typecheck as `Finset Nat.Primes`. If it fails, use
+  `show Finset {q // q.Prime} from ...` inside, or the attach/image
+  construction noted at the def.
+* `finsum_eq_sum_of_support_subset` is the additive name generated
+  from `finprod_eq_prod_of_mulSupport_subset` (verified in
+  Mathlib source, `Algebra/BigOperators/Finprod.lean:351`).
+* `Finset.sum_map` / `Finset.subtype_map_of_mem` names verified in
+  source; `Embedding.subtype` coercion in `sum_primeDivisors_eq`
+  may need `simp` massaging (`Function.Embedding.coeFn_mk`).
+* `Nat.prod_factorization_pow_eq_self` verified in
+  `Data/Nat/Factorization/Defs.lean:97` (the old name
+  `factorization_prod_pow_eq_self` is deprecated).
+-/
+
+/-- Prime divisors of `n` as a finset of `Nat.Primes`. -/
+def primeDivisors (n : ℕ) : Finset Nat.Primes :=
+  n.primeFactors.subtype (fun q => q.Prime)
+
+theorem mem_primeDivisors {n : ℕ} {p : Nat.Primes} :
+    p ∈ primeDivisors n ↔ p.val ∣ n ∧ n ≠ 0 := by
+  unfold primeDivisors
+  rw [Finset.mem_subtype, Nat.mem_primeFactors]
+  exact ⟨fun h => ⟨h.2.1, h.2.2⟩, fun h => ⟨p.property, h.1, h.2⟩⟩
+
+/-- Sums over `primeDivisors n` of a function of `p.val` are sums
+over `n.primeFactors`. -/
+theorem sum_primeDivisors_eq (n : ℕ) (F : ℕ → ℝ) :
+    ∑ p ∈ primeDivisors n, F p.val = ∑ q ∈ n.primeFactors, F q := by
+  have hmap : (primeDivisors n).map (Function.Embedding.subtype _)
+      = n.primeFactors := by
+    unfold primeDivisors
+    apply Finset.subtype_map_of_mem
+    intro q hq
+    exact Nat.prime_of_mem_primeFactors hq
+  rw [← hmap, Finset.sum_map]
+  apply Finset.sum_congr rfl
+  intro p _
+  rfl
+
+/-- `∑_{p ∣ n} v_p(n) log p = log n`. -/
+theorem sum_factorization_mul_log {n : ℕ} (hn : n ≠ 0) :
+    ∑ p ∈ primeDivisors n,
+        (n.factorization p.val : ℝ) * Real.log p.val
+      = Real.log n := by
+  rw [sum_primeDivisors_eq]
+  have hprod : (n : ℝ)
+      = ∏ q ∈ n.primeFactors, (q : ℝ) ^ (n.factorization q) := by
+    have h := Nat.prod_factorization_pow_eq_self hn
+    rw [Finsupp.prod, Nat.support_factorization] at h
+    exact_mod_cast h.symm
+  rw [hprod, Real.log_prod]
+  · apply Finset.sum_congr rfl
+    intro q hq
+    rw [Real.log_pow]
+    push_cast
+    ring
+  · intro q hq
+    have hqprime := Nat.prime_of_mem_primeFactors hq
+    positivity
+
+/-- Finsum form of the factorisation-log identity. -/
+theorem finsum_factorization_mul_log {n : ℕ} (hn : n ≠ 0) :
+    ∑ᶠ p : Nat.Primes,
+        (n.factorization p.val : ℝ) * Real.log p.val
+      = Real.log n := by
+  rw [finsum_eq_sum_of_support_subset _
+    (s := primeDivisors n) ?_]
+  · exact sum_factorization_mul_log hn
+  · intro p hp
+    simp only [Function.support, Set.mem_setOf_eq, ne_eq,
+      mul_eq_zero, not_or] at hp
+    rw [mem_primeDivisors]
+    refine ⟨?_, hn⟩
+    -- `factorization p ≠ 0` and `p` prime give `p ∣ n`.
+    by_contra hndvd
+    apply hp.1
+    have h : n.factorization p.val = 0 := by
+      rw [Nat.factorization_def n p.property]
+      exact padicValNat.eq_zero_of_not_dvd hndvd
+    rw [h]
+    norm_num
+
+/-- `∑_{p ∣ n} log p ≤ log n` (each `v_p(n) ≥ 1` on the class). -/
+theorem sum_log_primeDivisors_le {n : ℕ} (hn : n ≠ 0) :
+    ∑ p ∈ primeDivisors n, Real.log p.val ≤ Real.log n := by
+  rw [← sum_factorization_mul_log hn]
+  apply Finset.sum_le_sum
+  intro p hp
+  rw [mem_primeDivisors] at hp
+  have hfact : 1 ≤ n.factorization p.val :=
+    p.property.factorization_pos_of_dvd hn hp.1
+  have hlog : 0 ≤ Real.log p.val :=
+    Real.log_nonneg (by exact_mod_cast p.property.one_le)
+  have hfactR : (1 : ℝ) ≤ n.factorization p.val := by
+    exact_mod_cast hfact
+  nlinarith [hlog, hfactR]
+
+/-! ### Gain values by class -/
+
+theorem gain_of_dvd_N {s : Sol} {p : Nat.Primes}
+    (hpy : ¬ p.val ∣ s.y) (hpN : p.val ∣ N s) :
+    gain s p = min 0 (-1 + ((N s).factorization p.val : ℝ) / 3) := by
+  unfold gain
+  rw [ite_eq_right hpy, ite_eq_left hpN]
+
+theorem gain_of_dvd_D {s : Sol} {p : Nat.Primes}
+    (hpy : ¬ p.val ∣ s.y) (hpN : ¬ p.val ∣ N s)
+    (hpD : p.val ∣ D s) :
+    gain s p = min 0 (((D s).factorization p.val : ℝ) / 2 - 1) := by
+  unfold gain
+  rw [ite_eq_right hpy, ite_eq_right hpN, ite_eq_left hpD]
+
+theorem gain_eq_zero_of_not_dvd {s : Sol} {p : Nat.Primes}
+    (hpy : ¬ p.val ∣ s.y) (hpN : ¬ p.val ∣ N s)
+    (hpD : ¬ p.val ∣ D s) (hp3 : p.val ≠ 3) :
+    gain s p = 0 := by
+  unfold gain
+  rw [ite_eq_right hpy, ite_eq_right hpN, ite_eq_right hpD,
+    ite_eq_right hp3]
+
+/-! ### Disjointness of the classes -/
+
+theorem primeDivisors_disjoint_of_forall {a b : ℕ}
+    (h : ∀ p : Nat.Primes, p.val ∣ a → ¬ p.val ∣ b) :
+    Disjoint (primeDivisors a) (primeDivisors b) := by
+  rw [Finset.disjoint_left]
+  intro p hp hp'
+  rw [mem_primeDivisors] at hp hp'
+  exact h p hp.1 hp'.1
+
+theorem not_dvd_N_of_dvd_y {s : Sol} {p : Nat.Primes}
+    (hpy : p.val ∣ s.y) : ¬ p.val ∣ N s := by
+  intro hpN
+  have h3y : p.val ∣ 3 * s.y := Dvd.dvd.mul_left hpy 3
+  have h1 : p.val ∣ N s - 3 * s.y := Nat.dvd_sub hpN h3y
+  unfold N at h1
+  rw [Nat.add_sub_cancel_left] at h1
+  exact p.property.not_dvd_one h1
+
+theorem not_dvd_D_of_dvd_y {s : Sol} {p : Nat.Primes}
+    (hpy : p.val ∣ s.y) : ¬ p.val ∣ D s := by
+  intro hpD
+  have h1 : p.val ∣ s.y - D s := Nat.dvd_sub hpy hpD
+  unfold D at h1
+  rw [Nat.sub_sub_self (by have := s.hy; omega : 1 ≤ s.y)] at h1
+  exact p.property.not_dvd_one h1
+
+theorem not_dvd_D_of_dvd_N {s : Sol} {p : Nat.Primes}
+    (hpN : p.val ∣ N s) : ¬ p.val ∣ D s := by
+  intro hpD
+  -- Common divisor of `N = 3y+1` and `D = y-1` divides `4`;
+  -- but `D` is odd (`y` even), so `p ≠ 2`, contradiction.
+  have h4 : p.val ∣ 4 := by
+    have h1 : p.val ∣ N s - 3 * D s :=
+      Nat.dvd_sub hpN (Dvd.dvd.mul_left hpD 3)
+    have hy : 1 ≤ s.y := by have := s.hy; omega
+    have heq : N s - 3 * D s = 4 := by
+      unfold N D
+      omega
+    rwa [heq] at h1
+  have hp2 : p.val ∣ 2 := by
+    have h' : p.val ∣ 2 ^ 2 := by
+      have h42 : (4 : ℕ) = 2 ^ 2 := by norm_num
+      rwa [h42] at h4
+    exact p.property.dvd_of_dvd_pow h'
+  have hpeq2 : p.val = 2 :=
+    (Nat.prime_dvd_prime_iff_eq p.property Nat.prime_two).mp hp2
+  rw [hpeq2] at hpD
+  unfold D at hpD
+  have h4y := s.h4
+  omega
+
+theorem disjoint_primeDivisors_y_N (s : Sol) :
+    Disjoint (primeDivisors s.y) (primeDivisors (N s)) :=
+  primeDivisors_disjoint_of_forall fun _ hpy => not_dvd_N_of_dvd_y hpy
+
+theorem disjoint_primeDivisors_y_D (s : Sol) :
+    Disjoint (primeDivisors s.y) (primeDivisors (D s)) :=
+  primeDivisors_disjoint_of_forall fun _ hpy => not_dvd_D_of_dvd_y hpy
+
+theorem disjoint_primeDivisors_N_D (s : Sol) :
+    Disjoint (primeDivisors (N s)) (primeDivisors (D s)) :=
+  primeDivisors_disjoint_of_forall fun _ hpN => not_dvd_D_of_dvd_N hpN
+
+/-! ### Class cost bounds
+
+Termwise: for `k = v_p(N) ≥ 1`,
+`min 0 (-1 + k/3) ≥ -(2/3) k` (both branches: `0 ≥ -(2/3)k` and
+`-1 + k/3 + (2/3)k = k - 1 ≥ 0`). Similarly
+`min 0 (k/2 - 1) ≥ -(1/2) k` for `k ≥ 1`. Summing against
+`log p ≥ 0` and using the factorisation-log identity gives the
+audit §3 costs `-(2/3) log N` and `-(1/2) log D` directly,
+without the `∑_{p∣N} log p ≤ log N` detour. -/
+
+theorem sum_gain_N_ge (s : Sol) :
+    -(2 / 3) * Real.log (N s)
+      ≤ ∑ p ∈ primeDivisors (N s), gain s p * Real.log p.val := by
+  have hN0 : N s ≠ 0 := by unfold N; omega
+  rw [← sum_factorization_mul_log hN0, Finset.mul_sum]
+  apply Finset.sum_le_sum
+  intro p hp
+  rw [mem_primeDivisors] at hp
+  have hpy : ¬ p.val ∣ s.y := by
+    intro h
+    exact not_dvd_N_of_dvd_y h hp.1
+  rw [gain_of_dvd_N hpy hp.1]
+  have hfact : 1 ≤ (N s).factorization p.val :=
+    p.property.factorization_pos_of_dvd hN0 hp.1
+  have hfactR : (1 : ℝ) ≤ (N s).factorization p.val := by
+    exact_mod_cast hfact
+  have hlog : 0 ≤ Real.log p.val :=
+    Real.log_nonneg (by exact_mod_cast p.property.one_le)
+  have hgain : -(2 / 3) * ((N s).factorization p.val : ℝ)
+      ≤ min 0 (-1 + ((N s).factorization p.val : ℝ) / 3) := by
+    apply le_min
+    · nlinarith [hfactR]
+    · linarith [hfactR]
+  calc -(2 / 3) * (((N s).factorization p.val : ℝ) * Real.log p.val)
+      = (-(2 / 3) * ((N s).factorization p.val : ℝ))
+          * Real.log p.val := by ring
+    _ ≤ min 0 (-1 + ((N s).factorization p.val : ℝ) / 3)
+          * Real.log p.val :=
+        mul_le_mul_of_nonneg_right hgain hlog
+
+theorem sum_gain_D_ge (s : Sol) :
+    -(1 / 2) * Real.log (D s)
+      ≤ ∑ p ∈ primeDivisors (D s), gain s p * Real.log p.val := by
+  have hD0 : D s ≠ 0 := by unfold D; have := s.hy; omega
+  rw [← sum_factorization_mul_log hD0, Finset.mul_sum]
+  apply Finset.sum_le_sum
+  intro p hp
+  rw [mem_primeDivisors] at hp
+  have hpy : ¬ p.val ∣ s.y := by
+    intro h
+    exact not_dvd_D_of_dvd_y h hp.1
+  have hpN : ¬ p.val ∣ N s := by
+    intro h
+    exact not_dvd_D_of_dvd_N h hp.1
+  rw [gain_of_dvd_D hpy hpN hp.1]
+  have hfact : 1 ≤ (D s).factorization p.val :=
+    p.property.factorization_pos_of_dvd hD0 hp.1
+  have hfactR : (1 : ℝ) ≤ (D s).factorization p.val := by
+    exact_mod_cast hfact
+  have hlog : 0 ≤ Real.log p.val :=
+    Real.log_nonneg (by exact_mod_cast p.property.one_le)
+  have hgain : -(1 / 2) * ((D s).factorization p.val : ℝ)
+      ≤ min 0 (((D s).factorization p.val : ℝ) / 2 - 1) := by
+    apply le_min
+    · nlinarith [hfactR]
+    · linarith [hfactR]
+  calc -(1 / 2) * (((D s).factorization p.val : ℝ) * Real.log p.val)
+      = (-(1 / 2) * ((D s).factorization p.val : ℝ))
+          * Real.log p.val := by ring
+    _ ≤ min 0 (((D s).factorization p.val : ℝ) / 2 - 1)
+          * Real.log p.val :=
+        mul_le_mul_of_nonneg_right hgain hlog
+
+/-! ### Splitting `primeSum (gain s)` -/
+
+/-- The prime `3` as an element of `Nat.Primes`. -/
+def primeThree : Nat.Primes := ⟨3, by norm_num⟩
+
+theorem primeThree_val : primeThree.val = 3 := rfl
+
+theorem not_three_dvd_N (s : Sol) : ¬ 3 ∣ N s := by
+  unfold N
+  omega
+
+theorem not_three_dvd_D (s : Sol) : ¬ 3 ∣ D s := by
+  unfold D
+  rcases s.hmod with h | h <;> omega
+
+/-- Exact splitting of `primeSum (gain s)` into the three divisor
+classes plus the `p = 3` term, present exactly when `3 ∤ y`
+(the `y ≡ 8 (mod 12)` branch; when `3 ∣ y` the prime 3 is already
+in the Active class and there is no extra term — branch
+exclusivity from audit §3). -/
+theorem primeSum_gain_eq (s : Sol) :
+    primeSum (gain s)
+      = (∑ p ∈ primeDivisors s.y, gain s p * Real.log p.val)
+        + (∑ p ∈ primeDivisors (N s), gain s p * Real.log p.val)
+        + (∑ p ∈ primeDivisors (D s), gain s p * Real.log p.val)
+        + (if 3 ∣ s.y then 0 else -(1 / 2) * Real.log 3) := by
+  have hy0 : s.y ≠ 0 := by have := s.hy; omega
+  have hN0 : N s ≠ 0 := by unfold N; omega
+  have hD0 : D s ≠ 0 := by unfold D; have := s.hy; omega
+  set T : Finset Nat.Primes :=
+    primeDivisors s.y ∪ primeDivisors (N s) ∪ primeDivisors (D s)
+      ∪ {primeThree} with hT
+  have hsum : primeSum (gain s)
+      = ∑ p ∈ T, gain s p * Real.log p.val := by
+    unfold primeSum
+    apply finsum_eq_sum_of_support_subset
+    intro p hp
+    simp only [Function.support, Set.mem_setOf_eq, ne_eq,
+      mul_eq_zero, not_or] at hp
+    by_contra hpT
+    rw [hT] at hpT
+    simp only [Finset.mem_union, Finset.mem_singleton,
+      mem_primeDivisors, not_or, not_and] at hpT
+    -- Outside `T`: `p ∤ y, N, D` and `p ≠ 3`, so `gain s p = 0`.
+    have hpy : ¬ p.val ∣ s.y := fun h => hpT.1.1.1 h hy0
+    have hpN : ¬ p.val ∣ N s := fun h => hpT.1.1.2 h hN0
+    have hpD : ¬ p.val ∣ D s := fun h => hpT.1.2 h hD0
+    have hp3 : p.val ≠ 3 := by
+      intro h
+      apply hpT.2
+      apply Subtype.ext
+      rw [h, primeThree_val]
+    exact hp.1 (gain_eq_zero_of_not_dvd hpy hpN hpD hp3)
+  rw [hsum, hT]
+  have hdisj1 : Disjoint
+      (primeDivisors s.y ∪ primeDivisors (N s))
+      (primeDivisors (D s)) := by
+    rw [Finset.disjoint_union_left]
+    exact ⟨disjoint_primeDivisors_y_D s,
+      disjoint_primeDivisors_N_D s⟩
+  by_cases h3y : 3 ∣ s.y
+  · -- `primeThree` already in the Active class; no extra term.
+    have hmem : primeThree ∈ primeDivisors s.y := by
+      rw [mem_primeDivisors, primeThree_val]
+      exact ⟨h3y, hy0⟩
+    have hT' : primeDivisors s.y ∪ primeDivisors (N s)
+        ∪ primeDivisors (D s) ∪ {primeThree}
+        = primeDivisors s.y ∪ primeDivisors (N s)
+          ∪ primeDivisors (D s) := by
+      rw [Finset.union_eq_left]
+      intro p hp
+      rw [Finset.mem_singleton] at hp
+      rw [hp]
+      exact Finset.mem_union_left _ (Finset.mem_union_left _ hmem)
+    rw [hT', Finset.sum_union hdisj1,
+      Finset.sum_union (disjoint_primeDivisors_y_N s),
+      ite_eq_left h3y]
+    ring
+  · -- `primeThree` in no class; contributes `-(1/2) log 3`.
+    have hnotmem : primeThree ∉ primeDivisors s.y
+        ∪ primeDivisors (N s) ∪ primeDivisors (D s) := by
+      simp only [Finset.mem_union, mem_primeDivisors,
+        primeThree_val, not_or, not_and]
+      exact ⟨⟨fun h _ => h3y h,
+        fun h _ => not_three_dvd_N s h⟩,
+        fun h _ => not_three_dvd_D s h⟩
+    have hdisj2 : Disjoint
+        (primeDivisors s.y ∪ primeDivisors (N s)
+          ∪ primeDivisors (D s)) {primeThree} := by
+      rw [Finset.disjoint_singleton_right]
+      exact hnotmem
+    have hgain3 : gain s primeThree = -1 / 2 := by
+      unfold gain
+      rw [primeThree_val, ite_eq_right h3y,
+        ite_eq_right (not_three_dvd_N s),
+        ite_eq_right (not_three_dvd_D s)]
+    rw [Finset.sum_union hdisj2, Finset.sum_union hdisj1,
+      Finset.sum_union (disjoint_primeDivisors_y_N s),
+      Finset.sum_singleton, hgain3, primeThree_val,
+      ite_eq_right h3y]
+    ring
+
+/-- Interface form for the assembly: per-class lower bounds plus
+the branch-exclusive `p = 3` term bound `primeSum (gain s)`
+from below. The assembly supplies the Active-class bound `A`;
+`B = -(2/3) log (N s)` and `C = -(1/2) log (D s)` can be taken
+from `sum_gain_N_ge` / `sum_gain_D_ge`. -/
+theorem primeSum_gain_ge_of_classes (s : Sol) {A B C : ℝ}
+    (hA : A ≤ ∑ p ∈ primeDivisors s.y,
+      gain s p * Real.log p.val)
+    (hB : B ≤ ∑ p ∈ primeDivisors (N s),
+      gain s p * Real.log p.val)
+    (hC : C ≤ ∑ p ∈ primeDivisors (D s),
+      gain s p * Real.log p.val) :
+    A + B + C + (if 3 ∣ s.y then 0 else -(1 / 2) * Real.log 3)
+      ≤ primeSum (gain s) := by
+  rw [primeSum_gain_eq]
+  linarith [hA, hB, hC]
+
+/-- Specialised interface with the `N`/`D` costs already inserted:
+only the Active-class lower bound remains to be supplied. -/
+theorem primeSum_gain_ge_of_active (s : Sol) {A : ℝ}
+    (hA : A ≤ ∑ p ∈ primeDivisors s.y,
+      gain s p * Real.log p.val) :
+    A + (-(2 / 3) * Real.log (N s)) + (-(1 / 2) * Real.log (D s))
+        + (if 3 ∣ s.y then 0 else -(1 / 2) * Real.log 3)
+      ≤ primeSum (gain s) :=
+  primeSum_gain_ge_of_classes s hA (sum_gain_N_ge s)
+    (sum_gain_D_ge s)

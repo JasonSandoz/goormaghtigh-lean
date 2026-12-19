@@ -8,7 +8,13 @@
 -- and 0 < u₀ < D, 0 < 2 * zz < D force u₀ = 2 * zz. No `sorry` remains
 -- (grep-verified); the patched proof is still UNCHECKED.
 -- Credit: Gemini (Google) Neon High — theorem guidance.
-import Mathlib
+import Mathlib.Algebra.Order.GroupWithZero.Defs
+import Mathlib.Algebra.Order.Ring.Abs
+import Mathlib.Data.ZMod.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Ring
 
 /-! # Goormaghtigh H2 (`n = 2t ≥ 4`) — Theory 1: Dual-Number Congruence & Non-Principal Square Kill
 
