@@ -1,4 +1,15 @@
-import Mathlib
+import Mathlib.Algebra.Order.GroupWithZero.Basic
+import Mathlib.Algebra.Order.Ring.Abs
+import Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import Mathlib.Algebra.Ring.GeomSum
+import Mathlib.Algebra.Ring.Parity
+import Mathlib.Data.Int.Basic
+import Mathlib.Data.Nat.GCD.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 
 /- Pell descent chunk (scratch): the Yuan/He half of H1, elementarily.
    Design: lab/round3-outside.md section 2 (Outside agent's descent,

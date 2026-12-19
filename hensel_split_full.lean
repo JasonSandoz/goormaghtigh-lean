@@ -1,4 +1,14 @@
-import Mathlib
+import Mathlib.Algebra.Ring.Parity
+import Mathlib.Data.Int.Basic
+import Mathlib.Data.Int.GCD
+import Mathlib.Data.Nat.GCD.Basic
+import Mathlib.Data.Nat.Prime.Basic
+import Mathlib.RingTheory.Coprime.Lemmas
+import Mathlib.Tactic.Ext
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 -- import quad_ideal_bridge (concatenated in check assemblies)
 
 /-!

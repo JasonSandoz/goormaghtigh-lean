@@ -1,4 +1,10 @@
-import Mathlib
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring.Basic
+import Mathlib.Tactic.ByContra
+import Mathlib.RingTheory.Ideal.Basic
+import Mathlib.Algebra.Ring.Parity
 
 /-!
 # Quadratic-order bridge for H1 finite bases — SKELETON, UNCHECKED
