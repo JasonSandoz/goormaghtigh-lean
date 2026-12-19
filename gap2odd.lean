@@ -1,4 +1,18 @@
-import Mathlib
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Algebra.Divisibility.Basic
+import Mathlib.Algebra.Order.GroupWithZero.Basic
+import Mathlib.Algebra.Ring.Parity
+import Mathlib.Data.Nat.ModEq
+import Mathlib.Data.Nat.Prime.Basic
+import Mathlib.Data.Nat.Prime.Int
+import Mathlib.Logic.Function.Iterate
+import Mathlib.RingTheory.Multiplicity
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Ring
 
 /- Gap-two odd-odd exclusion (Round 9, Phase A).
    For odd smaller base y = 2u+1 (u >= 1), larger base x = y+2 = 2u+3,

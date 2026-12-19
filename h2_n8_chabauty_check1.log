@@ -1,0 +1,3 @@
+'GoormaghtighH2N8.count_fp_seven' depends on axioms: [propext]
+'GoormaghtighH2N8.torsion_trivial_of_dvd' depends on axioms: [propext, Quot.sound]
+'GoormaghtighH2N8.no_repunit_eight_solution' depends on axioms: [propext, Classical.choice, Quot.sound]

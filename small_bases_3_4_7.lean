@@ -1,4 +1,8 @@
-import Mathlib
+import Mathlib.Data.Nat.Prime.Basic
+import Mathlib.Data.Nat.Prime.Int
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.LinearCombination
 
 /- Unconditional p-adic closure of the three remaining small prime/prime-power
    bases a ∈ {3, 4, 7} for H1 (M = 2*k + 1 >= 5, i.e. k >= 2).

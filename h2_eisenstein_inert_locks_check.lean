@@ -1,4 +1,24 @@
-import Mathlib
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Zify
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.ByContra
+import Mathlib.Data.Nat.Factorization.Basic
+import Mathlib.Data.Nat.PrimeFin
+import Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity
+import Mathlib.NumberTheory.LegendreSymbol.Basic
+import Mathlib.Data.ZMod.Basic
+import Mathlib.Data.Nat.Totient
+import Mathlib.GroupTheory.OrderOfElement
+import Mathlib.Algebra.Group.Units.Basic
+import Mathlib.Data.Fintype.Card
+import Mathlib.RingTheory.Coprime.Basic
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Data.Finsupp.Basic
+import Mathlib.Algebra.Ring.Parity
+import Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
 -- === DEP: h2_y_mod4_eq2_kill.lean ===
 
 /-!

@@ -1,4 +1,13 @@
-import Mathlib
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Algebra.Ring.Parity
+import Mathlib.Data.Int.Lemmas
+import Mathlib.Data.Nat.Choose.Basic
+import Mathlib.Data.Nat.Prime.Basic
+import Mathlib.Data.Nat.Prime.Int
+import Mathlib.RingTheory.Coprime.Basic
 import small_bases_3_4_7
 import quad_ideal_bridge
 import hensel_split

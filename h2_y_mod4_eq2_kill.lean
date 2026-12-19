@@ -1,4 +1,25 @@
-import Mathlib
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.Zify
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Algebra.Group.Units.Defs
+import Mathlib.Algebra.Ring.MinimalAxioms
+import Mathlib.Algebra.Ring.Parity
+import Mathlib.Data.Finsupp.Basic
+import Mathlib.Data.Int.Lemmas
+import Mathlib.Data.List.Basic
+import Mathlib.Data.Nat.Factorization.Basic
+import Mathlib.Data.Nat.Prime.Basic
+import Mathlib.Data.Nat.Totient
+import Mathlib.Data.ZMod.Basic
+import Mathlib.FieldTheory.Finite.Basic
+import Mathlib.GroupTheory.OrderOfElement
+import Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
+import Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity
+import Mathlib.RingTheory.Coprime.Basic
 
 /-!
 # Goormaghtigh H2 (`n = 2t ≥ 4`) — Complete Annihilation of ALL `y ≡ 2 (mod 4)`

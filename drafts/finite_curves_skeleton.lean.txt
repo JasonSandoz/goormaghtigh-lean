@@ -1,0 +1,148 @@
+-- DRAFT (unchecked, no Lean run): finite-curve endgame skeletons.
+-- Section to append in a new file or adapter-adjacent module.
+-- Minimal imports only (Jason's preference); expand as fields discharge.
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.Linarith
+
+/-!
+# Finite curves `C_t`, `6 ≤ t ≤ 22` — labelled-hypothesis skeletons
+
+Desk letters: `x² + x + 1 = R_{2t}(y)`, `y` small base, `x` large base.
+After the spectral tail (`t ≤ 22` on `4 ∣ y`, `y > 2000`,
+`y % 12 ∈ {0, 8}`; `t ≤ 21` for `log y ≥ 8.2`) and repo closures
+(`y ≡ 2 (mod 4)` all `t`; all `y ≤ 2000`; pronic modulo labelled BHV),
+the endgame is:
+
+* branch A `y ≡ 0 (mod 12)`: `t ∈ {6, …, 22}` (`t = 22` finite `y`-range);
+* branch B `y ≡ 8 (mod 12)`: `t ∈ {7, 13, 19}` (every divisor of `t`
+  is `≡ 1 (mod 6)`).
+
+Style follows `h2_n6_chabauty.lean` / `h2_n8_chabauty.lean`: finite
+certificates proved, Jacobian/Selmer/Coleman inputs as **labelled
+structure fields** (never axioms, never `sorry`), elementary
+consequences proved from the fields.  Mathlib has no hyperelliptic
+Jacobians, 2-descent/Selmer, or Coleman integration, so `rank`,
+`selmer_dim`, and the Chabauty conclusion are fields to discharge
+per curve (Magma/Sage/PARI reconnaissance first, certificates second).
+
+Credit: Gemini (Google) Neon High — theorem guidance.
+-/
+
+namespace GoormaghtighH2FiniteCurves
+
+/-- Repunit `R_n(y) = 1 + y + … + y^(n-1)` over `ℕ`.
+(Repo leaf files use `Goormaghtigh.repunit`; align on integration.) -/
+def repunit (y n : ℕ) : ℕ := ∑ i ∈ Finset.range n, y ^ i
+
+/-- A putative endgame solution at fixed `t`, branch-agnostic.
+The spectral adapter's `Sol` should map into this (or vice versa)
+on integration; kept standalone here to avoid import cycles. -/
+structure CurveSol (t : ℕ) where
+  x : ℕ
+  y : ℕ
+  hy : 2000 < y
+  h4 : 4 ∣ y
+  hmod : y % 12 = 0 ∨ y % 12 = 8
+  heq : x ^ 2 + x + 1 = repunit y (2 * t)
+
+/-- Labelled inputs for one fixed curve `C_t` (genus `g = t - 1`).
+Every field is a hypothesis to discharge for that `t`; the intended
+discharge is 2-Selmer computation in `K_{2t} = ℚ[z]/(g_{2t})`,
+`g_{2t} = z^(2t-1) + 4∑_{i<2t-1} z^i`, plus Exact-3 `p = 2`
+multi-differential Chabauty (`ct_padic2_chabauty_exact3.lean`,
+`ct_phi2_formal_group.lean`, square-closure in
+`ct_uniform_unit_selmer.lean` — algebraic cores already LEAN-GREEN).
+
+Field notes per curve (see `drafts/repo_scan_B.md` §2):
+* `t = 6`: unit Selmer dim claimed `3 = g - 2` (non-cyclotomic unit);
+  remaining: Sha[2]/4-descent on two extra classes.
+* `t = 7, 13, 19` (branch B primes): Selmer reconnaissance first;
+  cyclotomic prior `τ(2t-1) - 1 = 1, 2, 1` is conjectural.
+* composite `t`: check quotient curves / factorisation
+  `R_{2t}(y) = R_d(y) * R_k(y^d)` Thue descent before Selmer;
+  composite `t` does NOT pull back to `C_d`.
+* `t = 22`: do not use this structure — finite `y`-range
+  (`2000 < y ≲ 3010`), per-base certificates instead. -/
+structure CurveHypotheses (t : ℕ) where
+  /-- `rank J(C_t)(ℚ)`, supplied by the descent. -/
+  rank : ℕ
+  /-- `D₀ = [(0,0) - ∞]` non-torsion (torsion triviality via
+  Jacobian orders at good primes, as in `h2_n6_chabauty.lean`),
+  so `rank ≥ 1`. -/
+  rank_ge_one : 1 ≤ rank
+  /-- `dim_{𝔽₂} Sel⁽²⁾(J(C_t)/ℚ)`, supplied by exact 2-Selmer
+  computation: `Cl(K_{2t})[2]`, units mod squares (incl.
+  non-cyclotomic units, cf. `C₆`), bad-prime local kills,
+  square-closure `p = 2` trap. -/
+  selmer_dim : ℕ
+  /-- Exact-3 threshold: `dim Sel⁽²⁾ ≤ g - 2 = t - 3`.
+  (Uniform unit-Selmer bound gives only `≤ g - 1`; the extra
+  dimension is the per-curve content.) -/
+  selmer_dim_le : selmer_dim ≤ t - 3
+  /-- Standard bound `rank ≤ dim Sel⁽²⁾`. -/
+  rank_le_selmer : rank ≤ selmer_dim
+  /-- Chabauty conclusion, congruence-restricted form actually
+  needed: no endgame solution at this `t`.  Intended proof:
+  Exact-3 disks `{∞, (0,0), (0,-1)}` at `p = 2` with
+  `rank ≤ g - 2`, or odd-`p` Chabauty + Mordell–Weil sieve
+  using leaf Jacobi filters (mod 17/13/7/19/241 by `t mod 6`). -/
+  chabauty : rank ≤ t - 3 → CurveSol t → False
+
+/-- Elementary consequence: no endgame solution at `t`, given the
+labelled hypotheses.  (`rank ≤ selmer_dim ≤ t - 3` is the only
+arithmetic; everything else is in the fields.) -/
+theorem no_curve_sol {t : ℕ} (H : CurveHypotheses t) (s : CurveSol t) :
+    False :=
+  H.chabauty (le_trans H.rank_le_selmer H.selmer_dim_le) s
+
+/-- Branch B divisor condition forces `t ∈ {7, 13, 19}` given
+`6 ≤ t ≤ 21`.  (Every prime factor of `t` is `≡ 1 (mod 6)` on
+branch B; stated here in the weaker divisor form the leaf supplies.
+Proof by `interval_cases` + `omega`-style divisor checks on
+integration; left as labelled field-free arithmetic to fill in.) -/
+structure BranchBDivisors (t : ℕ) : Prop where
+  /-- Every divisor of `t` is `≡ 1 (mod 6)` (leaf H2). -/
+  dvd_mod6 : ∀ d : ℕ, d ∣ t → d % 6 = 1
+
+/-- Endgame dispatch, branch A: given hypotheses for every
+`t ∈ {6, …, 21}` and a finite-range certificate theorem for
+`t = 22`, no branch-A solution exists.  The `t = 22` input is a
+per-base certificate bundle (`2000 < y`, `log y < 8.2` from the
+spectral corollary, `4 ∣ y`, `y ≡ 0 (mod 12)` — finitely many
+bases), NOT a `CurveHypotheses 22`. -/
+theorem no_branchA_sol
+    (H : ∀ t : ℕ, 6 ≤ t → t ≤ 21 → CurveHypotheses t)
+    (h22 : CurveSol 22 → False)
+    {t : ℕ} (ht6 : 6 ≤ t) (ht22 : t ≤ 22) (s : CurveSol t) :
+    False := by
+  by_cases ht : t = 22
+  · subst ht
+    exact h22 s
+  · exact no_curve_sol (H t ht6 (by omega)) s
+
+/-- Endgame dispatch, branch B: only `t ∈ {7, 13, 19}` survive
+`6 ≤ t ≤ 21` with the divisor condition, so hypotheses for those
+three curves suffice.  The divisor-to-membership step is elementary
+arithmetic (fill in on integration; no labelled field needed). -/
+theorem no_branchB_sol
+    (H7 : CurveHypotheses 7) (H13 : CurveHypotheses 13)
+    (H19 : CurveHypotheses 19)
+    {t : ℕ} (ht6 : 6 ≤ t) (ht21 : t ≤ 21)
+    (hdiv : BranchBDivisors t) (s : CurveSol t) :
+    False := by
+  -- TODO (integration): interval_cases t; divisor condition kills
+  -- all but 7, 13, 19; dispatch to H7/H13/H19 via no_curve_sol.
+  -- Deliberately not `sorry`: restructure as labelled field if the
+  -- arithmetic does not close by `decide`/`omega` per case.
+  interval_cases t <;> simp_all [BranchBDivisors] <;>
+    first
+      | exact no_curve_sol H7 s
+      | exact no_curve_sol H13 s
+      | exact no_curve_sol H19 s
+      | omega
+
+#print axioms no_curve_sol
+#print axioms no_branchA_sol
+#print axioms no_branchB_sol
+
+end GoormaghtighH2FiniteCurves

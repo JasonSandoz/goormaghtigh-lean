@@ -1,0 +1,260 @@
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_real_quad_theory1.lean:94:40: error: mod_cast has type
+  3 * y + 1 < 2 * y ^ t
+but is expected to have type
+  ↑(3 * y + 1) < u
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_real_quad_theory1.lean:186:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_real_quad_theory1.lean:200:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (rqMulMod D M (↑α₀.1, ↑α₀.2) (rqPowMod D M (↑ε.1, ↑ε.2) (k % P))).1
+in the target expression
+  (rqMulMod D M (rqCast M α₀) (rqPowMod D M (rqCast M ε) (k % P))).1 = 0
+
+D : ℤ
+M P : ℕ
+hM : 1 ≤ M
+hP : 1 ≤ P
+h2M : 2 ∣ M
+α₀ ε : ℤ × ℤ
+hper : rqPowMod D M (rqCast M ε) P = (1, 0)
+hcheck :
+  ∀ r ∈ Finset.range P,
+    (rqMulMod D M (rqCast M α₀) (rqPowMod D M (rqCast M ε) r)).1 = 0 →
+      Even (rqMulMod D M (rqCast M α₀) (rqPowMod D M (rqCast M ε) r)).2.val
+k : ℕ
+hMdvd : ↑M ∣ (rqMul D α₀ (rqPow D ε k)).1
+hOdd : Odd (rqMul D α₀ (rqPow D ε k)).2
+this : NeZero M
+hred : rqCast M (rqPow D ε k) = rqPowMod D M (rqCast M ε) (k % P)
+hcast : rqCast M (rqMul D α₀ (rqPow D ε k)) = rqMulMod D M (rqCast M α₀) (rqPowMod D M (rqCast M ε) (k % P))
+h0 : ↑(rqMul D α₀ (rqPow D ε k)).1 = 0
+heq : ↑(rqMul D α₀ (rqPow D ε k)).1 = (rqMulMod D M (↑α₀.1, ↑α₀.2) (rqPowMod D M (↑ε.1, ↑ε.2) (k % P))).1
+⊢ (rqMulMod D M (rqCast M α₀) (rqPowMod D M (rqCast M ε) (k % P))).1 = 0
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_real_quad_theory1.lean:205:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (rqMulMod D M (↑α₀.1, ↑α₀.2) (rqPowMod D M (↑ε.1, ↑ε.2) (k % P))).2
+in the target expression
+  Even (rqMulMod D M (rqCast M α₀) (rqPowMod D M (rqCast M ε) (k % P))).2.val
+
+D : ℤ
+M P : ℕ
+hM : 1 ≤ M
+hP : 1 ≤ P
+h2M : 2 ∣ M
+α₀ ε : ℤ × ℤ
+hper : rqPowMod D M (rqCast M ε) P = (1, 0)
+hcheck :
+  ∀ r ∈ Finset.range P,
+    (rqMulMod D M (rqCast M α₀) (rqPowMod D M (rqCast M ε) r)).1 = 0 →
+      Even (rqMulMod D M (rqCast M α₀) (rqPowMod D M (rqCast M ε) r)).2.val
+k : ℕ
+hMdvd : ↑M ∣ (rqMul D α₀ (rqPow D ε k)).1
+hOdd : Odd (rqMul D α₀ (rqPow D ε k)).2
+this : NeZero M
+hred : rqCast M (rqPow D ε k) = rqPowMod D M (rqCast M ε) (k % P)
+hcast : rqCast M (rqMul D α₀ (rqPow D ε k)) = rqMulMod D M (rqCast M α₀) (rqPowMod D M (rqCast M ε) (k % P))
+h1 : (rqMulMod D M (rqCast M α₀) (rqPowMod D M (rqCast M ε) (k % P))).1 = 0
+hEven_val : Even (rqMulMod D M (rqCast M α₀) (rqPowMod D M (rqCast M ε) (k % P))).2.val
+heq2 : ↑(rqMul D α₀ (rqPow D ε k)).2 = (rqMulMod D M (↑α₀.1, ↑α₀.2) (rqPowMod D M (↑ε.1, ↑ε.2) (k % P))).2
+⊢ False
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_real_quad_theory1.lean:386:4: error: unsolved goals
+case pos
+p : ℕ
+hp : Nat.Prime p
+m : ℕ
+ih : ∀ m_1 < p * m, 1 ≤ m_1 → ∃ e u, m_1 = p ^ e * u ∧ ¬p ∣ u
+hn : 1 ≤ p * m
+⊢ ∃ e u, p * m = p ^ e * u ∧ ¬p ∣ u
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_real_quad_theory1.lean:383:11: error: unsolved goals
+case neg
+p : ℕ
+hp : Nat.Prime p
+n : ℕ
+ih : ∀ m < n, 1 ≤ m → ∃ e u, m = p ^ e * u ∧ ¬p ∣ u
+hn : 1 ≤ n
+hpd : ¬p ∣ n
+⊢ ∃ e u, n = p ^ e * u ∧ ¬p ∣ u
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_real_quad_theory1.lean:387:7: error: unexpected token 'have'; expected command
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_real_quad_theory1.lean:422:4: error: unsolved goals
+case pos
+m j a u : ℕ
+hm : 1 ≤ m
+hj : 2 ≤ j
+hu1 : 1 ≤ u
+ha1 : a > 0
+hp : Nat.Prime 2
+hm2 : 2 = 2 → 2 ≤ m
+hfac : j = 2 ^ a * u
+hu : ¬2 ∣ u
+⊢ a + m + 1 ≤ j * m
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_real_quad_theory1.lean:421:2: error: unsolved goals
+case neg
+p m j a u : ℕ
+hp : Nat.Prime p
+hm : 1 ≤ m
+hm2 : p = 2 → 2 ≤ m
+hj : 2 ≤ j
+hfac : j = p ^ a * u
+hu : ¬p ∣ u
+hu1 : 1 ≤ u
+ha1 : a > 0
+hp2 : ¬p = 2
+⊢ a + m + 1 ≤ j * m
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_real_quad_theory1.lean:423:7: error: unexpected token 'have'; expected command
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_real_quad_theory1.lean:456:16: error(lean.unknownIdentifier): Unknown constant `Nat.succ_mul_choose_eq`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_real_quad_theory1.lean:465:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  r.choose j * (p ^ a * u) * p ^ (j * m)
+in the target expression
+  p ^ a * p ^ (v + m + 1) ∣ r.choose (p ^ a * u) * (p ^ a * u) * p ^ (p ^ a * u * m)
+
+p v m r j : ℕ
+hp : Nat.Prime p
+hm : 1 ≤ m
+hm2 : p = 2 → 2 ≤ m
+hr : 1 ≤ r
+hj : 2 ≤ j
+hr_dvd : p ^ v ∣ r
+a u : ℕ
+hfac : j = p ^ a * u
+hu : ¬p ∣ u
+hgap : a + m + 1 ≤ j * m
+hchoose : r * (r - 1).choose (j - 1) = r.choose j * j
+hdvd_lhs : p ^ a * p ^ (v + m + 1) ∣ r.choose (p ^ a * u) * (p ^ a * u) * p ^ (p ^ a * u * m)
+hrew : r.choose j * (p ^ a * u) * p ^ (j * m) = p ^ a * (u * (r.choose j * p ^ (j * m)))
+⊢ p ^ (v + m + 1) ∣ r.choose j * p ^ (j * m)
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_real_quad_theory1.lean:487:4: error: unsolved goals
+case pos
+z t r : ℕ
+a : ℕ → ℤ
+hz : 2 ≤ z
+heven : Even z
+ht : 2 ≤ t
+hr : 1 ≤ r
+ha0 : a 0 = 2 * ↑z ^ 3
+ha1_cop : ∀ (p : ℕ), Nat.Prime p → p ∣ z → ¬↑p ∣ a 1
+hdvd : 2 * ↑z ^ (2 * t) ∣ binomAlt a (2 * ↑z) r
+hz_ne : z ≠ 0
+hr_ne : r ≠ 0
+p : ℕ
+hpz : p ∣ z
+hp : Nat.Prime p
+e : ℕ := z.factorization p
+⊢ 2 * e ≤ r.factorization p
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_real_quad_theory1.lean:486:2: error: unsolved goals
+case neg
+z t r : ℕ
+a : ℕ → ℤ
+hz : 2 ≤ z
+heven : Even z
+ht : 2 ≤ t
+hr : 1 ≤ r
+ha0 : a 0 = 2 * ↑z ^ 3
+ha1_cop : ∀ (p : ℕ), Nat.Prime p → p ∣ z → ¬↑p ∣ a 1
+hdvd : 2 * ↑z ^ (2 * t) ∣ binomAlt a (2 * ↑z) r
+hz_ne : z ≠ 0
+hr_ne : r ≠ 0
+p : ℕ
+hpz : p ∣ z
+hp : ¬Nat.Prime p
+⊢ 2 * z.factorization p ≤ r.factorization p
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_real_quad_theory1.lean:479:17: error: unsolved goals
+case neg
+z t r : ℕ
+a : ℕ → ℤ
+hz : 2 ≤ z
+heven : Even z
+ht : 2 ≤ t
+hr : 1 ≤ r
+ha0 : a 0 = 2 * ↑z ^ 3
+ha1_cop : ∀ (p : ℕ), Nat.Prime p → p ∣ z → ¬↑p ∣ a 1
+hdvd : 2 * ↑z ^ (2 * t) ∣ binomAlt a (2 * ↑z) r
+hz_ne : z ≠ 0
+hr_ne : r ≠ 0
+p : ℕ
+hpz : ¬p ∣ z
+⊢ 2 * z.factorization p ≤ r.factorization p
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_real_quad_theory1.lean:488:7: error: unexpected token 'have'; expected command
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_real_quad_theory1.lean:620:4: error: unsolved goals
+case pos
+z : ℤ
+hz : 2 ≤ z
+r : ℕ
+ih : 2 ≤ r → sqBasePos z (r - 1) < sqBasePos z r ∧ 2 * z ^ (2 * r - 1) ≤ sqBasePos z r
+hr : 2 ≤ r + 1
+hr2 : r + 1 = 2
+⊢ sqBasePos z (2 - 1) < sqBasePos z 2 ∧ 2 * z ^ (2 * 2 - 1) ≤ sqBasePos z 2
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_real_quad_theory1.lean:617:14: error: unsolved goals
+case neg
+z : ℤ
+hz : 2 ≤ z
+r : ℕ
+ih : 2 ≤ r → sqBasePos z (r - 1) < sqBasePos z r ∧ 2 * z ^ (2 * r - 1) ≤ sqBasePos z r
+hr : 2 ≤ r + 1
+hr2 : ¬r + 1 = 2
+⊢ sqBasePos z (r + 1 - 1) < sqBasePos z (r + 1) ∧ 2 * z ^ (2 * (r + 1) - 1) ≤ sqBasePos z (r + 1)
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_real_quad_theory1.lean:621:7: error: unexpected identifier; expected command
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_real_quad_theory1.lean:672:7: error(lean.unknownIdentifier): Unknown identifier `change`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_real_quad_theory1.lean:668:14: error: unsolved goals
+case neg
+z : ℤ
+hz : 2 ≤ z
+r : ℕ
+ih : 1 ≤ r → sqBaseNeg z (r - 1) < sqBaseNeg z r ∧ 2 * z ^ (2 * r + 3) ≤ sqBaseNeg z r
+hr : 1 ≤ r + 1
+hr1 : ¬r = 0
+⊢ sqBaseNeg z (r + 1 - 1) < sqBaseNeg z (r + 1) ∧ 2 * z ^ (2 * (r + 1) + 3) ≤ sqBaseNeg z (r + 1)
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_real_quad_theory1.lean:672:28: error: unexpected token '<'; expected command
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_real_quad_theory1.lean:730:47: error: Application type mismatch: The argument
+  rfl
+has type
+  ?m.166 = ?m.166
+but is expected to have type
+  ?m.164 0 = 2 * ↑z ^ 3
+in the application
+  z2_dvd_r_of_binomAlt hz heven ht hr1 rfl
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_real_quad_theory1.lean:720:29: error: unsolved goals
+z t r : ℕ
+hz : 2 ≤ z
+heven : Even z
+ht : 2 ≤ t
+heq : sqBasePos (↑z) r = 2 * ↑z ^ (2 * t)
+hr1 : 1 ≤ r
+hdvd : z ^ 2 ∣ r
+⊢ z ^ 2 ∣ r ∧ z ^ 2 ≤ t
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_real_quad_theory1.lean:732:7: error: unexpected token 'have'; expected command
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_real_quad_theory1.lean:772:47: error: Application type mismatch: The argument
+  rfl
+has type
+  ?m.172 = ?m.172
+but is expected to have type
+  ?m.170 0 = 2 * ↑z ^ 3
+in the application
+  z2_dvd_r_of_binomAlt hz heven ht hr1 rfl
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_real_quad_theory1.lean:762:33: error: unsolved goals
+z t r : ℕ
+hz : 2 ≤ z
+heven : Even z
+ht : 2 ≤ t
+heq : sqBaseNeg (↑z) r = 2 * ↑z ^ (2 * t)
+hr1 : 1 ≤ r
+hdvd : z ^ 2 ∣ r
+⊢ z ^ 2 ∣ r ∧ z ^ 2 + 2 ≤ t
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_real_quad_theory1.lean:774:7: error: unexpected token 'have'; expected command
+'GoormaghtighH2RealQuad.h2_square_plus_one_impossible' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'GoormaghtighH2RealQuad.realQuad_circle_period_kill' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GoormaghtighH2RealQuad.h2_square_base_odd_impossible' depends on axioms: [propext, Quot.sound]
+'GoormaghtighH2RealQuad.h2_square_base_principal_pos_kill' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'GoormaghtighH2RealQuad.h2_square_base_principal_neg_kill' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

@@ -1,4 +1,6 @@
-import Mathlib
+import Mathlib.Algebra.Order.GroupWithZero.Basic
+import Mathlib.RingTheory.Coprime.Basic
+import Mathlib.Tactic.Ring
 import h2_real_quad_theory1
 
 /-!

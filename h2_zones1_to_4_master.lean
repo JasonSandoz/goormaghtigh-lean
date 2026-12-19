@@ -1,4 +1,7 @@
-import Mathlib
+import Mathlib.Data.Nat.Prime.Basic
+import Mathlib.Data.Nat.GCD.Basic
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Tactic.NormNum
 import h2_free_kills
 import h2_trackB_engine
 import h2_trackB_closed

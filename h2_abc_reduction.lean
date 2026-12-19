@@ -1,4 +1,15 @@
-import Mathlib
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Zify
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Data.Nat.Prime.Basic
+import Mathlib.Data.Nat.GCD.Basic
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Data.Nat.Squarefree
+import Mathlib.Data.Nat.Factors
 
 /-!
 # Goormaghtigh H2 (`n = 2t ≥ 10`) — Effective `abc` Reduction (Theorem A Bridge)

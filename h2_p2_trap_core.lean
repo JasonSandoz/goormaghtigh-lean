@@ -1,4 +1,8 @@
-import Mathlib
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Algebra.Ring.Parity
+import Mathlib.Data.Nat.ModEq
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Ring
 
 /-!
 # Architecture A — uniform `p = 2` valuation trap: algebraic core (all `t ≥ 2`)

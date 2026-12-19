@@ -1,4 +1,10 @@
-import Mathlib
+import Mathlib.Data.Nat.GCD.Basic
+import Mathlib.Data.Nat.Prime.Basic
+import Mathlib.Algebra.Order.Monoid.Unbundled.Basic
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Zify
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Linarith
 
 /-!
 # Unconditional Closure of `R1.H2.R2.H1` (`n = 4` / `t = 2`)

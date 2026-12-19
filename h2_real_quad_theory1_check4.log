@@ -1,0 +1,55 @@
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_real_quad_theory1.lean:86:58: warning: Unused tactic linter: `push_cast` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_real_quad_theory1.lean:186:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_real_quad_theory1.lean:473:8: error: ring failed, ring expressions not equal
+p v m : ℕ
+hp : Nat.Prime p
+hm : 1 ≤ m
+hm2 : p = 2 → 2 ≤ m
+a✝ u : ℕ
+hu : ¬p ∣ u
+r' : ℕ
+hr : 1 ≤ r' + 1
+hr_dvd : p ^ v ∣ r' + 1
+j' : ℕ
+hj : 2 ≤ j' + 1
+hfac : j' + 1 = p ^ a✝ * u
+hgap : a✝ + m + 1 ≤ (j' + 1) * m
+a : ℕ
+ih : ∀ (b : ℕ), (a + 1) * a.choose b = (a + 1).choose (b + 1) * (b + 1)
+b : ℕ
+h1 : (↑a + 1) * ↑(a.choose b) = ↑((a + 1).choose (b + 1)) * (↑b + 1)
+h2 : (↑a + 1) * ↑(a.choose (b + 1)) = ↑((a + 1).choose (b + 1 + 1)) * (↑b + 1 + 1)
+h3 : ↑((a + 1).choose (b + 1)) = ↑(a.choose b) + ↑(a.choose (b + 1))
+⊢ -(↑(a.choose b) * 2) - ↑(a.choose b) * ↑b - ↑(a.choose b.succ) * 2 - ↑(a.choose b.succ) * ↑b +
+        ↑((a + 1).choose (b + 1)) * 2 +
+      ↑((a + 1).choose (b + 1)) * ↑b =
+    0
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_real_quad_theory1.lean:530:61: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_real_quad_theory1.lean:535:25: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_real_quad_theory1.lean:537:27: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_real_quad_theory1.lean:493:18: warning: Variable name `heven` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _heven
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'GoormaghtighH2RealQuad.h2_square_plus_one_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2RealQuad.realQuad_circle_period_kill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2RealQuad.h2_square_base_odd_impossible' depends on axioms: [propext, Quot.sound]
+'GoormaghtighH2RealQuad.h2_square_base_principal_pos_kill' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'GoormaghtighH2RealQuad.h2_square_base_principal_neg_kill' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

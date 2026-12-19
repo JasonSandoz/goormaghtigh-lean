@@ -1,0 +1,25 @@
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_real_quad_theory1.lean:86:58: warning: Unused tactic linter: `push_cast` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_real_quad_theory1.lean:186:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_real_quad_theory1.lean:531:61: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_real_quad_theory1.lean:536:25: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_real_quad_theory1.lean:538:27: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_real_quad_theory1.lean:494:18: warning: Variable name `heven` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _heven
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'GoormaghtighH2RealQuad.h2_square_plus_one_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2RealQuad.realQuad_circle_period_kill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2RealQuad.h2_square_base_odd_impossible' depends on axioms: [propext, Quot.sound]
+'GoormaghtighH2RealQuad.h2_square_base_principal_pos_kill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2RealQuad.h2_square_base_principal_neg_kill' depends on axioms: [propext, Classical.choice, Quot.sound]

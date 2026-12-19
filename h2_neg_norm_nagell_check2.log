@@ -1,0 +1,52 @@
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_neg_norm_nagell_check.lean:87:58: warning: Unused tactic linter: `push_cast` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_neg_norm_nagell_check.lean:187:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_neg_norm_nagell_check.lean:532:61: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_neg_norm_nagell_check.lean:537:25: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_neg_norm_nagell_check.lean:539:27: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_neg_norm_nagell_check.lean:495:18: warning: Variable name `heven` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _heven
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_neg_norm_nagell_check.lean:967:47: warning: This simp argument is unused:
+  ite_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Bool.not_false, ite_true] at hcong ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_neg_norm_nagell_check.lean:977:46: warning: This simp argument is unused:
+  ite_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Bool.not_true, ite_true] at hcong ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_neg_norm_nagell_check.lean:1208:47: warning: This simp argument is unused:
+  ite_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Bool.not_false, ite_true] at hcong ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_neg_norm_nagell_check.lean:1226:46: warning: This simp argument is unused:
+  ite_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Bool.not_true, ite_true] at hcong ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'GoormaghtighH2NegNorm.neg_norm_nagell_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2NegNorm.h2_neg_norm_small_unit_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2NegNorm.ok_neg_norm_nagell_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2NegNorm.h2_ok_sextic_neg_norm_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]

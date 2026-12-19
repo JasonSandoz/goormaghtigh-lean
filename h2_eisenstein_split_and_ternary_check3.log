@@ -1,0 +1,422 @@
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_eisenstein_split_and_ternary_check.lean:348:39: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_eisenstein_split_and_ternary_check.lean:348:39: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_eisenstein_split_and_ternary_check.lean:457:48: warning: Unused tactic linter: `push_cast at hnormα` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_eisenstein_split_and_ternary_check.lean:492:83: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_eisenstein_split_and_ternary_check.lean:492:83: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_eisenstein_split_and_ternary_check.lean:597:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_eisenstein_split_and_ternary_check.lean:602:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_eisenstein_split_and_ternary_check.lean:606:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_eisenstein_split_and_ternary_check.lean:610:18: warning: Variable name `hsol` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hsol
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_eisenstein_split_and_ternary_check.lean:852:50: warning: This simp argument is unused:
+  h256z
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ZMod.natCast_mod, Nat.cast_mul, Nat.cast_add, Nat.cast_sub hsub5, Nat.cast_sub hsub1,
+    Nat.cast_sub hsub2, Nat.cast_sub hsub3, Nat.cast_sub hsub4, Nat.cast_ofNat, Nat.cast_one, h16z, h15z, hyt1sq_z]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_eisenstein_split_and_ternary_check.lean:863:50: warning: This simp argument is unused:
+  h256z
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ZMod.natCast_mod, Nat.cast_mul, Nat.cast_add, Nat.cast_sub hsub6, Nat.cast_sub hsub1,
+    Nat.cast_sub hsub2, Nat.cast_sub hsub3, Nat.cast_sub hsub4, Nat.cast_ofNat, Nat.cast_one, h16z, h15z, hyt1sq_z]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_eisenstein_split_and_ternary_check.lean:954:62: warning: Variable name `hx` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hx
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_eisenstein_split_and_ternary_check.lean:954:75: warning: Variable name `hy` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hy
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_eisenstein_split_and_ternary_check.lean:1511:25: warning: This simp argument is unused:
+  Eisen.conj_ω
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Eisen.ω, Eisen.ofInt, sq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_eisenstein_split_and_ternary_check.lean:1518:25: warning: This simp argument is unused:
+  Eisen.conj_ω
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Eisen.ω, Eisen.ofInt, sq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_eisenstein_split_and_ternary_check.lean:1491:41: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_eisenstein_split_and_ternary_check.lean:2100:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_eisenstein_split_and_ternary_check.lean:2101:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_eisenstein_split_and_ternary_check.lean:2111:22: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_eisenstein_split_and_ternary_check.lean:2123:47: warning: Variable name `hy` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hy
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_eisenstein_split_and_ternary_check.lean:2188:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_eisenstein_split_and_ternary_check.lean:2180:5: warning: Variable name `hy` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hy
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_eisenstein_split_and_ternary_check.lean:2321:62: error: unsolved goals
+p : ℕ
+ωp : ZMod p
+a b : Eisen
+⊢ ↑(a - b).u + ↑(a - b).v * ωp = ωp * ↑a.v - ωp * ↑b.v + ↑a.u - ↑b.u
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_eisenstein_split_and_ternary_check.lean:2326:21: error: `simp` made no progress
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_eisenstein_split_and_ternary_check.lean:2386:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_eisenstein_split_and_ternary_check.lean:2411:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑x
+in the target expression
+  evalEisen ωp γ ^ 2 * evalEisen ωp Z = (↑↑x - ωp) ^ 2 - -1 * 1 ^ 2
+
+case inl
+x y t p : ℕ
+α γ : Eisen
+ωp : ZMod p
+ht : 1 ≤ t
+hp : Nat.Prime p
+hpy : p ∣ y
+hω : ωp ^ 2 + ωp + 1 = 0
+hsol : x ^ 2 + x + 1 = repunit y (2 * t)
+hαγ : α * γ = Eisen.ofInt ↑x - Eisen.ω
+hγ : γ.norm = ↑(repunit y t)
+Z : Eisen := α ^ 2 - Eisen.ofInt (↑y - 1) * γ.conj ^ 2
+this : Fact (Nat.Prime p)
+hω3 : ωp ^ 3 = 1
+hyp : ↑y = 0
+hR1 : ↑(repunit y t) = 1
+hγ2Z : γ ^ 2 * Z = (Eisen.ofInt ↑x - Eisen.ω) ^ 2 - Eisen.ofInt (↑y - 1) * Eisen.ofInt ↑(repunit y t) ^ 2
+h1 : evalEisen ωp γ ^ 2 * evalEisen ωp Z = (↑↑x - ωp) ^ 2 - -1 * 1 ^ 2
+hR1_z : ↑↑(repunit y t) = 1
+hy1 : ↑(↑y - 1) = -1
+hx0 : ↑x = 0
+⊢ evalEisen ωp γ ^ 2 * evalEisen ωp Z = -ωp ∨ evalEisen ωp γ ^ 2 * evalEisen ωp Z = -ωp ^ 2
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_eisenstein_split_and_ternary_check.lean:2412:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑x
+in the target expression
+  evalEisen ωp γ ^ 2 * evalEisen ωp Z = (↑↑x - ωp) ^ 2 - -1 * 1 ^ 2
+
+case inr
+x y t p : ℕ
+α γ : Eisen
+ωp : ZMod p
+ht : 1 ≤ t
+hp : Nat.Prime p
+hpy : p ∣ y
+hω : ωp ^ 2 + ωp + 1 = 0
+hsol : x ^ 2 + x + 1 = repunit y (2 * t)
+hαγ : α * γ = Eisen.ofInt ↑x - Eisen.ω
+hγ : γ.norm = ↑(repunit y t)
+Z : Eisen := α ^ 2 - Eisen.ofInt (↑y - 1) * γ.conj ^ 2
+this : Fact (Nat.Prime p)
+hω3 : ωp ^ 3 = 1
+hyp : ↑y = 0
+hR1 : ↑(repunit y t) = 1
+hγ2Z : γ ^ 2 * Z = (Eisen.ofInt ↑x - Eisen.ω) ^ 2 - Eisen.ofInt (↑y - 1) * Eisen.ofInt ↑(repunit y t) ^ 2
+h1 : evalEisen ωp γ ^ 2 * evalEisen ωp Z = (↑↑x - ωp) ^ 2 - -1 * 1 ^ 2
+hR1_z : ↑↑(repunit y t) = 1
+hy1 : ↑(↑y - 1) = -1
+hx1 : ↑x = -1
+⊢ evalEisen ωp γ ^ 2 * evalEisen ωp Z = -ωp ∨ evalEisen ωp γ ^ 2 * evalEisen ωp Z = -ωp ^ 2
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_eisenstein_split_and_ternary_check.lean:2468:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_eisenstein_split_and_ternary_check.lean:2469:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_eisenstein_split_and_ternary_check.lean:2486:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_eisenstein_split_and_ternary_check.lean:2494:27: error: linarith failed to find a contradiction
+case h1
+x y t : ℕ
+α γ : Eisen
+A B C : ℤ
+hy : 2 ≤ y
+ht : 1 ≤ t
+hsol : x ^ 2 + x + 1 = repunit y (2 * t)
+hαγ : α * γ = Eisen.ofInt ↑x - Eisen.ω
+hα : α.norm = ↑y ^ t + 1
+hγ : γ.norm = ↑(repunit y t)
+hC : 3 * C = A + 2
+Z : Eisen := α ^ 2 - Eisen.ofInt (↑y - 1) * γ.conj ^ 2
+hA : A = 2 * Z.u - Z.v
+hB : B = Z.v
+hp : Nat.Prime 3
+hp_odd : Odd 3
+hpC : ¬↑3 ∣ C
+this : Fact (Nat.Prime 3)
+q : ℤ
+hq : B = 3 * q
+qy : ℕ
+hquad : C * (3 * C - 4) + (3 * q) ^ 2 = 4 * (3 * ↑qy)
+hqy : y = 3 * qy
+hyz : ↑y = 3 * ↑qy
+a✝ : 4 * C < 3 * (3 * C ^ 2 + 3 * q ^ 2 - 4 * ↑qy)
+⊢ False
+failed
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_eisenstein_split_and_ternary_check.lean:2511:6: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  e ≥ 1
+  d ≥ 0
+  c ≥ 0
+  b ≥ 0
+  b - c ≤ -1
+  a ≥ 1
+where
+ a := ↑t
+ b := ↑x
+ c := ↑(repunit y (2 * t))
+ d := ↑(repunit y t)
+ e := ↑qy
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_eisenstein_split_and_ternary_check.lean:2516:26: error(lean.unknownIdentifier): Unknown identifier `isSquare_one`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_eisenstein_split_and_ternary_check.lean:2517:20: error: Expected type must not contain free variables
+  1 ≠ 0
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_eisenstein_split_and_ternary_check.lean:2537:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_eisenstein_split_and_ternary_check.lean:2571:6: error: ring failed, ring expressions not equal
+x y t p : ℕ
+α γ : Eisen
+A B C : ℤ
+hy : 2 ≤ y
+ht : 1 ≤ t
+hp : Nat.Prime p
+hp_odd : Odd p
+hpy : p ∣ y
+hsol : x ^ 2 + x + 1 = repunit y (2 * t)
+hαγ : α * γ = Eisen.ofInt ↑x - Eisen.ω
+hα : α.norm = ↑y ^ t + 1
+hγ : γ.norm = ↑(repunit y t)
+hC : 3 * C = A + 2
+hquad : C * (3 * C - 4) + B ^ 2 = 4 * ↑y
+hpC : ¬↑p ∣ C
+Z : Eisen := ⋯
+hA : A = 2 * Z.u - Z.v
+hB : B = Z.v
+this : Fact (Nat.Prime p)
+hp3 : ¬p = 3
+hp5 : 5 ≤ p
+hNZ : Z.norm = 3 * ↑y + 1
+hyp : ↑y = 0
+hCne0 : ↑C ≠ 0
+h3ne0 : 3 ≠ 0
+h2ne0 : 2 ≠ 0
+h3Cne0 : ↑(3 * C) ≠ 0
+hneg3 : legendreSym p (-3) = 1
+hp1 : p % 3 = 1
+r3 : ZMod p
+hr3 : -3 = r3 * r3
+hr3_sq : r3 ^ 2 = -3
+hr3_ne : r3 ≠ 0
+ωp : ZMod p := ⋯
+hinv2 : 2 * 2⁻¹ = 1
+hω : ωp ^ 2 + ωp + 1 = 0
+w : ZMod p
+hw_ne : w ≠ 0
+hZ_eq : evalEisen ωp (α ^ 2 - Eisen.ofInt (↑y - 1) * γ.conj ^ 2) = -w ^ 2
+hZ_norm1 : evalEisen ωp Z * evalEisen ωp Z.conj = 1
+hZ_tr : evalEisen ωp Z + evalEisen ωp Z.conj = ↑A
+hZplus1_sq : (evalEisen ωp Z + 1) ^ 2 = ↑C * (r3 * w) ^ 2
+hinv : r3 * w * (r3 * w)⁻¹ = 1
+⊢ ↑C * 2 - ↑C * r3 ^ 2 * w ^ 2 * r3⁻¹ ^ 2 * w⁻¹ ^ 2 * 2 = 0
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_eisenstein_split_and_ternary_check.lean:2574:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_eisenstein_split_and_ternary_check.lean:2589:60: error: unsolved goals
+case u
+x y t p : ℕ
+α γ : Eisen
+A B C : ℤ
+hy : 2 ≤ y
+ht : 1 ≤ t
+hp : Nat.Prime p
+hp_odd : Odd p
+hpy : p ∣ y
+hsol : x ^ 2 + x + 1 = repunit y (2 * t)
+hαγ : α * γ = Eisen.ofInt ↑x - Eisen.ω
+hα : α.norm = ↑y ^ t + 1
+hγ : γ.norm = ↑(repunit y t)
+hC : 3 * C = A + 2
+hquad : C * (3 * C - 4) + B ^ 2 = 4 * ↑y
+hpC : ¬↑p ∣ C
+Z : Eisen := α ^ 2 - Eisen.ofInt (↑y - 1) * γ.conj ^ 2
+hA : A = 2 * Z.u - Z.v
+hB : B = Z.v
+this : Fact (Nat.Prime p)
+hp3 : ¬p = 3
+hp5 : 5 ≤ p
+hNZ : Z.norm = 3 * ↑y + 1
+hyp : ↑y = 0
+hCne0 : ↑C ≠ 0
+h3ne0 : 3 ≠ 0
+h2ne0 : 2 ≠ 0
+h3Cne0 : ↑(3 * C) ≠ 0
+hneg3 : legendreSym p (-3) = -1
+hp2 : p % 3 = 2
+eZ : EisenMod p := (EisenMod.ofEisen p) Z
+m : ℕ := (p + 1) / 2
+hZm :
+  have Z := α ^ 2 - Eisen.ofInt (↑y - 1) * γ.conj ^ 2;
+  (EisenMod.ofEisen p) Z ^ m = EisenMod.ofZMod ((-1) ^ m)
+h2m : 2 * m = p + 1
+hZ_norm : eZ * eZ.conj = 1
+hZ_tr : eZ + eZ.conj = EisenMod.ofZMod ↑A
+hA2 : ↑A + 2 = ↑(3 * C)
+⊢ EisenMod.u 2 = 2
+
+case v
+x y t p : ℕ
+α γ : Eisen
+A B C : ℤ
+hy : 2 ≤ y
+ht : 1 ≤ t
+hp : Nat.Prime p
+hp_odd : Odd p
+hpy : p ∣ y
+hsol : x ^ 2 + x + 1 = repunit y (2 * t)
+hαγ : α * γ = Eisen.ofInt ↑x - Eisen.ω
+hα : α.norm = ↑y ^ t + 1
+hγ : γ.norm = ↑(repunit y t)
+hC : 3 * C = A + 2
+hquad : C * (3 * C - 4) + B ^ 2 = 4 * ↑y
+hpC : ¬↑p ∣ C
+Z : Eisen := α ^ 2 - Eisen.ofInt (↑y - 1) * γ.conj ^ 2
+hA : A = 2 * Z.u - Z.v
+hB : B = Z.v
+this : Fact (Nat.Prime p)
+hp3 : ¬p = 3
+hp5 : 5 ≤ p
+hNZ : Z.norm = 3 * ↑y + 1
+hyp : ↑y = 0
+hCne0 : ↑C ≠ 0
+h3ne0 : 3 ≠ 0
+h2ne0 : 2 ≠ 0
+h3Cne0 : ↑(3 * C) ≠ 0
+hneg3 : legendreSym p (-3) = -1
+hp2 : p % 3 = 2
+eZ : EisenMod p := (EisenMod.ofEisen p) Z
+m : ℕ := (p + 1) / 2
+hZm :
+  have Z := α ^ 2 - Eisen.ofInt (↑y - 1) * γ.conj ^ 2;
+  (EisenMod.ofEisen p) Z ^ m = EisenMod.ofZMod ((-1) ^ m)
+h2m : 2 * m = p + 1
+hZ_norm : eZ * eZ.conj = 1
+hZ_tr : eZ + eZ.conj = EisenMod.ofZMod ↑A
+hA2 : ↑A + 2 = ↑(3 * C)
+⊢ EisenMod.v 2 = 0
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_eisenstein_split_and_ternary_check.lean:2699:75: error: unsolved goals
+x y t : ℕ
+hy : 2 ≤ y
+heven : Even y
+ht : 1 ≤ t
+hsol : x ^ 2 + x + 1 = repunit y (2 * t)
+α₀ γ₀ : Eisen
+hαγ₀ : α₀ * γ₀ = Eisen.ofInt ↑x - Eisen.ω
+hα₀ : α₀.norm = ↑y ^ t + 1
+hγ₀ : γ₀.norm = ↑(repunit y t)
+makeZ : Eisen → Eisen → Eisen := fun a g => a ^ 2 - Eisen.ofInt (↑y - 1) * g.conj ^ 2
+α γ : Eisen
+hαγ : α * γ = Eisen.ofInt ↑x - Eisen.ω
+hα : α.norm = ↑y ^ t + 1
+hγ : γ.norm = ↑(repunit y t)
+Z : Eisen := makeZ α γ
+A : ℤ := 2 * Z.u - Z.v
+hA_odd : Odd A
+B : ℤ := Z.v
+hNZ : Z.norm = 3 * ↑y + 1
+hy_mod3 : y % 3 = 0 ∨ y % 3 = 2
+⊢ α.u * α.v * 2 + α.u ^ 2 - α.v ^ 2 * 2 + ↑y * γ.u * γ.v * 4 - ↑y * γ.u ^ 2 - ↑y * γ.v ^ 2 - γ.u * γ.v * 4 + γ.u ^ 2 +
+      γ.v ^ 2 =
+    α.u * α.v * 2 + α.u ^ 2 - α.v ^ 2 * 2 + ↑y * γ.u * γ.v * 4 - ↑y * γ.u ^ 2 - ↑y * γ.v ^ 2 * 7 - γ.u * γ.v * 4 +
+        γ.u ^ 2 +
+      γ.v ^ 2 * 7
+'GoormaghtighH2SplitTernary.h2_eisenstein_split_lock_y_sub_one' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'GoormaghtighH2SplitTernary.h2_eisenstein_split_lock_y' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'GoormaghtighH2SplitTernary.jacobi_C_eq_one_at_prime_dvd_y' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'GoormaghtighH2SplitTernary.h2_eisenstein_ternary_and_legendre' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

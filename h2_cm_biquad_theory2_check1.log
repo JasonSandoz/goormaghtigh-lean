@@ -1,0 +1,27 @@
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_cm_biquad_theory2.lean:75:6: error: ring failed, ring expressions not equal
+y t : ℕ
+hy : 2 ≤ y
+heven : Even y
+ht : 1 ≤ t
+d : ℕ := ⋯
+hd1 : d ∣ y ^ t + 1
+hd2 : d ∣ repunit y t
+hrep : (y - 1) * repunit y t + 1 = y ^ t
+h1 : ↑d ∣ ↑y ^ t + 1
+h2 : ↑d ∣ (↑y - 1) * ↑(repunit y t)
+hsub : ↑d ∣ ↑y ^ t + 1 - (↑y - 1) * ↑(repunit y t)
+hz : (↑y - 1) * ↑(repunit y t) + 1 = ↑y ^ t
+⊢ -2 - ↑y * ↑(repunit y t) * 2 + ↑y ^ t * 2 + ↑(repunit y t) * 2 = 0
+'GoormaghtighH2CMBiquad.repunit_even_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2CMBiquad.repunit_coprime_add_one' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GoormaghtighH2CMBiquad.eisenMul_conj' depends on axioms: [propext, Quot.sound]
+'GoormaghtighH2CMBiquad.eisenNorm_mul' depends on axioms: [propext, Quot.sound]
+'GoormaghtighH2CMBiquad.cm_norm_real' depends on axioms: [propext, Quot.sound]
+'GoormaghtighH2CMBiquad.cm_norm_imag' depends on axioms: [propext, Quot.sound]
+'GoormaghtighH2CMBiquad.cm_norm_imag_normQ' depends on axioms: [propext, Quot.sound]
+'GoormaghtighH2CMBiquad.cm_norm_eisen' depends on axioms: [propext, Quot.sound]
+'GoormaghtighH2CMBiquad.cm_goormaghtigh_of_eisen' depends on axioms: [propext, Quot.sound]
+'GoormaghtighH2CMBiquad.cm_Z_norm' depends on axioms: [propext, Quot.sound]
+'GoormaghtighH2CMBiquad.cm_biquad_square_identity' depends on axioms: [propext, Quot.sound]
+'GoormaghtighH2CMBiquad.cm_unit_isSquare' depends on axioms: [propext, Quot.sound]
+'GoormaghtighH2CMBiquad.cm_split_prime_mod_isSquare' depends on axioms: [propext, Classical.choice, Quot.sound]

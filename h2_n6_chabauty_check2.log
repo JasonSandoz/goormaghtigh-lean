@@ -1,0 +1,3 @@
+'GoormaghtighH2N6.count_fp2_eleven' does not depend on any axioms
+'GoormaghtighH2N6.torsion_trivial_of_dvd' depends on axioms: [propext, Quot.sound]
+'GoormaghtighH2N6.no_repunit_six_solution' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,51 @@
+/- Draft: hg discharge + unconditional tail corollary.
+   DO NOT CHECK until the serialized 798-module closure build
+   (~/workspace/build_hg_closure.sh) has completed; orchestrator
+   runs the single serialized check.
+
+   COMBINATION PROBLEM: h2_spectral_adapter.lean is a standalone
+   file, not a module, so it cannot be `import`ed. Two options:
+   (a) Concatenation (recommended, no refactor): build one file
+       whose import block is adapter imports + the 3 roots below,
+       followed by the adapter body with its import lines stripped,
+       followed by this section. Check that single file with
+       LEAN_PATH = oai-lean build + mathlib4 cache (adapter pattern).
+       Cost: one ~798-module-import check; adapter's fast minimal
+       check remains available on the standalone file.
+   (b) Modularise the adapter as e.g. Goormaghtigh.H2SpectralAdapter
+       under a source root on LEAN_PATH, build its olean once
+       (serialized), then this file imports it. Cleaner long-term,
+       but touches the checked adapter file (module header/imports).
+   Either way keep hg discharge out of the adapter file itself so
+   its minimal imports and fast check survive. -/
+
+import OAI.NumberTheory.Beal.SpectralBound.Inequality
+import OAI.NumberTheory.Beal.Cyclic.LocalEstimate
+import OAI.NumberTheory.Beal.Cyclic.Bridge
+-- plus adapter imports (option a) or adapter module (option b)
+
+open OAI.NumberTheory.Beal OAI.NumberTheory.Beal.Cyclic
+open GoormaghtighH2Spectral
+
+/-- Discharge of the spectral hypothesis from upstream
+openai/math `d8a83e95f278` (verbatim Tariolle term). -/
+theorem hg_proved : Global Shape.Local :=
+  global_of_spectral @Spectral.inequality localBridge
+
+#print axioms hg_proved
+
+/-- Unconditional spectral tail on the open H2 slice:
+`t ≤ 22` for `4 ∣ y`, `y > 2000`, `y % 12 ∈ {0, 8}`, `t ≥ 6`.
+Uses adapter §15 `t_le_22 (hg) (s)`; if §15 names differ at
+integration, use `t_le_22_of_global hg_proved s
+(adapter_inputs_of_sol s)`. -/
+theorem t_le_22_unconditional (s : Sol) : s.t ≤ 22 :=
+  t_le_22 hg_proved s
+
+/-- `t ≤ 21` once `log y ≥ 8.2`. -/
+theorem t_le_21_unconditional (s : Sol)
+    (hlog : 82 / 10 ≤ Real.log s.y) : s.t ≤ 21 :=
+  t_le_21 hg_proved s hlog
+
+#print axioms t_le_22_unconditional
+#print axioms t_le_21_unconditional

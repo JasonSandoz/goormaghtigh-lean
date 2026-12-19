@@ -1,4 +1,16 @@
-import Mathlib
+import Mathlib.Data.ZMod.Basic
+import Mathlib.Data.Nat.Totient
+import Mathlib.Data.Fintype.Card
+import Mathlib.Data.Nat.Prime.Defs
+import Mathlib.Algebra.BigOperators.Intervals
+import Mathlib.Algebra.Group.Units.Basic
+import Mathlib.Data.Int.ModEq
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Push
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.LinearCombination
 -- Concatenated after quad_ideal_bridge.lean and hensel_split_full.lean in
 -- check assemblies (namespaces GoormaghtighQuadBridge / GoormaghtighHensel).
 

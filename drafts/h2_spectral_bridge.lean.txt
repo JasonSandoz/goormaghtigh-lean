@@ -1,0 +1,96 @@
+-- DRAFT SKELETON (unchecked, no Lean run): bridge from repo leaf
+-- hypotheses to the spectral adapter's Sol slice.
+-- Intended home: repo root as h2_spectral_bridge.lean, importing
+-- h2_spectral_adapter (bare module name, repo convention) once the
+-- adapter + assembly are integrated. Desk letters: y small base,
+-- x large base, x^2+x+1 = R_{2t}(y).
+-- Credit: Gemini (Google) Neon High — theorem guidance.
+-- Spectral input: OpenAI openai/math d8a83e95f278;
+-- oriented-bound pattern: Tariolle arXiv:2612.26449v1.
+
+-- import h2_spectral_adapter
+
+namespace GoormaghtighH2Spectral
+
+open OAI.NumberTheory.Beal OAI.NumberTheory.Beal.Cyclic
+
+/-! ## Bridge 1: equation form
+
+The leaves in lab/tree/R1.H2.R1.lean conclude
+`Goormaghtigh.repunit x 3 ≠ Goormaghtigh.repunit y (2*t)`; a putative
+solution therefore satisfies the repunit equality. Keep this file
+free of the FormalConjectures import: state the bridge over the
+multiplied-out equation, and convert repunit equality to it where
+that import exists (geometric sum: (y-1) * R_{2t}(y) = y^{2t} - 1,
+R_3(x) = x^2+x+1). -/
+
+/-- A putative solution on the open slice, from raw hypotheses.
+`y % 12 = 4` is excluded by hypothesis here; on an actual solution
+it is impossible since it gives `y ≡ 1 (mod 3)`, but the bridge
+takes the mod-12 condition as given so it applies to both leaves. -/
+def solOfEq (x y t : ℕ) (hy : 2000 < y) (h4 : 4 ∣ y)
+    (hmod : y % 12 = 0 ∨ y % 12 = 8) (ht : 6 ≤ t)
+    (heq : (y - 1) * (x ^ 2 + x + 1) = y ^ (2 * t) - 1) : Sol :=
+  ⟨x, y, t, hy, h4, hmod, ht, heq⟩
+
+/-! ## Bridge 2: leaf H1 (y ≡ 0 mod 6) ∩ slice
+
+Leaf H1 hyps used: `y % 6 = 0`, `3 ≤ t` (strengthened to `6 ≤ t`
+on the slice). With `4 ∣ y`: `y % 12 = 0` by omega.
+The leaf's Jacobi/cube hypotheses are not needed. -/
+
+theorem t_le_22_of_leaf_H1 (hg : Global Shape.Local)
+    (x y t : ℕ) (hy : 2000 < y) (h4 : 4 ∣ y) (h6 : y % 6 = 0)
+    (ht : 6 ≤ t)
+    (heq : (y - 1) * (x ^ 2 + x + 1) = y ^ (2 * t) - 1) :
+    t ≤ 22 := by
+  have hmod : y % 12 = 0 ∨ y % 12 = 8 := by
+    obtain ⟨k, hk⟩ := h4
+    omega
+  -- exact t_le_22 hg (solOfEq x y t hy h4 hmod ht heq)
+  sorry
+
+/-! ## Bridge 3: leaf H2 (y ≡ 2 mod 18) ∩ slice
+
+Leaf H2 hyps used: `y % 18 = 2`, `7 ≤ t`, every divisor of `t`
+≡ 1 mod 6. With `4 ∣ y`: `y % 12 = 8` (indeed `y ≡ 20 mod 36`)
+by omega. With `log y ≥ 8.2`: `t ≤ 21`, and the divisor condition
+then forces `t ∈ {7, 13, 19}` (t ≥ 7, t ≡ 1 mod 6, t ≤ 21 gives
+t ∈ {7,13,19} directly by omega; divisor condition not even needed
+for the list, only for excluding composite t in that range — there
+are none ≡ 1 mod 6 in [7,21] except primes 7,13,19). -/
+
+theorem t_le_22_of_leaf_H2 (hg : Global Shape.Local)
+    (x y t : ℕ) (hy : 2000 < y) (h4 : 4 ∣ y) (h18 : y % 18 = 2)
+    (ht : 7 ≤ t)
+    (heq : (y - 1) * (x ^ 2 + x + 1) = y ^ (2 * t) - 1) :
+    t ≤ 22 := by
+  have hmod : y % 12 = 0 ∨ y % 12 = 8 := by
+    obtain ⟨k, hk⟩ := h4
+    omega
+  -- exact t_le_22 hg (solOfEq x y t hy h4 hmod (by omega) heq)
+  sorry
+
+theorem t_mem_of_leaf_H2 (hg : Global Shape.Local)
+    (x y t : ℕ) (hy : 2000 < y) (h4 : 4 ∣ y) (h18 : y % 18 = 2)
+    (ht : 7 ≤ t) (ht6 : t % 6 = 1)
+    (hlog : 82 / 10 ≤ Real.log y)
+    (heq : (y - 1) * (x ^ 2 + x + 1) = y ^ (2 * t) - 1) :
+    t = 7 ∨ t = 13 ∨ t = 19 := by
+  have hmod : y % 12 = 0 ∨ y % 12 = 8 := by
+    obtain ⟨k, hk⟩ := h4
+    omega
+  -- have h21 : t ≤ 21 :=
+  --   t_le_21 hg (solOfEq x y t hy h4 hmod (by omega) heq) hlog
+  -- omega
+  sorry
+
+/-! ## Honesty boundary
+
+These bounds do not close leaves H1/H2. Remaining after hg:
+fixed-t curves t = 6..22 on the y ≡ 0 (mod 12) side,
+t ∈ {7,13,19} on the y ≡ 8 (mod 12) side (for log y ≥ 8.2).
+Composite t does not pull back to a lower curve
+(d ∣ t gives divisibility, not equality on C_d). -/
+
+end GoormaghtighH2Spectral
