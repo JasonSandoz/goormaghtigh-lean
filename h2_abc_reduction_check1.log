@@ -1,3 +1,0 @@
-'GoormaghtighH2ABCReduction.effectiveABC_quarter_of_real' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GoormaghtighH2ABCReduction.h2_wall_bounded_by_effective_abc' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GoormaghtighH2ABCReduction.h2_wall_bounded_of_real_abc' depends on axioms: [propext, Classical.choice, Quot.sound]
