@@ -61,3 +61,36 @@ axioms only, minimal imports.
 - Credit: JasonSandoz; Gemini (Google) Neon High — theorem guidance;
   OpenAI cyclic spectral inequality; Tariolle application.
 - No commit/push/submission without Jason's approval.
+
+## Update 2026-12-18 (overnight swarm; living document)
+
+Corrections to the sections above, from the 2026-12-18 swarm
+(see dead_end.md before retrying any route):
+
+- `y ≤ 2000` is NOT a single closed theorem: 52-base gap found;
+  33 bases QR-cover killed (draft, unchecked), 19 pronic bases
+  reduced to `t ≥ 2521`. Tail does not bound `t` for `y ≤ 2000`.
+- BHV hypothesis as formalized is FALSE (missing `Q ≠ 0`,
+  counterexample `(R,Q,ℓ)=(-1,0,15)`); one-line repair drafted
+  (`drafts/h2_bhv_repair.patch.txt` on main worktree). Nothing
+  downstream consumed it yet.
+- `t = 22`: formalized range `2000 < y ≤ 3640`, 137 branch-A
+  candidates, QR sieve p=5,7,11,13,17 → 0 (draft v2, 27 goals,
+  unchecked). Branch B: 27 values `y ≡ 20 (mod 60)`, certificates
+  owed. After check, branch A `t ∈ {6,…,21}`.
+- Branch B (`y ≡ 8 mod 12`) for THIS leaf: no `t≡1 mod 6` preload,
+  so `t ∈ {6,…,21}` all needed (not `{7,13,19}`).
+- PARI installed (`~/workspace/tools/pari-venv`, cypari2 2.17.2).
+  Certified h_K=1 (bnfcertify=1, unconditional): C₆ deg 11,
+  C₇ deg 13, zone-3 t=3,4,5 fields. C₆ repo Selmer-dim claim
+  unverified (missing unit coefficients) — recompute local
+  conditions. C₁₃ deg-25 computation in progress.
+- Assembly draft for exact leaf statement:
+  `drafts/h2_r2h2_assembly.lean.txt` (385 lines, unchecked,
+  24 labelled Inputs fields: hg, closed_mod4, closed_small
+  assembled + 52, zone3, glue, curve_6…curve_21,
+  curve_22_finite). Repunit→heq glue proved in draft.
+- Submission: only on exact kernel-checked proof, standard
+  axioms, no sorry; then push branch + Left-to-Solve agent.
+  Credits: JasonSandoz; Gemini (Google) Neon High — theorem
+  guidance; OpenAI cyclic spectral inequality; Tariolle.

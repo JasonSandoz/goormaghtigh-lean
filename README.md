@@ -64,13 +64,24 @@ Immediate consequences:
   with `4 ∣ y` this leaves `y ≡ 0, 8 (mod 12)`.
 
 What is already known from the parent H2 work (see plan.md for status
-and conditionality): `y ≡ 2 (mod 4)` is closed for all `t`, and
-`y ≤ 2000` is closed, so the live remainder inside this step is
-`4 ∣ y`, `y > 2000`. The q = 7/4 spectral-tail adapter bounds that
-remainder to `t ≤ 22` (conditional only on the upstream global cyclic
-inequality `hg`), leaving finitely many fixed-`t` curves
+and conditionality; dead_end.md for routes shown not to work):
+`y ≡ 2 (mod 4)` is closed for all `t`. `y ≤ 2000` is piecewise
+assembled, not a single theorem: 52 bases lacked per-base theorems
+(2026-12-18 audit) — 33 killed by QR covering certificates in draft,
+19 pronic bases reduced to `t ≥ 2521` (BHV/Eisenstein conditionality
+lives there; the BHV hypothesis as formalized was false without
+`Q ≠ 0`, repair drafted). The live remainder is `4 ∣ y`, `y > 2000`.
+The q = 7/4 spectral-tail adapter bounds that remainder to `t ≤ 22`
+(conditional only on the upstream global cyclic inequality `hg`;
+closure build in progress), `t ≤ 21` for `log y ≥ 8.2`; `t = 22` is
+sieve-killed in draft over the full formalized range `y ≤ 3640`.
+Note this leaf has no `t ≡ 1 (mod 6)` preload (unlike R1.H2.R1), so
+branch `y ≡ 8 (mod 12)` needs all `t ∈ {6,…,21}`, not just
+`{7,13,19}`. Remaining: finitely many fixed-`t` curves
 `C_t : x²+x+1 = R_{2t}(y)` of genus `t − 1`, plus the small-`t`
-(`t = 3, 4, 5`) zone. Composite `t` does not pull back to a divisor
+(`t = 3, 4, 5`) zone. PARI (cypari2) certified class number 1
+unconditionally for the C₆ (deg 11), C₇ (deg 13) and zone-3
+(t = 3, 4, 5) fields. Composite `t` does not pull back to a divisor
 curve: `d ∣ t` gives only `R_{2d}(y) ∣ x²+x+1`.
 
 ## Branch contents
