@@ -1,4 +1,0 @@
-'GoormaghtighCtUniformSelmer.square_closure_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GoormaghtighCtUniformSelmer.universal_half_int_unit_identity' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
