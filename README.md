@@ -1,3 +1,71 @@
+# Goormaghtigh R1.H1 — odd length
+
+**Branch:** `Goormaghtigh.goormaghtigh_conjecture.R1.H1` · **Left to Solve step:** R1.H1 (22 pts, open on the desk at last fetch 2026-12-18) · **Parent:** R1 (H1 odd n / H2 even n / H3 lengths ≥ 4). This branch contains only files relevant to this reduction; `main` holds everything. See `plan.md` for status and next steps.
+
+## The problem
+
+A repunit of length `n` in base `x` is `R_n(x) = 1 + x + … + x^(n-1) = (x^n − 1)/(x − 1)`.
+The Goormaghtigh conjecture says the only integers with repunit representations of length ≥ 3 in two distinct bases are `31 = R_5(2) = R_3(5)` and `8191 = R_13(2) = R_3(90)`.
+Reduction R1 fixes one length at 3; **H1 is the case where the other length `n` is odd**:
+
+```math
+R_3(x) = R_n(y), \qquad x^2 + x + 1 = \frac{y^n - 1}{y - 1}, \qquad n \text{ odd}.
+```
+
+## Exact statement to prove (or disprove)
+
+```lean
+∀ x y n : ℕ, 2 ≤ x → 2 ≤ y → x ≠ y → 3 ≤ n → Odd n →
+  Goormaghtigh.repunit x 3 = Goormaghtigh.repunit y n →
+  Goormaghtigh.repunit x 3 = 31 ∨ Goormaghtigh.repunit x 3 = 8191
+```
+
+(`repunit base digits = ∑ i ∈ Finset.range digits, base ^ i`, as in formal-conjectures.)
+The case `n = 3` forces `x = y`, contradicting `x ≠ y`, so the content is odd `n ≥ 5`.
+Writing `a` = small base (long length `M = n = 2m₀+1 ≥ 5`), `b` = large base (length 3), the
+equation is `R_M(a) = b² + b + 1`, equivalently
+
+```math
+(a-1)(2b+1)^2 + (3a+1) = 4a^{M}, \qquad (a-1)(b^2+b+1) + 1 = a^M.
+```
+
+## Status (verified from files on this branch, 2026-12-18)
+
+The proof architecture below (Tracks A/B/C) is formalised and the pieces are
+kernel-checked with standard axioms only (`propext`, `Classical.choice`, `Quot.sound`),
+no `sorry`/`native_decide` in the proof files. **Precisely:**
+
+- `h1_complete_jay.lean` proves `h1_complete` / `h1_complete_geom` **conditional on the
+  `TrackCMain` structure** (three fields: `base_two` Ramanujan–Nagell, `exp_11`, `exp_13`).
+  Its check log (`h1_unconditional_check2.log` — name notwithstanding) shows standard
+  axioms for the conditional theorems.
+- `trackC_wiring.lean` instantiates `TrackCMain` (`trackCMain_inst`, hence
+  `h1_unconditional`) but is **marked DRAFT, UNCHECKED in its own header**: it needs the
+  Ramanujan–Nagell namespace from `proofs-R1.H1.R2.H1.lean` (on `main`, not this branch)
+  concatenated with the ~7,262-line conditional assembly and `runge2.lean` (~8,800 lines
+  total). That assembled check has not been run/recorded on this branch.
+- So: **mathematically complete modulo one assembled kernel check**; the "complete
+  unconditional" wording in the paper text below describes the intended final state, not
+  yet a checked artifact on this branch. Desk status likewise remains open until submitted.
+- Child reductions: R1.H1.R1.H2 and R1.H1.R2.H2 open on the desk; R1.H1.R2.H1
+  (Ramanujan–Nagell form) already proved upstream. Prepared (unsubmitted) reduction files
+  for R1.H1.R2.H2 are in `submission/` — see `submission/MANIFEST.md`.
+
+## Theory and formulas
+
+| Region | Range | Method | Key files |
+|---|---|---|---|
+| Track A | `a ≥ 40`, `M ≥ 15` | Padé approximation to `(1−z)^(−1/2)`, `z = 1/a` (Bennett–Gherga–Kreso): approximant orders `m₁ = ⌊59m₀/200⌋`, `m₂ = m₁+m₀`; remainder `Δ = C∫₀^{1/a} u^{m₁}(1−u)^{m₂}/√(1−u) du` is a nonzero integer (`Q₁` odd, `4 ∣ t`) yet `< 1` by the Beta bound | `bgk1-jay.lean`, `bgk2_jay.lean`, `bgk3_jay.lean`, `bgk4_jay.lean` (`trackA_closed`) |
+| Track B | `3 ≤ a ≤ 39`, `M ≥ 5` | Norm equation in quadratic order `O_a` (discriminant `−(a−1)(3a+1)`); aligned branch killed by q-adic stride, non-aligned by class-group order divisible by 8 (Rules A/B); 21 composite-split certificates (15 Rule A, 6 Rule B), `a ∈ {3,4,7}` separately | `quad_ideal_bridge.lean`, `hensel_split_full.lean`, `qadic_aligned*.lean`, `composite_helpers.lean`, `composite_certs.lean` (`trackB_closed`), `small_bases_3_4_7.lean` |
+| Track C | `a = 2`, or `M ∈ {5,7,9,11,13}` | `a=2`: `(2b+1)² + 7 = 2^{M+2}` (Ramanujan–Nagell, `x²+7=2^n`, `n ∈ {3,4,5,7,15}`); short `M`: Runge square-squeezing, ceilings `a ≤ 4, 8, 13, 128, 512`, finite `decide +kernel` checks | `runge1.lean`, `runge2.lean` (`case311`, `case313`), `case35.lean`, `chunk1.lean`, `bench13.lean`, inline `M=5,7,9` in `h1_complete_jay.lean` |
+| Assembly | all | case split on `a` vs 40, `M` vs 15 | `h1_complete_jay.lean`, `trackC_wiring.lean` |
+
+Note: several files import module names (`bgk4`, `bgk3`, `hensel_split`) that exist only
+in concatenated check assemblies, not as standalone files — checks are assembly-based
+(see `trackC_wiring.lean` header for the recipe). Minimal-imports rule applies to new work.
+
+---
+
 # The Odd-Length Case of the Goormaghtigh Equation: A Complete Lean 4 Proof
 
 **Left to Solve problem:** `Goormaghtigh.goormaghtigh_conjecture.R1.H1`
