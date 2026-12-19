@@ -1,3 +1,0 @@
-'GoormaghtighCtAlgebra.quad_plus_three_eq' depends on axioms: [propext]
-'GoormaghtighCtAlgebra.neg_three_sub_mul_geom' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GoormaghtighCtAlgebra.g_even_poly_rewrite' depends on axioms: [propext, Classical.choice, Quot.sound]
