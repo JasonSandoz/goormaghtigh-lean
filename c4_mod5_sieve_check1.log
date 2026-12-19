@@ -1,3 +1,0 @@
-'GoormaghtighC4Mod5.c4_mod5_ord_53' depends on axioms: [propext, Quot.sound]
-'GoormaghtighC4Mod5.c4_mod5_orbit_curve_pts' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GoormaghtighC4Mod5.padic5_tail_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
