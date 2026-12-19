@@ -1,4 +1,12 @@
-import Mathlib
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Zify
+import Mathlib.Data.Nat.Prime.Basic
+import Mathlib.Data.ZMod.Basic
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Data.Finset.Range
+import Mathlib.Algebra.Ring.Parity
 import h2_y_mod4_eq2_kill
 import h2_eisenstein_inert_locks
 

@@ -1,4 +1,27 @@
-import Mathlib
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Ring.GeomSum
+import Mathlib.Algebra.Ring.Parity
+import Mathlib.Data.Finset.Range
+import Mathlib.Data.Finsupp.SMulWithZero
+import Mathlib.Data.Int.Basic
+import Mathlib.Data.Int.Cast.Basic
+import Mathlib.Data.Nat.Choose.Basic
+import Mathlib.Data.Nat.Factorization.Basic
+import Mathlib.Data.Nat.GCD.Basic
+import Mathlib.Data.Nat.Prime.Basic
+import Mathlib.Data.Nat.Prime.Int
+import Mathlib.Data.ZMod.Basic
+import Mathlib.RingTheory.Coprime.Basic
+import Mathlib.Tactic.ByContra
+import Mathlib.Tactic.Ext
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.SplitIfs
+import Mathlib.Tactic.Zify
 -- === DEP: h2_real_quad_theory1.lean ===
 
 /-!

@@ -1,4 +1,21 @@
-import Mathlib
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Zify
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.ByContra
+import Mathlib.Data.Nat.Prime.Basic
+import Mathlib.RingTheory.Coprime.Basic
+import Mathlib.RingTheory.Binomial
+import Mathlib.Data.Nat.Choose.Basic
+import Mathlib.Data.ZMod.Basic
+import Mathlib.Data.Nat.Totient
+import Mathlib.GroupTheory.OrderOfElement
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Ring.Parity
+import Mathlib.RingTheory.Ideal.Basic
+import Mathlib.Data.Matrix.Basic
 -- === DEP: quad_ideal_bridge.lean ===
 
 /-!

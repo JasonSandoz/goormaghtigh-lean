@@ -1,4 +1,3 @@
-import Mathlib.Data.ZMod.Basic
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Algebra.Field.ZMod
 import Mathlib.Tactic.LinearCombination

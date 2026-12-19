@@ -1,0 +1,578 @@
+/-!
+## 10. Prime-sum assembly (`primeSum_lower`)
+
+DRAFT (unchecked — no Lean run yet, per serialized-checks rule).
+To append inside `namespace GoormaghtighH2Spectral`, before the
+`#print axioms` lines.
+
+NEW IMPORT NEEDED (add at top of file):
+  `import OAI.NumberTheory.Beal.Cyclic.PrimeSum`
+  (upstream openai/math `d8a83e95f278`, `lean/OAI/NumberTheory/Beal/Cyclic/PrimeSum.lean`;
+  imports `Cyclic.Global` + `Jets`, both already built in oai-lean;
+  PrimeSum.lean itself still needs fetching + building).
+  Used from it, namespace `OAI.NumberTheory.Beal.Cyclic.HasPrimeSum`:
+  * `HasPrimeSum.factorization (n : ℕ) :
+      HasPrimeSum (fun p => (n.factorization p.val : ℝ)) (Real.log n)`
+  * `HasPrimeSum.single {p : ℕ} (hp : p.Prime) (x : ℝ) :
+      HasPrimeSum (fun q => if q.val = p then x else 0) (x * Real.log p)`
+  * `HasPrimeSum.three : HasPrimeSum (fun q => if q.val = 3 then 1 else 0) (Real.log 3)`
+  * `HasPrimeSum.add / .sub / .const_mul / .congr`
+  (`HasPrimeSum f x` is a structure with fields `fin : f.HasFiniteSupport`,
+  `eq : primeSum f = x`.)
+  `Cyclic/Score.lean` was read; only `score_scale`/`Local.scaled`, not used.
+  `finsum_nonneg` (Mathlib, `Algebra/BigOperators/Finprod.lean`) is used for
+  monotonicity; expected to arrive transitively — if not, add
+  `import Mathlib.Algebra.BigOperators.Finprod`.
+  Log bounds `Real.log_two_gt_d9/lt_d9`, `log_three_gt_d9/lt_d9`,
+  `log_five_lt_d9` come from `Mathlib.Analysis.Complex.ExponentialBounds`,
+  already imported. There is NO `log_seven` bound there; `log 7` is bounded
+  via `7^5 = 16807 < 16875 = 3^3 * 5^4` below.
+
+MATH OUTLINE (audit §3, constants rechecked numerically):
+`primeSum (gain s)` is bounded below by `primeSum` of an explicit
+pointwise lower function `lowerGain` (monotonicity via `finsum_nonneg`),
+whose prime sum is computed exactly with `HasPrimeSum` algebra:
+  slopeLB*t*log y            (Active main term, Σ v_p(y) log p = log y)
+  + 2*slopeLB*log 2          (p = 2 extra `+2` in mActive)
+  - (radLossUB/(2t-1)) * Σ_{p∣y} log p    (score radical losses)
+  - (2/3) log N              (p ∣ N: min 0 (-1+k/3) ≥ -(2/3)k)
+  - (1/2) log D              (p ∣ D: min 0 (k/2-1) ≥ -k/2)
+  - (1/2) log 3              (single p = 3 correction, branch-exclusive:
+                              covers BOTH the y ≡ 8 (mod 12) off-class
+                              gain -1/2 AND the y ≡ 0 (mod 12) Active
+                              depth/vf loss (3S/2-1)log 3 ≈ 0.115 plus
+                              ε-loss ≤ 0.116 at t = 6; total ≤ 0.55)
+Then Σ_{p∣y} log p ≤ log y (indicator ≤ factorization pointwise),
+log N ≤ log y + log 3 + 1/3000, log D ≤ log y, overhead ≤ 1.13
+(exact 1.12405…), and the constant check is
+  constUB + 2*slopeLB*log 2 = 3.37085…
+    ≥ 1.13 + (2/3)log 4 + 1/1000 + (7/6)log 3 + 1/4500 = 3.33713…
+  slack ≈ 0.0337. (With exact overhead slack is ≈ 0.0397, the
+  y ≡ 8 (mod 12) branch margin of audit §3.)
+
+Score bound: with P := exp(-log(4/3)/8) * sqrt(7/4) = 1.27614987…,
+score(7/4, log(4/3)/4, c, c-1) = (8/3)(P*sqrt(c^2-1) - c)
+  ≥ slopeLB*c - radLossUB/(2c-1)   (c ≥ 9/2),
+since P ≥ 1020917/800000 = 1 + 3*slopeLB/8 (margin 3.6e-6!),
+P ≤ 6381/5000 = 3*radLossUB/8 (margin 5.0e-5), both via
+P^8 = (3/4)*(7/4)^4 = 7203/1024 and exact rational eighth powers,
+and c - sqrt(c^2-1) = 1/(c + sqrt(c^2-1)) ≤ 1/(2c-1).
+-/
+
+/-- The pointwise lower bound for `gain s` whose prime sum is
+computed exactly. -/
+def lowerGain (s : Sol) (p : Nat.Primes) : ℝ :=
+  (if p.val ∣ s.y then
+    slopeLB * mActive s p - radLossUB / (2 * (s.t : ℝ) - 1) else 0)
+  - (2 / 3) * ((N s).factorization p.val : ℝ)
+  - (1 / 2) * ((D s).factorization p.val : ℝ)
+  - (if p.val = 3 then 1 / 2 else 0)
+
+/-- `P = α√(7/4)`, `α = (4/3)^(-1/8)`, satisfies `P^8 = 7203/1024`
+and the two rational bounds encoding `slopeLB ≤ S_+` and
+`radCoeff ≤ radLossUB`. -/
+theorem alpha_sqrt_bounds :
+    (1020917 / 800000 : ℝ)
+        ≤ Real.exp (-(Real.log (4 / 3) / 4) / 2) * Real.sqrt (7 / 4)
+      ∧ Real.exp (-(Real.log (4 / 3) / 4) / 2) * Real.sqrt (7 / 4)
+        ≤ 6381 / 5000 := by
+  set P : ℝ := Real.exp (-(Real.log (4 / 3) / 4) / 2)
+    * Real.sqrt (7 / 4) with hP
+  have hPnn : 0 ≤ P := by
+    rw [hP]
+    positivity
+  have hP8 : P ^ 8 = 7203 / 1024 := by
+    rw [hP, mul_pow]
+    have hexp : (Real.exp (-(Real.log (4 / 3) / 4) / 2)) ^ 8 = 3 / 4 := by
+      rw [← Real.exp_nat_mul]
+      have harg : (8 : ℕ) • (-(Real.log (4 / 3) / 4) / 2)
+          = -Real.log (4 / 3) := by
+        simp [nsmul_eq_mul]
+        ring
+      rw [harg, Real.exp_neg, Real.exp_log (by norm_num)]
+      norm_num
+    have hsqrt : (Real.sqrt (7 / 4 : ℝ)) ^ 8 = (7 / 4) ^ 4 := by
+      have h : (Real.sqrt (7 / 4 : ℝ)) ^ 2 = 7 / 4 :=
+        Real.sq_sqrt (by norm_num)
+      calc (Real.sqrt (7 / 4 : ℝ)) ^ 8
+          = ((Real.sqrt (7 / 4 : ℝ)) ^ 2) ^ 4 := by ring
+        _ = (7 / 4) ^ 4 := by rw [h]
+    rw [hexp, hsqrt]
+    norm_num
+  constructor
+  · by_contra hcon
+    push Not at hcon
+    have h := pow_lt_pow_left₀ hcon (by norm_num : (0 : ℝ) ≤ 1020917 / 800000)
+      (by norm_num : 8 ≠ 0)
+    rw [hP8] at h
+    norm_num at h
+  · by_contra hcon
+    push Not at hcon
+    have h := pow_lt_pow_left₀ hcon hPnn (by norm_num : 8 ≠ 0)
+    rw [hP8] at h
+    norm_num at h
+
+/-- Score lower bound at `q = 7/4`, short side, `d = c - 1`:
+`slopeLB * c - radLossUB / (2c - 1) ≤ score … c (c - 1)`. -/
+theorem score_lower {c : ℝ} (hc : 9 / 2 ≤ c) :
+    slopeLB * c - radLossUB / (2 * c - 1)
+      ≤ Shape.score (7 / 4) (Shape.hex.weightLog true) c (c - 1) := by
+  obtain ⟨hPlo, hPhi⟩ := alpha_sqrt_bounds
+  set P : ℝ := Real.exp (-(Real.log (4 / 3) / 4) / 2)
+    * Real.sqrt (7 / 4) with hP
+  have hPnn : 0 ≤ P := by rw [hP]; positivity
+  have hcpos : (0 : ℝ) < c := by linarith
+  have hsqrt_ge : c - 1 ≤ Real.sqrt (c ^ 2 - 1) := by
+    have h1 : Real.sqrt ((c - 1) ^ 2) ≤ Real.sqrt (c ^ 2 - 1) := by
+      apply Real.sqrt_le_sqrt
+      nlinarith
+    rwa [Real.sqrt_sq (by linarith)] at h1
+  have hloss : P * (c - Real.sqrt (c ^ 2 - 1))
+      ≤ (3 * radLossUB / 8) / (2 * c - 1) := by
+    have hdiff : c - Real.sqrt (c ^ 2 - 1)
+        = 1 / (c + Real.sqrt (c ^ 2 - 1)) := by
+      rw [eq_div_iff (by positivity : c + Real.sqrt (c ^ 2 - 1) ≠ 0)]
+      have hsq : (Real.sqrt (c ^ 2 - 1)) ^ 2 = c ^ 2 - 1 :=
+        Real.sq_sqrt (by nlinarith)
+      nlinarith [hsq]
+    have hdiff_le : c - Real.sqrt (c ^ 2 - 1) ≤ 1 / (2 * c - 1) := by
+      rw [hdiff]
+      apply one_div_le_one_div_of_le (by linarith)
+      linarith [hsqrt_ge]
+    have hdiff_nn : 0 ≤ c - Real.sqrt (c ^ 2 - 1) := by
+      rw [hdiff]
+      positivity
+    calc P * (c - Real.sqrt (c ^ 2 - 1))
+        ≤ (6381 / 5000) * (1 / (2 * c - 1)) :=
+          mul_le_mul hPhi hdiff_le hdiff_nn (by norm_num)
+      _ = (3 * radLossUB / 8) / (2 * c - 1) := by
+          unfold radLossUB
+          ring
+  have hscore : Shape.score (7 / 4) (Shape.hex.weightLog true) c (c - 1)
+      = (8 / 3) * (P * Real.sqrt (c ^ 2 - 1) - c) := by
+    unfold Shape.score
+    have hw : Shape.hex.weightLog true = Real.log (4 / 3) / 4 := rfl
+    rw [hw]
+    have harg : (c - 1) * (2 * c - (c - 1)) = c ^ 2 - 1 := by ring
+    rw [harg]
+    rw [hP]
+    ring
+  rw [hscore]
+  have hPc : (1020917 / 800000 : ℝ) * c ≤ P * c :=
+    mul_le_mul_of_nonneg_right hPlo hcpos.le
+  unfold slopeLB
+  have hrad : (8 / 3) * ((3 * radLossUB / 8) / (2 * c - 1))
+      = radLossUB / (2 * c - 1) := by ring
+  have hdecomp : P * Real.sqrt (c ^ 2 - 1)
+      = P * c - P * (c - Real.sqrt (c ^ 2 - 1)) := by ring
+  linarith [hPc, hloss, hrad, hdecomp]
+
+/-- `overhead ≤ 1.13` (exact value `1.12405…`). Uses
+`7^5 < 3^3 * 5^4` for `log 7`, since ExponentialBounds has no
+`log_seven` bound. -/
+theorem overhead_le : overhead ≤ 113 / 100 := by
+  have hlog7 : Real.log 7 ≤ 194672 / 100000 := by
+    have h1 : Real.log ((7 : ℝ) ^ 5) ≤ Real.log (3 ^ 3 * 5 ^ 4 : ℝ) := by
+      apply Real.log_le_log (by positivity)
+      norm_num
+    rw [Real.log_pow, Real.log_mul (by norm_num) (by norm_num),
+      Real.log_pow, Real.log_pow] at h1
+    have h3 := Real.log_three_lt_d9
+    have h5 := Real.log_five_lt_d9
+    push_cast at h1
+    linarith
+  have hbudget : budget (7 / 4)
+      = 20 / 3 * Real.log 7 - 28 / 3 * Real.log 2
+        - 2 * Real.log 3 - 483 / 100 := by
+    unfold budget
+    have h4 : Real.log (4 : ℝ) = 2 * Real.log 2 := by
+      rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.log_pow]
+      norm_num
+    rw [Real.log_div (by norm_num) (by norm_num),
+      Real.log_div (by norm_num) (by norm_num), h4]
+    ring
+  have h2lo := Real.log_two_gt_d9
+  have h3lo := Real.log_three_gt_d9
+  have h3hi := Real.log_three_lt_d9
+  unfold overhead
+  rw [hbudget]
+  have hmax : max 0 (Real.log 3
+      + (20 / 3 * Real.log 7 - 28 / 3 * Real.log 2
+        - 2 * Real.log 3 - 483 / 100)) ≤ 581 / 1000 := by
+    apply max_le (by norm_num)
+    linarith
+  linarith
+
+/-- Monotonicity of `primeSum` under pointwise `≤`
+(using `log p ≥ 0`). -/
+theorem primeSum_mono {f g : Nat.Primes → ℝ}
+    (hf : f.HasFiniteSupport) (hg : g.HasFiniteSupport)
+    (h : ∀ p, f p ≤ g p) : primeSum f ≤ primeSum g := by
+  have hsub : primeSum (fun p => g p - f p)
+      = primeSum g - primeSum f := by
+    unfold primeSum
+    rw [← finsum_sub_distrib (hg.mul_left _) (hf.mul_left _)]
+    apply finsum_congr
+    intro p
+    ring
+  have hnn : 0 ≤ primeSum (fun p => g p - f p) := by
+    unfold primeSum
+    apply finsum_nonneg
+    intro p
+    have hlog : 0 ≤ Real.log p.val :=
+      Real.log_nonneg (by exact_mod_cast p.property.one_lt.le)
+    exact mul_nonneg (by linarith [h p]) hlog
+  linarith
+
+/-- `Σ_{p ∣ y} log p ≤ log y`, via indicator `≤` factorization. -/
+theorem primeSum_indicator_le (s : Sol) :
+    primeSum (fun p : Nat.Primes => if p.val ∣ s.y then 1 else 0)
+      ≤ Real.log s.y := by
+  have hfin : (fun p : Nat.Primes =>
+      if p.val ∣ s.y then (1 : ℝ) else 0).HasFiniteSupport := by
+    apply Set.Finite.subset
+      (s := {p : Nat.Primes | p.val ∣ s.y})
+    · have hfin' : ((fun p : Nat.Primes => p.val) ⁻¹'
+          ↑(Nat.divisors s.y) : Set Nat.Primes).Finite :=
+        Set.Finite.preimage
+          (by intro a _ b _ h; apply Subtype.ext; exact h)
+          (Nat.divisors _).finite_toSet
+      apply hfin'.subset
+      intro p hp
+      simp only [Set.mem_ofPred_eq] at hp
+      simp only [Set.mem_preimage, Finset.mem_coe, Nat.mem_divisors]
+      exact ⟨hp, by have := s.hy; omega⟩
+    · intro p hp
+      simp only [Function.support, Set.mem_ofPred_eq] at hp ⊢
+      by_contra hnot
+      simp [hnot] at hp
+  have h := primeSum_mono hfin
+    (HasPrimeSum.factorization s.y).fin (fun p => ?_)
+  · rwa [(HasPrimeSum.factorization s.y).eq] at h
+  · by_cases hpy : p.val ∣ s.y
+    · simp only [hpy, ↓reduceIte]
+      have hfact : 1 ≤ s.y.factorization p.val :=
+        p.property.factorization_pos_of_dvd (by have := s.hy; omega) hpy
+      exact_mod_cast hfact
+    · simp [hpy]
+
+/-- Pointwise `lowerGain s p ≤ gain s p`. Disjointness of the
+classes uses `gcd(y, N) = gcd(y, D) = 1` and `gcd(D, N) ∣ 4`
+with `D` odd. -/
+theorem lowerGain_le_gain (s : Sol) (p : Nat.Primes) :
+    lowerGain s p ≤ gain s p := by
+  have hp : p.val.Prime := p.property
+  have htR : (6 : ℝ) ≤ s.t := by exact_mod_cast s.ht
+  have hdisj_yN : p.val ∣ s.y → ¬ p.val ∣ N s := by
+    intro hpy h
+    have h3y : p.val ∣ 3 * s.y := Dvd.dvd.mul_left hpy 3
+    have h1 : p.val ∣ N s - 3 * s.y := Nat.dvd_sub h h3y
+    unfold N at h1
+    rw [Nat.add_sub_cancel_left] at h1
+    exact hp.not_dvd_one h1
+  have hdisj_yD : p.val ∣ s.y → ¬ p.val ∣ D s := by
+    intro hpy h
+    have h1 : p.val ∣ s.y - D s := Nat.dvd_sub hpy h
+    unfold D at h1
+    rw [Nat.sub_sub_self (by have := s.hy; omega : 1 ≤ s.y)] at h1
+    exact hp.not_dvd_one h1
+  have hdisj_ND : p.val ∣ N s → ¬ p.val ∣ D s := by
+    intro hpN hpD
+    have h3D : p.val ∣ 3 * D s := Dvd.dvd.mul_left hpD 3
+    have h4 : p.val ∣ N s - 3 * D s := Nat.dvd_sub hpN h3D
+    have heq : N s - 3 * D s = 4 := by
+      unfold N D
+      have := s.hy
+      omega
+    rw [heq] at h4
+    have hp2 : p.val = 2 := by
+      have h' : p.val ∣ 2 ^ 2 := by
+        have : (4 : ℕ) = 2 ^ 2 := by norm_num
+        rwa [this] at h4
+      exact (Nat.prime_dvd_prime_iff_eq hp Nat.prime_two).mp
+        (Nat.Prime.dvd_of_dvd_pow hp h')
+    rw [hp2] at hpD
+    unfold D at hpD
+    have h4y := s.h4
+    omega
+  unfold lowerGain gain
+  by_cases hpy : p.val ∣ s.y
+  · -- Active class
+    have hpN : ¬ p.val ∣ N s := hdisj_yN hpy
+    have hpD : ¬ p.val ∣ D s := hdisj_yD hpy
+    rw [ite_eq_left hpy, ite_eq_left hpy,
+      Nat.factorization_eq_zero_of_not_dvd hpN,
+      Nat.factorization_eq_zero_of_not_dvd hpD]
+    simp only [Nat.cast_zero, mul_zero, sub_zero]
+    have hfact : 1 ≤ s.y.factorization p.val :=
+      hp.factorization_pos_of_dvd (by have := s.hy; omega) hpy
+    have hm_ge_t : (s.t : ℝ) ≤ mActive s p := by
+      unfold mActive
+      have hfactR : (1 : ℝ) ≤ s.y.factorization p.val := by
+        exact_mod_cast hfact
+      split_ifs <;> nlinarith [htR, hfactR]
+    by_cases hp3 : p.val = 3
+    · -- p = 3 Active: c = m - 3/2, 2*vf = 1, correction 1/2 covers loss
+      have hc : cActive s p = mActive s p - 3 / 2 := by
+        unfold cActive Shape.depth Shape.vf Shape.vd Shape.wild Shape.n
+        simp [hp3]
+        ring
+      have hvf : Shape.hex.vf p.val true = 1 / 2 := by
+        unfold Shape.vf Shape.vd Shape.wild Shape.n
+        simp [hp3]
+      rw [hvf, hc, ite_eq_left hp3]
+      have hc_ge : 9 / 2 ≤ mActive s p - 3 / 2 := by linarith
+      have hscore := score_lower hc_ge
+      have hrad3 : radLossUB / (2 * (mActive s p - 3 / 2) - 1)
+          ≤ radLossUB / (2 * (s.t : ℝ) - 1) + 12 / 100 := by
+        have hrad_nn : 0 ≤ radLossUB := by unfold radLossUB; norm_num
+        have h1 : radLossUB / (2 * (mActive s p - 3 / 2) - 1)
+            ≤ radLossUB / (2 * (s.t : ℝ) - 4) := by
+          apply div_le_div_of_nonneg_left hrad_nn (by linarith)
+          linarith [hm_ge_t]
+        have h2 : radLossUB / (2 * (s.t : ℝ) - 4)
+            - radLossUB / (2 * (s.t : ℝ) - 1) ≤ 12 / 100 := by
+          unfold radLossUB
+          rw [div_sub_div _ _ (by linarith : (2 : ℝ) * s.t - 4 ≠ 0)
+            (by linarith : (2 : ℝ) * s.t - 1 ≠ 0)]
+          rw [div_le_iff₀ (by positivity :
+              (0 : ℝ) < (2 * s.t - 4) * (2 * s.t - 1))]
+          nlinarith [htR, sq_nonneg ((s.t : ℝ) - 6)]
+        linarith
+      unfold slopeLB at hscore ⊢
+      linarith [hscore, hrad3]
+    · -- p ≠ 3 Active: c = m, vf = 0, no correction
+      have hc : cActive s p = mActive s p := by
+        unfold cActive Shape.depth Shape.vf Shape.vd Shape.wild Shape.n
+        simp [hp3]
+      have hvf : Shape.hex.vf p.val true = 0 := by
+        unfold Shape.vf Shape.vd Shape.wild Shape.n
+        simp [hp3]
+      rw [hvf, hc, ite_eq_right hp3]
+      simp only [mul_zero, zero_add, sub_zero]
+      have hscore := score_lower (c := mActive s p) (by linarith)
+      have hrad : radLossUB / (2 * mActive s p - 1)
+          ≤ radLossUB / (2 * (s.t : ℝ) - 1) := by
+        apply div_le_div_of_nonneg_left
+          (by unfold radLossUB; norm_num) (by linarith)
+        linarith [hm_ge_t]
+      linarith [hscore, hrad]
+  · by_cases hpN : p.val ∣ N s
+    · -- Inactive N class
+      have hpD : ¬ p.val ∣ D s := hdisj_ND hpN
+      rw [ite_eq_right hpy, ite_eq_right hpy, ite_eq_left hpN,
+        Nat.factorization_eq_zero_of_not_dvd hpD]
+      simp only [Nat.cast_zero, mul_zero, sub_zero, zero_sub]
+      have hk : (0 : ℝ) ≤ ((N s).factorization p.val : ℝ) := by
+        positivity
+      have hE : (if p.val = 3 then (1 / 2 : ℝ) else 0) ≥ 0 := by
+        split_ifs <;> norm_num
+      have hmin : -(2 / 3) * ((N s).factorization p.val : ℝ)
+          ≤ min 0 (-1 + ((N s).factorization p.val : ℝ) / 3) := by
+        apply le_min <;> linarith
+      linarith
+    · by_cases hpD : p.val ∣ D s
+      · -- Light D class
+        rw [ite_eq_right hpy, ite_eq_right hpy, ite_eq_right hpN,
+          ite_eq_left hpD,
+          Nat.factorization_eq_zero_of_not_dvd hpN]
+        simp only [Nat.cast_zero, mul_zero, sub_zero, zero_sub]
+        have hk : (0 : ℝ) ≤ ((D s).factorization p.val : ℝ) := by
+          positivity
+        have hE : (if p.val = 3 then (1 / 2 : ℝ) else 0) ≥ 0 := by
+          split_ifs <;> norm_num
+        have hmin : -(1 / 2) * ((D s).factorization p.val : ℝ)
+            ≤ min 0 (((D s).factorization p.val : ℝ) / 2 - 1) := by
+          apply le_min <;> linarith
+        linarith
+      · -- p = 3 off-class or other
+        rw [ite_eq_right hpy, ite_eq_right hpy, ite_eq_right hpN,
+          ite_eq_right hpD,
+          Nat.factorization_eq_zero_of_not_dvd hpN,
+          Nat.factorization_eq_zero_of_not_dvd hpD]
+        simp only [Nat.cast_zero, mul_zero, sub_zero, zero_sub]
+        by_cases hp3 : p.val = 3
+        · rw [ite_eq_left hp3, ite_eq_left hp3]
+          norm_num
+        · rw [ite_eq_right hp3, ite_eq_right hp3]
+          simp
+
+/-- Exact prime sum of `lowerGain`. -/
+theorem hasPrimeSum_lowerGain (s : Sol) :
+    HasPrimeSum (lowerGain s)
+      (slopeLB * (s.t : ℝ) * Real.log s.y
+        + 2 * slopeLB * Real.log 2
+        - (radLossUB / (2 * (s.t : ℝ) - 1))
+          * primeSum (fun p : Nat.Primes =>
+              if p.val ∣ s.y then 1 else 0)
+        - 2 / 3 * Real.log (N s)
+        - 1 / 2 * Real.log (D s)
+        - 1 / 2 * Real.log 3) := by
+  have h2y : (2 : ℕ) ∣ s.y := by
+    have h4 := s.h4
+    omega
+  -- Active piece decomposition
+  have hA : HasPrimeSum
+      (fun p : Nat.Primes => if p.val ∣ s.y then
+        slopeLB * mActive s p - radLossUB / (2 * (s.t : ℝ) - 1)
+        else 0)
+      (slopeLB * (s.t : ℝ) * Real.log s.y
+        + 2 * slopeLB * Real.log 2
+        - (radLossUB / (2 * (s.t : ℝ) - 1))
+          * primeSum (fun p : Nat.Primes =>
+              if p.val ∣ s.y then 1 else 0)) := by
+    have hdecomp : ∀ p : Nat.Primes,
+        (if p.val ∣ s.y then
+          slopeLB * mActive s p - radLossUB / (2 * (s.t : ℝ) - 1)
+          else 0)
+        = (slopeLB * (s.t : ℝ)) * (s.y.factorization p.val : ℝ)
+          + (if p.val = 2 then 2 * slopeLB else 0)
+          - (radLossUB / (2 * (s.t : ℝ) - 1))
+            * (if p.val ∣ s.y then 1 else 0) := by
+      intro p
+      by_cases hpy : p.val ∣ s.y
+      · rw [ite_eq_left hpy, ite_eq_left hpy]
+        unfold mActive
+        by_cases hp2 : p.val = 2
+        · rw [ite_eq_left hp2, ite_eq_left hp2]
+          ring
+        · rw [ite_eq_right hp2, ite_eq_right hp2]
+          ring
+      · have hp2 : p.val ≠ 2 := by
+          intro h
+          apply hpy
+          rw [h]
+          exact h2y
+        rw [ite_eq_right hpy, ite_eq_right hpy, ite_eq_right hp2,
+          Nat.factorization_eq_zero_of_not_dvd hpy]
+        simp
+    refine HasPrimeSum.congr ?_ (fun p => (hdecomp p).symm)
+    have h1 := (HasPrimeSum.factorization s.y).const_mul
+      (slopeLB * (s.t : ℝ))
+    have h2 := HasPrimeSum.single Nat.prime_two (2 * slopeLB)
+    have h3 : HasPrimeSum
+        (fun p : Nat.Primes =>
+          (radLossUB / (2 * (s.t : ℝ) - 1))
+            * (if p.val ∣ s.y then 1 else 0))
+        ((radLossUB / (2 * (s.t : ℝ) - 1))
+          * primeSum (fun p : Nat.Primes =>
+              if p.val ∣ s.y then 1 else 0)) := by
+      -- finite support as in `primeSum_indicator_le`
+      have hfin : (fun p : Nat.Primes =>
+          if p.val ∣ s.y then (1 : ℝ) else 0).HasFiniteSupport := by
+        apply Set.Finite.subset
+          (s := {p : Nat.Primes | p.val ∣ s.y})
+        · have hfin' : ((fun p : Nat.Primes => p.val) ⁻¹'
+              ↑(Nat.divisors s.y) : Set Nat.Primes).Finite :=
+            Set.Finite.preimage
+              (by intro a _ b _ h; apply Subtype.ext; exact h)
+              (Nat.divisors _).finite_toSet
+          apply hfin'.subset
+          intro p hp
+          simp only [Set.mem_ofPred_eq] at hp
+          simp only [Set.mem_preimage, Finset.mem_coe, Nat.mem_divisors]
+          exact ⟨hp, by have := s.hy; omega⟩
+        · intro p hp
+          simp only [Function.support, Set.mem_ofPred_eq] at hp ⊢
+          by_contra hnot
+          simp [hnot] at hp
+      exact (⟨hfin, rfl⟩ :
+        HasPrimeSum (fun p : Nat.Primes =>
+          if p.val ∣ s.y then 1 else 0)
+          (primeSum (fun p : Nat.Primes =>
+            if p.val ∣ s.y then 1 else 0))).const_mul _
+    have h := (h1.add h2).sub h3
+    convert h using 1
+    · ext p
+      simp only [Pi.add_apply, Pi.sub_apply]
+      ring
+    · push_cast
+      ring
+  have hB : HasPrimeSum
+      (fun p : Nat.Primes =>
+        (2 / 3) * ((N s).factorization p.val : ℝ))
+      (2 / 3 * Real.log (N s)) :=
+    (HasPrimeSum.factorization (N s)).const_mul _
+  have hC : HasPrimeSum
+      (fun p : Nat.Primes =>
+        (1 / 2) * ((D s).factorization p.val : ℝ))
+      (1 / 2 * Real.log (D s)) :=
+    (HasPrimeSum.factorization (D s)).const_mul _
+  have hE : HasPrimeSum
+      (fun p : Nat.Primes => if p.val = 3 then (1 / 2 : ℝ) else 0)
+      (1 / 2 * Real.log 3) := by
+    have h := HasPrimeSum.three.const_mul (1 / 2)
+    refine h.congr (fun p => ?_)
+    by_cases hp3 : p.val = 3 <;> simp [hp3]
+  have h := ((hA.sub hB).sub hC).sub hE
+  refine h.congr (fun p => ?_)
+  unfold lowerGain
+  ring
+
+/-- `primeSum_lower` field of `AdapterInputs`. -/
+theorem primeSum_lower_of_sol (s : Sol) :
+    slopeLB * (s.t : ℝ) * Real.log s.y
+        - (7 / 6 + radLossUB / (2 * (s.t : ℝ) - 1)) * Real.log s.y
+        - (constUB - 2 / 3 * Real.log 4 - 1 / 1000 - overhead)
+      ≤ primeSum (gain s) := by
+  have htR : (6 : ℝ) ≤ s.t := by exact_mod_cast s.ht
+  have hyR : (2000 : ℝ) < s.y := by exact_mod_cast s.hy
+  have hLnn : 0 ≤ Real.log s.y :=
+    Real.log_nonneg (by linarith)
+  have hmono : primeSum (lowerGain s) ≤ primeSum (gain s) :=
+    primeSum_mono (hasPrimeSum_lowerGain s).fin
+      (gain_finite_of_sol s) (lowerGain_le_gain s)
+  rw [(hasPrimeSum_lowerGain s).eq] at hmono
+  have hind := primeSum_indicator_le s
+  have hrad_nn : 0 ≤ radLossUB / (2 * (s.t : ℝ) - 1) := by
+    apply div_nonneg (by unfold radLossUB; norm_num)
+    linarith
+  have hlogD : Real.log (D s) ≤ Real.log s.y := by
+    apply Real.log_le_log (by
+      unfold D
+      have := s.hy
+      exact_mod_cast (by omega : 0 < s.y - 1))
+    unfold D
+    have := s.hy
+    exact_mod_cast (by omega : s.y - 1 ≤ s.y)
+  have hlogN : Real.log (N s)
+      ≤ Real.log s.y + Real.log 3 + 1 / 3000 := by
+    have hypos : (0 : ℝ) < s.y := by linarith
+    have hN_eq : (N s : ℝ) = s.y * (3 + 1 / s.y) := by
+      unfold N
+      push_cast
+      field_simp
+      ring
+    rw [hN_eq, Real.log_mul hypos.ne' (by positivity)]
+    have h1 : Real.log (3 + 1 / (s.y : ℝ))
+        ≤ Real.log 3 + 1 / 3000 := by
+      have h2 : (3 : ℝ) + 1 / s.y ≤ 3 * (1 + 1 / 3000) := by
+        have h3 : (1 : ℝ) / s.y ≤ 1 / 2000 := by
+          apply one_div_le_one_div_of_le (by norm_num) hyR.le
+        linarith
+      calc Real.log (3 + 1 / (s.y : ℝ))
+          ≤ Real.log (3 * (1 + 1 / 3000 : ℝ)) :=
+            Real.log_le_log (by positivity) h2
+        _ = Real.log 3 + Real.log (1 + 1 / 3000 : ℝ) := by
+            rw [Real.log_mul (by norm_num) (by norm_num)]
+        _ ≤ Real.log 3 + 1 / 3000 := by
+            have h := Real.log_le_sub_one_of_pos
+              (show (0 : ℝ) < 1 + 1 / 3000 by norm_num)
+            linarith
+    linarith
+  have hover := overhead_le
+  have h2lo := Real.log_two_gt_d9
+  have h2hi := Real.log_two_lt_d9
+  have h3hi := Real.log_three_lt_d9
+  have hlog4 : Real.log (4 : ℝ) = 2 * Real.log 2 := by
+    rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.log_pow]
+    norm_num
+  unfold slopeLB constUB at hmono ⊢
+  nlinarith [hmono, hind, hrad_nn, hlogD, hlogN, hover,
+    h2lo, h2hi, h3hi, hlog4, hLnn,
+    mul_le_mul_of_nonneg_left hind hrad_nn]
+
+#print axioms alpha_sqrt_bounds
+#print axioms score_lower
+#print axioms overhead_le
+#print axioms primeSum_lower_of_sol

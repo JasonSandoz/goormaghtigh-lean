@@ -1,5 +1,18 @@
 import OMAReductions.R_Goormaghtigh_goormaghtigh_conjecture_R1_H1_R2
-import Mathlib
+import Mathlib.Algebra.BigOperators.Group.Finset.Interval
+import Mathlib.Algebra.BigOperators.NatAntidiagonal
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Algebra.Ring.GeomSum
+import Mathlib.Data.Nat.Choose.Basic
+import Mathlib.Data.Nat.Choose.Central
+import Mathlib.Data.Nat.Sqrt
+import Mathlib.RingTheory.Binomial
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 
 -- Reduction Goormaghtigh.goormaghtigh_conjecture.R1.H1.R2.H2.R2
 -- of step Goormaghtigh.goormaghtigh_conjecture.R1.H1.R2.H2

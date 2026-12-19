@@ -1,4 +1,13 @@
-import Mathlib
+import Mathlib.Data.Nat.Choose.Central
+import Mathlib.Data.Nat.Choose.Sum
+import Mathlib.Data.Nat.Factorial.Basic
+import Mathlib.Data.Nat.Sqrt
+import Mathlib.Data.Rat.Defs
+import Mathlib.Algebra.Group.Units.Basic
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Push
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Ext
 
 /- Runge chunks 1-2 (scratch; coordinator sequences checks).
    Chunk 1 contents below, then chunk 2 coefficient work.

@@ -1,4 +1,5 @@
-import Mathlib
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import h2_free_kills
 import h2_real_quad_theory1
 import h2_small_unit_and_squares

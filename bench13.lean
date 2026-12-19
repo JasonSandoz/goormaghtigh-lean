@@ -1,4 +1,5 @@
-import Mathlib.Tactic
+import Mathlib.Data.Finset.Range
+import Mathlib.Order.Interval.Finset.Nat
 
 /- Benchmark: m = 13 finite check by kernel decide over x only.
    R_13(x) = R_3(y) iff (2y+1)^2 = 4 * R_13(x) - 3.

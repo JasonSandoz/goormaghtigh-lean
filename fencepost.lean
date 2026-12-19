@@ -1,4 +1,12 @@
-import Mathlib
+import Mathlib.Algebra.BigOperators.Group.Finset.Interval
+import Mathlib.Algebra.Field.GeomSum
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Algebra.Order.Ring.Pow
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 
 /- Fencepost theorem (Jay, 2026-12-16): R_{d+1}(y) = R_{2d+1}(x) has no
    solutions for d ≥ 3, x ≥ 2, y ≥ 2.  In n = d+1 form: R_n(y) = R_{2n-1}(x)

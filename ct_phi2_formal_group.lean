@@ -1,4 +1,9 @@
-import Mathlib
+import Mathlib.Algebra.Ring.Defs
+import Mathlib.Algebra.Group.Units.Defs
+import Mathlib.Data.ZMod.Basic
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.Ext
 
 /-!
 # Goormaghtigh H2 (`n = 2t ≥ 4`) — Exact `Φ_2` Formal Group Law on `𝒪_{K_{2t}, 2}ˣ / ℤ_2[z]ˣ`

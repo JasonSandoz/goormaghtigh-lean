@@ -1,4 +1,12 @@
-import Mathlib
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Algebra.Ring.Parity
+import Mathlib.Data.Int.Lemmas
+import Mathlib.Data.ZMod.Basic
+import Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
+import Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity
+import Mathlib.RingTheory.Coprime.Basic
 
 /- H2 Jacobi extensions (Round 8): in H2 orientation
    x^2 + x + 1 = R_{2t}(y), y even, a even positive, t = 1 mod a, one has

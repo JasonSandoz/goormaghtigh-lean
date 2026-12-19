@@ -1,0 +1,220 @@
+/-!
+## 10. Local classes: Inactive at `p ∣ N`  (DRAFT — unchecked)
+
+Insert inside `namespace GoormaghtighH2Spectral`, before the
+`#print axioms` lines.  No new imports: `OAI.NumberTheory.Beal.Jets.Cast`
+(already imported) transitively brings in `Jets.Algebra`/`Jets.Valuation`.
+
+Upstream `Cyclic/LocalInactive.lean` (openai/math `d8a83e95f278`) was
+checked and is NOT used: its only public results are
+`JBound.of_wronskian` and
+`Cyclic.Shape.witness_inactive {q m} (hq : 1 < q) (hw : s.Root w)
+  (hne : z ^ s.n ≠ 1) (hz : JExact (z ^ s.n) m (m - D))
+  (hg : g ≤ min (-s.vd p) (s.vd p - s.wild p - D + |m| / s.n)) :
+  s.Witness hq w z g`,
+i.e. it proves a Spectral `Witness` from a `JExact (z^n)` hypothesis
+(the converse direction from what we need), and it imports
+`Cyclic.LocalWitness`, a heavy dependency closure.  We need
+`Shape.Local.inactive`, whose hypothesis is exactly the
+`JExact (σ a₁ / σ b₁) m (m - 1)` proved below.
+
+Mathematics.  Write `u = σ a₁`, `v = σ b₁`, `k = v_p(N) ≥ 1`.
+`p ∣ N = 3y+1` with `4 ∣ y` gives `p ≠ 2`; `p ∣ N` gives `p ≠ 3`;
+`N = 3D + 4` gives `p ∤ D` (else `p ∣ 4`).  Hence
+`JExact (σ δ) 0 0` and `JBound u 0 0`, `JBound v 0 0`.
+Also `u - v = 4y^t` is a unit (`p ∤ 2y`) and
+`JExact (u * v) k (k - 1)` since `u * v = -N`.
+Valuations `α = v_p(u)`, `β = v_p(v)` satisfy `α, β ≥ 0`,
+`α + β = k`, and `min α β = 0` (else `v_p(u - v) > 0`).
+So `{α, β} = {0, k}`: one factor is a unit with `JExact _ 0 0`,
+and the other is recovered as `(u * v) / (unit)`, so `div_loss`
+with loss `1` gives it `JExact _ k (k - 1)` — this division
+identity is the whole Hensel/derivative boost; no `Jet.Proxy`
+linear algebra and no `p ∤ X` fact are needed.
+A final `div_loss` gives `JExact (u / v) m (m - 1)`, `m = ±k`,
+and `Local.inactive` with `D_jet = 1` closes since `vd = wild = 0`
+(`p ≠ 3`) and `gain = min 0 (-1 + k/3)`.
+`padMin = 0` since `padVal u = α`, `padVal v = β`, `min α β = 0`.
+-/
+
+/-- `inactive_N`: Inactive at `p ∣ N` with `D_jet = 1`,
+`m = ±v_p(N)`, via `JExact (σ a₁ / σ b₁) m (m - 1)`. -/
+theorem inactive_N_of_sol (s : Sol) :
+    ∀ (p : Nat.Primes) (σ : Qbar →+* PadicAlgCl p.val)
+      (δ : Qbar), δ ^ 2 = ((D s : ℕ) : Qbar) → ¬ p.val ∣ s.y →
+      p.val ∣ N s →
+      Shape.Local Shape.hex p (7 / 4) (σ (a1 s δ) / σ (b1 s δ))
+          (gain s p)
+        ∧ Shape.hex.padMin (σ (a1 s δ)) (σ (b1 s δ)) = 0 := by
+  intro p σ δ hδ hpy hpN
+  have : Fact p.val.Prime := ⟨p.property⟩
+  have hp : p.val.Prime := p.property
+  have hy0 : s.y ≠ 0 := by have := s.hy; omega
+  have hN0 : N s ≠ 0 := by unfold N; omega
+  -- `p ≠ 2`, `p ≠ 3`, `p ∤ D`
+  have hp2 : p.val ≠ 2 := by
+    intro h
+    rw [h] at hpN
+    have h4 := s.h4
+    unfold N at hpN
+    omega
+  have hp3 : p.val ≠ 3 := by
+    intro h
+    rw [h] at hpN
+    unfold N at hpN
+    omega
+  have hpD : ¬ p.val ∣ D s := by
+    intro h
+    have hND : N s = 3 * D s + 4 := by
+      unfold N D
+      have := s.hy
+      omega
+    have h4 : p.val ∣ 4 := by
+      have h' := Nat.dvd_sub hpN (Dvd.dvd.mul_left h 3)
+      rwa [hND, Nat.add_sub_cancel_left] at h'
+    have h2dvd : p.val ∣ 2 := by
+      have h' : p.val ∣ 2 ^ 2 := by
+        have h4' : (4 : ℕ) = 2 ^ 2 := by norm_num
+        rwa [h4'] at h4
+      exact hp.dvd_of_dvd_pow h'
+    exact hp2 ((Nat.prime_dvd_prime_iff_eq hp Nat.prime_two).mp h2dvd)
+  -- `k = v_p(N) ≥ 1`
+  set k : ℝ := ((N s).factorization p.val : ℝ) with hk
+  have hk1 : (1 : ℝ) ≤ k := by
+    rw [hk]
+    have hfact : 1 ≤ (N s).factorization p.val :=
+      hp.factorization_pos_of_dvd hN0 hpN
+    exact_mod_cast hfact
+  -- `JBound (σ a₁) 0 0`, `JBound (σ b₁) 0 0` (loss `v_p(2) = 0`)
+  have hδJ : JExact (σ δ) 0 0 := by
+    have h := jexact_sigma_delta s p σ δ hδ hpD
+    have hb0 : (padicValNat p.val 2 : ℝ) = 0 := by
+      have hndvd : ¬ p.val ∣ 2 := by
+        intro h'
+        exact hp2 ((Nat.prime_dvd_prime_iff_eq hp Nat.prime_two).mp h')
+      rw [padicValNat.eq_zero_of_not_dvd hndvd]
+      norm_num
+    rwa [hb0, neg_zero] at h
+  have hXδ : JBound ((X s : PadicAlgCl p.val) * σ δ) 0 0 := by
+    have h := (JBound.natCast (X s)).mul hδJ.bound
+    simpa using h
+  have hσa : σ (a1 s δ)
+      = (X s : PadicAlgCl p.val) * σ δ
+        + ((2 * s.y ^ s.t : ℕ) : PadicAlgCl p.val) := by
+    unfold a1
+    simp [map_add, map_mul, map_pow, map_natCast, map_ofNat]
+  have hσb : σ (b1 s δ)
+      = (X s : PadicAlgCl p.val) * σ δ
+        - ((2 * s.y ^ s.t : ℕ) : PadicAlgCl p.val) := by
+    unfold b1
+    simp [map_sub, map_mul, map_pow, map_natCast, map_ofNat]
+  have hJa0 : JBound (σ (a1 s δ)) 0 0 := by
+    rw [hσa]
+    have h := hXδ.add_min (JBound.natCast (2 * s.y ^ s.t))
+    simpa using h
+  have hJb0 : JBound (σ (b1 s δ)) 0 0 := by
+    rw [hσb]
+    have h := hXδ.sub_min (JBound.natCast (2 * s.y ^ s.t))
+    simpa using h
+  -- `JExact (σ a₁ * σ b₁) k (k - 1)` from `a₁ * b₁ = -N`
+  have hJuv : JExact (σ (a1 s δ) * σ (b1 s δ)) k (k - 1) := by
+    have heq : σ (a1 s δ) * σ (b1 s δ)
+        = -((N s : ℕ) : PadicAlgCl p.val) := by
+      rw [← map_mul, a1_mul_b1 s hδ]
+      simp
+    rw [heq]
+    have h := (JExact.natCast (p := p.val) hN0).neg
+    rw [hk, Nat.factorization_def (N s) hp]
+    exact h
+  -- `σ a₁ - σ b₁ = 4y^t` is a unit
+  have hVdiff : VExact p.val (σ (a1 s δ) - σ (b1 s δ)) 0 := by
+    have heq : σ (a1 s δ) - σ (b1 s δ)
+        = ((4 * s.y ^ s.t : ℕ) : PadicAlgCl p.val) := by
+      rw [← map_sub, a1_sub_b1]
+      simp [map_mul, map_pow, map_natCast, map_ofNat]
+    rw [heq]
+    have hndvd : ¬ p.val ∣ 4 * s.y ^ s.t := by
+      intro h
+      rcases (Nat.Prime.dvd_mul hp).mp h with h4 | hyt
+      · have h' : p.val ∣ 2 ^ 2 := by
+          have h4' : (4 : ℕ) = 2 ^ 2 := by norm_num
+          rwa [h4'] at h4
+        exact hp2 ((Nat.prime_dvd_prime_iff_eq hp Nat.prime_two).mp
+          (hp.dvd_of_dvd_pow h'))
+      · exact hpy (hp.dvd_of_dvd_pow hyt)
+    have h := VExact.natCast (p := p.val)
+      (n := 4 * s.y ^ s.t) (by positivity)
+    rw [padicValNat.eq_zero_of_not_dvd hndvd] at h
+    exact_mod_cast h
+  -- valuations of the two factors
+  have hu0 : σ (a1 s δ) ≠ 0 :=
+    fun h => hJuv.val.ne (by rw [h, zero_mul])
+  have hv0 : σ (b1 s δ) ≠ 0 :=
+    fun h => hJuv.val.ne (by rw [h, mul_zero])
+  obtain ⟨α, hα⟩ := VExact.exists hu0
+  obtain ⟨β, hβ⟩ := VExact.exists hv0
+  have hα0 : (0 : ℝ) ≤ α := hα.bound_iff.mp hJa0.val
+  have hβ0 : (0 : ℝ) ≤ β := hβ.bound_iff.mp hJb0.val
+  have hαβ : α + β = k := (hα.mul hβ).unique hJuv.val
+  have hmin : min α β = 0 :=
+    le_antisymm
+      (hVdiff.bound_iff.mp (hα.bound.sub_min hβ.bound))
+      (le_min hα0 hβ0)
+  -- one factor is a unit, the other has valuation `k`;
+  -- recover the divisible factor as `(u * v) / (unit)`
+  obtain ⟨m, hmabs, hJz⟩ :
+      ∃ m : ℝ, |m| = k ∧
+        JExact (σ (a1 s δ) / σ (b1 s δ)) m (m - 1) := by
+    rcases min_choice α β with h | h
+    · -- `α = 0`, `β = k`, `m = -k`
+      rw [hmin] at h
+      have hβk : β = k := by linarith [hαβ, h]
+      have hJu00 : JExact (σ (a1 s δ)) 0 0 :=
+        hJa0.exact (by rwa [h] at hα)
+      have hJu' : JExact (σ (a1 s δ)) 0 (0 - 1) := by
+        simpa using hJu00.mono (by norm_num : (-1 : ℝ) ≤ 0)
+      have hJv : JExact (σ (b1 s δ)) k (k - 1) := by
+        have hdiv := JExact.div_loss (d := 1) hJuv hJu'
+        rw [mul_div_cancel_left₀ _ hu0] at hdiv
+        simpa using hdiv
+      refine ⟨-k, by rw [abs_neg, abs_of_nonneg (by linarith)], ?_⟩
+      have hdiv := JExact.div_loss (d := 1) hJu' hJv
+      simpa using hdiv
+    · -- `β = 0`, `α = k`, `m = k`
+      rw [hmin] at h
+      have hαk : α = k := by linarith [hαβ, h]
+      have hJv00 : JExact (σ (b1 s δ)) 0 0 :=
+        hJb0.exact (by rwa [h] at hβ)
+      have hJv' : JExact (σ (b1 s δ)) 0 (0 - 1) := by
+        simpa using hJv00.mono (by norm_num : (-1 : ℝ) ≤ 0)
+      have hJu : JExact (σ (a1 s δ)) k (k - 1) := by
+        have hdiv := JExact.div_loss (d := 1) hJuv hJv'
+        rw [mul_comm (σ (a1 s δ)) (σ (b1 s δ)),
+          mul_div_cancel_left₀ _ hv0] at hdiv
+        simpa using hdiv
+      refine ⟨k, abs_of_nonneg (by linarith), ?_⟩
+      have hdiv := JExact.div_loss (d := 1) hJu hJv'
+      simpa using hdiv
+  refine ⟨?_, ?_⟩
+  · apply Shape.Local.inactive (m := m) (D := 1)
+    · exact hJz
+    · norm_num
+    · have hgain : gain s p = min 0 (-1 + k / 3) := by
+        unfold gain
+        rw [ite_eq_right hpy, ite_eq_left hpN]
+        rfl
+      have hvd : Shape.hex.vd p.val = 0 := by
+        unfold Shape.vd Shape.wild Shape.n
+        simp [hp3]
+      have hwild : Shape.hex.wild p.val = 0 := by
+        unfold Shape.wild Shape.n
+        simp [hp3]
+      rw [hgain, hvd, hwild, hmabs]
+      simp [Shape.n]
+  · -- `padVal (σ a₁) = α`, `padVal (σ b₁) = β`, `min α β = 0`
+    unfold Shape.padMin padVal
+    rw [hα.log_eq, hβ.log_eq, hmin]
+    simp [Shape.n]
+
+-- Suggested, after the existing `#print axioms` block:
+-- #print axioms inactive_N_of_sol

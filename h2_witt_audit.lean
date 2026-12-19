@@ -1,4 +1,4 @@
-import Mathlib
+import Mathlib.Tactic.NormNum
 
 /-!
 # Goormaghtigh H2 — Witt-Length Audit Certificates (Lemma 3.2 / `s`-Bound)

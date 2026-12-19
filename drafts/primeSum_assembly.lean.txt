@@ -1,0 +1,270 @@
+/-! ## 14. Prime-sum assembly: `primeSum_lower`
+
+Discharges the last `AdapterInputs` field from the checked §12
+per-prime Active bounds and §13 prime-sum infrastructure.
+Branch-exclusive `p = 3` accounting: if `3 ∣ y` the Active class
+pays `(23/100) log 3` and there is no off-class term; if `3 ∤ y`
+there is no Active `p = 3` loss and the off-class term is
+`-(1/2) log 3`.  The `p = 2` Active extra contributes
+`+2 * slopeLB * log 2`.  Constant slack in the worst branch
+(`3 ∤ y`), with `overhead ≤ 1.13`: `≈ 0.0337` (python3-checked;
+see header of `drafts/primeSum_lower.lean.txt` for the same
+accounting).  No new imports. -/
+
+/-- The prime `2` as an element of `Nat.Primes`. -/
+def primeTwo : Nat.Primes := ⟨2, Nat.prime_two⟩
+
+theorem primeTwo_val : primeTwo.val = 2 := rfl
+
+/-- `overhead ≤ 1.13` (exact value `1.12405…`).  Uses
+`7^5 < 3^3 * 5^4` for `log 7`, since `ExponentialBounds` has no
+`log_seven` bound. -/
+theorem overhead_le : overhead ≤ 113 / 100 := by
+  have hlog7 : Real.log 7 ≤ 194672 / 100000 := by
+    have h1 : Real.log ((7 : ℝ) ^ 5) ≤ Real.log (3 ^ 3 * 5 ^ 4 : ℝ) := by
+      apply Real.log_le_log (by positivity)
+      norm_num
+    rw [Real.log_pow, Real.log_mul (by norm_num) (by norm_num),
+      Real.log_pow, Real.log_pow] at h1
+    have h3 := Real.log_three_lt_d9
+    have h5 := Real.log_five_lt_d9
+    push_cast at h1
+    linarith
+  have hbudget : budget (7 / 4)
+      = 20 / 3 * Real.log 7 - 28 / 3 * Real.log 2
+        - 2 * Real.log 3 - 483 / 100 := by
+    unfold budget
+    have h4 : Real.log (4 : ℝ) = 2 * Real.log 2 := by
+      rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.log_pow]
+      norm_num
+    rw [Real.log_div (by norm_num) (by norm_num),
+      Real.log_div (by norm_num) (by norm_num), h4]
+    ring
+  have h2lo := Real.log_two_gt_d9
+  have h3lo := Real.log_three_gt_d9
+  have h3hi := Real.log_three_lt_d9
+  unfold overhead
+  rw [hbudget]
+  have hmax : max 0 (Real.log 3
+      + (20 / 3 * Real.log 7 - 28 / 3 * Real.log 2
+        - 2 * Real.log 3 - 483 / 100)) ≤ 581 / 1000 := by
+    apply max_le (by norm_num)
+    linarith
+  linarith
+
+/-- Active-class sum bound: §12 per-prime bounds summed against
+`log p`, using `∑_{p ∣ y} v_p(y) log p = log y`.  The `p = 2`
+extra gives `+2 * slopeLB * log 2`; the `p = 3` loss
+`(23/100) log 3` appears only when `3 ∣ y`. -/
+theorem sum_gain_y_ge (s : Sol) :
+    slopeLB * (s.t : ℝ) * Real.log s.y
+        - radLossUB / (2 * (s.t : ℝ) - 1) * Real.log s.y
+        + 2 * slopeLB * Real.log 2
+        - (if 3 ∣ s.y then 23 / 100 * Real.log 3 else 0)
+      ≤ ∑ p ∈ primeDivisors s.y, gain s p * Real.log p.val := by
+  have hy0 : s.y ≠ 0 := by have := s.hy; omega
+  -- Per-prime lower bound, with the `p = 2` / `p = 3` extra
+  -- folded into one term.
+  set extra : Nat.Primes → ℝ := fun p =>
+    if p.val = 2 then 2 * slopeLB
+    else if p.val = 3 then -23 / 100 else 0 with hextra_def
+  have hper : ∀ p ∈ primeDivisors s.y,
+      (slopeLB * ((s.t : ℝ) * (s.y.factorization p.val : ℝ))
+          - radLossUB / (2 * (s.t : ℝ) - 1)
+            * (s.y.factorization p.val : ℝ)
+          + extra p) * Real.log p.val
+        ≤ gain s p * Real.log p.val := by
+    intro p hp
+    rw [mem_primeDivisors] at hp
+    have hlog : 0 ≤ Real.log p.val :=
+      Real.log_nonneg (by exact_mod_cast p.property.one_le)
+    apply mul_le_mul_of_nonneg_right _ hlog
+    by_cases hp3 : p.val = 3
+    · have h := gain_active_lower_three s p hp.1 hp3
+      have he : extra p = -23 / 100 := by
+        rw [hextra_def]
+        simp [hp3]
+      rw [he]
+      linarith [h]
+    · have h := gain_active_lower_ne_three s p hp.1 hp3
+      have he : extra p
+          = if p.val = 2 then 2 * slopeLB else 0 := by
+        rw [hextra_def]
+        simp [hp3]
+      rw [he]
+      linarith [h]
+  have hsum_le := Finset.sum_le_sum hper
+  -- Evaluate the lower-bound sum.
+  have hsum_eq :
+      ∑ p ∈ primeDivisors s.y,
+          (slopeLB * ((s.t : ℝ) * (s.y.factorization p.val : ℝ))
+              - radLossUB / (2 * (s.t : ℝ) - 1)
+                * (s.y.factorization p.val : ℝ)
+              + extra p) * Real.log p.val
+        = slopeLB * (s.t : ℝ) * Real.log s.y
+            - radLossUB / (2 * (s.t : ℝ) - 1) * Real.log s.y
+            + ∑ p ∈ primeDivisors s.y, extra p * Real.log p.val := by
+    have hcong : ∀ p ∈ primeDivisors s.y,
+        (slopeLB * ((s.t : ℝ) * (s.y.factorization p.val : ℝ))
+            - radLossUB / (2 * (s.t : ℝ) - 1)
+              * (s.y.factorization p.val : ℝ)
+            + extra p) * Real.log p.val
+          = (slopeLB * (s.t : ℝ))
+              * ((s.y.factorization p.val : ℝ) * Real.log p.val)
+            - (radLossUB / (2 * (s.t : ℝ) - 1))
+              * ((s.y.factorization p.val : ℝ) * Real.log p.val)
+            + extra p * Real.log p.val := by
+      intro p _
+      ring
+    rw [Finset.sum_congr rfl hcong, Finset.sum_add_distrib,
+      Finset.sum_sub_distrib, ← Finset.mul_sum, ← Finset.mul_sum,
+      sum_factorization_mul_log hy0]
+    ring
+  -- Bound the extra sum from below by its `p = 2` and `p = 3`
+  -- terms (the latter present only when `3 ∣ y`).
+  have hslope_pos : 0 < slopeLB := by
+    unfold slopeLB; norm_num
+  have h2mem : primeTwo ∈ primeDivisors s.y := by
+    rw [mem_primeDivisors]
+    refine ⟨?_, hy0⟩
+    exact dvd_trans (by norm_num : 2 ∣ 4) s.h4
+  have h3mem : primeThree ∈ primeDivisors s.y ↔ 3 ∣ s.y := by
+    rw [mem_primeDivisors, primeThree_val]
+    exact ⟨fun h => h.1, fun h => ⟨h, hy0⟩⟩
+  have hextra_ge :
+      2 * slopeLB * Real.log 2
+          - (if 3 ∣ s.y then 23 / 100 * Real.log 3 else 0)
+        ≤ ∑ p ∈ primeDivisors s.y, extra p * Real.log p.val := by
+    have hpoint : ∀ p ∈ primeDivisors s.y,
+        (if primeTwo = p then 2 * slopeLB * Real.log 2 else 0)
+            + (if primeThree = p
+                then -(23 / 100 * Real.log 3) else 0)
+          ≤ extra p * Real.log p.val := by
+      intro p _
+      by_cases hp2 : p.val = 2
+      · have hpeq : primeTwo = p := Subtype.ext hp2.symm
+        have hp3 : primeThree ≠ p := by
+          intro h
+          have : (3 : ℕ) = 2 := by
+            have h1 := congrArg Subtype.val h
+            rw [primeThree_val, hp2] at h1
+            exact h1
+          norm_num at this
+        rw [if_pos hpeq, if_neg hp3, hextra_def]
+        simp [hp2]
+      · by_cases hp3 : p.val = 3
+        · have hpeq : primeThree = p := Subtype.ext hp3.symm
+          have hp2' : primeTwo ≠ p := by
+            intro h
+            have : (2 : ℕ) = 3 := by
+              have h1 := congrArg Subtype.val h
+              rw [primeTwo_val, hp3] at h1
+              exact h1
+            norm_num at this
+          rw [if_neg hp2', if_pos hpeq, hextra_def]
+          simp [hp2, hp3]
+          ring
+        · have hp2' : primeTwo ≠ p := by
+            intro h
+            apply hp2
+            have h1 := congrArg Subtype.val h
+            rw [primeTwo_val] at h1
+            exact h1.symm
+          have hp3' : primeThree ≠ p := by
+            intro h
+            apply hp3
+            have h1 := congrArg Subtype.val h
+            rw [primeThree_val] at h1
+            exact h1.symm
+          rw [if_neg hp2', if_neg hp3', hextra_def]
+          simp [hp2, hp3]
+    have hgsum :
+        ∑ p ∈ primeDivisors s.y,
+            ((if primeTwo = p then 2 * slopeLB * Real.log 2 else 0)
+              + (if primeThree = p
+                  then -(23 / 100 * Real.log 3) else 0))
+          = 2 * slopeLB * Real.log 2
+            - (if 3 ∣ s.y then 23 / 100 * Real.log 3 else 0) := by
+      rw [Finset.sum_add_distrib, Finset.sum_ite_eq',
+        Finset.sum_ite_eq', if_pos h2mem]
+      by_cases h3 : 3 ∣ s.y
+      · rw [if_pos (h3mem.mpr h3), if_pos h3]
+        ring
+      · rw [if_neg (fun h => h3 (h3mem.mp h)), if_neg h3]
+        ring
+    rw [← hgsum]
+    exact Finset.sum_le_sum hpoint
+  linarith [hsum_le, hsum_eq, hextra_ge]
+
+/-- The `primeSum_lower` field of `AdapterInputs`, discharged.
+Constant accounting (worst branch `3 ∤ y`, slack `≈ 0.0337`):
+`constUB - (2/3)log 4 - 1/1000 - overhead + 2·slopeLB·log 2
+  - (7/6)log 3 - (2/3)/3000 ≥ 0`, where `(7/6)log 3` is the
+`N`-cost `(2/3)log 3` plus the off-class `(1/2)log 3`; in the
+`3 ∣ y` branch `(7/6)log 3` is replaced by
+`(2/3 + 23/100)log 3`, with larger slack. -/
+theorem primeSum_lower_of_sol (s : Sol) :
+    slopeLB * (s.t : ℝ) * Real.log s.y
+        - (7 / 6 + radLossUB / (2 * (s.t : ℝ) - 1)) * Real.log s.y
+        - (constUB - 2 / 3 * Real.log 4 - 1 / 1000 - overhead)
+      ≤ primeSum (gain s) := by
+  have hyR : (2000 : ℝ) ≤ s.y := by
+    have := s.hy
+    exact_mod_cast this.le
+  have hypos : (0 : ℝ) < s.y := by linarith
+  have hlogN : Real.log (N s)
+      ≤ Real.log s.y + Real.log 3 + 1 / 3000 := by
+    have hN_eq : (N s : ℝ) = s.y * (3 + 1 / s.y) := by
+      unfold N
+      push_cast
+      field_simp
+      ring
+    rw [hN_eq, Real.log_mul hypos.ne' (by positivity)]
+    have h1 : Real.log (3 + 1 / (s.y : ℝ))
+        ≤ Real.log 3 + 1 / 3000 := by
+      have h2 : (3 : ℝ) + 1 / s.y ≤ 3 * (1 + 1 / 3000) := by
+        have h3 : (1 : ℝ) / s.y ≤ 1 / 2000 := by
+          apply one_div_le_one_div_of_le (by norm_num) hyR
+        linarith
+      calc Real.log (3 + 1 / (s.y : ℝ))
+          ≤ Real.log (3 * (1 + 1 / 3000 : ℝ)) :=
+            Real.log_le_log (by positivity) h2
+        _ = Real.log 3 + Real.log (1 + 1 / 3000 : ℝ) := by
+            rw [Real.log_mul (by norm_num) (by norm_num)]
+        _ ≤ Real.log 3 + 1 / 3000 := by
+            have h := Real.log_le_sub_one_of_pos
+              (show (0 : ℝ) < 1 + 1 / 3000 by norm_num)
+            linarith
+    linarith
+  have hlogD : Real.log (D s) ≤ Real.log s.y := by
+    apply Real.log_le_log
+    · have hy := s.hy
+      unfold D
+      exact_mod_cast (by omega : 0 < s.y - 1)
+    · unfold D
+      exact_mod_cast Nat.sub_le s.y 1
+  have hover := overhead_le
+  have h2lo := Real.log_two_gt_d9
+  have h2hi := Real.log_two_lt_d9
+  have h3hi := Real.log_three_lt_d9
+  have hlog4 : Real.log (4 : ℝ) = 2 * Real.log 2 := by
+    rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.log_pow]
+    norm_num
+  have hmain := primeSum_gain_ge_of_active s (sum_gain_y_ge s)
+  have hexpand :
+      (7 / 6 + radLossUB / (2 * (s.t : ℝ) - 1)) * Real.log s.y
+        = 7 / 6 * Real.log s.y
+          + radLossUB / (2 * (s.t : ℝ) - 1) * Real.log s.y := by
+    ring
+  rw [hexpand]
+  unfold slopeLB constUB at hmain ⊢
+  by_cases h3 : 3 ∣ s.y
+  · rw [if_pos h3, if_pos h3] at hmain
+    linarith [hmain, hlogN, hlogD, hover, h2lo, h2hi, h3hi, hlog4]
+  · rw [if_neg h3, if_neg h3] at hmain
+    linarith [hmain, hlogN, hlogD, hover, h2lo, h2hi, h3hi, hlog4]
+
+-- Suggested additions to the `#print axioms` block:
+-- #print axioms overhead_le
+-- #print axioms sum_gain_y_ge
+-- #print axioms primeSum_lower_of_sol

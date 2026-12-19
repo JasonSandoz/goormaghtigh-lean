@@ -1,0 +1,63 @@
+-- DRAFT ONLY — NOT SUBMITTABLE (contains sorry placeholders; see README.md
+-- in this folder). Reduction shape for step
+-- Goormaghtigh.goormaghtigh_conjecture.R1.H2, competing with R1.H2.R1.
+-- Credit: @JasonSandoz
+-- Credit: Gemini (Google) Neon High — theorem guidance.
+-- Spectral tail: OpenAI cyclic spectral inequality (openai/math
+-- d8a83e95f278) via Tariolle, Brocard–Ramanujan (arXiv:2612.26449).
+--
+-- Leaves (each becomes its own step if accepted):
+--   H1: spectral tail — no solutions with 4 ∣ y, y > 2000, t ≥ 23
+--       (proved in repo modulo hg; proof cannot yet be embedded
+--        in a single submission file at the v4.33.1 pin).
+--   H2: branch A finite curves — y ≡ 0 (mod 12), 6 ≤ t ≤ 22,
+--       no solutions beyond 31/8191 (open; per-curve Chabauty).
+--   H3: branch B finite curves — y ≡ 20 (mod 36), t ∈ {7, 13, 19},
+--       no solutions (open; per-curve Chabauty).
+--   H4: small/odd-base closure — y ≡ 2 (mod 4) any t, or y ≤ 2000,
+--       only 31/8191 (proved in repo; embedding = assemble bundle).
+-- Main glue: case split on 4 ∣ y, y ≤ 2000, t ≥ 23, y % 12
+-- (y % 12 = 4 impossible mod 3), t ≤ 5 / known-solution handling.
+-- Glue proof below is a skeleton: every `sorry` is a place where a
+-- repo proof must be inlined before submission.
+
+import OMAReductions.R_Goormaghtigh_goormaghtigh_conjecture_R1
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
+
+namespace OMA.R_Goormaghtigh_goormaghtigh_conjecture_R1_H2_R2
+
+-- Leaf statements are stated over the equation x^2+x+1 = R_{2t}(y)
+-- in desk letters (y small base) to avoid repunit unfolding in leaves;
+-- final file must align with Goormaghtigh.repunit from the parent module.
+
+def H1 : Prop :=
+  ∀ x y t : ℕ, 2000 < y → 4 ∣ y → 23 ≤ t →
+    (y - 1) * (x ^ 2 + x + 1) ≠ y ^ (2 * t) - 1
+
+def H2 : Prop :=
+  ∀ x y t : ℕ, 2000 < y → y % 12 = 0 → 6 ≤ t → t ≤ 22 →
+    (y - 1) * (x ^ 2 + x + 1) ≠ y ^ (2 * t) - 1
+
+def H3 : Prop :=
+  ∀ x y t : ℕ, 2000 < y → y % 36 = 20 → t ∈ ({7, 13, 19} : Finset ℕ) →
+    (y - 1) * (x ^ 2 + x + 1) ≠ y ^ (2 * t) - 1
+
+def H4 : Prop :=
+  ∀ x y n : ℕ, 2 ≤ x → 2 ≤ y → x ≠ y → 3 ≤ n → Even n →
+    (y % 4 = 2 ∨ y ≤ 2000) →
+    Goormaghtigh.repunit x 3 = Goormaghtigh.repunit y n →
+      Goormaghtigh.repunit x 3 = 31 ∨ Goormaghtigh.repunit x 3 = 8191
+
+theorem main (h1 : H1) (h2 : H2) (h3 : H3) (h4 : H4) :
+    OMA.R_Goormaghtigh_goormaghtigh_conjecture_R1.H2 := by
+  intro x y n hx hy hxy hn hEven heq
+  -- TODO(glue): obtain t, n = 2t; repunit equation ->
+  -- (y-1)(x^2+x+1) = y^(2t)-1; case split 4∣y / y%4=2 / y≤2000 /
+  -- t≥23 (H1) / y%12 ∈ {0,8} (y%12=4 impossible mod 3) /
+  -- branch A (H2) / branch B t∈{7,13,19} via divisor condition (H3) /
+  -- t≤5 and known solutions 31, 8191 (repo Zone 3 + finite check).
+  sorry
+
+end OMA.R_Goormaghtigh_goormaghtigh_conjecture_R1_H2_R2

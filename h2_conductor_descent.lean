@@ -1,4 +1,9 @@
-import Mathlib
+import Mathlib.Data.Nat.Prime.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Zify
 import h2_real_quad_theory1
 import h2_small_unit_and_squares
 
