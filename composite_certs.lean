@@ -1,8 +1,10 @@
-import Mathlib
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.IntervalCases
 import quad_ideal_bridge
 import hensel_split
 import qadic_aligned
 import composite_helpers
+import Mathlib.Tactic.Ext
 
 /-!
 # Auto-generated Track B certificates for all 19 composite bases in [6, 39]

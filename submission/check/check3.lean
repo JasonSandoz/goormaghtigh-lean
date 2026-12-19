@@ -1,4 +1,17 @@
-import Mathlib
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Data.Nat.Choose.Central
+import Mathlib.Data.Nat.Sqrt
+import Mathlib.Data.Nat.Factorial.Basic
+import Mathlib.RingTheory.Polynomial.Pochhammer
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.BigOperators.Intervals
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Data.Finset.Range
+import Mathlib.Algebra.BigOperators.NatAntidiagonal
 
 namespace Goormaghtigh
 

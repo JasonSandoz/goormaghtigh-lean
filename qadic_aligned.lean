@@ -1,4 +1,6 @@
-import Mathlib
+import Mathlib.Algebra.Ring.Parity
+import Mathlib.Data.Nat.Prime.Basic
+import Mathlib.Tactic.Ring
 
 /-!
 # q-adic aligned layer for H1 finite bases (SKELETON, unchecked)
