@@ -1,4 +1,13 @@
-import Mathlib
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.ByContra
+import Mathlib.Tactic.Convert
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Ring.GeomSum
+import Mathlib.Algebra.Order.Ring.Abs
+import Mathlib.Data.Nat.GCD.Basic
+import Mathlib.Algebra.Ring.Parity
 
 namespace Goormaghtigh
 

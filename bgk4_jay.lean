@@ -1,4 +1,4 @@
-import Mathlib
+import Mathlib.Tactic.IntervalCases
 import «bgk1-jay»
 import bgk2
 import bgk3

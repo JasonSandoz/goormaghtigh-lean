@@ -1,4 +1,10 @@
-import Mathlib
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Algebra.Ring.Parity
+import Mathlib.Data.Int.Lemmas
 import «bgk1-jay»
 import bgk4
 import composite_certs

@@ -1,4 +1,8 @@
-import Mathlib.Tactic
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Algebra.Order.GroupWithZero.Basic
+import Mathlib.Tactic.GCongr
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 
 /- Goormaghtigh Case (n,m) = (3,5): repunit x 5 = repunit y 3 with x ≥ 2
    forces x = 2, y = 5 (the solution 31). Elementary square-squeezing,
