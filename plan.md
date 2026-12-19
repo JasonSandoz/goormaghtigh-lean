@@ -90,3 +90,6 @@ Order of attack (cheapest first):
 - No `sorry`/`axiom`/`native_decide`; conditionality as labelled
   hypothesis structures.
 - Nothing pushed/submitted without Jason's approval.
+
+## Overnight 2026-12-19
+hg discharged + t=22 eliminated (both kernel-checked, axiom-clean). Next: check_queue serialized; closed_small_52 v2 fix (decide OOM); BHV repair check after dep oleans; C6 Selmer local conditions (PARI, h_K=1 certified); C7 field h=1 certified, Selmer dim go/no-go.

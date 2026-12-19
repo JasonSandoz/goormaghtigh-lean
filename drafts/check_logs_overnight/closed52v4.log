@@ -1,0 +1,4 @@
+/tmp/closed52v4.lean:214:12: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/tmp/closed52v4.lean:214:24: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/tmp/closed52v4.lean:223:12: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/tmp/closed52v4.lean:223:24: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
