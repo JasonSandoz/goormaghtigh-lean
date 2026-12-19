@@ -1,0 +1,529 @@
+-- DRAFT, R1.H2.R1.H2 wave2 task 5/8: weakened disk pattern
+-- (GO2 of drafts/h2_alt_descent.md §3.2).
+-- NO Lean run by author (serialized by coordinator; staging in
+-- footer).  Minimal imports: the C13/C19 Coleman formal modules
+-- (for `DiskCoeffs`, `diskIntegral`, `padic2_tail_strict_deg1`),
+-- the C13 disk-coefficient module (checked clean in the wave log
+-- `h2_c13_disk_coeffs_check_wave.log`, one linter warning only;
+-- for `c13DiskCoeffs_zero` / `c13DiskCoeffs_valuation_nonneg`),
+-- plus the Mathlib modules used directly.  The C19 disk file is
+-- deliberately NOT imported: its wave check
+-- (`h2_c19_disk_coeffs_check_wave.log`) has errors and
+-- axiom contamination in the printed axioms, so importing it would poison
+-- this file; the generic supplier `diskCoeffsWeak_of` below is
+-- the adapter its `c19DiskCoeffs_zero` /
+-- `c19DiskCoeffs_valuation_nonneg` will feed once fixed.
+import h2_c13_coleman_formal
+import h2_c19_coleman_formal
+import h2_c13_disk_coeffs
+import Mathlib.Analysis.Normed.Group.Ultra
+import Mathlib.NumberTheory.Padics.PadicNumbers
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
+
+/-!
+# Weakened affine disk pattern: `c₀` odd alone, at `v₂(y) ≥ 2`
+
+GO2 of `drafts/h2_alt_descent.md` §3.2.  Branch B of assembly v9
+(`drafts/h2_r1h2_assembly_v9.lean.txt`, `h2_of_remaining`) has
+`y % 36 = 20`, in particular `4 ∣ y`, i.e. `v₂(y) ≥ 2` — one more
+than the `v₂(y) ≥ 1` the existing disk machinery uses.  That
+extra factor of `2` is exactly what the `d₁`-even hypothesis was
+buying, so on branch B it can be dropped:
+
+* old (`DiskCoeffs`, C13/C19 Coleman files): `d₀ = 1`,
+  `d₁` even-or-zero (C13) / `1 ≤ v₂(d₁)` (C19), all `d_m`
+  2-integral; kills `diskIntegral d y` for `v₂(y) ≥ 1`;
+* new (`DiskCoeffsWeak` below): `d₀ = 1`, all `d_m` 2-integral,
+  **no condition on `d₁` at all**; kills `diskIntegral d y` for
+  `v₂(y) ≥ 2`.
+
+In annihilator terms (`d` = coefficients of `(ω/c₀)/dy` on an
+affine disk, `d₀ = 1`, `d₁ = c₁/c₀ - 2`): the pattern obligation
+shrinks to `c₀` a unit (`c₀` odd, plus the standing integrality
+`c ∈ ℤ₂^g` of `W = (V_ann ∩ ℤ₂^g) mod 2`).  `c₁` even — and
+with it every other pattern entry (`c₂,…,c₉` even, `c₁₀, c₁₁`
+units for C13; the even list and `c₂, c₃, c₅, c₁₇` units for
+C19, whose top entries only ever mattered on the `∞` disk) — is
+not needed for the branch-B affine kill.  The detector target of
+GO1 (`h2_alt_descent.md` §3.1) is correspondingly the single
+condition `e₀ ∉ W^⊥`, with no `e₀ + e₁` companion.  This does
+**not** remove the GRH/`ker ψ = 0` label on
+`c13/c19_integral_vanishes_grh_ker_psi_eq_zero`: existence of an
+annihilator with `c₀` odd is still the labelled content; only
+the pattern it must satisfy is weaker.  Nor does it say anything
+at `v₂(y) = 1` or on the `∞` disk (rational points), where the
+old pattern is still what the existing proofs consume.
+
+## Unique minimum at `m = 0`
+
+Write the tiny integral as `∑_{m≥0} d_m y^{m+1}/(m+1)` with
+`d₀ = 1` (this is `diskIntegral d y = y + ∑' m, d (m+1) *
+y^(m+2)/(m+2)`, the `m = 0` term split off).  For `k = v₂(y)
+≥ 2` and every `d_m ∈ ℤ₂`:
+
+* `m = 0`: valuation exactly `k`;
+* `m = 1`: valuation `≥ v₂(d₁) + 2k - 1 ≥ 2k - 1 ≥ k + 1 > k`,
+  whatever `d₁ ∈ ℤ₂` is — this is the step that used to need
+  `v₂(d₁) ≥ 1` at `k = 1`;
+* `m ≥ 2`: valuation `≥ (m+1)k - v₂(m+1) ≥ k + 1 > k` by the
+  existing `padic2_tail_strict_deg1` (`n = m+1 ≥ 3`, `k ≥ 1`
+  already suffices there).
+
+So the `m = 0` term is the unique valuation minimum and the
+integral is nonzero for `y ≠ 0`.  `disk_term_valuation_ge_weak`
+is that statement termwise (zero terms excepted, since Mathlib's
+`Padic.valuation 0 = 0` by convention);
+`diskIntegral_ne_zero_weak_c13` / `_c19` are the ultrametric
+conclusion, in the exact shape of the Coleman files'
+`diskIntegral_ne_zero` with `DiskCoeffs` weakened and
+`1 ≤ v₂(y)` strengthened to `2 ≤ v₂(y)`.  The proof is the
+checked Coleman proof with two changes: the `m = 0` tail case
+uses integrality of `d₁` and `k ≥ 2` instead of evenness of
+`d₁` and `k ≥ 1`, and nothing else.
+
+Sharpness: `k ≥ 2` cannot be relaxed.  With `d₀ = 1`,
+`d₁ = -1`, `d_m = 0` for `m ≥ 2` (so `DiskCoeffsWeak` holds)
+the integral is `y - y²/2`, which vanishes at `y = 2`
+(`v₂(y) = 1`).  Hence the assembly mirrors
+`RemainingInputs.c13/c19_integral_points` cannot merely swap
+`disk_coeffs_ok` for its weakened form: they must be restated
+with the branch-B hypothesis (`y % 36 = 20`, or `4 ∣ y`, or
+`2 ≤ v₂(y)`) added — see the footer for the exact restatements
+this file enables.  That hypothesis is already available at the
+dispatch site (`h36` in `h2_of_remaining`), so no new preload
+is needed, but `h36` is currently derived after `hcurve` and
+must be threaded into `c13_no_repunit_26` / `c19_no_repunit_38`.
+
+## `c₀` odd alone, precisely
+
+"Alone" means alone among pattern conditions.  Integrality of
+all `c_j` is retained (it is part of `c ∈ W`): with `c₀` a unit
+but some `c_j ∉ ℤ₂`, `d_m` need not be integral and the tail
+bound fails.  `c13DiskCoeffs_weak_ok` is
+`GoormaghtighH2C13DiskCoeffs.c13DiskCoeffs_ok` with the
+hypothesis `hc₁ : c 1 = 0 ∨ 1 ≤ (c 1).valuation` deleted —
+nothing else changes, since that proof already only used
+`hInt`, `c₀ ≠ 0`, `v₂(c₀) = 0`, `hc₁`.
+
+C19 normalisation caveat: as assembly v9 stands, the C19
+expansion has no `c₀` factor (`c19_affine_expansion`:
+`ε * (diskIntegral c19_disk_coeffs y + ∑ c_j L19_j)`), so
+`d₀ = 1` there encodes `c₀ = 1` exactly, not merely `c₀` odd.
+Two ways to cash in the weakening for C19 (footer): keep the
+normalisation `c₀ = 1` (scaling `ω` by the unit `c₀⁻¹`, which
+the `W`-existence statement permits) and drop only the
+`d₁` condition — in particular the finite check
+`1 ≤ v₂(c₁ - 2)` that `c19DiskCoeffs_ok_of` needed and
+`c19_ann_even` did not imply (the `c₁ = 2` trap in
+`h2_c19_disk_coeffs.lean.txt`) disappears entirely; or restate
+`c19_affine_expansion` with a `c₀` factor and `c₀` a unit,
+mirroring C13, with `d` the coefficients of `ω/c₀`.  Either
+way no condition on `c₁` survives.
+-/
+
+namespace GoormaghtighH2DiskWeakened
+
+/-- Weakened disk coefficient bounds: `d₀ = 1` (identification /
+provenance, as in `DiskCoeffs`; the proof uses only integrality)
+and every `d_m` 2-integral.  **No condition on `d₁`**: compare
+C13 `DiskCoeffs` (`d 1 = 0 ∨ 1 ≤ (d 1).valuation`) and C19
+`DiskCoeffs` (`1 ≤ (d 1).valuation`).  Sufficient at
+`v₂(y) ≥ 2`, insufficient at `v₂(y) = 1` (header sharpness). -/
+def DiskCoeffsWeak (d : ℕ → ℚ_[2]) : Prop :=
+  d 0 = 1 ∧ ∀ m, 0 ≤ (d m).valuation
+
+/-- Generic supplier: explicit coefficient sequences only ever
+need to provide `d₀ = 1` and integrality.  This is the adapter
+for the C19 sequence once `h2_c19_disk_coeffs.lean.txt` checks
+clean (`c19DiskCoeffs_zero` + `c19DiskCoeffs_valuation_nonneg`
+feed it directly, with no `1 ≤ v₂(c 1 - 2)` hypothesis). -/
+theorem diskCoeffsWeak_of {d : ℕ → ℚ_[2]} (hd0 : d 0 = 1)
+    (hdint : ∀ m, 0 ≤ (d m).valuation) : DiskCoeffsWeak d :=
+  ⟨hd0, hdint⟩
+
+/-- Old C13 bounds imply the weakened ones (forget `d₁`
+even-or-zero).  Provenance / migration: existing suppliers of
+`c13_disk_coeffs_ok` still work after the field is weakened. -/
+theorem DiskCoeffsWeak.of_c13 {d : ℕ → ℚ_[2]}
+    (hd : GoormaghtighH2C13ColemanFormal.DiskCoeffs d) :
+    DiskCoeffsWeak d :=
+  ⟨hd.1, hd.2.2⟩
+
+/-- Old C19 bounds imply the weakened ones (forget
+`1 ≤ v₂(d₁)`).  Same migration remark as `of_c13`. -/
+theorem DiskCoeffsWeak.of_c19 {d : ℕ → ℚ_[2]}
+    (hd : GoormaghtighH2C19ColemanFormal.DiskCoeffs d) :
+    DiskCoeffsWeak d :=
+  ⟨hd.1, hd.2.2⟩
+
+/-- `c₀` odd alone (C13 form): the explicit disk coefficients of
+`ω/c₀` satisfy `DiskCoeffsWeak` given only integrality of all
+`c_j` and `c₀` a unit (`c₀ ≠ 0` separate, since
+`Padic.valuation 0 = 0`).  This is
+`GoormaghtighH2C13DiskCoeffs.c13DiskCoeffs_ok` with its
+hypothesis `hc₁ : c 1 = 0 ∨ 1 ≤ (c 1).valuation` **deleted**;
+no hypothesis on `c₁, …, c₁₁` beyond integrality. -/
+theorem c13DiskCoeffs_weak_ok {c : Fin 12 → ℚ_[2]}
+    (hInt : ∀ j : Fin 12, 0 ≤ (c j).valuation)
+    (hc₀ : c 0 ≠ 0) (hc₀val : (c 0).valuation = 0) :
+    DiskCoeffsWeak
+      (GoormaghtighH2C13DiskCoeffs.c13DiskCoeffs c) :=
+  ⟨GoormaghtighH2C13DiskCoeffs.c13DiskCoeffs_zero hc₀,
+    fun m =>
+      GoormaghtighH2C13DiskCoeffs.c13DiskCoeffs_valuation_nonneg
+        hInt hc₀ hc₀val m⟩
+
+/-! ## Unique minimum: every tail term has valuation `≥ k + 1` -/
+
+/-- Termwise unique-minimum bound.  In the `∑ d_m y^{m+1}/(m+1)`
+indexing the tail term here is `m + 1 ≥ 1`; the split-off
+`m = 0` term `y` has valuation `k = v₂(y)`.  Every tail term
+is either `0` or has valuation `≥ k + 1 > k`, given only
+`DiskCoeffsWeak d` (in particular `d₁` arbitrary integral) and
+`2 ≤ k`.  The shifted `m = 0` case (`d₁y²/2`, valuation
+`≥ 2k - 1 ≥ k + 1`) is where `k ≥ 2` replaces `d₁` even;
+shifted `m ≥ 1` is the existing `padic2_tail_strict_deg1`. -/
+theorem disk_term_valuation_ge_weak {d : ℕ → ℚ_[2]}
+    (hd : DiskCoeffsWeak d) {y : ℚ_[2]} (hy : y ≠ 0)
+    (hk : 2 ≤ y.valuation) (m : ℕ) :
+    d (m + 1) * y ^ (m + 2) / ((m + 2 : ℕ) : ℚ_[2]) = 0 ∨
+      y.valuation + 1
+        ≤ (d (m + 1) * y ^ (m + 2)
+            / ((m + 2 : ℕ) : ℚ_[2])).valuation := by
+  obtain ⟨-, hdint⟩ := hd
+  by_cases hdm : d (m + 1) = 0
+  · exact Or.inl (by simp [hdm])
+  · refine Or.inr ?_
+    have hcast : ((m + 2 : ℕ) : ℚ_[2]) ≠ 0 := by
+      exact_mod_cast (by omega : m + 2 ≠ 0)
+    have hval : (d (m + 1) * y ^ (m + 2)
+          / ((m + 2 : ℕ) : ℚ_[2])).valuation
+        = (d (m + 1)).valuation + (m + 2 : ℕ) * y.valuation
+          - (padicValNat 2 (m + 2) : ℤ) := by
+      rw [div_eq_mul_inv,
+        Padic.valuation_mul (mul_ne_zero hdm (pow_ne_zero _ hy))
+          (inv_ne_zero hcast),
+        Padic.valuation_mul hdm (pow_ne_zero _ hy),
+        Padic.valuation_pow, Padic.valuation_inv,
+        Padic.valuation_natCast]
+      push_cast
+      ring
+    rw [hval]
+    rcases Nat.eq_zero_or_pos m with rfl | hm
+    · -- `d₁y²/2`: integrality of `d₁` and `k ≥ 2` give
+      -- valuation `≥ 0 + 2k - 1 ≥ k + 1`.  No evenness of `d₁`.
+      -- `d 1`, not `d (0 + 1)`: `push_cast` below reduces the
+      -- goal's `d (0 + 1)` to `d 1`, and `omega` treats the two
+      -- forms as distinct atoms (wave2 check, line 222).
+      have hd1int : 0 ≤ (d 1).valuation := hdint 1
+      have he : padicValNat 2 (0 + 2) = 1 := by
+        norm_num [padicValNat_self]
+      rw [he]
+      push_cast
+      omega
+    · have hdvd : 2 ^ padicValNat 2 (m + 2) ∣ m + 2 :=
+        (padicValNat_dvd_iff_le (show m + 2 ≠ 0 by omega)).2 le_rfl
+      have htail :=
+        GoormaghtighH2C13ColemanFormal.padic2_tail_strict_deg1
+          (n := m + 2) (k := y.valuation.toNat)
+          (e := padicValNat 2 (m + 2)) (by omega) (by omega) hdvd
+      have hk' : (y.valuation.toNat : ℤ) = y.valuation :=
+        Int.toNat_of_nonneg (by omega)
+      have htailZ : ((y.valuation.toNat + padicValNat 2 (m + 2)
+            + 1 : ℕ) : ℤ)
+          ≤ (((m + 2) * y.valuation.toNat : ℕ) : ℤ) := by
+        exact_mod_cast htail
+      push_cast at htailZ
+      rw [hk'] at htailZ
+      have hdint' : 0 ≤ (d (m + 1)).valuation := hdint (m + 1)
+      push_cast
+      omega
+
+/-- Norm form of the unique-minimum bound, mirroring
+`disk_term_norm_le` in the Coleman files: every tail term has
+norm `≤ 2^{-(k+1)} < 2^{-k} = ‖y‖`. -/
+theorem disk_term_norm_le_weak {d : ℕ → ℚ_[2]}
+    (hd : DiskCoeffsWeak d) {y : ℚ_[2]} (hy : y ≠ 0)
+    (hk : 2 ≤ y.valuation) (m : ℕ) :
+    ‖d (m + 1) * y ^ (m + 2) / ((m + 2 : ℕ) : ℚ_[2])‖
+      ≤ (2 : ℝ) ^ (-(y.valuation + 1)) := by
+  rcases disk_term_valuation_ge_weak hd hy hk m with h0 | hge
+  · simp only [h0, norm_zero]
+    exact zpow_nonneg (by norm_num) _
+  · have hterm : d (m + 1) * y ^ (m + 2)
+        / ((m + 2 : ℕ) : ℚ_[2]) ≠ 0 := by
+      intro h0
+      rw [h0] at hge
+      simp only [Padic.valuation_zero] at hge
+      omega
+    rw [Padic.norm_eq_zpow_neg_valuation hterm]
+    push_cast
+    apply zpow_le_zpow_right₀ (by norm_num : (1 : ℝ) ≤ 2)
+    -- As in the Coleman files: `push_cast` rewrote `↑(m + 2)` to
+    -- `↑m + 2` inside the goal's valuation, disconnecting it
+    -- from `hge`; restate the bound in the goal's cast form.
+    have hcast_eq : ((m : ℚ_[2]) + 2) = ((m + 2 : ℕ) : ℚ_[2]) := by
+      push_cast
+      ring
+    have hge' : y.valuation + 1
+        ≤ (d (m + 1) * y ^ (m + 2)
+            / ((m : ℚ_[2]) + 2)).valuation := by
+      rw [hcast_eq]
+      exact hge
+    omega
+
+/-- Unique zero in the disk, weakened pattern (C13
+`diskIntegral`): nonzero for `y ≠ 0` with `v₂(y) ≥ 2`, given
+only `DiskCoeffsWeak d`.  Compare
+`GoormaghtighH2C13ColemanFormal.diskIntegral_ne_zero`
+(`DiskCoeffs d`, `1 ≤ v₂(y)`). -/
+theorem diskIntegral_ne_zero_weak_c13 {d : ℕ → ℚ_[2]}
+    (hd : DiskCoeffsWeak d) {y : ℚ_[2]} (hy : y ≠ 0)
+    (hk : 2 ≤ y.valuation) :
+    GoormaghtighH2C13ColemanFormal.diskIntegral d y ≠ 0 := by
+  have htail : ‖∑' m : ℕ, d (m + 1) * y ^ (m + 2)
+        / ((m + 2 : ℕ) : ℚ_[2])‖
+      ≤ (2 : ℝ) ^ (-(y.valuation + 1)) :=
+    IsUltrametricDist.norm_tsum_le_of_forall_le_of_nonneg
+      (zpow_nonneg (by norm_num) _)
+      (fun m => disk_term_norm_le_weak hd hy hk m)
+  have hynorm : ‖y‖ = (2 : ℝ) ^ (-y.valuation) := by
+    have h := Padic.norm_eq_zpow_neg_valuation hy
+    push_cast at h
+    exact h
+  have hlt : (2 : ℝ) ^ (-(y.valuation + 1)) < ‖y‖ := by
+    rw [hynorm]
+    exact zpow_lt_zpow_right₀ (by norm_num : (1 : ℝ) < 2)
+      (by omega)
+  intro h0
+  have htail_eq : (∑' m : ℕ, d (m + 1) * y ^ (m + 2)
+        / ((m + 2 : ℕ) : ℚ_[2])) = -y :=
+    eq_neg_of_add_eq_zero_right h0
+  rw [htail_eq, norm_neg] at htail
+  linarith
+
+/-- Unique zero in the disk, weakened pattern (C19
+`diskIntegral`).  The two Coleman files define `diskIntegral`
+by the identical formula, so this is the C13 statement up to
+definitional unfolding of the two constants. -/
+theorem diskIntegral_ne_zero_weak_c19 {d : ℕ → ℚ_[2]}
+    (hd : DiskCoeffsWeak d) {y : ℚ_[2]} (hy : y ≠ 0)
+    (hk : 2 ≤ y.valuation) :
+    GoormaghtighH2C19ColemanFormal.diskIntegral d y ≠ 0 :=
+  diskIntegral_ne_zero_weak_c13 hd hy hk
+
+/-! ## Branch B: `y % 36 = 20` gives `v₂(y) ≥ 2` -/
+
+/-- Integer form, for the assembly mirrors (curve points have
+`y : ℤ`): `y % 36 = 20` implies `4 ∣ y` and `y ≠ 0`, hence
+`2 ≤ v₂(y)`.  Only `y % 4 = 0` and `y ≠ 0` are used; the full
+`% 36` is the branch-B dispatch hypothesis as stated in
+assembly v9.  Mirror of `valuation_intCast_ge_one_of_even` in
+the Coleman files, one factor of `2` stronger. -/
+theorem valuation_intCast_ge_two_of_mod36 {y : ℤ}
+    (h : y % 36 = 20) : 2 ≤ (y : ℚ_[2]).valuation := by
+  have hy0 : y ≠ 0 := by omega
+  rw [Padic.valuation_intCast]
+  have h4 : (2 : ℤ) ^ 2 ∣ y := by
+    obtain ⟨k, hk⟩ : ∃ k, y = 4 * k := ⟨y / 4, by omega⟩
+    exact ⟨k, by rw [hk]; ring⟩
+  rcases (padicValInt_dvd_iff 2 y).mp h4 with h' | h'
+  · exact absurd h' hy0
+  · exact_mod_cast h'
+
+/-- Natural form, for the dispatch site (`y : ℕ`,
+`h36 : y % 36 = 20` in `h2_of_remaining`). -/
+theorem valuation_natCast_ge_two_of_mod36 {y : ℕ}
+    (h : y % 36 = 20) : 2 ≤ (y : ℚ_[2]).valuation := by
+  have hy0 : y ≠ 0 := by omega
+  rw [Padic.valuation_natCast]
+  have h4 : 2 ^ 2 ∣ y := ⟨y / 4, by omega⟩
+  have hle : 2 ≤ padicValNat 2 y :=
+    (padicValNat_dvd_iff_le hy0).mp h4
+  exact_mod_cast hle
+
+/-- Assembly-ready C13 kill on branch B: weakened coefficients
+plus `y % 36 = 20` give a nonzero tiny integral, with no
+hypothesis on `d₁` / `c₁`.  This is the exact replacement for
+the last three lines of `RemainingInputs.c13_integral_points`
+in assembly v9 once that mirror is restated with `hy36`
+(footer). -/
+theorem diskIntegral_ne_zero_weak_c13_of_mod36 {d : ℕ → ℚ_[2]}
+    (hd : DiskCoeffsWeak d) {y : ℤ} (h : y % 36 = 20) :
+    GoormaghtighH2C13ColemanFormal.diskIntegral d (y : ℚ_[2])
+      ≠ 0 := by
+  have hy0 : y ≠ 0 := by omega
+  exact diskIntegral_ne_zero_weak_c13 hd
+    (by exact_mod_cast hy0)
+    (valuation_intCast_ge_two_of_mod36 h)
+
+/-- Assembly-ready C19 kill on branch B; same remark as
+`diskIntegral_ne_zero_weak_c13_of_mod36`. -/
+theorem diskIntegral_ne_zero_weak_c19_of_mod36 {d : ℕ → ℚ_[2]}
+    (hd : DiskCoeffsWeak d) {y : ℤ} (h : y % 36 = 20) :
+    GoormaghtighH2C19ColemanFormal.diskIntegral d (y : ℚ_[2])
+      ≠ 0 := by
+  have hy0 : y ≠ 0 := by omega
+  exact diskIntegral_ne_zero_weak_c19 hd
+    (by exact_mod_cast hy0)
+    (valuation_intCast_ge_two_of_mod36 h)
+
+#print axioms DiskCoeffsWeak.of_c13
+#print axioms DiskCoeffsWeak.of_c19
+#print axioms c13DiskCoeffs_weak_ok
+#print axioms disk_term_valuation_ge_weak
+#print axioms disk_term_norm_le_weak
+#print axioms diskIntegral_ne_zero_weak_c13
+#print axioms diskIntegral_ne_zero_weak_c19
+#print axioms valuation_intCast_ge_two_of_mod36
+#print axioms valuation_natCast_ge_two_of_mod36
+#print axioms diskIntegral_ne_zero_weak_c13_of_mod36
+#print axioms diskIntegral_ne_zero_weak_c19_of_mod36
+
+end GoormaghtighH2DiskWeakened
+
+/-! ## Field restatements enabled (assembly v9, 17 fields)
+
+No field is discharged by this file alone and no GRH label
+moves.  What changes is the *pattern obligation* inside the
+labelled fields and the shape of the two integral-point
+mirrors.  Exact restatements, in increasing invasiveness:
+
+1. **Weaken the two `disk_coeffs_ok` fields in place** (field
+   count unchanged, 17):
+   ```
+   c13_disk_coeffs_ok :
+     GoormaghtighH2DiskWeakened.DiskCoeffsWeak c13_disk_coeffs
+   c19_disk_coeffs_ok :
+     GoormaghtighH2DiskWeakened.DiskCoeffsWeak c19_disk_coeffs
+   ```
+   Suppliers: C13 by `c13DiskCoeffs_weak_ok` (needs
+   `c13_ann_integral`, retained `c13_ann_c0_ne_zero`, and
+   `c13_ann_c0_val` — the last two pattern fields are currently
+   deleted v9 provenance and must be re-supplied by whoever
+   constructs the annihilator; `c13_ann_c1_even`,
+   `c13_ann_mid_even`, `c13_ann_c10/c11_*` are **not** needed).
+   C19 by `diskCoeffsWeak_of` fed with `c19DiskCoeffs_zero` /
+   `c19DiskCoeffs_valuation_nonneg` once that file checks
+   (needs normalisation `c19_ann_c0 : c 0 = 1` and
+   `c19_ann_integral`, both deleted provenance; the
+   `1 ≤ v₂(c 1 - 2)` check and `c19_ann_even`/`c19_ann_odd`
+   are **not** needed).  Alternatively substitute the explicit
+   sequences for `c13/c19_disk_coeffs` and delete
+   `disk_coeffs` + `disk_coeffs_ok` (2 fields per curve) at
+   the cost of re-adding the two supplier fields per curve
+   above (net count unchanged, obligation strictly weaker);
+   for C19 do not substitute the sparse D₀-only
+   `c19AnnCoeff L19` for the true annihilator (integration
+   warning in `h2_c19_disk_coeffs.lean.txt` stands).
+
+2. **Restate the mirrors with the branch-B hypothesis**
+   (mandatory companion to 1; the current all-integral-points
+   statements are not provable from weakened coefficients,
+   header sharpness):
+   ```
+   theorem RemainingInputs.c13_integral_points_branchB
+       (H : RemainingInputs L L13 L19) {x y : ℤ}
+       (hpt : x ^ 2 + x = GoormaghtighH2C13ColemanFormal.S y)
+       (hy36 : y % 36 = 20) : False
+   ```
+   and the C19 analogue.  Proof: current mirror proof with
+   `even_y_of_curve` + `valuation_intCast_ge_one_of_even` +
+   `diskIntegral_ne_zero` replaced by
+   `diskIntegral_ne_zero_weak_c13_of_mod36 H.c13_disk_coeffs_ok
+   hy36` (centre-constant and `c₀ ≠ 0` steps unchanged; `y ≠ 0`
+   is inside `hy36`).  `c13_no_repunit_26` /
+   `c19_no_repunit_38` gain `(hy36 : y % 36 = 20)` (`y : ℕ`)
+   and conclude `False`-style via the branchB mirror after
+   casting `hy36` to `ℤ`; in `h2_of_remaining`, derive `h36`
+   before defining `hcurve` (it is currently derived after)
+   and thread it through.  No new preload: `h36` already
+   follows from `y % 18 = 2` + `4 ∣ y` in the assembly.
+
+3. **Annihilator pattern obligation** (docs of
+   `c13_ann_coeff` / `c19_ann_coeff` and the
+   `integral_vanishes_grh_ker_psi_eq_zero` fields; statements
+   and GRH/`ker ψ = 0` labels unchanged): the supplier must
+   now produce only `c ∈ W` with `c₀` odd (C13: `c₀ ≠ 0`,
+   `v₂(c₀) = 0`, all `c_j` integral; C19: same after the
+   `c₀ = 1` normalisation, or restate `c19_affine_expansion`
+   with a `c₀` factor mirroring C13 and keep `c₀` a unit).
+   Equivalently the single detector condition `e₀ ∉ W^⊥`
+   (`h2_alt_descent.md` §1, §3.1); no `c₁` even, no mid/top
+   pattern entries, no `e₀ + e₁` target.  The Coleman-file
+   structures can likewise drop `ann_c1_even` (C13/C19) and
+   the `ann_c10/c11`, `ann_odd/even` pattern fields if their
+   `integral_points` are restated branch-B as in 2; their
+   `rational_points` (∞ disk, `v₂(y) = 1`) still need the old
+   pattern and are not touched by this file.
+
+Not enabled: killing `v₂(y) = 1` or `∞`-disk points, removing
+the GRH/`ker ψ = 0` label, discharging `integral_vanishes` or
+`affine_expansion`, or any statement about `c₁` whatsoever.
+
+## Check command needed (coordinator, serialized, one Lean)
+
+  cd ~/workspace/branch-work/R1_H2_R1_H2
+  mkdir -p /tmp/r1h2_diskweak
+  cp drafts/h2_c13_coleman_formal.lean.txt \
+     /tmp/r1h2_diskweak/h2_c13_coleman_formal.lean
+  cp drafts/h2_c19_coleman_formal.lean.txt \
+     /tmp/r1h2_diskweak/h2_c19_coleman_formal.lean
+  cp drafts/h2_c13_disk_coeffs.lean.txt \
+     /tmp/r1h2_diskweak/h2_c13_disk_coeffs.lean
+  cp drafts/h2_disk_weakened.lean.txt \
+     /tmp/r1h2_diskweak/h2_disk_weakened.lean
+  export PATH="$HOME/.elan/bin:$PATH"
+  LEAN_PATH="/tmp/r1h2_diskweak:$PWD/.check-oleans:$PWD"
+  LEAN_PATH="$LEAN_PATH:$HOME/workspace/oai-lean/.lake/build/lib/lean"
+  LEAN_PATH="$LEAN_PATH:$HOME/workspace/mathlib4/.lake/build/lib/lean"
+  for d in $HOME/workspace/mathlib4/.lake/packages/*/.lake/build/lib/lean
+  do LEAN_PATH="$LEAN_PATH:$d"; done
+  export LEAN_PATH
+  for f in h2_c13_coleman_formal h2_c19_coleman_formal \
+           h2_c13_disk_coeffs h2_disk_weakened
+  do
+    lean -j1 -s65536 -DautoImplicit=false -R /tmp/r1h2_diskweak \
+      -o /tmp/r1h2_diskweak/$f.olean /tmp/r1h2_diskweak/$f.lean \
+      || break
+  done
+
+Expected: exit 0; `#print axioms` standard-3 (or fewer) for all
+eleven listed theorems, conditional only on the stated
+hypotheses.  (If the wave oleans for the three imports already
+exist, only the last file needs compiling against them.)
+Risks: (i) `diskIntegral_ne_zero_weak_c19` by defeq of the two
+`diskIntegral` constants — both are plain `def`s with identical
+bodies, so `exact` should unfold; fallback: copy the C13 proof
+with the C19 constant (the `htail_eq` step already relies on
+the same unfolding in the Coleman files).
+(ii) `omega` closing `y ≠ 0`, `y = 4 * (y / 4)`, and the
+`⟨y / 4, by omega⟩` dvd witness from `y % 36 = 20` over `ℤ`
+resp. `ℕ` (omega handles `%`/`/` by literals; fallback:
+`obtain ⟨k, hk⟩ : ∃ k, y = 36 * k + 20 := ⟨y / 36, by omega⟩`
+then `subst`-free rewriting, or `Int.ediv_add_emod`).
+(iii) `padicValInt_dvd_iff` / `padicValNat_dvd_iff_le` exact
+forms — copied from `valuation_intCast_ge_one_of_even` and
+`disk_term_norm_le` in the Coleman files respectively, with
+`1`/`le_rfl` replaced by `2`/`h4`; fallback: adjust `.mp`/`.2`
+and the `exact_mod_cast` (valuation is `ℤ`, `padicValNat` is
+`ℕ`).
+(iv) the `m = 0` tail case: wave2 check showed `push_cast`
+reduces the goal's `d (0 + 1)` to `d 1` while a hypothesis
+stated as `d (0 + 1)` stays unreduced, so `omega` saw two
+distinct atoms and failed (line 222); `hd1int` is now stated
+as `d 1` to match.  `push_cast` normalising
+`((0 + 2 : ℕ) : ℤ)` and `(padicValNat 2 (0 + 2) : ℤ)` after
+`rw [he]` (fallback: `norm_num [he]` / `simp only [Nat.cast_ofNat]`
+before `omega`, or restate `he : padicValNat 2 2 = 1`).
+(v) `simp [hdm]` for the zero tail term
+(`zero_mul`, `zero_div`) and `simp only [Padic.valuation_zero]
+at hge` deriving the contradiction with `2 ≤ y.valuation`
+(fallback: `rw [h0, Padic.valuation_zero] at hge; omega`).
+(vi) unused-import warnings if a listed Mathlib module is
+already transitively present and not directly referenced
+(`Mathlib.Tactic.Ring` is used via `ring` in `hval`/`hcast_eq`;
+`Linarith` via `linarith`; `NormNum` via `norm_num`).
+-/

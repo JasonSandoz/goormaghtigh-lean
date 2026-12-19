@@ -1,0 +1,50 @@
+/tmp/r1h2_wave/h2_r1h2_assembly_v14.lean:279:0: warning: Definition `c7_tsum_obligations` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+/tmp/r1h2_wave/h2_r1h2_assembly_v14.lean:641:0: warning: Definition `RemainingInputs.c7_log_vanishes_inputs` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+'GoormaghtighH2R1H2AssemblyV14.log_3641_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2R1H2AssemblyV14.heq_of_repunit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2R1H2AssemblyV14.c7L_eq_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2R1H2AssemblyV14.c7_log_val4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2R1H2AssemblyV14.c7_log_val_zero_add_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2R1H2AssemblyV14.C13CertV14.ann_mod_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2R1H2AssemblyV14.C19CertV14.ann_mod_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2R1H2AssemblyV14.C13CertV14.exists_annCoeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2R1H2AssemblyV14.C19CertV14.exists_annCoeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2R1H2AssemblyV14.RemainingInputs.c7_vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2R1H2AssemblyV14.RemainingInputs.c7_log_vanishes_inputs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GoormaghtighH2R1H2AssemblyV14.RemainingInputs.c13_integral_vanishes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GoormaghtighH2R1H2AssemblyV14.RemainingInputs.c19_integral_vanishes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GoormaghtighH2R1H2AssemblyV14.RemainingInputs.c13_disk_coeffs_weak_ok' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GoormaghtighH2R1H2AssemblyV14.RemainingInputs.c19_disk_coeffs_weak_ok' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GoormaghtighH2R1H2AssemblyV14.RemainingInputs.c13_centre_const_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GoormaghtighH2R1H2AssemblyV14.RemainingInputs.c19_centre_const_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GoormaghtighH2R1H2AssemblyV14.RemainingInputs.c13_integral_points_branchB' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GoormaghtighH2R1H2AssemblyV14.RemainingInputs.c13_no_repunit_26' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GoormaghtighH2R1H2AssemblyV14.RemainingInputs.c19_integral_points_branchB' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GoormaghtighH2R1H2AssemblyV14.RemainingInputs.c19_no_repunit_38' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GoormaghtighH2R1H2AssemblyV14.h2_of_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]

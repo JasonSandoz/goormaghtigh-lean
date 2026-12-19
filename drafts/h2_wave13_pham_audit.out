@@ -1,0 +1,144 @@
+==============================================================================
+1. TABLE ROWS: lambda exact, s(n) inferred from Margin=(s(n)-1)n-17*lambda,
+   Phi implied by C0 = 12*(log3/4+Phi)+beta2+beta3+11*lam*log(3+1/ymin)+eps
+==============================================================================
+n=16 prof=(5.0, 2.1, 3.8) lam=0.21029193 R*=1.01303258 s(n)=1.24971331 beta2=2.398293 beta3=1.234549 eps=0.091844
+      implied Phi=-0.19590950  exp(C0/Margin)=37805774.3881 y_max(tab)=37812042  cand(tab)=6302007 cand(floor)=6302007 OK
+n=18 prof=(4.5, 1.9, 3.8) lam=0.25280899 R*=1.04093567 s(n)=1.29460349 beta2=2.441356 beta3=1.457569 eps=0.050718
+      implied Phi=-0.24633036  exp(C0/Margin)=1731.7630 y_max(tab)=1731  cand(tab)=288 cand(floor)=288 OK
+n=20 prof=(4.5, 1.9, 3.8) lam=0.25280899 R*=1.04093567 s(n)=1.29580714 beta2=2.427853 beta3=1.445666 eps=0.027964
+      implied Phi=-0.24631703  exp(C0/Margin)=99.6323 y_max(tab)=99  cand(tab)=16 cand(floor)=16 OK
+n=22 prof=(4.5, 1.9, 3.8) lam=0.25280899 R*=1.04093567 s(n)=1.29669740 beta2=2.416522 beta3=4.999303 eps=0.692011
+      implied Phi=-0.24628997  exp(C0/Margin)=210.9575 y_max(tab)=210  cand(tab)=105 cand(floor)=105 OK
+n=24 prof=(4.5, 1.8, 3.8) lam=0.27322404 R*=1.07017544 s(n)=1.31613328 beta2=2.429681 beta3=1.534026 eps=0.008483
+      implied Phi=-0.26353035  exp(C0/Margin)=13.1017 y_max(tab)=13  cand(tab)=2 cand(floor)=2 OK
+n=26 prof=(4.5, 1.9, 3.8) lam=0.25280899 R*=1.04093567 s(n)=1.29790088 beta2=2.398581 beta3=4.999303 eps=0.445143
+      implied Phi=-0.24630593  exp(C0/Margin)=29.4892 y_max(tab)=29  cand(tab)=14 cand(floor)=14 OK
+
+Implied Phi consistency within profile (C0 rounded to 0.001 => Phi tol ~4e-5):
+  (5.0, 2.1, 3.8): n=16:-0.195909  spread=0.00e+00
+  (4.5, 1.9, 3.8): n=18:-0.246330, n=20:-0.246317, n=22:-0.246290, n=26:-0.246306  spread=4.04e-05
+  (4.5, 1.8, 3.8): n=24:-0.263530  spread=0.00e+00
+Cross-check prelim Phi examples quoted in tex L330-332: -0.202559 (5,2,3.5),
+  -0.294573 (5,1.5,3.5), -0.223917 (5,1.9,3.5) -- same magnitude/sign as implied.
+
+==============================================================================
+2. COVERAGE OF EVEN n AND GROUPED ROWS / n>=68
+==============================================================================
+even 16..66: [16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40, 42, 44, 46, 48, 50, 52, 54, 56, 58, 60, 62, 64, 66] count 26
+4|n or 6|n (6|y forced): [16, 18, 20, 24, 28, 30, 32, 36, 40, 42, 44, 48, 52, 54, 56, 60, 64, 66]
+neither    (only 2|y)   : [22, 26, 34, 38, 46, 50, 58, 62]
+table single rows n=16,18,20,22,24,26; grouped 28-66 forced: [28, 30, 32, 36, 40, 42, 44, 48, 52, 54, 56, 60, 64, 66]
+grouped 34-62 unforced: [34, 38, 46, 50, 58, 62]
+partition of even 16..66 by table rows: OK, no n missing/duplicated
+candidate total 18..66 (tab): 288+16+105+2+14+0+9 = 434 (tex claims 434); +6302007 = 6302441 (tex claims 6302441)
+
+profile (4.5,1.8,3.8): lam=0.27322404, s(24) inferred=1.31613328
+  n=34: Margin>=6.1037 (s(n)>=s(24)), C0<=11.88 => y<=7, even candidates<=3
+  n=38: Margin>=7.3683 (s(n)>=s(24)), C0<=11.88 => y<=5, even candidates<=2
+  n=46: Margin>=9.8973 (s(n)>=s(24)), C0<=11.88 => y<=3, even candidates<=1
+  n=50: Margin>=11.1619 (s(n)>=s(24)), C0<=11.88 => y<=2, even candidates<=1
+  n=58: Margin>=13.6909 (s(n)>=s(24)), C0<=11.88 => y<=2, even candidates<=1
+  n=62: Margin>=14.9555 (s(n)>=s(24)), C0<=11.88 => y<=2, even candidates<=1
+  total grouped unforced candidates <= 9 (tab claims 9; grouped bounds alone, without Margin growth, give only <=18)
+  forced group min n=28: Margin>=4.2069 (tab >=4.233), C0<=7.533 => y<=5.993 <6, so 0 candidates of 6|y; larger n only better (Margin up, eps down)
+
+n>=68 (profile (4.5,1.8,3.8), ymin=2, beta3=18*lam*log3 uniform):
+  tex: RHS/Margin at n=68 = 0.683151 < log2 = 0.693147; tab bounds C0<=11.66, Margin>=17.06 give ratio <= 0.683470
+  margin of safety in C0: 17.06*log2 - 11.66 = 0.1651 (C0 could grow by this before y=2 is not excluded)
+  eps_R(68,2)=0.003609, eps_R(100,2)=8.95e-05 (decreasing in n)
+  s(68) implied by Margin>=17.06: s >= 1.319188 (vs s(24)=1.316133, s nondecreasing, finite limit s(inf) per L285)
+  monotonicity: Margin=(s(n)-1)n-17lam increasing if s(n)>=s(24)>1;
+  RHS const except eps decreasing and beta2 with s(inf) frozen => ratio decreases.
+  BUT s(inf) value itself is not in tex; beta2 uniform bound needs it.
+
+==============================================================================
+3. ELEMENTARY LEMMAS (brute-force sanity, not proof)
+==============================================================================
+4(x^2+x+1)=(2x+1)^2+3 for x<1000: True
+x<3000: no 9|x^2+x+1, all prime factors 3 or 1 mod 3: True
+4|n: (y^2+1)|N_n(y), y=2..40, n=4,8,12,16,20: True
+6|n: (y+1)(y^2-y+1)|N_n(y), y=2..40, n=6,12,18,24: True
+y^2+1 mod3 when 3∤y is 2; (y+1) mod3 when y=1 mod3 is 2; y=2 mod3 => 3|(y+1) and 3|(y^2-y+1) with v3(y^2-y+1)=1: True
+parity inputs: True True
+gcd(4y^n,3y+1)=1 for even y<=200, n=16,26,38: True
+gcd(y-1,3y+1)=gcd(y-1,4)=1 for even y: True
+NOTE gcd(X1,X1-Y)=1 needs the equation: e.g. y=10,x=2 (not a solution)
+  gcd(4*10^16, 9*25) = 25 != 1; lemma proof uses p|X1 & p|X1-Y => p|Y=3y+1.
+
+==============================================================================
+4. COVER R ALGEBRA / RAMIFICATION / RH
+==============================================================================
+f-g0 = -(T-2)^2: True
+profile (1^6 6, 2^6, 12): degree sums 12 12 12 ; r0+r1+rinf = 14 = d+2 = 14
+D_E1(1)=6*(2-1)=6, D_E1(2)=0, D_Einf(1)=12-1=11, D_E0(k)=(6-k)+ ; sum D(1) over 1,inf = 17
+RH lower bound: r0>=7, r1>=d/2, rinf>=1, r0+r1+rinf=d+2 => d>=12 (Belyi assumed)
+  n=16, ymin=2: y_cov >= 37449.1, |T|^2=4/y_cov <= 1.068e-04, tex bound (6+2/ymin)/ymin^(n-1) = 2.136e-04 (factor-2 loose), eps_R=1.312605
+  n=16, ymin=6: y_cov >= 593917875253.9, |T|^2=4/y_cov <= 6.735e-12, tex bound (6+2/ymin)/ymin^(n-1) = 1.347e-11 (factor-2 loose), eps_R=0.091844
+  n=26, ymin=2: y_cov >= 38347922.3, |T|^2=4/y_cov <= 1.043e-07, tex bound (6+2/ymin)/ymin^(n-1) = 2.086e-07 (factor-2 loose), eps_R=0.445143
+  n=68, ymin=2: y_cov >= 168655945816773033984.0, |T|^2=4/y_cov <= 2.372e-20, tex bound (6+2/ymin)/ymin^(n-1) = 4.743e-20 (factor-2 loose), eps_R=0.003609
+  |f/g0| on |T|=1: |4(T-1)|<=8; y_cov>8 => no root with |T|=1 (tex L837-838).
+  disc(T-quadratic)=16-16*y_cov<0 for y_cov>1 => T nonreal, U nonreal.
+
+==============================================================================
+5. FINITE RANGES: exact isqrt (18<=n<=66) + independent QR sieve (n=16)
+==============================================================================
+known solutions check: (x,y,n)=(5,2,5): 5  (90,2,13): 90
+exact isqrt, even 18<=n<=66, even 2<=y<=2000: solutions = []
+exact isqrt on tabulated ranges 18<=n<=26: solutions = []
+QR sieve primes 5<=q<=107: 26 primes [5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101, 103, 107]
+condition: 4*N_16(y)-3 must be a QR mod q (incl. 0), since = (2x+1)^2.
+candidates y=6k, k=1..6302007 (y<=37,812,042, 6|y)
+  q=  5: allowed y-residues  2/  5, alive 2520803
+  q=  7: allowed y-residues  4/  7, alive 1440459
+  q= 11: allowed y-residues  6/ 11, alive 785704
+  q= 13: allowed y-residues  9/ 13, alive 543950
+  q= 17: allowed y-residues  1/ 17, alive 31994
+  q= 19: allowed y-residues 12/ 19, alive 20210
+  q= 23: allowed y-residues 12/ 23, alive 10549
+  q= 29: allowed y-residues 16/ 29, alive 5859
+  q= 31: allowed y-residues 25/ 31, alive 4722
+  q= 37: allowed y-residues 20/ 37, alive 2555
+  q= 41: allowed y-residues 19/ 41, alive 1190
+  q= 43: allowed y-residues 23/ 43, alive 642
+  q= 47: allowed y-residues 25/ 47, alive 351
+  q= 53: allowed y-residues 30/ 53, alive 201
+  q= 59: allowed y-residues 31/ 59, alive 110
+  q= 61: allowed y-residues 39/ 61, alive 68
+  q= 67: allowed y-residues 32/ 67, alive 37
+  q= 71: allowed y-residues 36/ 71, alive 20
+  q= 73: allowed y-residues 38/ 73, alive 8
+  q= 79: allowed y-residues 35/ 79, alive 8
+  q= 83: allowed y-residues 39/ 83, alive 4
+  q= 89: allowed y-residues 40/ 89, alive 2
+  q= 97: allowed y-residues 62/ 97, alive 1
+  q=101: allowed y-residues 46/101, alive 0
+  q=103: allowed y-residues 62/103, alive 0
+  q=107: allowed y-residues 47/107, alive 0
+sieve survivors: []
+isqrt check of survivors: []
+extended sieve 6|y, y<=99999996: survivors 0 (stated y_max boundary is not fragile)
+
+==============================================================================
+6. BRANCH B: n=2t, t=13 => n=26; t=19 => n=38; y%36=20, y>=20
+==============================================================================
+y%36=20 => y even, y%3=2 (3∤y). n=26,38: 4∤n and 6∤n, so unforced
+class (ymin=2, beta3=18*lam*log3) -- consistent, no 6|y contradiction.
+n=26: tab y_max=29 => y%36=20, y>=20 leaves only y=20.
+  is_solution(26,20) = None  (exact isqrt; also in y<=2000 sweep above)
+n=38: grouped row y_max<=6 (tab) / <=5 by Margin-growth bound in §2
+  => no y>=20 at all; excluded by the spectral bound, no finite check needed.
+sanity (not proof): exact isqrt n=26,38, y=20 mod 36, 20<=y<=200000:
+  n=26: solutions []
+  n=38: solutions []
+t=7 => n=14: NOT covered (theorem even n>=16; remark L924-925 margin
+  -0.0982 at n=14). Branch B t%6=1, t>=13 => n>=26 all covered; t=7 remains.
+
+==============================================================================
+7. SENSITIVITY (why Phi / s(n) / p=3 floor are load-bearing at n=16)
+==============================================================================
+d(log y_max)/dPhi = 12/Margin = 28.54: Phi error +0.01 => y_max x1.330
+d(Margin)/ds = n = 16: s error -0.001 => Margin 0.40445, y_max x1.994; s error -0.0263 => Margin<=0, no bound
+p=3 unmeasured floor term 3*lam*log3 = 0.6931 in C0; doubling it => y_max x5.20; omitting it => x0.192
+beta3 forced at n=16 = 1.2345 vs unforced 18*lam*log3 = 4.1585: 6|y forcing saves 2.9240 in C0 (y_max factor 0.001)
+DONE

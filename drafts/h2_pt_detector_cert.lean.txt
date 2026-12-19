@@ -1,0 +1,764 @@
+-- DRAFT, R1.H2.R1.H2 wave5 3/6: Poitou--Tate detector
+-- certificate shapes for C13/C19, `Phi(Sel) = Phi(F)`.
+-- Wave6 fix (edit only, NO Lean run): the 12 errors in
+-- drafts/h2_pt_detector_cert_check_wave5.log -- split the
+-- grouped `expTwo expOdd expInf` structure fields (5 errors
+-- incl. the `pairing_eq` type mismatch and the cascading
+-- `sorry` in `orth`), forward `Matrix.mulVec_mulVec` in
+-- `not_mem_phi_image` (its statement is
+-- `M *v N *v v = (M * N) *v v`), and moved each
+-- `set_option ... in` before the docstring it modifies
+-- (6 parse errors). Serialized recheck still owed, exact
+-- staging in footer. Minimal imports only
+-- (ZMod, matrix multiplication, matrix notation, Fintype
+-- decidable pi); never `import Mathlib` wholesale.
+--
+-- Sources (computation, EXIT:0, no Lean):
+--   drafts/h2_c13_pt_detector.md/.out/.py  (beta = fu7,
+--     pair(L2,B0) rank 9, left kernel = F span, dim F = 3)
+--   drafts/h2_c19_pt_star.md/.out/.py      (beta = fu1,
+--     pair(L2,units) rank 12, left kernel = F span, dim F = 6;
+--     supersedes the fake-class detector blindness of
+--     drafts/h2_c19_pt_detector.md for mode A; `psi = 0` and
+--     `dim Sel = 6 + dim Cl_K[2]` there stand)
+--   Phi(L2) rows / F L2-combos: the PHI / F_L2COMBO tables in
+--     those two .py files (transcripts cross-checked there).
+--
+-- WHAT THIS FILE IS. (1) An abstract reciprocity interface
+-- `PTDetectorInputs`: the supplier instantiates `Sel` by the
+-- 2-Selmer classes (e.g. a subtype), `Test` by global test
+-- classes in `K*/K*^2`, `loc alpha` by the coordinates of
+-- `alpha_2` in the Mumford `L2` basis, `phiSel alpha` by
+-- `Phi(alpha)`, and supplies Hilbert-symbol exponents at 2 /
+-- odd places summed / infinity, the product formula, the two
+-- local vanishings, and the identification of the 2-adic
+-- pairing with the explicit matrix `A`. (2) Explicit finite
+-- data for both curves: pairing matrix `A` (rows = test
+-- classes, columns = L2 generators, entry = Hilbert exponent
+-- `(L2_i, test_j)_2`), fake-combo matrix `F`, Coleman matrix
+-- `phiMat` (columns `Phi(L2_j)`), its inverse, and sparse
+-- certificate matrices `S, T` with
+--     1 = F^T * S + T * A        (over ZMod 2)
+-- checked by kernel `decide`. This identity is the whole
+-- finite content of "left kernel of A = span of F rows":
+-- if `A *v x = 0` then `x = F^T *v (S *v x)`, i.e. `x` is an
+-- explicit fake combo with coefficients `S *v x`. No rank /
+-- dimension theory is needed downstream. (3) The derived
+-- theorems `Phi(Sel) = Phi(F)` as sets of vectors, and
+-- `e0` (C19: all four bad reps) not in `Phi(Sel)`, modulo
+-- exactly the interface fields. (4) Explicit beta data
+-- (coefficients, vec2, norm, direct tame-symbol certificate)
+-- for the distinguished detectors fu7 (C13) and fu1 (C19).
+--
+-- TEST FAMILIES. C13 (m = 12): the nine units with
+-- `b_269 = 0` among `{-1, fu1..fu12}`, namely
+-- `-1, fu1, fu2, fu3, fu7, fu8, fu9, fu10, fu12`, plus the
+-- three products `fu4*fu5, fu4*fu6, fu4*fu11` (each factor
+-- has `b_269 = 1`, so the product has `b_269 = 0`). This is
+-- an explicit named basis of the `b_269 = 0` unit space B0
+-- of the source note (dim 12); `A` below was recomputed
+-- from the printed H matrix and L2/unit vec2 rows of
+-- h2_c13_pt_detector.out and has rank 9, `A * F^T = 0`,
+-- and the S,T identity (all re-verified in Python before
+-- transcription; the Lean `decide` theorems are the
+-- certificate of record once checked). Rows for `-1` and
+-- `fu2` are zero; they are kept so the family is literally
+-- the named B0 basis. Distinguished beta `fu7` is index 4.
+-- C19 (m = 19): all units `{-1, fu1..fu18}` (no 269-type
+-- prime, every unit is admissible); `A` is the transpose of
+-- the printed pair(L2, units) matrix, rank 12. Row `-1` is
+-- zero (norm-square classes pair trivially with `-1`).
+-- Distinguished beta `fu1` is index 1 and detects all four
+-- bad reps `e0, e0+e1, e17, e1+e17` simultaneously.
+--
+-- LABELLED INPUTS / NOT CLAIMED. Nothing here discharges:
+-- descent description of Sel, local conditions
+-- `L_p = U_p` (C13 also `L_269 = span[1,0,0,0]`), Coleman
+-- `Phi` identification, Hilbert reciprocity / tame formula,
+-- unit-ness / vec2 / pairing values of the test classes,
+-- or `F subset Sel`. Those are exactly the interface fields
+-- (see footer checklist). In particular mode B is untouched
+-- both curves: `Phi(Sel) = Phi(F)` does NOT give a
+-- good-pattern annihilator in `W`, does not remove the
+-- GRH / ker-psi = 0 labels from `integral_vanishes`, and
+-- gives no Selmer-dimension or rank bound; Phi-injectivity
+-- on the MW image `J(Q) cap 2J(Q_2) = 2J(Q)` is still owed.
+-- Leaf remains OPEN.
+import Mathlib.Data.ZMod.Basic
+import Mathlib.Data.Matrix.Mul
+import Mathlib.LinearAlgebra.Matrix.Notation
+import Mathlib.Data.Fintype.Defs
+
+namespace GoormaghtighH2PTDetectorCert
+
+open Matrix
+
+/-- Abstract Poitou--Tate detector interface.
+
+`g` = genus = dim L2, `m` = number of test classes,
+`r` = number of fake-Selmer generators. Matrices are over
+`ZMod 2`: `A j i = (L2_i, test_j)_2` (Hilbert exponent),
+rows of `F` are the fake classes as L2 combos, columns of
+`phiMat` are `Phi(L2_j)`, and `S, T` are the finite
+certificate with `1 = F^T * S + T * A`.
+
+Supplier obligations (the labelled inputs): instantiate
+`Sel` by Selmer classes and `Test` by global test classes;
+`expTwo/expOdd/expInf` are the Hilbert-symbol exponents at
+2, summed over odd places, and at infinity;
+`product_formula` is Hilbert reciprocity;
+`odd_vanishes` is the tame-symbol computation using the
+Selmer local conditions (`L_p = U_p`, C13 `b_269(beta)=0`
+via `admissible`) -- it must hold for every `alpha : Sel`,
+which is where the local conditions on `alpha` enter;
+`inf_vanishes` is the sign computation (`N alpha` a square,
+odd degree, so `alpha > 0` at the real place);
+`pairing_eq` identifies the 2-adic pairing with the
+explicit matrix `A` (the H-matrix computation of the
+source notes, or the direct tame certificates for the
+distinguished beta); `phiSel_eq` is the Coleman `Phi`
+identification; `fake_subset` is `F subset Sel` at the
+level of Phi-images. `admissible` is: C13, `beta` a unit
+with `b_269(beta) = 0`; C19, `beta` a unit. -/
+structure PTDetectorInputs {g m r : ℕ} (Sel Test : Type)
+    (A : Matrix (Fin m) (Fin g) (ZMod 2))
+    (F : Matrix (Fin r) (Fin g) (ZMod 2))
+    (S : Matrix (Fin r) (Fin g) (ZMod 2))
+    (T : Matrix (Fin g) (Fin m) (ZMod 2))
+    (phiMat phiInv : Matrix (Fin g) (Fin g) (ZMod 2)) where
+  cert_id : (1 : Matrix (Fin g) (Fin g) (ZMod 2)) = Fᵀ * S + T * A
+  phi_inv_id : phiInv * phiMat = 1
+  loc : Sel → Fin g → ZMod 2
+  phiSel : Sel → Fin g → ZMod 2
+  test : Fin m → Test
+  admissible : Test → Prop
+  test_admissible : ∀ j, admissible (test j)
+  expTwo : Sel → Test → ZMod 2
+  expOdd : Sel → Test → ZMod 2
+  expInf : Sel → Test → ZMod 2
+  product_formula : ∀ (α : Sel) (β : Test),
+    expTwo α β + expOdd α β + expInf α β = 0
+  odd_vanishes : ∀ (α : Sel) (β : Test),
+    admissible β → expOdd α β = 0
+  inf_vanishes : ∀ (α : Sel) (β : Test),
+    admissible β → expInf α β = 0
+  pairing_eq : ∀ (α : Sel) (j : Fin m),
+    expTwo α (test j) = (A *ᵥ loc α) j
+  phiSel_eq : ∀ α : Sel, phiSel α = phiMat *ᵥ loc α
+  fake_subset : ∀ c : Fin r → ZMod 2,
+    ∃ α : Sel, phiSel α = phiMat *ᵥ (Fᵀ *ᵥ c)
+
+namespace PTDetectorInputs
+
+variable {g m r : ℕ} {Sel Test : Type}
+  {A : Matrix (Fin m) (Fin g) (ZMod 2)}
+  {F : Matrix (Fin r) (Fin g) (ZMod 2)}
+  {S : Matrix (Fin r) (Fin g) (ZMod 2)}
+  {T : Matrix (Fin g) (Fin m) (ZMod 2)}
+  {phiMat phiInv : Matrix (Fin g) (Fin g) (ZMod 2)}
+
+/-- Reciprocity orthogonality: every Selmer class pairs
+trivially at 2 with every test class. -/
+theorem orth (I : PTDetectorInputs Sel Test A F S T phiMat phiInv)
+    (α : Sel) (j : Fin m) : (A *ᵥ I.loc α) j = 0 := by
+  have h := I.product_formula α (I.test j)
+  rw [I.odd_vanishes α _ (I.test_admissible j),
+    I.inf_vanishes α _ (I.test_admissible j)] at h
+  rw [← I.pairing_eq α j]
+  simpa using h
+
+/-- The finite certificate at work: `loc α` is an explicit
+fake combo, with coefficients `S *ᵥ loc α`. -/
+theorem loc_eq_fake (I : PTDetectorInputs Sel Test A F S T phiMat phiInv)
+    (α : Sel) : ∃ c : Fin r → ZMod 2, I.loc α = Fᵀ *ᵥ c := by
+  refine ⟨S *ᵥ I.loc α, ?_⟩
+  have hA : A *ᵥ I.loc α = 0 := funext fun j => I.orth α j
+  calc I.loc α = (1 : Matrix (Fin g) (Fin g) (ZMod 2)) *ᵥ I.loc α :=
+        (Matrix.one_mulVec _).symm
+    _ = (Fᵀ * S + T * A) *ᵥ I.loc α := by rw [I.cert_id]
+    _ = Fᵀ *ᵥ (S *ᵥ I.loc α) := by
+        rw [Matrix.add_mulVec, ← Matrix.mulVec_mulVec,
+          ← Matrix.mulVec_mulVec, hA, Matrix.mulVec_zero, add_zero]
+
+/-- Main conclusion: `Phi(Sel) = Phi(F)` as sets of
+vectors in `(ZMod 2)^g`. -/
+theorem phi_image_eq_fake_image
+    (I : PTDetectorInputs Sel Test A F S T phiMat phiInv) :
+    {y | ∃ α : Sel, I.phiSel α = y} =
+      {y | ∃ c : Fin r → ZMod 2, phiMat *ᵥ (Fᵀ *ᵥ c) = y} := by
+  ext y
+  constructor
+  · rintro ⟨α, rfl⟩
+    obtain ⟨c, hc⟩ := I.loc_eq_fake α
+    exact ⟨c, by rw [I.phiSel_eq, hc]⟩
+  · rintro ⟨c, rfl⟩
+    exact I.fake_subset c
+
+/-- Detector corollary: if `lam` is the L2-coordinate
+vector with `Phi(lam) = target` and the `j`-th test class
+pairs nontrivially with `lam`, then `target ∉ Phi(Sel)`.
+Uses `phiInv` (Phi is an isomorphism on L2) to pass from
+Phi-images back to L2 coordinates. -/
+theorem not_mem_phi_image
+    (I : PTDetectorInputs Sel Test A F S T phiMat phiInv)
+    {lam target : Fin g → ZMod 2} {j : Fin m}
+    (hdet : (A *ᵥ lam) j = 1) (hphi : phiMat *ᵥ lam = target) :
+    target ∉ {y | ∃ α : Sel, I.phiSel α = y} := by
+  rintro ⟨α, hα⟩
+  have hloc : I.loc α = lam := by
+    have h1 : phiMat *ᵥ I.loc α = phiMat *ᵥ lam := by
+      rw [← I.phiSel_eq, hα, hphi]
+    have h2 := congrArg (fun v => phiInv *ᵥ v) h1
+    rwa [Matrix.mulVec_mulVec, Matrix.mulVec_mulVec,
+      I.phi_inv_id, Matrix.one_mulVec, Matrix.one_mulVec] at h2
+  have h3 := I.orth α j
+  rw [hloc, hdet] at h3
+  exact (by decide : (1 : ZMod 2) ≠ 0) h3
+
+end PTDetectorInputs
+
+/-- Explicit distinguished-detector data. `coeffs` are the
+coefficients of beta in `K = Q[z]/(g)`, low to high degree;
+`directCert` lists `(p, v_P, leg_P(beta))` over the odd
+prime ideals in the support of the lambda representative
+(`A0` for C13, `X` for C19), so the tame-symbol exponent
+sum `∑ v_P * leg_P(beta)` being odd is the direct
+certificate `(lambda0, beta)_2 = -1` via reciprocity,
+independent of the H-matrix assembly. Unit-ness, vec2 and
+norm are transcript-verified data (labelled inputs), not
+reproved here. -/
+structure BetaData where
+  name : String
+  coeffs : List ℚ
+  vec2 : String
+  norm : ℤ
+  coords269 : List ℕ
+  lambdaCombo : List ℕ
+  directCert : List (ℕ × ℕ × ℕ)
+
+/-! ## C13: g = 12, m = 12 tests, r = 3 fake generators -/
+
+/-- Pairing matrix `A j i = (L2_i, test_j)_2`, test order
+`-1, fu1, fu2, fu3, fu7, fu8, fu9, fu10, fu12, fu4*fu5,
+fu4*fu6, fu4*fu11`. -/
+def c13A : Matrix (Fin 12) (Fin 12) (ZMod 2) :=
+  !![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
+     1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0;
+     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
+     0, 1, 1, 1, 1, 1, 1, 1, 0, 1, 0, 0;
+     1, 1, 0, 0, 1, 0, 1, 1, 0, 1, 1, 1;
+     1, 0, 1, 0, 0, 0, 0, 0, 1, 0, 1, 0;
+     0, 1, 1, 0, 0, 1, 1, 0, 1, 0, 0, 1;
+     1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1;
+     1, 0, 1, 0, 0, 1, 1, 1, 1, 1, 1, 1;
+     0, 0, 1, 0, 1, 0, 1, 1, 0, 0, 0, 1;
+     0, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1, 0;
+     1, 1, 1, 0, 1, 0, 0, 1, 0, 1, 1, 1]
+
+/-- Fake Selmer F as L2 combos (rows). -/
+def c13F : Matrix (Fin 3) (Fin 12) (ZMod 2) :=
+  !![1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 0, 0;
+     0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1;
+     0, 0, 1, 0, 0, 0, 1, 1, 1, 1, 0, 1]
+
+/-- Certificate matrix S (fake coefficients). -/
+def c13S : Matrix (Fin 3) (Fin 12) (ZMod 2) :=
+  !![0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0;
+     0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1;
+     0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0]
+
+/-- Certificate matrix T (test-pairing correction). -/
+def c13T : Matrix (Fin 12) (Fin 12) (ZMod 2) :=
+  !![0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 1, 0;
+     0, 0, 0, 0, 1, 1, 0, 0, 0, 1, 0, 0;
+     0, 1, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0;
+     0, 0, 0, 1, 1, 0, 1, 1, 0, 1, 1, 0;
+     0, 1, 0, 1, 0, 1, 0, 1, 1, 1, 0, 0;
+     0, 0, 0, 0, 0, 1, 1, 1, 0, 1, 1, 0;
+     0, 1, 0, 1, 1, 1, 1, 1, 0, 1, 0, 0;
+     0, 1, 0, 1, 1, 1, 0, 0, 1, 0, 1, 0;
+     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
+     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
+     0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0;
+     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+/-- Coleman Phi matrix, columns `Phi(L2_j)`. -/
+def c13PhiMat : Matrix (Fin 12) (Fin 12) (ZMod 2) :=
+  !![1, 0, 0, 0, 0, 1, 0, 0, 1, 1, 0, 1;
+     0, 0, 0, 0, 1, 0, 1, 1, 0, 0, 1, 1;
+     0, 0, 0, 1, 0, 1, 1, 1, 0, 1, 0, 0;
+     1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0;
+     1, 0, 0, 0, 1, 1, 1, 0, 1, 0, 1, 0;
+     0, 0, 0, 1, 0, 1, 1, 1, 1, 0, 1, 1;
+     1, 0, 1, 1, 1, 1, 0, 0, 0, 1, 1, 0;
+     0, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 0;
+     1, 0, 0, 0, 1, 1, 1, 0, 1, 1, 0, 1;
+     0, 1, 0, 0, 1, 0, 0, 0, 1, 1, 1, 0;
+     0, 0, 0, 0, 1, 0, 0, 1, 1, 1, 1, 1;
+     1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 0, 1]
+
+/-- Inverse of `c13PhiMat`. -/
+def c13PhiInv : Matrix (Fin 12) (Fin 12) (ZMod 2) :=
+  !![0, 1, 1, 1, 0, 1, 0, 1, 1, 1, 0, 1;
+     0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 1;
+     0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 1;
+     0, 1, 1, 0, 0, 0, 1, 1, 0, 0, 0, 1;
+     0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 1;
+     0, 0, 1, 1, 0, 1, 0, 1, 1, 0, 0, 0;
+     1, 0, 1, 1, 1, 1, 1, 0, 1, 0, 0, 1;
+     0, 0, 0, 1, 1, 0, 1, 0, 0, 0, 1, 1;
+     0, 0, 1, 0, 1, 1, 0, 0, 1, 0, 0, 0;
+     1, 1, 0, 1, 0, 0, 1, 0, 0, 0, 1, 1;
+     1, 1, 1, 0, 0, 1, 0, 0, 0, 1, 0, 1;
+     0, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0]
+
+/-- `lambda0 = Phi^{-1}(e0) = L2[6] + L2[9] + L2[10]`. -/
+def c13Lambda : Fin 12 → ZMod 2 := ![0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 1, 0]
+
+def c13E0 : Fin 12 → ZMod 2 := ![1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+def c13TestNames : List String :=
+  ["-1", "fu1", "fu2", "fu3", "fu7", "fu8", "fu9", "fu10",
+   "fu12", "fu4*fu5", "fu4*fu6", "fu4*fu11"]
+
+/-- vec2 of the test classes, same order (products are
+xors of the factor rows). -/
+def c13TestVec2 : List String := ["000000000000011110000000000",
+   "010000000000001010001000100",
+   "000000000000010110011101110",
+   "011001100010010111000011000",
+   "011110000000001010001000100",
+   "010110010111000101000010010",
+   "010001110000011000100110000",
+   "010110110101000110110100100",
+   "000110111111111101111100100",
+   "001000101101101101101000110",
+   "000111000100011010111101010",
+   "010001110001011110010100100"]
+
+/-- `b_269` of each test class: all zero, as admissibility
+requires. -/
+def c13TestB269 : List (ZMod 2) := [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+/-- Distinguished detector `beta = fu7`, norm 1,
+`coords269 = [0,0,0,0]`, in
+`K = Q[z]/(z^25 + 4(z^24 + ... + 1))`. -/
+def c13Beta : BetaData where
+  name := "fu7"
+  coeffs := [-4693/269, -2338/269, -1379/269, -4631/269, 144/269,
+    -4022/269, -2628/269, -1942/269, -4443/269, -183/269, -3758/269,
+    -2429/269, -1846/269, -9157/538, -1739/538, -3954/269, -2214/269,
+    -1257/269, -8805/538, -1230/269, -3890/269, -2394/269, -1087/269,
+    -4040/269, -1266/269]
+  vec2 := "011110000000001010001000100"
+  norm := 1
+  coords269 := [0, 0, 0, 0]
+  lambdaCombo := [6, 9, 10]
+  directCert := [(23, 1, 1), (23, 1, 1), (379, 1, 0), (1873, 1, 0),
+    (55061, 1, 0), (8912269, 1, 0), (31702193, 1, 1),
+    (83493663553, 1, 1), (506705549593, 1, 0), (31400387104297, 1, 0),
+    (34192831326419, 1, 1)]
+
+set_option maxRecDepth 10000 in
+theorem c13_cert_id :
+    (1 : Matrix (Fin 12) (Fin 12) (ZMod 2)) =
+      c13Fᵀ * c13S + c13T * c13A := by decide
+
+set_option maxRecDepth 10000 in
+theorem c13_phi_inv_id : c13PhiInv * c13PhiMat = 1 := by decide
+
+set_option maxRecDepth 10000 in
+/-- Consistency: fake classes pair trivially with all tests
+(reciprocity against F), i.e. `A * F^T = 0`. -/
+theorem c13_A_fake_zero : c13A * c13Fᵀ = 0 := by decide
+
+set_option maxRecDepth 10000 in
+/-- `Phi(F)` explicitly (columns are the Phi-images of the
+three fake generators); rank 3, `e0` not in the span. -/
+theorem c13_phi_fake :
+    c13PhiMat * c13Fᵀ = !![1, 0, 1;
+     1, 0, 1;
+     1, 1, 1;
+     0, 0, 0;
+     0, 0, 0;
+     0, 0, 0;
+     0, 0, 0;
+     1, 1, 1;
+     1, 1, 0;
+     1, 1, 0;
+     1, 0, 0;
+     0, 0, 1] := by decide
+
+set_option maxRecDepth 10000 in
+theorem c13_phi_lambda : c13PhiMat *ᵥ c13Lambda = c13E0 := by decide
+
+set_option maxRecDepth 10000 in
+/-- Beta detection: `(lambda0, fu7)_2 = -1` (fu7 is test
+index 4). -/
+theorem c13_beta_detects : (c13A *ᵥ c13Lambda) 4 = 1 := by decide
+
+theorem c13_beta_coeffs_length : c13Beta.coeffs.length = 25 := by decide
+
+/-- Direct tame certificate: odd exponent sum is 1. -/
+theorem c13_beta_direct_cert :
+    (c13Beta.directCert.map fun t => t.2.1 * t.2.2).sum % 2 = 1 := by
+  decide
+
+theorem c13_test_data_lengths :
+    c13TestNames.length = 12 ∧ c13TestVec2.length = 12 ∧
+      c13TestB269.length = 12 := by decide
+
+/-- C13 interface instantiation shape. Supplier fills the
+fields; `cert_id`/`phi_inv_id` are `c13_cert_id` /
+`c13_phi_inv_id` above. -/
+abbrev C13Inputs (Sel Test : Type) :=
+  PTDetectorInputs Sel Test c13A c13F c13S c13T c13PhiMat c13PhiInv
+
+theorem c13_phiSel_eq_phiFake {Sel Test : Type}
+    (I : C13Inputs Sel Test) :
+    {y | ∃ α : Sel, I.phiSel α = y} =
+      {y | ∃ c : Fin 3 → ZMod 2, c13PhiMat *ᵥ (c13Fᵀ *ᵥ c) = y} :=
+  PTDetectorInputs.phi_image_eq_fake_image I
+
+theorem c13_e0_not_mem {Sel Test : Type} (I : C13Inputs Sel Test) :
+    c13E0 ∉ {y | ∃ α : Sel, I.phiSel α = y} :=
+  PTDetectorInputs.not_mem_phi_image I c13_beta_detects c13_phi_lambda
+
+/-! ## C19: g = 18, m = 19 tests, r = 6 fake generators -/
+
+/-- Pairing matrix `A j i = (L2_i, test_j)_2`, test order
+`-1, fu1, ..., fu18` (transpose of the printed
+pair(L2, units) matrix). -/
+def c19A : Matrix (Fin 19) (Fin 18) (ZMod 2) :=
+  !![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
+     1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0;
+     0, 0, 1, 1, 1, 0, 1, 0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0;
+     0, 1, 0, 1, 0, 1, 0, 0, 1, 1, 1, 0, 0, 1, 0, 0, 0, 0;
+     0, 0, 0, 1, 1, 1, 1, 1, 0, 1, 1, 0, 0, 1, 1, 1, 1, 1;
+     0, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 1, 0, 0, 1, 0, 0;
+     0, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 0, 1, 0, 1, 0, 1, 0;
+     1, 0, 1, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 1, 1, 0;
+     0, 1, 0, 0, 1, 1, 1, 1, 0, 1, 0, 0, 1, 1, 0, 1, 1, 0;
+     0, 0, 0, 1, 1, 1, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1, 1, 1;
+     0, 0, 1, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 0, 0;
+     0, 1, 1, 1, 0, 1, 0, 0, 0, 1, 0, 1, 1, 1, 1, 1, 0, 1;
+     0, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 1, 1, 0;
+     1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 0, 1, 0;
+     0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 1, 1, 0, 1, 0, 1, 1, 1;
+     1, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0;
+     0, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 0, 1, 1, 0, 1, 1, 1;
+     0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 1, 0, 1, 0, 0, 1, 1, 1;
+     0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 1, 1, 1, 0]
+
+/-- Fake Selmer F as L2 combos (rows). -/
+def c19F : Matrix (Fin 6) (Fin 18) (ZMod 2) :=
+  !![1, 1, 0, 0, 0, 1, 0, 1, 1, 0, 1, 1, 1, 0, 0, 1, 1, 1;
+     0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0;
+     1, 0, 0, 0, 1, 1, 1, 0, 1, 1, 0, 0, 0, 1, 1, 1, 0, 1;
+     1, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 1, 1, 1, 0, 1;
+     1, 0, 1, 1, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 1, 1, 1;
+     0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1, 0, 1, 1, 0, 0]
+
+/-- Certificate matrix S (fake coefficients). -/
+def c19S : Matrix (Fin 6) (Fin 18) (ZMod 2) :=
+  !![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 0;
+     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0;
+     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0;
+     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 1, 1;
+     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0;
+     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1]
+
+/-- Certificate matrix T (test-pairing correction). -/
+def c19T : Matrix (Fin 18) (Fin 19) (ZMod 2) :=
+  !![0, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0;
+     0, 0, 0, 1, 1, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0;
+     0, 0, 1, 1, 1, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
+     0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0;
+     0, 0, 1, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0;
+     0, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0;
+     0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0;
+     0, 0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0;
+     0, 0, 1, 0, 0, 1, 1, 1, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0;
+     0, 0, 0, 1, 0, 1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0;
+     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
+     0, 1, 1, 1, 1, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0;
+     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
+     0, 1, 0, 1, 1, 0, 1, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0;
+     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
+     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
+     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
+     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+/-- Coleman Phi matrix, columns `Phi(L2_j)`. -/
+def c19PhiMat : Matrix (Fin 18) (Fin 18) (ZMod 2) :=
+  !![0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 1, 1, 0, 1, 1, 0, 1, 1;
+     0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 0, 1, 1, 1, 0, 1;
+     0, 0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 0, 0, 0;
+     0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 1;
+     1, 0, 1, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1;
+     1, 1, 0, 1, 0, 1, 0, 1, 1, 0, 0, 0, 0, 1, 0, 1, 1, 1;
+     0, 0, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 1, 0, 1, 0, 1;
+     0, 0, 1, 1, 0, 1, 1, 1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0;
+     0, 0, 0, 1, 0, 1, 0, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 0;
+     0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 0, 1, 0, 1;
+     0, 1, 1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1, 0, 1, 1, 1;
+     1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 1, 1, 1;
+     0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1;
+     0, 1, 1, 0, 0, 0, 0, 1, 1, 1, 0, 1, 0, 0, 1, 0, 0, 1;
+     0, 1, 0, 1, 1, 0, 1, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0;
+     0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0;
+     0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1;
+     0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 1, 1, 0, 1, 1, 0]
+
+/-- Inverse of `c19PhiMat`. -/
+def c19PhiInv : Matrix (Fin 18) (Fin 18) (ZMod 2) :=
+  !![1, 0, 1, 0, 0, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1;
+     0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 1, 0, 1;
+     0, 1, 0, 1, 1, 0, 1, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0;
+     1, 1, 1, 1, 0, 1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 0, 0, 1;
+     1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0, 1, 1, 1, 1, 0;
+     0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 0, 1, 1, 0, 1, 1, 1;
+     0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0, 1, 1, 0, 0, 0, 1, 1;
+     0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0;
+     1, 1, 0, 1, 1, 0, 1, 0, 1, 1, 1, 1, 1, 0, 1, 0, 1, 1;
+     0, 1, 1, 1, 0, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0;
+     0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 1, 1, 0, 1, 1, 0, 1, 1;
+     1, 1, 1, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 1, 0, 0;
+     0, 0, 1, 0, 0, 1, 0, 0, 1, 1, 0, 1, 0, 1, 0, 0, 0, 0;
+     0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 1, 1;
+     1, 1, 0, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1;
+     1, 1, 1, 0, 1, 0, 0, 1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1;
+     1, 1, 1, 1, 0, 0, 1, 0, 0, 1, 1, 0, 1, 0, 1, 0, 1, 0;
+     1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 0, 0, 0, 1, 1, 1]
+
+/-- `lambda0 = Phi^{-1}(e0)`, L2 combo
+`[0,3,4,8,11,14,15,16,17]`. -/
+def c19Lambda : Fin 18 → ZMod 2 :=
+  ![1, 0, 0, 1, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 1, 1, 1]
+
+def c19E0 : Fin 18 → ZMod 2 :=
+  ![1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+/-- Bad reps and their lambda preimages (fu1 detects all
+four; see `c19_beta_detects_bad`). -/
+def c19LambdaE0E1 : Fin 18 → ZMod 2 :=
+  ![1, 1, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1]
+
+def c19E0E1 : Fin 18 → ZMod 2 :=
+  ![1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+def c19LambdaE17 : Fin 18 → ZMod 2 :=
+  ![1, 1, 0, 1, 0, 1, 1, 0, 1, 0, 1, 0, 0, 1, 1, 1, 0, 1]
+
+def c19E17 : Fin 18 → ZMod 2 :=
+  ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1]
+
+def c19LambdaE1E17 : Fin 18 → ZMod 2 :=
+  ![1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 1, 1, 0, 0, 0, 0, 1, 1]
+
+def c19E1E17 : Fin 18 → ZMod 2 :=
+  ![0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1]
+
+def c19TestNames : List String :=
+  ["-1", "fu1", "fu2", "fu3", "fu4", "fu5", "fu6", "fu7", "fu8",
+   "fu9", "fu10", "fu11", "fu12", "fu13", "fu14", "fu15", "fu16",
+   "fu17", "fu18"]
+
+/-- vec2 of the test units, same order. -/
+def c19TestVec2 : List String := ["000000000000000000011001100110011000000",
+   "010000000000000000010001000101101000000",
+   "011011100010110111110000001011111011110",
+   "000011110010000100010000100101110011100",
+   "000110111101100010100110100111110010110",
+   "011111111000010011001011000001001000000",
+   "000001010001011000100010101111000000000",
+   "001010010000010111000000111110111000100",
+   "010111101110100010001001010000010101010",
+   "011000000010100100001110001000011100110",
+   "001101101111001001011101110011011011110",
+   "010110111100010001000100011010011001100",
+   "011101101110111010100101110111001000100",
+   "011110111111101101011010111101110000000",
+   "010111101101001001101110010111010100100",
+   "000101101110011100010111010011100110110",
+   "000101011110011010110101111000000110000",
+   "001101101101100000001010011101010111110",
+   "000010100101101111000011000111010111100"]
+
+/-- Distinguished detector `beta = fu1 =
+-(1/2)z^20 - (3/2)z^19 - z - 1`, norm 1, in
+`K = Q[z]/(z^37 + 4(z^36 + ... + 1))`. No 269-type prime,
+so `coords269 = []`. -/
+def c19Beta : BetaData where
+  name := "fu1"
+  coeffs := [-1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, -3/2, -1/2]
+  vec2 := "010000000000000000010001000101101000000"
+  norm := 1
+  coords269 := []
+  lambdaCombo := [0, 3, 4, 8, 11, 14, 15, 16, 17]
+  directCert := [(3, 3, 0), (7, 1, 0), (19, 1, 0), (37, 1, 0),
+    (73, 1, 0), (109, 1, 0), (113, 1, 1), (241, 1, 0), (401, 1, 1),
+    (74209, 1, 1)]
+
+set_option maxRecDepth 10000 in
+theorem c19_cert_id :
+    (1 : Matrix (Fin 18) (Fin 18) (ZMod 2)) =
+      c19Fᵀ * c19S + c19T * c19A := by decide
+
+set_option maxRecDepth 10000 in
+theorem c19_phi_inv_id : c19PhiInv * c19PhiMat = 1 := by decide
+
+set_option maxRecDepth 10000 in
+theorem c19_A_fake_zero : c19A * c19Fᵀ = 0 := by decide
+
+set_option maxRecDepth 10000 in
+/-- `Phi(F)` explicitly (columns are the Phi-images of the
+six fake generators); rank 6. -/
+theorem c19_phi_fake :
+    c19PhiMat * c19Fᵀ = !![0, 0, 1, 0, 0, 1;
+     1, 1, 0, 1, 1, 0;
+     1, 0, 1, 0, 0, 0;
+     0, 1, 0, 0, 1, 0;
+     1, 1, 1, 1, 0, 0;
+     0, 0, 0, 0, 1, 1;
+     0, 0, 0, 0, 1, 1;
+     0, 1, 0, 1, 1, 1;
+     1, 1, 1, 1, 0, 0;
+     0, 0, 0, 0, 0, 0;
+     0, 1, 0, 0, 1, 1;
+     0, 1, 0, 0, 1, 0;
+     1, 1, 1, 0, 0, 1;
+     1, 1, 0, 0, 0, 0;
+     0, 0, 1, 0, 0, 1;
+     0, 0, 0, 1, 0, 1;
+     0, 0, 0, 1, 1, 1;
+     1, 1, 0, 0, 0, 0] := by decide
+
+set_option maxRecDepth 10000 in
+theorem c19_phi_lambda : c19PhiMat *ᵥ c19Lambda = c19E0 := by decide
+
+set_option maxRecDepth 10000 in
+theorem c19_phi_lambda_bad :
+    c19PhiMat *ᵥ c19LambdaE0E1 = c19E0E1 ∧
+      c19PhiMat *ᵥ c19LambdaE17 = c19E17 ∧
+      c19PhiMat *ᵥ c19LambdaE1E17 = c19E1E17 := by decide
+
+set_option maxRecDepth 10000 in
+/-- Beta detection: `(lambda0, fu1)_2 = -1` (fu1 is test
+index 1). -/
+theorem c19_beta_detects : (c19A *ᵥ c19Lambda) 1 = 1 := by decide
+
+set_option maxRecDepth 10000 in
+/-- fu1 detects all four bad reps simultaneously. -/
+theorem c19_beta_detects_bad :
+    (c19A *ᵥ c19LambdaE0E1) 1 = 1 ∧ (c19A *ᵥ c19LambdaE17) 1 = 1 ∧
+      (c19A *ᵥ c19LambdaE1E17) 1 = 1 := by decide
+
+theorem c19_beta_coeffs_length : c19Beta.coeffs.length = 21 := by decide
+
+/-- Direct tame certificate: odd exponent sum is 1
+(legendre 1 exactly above 113, 401, 74209). -/
+theorem c19_beta_direct_cert :
+    (c19Beta.directCert.map fun t => t.2.1 * t.2.2).sum % 2 = 1 := by
+  decide
+
+theorem c19_test_data_lengths :
+    c19TestNames.length = 19 ∧ c19TestVec2.length = 19 := by decide
+
+/-- C19 interface instantiation shape. Supplier fills the
+fields; `cert_id`/`phi_inv_id` are `c19_cert_id` /
+`c19_phi_inv_id` above. -/
+abbrev C19Inputs (Sel Test : Type) :=
+  PTDetectorInputs Sel Test c19A c19F c19S c19T c19PhiMat c19PhiInv
+
+theorem c19_phiSel_eq_phiFake {Sel Test : Type}
+    (I : C19Inputs Sel Test) :
+    {y | ∃ α : Sel, I.phiSel α = y} =
+      {y | ∃ c : Fin 6 → ZMod 2, c19PhiMat *ᵥ (c19Fᵀ *ᵥ c) = y} :=
+  PTDetectorInputs.phi_image_eq_fake_image I
+
+theorem c19_e0_not_mem {Sel Test : Type} (I : C19Inputs Sel Test) :
+    c19E0 ∉ {y | ∃ α : Sel, I.phiSel α = y} :=
+  PTDetectorInputs.not_mem_phi_image I c19_beta_detects c19_phi_lambda
+
+theorem c19_bad_not_mem {Sel Test : Type} (I : C19Inputs Sel Test) :
+    c19E0E1 ∉ {y | ∃ α : Sel, I.phiSel α = y} ∧
+      c19E17 ∉ {y | ∃ α : Sel, I.phiSel α = y} ∧
+      c19E1E17 ∉ {y | ∃ α : Sel, I.phiSel α = y} :=
+  ⟨PTDetectorInputs.not_mem_phi_image I
+      c19_beta_detects_bad.1 c19_phi_lambda_bad.1,
+    PTDetectorInputs.not_mem_phi_image I
+      c19_beta_detects_bad.2.1 c19_phi_lambda_bad.2.1,
+    PTDetectorInputs.not_mem_phi_image I
+      c19_beta_detects_bad.2.2 c19_phi_lambda_bad.2.2⟩
+
+end GoormaghtighH2PTDetectorCert
+
+/-!
+## Supplier checklist (what remains labelled, per curve)
+
+To instantiate `C13Inputs` / `C19Inputs` a supplier must
+provide, with `Sel` the 2-Selmer classes and `Test` global
+test classes in `K*/K*^2`:
+(1) `loc`, `phiSel`, `phiSel_eq`: L2 coordinates of
+    `alpha_2` and the Coleman identification
+    `Phi(alpha) = phiMat *v loc alpha` (phiMat columns are
+    the transcript `Phi(L2_j)` rows transposed).
+(2) `test`, `admissible`, `test_admissible`: the named
+    test classes above are units (C13: and `b_269 = 0`;
+    products `fu4*fu5` etc. included), with the vec2 rows
+    in `c13TestVec2` / `c19TestVec2`. No unit-group or
+    class-group completeness is needed.
+(3) `expTwo/expOdd/expInf`, `product_formula`: Hilbert
+    reciprocity in K, exponents summed over odd places.
+(4) `odd_vanishes`: tame symbol + Selmer local conditions
+    (`L_p = U_p` at odd bad p; C13 `L_269 = span[1,0,0,0]`
+    plus `b_269(beta) = 0`; good odd p unit classes).
+(5) `inf_vanishes`: `N alpha` a square + odd degree.
+(6) `pairing_eq`: the H-matrix pairing computation
+    identifying `(alpha_2, test_j)_2` with row `j` of `A`
+    applied to `loc alpha` (linearity in the first
+    argument plus the printed pair(L2, test) values).
+(7) `fake_subset`: `F subset Sel` with the stated combos.
+`cert_id` and `phi_inv_id` are supplied by the `decide`
+theorems in this file. Nothing in (1)-(7) is discharged
+here, and mode B / GRH-ker-psi labels are untouched (see
+header).
+
+## Check command needed (coordinator, serialized, one Lean)
+
+  cd ~/workspace/branch-work/R1_H2_R1_H2
+  mkdir -p /tmp/r1h2_ptcert
+  cp drafts/h2_pt_detector_cert.lean.txt \
+     /tmp/r1h2_ptcert/h2_pt_detector_cert.lean
+  export PATH="$HOME/.elan/bin:$PATH"
+  LEAN_PATH="/tmp/r1h2_ptcert:$PWD/.check-oleans:$PWD"
+  LEAN_PATH="$LEAN_PATH:$HOME/workspace/oai-lean/.lake/build/lib/lean"
+  LEAN_PATH="$LEAN_PATH:$HOME/workspace/mathlib4/.lake/build/lib/lean"
+  for d in $HOME/workspace/mathlib4/.lake/packages/*/.lake/build/lib/lean
+  do LEAN_PATH="$LEAN_PATH:$d"; done
+  export LEAN_PATH
+  lean -j1 -s65536 -DautoImplicit=false \
+    -R /tmp/r1h2_ptcert \
+    -o /tmp/r1h2_ptcert/h2_pt_detector_cert.olean \
+    /tmp/r1h2_ptcert/h2_pt_detector_cert.lean
+
+Expected: exit 0; `#print axioms` standard-3 (or fewer) for
+`c13_phiSel_eq_phiFake`, `c13_e0_not_mem`,
+`c19_phiSel_eq_phiFake`, `c19_e0_not_mem`, `c19_bad_not_mem`
+and the finite `decide` theorems. Risks: (i) kernel
+`decide` cost / recursion on the 18x18 and 19x18 matrix
+identities (`maxRecDepth 10000` set; if `decide` still
+stalls, split `cert_id` row-wise or reflect through Nat
+bitmasks as in h2_c7_selmer_cert); (ii) `Matrix.one_mulVec`
+/ `Matrix.mulVec_mulVec` / `Matrix.add_mulVec` names and
+the `*v` scoped notation under `open Matrix` (checked
+against Mathlib Data/Matrix/Mul.lean signatures, not
+compiled); (iii) decidable equality on `Fin n -> ZMod 2`
+and matrices via `Fintype.decidablePiFintype`
+(Mathlib.Data.Fintype.Defs imported for it); (iv) `!![...]`
+row separators and `![...]` vector literals at lengths
+12/18/19; (v) rational literals in `BetaData.coeffs`
+(`List ℚ`, division of OfNat literals).
+-/

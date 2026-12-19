@@ -1,0 +1,8 @@
+/tmp/r1h2_c7int/h2_c7_disk_coeffs.lean:150:2: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+'GoormaghtighH2C7DiskCoeffs.sPowCoeff_eq_zero_of_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7DiskCoeffs.hCoeff_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7DiskCoeffs.c7DiskCoeffs_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7DiskCoeffs.c7DiskCoeffs_annA4_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7DiskCoeffs.c7_disk_coeffs_exists' depends on axioms: [propext, Classical.choice, Quot.sound]

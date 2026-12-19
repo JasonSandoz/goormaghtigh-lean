@@ -1,0 +1,142 @@
+bound y<1.4e+17; candidates in class y%36=20: N=3.88889e+15 =2^51.79; bits to kill to expect <1 survivor: 51.79
+
+================ t=19 (deg f=37, genus 18) ================
+rho_p, p<=53: 5:3/5=0.600 7:5/7=0.714 11:7/11=0.636 13:7/13=0.538 17:10/17=0.588 19:10/19=0.526 23:12/23=0.522 29:22/29=0.759 31:18/31=0.581 37:20/37=0.541 41:22/41=0.537 43:27/43=0.628 47:22/47=0.468 53:33/53=0.623
+p<=5000 (667 primes): mean rho=0.5038 sd=0.0263 min=0.3933 at p=89 max=0.7586 at p=29
+  5<=p<100: mean rho=0.5646 min=0.3933
+  100<=p<1000: mean rho=0.5039 min=0.3979
+  1000<=p<5000: mean rho=0.5010 min=0.4551
+
+[A] primes in order: cumulative bits=-log2 prod rho, expected survivors N*prod rho (heuristic independence)
+  p<=  13 (  4 primes) bits=  2.77 E[surv]=5.711e+14
+  p<=  29 (  8 primes) bits=  5.80 E[surv]=6.998e+13
+  p<=  47 ( 13 primes) bits= 10.13 E[surv]=3.464e+12
+  p<=  71 ( 18 primes) bits= 14.03 E[surv]=2.327e+11
+  p<= 113 ( 28 primes) bits= 23.85 E[surv]=2.576e+08
+  p<= 167 ( 37 primes) bits= 32.88 E[surv]=4.912e+05
+  p<= 239 ( 50 primes) bits= 45.83 E[surv]=62.14
+  p<= 337 ( 66 primes) bits= 62.16 E[surv]=0.0007525
+
+[B] smallest-rho primes p<=5000 (best bits per sieve pass):
+  89:0.393 191:0.398 173:0.428 233:0.442 137:0.445 193:0.446 313:0.454 643:0.454 1213:0.455 257:0.455 283:0.459 317:0.461 577:0.461 73:0.466 47:0.468 863:0.469 487:0.470 991:0.470 857:0.470 1103:0.471
+  best 10 primes (max p=1213) bits=11.96 E[surv]=9.744e+11
+  best 20 primes (max p=1213) bits=22.96 E[surv]=4.757e+08
+  best 30 primes (max p=1667) bits=33.76 E[surv]=2.682e+05
+  best 40 primes (max p=2089) bits=44.42 E[surv]=165
+  best 50 primes (max p=3539) bits=54.98 E[surv]=0.1098
+  best 55 primes (max p=3539) bits=60.22 E[surv]=0.002893
+  best 60 primes (max p=3539) bits=65.45 E[surv]=7.699e-05
+
+[C] best efficiency bits/log2(p) (for CRT/covering certificates):
+  9:rho=0.444,eff=0.369 5:rho=0.600,eff=0.317 13:rho=0.538,eff=0.241 19:rho=0.526,eff=0.218 89:rho=0.393,eff=0.208 23:rho=0.522,eff=0.207 47:rho=0.468,eff=0.197 11:rho=0.636,eff=0.188 17:rho=0.588,eff=0.187 73:rho=0.466,eff=0.178 191:rho=0.398,eff=0.175 7:rho=0.714,eff=0.173 37:rho=0.541,eff=0.170 41:rho=0.537,eff=0.168 59:rho=0.508,eff=0.166
+  max eff (period<=5000, incl 3-adic period 9): 0.369 (period=9); Weil cap p>5000: rho>=1/2-18/sqrt(p) (S=sum chi(f), |S|<=36sqrt(p)), eff cap there 0.165 and falling
+  => any CRT/covering cert balanced at M~N has >= N^(1-0.369) = 6.86e+09 classes (even if every component matched the best efficiency)
+  greedy-by-efficiency prefixes (M=prod p, S=prod rho*p classes, L=N*prod rho):
+    k=  5 last p=   89 log2M= 19.92 bits=  5.07 S=2.94e+04 L=1.156e+14
+    k= 10 last p=   73 log2M= 43.73 bits=  9.63 S=1.847e+10 L=4.921e+12
+    k= 11 last p=  191 log2M= 51.31 bits= 10.96 S=1.404e+12 L=1.958e+12
+    k= 12 last p=    7 log2M= 54.12 bits= 11.44 S=7.02e+12 L=1.399e+12
+  balance point M~N: log2M=51.31 bits=10.96 => surviving classes S~L~1.958e+12 (avg eff=0.214)
+  cert size 1e+06 classes => max class count ~4.26e+07 => y-bound ~1.53e+09 (at avg eff 0.214)
+  cert size 1e+08 classes => max class count ~1.49e+10 => y-bound ~5.35e+11 (at avg eff 0.214)
+  cert size 1e+10 classes => max class count ~5.19e+12 => y-bound ~1.87e+14 (at avg eff 0.214)
+
+  factor primes p=1 mod 19, p=2 mod 3 (Phi roots killed, already inside rho_p): 191:rho=0.398 419:rho=0.473 647:rho=0.476 761:rho=0.489 1103:rho=0.471 1217:rho=0.477 1559:rho=0.491 1787:rho=0.491
+
+================ t=13 (deg f=25, genus 12) ================
+rho_p, p<=53: 5:3/5=0.600 7:4/7=0.571 11:6/11=0.545 13:8/13=0.615 17:8/17=0.471 19:11/19=0.579 23:13/23=0.565 29:15/29=0.517 31:20/31=0.645 37:18/37=0.486 41:22/41=0.537 43:22/43=0.512 47:36/47=0.766 53:17/53=0.321
+p<=5000 (667 primes): mean rho=0.5033 sd=0.0229 min=0.3208 at p=53 max=0.7660 at p=47
+  5<=p<100: mean rho=0.5466 min=0.3208
+  100<=p<1000: mean rho=0.5021 min=0.3893
+  1000<=p<5000: mean rho=0.5016 min=0.4638
+
+[A] primes in order: cumulative bits=-log2 prod rho, expected survivors N*prod rho (heuristic independence)
+  p<=  13 (  4 primes) bits=  3.12 E[surv]=4.476e+14
+  p<=  29 (  8 primes) bits=  6.77 E[surv]=3.565e+13
+  p<=  47 ( 13 primes) bits= 10.69 E[surv]=2.353e+12
+  p<=  71 ( 18 primes) bits= 15.75 E[surv]=7.066e+10
+  p<= 113 ( 28 primes) bits= 25.09 E[surv]=1.088e+08
+  p<= 167 ( 37 primes) bits= 33.82 E[surv]=2.56e+05
+  p<= 239 ( 50 primes) bits= 47.12 E[surv]=25.38
+  p<= 337 ( 66 primes) bits= 62.95 E[surv]=0.0004371
+
+[B] smallest-rho primes p<=5000 (best bits per sieve pass):
+  53:0.321 131:0.389 223:0.439 199:0.447 911:0.448 523:0.459 167:0.461 1091:0.464 269:0.465 389:0.465 509:0.468 241:0.469 677:0.470 17:0.471 89:0.472 421:0.473 1753:0.473 757:0.474 3307:0.475 2843:0.475
+  best 10 primes (max p=1091) bits=12.07 E[surv]=9.07e+11
+  best 20 primes (max p=3307) bits=22.90 E[surv]=4.961e+08
+  best 30 primes (max p=3307) bits=33.57 E[surv]=3.043e+05
+  best 40 primes (max p=3529) bits=44.18 E[surv]=195.8
+  best 50 primes (max p=4597) bits=54.72 E[surv]=0.1313
+  best 55 primes (max p=4597) bits=59.95 E[surv]=0.00348
+  best 60 primes (max p=4597) bits=65.18 E[surv]=9.308e-05
+
+[C] best efficiency bits/log2(p) (for CRT/covering certificates):
+  9:rho=0.444,eff=0.369 5:rho=0.600,eff=0.317 7:rho=0.571,eff=0.288 53:rho=0.321,eff=0.286 17:rho=0.471,eff=0.266 11:rho=0.545,eff=0.253 37:rho=0.486,eff=0.200 29:rho=0.517,eff=0.196 131:rho=0.389,eff=0.194 13:rho=0.615,eff=0.189 19:rho=0.579,eff=0.186 23:rho=0.565,eff=0.182 43:rho=0.512,eff=0.178 41:rho=0.537,eff=0.168 89:rho=0.472,eff=0.167
+  max eff (period<=5000, incl 3-adic period 9): 0.369 (period=9); Weil cap p>5000: rho>=1/2-12/sqrt(p) (S=sum chi(f), |S|<=24sqrt(p)), eff cap there 0.130 and falling
+  => any CRT/covering cert balanced at M~N has >= N^(1-0.369) = 6.86e+09 classes (even if every component matched the best efficiency)
+  greedy-by-efficiency prefixes (M=prod p, S=prod rho*p classes, L=N*prod rho):
+    k=  5 last p=   17 log2M= 18.11 bits=  5.44 S=6528 L=8.945e+13
+    k= 10 last p=   13 log2M= 42.38 bits= 10.37 S=4.315e+09 L=2.941e+12
+    k= 12 last p=   23 log2M= 51.15 bits= 11.98 S=6.17e+11 L=9.625e+11
+    k= 15 last p=   89 log2M= 68.41 bits= 14.93 S=1.254e+16 L=1.247e+11
+  balance point M~N: log2M=51.15 bits=11.98 => surviving classes S~L~9.625e+11 (avg eff=0.234)
+  cert size 1e+06 classes => max class count ~6.84e+07 => y-bound ~2.46e+09 (at avg eff 0.234)
+  cert size 1e+08 classes => max class count ~2.8e+10 => y-bound ~1.01e+12 (at avg eff 0.234)
+  cert size 1e+10 classes => max class count ~1.15e+13 => y-bound ~4.12e+14 (at avg eff 0.234)
+
+  factor primes p=1 mod 13, p=2 mod 3 (Phi roots killed, already inside rho_p): 53:rho=0.321 131:rho=0.389 443:rho=0.481 521:rho=0.480 599:rho=0.506 677:rho=0.470 911:rho=0.448 1223:rho=0.484
+
+================ prime powers (density in n) ================
+t=19 p=2: 2^1:1.0000 2^2:1.0000 2^3:1.0000 2^4:1.0000 2^5:1.0000 2^6:1.0000 2^7:1.0000 2^8:1.0000 2^9:1.0000 2^10:1.0000
+t=19 p=3: 3^1:1.0000 3^2:1.0000 3^3:0.6667 3^4:0.4444 3^5:0.4074 3^6:0.3827 3^7:0.3786
+t=19 p=5: 5^1:0.6000 5^2:0.6000 5^3:0.6000 5^4:0.6000
+t=19 p=7: 7^1:0.7143 7^2:0.5918 7^3:0.5831 7^4:0.5806
+t=19 p=11: 11^1:0.6364 11^2:0.5537 11^3:0.5500
+t=19 p=13: 13^1:0.5385 13^2:0.4675 13^3:0.4647
+t=13 p=2: 2^1:1.0000 2^2:1.0000 2^3:1.0000 2^4:1.0000 2^5:1.0000 2^6:1.0000 2^7:1.0000 2^8:1.0000 2^9:1.0000 2^10:1.0000
+t=13 p=3: 3^1:1.0000 3^2:1.0000 3^3:0.6667 3^4:0.4444 3^5:0.4074 3^6:0.3827 3^7:0.3786
+t=13 p=5: 5^1:0.6000 5^2:0.6000 5^3:0.6000 5^4:0.6000
+t=13 p=7: 7^1:0.5714 7^2:0.4490 7^3:0.4402 7^4:0.4377
+t=13 p=11: 11^1:0.5455 11^2:0.5455 11^3:0.5455
+t=13 p=13: 13^1:0.6154 13^2:0.5444 13^3:0.5416
+
+================ empirical sieve (t=19) ================
+  after  5 primes (p<=17): alive=1727694 expected=1727684.1 bits=3.53
+  after 10 primes (p<=37): alive=112930 expected=112960.8 bits=7.47
+  after 15 primes (p<=59): alive=5643 expected=5640.2 bits=11.79
+  after 20 primes (p<=79): alive=330 expected=317.5 bits=15.94
+  after 25 primes (p<=103): alive=11 expected=8.3 bits=21.20
+  after 30 primes (p<=131): alive=1 expected=0.3 bits=25.96
+  after 35 primes (p<=157): alive=0 expected=0.0 bits=30.78
+  after 40 primes (p<=181): alive=0 expected=0.0 bits=36.06
+
+================ throughput benchmark ================
+numpy bool AND: 5e+07 cand x10 passes in 0.10s => 4.79e+09 cand-passes/s/core-ish (byte per candidate)
+numpy uint64 AND: 7.81e+05 words x20 in 0.01s => 2.61e+09 word-ops/s (memory-bound, in-cache-ish)
+  full sieve 40 passes: 2.43e+15 64-bit word-ops; bitset 4.86e+14 bytes = 486 TB if unsegmented
+  full sieve 55 passes: 3.34e+15 64-bit word-ops; bitset 4.86e+14 bytes = 486 TB if unsegmented
+
+================ spectral slope vs t ================
+q=1.7: S_+(q)=0.736534 surplus over 2/3=0.069868 rad=3.5937
+   t=13: denom=-0.40213 <=0  NO bound at any y
+   t=18: denom=-0.01172 <=0  NO bound at any y
+   t=19: denom=0.06369 log y<=36.89 y<=1.06e+16
+   t=20: denom=0.13854 log y<=16.96 y<=2.33e+07
+   t=21: denom=0.21291 log y<=11.04 y<=6.22e+04
+   t=22: denom=0.28685 log y<=8.19 y<=3.61e+03
+q=1.74: S_+(q)=0.736482 surplus over 2/3=0.069816 rad=3.4392
+   t=13: denom=-0.39663 <=0  NO bound at any y
+   t=18: denom=-0.00824 <=0  NO bound at any y
+   t=19: denom=0.06688 log y<=35.14 y<=1.82e+15
+   t=20: denom=0.14146 log y<=16.61 y<=1.64e+07
+   t=21: denom=0.21558 log y<=10.90 y<=5.42e+04
+   t=22: denom=0.28930 log y<=8.12 y<=3.37e+03
+q=1.75: S_+(q)=0.736400 surplus over 2/3=0.069733 rad=3.4031
+   t=13: denom=-0.39626 <=0  NO bound at any y
+   t=18: denom=-0.00870 <=0  NO bound at any y
+   t=19: denom=0.06629 log y<=35.45 y<=2.49e+15
+   t=20: denom=0.14074 log y<=16.70 y<=1.79e+07
+   t=21: denom=0.21472 log y<=10.94 y<=5.66e+04
+   t=22: denom=0.28832 log y<=8.15 y<=3.47e+03
+
+total runtime 3.8s

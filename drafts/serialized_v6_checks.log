@@ -1,0 +1,441 @@
+=== h2_spectral_hg_v2 ===
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+'GoormaghtighH2Spectral.adapter_inputs_of_sol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2Spectral.spectral_ineq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2Spectral.t_le_22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2Spectral.t_le_21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2Spectral.t_lt_31' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2Spectral.spectral_ineq_of_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2Spectral.t_le_22_of_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2Spectral.t_le_21_of_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2Spectral.t_lt_31_of_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2Spectral.log_y_of_sol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2Spectral.log_y_of_sol_gt2000' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2Spectral.gain_finite_of_sol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2Spectral.envelope_of_sol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2Spectral.arch_of_sol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2Spectral.jexact_sigma_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2Spectral.active_y_of_sol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2Spectral.jexact_sigma_a1_b1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2Spectral.three_X_of_sol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2Spectral.other_of_sol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2Spectral.inactive_N_of_sol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2Spectral.light_D_of_sol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2Spectral.primeSum_lower_of_sol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2Spectral.adapter_inputs_of_sol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2Spectral.t_le_22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2Spectral.t_le_21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2Spectral.t_lt_31' depends on axioms: [propext, Classical.choice, Quot.sound]
+'hg_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'t_le_22_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'t_le_21_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'t_lt_31_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+h2_spectral_hg_v2 EXIT:0
+=== h2_branchB_finite ===
+h2_branchB_finite EXIT:0
+=== h2_c7_coleman_formal ===
+'GoormaghtighH2C7ColemanFormal.c7_mod2_exact_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7ColemanFormal.annA4_valuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7ColemanFormal.diskIntegral_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7ColemanFormal.integral_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7ColemanFormal.rational_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7ColemanFormal.no_repunit_fourteen_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+h2_c7_coleman_formal EXIT:0
+=== h2_c7_disk_coeffs ===
+/tmp/r1h2_asm_v6/h2_c7_disk_coeffs.lean:150:2: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+'GoormaghtighH2C7DiskCoeffs.sPowCoeff_eq_zero_of_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7DiskCoeffs.hCoeff_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7DiskCoeffs.c7DiskCoeffs_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7DiskCoeffs.c7DiskCoeffs_annA4_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7DiskCoeffs.c7_disk_coeffs_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+h2_c7_disk_coeffs EXIT:0
+=== h2_c7_integral_def ===
+'GoormaghtighH2C7IntegralDef.affine_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7IntegralDef.vanishes_of_old_fields' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7IntegralDef.toColemanInputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7IntegralDef.no_repunit_fourteen_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+h2_c7_integral_def EXIT:0
+=== h2_c7_selmer_cert ===
+'GoormaghtighH2C7SelmerCert.finite_kernel_check' does not depend on any axioms
+'GoormaghtighH2C7SelmerCert.finite_kernel' depends on axioms: [propext]
+'GoormaghtighH2C7SelmerCert.stage_norm_one_units_check' does not depend on any axioms
+'GoormaghtighH2C7SelmerCert.stage_norm_one_units' depends on axioms: [propext]
+'GoormaghtighH2C7SelmerCert.stage_l2_kernel_check' does not depend on any axioms
+'GoormaghtighH2C7SelmerCert.stage_l2_kernel' depends on axioms: [propext]
+'GoormaghtighH2C7SelmerCert.fu3_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7SelmerCert.fu4_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7SelmerCert.fu5_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7SelmerCert.fu1_mul_fu5_mul_fu6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7SelmerCert.mumford_as_and_separable' depends on axioms: [propext]
+'GoormaghtighH2C7SelmerCert.combo_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7SelmerCert.selmer_two_elements' depends on axioms: [propext]
+'GoormaghtighH2C7SelmerCert.selmer_dim_eq_one_and_rank_eq_one' depends on axioms: [propext, Quot.sound]
+h2_c7_selmer_cert EXIT:0
+=== h2_c13_coleman_formal ===
+'GoormaghtighH2C13ColemanFormal.c13_mod2_exact_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C13ColemanFormal.annC10D0_valuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C13ColemanFormal.diskIntegral_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C13ColemanFormal.ann_vanishes_D0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C13ColemanFormal.integral_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C13ColemanFormal.rational_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C13ColemanFormal.no_repunit_26_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+h2_c13_coleman_formal EXIT:0
+=== h2_c19_coleman_formal ===
+'GoormaghtighH2C19ColemanFormal.c19_mod2_exact_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C19ColemanFormal.phi_selmer_orthogonal' depends on axioms: [propext]
+'GoormaghtighH2C19ColemanFormal.annC2_valuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C19ColemanFormal.diskIntegral_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C19ColemanFormal.integral_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C19ColemanFormal.rational_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C19ColemanFormal.no_repunit_38_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+h2_c19_coleman_formal EXIT:0
+=== h2_y_mod4_eq2_kill ===
+/tmp/r1h2_asm_v6/h2_y_mod4_eq2_kill.lean:369:39: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/tmp/r1h2_asm_v6/h2_y_mod4_eq2_kill.lean:369:39: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/tmp/r1h2_asm_v6/h2_y_mod4_eq2_kill.lean:478:48: warning: Unused tactic linter: `push_cast at hnormα` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/tmp/r1h2_asm_v6/h2_y_mod4_eq2_kill.lean:513:83: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/tmp/r1h2_asm_v6/h2_y_mod4_eq2_kill.lean:513:83: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/tmp/r1h2_asm_v6/h2_y_mod4_eq2_kill.lean:618:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/r1h2_asm_v6/h2_y_mod4_eq2_kill.lean:623:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/r1h2_asm_v6/h2_y_mod4_eq2_kill.lean:627:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/r1h2_asm_v6/h2_y_mod4_eq2_kill.lean:631:18: warning: Variable name `hsol` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hsol
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/r1h2_asm_v6/h2_y_mod4_eq2_kill.lean:873:50: warning: This simp argument is unused:
+  h256z
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ZMod.natCast_mod, Nat.cast_mul, Nat.cast_add, Nat.cast_sub hsub5, Nat.cast_sub hsub1,
+    Nat.cast_sub hsub2, Nat.cast_sub hsub3, Nat.cast_sub hsub4, Nat.cast_ofNat, Nat.cast_one, h16z, h15z, hyt1sq_z]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/r1h2_asm_v6/h2_y_mod4_eq2_kill.lean:884:50: warning: This simp argument is unused:
+  h256z
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ZMod.natCast_mod, Nat.cast_mul, Nat.cast_add, Nat.cast_sub hsub6, Nat.cast_sub hsub1,
+    Nat.cast_sub hsub2, Nat.cast_sub hsub3, Nat.cast_sub hsub4, Nat.cast_ofNat, Nat.cast_one, h16z, h15z, hyt1sq_z]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/r1h2_asm_v6/h2_y_mod4_eq2_kill.lean:975:62: warning: Variable name `hx` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hx
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/r1h2_asm_v6/h2_y_mod4_eq2_kill.lean:975:75: warning: Variable name `hy` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hy
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/r1h2_asm_v6/h2_y_mod4_eq2_kill.lean:1532:25: warning: This simp argument is unused:
+  Eisen.conj_ω
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Eisen.ω, Eisen.ofInt, sq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/r1h2_asm_v6/h2_y_mod4_eq2_kill.lean:1539:25: warning: This simp argument is unused:
+  Eisen.conj_ω
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Eisen.ω, Eisen.ofInt, sq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/r1h2_asm_v6/h2_y_mod4_eq2_kill.lean:1512:41: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'GoormaghtighH2YMod4Eq2.h2_y_mod4_eq2_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+h2_y_mod4_eq2_kill EXIT:0
+=== h2_r1h2_assembly_v6 ===
+/tmp/r1h2_asm_v6/h2_r1h2_assembly_v6.lean:469:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'GoormaghtighH2C7IntegralDef.c7Integral', which is 'noncomputable'
+'GoormaghtighH2R1H2AssemblyV6.log_3641_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2R1H2AssemblyV6.heq_of_repunit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2R1H2AssemblyV6.RemainingInputs.c7_o1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2R1H2AssemblyV6.RemainingInputs.c7_coleman' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2R1H2AssemblyV6.RemainingInputs.c13_coleman' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2R1H2AssemblyV6.RemainingInputs.c19_coleman' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2R1H2AssemblyV6.h2_of_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+h2_r1h2_assembly_v6 EXIT:1
+=== h2_c7_selmer_finite_certs ===
+/tmp/r1h2_asm_v6/h2_c7_selmer_finite_certs.lean:149:48: error: No goals to be solved
+/tmp/r1h2_asm_v6/h2_c7_selmer_finite_certs.lean:154:14: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/tmp/r1h2_asm_v6/h2_c7_selmer_finite_certs.lean:154:8: error: unsolved goals
+case pos
+n : ℕ
+hn : 0 < n
+fuel : ℕ
+ih : ∀ (a e : ℕ), e < 2 ^ fuel → powMod fuel a e n = a ^ e % n
+a e : ℕ
+he : e < 2 ^ (fuel + 1)
+he0 : ¬e = 0
+hlt : e / 2 < 2 ^ fuel
+hpar : e % 2 = 0
+⊢ ((a % n % n) ^ 2 % n % n) ^ (e / 2) % n = (a % n % n * (a % n % n) % n % n) ^ (e / 2) % n
+/tmp/r1h2_asm_v6/h2_c7_selmer_finite_certs.lean:157:14: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/tmp/r1h2_asm_v6/h2_c7_selmer_finite_certs.lean:157:8: error: unsolved goals
+case neg
+n : ℕ
+hn : 0 < n
+fuel : ℕ
+ih : ∀ (a e : ℕ), e < 2 ^ fuel → powMod fuel a e n = a ^ e % n
+a e : ℕ
+he : e < 2 ^ (fuel + 1)
+he0 : ¬e = 0
+hlt : e / 2 < 2 ^ fuel
+hpar : ¬e % 2 = 0
+⊢ ((a % n % n) ^ 2 % n % n) ^ (e / 2) % n % n * (a % n % n) % n =
+    a % n % n * ((a % n % n * (a % n % n) % n % n) ^ (e / 2) % n % n) % n
+/tmp/r1h2_asm_v6/h2_c7_selmer_finite_certs.lean:162:38: warning: `if_false` has been deprecated: Use `ite_false` instead
+/tmp/r1h2_asm_v6/h2_c7_selmer_finite_certs.lean:162:48: warning: `if_true` has been deprecated: Use `ite_true` instead
+/tmp/r1h2_asm_v6/h2_c7_selmer_finite_certs.lean:163:14: error: Function expected at
+  ih ?m.330 (e / 2) hlt
+but this term has type
+  powMod fuel ?m.330 (e / 2) n = ?m.330 ^ (e / 2) % n
+
+Note: Expected a function because this term is being applied to the argument
+  hn
+/tmp/r1h2_asm_v6/h2_c7_selmer_finite_certs.lean:164:38: warning: `if_false` has been deprecated: Use `ite_false` instead
+/tmp/r1h2_asm_v6/h2_c7_selmer_finite_certs.lean:165:12: error: Function expected at
+  ih ?m.334 (e / 2) hlt
+but this term has type
+  powMod fuel ?m.334 (e / 2) n = ?m.334 ^ (e / 2) % n
+
+Note: Expected a function because this term is being applied to the argument
+  hn
+/tmp/r1h2_asm_v6/h2_c7_selmer_finite_certs.lean:159:66: warning: This simp argument is unused:
+  mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Nat.mul_mod, Nat.pow_mod]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/r1h2_asm_v6/h2_c7_selmer_finite_certs.lean:332:10: warning: Variable name `z` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _z
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/r1h2_asm_v6/h2_c7_selmer_finite_certs.lean:333:10: warning: Variable name `z` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _z
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/r1h2_asm_v6/h2_c7_selmer_finite_certs.lean:450:13: warning: Variable name `z` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _z
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/r1h2_asm_v6/h2_c7_selmer_finite_certs.lean:482:12: warning: Variable name `z` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _z
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/r1h2_asm_v6/h2_c7_selmer_finite_certs.lean:514:13: warning: Variable name `z` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _z
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/r1h2_asm_v6/h2_c7_selmer_finite_certs.lean:588:13: warning: Variable name `z` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _z
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/r1h2_asm_v6/h2_c7_selmer_finite_certs.lean:650:13: warning: Variable name `z` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _z
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/r1h2_asm_v6/h2_c7_selmer_finite_certs.lean:727:13: warning: Variable name `z` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _z
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/r1h2_asm_v6/h2_c7_selmer_finite_certs.lean:804:13: warning: Variable name `z` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _z
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/r1h2_asm_v6/h2_c7_selmer_finite_certs.lean:871:15: warning: Variable name `z` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _z
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/r1h2_asm_v6/h2_c7_selmer_finite_certs.lean:894:16: warning: Variable name `z` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _z
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/r1h2_asm_v6/h2_c7_selmer_finite_certs.lean:941:16: warning: Variable name `z` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _z
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/r1h2_asm_v6/h2_c7_selmer_finite_certs.lean:967:17: warning: Variable name `z` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _z
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/r1h2_asm_v6/h2_c7_selmer_finite_certs.lean:1031:15: warning: Variable name `z` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _z
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/r1h2_asm_v6/h2_c7_selmer_finite_certs.lean:1052:102: error: unexpected token '/--'; expected 'lemma'
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/tmp/r1h2_asm_v6/h2_c7_selmer_finite_certs.lean:1078:53: error: unsolved goals
+z : ZMod 17
+⊢ 4 + z * 4 + z ^ 2 * 4 + z ^ 3 * 4 + z ^ 4 * 4 + z ^ 5 * 4 + z ^ 6 * 4 + z ^ 7 * 4 + z ^ 8 * 4 + z ^ 9 * 4 +
+            z ^ 10 * 4 +
+          z ^ 11 * 4 +
+        z ^ 12 * 4 +
+      z ^ 13 =
+    1568 + z * 1568 + z ^ 2 * 2554 + z ^ 3 * 1449 + z ^ 4 * 1449 + z ^ 5 * 2911 + z ^ 6 * 3183 + z ^ 7 * 3489 +
+                z ^ 8 * 1466 +
+              z ^ 9 * 3812 +
+            z ^ 10 * 2282 +
+          z ^ 11 * 480 +
+        z ^ 12 * 38 +
+      z ^ 13
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/tmp/r1h2_asm_v6/h2_c7_selmer_finite_certs.lean:1089:51: error: unsolved goals
+z : ZMod P
+⊢ 4 + z * 4 + z ^ 2 * 4 + z ^ 3 * 4 + z ^ 4 * 4 + z ^ 5 * 4 + z ^ 6 * 4 + z ^ 7 * 4 + z ^ 8 * 4 + z ^ 9 * 4 +
+            z ^ 10 * 4 +
+          z ^ 11 * 4 +
+        z ^ 12 * 4 +
+      z ^ 13 =
+    375337353868557828885802680350137618689262624891060447636877105870301398560000 +
+                              z * 39108499004519339037139455878393642379249271829553707415597909804778296929360160 +
+                            z ^ 2 * 284516776208555480541641954626667275350374638590622373223978754403694610628685856 +
+                          z ^ 3 * 737469974543076286443765005691858424123487663227834696802459303562070192576335098 +
+                        z ^ 4 * 1252246875177141189399054986631401625665325601497018765784601116967010490534113138 +
+                      z ^ 5 * 1461514809537548693357244816501025322911413195442626313870187206834847134860743359 +
+                    z ^ 6 * 929860078543213757925209912754180288536763016598690967848123273563007049003305558 +
+                  z ^ 7 * 467977207862251798982082762528767913338760921214881142885986942411885185121249620 +
+                z ^ 8 * 97872072796505304515560757516977940472826492302597867900118830698163689617293852 +
+              z ^ 9 * 58004395566888208957810537494023999725962303567027942346337706941 +
+            z ^ 10 * 12784760737408124164406447982724803686505202733250 +
+          z ^ 11 * 1302814498744357046539055769741043 +
+        z ^ 12 * 60674164711316318 +
+      z ^ 13
+h2_c7_selmer_finite_certs EXIT:1
+=== h2_c7_log_vanishes ===
+/tmp/r1h2_asm_v6/h2_c7_log_vanishes.lean:377:32: error: Tactic `simp` failed with a nested error:
+maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+/tmp/r1h2_asm_v6/h2_c7_log_vanishes.lean:379:32: error: Tactic `simp` failed with a nested error:
+maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+/tmp/r1h2_asm_v6/h2_c7_log_vanishes.lean:381:32: error: Tactic `simp` failed with a nested error:
+maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+/tmp/r1h2_asm_v6/h2_c7_log_vanishes.lean:383:32: error: Tactic `simp` failed with a nested error:
+maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+/tmp/r1h2_asm_v6/h2_c7_log_vanishes.lean:389:34: error: Tactic `simp` failed with a nested error:
+maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+/tmp/r1h2_asm_v6/h2_c7_log_vanishes.lean:402:41: error: Application type mismatch: The argument
+  H.cub0
+has type
+  Cub 0 = 0 ∨ 4 ≤ (Cub 0).valuation
+but is expected to have type
+  ?m.44 - ?m.46 = 0 ∨ 4 ≤ (?m.44 - ?m.46).valuation
+in the application
+  sub_valuation_ge_add (sub_valuation_ge_add H.aff0 ?m.59) H.cub0
+/tmp/r1h2_asm_v6/h2_c7_log_vanishes.lean:412:26: error: Application type mismatch: The argument
+  H.aff4
+has type
+  A 4 = 0 ∨ 4 ≤ (A 4).valuation
+but is expected to have type
+  ?m.48 - ?m.50 = 0 ∨ 4 ≤ (?m.48 - ?m.50).valuation
+in the application
+  sub_valuation_ge_add H.aff4
+/tmp/r1h2_asm_v6/h2_c7_log_vanishes.lean:422:26: error: Application type mismatch: The argument
+  H.aff5
+has type
+  A 5 = 0 ∨ 4 ≤ (A 5).valuation
+but is expected to have type
+  ?m.48 - ?m.50 = 0 ∨ 4 ≤ (?m.48 - ?m.50).valuation
+in the application
+  sub_valuation_ge_add H.aff5
+/tmp/r1h2_asm_v6/h2_c7_log_vanishes.lean:455:4: error: Type mismatch: After simplification, term
+  h
+ has type
+  tsumT A Lin Cub 0 + tsumT A Lin Cub 5 - (10 + 8) = 0 ∨
+    4 ≤ (tsumT A Lin Cub 0 + tsumT A Lin Cub 5 - (10 + 8)).valuation
+but is expected to have type
+  tsumT A Lin Cub 0 + tsumT A Lin Cub 5 - 18 = 0 ∨ 4 ≤ (tsumT A Lin Cub 0 + tsumT A Lin Cub 5 - 18).valuation
+/tmp/r1h2_asm_v6/h2_c7_log_vanishes.lean:486:0: warning: Definition `coreOfCert` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+'GoormaghtighH2C7LogVanishes.log_val_sum_of_old' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7LogVanishes.annA4_valuation_of_shrunk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7LogVanishes.integral_points_shrunk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7LogVanishes.no_repunit_fourteen_solution_shrunk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GoormaghtighH2C7LogVanishes.lcertOf_log_val4' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GoormaghtighH2C7LogVanishes.lcertOf_log_val_zero_add_five' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'GoormaghtighH2C7LogVanishes.lcertOf_log_val5' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GoormaghtighH2C7LogVanishes.coreOfCert' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+h2_c7_log_vanishes EXIT:1

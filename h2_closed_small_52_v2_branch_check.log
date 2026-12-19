@@ -1,0 +1,4 @@
+h2_closed_small_52_v2.lean:225:12: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+h2_closed_small_52_v2.lean:225:24: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+h2_closed_small_52_v2.lean:234:12: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+h2_closed_small_52_v2.lean:234:24: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead

@@ -1,0 +1,735 @@
+-- DRAFT assembly v5, R1.H2.R1.H2 (branch B). NO Lean run by author;
+-- serialized check owed (exact staging in footer). Minimal imports.
+-- Supersedes drafts/h2_r1h2_assembly_v4.lean.txt (checked EXIT:0,
+-- log drafts/h2_r1h2_assembly_v4_check.log, standard-3 axioms).
+-- The ONLY changes from v4 are the spectral-v2 wiring and the
+-- consequent deletion of `closed_small_B`:
+--  * Spectral module is now drafts/h2_spectral_hg_v2.lean.txt
+--    (checked EXIT:0, log drafts/h2_spectral_hg_v2_check.log,
+--    standard-3 axioms for `hg_proved`, `t_le_22_unconditional`,
+--    `t_le_21_unconditional`, `t_lt_31_unconditional`; that
+--    file's internal "v2 UNCHECKED" header is stale, the check
+--    log supersedes it).  It generalises `Sol.hy` from
+--    `2000 < y` to `20 ≤ y`, so every `Sol` constructor below
+--    now supplies the leaf hypothesis `hy : 20 ≤ y` in place of
+--    `hy2000`.  `t_le_22_unconditional` gains an explicit
+--    `hlog : 76 / 10 ≤ Real.log s.y` hypothesis, supplied at
+--    the (only) call site from
+--    `GoormaghtighH2Spectral.log_y_of_sol_gt2000` applied to
+--    the same `Sol` constructor and `hy2000 : 2000 < y`.
+--    `t_le_21_unconditional` keeps its `82 / 10 ≤ Real.log`
+--    hypothesis (supplied via `log_3641_ge` as in v4); only
+--    its `Sol` constructor changes.  No hg hypothesis remains.
+--  * `closed_small_B` is DELETED from `RemainingInputs`,
+--    discharged entirely by `t_lt_31_unconditional`
+--    (`s.t < 31` on the whole slice `20 ≤ y`, `4 ∣ y`,
+--    `y % 12 ∈ {0, 8}`, `t ≥ 6`): in the `y ≤ 2000` dispatch
+--    the `31 ≤ t` case is now closed by that theorem applied
+--    to `⟨x, y, t, hy, h4dvd, Or.inr h8, _, heq_of_repunit _ heq⟩`
+--    plus omega.  No `y ≤ 2000`, 52-base list, pronic, or
+--    `t % 2520 = 1` hypothesis is needed any more.
+--  * closed52 is therefore DROPPED, not kept: the
+--    `import h2_closed_small_52_v2`, the
+--    `repunit_eq_closed52` alignment lemma, the 52-base
+--    dispatch, and its staging line are all removed (see
+--    footer).  `h2_spectral_hg_full` is likewise no longer
+--    staged/imported -- spectral v2 supersedes it and defines
+--    the same root names (`hg_proved`, `t_le_*_unconditional`),
+--    so the two must not both be imported.
+-- Everything else is v4 unchanged: finite, mod4, C7 Selmer +
+-- Coleman fields, and the C13/C19 Coleman wiring with GRH
+-- labels preserved exactly as in v4 (field names
+-- `c13_selmer_dim_eq_three_GRH` / `c13_integral_vanishes_GRH`,
+-- explicit `c19_grh_input : Prop` + `c19_grh_input_holds`;
+-- dispatch via `no_repunit_26_solution_GRH_conditional`).
+-- No GRH discharge is claimed; a GRH-only closure does not
+-- count toward R1.H2.  Honesty note (as v4): (O1)
+-- rank/selmer_dim fields are logically inert downstream of
+-- `integral_points`; mathematically rank enters via (O3)
+-- integral_vanishes, which remains a labelled field in both
+-- C13 and C19.  This wiring does NOT claim Selmer/GRH inputs
+-- discharge (O3)/(O4).
+--
+-- Discharged, now referenced directly (module staging in footer):
+--  * tail31/tail22/tail21: `t_lt_31_unconditional` /
+--    `t_le_22_unconditional` / `t_le_21_unconditional` (root
+--    namespace) in drafts/h2_spectral_hg_v2.lean.txt;
+--    `hg_proved` from the 798-module closure; check log above
+--    shows standard-3 axioms.  `log_y_of_sol_gt2000` is in
+--    namespace `GoormaghtighH2Spectral` in the same file.
+--  * finite: `GoormaghtighH2BranchBFinite.no_branchB_finite`,
+--    h2_branchB_finite.lean, check log
+--    h2_branchB_finite_check.log empty (= clean).
+--  * closed_mod4: `GoormaghtighH2YMod4Eq2.h2_y_mod4_eq2_impossible`
+--    (h2_y_mod4_eq2_kill.lean:1939), PASS in
+--    drafts/check_logs_overnight/check_queue_run2.log (76s).
+--  * log3641: proved below (`log_3641_ge`), no field.
+--  * heq_of_repunit: proved below from `geom_sum_mul_of_one_le`.
+-- Remaining fields (51, labelled, nothing else): C7 Selmer
+-- bridge + Coleman (O2)-(O4), no GRH (9 fields); C13 Coleman
+-- (O1)-(O4) with GRH labels in field names (21 fields); C19
+-- Coleman (O1)-(O4) with explicit `c19_grh_input` Prop data
+-- (21 fields).  No exact3 structure, no membership field, and
+-- no closed_small_B field remains anywhere.
+-- Repunit alignment: every component defines repunit as the same
+-- ∑-form, so cross-module uses below rely on defeq of the local
+-- definitions (alignment lemmas stated; if defeq unification
+-- fails at check, rewrite with them -- they are `rfl`).
+-- Credit: Gemini (Google) Neon High -- theorem guidance;
+-- reduction @rickmanelius; spectral OpenAI/Tariolle.
+import h2_spectral_hg_v2
+import h2_branchB_finite
+import h2_c7_coleman_formal
+import h2_c7_selmer_cert
+import h2_c13_coleman_formal
+import h2_c19_coleman_formal
+import h2_y_mod4_eq2_kill
+import Mathlib.Algebra.Ring.GeomSum
+import Mathlib.Analysis.Complex.ExponentialBounds
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import Mathlib.Data.Fin.VecNotation
+import Mathlib.Data.Finset.Range
+import Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
+import Mathlib.NumberTheory.Padics.PadicNumbers
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+
+namespace GoormaghtighH2R1H2AssemblyV5
+
+/-- Local repunit; align with `Goormaghtigh.repunit` (∑-form) at
+leaf integration. -/
+def repunit (y n : ℕ) : ℕ := ∑ i ∈ Finset.range n, y ^ i
+
+/-- Repunit alignment across component modules (all ∑-form). -/
+theorem repunit_eq_branchB :
+    repunit = GoormaghtighH2BranchBFinite.repunit := rfl
+
+theorem repunit_eq_mod4 :
+    repunit = GoormaghtighH2YMod4Eq2.repunit := rfl
+
+theorem repunit_eq_c7_coleman :
+    repunit = GoormaghtighH2C7ColemanFormal.repunit := rfl
+
+theorem repunit_eq_c13 :
+    repunit = GoormaghtighH2C13ColemanFormal.repunit := rfl
+
+theorem repunit_eq_c19 :
+    repunit = GoormaghtighH2C19ColemanFormal.repunit := rfl
+
+/-- Exact leaf statement, verbatim from branch README /
+`lab/tree/R1.H2.R1.lean`, with `Goormaghtigh.repunit` replaced
+by local `repunit`. -/
+def H2 : Prop := ∀ x y t : ℕ, 2 ≤ x → 7 ≤ t → 20 ≤ y → y % 18 = 2 → t % 6 = 1 →
+  (∀ d : ℕ, d ∣ t → d % 6 = 1) → y < x →
+  x % 3 = 1 → ¬ IsSquare (y - 1) →
+  (∀ p : ℕ, p.Prime → p ∣ x ^ 2 + x + 1 → p = 3 ∨ p % 3 = 1) → ¬ 9 ∣ x ^ 2 + x + 1 →
+  x * (x + 1) % y ^ 3 = y + y ^ 2 →
+  (∃ a b : ℕ, a * b = y ∧ Nat.Coprime a b ∧ a ^ 3 ∣ x - y ∧ b ^ 3 ∣ x + y + 1) →
+  (x ^ 2 + x + 1) % (y - 1) = 2 * t % (y - 1) →
+  y % 17 ∈ ({0, 2, 3, 4, 5, 6, 8, 12, 13} : Finset ℕ) →
+  y % 13 ∈ ({0, 2, 3, 4, 6, 7, 12} : Finset ℕ) →
+  y % 7 ∈ ({0, 2, 5, 6} : Finset ℕ) →
+  jacobiSym (4 * y + 1) 241 ≠ -1 →
+  repunit x 3 ≠ repunit y (2 * t)
+
+/-! ## Glue, proved here (v1 fields `log3641`, `heq_of_repunit`) -/
+
+theorem repunit_three (x : ℕ) : repunit x 3 = x ^ 2 + x + 1 := by
+  simp [repunit, Finset.sum_range_succ]
+  ring
+
+/-- Repunit equation → `Sol.heq` form for the spectral tail. -/
+theorem heq_of_repunit {x y t : ℕ} (hy : 2 ≤ y)
+    (h : x ^ 2 + x + 1 = repunit y (2 * t)) :
+    (y - 1) * (x ^ 2 + x + 1) = y ^ (2 * t) - 1 := by
+  rw [h, repunit, mul_comm]
+  exact geom_sum_mul_of_one_le (by omega) _
+
+/-- Numeric threshold: `log 3641 = 8.2000136… ≥ 8.2`.
+Proof: `log 3600 = 4 log 2 + 2 log 3 + 2 log 5` via the d9
+bounds (`Real.log_two_gt_d9` etc., ExponentialBounds) gives
+`≥ 8.1886891228`; the ratio `3641/3600 = (1+u)/(1-u)`,
+`u = 41/7241`, contributes `log ≥ 2u = 82/7241 ≈ 0.0113244`
+by `Real.sum_range_le_log_div` at `n = 1`. Sum
+`8.20001352… > 8.2`, margin `1.35e-5`, exact rational linarith. -/
+theorem log_3641_ge : 82 / 10 ≤ Real.log 3641 := by
+  have hratio : (82 : ℝ) / 7241 ≤ Real.log (3641 / 3600) := by
+    have h := Real.sum_range_le_log_div (x := (41 : ℝ) / 7241)
+      (by norm_num) (by norm_num) 1
+    have harg : (1 + (41 : ℝ) / 7241) / (1 - (41 : ℝ) / 7241)
+        = 3641 / 3600 := by norm_num
+    rw [harg] at h
+    have h2 : (41 : ℝ) / 7241 ≤ 1 / 2 * Real.log (3641 / 3600) := by
+      simpa using h
+    linarith
+  have h3600 : Real.log 3600
+      = 4 * Real.log 2 + 2 * Real.log 3 + 2 * Real.log 5 := by
+    have hfac : (3600 : ℝ) = 2 ^ 4 * 3 ^ 2 * 5 ^ 2 := by norm_num
+    rw [hfac, Real.log_mul (by positivity) (by positivity),
+      Real.log_mul (by positivity) (by positivity),
+      Real.log_pow, Real.log_pow, Real.log_pow]
+    push_cast
+    ring
+  have hsplit : Real.log 3641
+      = Real.log 3600 + Real.log (3641 / 3600) := by
+    rw [← Real.log_mul (by norm_num) (by norm_num)]
+    congr 1
+    norm_num
+  linarith [Real.log_two_gt_d9, Real.log_three_gt_d9,
+    Real.log_five_gt_d9, hratio, h3600, hsplit]
+
+/-- Labelled remaining inputs ONLY. Everything else is discharged
+above/by referenced theorems. NOTHING here is an axiom.
+Parameterised by the C7/C13/C19 Coleman log vectors `L`, `L13`,
+`L19` and the C7 Selmer class type, all explicit. -/
+structure RemainingInputs (L : Fin 6 → ℚ_[2])
+    (L13 : Fin 12 → ℚ_[2]) (L19 : Fin 18 → ℚ_[2])
+    (SelmerClass : Type) where
+  /-- C7 Selmer bridge, LABELLED (G1-G6 inside
+  `C7SelmerCertificate`, drafts/h2_c7_selmer_cert.lean.txt):
+  descent coordinates, local equations, fake-Selmer generation,
+  `dim = log₂ |Sel⁽²⁾|`, `rank ≤ selmer_dim`, `1 ≤ rank`.
+  Finite F₂ kernel content is proved in that file; from this
+  field `selmer_dim = 1 ∧ rank = 1` is DERIVED
+  (`selmer_dim_eq_one_and_rank_eq_one`).  Used here only to
+  supply Coleman (O1) in `c7_coleman` below.  Unconditional
+  computation behind it (`bnfcertify = 1`); NO GRH. -/
+  c7_selmer :
+    GoormaghtighH2C7SelmerCert.C7SelmerCertificate SelmerClass
+  /-- Coleman (O2): `v₂(L₀) = 1`.  Corrected valuations
+  `v₂(L₀..L₅) = (1,1,5,2,1,3)`; only `L₀, L₄, L₅` load-bearing.
+  Unconditional computation; Mathlib has no Coleman log. -/
+  c7_log_val0 : (L 0).valuation = 1
+  /-- Coleman (O2): `v₂(L₄) = 1`. -/
+  c7_log_val4 : (L 4).valuation = 1
+  /-- Coleman (O2): `v₂(L₅) = 3`. -/
+  c7_log_val5 : (L 5).valuation = 3
+  /-- Coleman integral `∫_∞^{(x,y)} ω` for integral points,
+  `ω = ω₀ + annA4 L · ω₄ + ω₅`. -/
+  c7_integral : ℤ → ℤ → ℚ_[2]
+  /-- Coleman (O3): `ω` annihilates `J(ℚ)`: rank 1 (supplied by
+  `c7_selmer`, see `c7_o1`), `D₀` finite index, torsion trivial,
+  Coleman log a homomorphism.  Saturation of `D₀` not required
+  (`finite_index_absorption` in the Coleman file).  This field
+  is where (O1) mathematically enters; it is NOT discharged by
+  `c7_selmer`.  No Jacobian in Mathlib. -/
+  c7_integral_vanishes : ∀ x y : ℤ,
+    x ^ 2 + x = GoormaghtighH2C7ColemanFormal.S y →
+    c7_integral x y = 0
+  /-- Affine disk coefficient sequence of `ω`. -/
+  c7_disk_coeffs : ℕ → ℚ_[2]
+  /-- Coleman (O4a): coefficient bounds `d₀ = 1`, `d₁` even,
+  `d_m ∈ ℤ₂`.  Elementary core proved in the Coleman file
+  (`central_binom_even`, `hinv_initial_coefficients`,
+  `annA4_valuation`); packaging is part of (O4). -/
+  c7_disk_coeffs_ok :
+    GoormaghtighH2C7ColemanFormal.DiskCoeffs c7_disk_coeffs
+  /-- Coleman (O4b): affine disk expansion with centre constant
+  explicit, `∫_∞^q ω = ε·(tiny integral + L_ω)`, `ε = ±1` by
+  disk.  Coleman content: integral = centre constant + tiny
+  integral on the residue disk.  No disk-cover / membership
+  field needed: integral points have `y` even (proved in the
+  Coleman file), so every integral point is in an affine disk. -/
+  c7_affine_expansion : ∀ x y : ℤ,
+    x ^ 2 + x = GoormaghtighH2C7ColemanFormal.S y →
+    ∃ ε : ℚ_[2], (ε = 1 ∨ ε = -1) ∧
+      c7_integral x y
+        = ε * (GoormaghtighH2C7ColemanFormal.diskIntegral
+            c7_disk_coeffs (y : ℚ_[2])
+          + (L 0 + GoormaghtighH2C7ColemanFormal.annA4 L * L 4
+            + L 5))
+  /-- C13 (O1) `rank J(C₁₃)(ℚ)`, supplied by the 2-descent.
+  Inert downstream; kept explicit (see header honesty note). -/
+  c13_rank : ℕ
+  /-- C13 (O1) `2 ≤ rank` (known point class + second
+  independent class).  Rank > 1 is exactly where the C7
+  finite-index argument breaks. -/
+  c13_rank_ge_two : 2 ≤ c13_rank
+  /-- C13 (O1) `dim Sel⁽²⁾(J/ℚ)`, supplied by the 2-descent. -/
+  c13_selmer_dim : ℕ
+  /-- C13 (O1) `dim Sel⁽²⁾ = 3`, **GRH-conditional**: `h_K = 1`
+  + fundamental units from uncertified `bnfinit`, `bnfcertify`
+  not returned.  Label stands until `bnfcertify = 1`; a
+  GRH-only closure does not count toward R1.H2. -/
+  c13_selmer_dim_eq_three_GRH : c13_selmer_dim = 3
+  c13_rank_le_selmer : c13_rank ≤ c13_selmer_dim
+  /-- C13 (O2) Coleman log valuations, full vector
+  `v₂(L13) = (1, 1, 2, 2, 3, 2, 2, 2, 2, 3, 1, 2)`,
+  unconditional computation (Frobenius/Kedlaya).  Only
+  `v₂(L13 0) = v₂(L13 10) = 1`, `v₂(L13 11) = 2` load-bearing,
+  and only for the D0-only pattern in the Coleman file. -/
+  c13_log_val : ∀ j : Fin 12,
+    (L13 j).valuation = ![1, 1, 2, 2, 3, 2, 2, 2, 2, 3, 1, 2] j
+  /-- C13 (O3) Annihilating differential coefficients `c_j` for
+  `ω = ∑ c_j ω_j`, annihilating all of `J(ℚ)` (not only D0).
+  Existence with the pattern below is the labelled content,
+  GRH-inherited via the V_ann mod-2 computation (`W = U`,
+  `dim U = 9`, `c mod 2 = [1,0,0,0,0,0,0,0,0,0,1,1]`). -/
+  c13_ann_coeff : Fin 12 → ℚ_[2]
+  /-- C13 (O3) `ω` integral: `c_j ∈ ℤ₂` for all `j`. -/
+  c13_ann_integral : ∀ j : Fin 12, 0 ≤ (c13_ann_coeff j).valuation
+  /-- C13 (O3) `c0` a unit (affine-disk leading coefficient);
+  nonvanishing separate since `valuation 0 = 0`. -/
+  c13_ann_c0_ne_zero : c13_ann_coeff 0 ≠ 0
+  c13_ann_c0_val : (c13_ann_coeff 0).valuation = 0
+  /-- C13 (O3) `c1` even-or-zero (affine-disk tail control). -/
+  c13_ann_c1_even : c13_ann_coeff 1 = 0 ∨ 1 ≤ (c13_ann_coeff 1).valuation
+  /-- C13 (O3) `c2, …, c9` even-or-zero: rest of the mod-2
+  pattern.  Inert downstream beyond provenance. -/
+  c13_ann_mid_even : ∀ j : Fin 12, j ≠ 0 → j ≠ 1 → j ≠ 10 → j ≠ 11 →
+    c13_ann_coeff j = 0 ∨ 1 ≤ (c13_ann_coeff j).valuation
+  /-- C13 (O3) `c10` a unit (second unit in the pattern). -/
+  c13_ann_c10_ne_zero : c13_ann_coeff 10 ≠ 0
+  c13_ann_c10_val : (c13_ann_coeff 10).valuation = 0
+  /-- C13 (O3) `c11` a unit (disk-infinity leading coefficient;
+  rational-points only, kept for pattern completeness). -/
+  c13_ann_c11_ne_zero : c13_ann_coeff 11 ≠ 0
+  c13_ann_c11_val : (c13_ann_coeff 11).valuation = 0
+  /-- C13 Coleman integral `∫_∞^{(x,y)} ω` for integral points,
+  `ω = ∑ c13_ann_coeff j · ω_j`. -/
+  c13_integral : ℤ → ℤ → ℚ_[2]
+  /-- C13 (O3) `ω` annihilates `J(ℚ)`: integral vanishes at
+  every integral point.  **GRH-inherited**: existence of `ω`
+  with the pattern above rests on the GRH-conditional Selmer
+  dimension/basis through the V_ann pairing argument; does
+  NOT follow from D0-annihilation + finite-index absorption
+  (rank ∈ {2, 3}).  Coleman log homomorphism also inside this
+  field.  No Jacobian in Mathlib. -/
+  c13_integral_vanishes_GRH : ∀ x y : ℤ,
+    x ^ 2 + x = GoormaghtighH2C13ColemanFormal.S y →
+    c13_integral x y = 0
+  /-- C13 affine disk coefficient sequence of `ω/c0`. -/
+  c13_disk_coeffs : ℕ → ℚ_[2]
+  /-- C13 (O4a) Coefficient bounds (`d0 = 1`, `d1` even-or-zero
+  -- note C13 `DiskCoeffs` allows `d1 = 0`, unlike C7/C19 --,
+  `d_m ∈ ℤ₂`).  Elementary core in the Coleman file. -/
+  c13_disk_coeffs_ok :
+    GoormaghtighH2C13ColemanFormal.DiskCoeffs c13_disk_coeffs
+  /-- C13 (O4b) Affine disk expansion, centre constant explicit:
+  `∫_∞^q ω = ε·(c0 · tiny integral + ∑ c_j L13_j)`, `ε = ±1`
+  by disk.  Coleman content; no cover/membership field needed
+  (integral points have `y` even, proved in the Coleman file).
+  Centre constant killed downstream by derived
+  `ann_vanishes_D0`, not a definitional identity. -/
+  c13_affine_expansion : ∀ x y : ℤ,
+    x ^ 2 + x = GoormaghtighH2C13ColemanFormal.S y →
+    ∃ ε : ℚ_[2], (ε = 1 ∨ ε = -1) ∧
+      c13_integral x y
+        = ε * (c13_ann_coeff 0
+            * GoormaghtighH2C13ColemanFormal.diskIntegral
+                c13_disk_coeffs (y : ℚ_[2])
+          + ∑ j : Fin 12, c13_ann_coeff j * L13 j)
+  /-- C19 (O1) **GRH label as explicit Prop data**: `h_K = 1`
+  for the deg-37 field is uncertified `bnfinit` output,
+  `bnfcertify` not attempted.  Discharged only by
+  certification, never absorbed; Selmer/annihilator fields
+  below inherit it. -/
+  c19_grh_input : Prop
+  c19_grh_input_holds : c19_grh_input
+  /-- C19 (O1) `rank J(C₁₉)(ℚ)`, supplied by 2-descent (GRH).
+  Inert downstream; kept explicit. -/
+  c19_rank : ℕ
+  c19_rank_ge_one : 1 ≤ c19_rank
+  /-- C19 (O1) `dim Sel⁽²⁾(J/ℚ)`, supplied by 2-descent. -/
+  c19_selmer_dim : ℕ
+  /-- C19 (O1) `dim Sel⁽²⁾ = 6`, **GRH-conditional**
+  computation (see `c19_grh_input`). -/
+  c19_selmer_dim_eq_six : c19_selmer_dim = 6
+  c19_rank_le_selmer : c19_rank ≤ c19_selmer_dim
+  /-- C19 (O2) Coleman log valuations `v₂(L19 j)`, `j ≠ 11`
+  (entry 11 dummy; see `c19_log_val_eleven`), unconditional
+  computation (Frobenius/Kedlaya). -/
+  c19_log_val : ∀ j : Fin 18, j ≠ 11 →
+    (L19 j).valuation
+      = ![1, 1, 2, 2, 3, 3, 2, 2, 2, 3, 3, 3, 2, 1, 1, 2, 2, 1] j
+  /-- C19 (O2) `L19 11` anomaly: only `v₂ ≥ 3` stable/used. -/
+  c19_log_val_eleven : 3 ≤ (L19 11).valuation
+  /-- C19 (O2) Extra computed input `v₂(L19 0 + L19 17) = 2`
+  (D0-only differential; not implied by individual
+  valuations). -/
+  c19_log_val_zero_add_seventeen : (L19 0 + L19 17).valuation = 2
+  /-- C19 (O3) Full-V_ann annihilator coefficients, normalised
+  by unit `c0⁻¹`, `c mod 2 = [1,0,1,1,0,1,0,…,0,1]` (finite
+  orthogonality certified in the Coleman file; lift via
+  `W = U` is labelled content, GRH-inherited). -/
+  c19_ann_coeff : Fin 18 → ℚ_[2]
+  c19_ann_c0 : c19_ann_coeff 0 = 1
+  /-- C19 (O3) Odd coefficients beyond c0: `c2, c3, c5, c17`
+  units (`c17` = infinity-disk exact-3 condition). -/
+  c19_ann_odd : ∀ j ∈ ([2, 3, 5, 17] : List (Fin 18)),
+    (c19_ann_coeff j).valuation = 0
+  /-- C19 (O3) Even coefficients, in particular `c1` even
+  (affine exact-3 condition). -/
+  c19_ann_even : ∀ j ∈ ([1, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+      : List (Fin 18)),
+    1 ≤ (c19_ann_coeff j).valuation
+  /-- C19 (O3) All coefficients 2-integral. -/
+  c19_ann_integral : ∀ j : Fin 18, 0 ≤ (c19_ann_coeff j).valuation
+  /-- C19 (O3) `ω` annihilates D0: `∑ c_j L19_j = 0` (labelled
+  here, derived in C7/C13; centre constant below). -/
+  c19_ann_vanishes_D0 : ∑ j : Fin 18, c19_ann_coeff j * L19 j = 0
+  /-- C19 Coleman integral `∫_∞^{(x,y)} ω` for integral points. -/
+  c19_integral : ℤ → ℤ → ℚ_[2]
+  /-- C19 (O3) `ω` annihilates `J(ℚ)`: full-V_ann membership
+  from `W = U` (GRH-inherited, see `c19_grh_input`), Coleman
+  log a homomorphism.  Where rank `1 ≤ rank ≤ 6` enters. -/
+  c19_integral_vanishes : ∀ x y : ℤ,
+    x ^ 2 + x = GoormaghtighH2C19ColemanFormal.S y →
+    c19_integral x y = 0
+  /-- C19 affine disk coefficient sequence of `ω`. -/
+  c19_disk_coeffs : ℕ → ℚ_[2]
+  /-- C19 (O4a) Coefficient bounds (`d0 = 1`, `d1` even,
+  `d_m ∈ ℤ₂`).  Elementary core in the Coleman file. -/
+  c19_disk_coeffs_ok :
+    GoormaghtighH2C19ColemanFormal.DiskCoeffs c19_disk_coeffs
+  /-- C19 (O4b) Affine disk expansion, centre constant explicit:
+  `∫_∞^q ω = ε·(tiny integral + ∑ c_j L19_j)`, `ε = ±1` by
+  disk.  Coleman content; no cover/membership field needed
+  (integral points have `y` even, proved in the Coleman file).
+  Centre constant killed by `c19_ann_vanishes_D0`. -/
+  c19_affine_expansion : ∀ x y : ℤ,
+    x ^ 2 + x = GoormaghtighH2C19ColemanFormal.S y →
+    ∃ ε : ℚ_[2], (ε = 1 ∨ ε = -1) ∧
+      c19_integral x y
+        = ε * (GoormaghtighH2C19ColemanFormal.diskIntegral
+            c19_disk_coeffs (y : ℚ_[2])
+          + ∑ j : Fin 18, c19_ann_coeff j * L19 j)
+
+/-- Coleman (O1), DERIVED from the Selmer bridge + its proved
+finite kernel: `dim Sel⁽²⁾ = 1 ∧ rank = 1`.  Not assumed. -/
+theorem RemainingInputs.c7_o1 {L : Fin 6 → ℚ_[2]}
+    {L13 : Fin 12 → ℚ_[2]} {L19 : Fin 18 → ℚ_[2]}
+    {SelmerClass : Type}
+    (H : RemainingInputs L L13 L19 SelmerClass) :
+    H.c7_selmer.selmer_dim = 1 ∧ H.c7_selmer.rank = 1 :=
+  GoormaghtighH2C7SelmerCert.selmer_dim_eq_one_and_rank_eq_one
+    H.c7_selmer
+
+/-- The `C7ColemanInputs L` consumed by
+`GoormaghtighH2C7ColemanFormal.no_repunit_fourteen_solution`,
+CONSTRUCTED from the labelled fields: (O1) rank/selmer_dim/
+rank_ge_one/rank_le_selmer read off `c7_selmer`,
+`selmer_dim_eq_one` derived via `c7_o1`; (O2)-(O4) are the
+`c7_log_val*` / `c7_integral*` / `c7_disk_coeffs*` /
+`c7_affine_expansion` fields verbatim.  Neither the Selmer
+bridge nor (O2)-(O4) is absorbed into the other; this is the
+only joint. -/
+def RemainingInputs.c7_coleman {L : Fin 6 → ℚ_[2]}
+    {L13 : Fin 12 → ℚ_[2]} {L19 : Fin 18 → ℚ_[2]}
+    {SelmerClass : Type}
+    (H : RemainingInputs L L13 L19 SelmerClass) :
+    GoormaghtighH2C7ColemanFormal.C7ColemanInputs L where
+  rank := H.c7_selmer.rank
+  rank_ge_one := H.c7_selmer.rank_ge_one
+  selmer_dim := H.c7_selmer.selmer_dim
+  selmer_dim_eq_one := H.c7_o1.1
+  rank_le_selmer := H.c7_selmer.rank_le_selmer
+  log_val0 := H.c7_log_val0
+  log_val4 := H.c7_log_val4
+  log_val5 := H.c7_log_val5
+  integral := H.c7_integral
+  integral_vanishes := H.c7_integral_vanishes
+  disk_coeffs := H.c7_disk_coeffs
+  disk_coeffs_ok := H.c7_disk_coeffs_ok
+  affine_expansion := H.c7_affine_expansion
+
+/-- The `C13ColemanInputs L13` consumed by
+`GoormaghtighH2C13ColemanFormal.no_repunit_26_solution_GRH_conditional`,
+CONSTRUCTED from the labelled `c13_*` fields verbatim, GRH
+labels (`selmer_dim_eq_three_GRH`, `integral_vanishes_GRH`)
+included.  Derived, not assumed; no membership field exists
+to supply because that theorem quantifies integral points. -/
+def RemainingInputs.c13_coleman {L : Fin 6 → ℚ_[2]}
+    {L13 : Fin 12 → ℚ_[2]} {L19 : Fin 18 → ℚ_[2]}
+    {SelmerClass : Type}
+    (H : RemainingInputs L L13 L19 SelmerClass) :
+    GoormaghtighH2C13ColemanFormal.C13ColemanInputs L13 where
+  rank := H.c13_rank
+  rank_ge_two := H.c13_rank_ge_two
+  selmer_dim := H.c13_selmer_dim
+  selmer_dim_eq_three_GRH := H.c13_selmer_dim_eq_three_GRH
+  rank_le_selmer := H.c13_rank_le_selmer
+  log_val := H.c13_log_val
+  ann_coeff := H.c13_ann_coeff
+  ann_integral := H.c13_ann_integral
+  ann_c0_ne_zero := H.c13_ann_c0_ne_zero
+  ann_c0_val := H.c13_ann_c0_val
+  ann_c1_even := H.c13_ann_c1_even
+  ann_mid_even := H.c13_ann_mid_even
+  ann_c10_ne_zero := H.c13_ann_c10_ne_zero
+  ann_c10_val := H.c13_ann_c10_val
+  ann_c11_ne_zero := H.c13_ann_c11_ne_zero
+  ann_c11_val := H.c13_ann_c11_val
+  integral := H.c13_integral
+  integral_vanishes_GRH := H.c13_integral_vanishes_GRH
+  disk_coeffs := H.c13_disk_coeffs
+  disk_coeffs_ok := H.c13_disk_coeffs_ok
+  affine_expansion := H.c13_affine_expansion
+
+/-- The `C19ColemanInputs L19` consumed by
+`GoormaghtighH2C19ColemanFormal.no_repunit_38_solution`,
+CONSTRUCTED from the labelled `c19_*` fields verbatim,
+including the explicit GRH Prop data `grh_input` /
+`grh_input_holds`.  Derived, not assumed; no membership
+field exists to supply because that theorem quantifies
+integral points. -/
+def RemainingInputs.c19_coleman {L : Fin 6 → ℚ_[2]}
+    {L13 : Fin 12 → ℚ_[2]} {L19 : Fin 18 → ℚ_[2]}
+    {SelmerClass : Type}
+    (H : RemainingInputs L L13 L19 SelmerClass) :
+    GoormaghtighH2C19ColemanFormal.C19ColemanInputs L19 where
+  grh_input := H.c19_grh_input
+  grh_input_holds := H.c19_grh_input_holds
+  rank := H.c19_rank
+  rank_ge_one := H.c19_rank_ge_one
+  selmer_dim := H.c19_selmer_dim
+  selmer_dim_eq_six := H.c19_selmer_dim_eq_six
+  rank_le_selmer := H.c19_rank_le_selmer
+  log_val := H.c19_log_val
+  log_val_eleven := H.c19_log_val_eleven
+  log_val_zero_add_seventeen := H.c19_log_val_zero_add_seventeen
+  ann_coeff := H.c19_ann_coeff
+  ann_c0 := H.c19_ann_c0
+  ann_odd := H.c19_ann_odd
+  ann_even := H.c19_ann_even
+  ann_integral := H.c19_ann_integral
+  ann_vanishes_D0 := H.c19_ann_vanishes_D0
+  integral := H.c19_integral
+  integral_vanishes := H.c19_integral_vanishes
+  disk_coeffs := H.c19_disk_coeffs
+  disk_coeffs_ok := H.c19_disk_coeffs_ok
+  affine_expansion := H.c19_affine_expansion
+
+/-- Conditional assembly v5: H2 from RemainingInputs only.
+Preloads beyond y % 18 = 2, t % 6 = 1, divisor condition,
+t ≥ 7, y ≥ 20 are unused; they remain for exactness. -/
+theorem h2_of_remaining {L : Fin 6 → ℚ_[2]}
+    {L13 : Fin 12 → ℚ_[2]} {L19 : Fin 18 → ℚ_[2]}
+    {SelmerClass : Type}
+    (H : RemainingInputs L L13 L19 SelmerClass) : H2 := by
+  intro x y t _hx ht hy hy18 ht6 hdiv _hyx _hx3 _hnsq _hprime _h9
+    _hcube _hsplit _hmod _h17 _h13 _h7 _hjac heq
+  rw [repunit_three] at heq
+  -- Curve dispatch, reused for y ≤ 2000 and y > 3640.
+  have hcurve : t = 7 ∨ t = 13 ∨ t = 19 → False := by
+    rintro (rfl | rfl | rfl)
+    · have heq14 : x ^ 2 + x + 1 = repunit y 14 := heq
+      exact GoormaghtighH2C7ColemanFormal.no_repunit_fourteen_solution
+        H.c7_coleman (by omega) heq14
+    · have heq26 : x ^ 2 + x + 1 = repunit y 26 := heq
+      exact GoormaghtighH2C13ColemanFormal.no_repunit_26_solution_GRH_conditional
+        H.c13_coleman (by omega) heq26
+    · have heq38 : x ^ 2 + x + 1 = repunit y 38 := heq
+      exact GoormaghtighH2C19ColemanFormal.no_repunit_38_solution
+        H.c19_coleman (by omega) heq38
+  -- y even (y % 18 = 2), so y % 4 ∈ {0, 2}
+  by_cases h4 : y % 4 = 2
+  · exact GoormaghtighH2YMod4Eq2.h2_y_mod4_eq2_impossible
+      (by omega) h4 (by omega) heq
+  have h4dvd : 4 ∣ y := by omega
+  have h36 : y % 36 = 20 := by
+    obtain ⟨k, hk⟩ : ∃ k, y = 4 * k := ⟨y / 4, by omega⟩
+    omega
+  have h8 : y % 12 = 8 := by omega
+  by_cases hsmall : y ≤ 2000
+  · -- t = 25 excluded by divisor preload (5 % 6 = 5 ≠ 1)
+    have h25 : t ≠ 25 := by
+      rintro rfl
+      have h5 := hdiv 5 (by norm_num)
+      norm_num at h5
+    have htcase : t = 7 ∨ t = 13 ∨ t = 19 ∨ 31 ≤ t := by omega
+    rcases htcase with h7 | h13 | h19 | ht31
+    · exact hcurve (Or.inl h7)
+    · exact hcurve (Or.inr (Or.inl h13))
+    · exact hcurve (Or.inr (Or.inr h19))
+    · -- t ≥ 31 impossible on the whole slice (spectral v2);
+      -- this discharges v4's closed_small_B field entirely.
+      have htlt31 : t < 31 := t_lt_31_unconditional
+        ⟨x, y, t, hy, h4dvd, Or.inr h8, by omega,
+          heq_of_repunit (by omega) heq⟩
+      omega
+  · have hy2000 : 2000 < y := by omega
+    -- Spectral tail, unconditional (hg_proved in spectral v2).
+    -- Sol.hy is now 20 ≤ y (leaf `hy`); t_le_22 gains the
+    -- 76/10 ≤ log y hypothesis, from y > 2000.
+    have hlog76 : 76 / 10 ≤ Real.log y :=
+      GoormaghtighH2Spectral.log_y_of_sol_gt2000
+        ⟨x, y, t, hy, h4dvd, Or.inr h8, by omega,
+          heq_of_repunit (by omega) heq⟩ hy2000
+    have ht22 : t ≤ 22 := t_le_22_unconditional
+      ⟨x, y, t, hy, h4dvd, Or.inr h8, by omega,
+        heq_of_repunit (by omega) heq⟩ hlog76
+    by_cases hfin : y ≤ 3640
+    · have htlist : t = 7 ∨ t = 13 ∨ t = 19 := by omega
+      exact GoormaghtighH2BranchBFinite.no_branchB_finite
+        hy2000 hfin h36 htlist heq
+    · have hy3641 : 3641 ≤ y := by omega
+      have hlog : 82 / 10 ≤ Real.log y :=
+        le_trans log_3641_ge
+          (Real.log_le_log (by norm_num) (by exact_mod_cast hy3641))
+      have ht21 : t ≤ 21 := t_le_21_unconditional
+        ⟨x, y, t, hy, h4dvd, Or.inr h8, by omega,
+          heq_of_repunit (by omega) heq⟩ hlog
+      have htlist : t = 7 ∨ t = 13 ∨ t = 19 := by omega
+      exact hcurve htlist
+
+#print axioms log_3641_ge
+#print axioms heq_of_repunit
+#print axioms RemainingInputs.c7_o1
+#print axioms RemainingInputs.c7_coleman
+#print axioms RemainingInputs.c13_coleman
+#print axioms RemainingInputs.c19_coleman
+#print axioms h2_of_remaining
+
+end GoormaghtighH2R1H2AssemblyV5
+
+/-! ## Remaining obligations (exact)
+1. C7, no GRH, nothing absorbed (unchanged from v3):
+   (a) c7_selmer: construct `C7SelmerCertificate SelmerClass`
+       (bridge G1-G6: descent coordinates/local equations/
+       fake-Selmer generation/dim/rank inequalities). Finite
+       kernel already proved in h2_c7_selmer_cert; (O1)
+       `selmer_dim = rank = 1` then derived, not assumed.
+   (b) Coleman (O2) c7_log_val0/4/5: Coleman log valuations
+       (1,1,3) for the actual log vector L.
+   (c) Coleman (O3) c7_integral + c7_integral_vanishes:
+       annihilator vanishing on J(ℚ) (rank 1 from (a), D0 finite
+       index, torsion trivial, Coleman log homomorphism).
+       NOT discharged by (a); (O1) is inert downstream of it.
+   (d) Coleman (O4) c7_disk_coeffs + c7_disk_coeffs_ok +
+       c7_affine_expansion: disk coefficient bounds + Coleman
+       integral = centre constant + tiny integral on affine disks.
+   No c7_mem / rational-points set remains.
+2. C13, GRH-labelled, nothing absorbed (new in v4; replaces
+   c13 + c13_mem):
+   (a) (O1) c13_rank/c13_rank_ge_two/c13_selmer_dim/
+       c13_selmer_dim_eq_three_GRH/c13_rank_le_selmer:
+       dim Sel = 3 is GRH-conditional until bnfcertify = 1
+       (then relabel, do not silently drop).
+   (b) (O2) c13_log_val: full Coleman log valuation vector
+       for the actual L13 (unconditional computation).
+   (c) (O3) c13_ann_coeff + c13_ann_integral/c0/c1/mid/c10/c11
+       pattern fields + c13_integral +
+       c13_integral_vanishes_GRH: full-V_ann annihilator with
+       mod-2 pattern [1,0,0,0,0,0,0,0,0,0,1,1] annihilating
+       J(ℚ), GRH-inherited via W = U.  NOT discharged by (a).
+   (d) (O4) c13_disk_coeffs + c13_disk_coeffs_ok (C13
+       DiskCoeffs, d1 even-or-zero) + c13_affine_expansion.
+   No c13_mem / rational-points set remains; (O5) rational
+   hypotheses not needed for the repunit closure.
+3. C19, GRH-labelled, nothing absorbed (new in v4; replaces
+   c19 + c19_mem):
+   (a) (O1) c19_grh_input + c19_grh_input_holds (explicit Prop
+       data; discharge = bnfcertify = 1 on the deg-37 field,
+       not attempted) + c19_rank/c19_rank_ge_one/
+       c19_selmer_dim/c19_selmer_dim_eq_six/c19_rank_le_selmer.
+   (b) (O2) c19_log_val + c19_log_val_eleven +
+       c19_log_val_zero_add_seventeen for the actual L19
+       (unconditional computation; L19 11 only v₂ ≥ 3).
+   (c) (O3) c19_ann_coeff + c19_ann_c0/odd/even/integral +
+       c19_ann_vanishes_D0 + c19_integral +
+       c19_integral_vanishes: full-V_ann annihilator, pattern
+       [1,0,1,1,0,1,0,...,0,1], GRH-inherited via W = U.
+       NOT discharged by (a).
+   (d) (O4) c19_disk_coeffs + c19_disk_coeffs_ok (C19
+       DiskCoeffs, d1 even) + c19_affine_expansion.
+   No c19_mem / rational-points set remains; (O5) not needed.
+4. Leaf integration: repunit alignment with Goormaghtigh.repunit;
+   instantiate L, L13, L19 and SelmerClass when supplying
+   RemainingInputs.
+5. Serialized check of this file (below). NOT green until then.
+
+## Check command needed (coordinator, serialized, one Lean)
+Stage components as modules (module name = file basename),
+compile in order, then this file. Components were each checked
+before (logs in header); recompiling them here only produces
+the oleans this file imports. The three Coleman formal files
+and h2_c7_selmer_cert are mutually independent; all must
+precede h2_r1h2_assembly_v5. h2_c13_exact3 / h2_c19_exact3
+are NO LONGER staged or imported (nor h2_c7_exact3, as in v3),
+and neither are h2_closed_small_52_v2 (closed52 dropped, see
+header) or h2_spectral_hg_full (superseded by spectral v2;
+same root names, must not both be imported).
+Paths below are this worktree's layout; from a different
+checkout only the cp sources change, module names and order
+do not.
+
+  cd ~/workspace/branch-work/R1_H2_R1_H2
+  mkdir -p /tmp/r1h2_asm_v5
+  cp drafts/h2_spectral_hg_v2.lean.txt \
+     /tmp/r1h2_asm_v5/h2_spectral_hg_v2.lean
+  cp h2_branchB_finite.lean /tmp/r1h2_asm_v5/
+  cp drafts/h2_c7_coleman_formal.lean.txt \
+     /tmp/r1h2_asm_v5/h2_c7_coleman_formal.lean
+  cp drafts/h2_c7_selmer_cert.lean.txt \
+     /tmp/r1h2_asm_v5/h2_c7_selmer_cert.lean
+  cp drafts/h2_c13_coleman_formal.lean.txt \
+     /tmp/r1h2_asm_v5/h2_c13_coleman_formal.lean
+  cp drafts/h2_c19_coleman_formal.lean.txt \
+     /tmp/r1h2_asm_v5/h2_c19_coleman_formal.lean
+  cp h2_y_mod4_eq2_kill.lean /tmp/r1h2_asm_v5/
+  cp drafts/h2_r1h2_assembly_v5.lean.txt \
+     /tmp/r1h2_asm_v5/h2_r1h2_assembly_v5.lean
+  export PATH="$HOME/.elan/bin:$PATH"
+  LEAN_PATH="/tmp/r1h2_asm_v5:$PWD/.check-oleans:$PWD"
+  LEAN_PATH="$LEAN_PATH:$HOME/workspace/oai-lean/.lake/build/lib/lean"
+  LEAN_PATH="$LEAN_PATH:$HOME/workspace/mathlib4/.lake/build/lib/lean"
+  for d in $HOME/workspace/mathlib4/.lake/packages/*/.lake/build/lib/lean
+  do LEAN_PATH="$LEAN_PATH:$d"; done
+  export LEAN_PATH
+  for f in h2_spectral_hg_v2 h2_branchB_finite \
+      h2_c7_coleman_formal \
+      h2_c7_selmer_cert h2_c13_coleman_formal \
+      h2_c19_coleman_formal h2_y_mod4_eq2_kill \
+      h2_r1h2_assembly_v5
+  do
+    lean -j1 -s65536 -DautoImplicit=false -R /tmp/r1h2_asm_v5 \
+      -o /tmp/r1h2_asm_v5/$f.olean /tmp/r1h2_asm_v5/$f.lean || break
+  done
+
+Expected: exit 0; #print axioms standard-3 (or fewer) for
+log_3641_ge, heq_of_repunit, RemainingInputs.c7_o1,
+RemainingInputs.c7_coleman, RemainingInputs.c13_coleman,
+RemainingInputs.c19_coleman, h2_of_remaining (the last five
+conditional only on RemainingInputs fields, which are
+hypotheses, not axioms; GRH content sits in the c13_*/c19_*
+fields, not in axioms).
+Risks: (0) spectral-v2 wiring: anonymous `Sol` constructors
+with `hy : 20 ≤ y` at the t_lt_31 / t_le_22 / t_le_21 sites,
+and `hlog76`'s type ascription forcing
+`log_y_of_sol_gt2000`'s `Real.log s.y` to unify with
+`Real.log y` (s.y is a constructor projection, should reduce
+by defeq; fallback: state hlog76 with the explicit Sol
+constructor's `.y`, or prove 76/10 ≤ log y locally from
+log_3641_ge-style bounds at 2000 -- do not reintroduce a
+closed_small_B field); (i) dependent structure fields referencing earlier
+fields (c13_integral_vanishes_GRH/c13_disk_coeffs_ok/
+c13_affine_expansion over c13_ann_coeff/c13_integral/
+c13_disk_coeffs; c19_grh_input_holds : c19_grh_input and
+c19_ann_*/c19_integral_vanishes/c19_disk_coeffs_ok/
+c19_affine_expansion likewise) and the corresponding
+constructor projections in c13_coleman/c19_coleman -- same
+pattern as v3's checked c7 fields, plus the Prop-valued
+c19_grh_input (fallback: supply c19_grh_input as a structure
+parameter alongside L19, do not re-hide it); (ii) cross-module
+repunit defeq at the t=13/19 dispatches, local repunit vs
+C13/C19ColemanFormal.repunit, both ∑-form (fallback:
+rw [repunit_eq_c13] / [repunit_eq_c19] at heq26/heq38);
+(iii) three imported `instance : Fact (Nat.Prime 2)` (one per
+Coleman file, distinct namespaces) behind the ℚ_[2] notation:
+expected defeq by proof irrelevance (Fact wraps a Prop proof),
+as v3 already relied on the C7 instance; if instance
+resolution picks a different one than a Coleman theorem's,
+the types should still unify by proof irrelevance --
+fallback: `letI`/explicit instance alignment at the field
+types, do not edit the checked Coleman files silently;
+(iv) ![...] vector notation in c13_log_val/c19_log_val --
+direct import Mathlib.Data.Fin.VecNotation added for exactly
+this, plus Mathlib.NumberTheory.Padics.PadicNumbers for
+ℚ_[2]/valuation (as v3); (v) RemainingInputs now parameterised
+by L, L13, L19, SelmerClass, so downstream suppliers must
+instantiate all four (fallback if an unparameterised type is
+required at the leaf: wrap in a Sigma, do not re-hide fields);
+(vi) Real.log_pow / sum_range_le_log_div normal forms, as v3
+(already checked there).
+-/

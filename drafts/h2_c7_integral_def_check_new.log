@@ -1,0 +1,4 @@
+'GoormaghtighH2C7IntegralDef.affine_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7IntegralDef.vanishes_of_old_fields' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7IntegralDef.toColemanInputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7IntegralDef.no_repunit_fourteen_solution' depends on axioms: [propext, Classical.choice, Quot.sound]

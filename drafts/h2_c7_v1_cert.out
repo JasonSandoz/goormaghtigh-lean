@@ -1,0 +1,41 @@
+Cantor chain degrees: {1: 1, 2: 2, 4: 4, 8: 6, 16: 6, 32: 6} 48/56/60/62/63: [6, 6, 6, 6, 6]
+all steps d=1; reductions per step: [0, 0, 1, 3, 3, 3, 3, 2, 1, 1]
+63*D0 Mumford == stored a63/b63: True
+v2(a63) = [-1, -3, -4, -2, -2, -2, 0]  v2(b63) = [-1, -3, -4, -1, -2, -2]
+Mumford validity: b63^2-f = a63*q63, deg q63 = 7
+#C(F_{2^k}) k=1..6: [3, 5, 3, 17, 53, 77]
+L(T) coeffs: [1, 0, 0, -2, 0, 4, 4, 8, 0, -16, 0, 0, 64]  #J(F2)=L(1) = 63
+  *** allocatemem: Warning: increasing stack size to 8003584.
+roots: alpha vals=[2, 1] signs=[-1, 1] beta val=-2
+alpha mod4096=[2380, 1474] 4beta mod4096=621 gamma=1/beta mod4096=3476
+t_lin val=1 t_lin mod512=202
+-- trunc 240
+j=0 vals aff/lin/cub/T/L=1/11/5/1/1  T mod2^64=1771721444738007578  L mod2^64=5591426330876499814  L/2^v mod256=179
+    aff/lin/cub mod2^32=2132344314/1344612352/2337201184
+j=1 vals aff/lin/cub/T/L=1/9/3/1/1  T mod2^64=441549886503835970  L mod2^64=14354476341242410558  L/2^v mod256=31
+    aff/lin/cub mod2^32=558694810/2275079680/2663702952
+j=2 vals aff/lin/cub/T/L=4/7/4/5/5  T mod2^64=2620029660116623904  L mod2^64=16145888154192729568  L/2^v mod256=175
+    aff/lin/cub mod2^32=1284469136/4258854016/3721706512
+j=3 vals aff/lin/cub/T/L=2/5/3/2/2  T mod2^64=13396955228188647788  L mod2^64=3140704697861653396  L/2^v mod256=229
+    aff/lin/cub mod2^32=1856548932/3975239648/1818564936
+j=4 vals aff/lin/cub/T/L=5/3/1/1/1  T mod2^64=12926047622179888798  L mod2^64=10453366511143082466  L/2^v mod256=241
+    aff/lin/cub mod2^32=3461065632/3952794216/199891094
+j=5 vals aff/lin/cub/T/L=5/1/1/3/3  T mod2^64=4638903758865398168  L mod2^64=1244855238947676264  L/2^v mod256=13
+    aff/lin/cub mod2^32=167214816/3512337606/722728434
+-- trunc 320
+j=0 vals aff/lin/cub/T/L=1/11/5/1/1  T mod2^64=1771721444738007578  L mod2^64=5591426330876499814  L/2^v mod256=179
+    aff/lin/cub mod2^32=2132344314/1344612352/2337201184
+j=1 vals aff/lin/cub/T/L=1/9/3/1/1  T mod2^64=441549886503835970  L mod2^64=14354476341242410558  L/2^v mod256=31
+    aff/lin/cub mod2^32=558694810/2275079680/2663702952
+j=2 vals aff/lin/cub/T/L=4/7/4/5/5  T mod2^64=2620029660116623904  L mod2^64=16145888154192729568  L/2^v mod256=175
+    aff/lin/cub mod2^32=1284469136/4258854016/3721706512
+j=3 vals aff/lin/cub/T/L=2/5/3/2/2  T mod2^64=13396955228188647788  L mod2^64=3140704697861653396  L/2^v mod256=229
+    aff/lin/cub mod2^32=1856548932/3975239648/1818564936
+j=4 vals aff/lin/cub/T/L=5/3/1/1/1  T mod2^64=12926047622179888798  L mod2^64=10453366511143082466  L/2^v mod256=241
+    aff/lin/cub mod2^32=3461065632/3952794216/199891094
+j=5 vals aff/lin/cub/T/L=5/1/1/3/3  T mod2^64=4638903758865398168  L mod2^64=1244855238947676264  L/2^v mod256=13
+    aff/lin/cub mod2^32=167214816/3512337606/722728434
+trunc 240 vs 320: T,L agree mod 2^64; components agree mod 2^32
+L/2 mod256 (j=0,4,5) = 179, 241, 52  (matches saturation/coleman-formal)
+emitted h2_c7_v1_cert.lean.txt: 197376 bytes, 968 lines, 65 decide identities, 119 witness polys
+DONE

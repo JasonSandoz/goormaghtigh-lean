@@ -1,0 +1,960 @@
+-- DRAFT, UNCHECKED.  No Lean run by author (serialized discipline);
+-- staging + API names to verify in footer.  Nothing here is green.
+-- Companion notes: drafts/h2_c7_bridge_discharge.md.
+-- Wave-3 revision (2026-12-19, still unchecked, no Lean run):
+-- corrections from drafts/h2_c7_bridge_data.md applied --
+-- `eisP` X^3 coefficient -12 (was +12, sign error), `vec2`
+-- generators replaced by integral `B = d^2 * A`, multiplicative
+-- `vec2` identity replaced by the exact additive identity, and
+-- unrestricted perturbation replaced by a basis-product-restricted
+-- one; norm/Legendre/factor/`vec2` mask+`B` tables inlined from
+-- drafts/h2_c7_bridge_data.out.  Proof fields over the inlined
+-- data remain labelled obligations.
+-- Wave-4 revision (2026-12-19, still unchecked, no Lean run
+-- by author): fixed the 21 errors in
+-- drafts/h2_c7_bridge_discharge_check_wave3.log -- 12 data
+-- defs marked `noncomputable` (Polynomial `C`/`X`/`0`/`*`
+-- are noncomputable), 8 `List.get? xs i` replaced by
+-- `xs[i]?` (unknown constant), and `rw [hid]; ring` reduced
+-- to `rw [hid]` (rewrite closed the goal by rfl: `a + b + c`
+-- parses as `(a + b) + c`, so `ring` had no goals).
+--
+-- Purpose: shrink the C7 labelled bridge.
+--  (1) DISCHARGE (proofs written below, unchecked): `PrattGlue`
+--      (with a necessary correction, see §1) and hence primality
+--      of P and of every internal Pratt node, from the already
+--      checked `powMod_eq` + `pratt_*` decide data.
+--  (2) REPLACE the three vacuous `True` fields of
+--      `FiniteCertBridge` (h2_c7_selmer_finite_certs) by real
+--      statements: finite data fields (Rabin data, resultant
+--      values, factor/Legendre/vec2 data) separated from generic
+--      or local-theory bridge implications.
+--  (3) DESIGN certificate shapes for G1 (descent), G2 (class
+--      group/units), G6 (rank), and derive the old
+--      `C7SelmerCertificate` from the decomposed V2 bridge:
+--      `dim_eq_one_of_two` and `rank_le_selmer` become proved
+--      packaging/glue, not labelled fields.
+--  (4) Split `c7_vanishes` into identification + annihilation
+--      shapes (exact split, proved glue); both halves stay
+--      labelled.  Log-valuation tsum certificate is unchanged
+--      (h2_c7_log_vanishes: 9 obligations, shrink 3->2 fields).
+--
+-- Minimal imports: the two staged C7 modules + resultant.
+-- `Irreducible`, `IsCoprime`, `Ideal.span` come through these.
+import h2_c7_selmer_cert
+import h2_c7_selmer_finite_certs
+import Mathlib.RingTheory.Polynomial.Resultant.Basic
+import Mathlib.Tactic.NormNum
+
+namespace GoormaghtighH2C7BridgeDischarge
+
+open GoormaghtighH2C7SelmerCert GoormaghtighH2C7FiniteCerts
+open Polynomial
+
+/-! ## §1. Pratt glue discharged; `prime_P` unconditional
+
+CORRECTION to the labelled `PrattGlue` in the finite-certs file:
+its `zmod_pow_ne_one_of_powMod` field is FALSE as stated at
+`p = 1` (then `(a : ZMod 1) ^ e = 1` always, while
+`powMod 60 a e 1 = 0 ≠ 1`).  All uses have `p = P` (or an
+internal node), so adding `1 < p` repairs it with no loss;
+the two call sites in `prime_P` need one extra `by decide`.
+Below the glue is proved outright, so `PrattGlue` can be
+deleted and `prime_P` restated without hypotheses. -/
+
+theorem zmod_pow_eq_one_of_powMod {a e p : ℕ} (hp : 0 < p)
+    (he : e < 2 ^ 59) (h : powMod 60 a e p = 1) :
+    (a : ZMod p) ^ e = 1 := by
+  have hmod : a ^ e % p = 1 := by
+    rw [← h]
+    exact (powMod_eq 60 a e p (lt_trans he (by norm_num)) hp).symm
+  calc (a : ZMod p) ^ e = ((a ^ e : ℕ) : ZMod p) := by
+        push_cast; ring
+    _ = ((a ^ e % p : ℕ) : ZMod p) := by rw [ZMod.natCast_mod]
+    _ = 1 := by rw [hmod]; simp
+
+theorem zmod_pow_ne_one_of_powMod {a e p v : ℕ} (hp : 1 < p)
+    (he : e < 2 ^ 59) (h : powMod 60 a e p = v) (hv : v ≠ 1) :
+    (a : ZMod p) ^ e ≠ 1 := by
+  intro hcontra
+  have hmod : a ^ e % p = v := by
+    rw [← h]
+    exact (powMod_eq 60 a e p
+      (lt_trans he (by norm_num)) (by omega)).symm
+  have hcast : ((a ^ e : ℕ) : ZMod p) = ((1 : ℕ) : ZMod p) := by
+    push_cast; exact hcontra
+  have hmodeq : a ^ e ≡ 1 [MOD p] :=
+    (ZMod.natCast_eq_natCast_iff _ _ _).mp hcast
+  rw [Nat.ModEq, Nat.mod_eq_of_lt hp] at hmodeq
+  exact hv (hmod ▸ hmodeq)
+
+/-- Prime divisor of a factored integer is one of the factors
+(with multiplicity list).  Elementary induction. -/
+theorem prime_dvd_mem (q n : ℕ) (qs : List ℕ) (hq : q.Prime)
+    (hqdvd : q ∣ n) (hn : n = qs.foldr (· * ·) 1)
+    (hprimes : ∀ r ∈ qs, r.Prime) : q ∈ qs := by
+  induction qs generalizing n with
+  | nil =>
+      simp only [List.foldr_nil] at hn
+      subst hn
+      exact absurd (Nat.le_of_dvd (by norm_num) hqdvd)
+        (not_le.mpr hq.one_lt)
+  | cons r qs ih =>
+      simp only [List.foldr_cons] at hn
+      subst hn
+      rcases (hq.dvd_mul.mp hqdvd) with h | h
+      · have hr : r.Prime := hprimes r (by simp)
+        have : q = r := (Nat.prime_dvd_prime_iff_eq hq hr).mp h
+        simp [this]
+      · have hmem : q ∈ qs :=
+          ih _ h rfl (fun s hs => hprimes s (by simp [hs]))
+        simp [hmem]
+
+/-- Generic Pratt node: `powMod` data + factorisation of `p - 1`
+(with multiplicity) + primality of the listed factors gives
+`p.Prime`, via Mathlib `lucas_primality` exactly as in the
+checked conditional `prime_P`. -/
+theorem prime_of_pratt_data {p a : ℕ} {qs : List ℕ} (hp : 1 < p)
+    (hfac : p - 1 = qs.foldr (· * ·) 1)
+    (hprimes : ∀ r ∈ qs, r.Prime)
+    (hbound : p - 1 < 2 ^ 59)
+    (hone : powMod 60 a (p - 1) p = 1)
+    (hne : ∀ q ∈ qs, powMod 60 a ((p - 1) / q) p ≠ 1) :
+    p.Prime := by
+  apply lucas_primality p (a : ZMod p)
+  · exact zmod_pow_eq_one_of_powMod (by omega) hbound hone
+  · intro q hq hqdvd
+    have hmem : q ∈ qs := prime_dvd_mem q (p - 1) qs hq hqdvd hfac hprimes
+    exact zmod_pow_ne_one_of_powMod hp
+      (lt_of_le_of_lt (Nat.div_le_self _ _) hbound) rfl (hne q hmem)
+
+/- Internal nodes, leaves first.  Factor lists carry multiplicity
+(e.g. `1450 = 2 * 5 * 5 * 29`, `17442 = 2 * 3^3 * 17 * 19`);
+the `hne` goal for a repeated prime is the same `pratt_*`
+component twice.  Witnesses/factorisations from the checked
+finite-certs file; multiplicities re-verified in Python. -/
+
+theorem prime_1451 : Nat.Prime 1451 := by
+  refine prime_of_pratt_data (a := 2) (qs := [2, 5, 5, 29])
+    (by norm_num) (by decide) ?_ (by decide) pratt_1451.1 ?_
+  · intro r hr; simp only [List.mem_cons, List.not_mem_nil,
+      or_false] at hr
+    rcases hr with rfl | rfl | rfl | rfl <;> norm_num
+  · intro q hq; simp only [List.mem_cons, List.not_mem_nil,
+      or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl
+    · rw [pratt_1451.2.1]; norm_num
+    · rw [pratt_1451.2.2.1]; norm_num
+    · rw [pratt_1451.2.2.1]; norm_num
+    · rw [pratt_1451.2.2.2]; norm_num
+
+theorem prime_2903 : Nat.Prime 2903 := by
+  refine prime_of_pratt_data (a := 5) (qs := [2, 1451])
+    (by norm_num) (by decide) ?_ (by decide) pratt_2903.1 ?_
+  · intro r hr; simp only [List.mem_cons, List.not_mem_nil,
+      or_false] at hr
+    rcases hr with rfl | rfl
+    · norm_num
+    · exact prime_1451
+  · intro q hq; simp only [List.mem_cons, List.not_mem_nil,
+      or_false] at hq
+    rcases hq with rfl | rfl
+    · rw [pratt_2903.2.1]; norm_num
+    · rw [pratt_2903.2.2]; norm_num
+
+theorem prime_191 : Nat.Prime 191 := by
+  refine prime_of_pratt_data (a := 19) (qs := [2, 5, 19])
+    (by norm_num) (by decide) ?_ (by decide) pratt_191.1 ?_
+  · intro r hr; simp only [List.mem_cons, List.not_mem_nil,
+      or_false] at hr
+    rcases hr with rfl | rfl | rfl <;> norm_num
+  · intro q hq; simp only [List.mem_cons, List.not_mem_nil,
+      or_false] at hq
+    rcases hq with rfl | rfl | rfl
+    · rw [pratt_191.2.1]; norm_num
+    · rw [pratt_191.2.2.1]; norm_num
+    · rw [pratt_191.2.2.2]; norm_num
+
+theorem prime_17443 : Nat.Prime 17443 := by
+  refine prime_of_pratt_data (a := 2) (qs := [2, 3, 3, 3, 17, 19])
+    (by norm_num) (by decide) ?_ (by decide) pratt_17443.1 ?_
+  · intro r hr; simp only [List.mem_cons, List.not_mem_nil,
+      or_false] at hr
+    rcases hr with rfl | rfl | rfl | rfl | rfl | rfl <;> norm_num
+  · intro q hq; simp only [List.mem_cons, List.not_mem_nil,
+      or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl | rfl
+    · rw [pratt_17443.2.1]; norm_num
+    · rw [pratt_17443.2.2.1]; norm_num
+    · rw [pratt_17443.2.2.1]; norm_num
+    · rw [pratt_17443.2.2.1]; norm_num
+    · rw [pratt_17443.2.2.2.1]; norm_num
+    · rw [pratt_17443.2.2.2.2]; norm_num
+
+theorem prime_58061 : Nat.Prime 58061 := by
+  refine prime_of_pratt_data (a := 3) (qs := [2, 2, 5, 2903])
+    (by norm_num) (by decide) ?_ (by decide) pratt_58061.1 ?_
+  · intro r hr; simp only [List.mem_cons, List.not_mem_nil,
+      or_false] at hr
+    rcases hr with rfl | rfl | rfl | rfl
+    · norm_num
+    · norm_num
+    · norm_num
+    · exact prime_2903
+  · intro q hq; simp only [List.mem_cons, List.not_mem_nil,
+      or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl
+    · rw [pratt_58061.2.1]; norm_num
+    · rw [pratt_58061.2.1]; norm_num
+    · rw [pratt_58061.2.2.1]; norm_num
+    · rw [pratt_58061.2.2.2]; norm_num
+
+theorem prime_6663227 : Nat.Prime 6663227 := by
+  refine prime_of_pratt_data (a := 2) (qs := [2, 191, 17443])
+    (by norm_num) (by decide) ?_ (by decide) pratt_6663227.1 ?_
+  · intro r hr; simp only [List.mem_cons, List.not_mem_nil,
+      or_false] at hr
+    rcases hr with rfl | rfl | rfl
+    · norm_num
+    · exact prime_191
+    · exact prime_17443
+  · intro q hq; simp only [List.mem_cons, List.not_mem_nil,
+      or_false] at hq
+    rcases hq with rfl | rfl | rfl
+    · rw [pratt_6663227.2.1]; norm_num
+    · rw [pratt_6663227.2.2.1]; norm_num
+    · rw [pratt_6663227.2.2.2]; norm_num
+
+theorem prime_87555989 : Nat.Prime 87555989 := by
+  refine prime_of_pratt_data (a := 2) (qs := [2, 2, 13, 29, 58061])
+    (by norm_num) (by decide) ?_ (by decide) pratt_87555989.1 ?_
+  · intro r hr; simp only [List.mem_cons, List.not_mem_nil,
+      or_false] at hr
+    rcases hr with rfl | rfl | rfl | rfl | rfl
+    · norm_num
+    · norm_num
+    · norm_num
+    · norm_num
+    · exact prime_58061
+  · intro q hq; simp only [List.mem_cons, List.not_mem_nil,
+      or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl
+    · rw [pratt_87555989.2.1]; norm_num
+    · rw [pratt_87555989.2.1]; norm_num
+    · rw [pratt_87555989.2.2.1]; norm_num
+    · rw [pratt_87555989.2.2.2.1]; norm_num
+    · rw [pratt_87555989.2.2.2.2]; norm_num
+
+/-- `P` prime, no labelled hypotheses (modulo this draft's
+serialized check).  Replaces conditional `prime_P`. -/
+theorem prime_P_unconditional : Nat.Prime P := by
+  refine prime_of_pratt_data (a := 2)
+    (qs := [2, 2, 13, 6663227, 87555989])
+    (by decide) (by decide) ?_ (by decide)
+    pratt_30337082355658157.1 ?_
+  · intro r hr; simp only [List.mem_cons, List.not_mem_nil,
+      or_false] at hr
+    rcases hr with rfl | rfl | rfl | rfl | rfl
+    · norm_num
+    · norm_num
+    · norm_num
+    · exact prime_6663227
+    · exact prime_87555989
+  · intro q hq; simp only [List.mem_cons, List.not_mem_nil,
+      or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl
+    · show powMod 60 2 ((30337082355658157 - 1) / 2)
+          30337082355658157 ≠ 1
+      rw [pratt_30337082355658157.2.1]; norm_num
+    · show powMod 60 2 ((30337082355658157 - 1) / 2)
+          30337082355658157 ≠ 1
+      rw [pratt_30337082355658157.2.1]; norm_num
+    · show powMod 60 2 ((30337082355658157 - 1) / 13)
+          30337082355658157 ≠ 1
+      rw [pratt_30337082355658157.2.2.1]; norm_num
+    · show powMod 60 2 ((30337082355658157 - 1) / 6663227)
+          30337082355658157 ≠ 1
+      rw [pratt_30337082355658157.2.2.2.1]; norm_num
+    · show powMod 60 2 ((30337082355658157 - 1) / 87555989)
+          30337082355658157 ≠ 1
+      rw [pratt_30337082355658157.2.2.2.2]; norm_num
+
+/-! ## §2. `FiniteCertBridge` with real fields (was: three `True`s)
+
+Design rule: every field is either (a) finite data, in
+principle `decide`/`ring`-checkable once transported from the
+function-language identities already checked in the
+finite-certs file, or (b) a named generic/local-theory
+implication whose hypotheses are exactly that finite data.
+No field is `True`, and no conclusion is smuggled into a
+data field. -/
+
+/-- `g` over `ℤ` first, so all reductions are honest `map`s
+(function form over `ℚ`: `gPoly`). -/
+noncomputable def gZ : ℤ[X] :=
+  X ^ 13 + C 4 * (X ^ 12 + X ^ 11 + X ^ 10 + X ^ 9 + X ^ 8 + X ^ 7 +
+    X ^ 6 + X ^ 5 + X ^ 4 + X ^ 3 + X ^ 2 + X + 1)
+
+noncomputable def gP : ℚ[X] := gZ.map (algebraMap ℤ ℚ)
+
+/-- `g mod 5`. -/
+noncomputable def g5 : (ZMod 5)[X] := gZ.map (algebraMap ℤ (ZMod 5))
+
+/-- Rabin data over `𝔽₅`: exactly what the checked identities
+`g5_step0..12` (`x^(5^13) = x mod g`) and `g5_bezout`
+(`gcd(g, x^5 - x) = 1`) transport to.  Finite glue, not theory:
+the transport is polynomial-identity bookkeeping
+(`Polynomial.eval`/`map` of the `ℚ`-identities, coefficients
+`-2..2`), to be written once. -/
+structure RabinData where
+  dvd_frobenius : g5 ∣ X ^ (5 ^ 13) - X
+  coprime_frobenius5 : IsCoprime g5 (X ^ 5 - X)
+  monic : g5.Monic
+  natDegree_eq : g5.natDegree = 13
+
+/-- Factorisation certificate at an odd bad prime: explicit
+factors, product identity (checked instances:
+`g_factor_mod17`, `g_factor_modP`, in function form),
+irreducibility of each factor (finite Rabin/powmod data per
+factor, degrees `1,1,10` at 17 and `1,2,4,5` at `P`), and the
+degree list.  Order is pinned to factormod order by the
+`local17_*`/`localP_*` fields of `FiniteCertBridgeV2` against
+`localFactors17`/`localFactorsP` below (at 17 this differs from
+idealfactor order; see the data comment there). -/
+structure LocalFactorData (p : ℕ) [Fact p.Prime] where
+  factors : List (ZMod p)[X]
+  exponents : List ℕ
+  prod_eq : (factors.zip exponents).foldr
+      (fun fe acc => fe.1 ^ fe.2 * acc) 1 =
+    gZ.map (algebraMap ℤ (ZMod p))
+  irreducible_all : ∀ h ∈ factors, Irreducible h
+  monic_all : ∀ h ∈ factors, h.Monic
+  /-- `[1,1,10]` at 17, `[1,2,4,5]` at `P` (factormod order). -/
+  expected_degrees : List ℕ
+  degrees : factors.map Polynomial.natDegree = expected_degrees
+
+/-- Residue Legendre reading: the `((p^f - 1)/2)`-power of a
+generator in the residue field `(ZMod p)[X]/(h)` is the
+prescribed sign.  Finite powmod-poly computation per
+(generator, factor) pair; sign tables inlined below
+(`legendreSigns17`/`legendreSignsP`, 42 + 56 readings). -/
+def LegendreReading (p : ℕ) (h u : (ZMod p)[X]) (s : ℤ) : Prop :=
+  (Ideal.Quotient.mk (Ideal.span {h}) u) ^
+      ((p ^ h.natDegree - 1) / 2) =
+    Ideal.Quotient.mk (Ideal.span {h}) (C (s : ZMod p))
+
+/-- Eisenstein polynomial for `π = z^7/2` at 2: the minimal
+polynomial of `π`, coefficients (low-to-high)
+`[2, 4, -6, -12, 18, 36, 2, 4, 78, 156, 270, 540, 1094, 1]`.
+CORRECTION (h2_c7_bridge_data.md §3): the `X^3` coefficient is
+`-12`; this file previously had `+12` (sign error, all other
+coefficients agreed).  `eisP(π) = 0` verified in `K` in the data
+script; the Lean identification stays in the labelled fields. -/
+noncomputable def eisP : ℤ[X] :=
+  X ^ 13 + C 1094 * X ^ 12 + C 540 * X ^ 11 + C 270 * X ^ 10 +
+  C 156 * X ^ 9 + C 78 * X ^ 8 + C 4 * X ^ 7 + C 2 * X ^ 6 +
+  C 36 * X ^ 5 + C 18 * X ^ 4 - C 12 * X ^ 3 - C 6 * X ^ 2 +
+  C 4 * X + C 2
+
+/-! ### Inlined finite data (h2_c7_bridge_data.out, 2026-12-19)
+
+Generator order everywhere: `-1, fu1..fu6, pi_2, pi_17_1,
+pi_17_2, pi_17_3, pi_P_1..pi_P_4` (idealfactor order).
+Coefficients are low-to-high.  Norms were verified in the
+data script three ways (PARI `nfeltnorm`, Python resultant,
+expected factored form); that is NOT a Lean proof -- the
+`resultant_values`/`legendre_readings*` fields below remain
+the labelled Lean obligations over this concrete data. -/
+
+/-- Polynomial from low-to-high coefficients. -/
+noncomputable def polyOfCoeffs {R : Type*} [Semiring R] : List R → R[X]
+  | [] => 0
+  | c :: cs => C c + X * polyOfCoeffs cs
+
+/-- The 15 generator lifts in the `z`-basis (`z^0..z^12`). -/
+noncomputable def genLiftsQ : List ℚ[X] :=
+  [polyOfCoeffs [-1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], polyOfCoeffs [1, 1, 0, 0, 0, 0, 0, 3/2,
+    1/2, 0, 0, 0, 0], polyOfCoeffs [-1, 3, 1, 2, 2, -1, 1, 1/2, 3/2, 7/2, 1, 3/2, 1/2],
+    polyOfCoeffs [-1, 1, -1, -2, -2, -2, 1, -1, 1, -5/2, -1, -3, -1], polyOfCoeffs [11, -2, 13,
+    -1, 13, 2, 11, 4, 15/2, 11/2, 4, 7, 2], polyOfCoeffs [11, 19, 5, 3, 13, 7, 4, 16, 14, 3, 15/2,
+    10, 5/2], polyOfCoeffs [-17, -24, -18, -4, 6, 5, -8, -45/2, -26, -14, 7/2, 11, 3],
+    polyOfCoeffs [0, 0, 0, 0, 0, 0, 0, 3/2, 1/2, 0, 0, 0, 0], polyOfCoeffs [-1, 0, -1, 0, 0, -1,
+    0, -1, -1/2, 0, 0, 0, 0], polyOfCoeffs [1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], polyOfCoeffs
+    [1, 7, -9, 6, -3, 10, -2, 4, -4, 11/2, 5/2, -9/2, -3/2], polyOfCoeffs [19, 9, -14, -8, 11, 1,
+    -22, -16, 3, -7, -30, -24, -5], polyOfCoeffs [89, -213, -205, -178, 7, -273, 26, -131, 67/2,
+    -27/2, 59, -287/2, -56], polyOfCoeffs [-37707, -79879, -64669, 53799, 19636, 102290, -25236,
+    76597/2, -55534, 84895, 69169, 193955/2, 28707], polyOfCoeffs [1303799, -1914316, -5599044,
+    -5828557, -2511587, 696504, -308989, -2788404, -3768014, -3762211, -2806844, -2346909,
+    -573819]]
+
+/-- Norms, same order: `-1`x6 (`-1,fu1..fu5`), `1` (`fu6`), `2`, `-17, 17, -17^10`,
+`-P, P^2, -P^4, -P^5`. -/
+def genNormsQ : List ℚ :=
+  [-1, -1, -1, -1, -1, -1, 1, 2, -17, 17, -(17 : ℚ) ^ 10, -(P : ℚ), (P : ℚ) ^ 2, -(P : ℚ) ^ 4, -(P : ℚ) ^ 5]
+
+/-- Concrete `norm_table` (was an abstract field). -/
+noncomputable def normTableData : List (ℚ[X] × ℚ) := genLiftsQ.zip genNormsQ
+
+theorem genLiftsQ_length : genLiftsQ.length = 15 := by decide
+theorem normTableData_length : normTableData.length = 15 := by decide
+
+/-- `g mod 17` factors, factormod order: `(z+4)^2, (z+14), h10`.
+Note the order differs from idealfactor order: `pi_17_1`
+vanishes mod factor 1, `pi_17_2` mod factor 0, `pi_17_3`
+mod factor 2. -/
+noncomputable def localFactors17 : List (ZMod 17)[X] :=
+  [polyOfCoeffs [4, 1], polyOfCoeffs [14, 1], polyOfCoeffs [7, 3, 9, 1, 5, 10, 8, 10, 0, 16, 1]]
+def localExponents17 : List ℕ := [2, 1, 1]
+def localDegrees17 : List ℕ := [1, 1, 10]
+
+/-- `g mod P` factors, factormod order (= idealfactor order:
+`pi_P_i` vanishes mod factor `i-1`). -/
+noncomputable def localFactorsP : List (ZMod P)[X] :=
+  [polyOfCoeffs [10834672269877916, 1], polyOfCoeffs [1466007346845110, 6603061861840306, 1],
+    polyOfCoeffs [7557597912793864, 18419103009262977, 26898302809395411, 27871518014919446, 1],
+    polyOfCoeffs [288582705278375, 28065914531553609, 19745991205897273, 16283576872494670,
+    4530240294800734, 1]]
+def localExponentsP : List ℕ := [2, 1, 1, 1]
+def localDegreesP : List ℕ := [1, 2, 4, 5]
+
+/-- Generator lifts mod 17 (denominator 2 inverted mod 17),
+same generator order. -/
+noncomputable def genLifts17 : List (ZMod 17)[X] :=
+  [polyOfCoeffs [16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], polyOfCoeffs [1, 1, 0, 0, 0, 0, 0, 10,
+    9, 0, 0, 0, 0], polyOfCoeffs [16, 3, 1, 2, 2, 16, 1, 9, 10, 12, 1, 10, 9], polyOfCoeffs [16,
+    1, 16, 15, 15, 15, 1, 16, 1, 6, 16, 14, 16], polyOfCoeffs [11, 15, 13, 16, 13, 2, 11, 4, 16,
+    14, 4, 7, 2], polyOfCoeffs [11, 2, 5, 3, 13, 7, 4, 16, 14, 3, 16, 10, 11], polyOfCoeffs [0,
+    10, 16, 13, 6, 5, 9, 3, 8, 3, 12, 11, 3], polyOfCoeffs [0, 0, 0, 0, 0, 0, 0, 10, 9, 0, 0, 0,
+    0], polyOfCoeffs [16, 0, 16, 0, 0, 16, 0, 16, 8, 0, 0, 0, 0], polyOfCoeffs [1, 0, 1, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0], polyOfCoeffs [1, 7, 8, 6, 14, 10, 15, 4, 13, 14, 11, 4, 7], polyOfCoeffs
+    [2, 9, 3, 9, 11, 1, 12, 1, 3, 10, 4, 10, 12], polyOfCoeffs [4, 8, 16, 9, 7, 16, 9, 5, 8, 12,
+    8, 1, 12], polyOfCoeffs [16, 4, 16, 11, 1, 1, 9, 6, 5, 14, 13, 1, 11], polyOfCoeffs [1, 3, 8,
+    12, 10, 14, 3, 4, 2, 8, 9, 9, 16]]
+
+/-- Generator lifts mod `P` (denominator 2 inverted mod `P`),
+same generator order. -/
+noncomputable def genLiftsP : List (ZMod P)[X] :=
+  [polyOfCoeffs [30337082355658156, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], polyOfCoeffs [1, 1, 0, 0,
+    0, 0, 0, 15168541177829080, 15168541177829079, 0, 0, 0, 0], polyOfCoeffs [30337082355658156,
+    3, 1, 2, 2, 30337082355658156, 1, 15168541177829079, 15168541177829080, 15168541177829082, 1,
+    15168541177829080, 15168541177829079], polyOfCoeffs [30337082355658156, 1, 30337082355658156,
+    30337082355658155, 30337082355658155, 30337082355658155, 1, 30337082355658156, 1,
+    15168541177829076, 30337082355658156, 30337082355658154, 30337082355658156], polyOfCoeffs [11,
+    30337082355658155, 13, 30337082355658156, 13, 2, 11, 4, 15168541177829086, 15168541177829084,
+    4, 7, 2], polyOfCoeffs [11, 19, 5, 3, 13, 7, 4, 16, 14, 3, 15168541177829086, 10,
+    15168541177829081], polyOfCoeffs [30337082355658140, 30337082355658133, 30337082355658139,
+    30337082355658153, 6, 5, 30337082355658149, 15168541177829056, 30337082355658131,
+    30337082355658143, 15168541177829082, 11, 3], polyOfCoeffs [0, 0, 0, 0, 0, 0, 0,
+    15168541177829080, 15168541177829079, 0, 0, 0, 0], polyOfCoeffs [30337082355658156, 0,
+    30337082355658156, 0, 0, 30337082355658156, 0, 30337082355658156, 15168541177829078, 0, 0, 0,
+    0], polyOfCoeffs [1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], polyOfCoeffs [1, 7,
+    30337082355658148, 6, 30337082355658154, 10, 30337082355658155, 4, 30337082355658153,
+    15168541177829084, 15168541177829081, 15168541177829074, 15168541177829077], polyOfCoeffs [19,
+    9, 30337082355658143, 30337082355658149, 11, 1, 30337082355658135, 30337082355658141, 3,
+    30337082355658150, 30337082355658127, 30337082355658133, 30337082355658152], polyOfCoeffs [89,
+    30337082355657944, 30337082355657952, 30337082355657979, 7, 30337082355657884, 26,
+    30337082355658026, 15168541177829112, 15168541177829065, 59, 15168541177828935,
+    30337082355658101], polyOfCoeffs [30337082355620450, 30337082355578278, 30337082355593488,
+    53799, 19636, 102290, 30337082355632921, 15168541177867377, 30337082355602623, 84895, 69169,
+    15168541177926056, 28707], polyOfCoeffs [1303799, 30337082353743841, 30337082350059113,
+    30337082349829600, 30337082353146570, 696504, 30337082355349168, 30337082352869753,
+    30337082351890143, 30337082351895946, 30337082352851313, 30337082353311248,
+    30337082355084338]]
+
+/-- Legendre signs at 17, rows = generators, columns =
+`localFactors17`; `0` = valuation `> 0` at that factor
+(the generator's own prime ideal), excluded: 42 readings. -/
+def legendreSigns17 : List (List ℤ) :=
+  [[1, 1, 1], [-1, -1, -1], [-1, 1, 1], [-1, 1, 1], [1, 1, 1], [-1, -1, -1], [1, -1, -1], [1, 1,
+    1], [1, 0, -1], [0, -1, -1], [1, 1, 0], [1, -1, 1], [1, 1, 1], [1, -1, -1], [1, 1, -1]]
+
+/-- Legendre signs at `P`, columns = `localFactorsP`;
+`0` excluded as above: 56 readings. -/
+def legendreSignsP : List (List ℤ) :=
+  [[1, 1, 1, 1], [1, 1, -1, -1], [1, -1, 1, -1], [-1, -1, -1, 1], [-1, -1, -1, 1], [-1, -1, -1,
+    1], [-1, -1, 1, -1], [-1, 1, 1, -1], [-1, -1, 1, 1], [1, 1, -1, 1], [-1, 1, -1, -1], [0, -1,
+    -1, -1], [1, 0, -1, -1], [1, -1, 0, -1], [-1, -1, 1, 0]]
+
+theorem legendreSigns17_count :
+    (legendreSigns17.flatten.filter (· ≠ 0)).length = 42 := by decide
+theorem legendreSignsP_count :
+    (legendreSignsP.flatten.filter (· ≠ 0)).length = 56 := by decide
+
+/-- `vec2` masks (coords: 0 = `π`, 1-13 = `1 + π^{1,3,...,25}`,
+14 = `1 + π^26`), same generator order. -/
+def vec2MasksData : List ℕ :=
+  [384, 6402, 7330, 7000, 12324, 8912, 10962, 4225, 25804, 1280, 17512, 21632, 12940, 12806,
+    24960]
+
+/-- Denominator `d` with `A(π) = gen`, `A ∈ ℚ[X]`; `d ∈ {1,243,729}`.
+No `ℤ[X]` representative of `gen` in the `π`-basis exists
+(monic `eisP` division), so the integral object is
+`B = d^2 * A` below -- same square class (`d^2` a square). -/
+def vec2DData : List ℕ :=
+  [1, 729, 243, 243, 729, 729, 729, 729, 729, 243, 729, 243, 729, 243, 729]
+
+/-- `B = d^2 * A ∈ ℤ[X]`, coefficients `X^0..X^12`, same order.
+This replaces the old `vec2_gens : Fin 15 → ℤ[X]`, which
+could not literally be the generators. -/
+noncomputable def vec2GensBData : List ℤ[X] :=
+  [polyOfCoeffs [-1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], polyOfCoeffs [529983, 1589949, 1594323,
+    1603071, 1589949, 1563705, 1562247, 1559331, 1502469, 1388745, 1191915, 798255, 729],
+    polyOfCoeffs [-2187, -52731, -89181, 559629, 1833192, 3073950, 1810593, 8267103, 15802776,
+    22736295, 19861848, 55288332, 50544], polyOfCoeffs [-72171, 346032, 978561, 15066, -767394,
+    356967, 1050003, -1492020, -7143714, -16883397, -30071493, -57689172, -52731], polyOfCoeffs
+    [-5660685, 170586, 14582916, -4914189, -35912727, -6022998, -16923735, -112934493, -40138011,
+    -284288130, -160884468, -1806525423, -1651914], polyOfCoeffs [-3585951, 4098438, 34478055,
+    33426108, -16787412, -36277956, -49077738, -56711097, 13476294, 103665987, 468971532,
+    -582299685, -532899], polyOfCoeffs [346275, -34740495, -87624342, -63825408, -34235298,
+    -251260056, -400366800, -290462031, -247314708, 551314269, 511239681, 3712869900, 3394953],
+    polyOfCoeffs [1458, 1594323, -8748, 1594323, 21870, 1594323, -29160, 1594323, 21870, 1594323,
+    -8748, 1594323, 1458], polyOfCoeffs [691821, -411156, -3665412, -522693, 6217641, 3545127,
+    -8312058, 19523349, 33393303, 82010313, 17073909, 333231003, 304722], polyOfCoeffs [54189,
+    -6804, 14580, 12150, 487701, -46170, 1058022, -63180, 1404783, -340200, 1469664, -1327266,
+    -1215], polyOfCoeffs [-13130019, -2156382, 58723137, -18047124, -153116244, -824499, 42288561,
+    5837103, -373703625, -657493119, -107598213, -3832872777, -3505032], polyOfCoeffs [-1604529,
+    -4267080, 16908183, 8866584, -35534619, -9714168, 18538227, -88881624, 1543536, -475344936,
+    256764978, -1408091688, -1287900], polyOfCoeffs [237949245, 106756218, -656797653, 242089965,
+    411934572, 1697313204, -2922305121, 7493460255, 2204327601, 16725443355, -5401955610,
+    42849901935, 39190311], polyOfCoeffs [-1946448711, -7375053159, -41868469161, -20908144278,
+    -31589478036, -2824535286, -176946166332, 141776405514, -219294970191, 855677941443,
+    226872287073, 2267689052988, 2073588498], polyOfCoeffs [409222420083, 646748112438,
+    4507475435604, -16717596127812, -37342017414108, -23502035326194, -95833612906335,
+    -118667996733996, -346590674332704, -345089793790170, -519007020730290, -733962655287792,
+    -670767282441]]
+
+theorem vec2GensBData_length : vec2GensBData.length = 15 := by decide
+
+/-- Basis factor at coordinate `k`: `π` at 0, `1 + π^{2k-1}`
+at `1 ≤ k ≤ 13`, `1 + π^26` at 14 (as polynomials in `X = π`). -/
+noncomputable def vec2BasisFactor : ℕ → ℤ[X]
+  | 0 => X
+  | 14 => 1 + X ^ 26
+  | k => 1 + X ^ (2 * k - 1)
+
+/-- Basis product `P_b` for a mask: product over set coords.
+In particular `v_π(P_b) ≤ 1` (only coord 0 contributes `π`). -/
+noncomputable def vec2BasisProdOfMask (m : ℕ) : ℤ[X] :=
+  (List.range 15).foldr
+    (fun k acc => if Nat.testBit m k then vec2BasisFactor k * acc
+      else acc) 1
+
+noncomputable def vec2BasisProd (i : Fin 15) : ℤ[X] :=
+  vec2BasisProdOfMask (vec2MasksData.getD i.val 0)
+
+noncomputable def vec2GenB (i : Fin 15) : ℤ[X] := vec2GensBData.getD i.val 0
+
+def vec2D (i : Fin 15) : ℕ := vec2DData.getD i.val 0
+
+/-- Instances for the `LocalFactorData 17` / `LocalFactorData P`
+fields of `FiniteCertBridgeV2` below (`haveI` cannot appear inside
+a structure declaration; `prime_P_unconditional` is §1). -/
+instance : Fact (Nat.Prime 17) := ⟨by norm_num⟩
+
+instance : Fact (Nat.Prime P) := ⟨prime_P_unconditional⟩
+
+structure FiniteCertBridgeV2 where
+  /-- (B-finite) Rabin data from `g5_step*` + `g5_bezout`. -/
+  rabin_data : RabinData
+  /-- (B-generic) Rabin: an irreducible factor of `g5` has
+  degree dividing 13 (`natDegree_dvd_of_dvd_X_pow_card_pow_sub_X`
+  on `X^(5^13) - X`) and degree ≠ 1 (coprimality with
+  `X^5 - X`), hence degree 13, so `g5` is irreducible;
+  `Polynomial.Monic.irreducible_of_irreducible_map` lifts to
+  `ℤ`, Gauss to `ℚ`.  Generic lemma, no descent theory.
+  LABELLED until that proof is written. -/
+  rabin_bridge : RabinData → Irreducible gP
+  /-- (C-generic) PRS resultant step.  Route:
+  `resultant_add_mul_left`, `resultant_add_left_deg`,
+  `resultant_C_left/right`.  Generic lemma.  LABELLED. -/
+  prs_step : ∀ (a b q r : ℚ[X]) (m n s : ℕ),
+    a = q * b + r → a.natDegree = m → b.natDegree = n →
+    r.natDegree = s → s < n →
+    resultant a b m n =
+      (-1 : ℚ) ^ (n * (m - s)) * b.leadingCoeff ^ (m - s) *
+        resultant r b s n
+  /-- (C-finite) Resultant values for the concrete inlined
+  `normTableData` (15 lifts/norms above, incl. `π_P,2/3/4`;
+  values verified in the data script, Lean proof still owed --
+  read off PRS chains via `prs_step`, or a CRT/Hadamard
+  certificate for the large `π_P` lifts).  Signs are as inlined:
+  `N = -1` (`-1,fu1..fu5`), `+1` (`fu6`), `2`, `-17, 17, -17^10`,
+  `-P, P^2, -P^4, -P^5`.  Note `deg pi_2 = 8` and `-1` is
+  constant, hence `uN.1.natDegree` rather than a fixed degree. -/
+  resultant_values : ∀ uN ∈ normTableData,
+    resultant gP uN.1 13 uN.1.natDegree = uN.2
+  disc_value : resultant gP (derivative gP) 13 12 =
+    2 ^ 24 * 17 * (P : ℚ)
+  /-- (D-finite) Factorisations at 17 and `P`, pinned to the
+  inlined factormod-order factors/exponents/degrees.  The
+  remaining content of `LocalFactorData` (product identity,
+  irreducibility, monicity, degrees) is then a finite obligation
+  over concrete polynomials, not over an unspecified list. -/
+  local17 : LocalFactorData 17
+  local17_factors : local17.factors = localFactors17
+  local17_exponents : local17.exponents = localExponents17
+  local17_expected_degrees :
+    local17.expected_degrees = localDegrees17
+  localP : LocalFactorData P
+  localP_factors : localP.factors = localFactorsP
+  localP_exponents : localP.exponents = localExponentsP
+  localP_expected_degrees : localP.expected_degrees = localDegreesP
+  /-- (D-finite) Residue Legendre readings for the inlined sign
+  tables: row `i` = generator (inlined lift mod `p`), column
+  `j` = factor (factormod order), entry `s ∈ {+1,-1}`; `s = 0`
+  entries (generator's own prime ideal, valuation 1) are
+  excluded -- 42 readings at 17, 56 at `P`
+  (`legendreSigns17_count`/`legendreSignsP_count`), not `15 * s`. -/
+  legendre_readings17 : ∀ (i j : ℕ) (u h : (ZMod 17)[X])
+      (row : List ℤ) (s : ℤ),
+    genLifts17[i]? = some u →
+    localFactors17[j]? = some h →
+    legendreSigns17[i]? = some row →
+    row[j]? = some s → s ≠ 0 →
+    LegendreReading 17 h u s
+  legendre_readingsP : ∀ (i j : ℕ) (u h : (ZMod P)[X])
+      (row : List ℤ) (s : ℤ),
+    genLiftsP[i]? = some u →
+    localFactorsP[j]? = some h →
+    legendreSignsP[i]? = some row →
+    row[j]? = some s → s ≠ 0 →
+    LegendreReading P h u s
+  /-- (E-finite) `vec2` rows as exact ADDITIVE identities over
+  `ℤ[X]` for the concrete `B_i = d_i^2 * A_i` (`vec2GenB`) and
+  concrete basis products `P_b` (`vec2BasisProd`):
+  `B = P_b * w^2 + 2^27 * u + eisP * s`.
+  CORRECTIONS (h2_c7_bridge_data.md §3): the old multiplicative
+  form `gen = P_b * w^2 * (1 + 2^27 * t) + eisP * s` is FALSE
+  over `ℤ[X]` -- the exact `t` has odd denominators `> 1` for
+  every generator (it holds over `ℤ_(2)[X]`); and `gen` itself
+  has no `ℤ[X]` representative in the `π`-basis, hence `B`.
+  Witnesses `w, u, s` are finite data verified exactly in
+  `h2_c7_bridge_data.out` §3 but NOT inlined here (`u` degree
+  52-126, `s` degree 39-113); `w(0)` is odd for all 15, which
+  is the hypothesis the perturbation property below consumes. -/
+  vec2_identities : ∀ i : Fin 15, ∃ w u s : ℤ[X],
+    Odd (w.coeff 0) ∧
+    vec2GenB i =
+      vec2BasisProd i * w ^ 2 + C (2 ^ 27) * u + eisP * s
+  /-- (E-theory) Local square-class properties, LABELLED
+  (G5: `1 + π^27·(unit)` is a square in `K₂`,
+  `K₂ˣ/(K₂ˣ)² ≅ 𝔽₂^15`; no Mathlib local-field/Hensel for
+  `K₂`).  `vec2_perturbation` is RESTRICTED to basis products
+  `P_b` (`v_π(P_b) ≤ 1`, only coord 0 contributes `π`) and
+  2-adic units `w` (`w(0)` odd): the ratio is then
+  `1 + π^350 * O_{K₂}`, a square.  The unrestricted additive
+  form `toSq (a + 2^27 * u) = toSq a` is FALSE for
+  `v_π(a) > 351`, and the old `vec2_one_add`
+  (`toSq (1 + 2^27 * t) = 1`) does not apply to the additive
+  identity (no factorisation of `P_b * w^2` out of the sum in
+  `ℤ[X]`), so both are replaced by this restricted field.
+  The conclusion (generator class = basis-product class) is
+  DERIVED in `vec2_class_eq` below, not assumed; the only
+  identification assumed is `vec2_gen_class_eq_B`. -/
+  vec2_sq : Type
+  vec2_sq_group : CommGroup vec2_sq
+  vec2_toSq : ℤ[X] →* vec2_sq
+  vec2_perturbation : ∀ (i : Fin 15) (w u : ℤ[X]),
+    Odd (w.coeff 0) →
+    vec2_toSq (vec2BasisProd i * w ^ 2 + C (2 ^ 27) * u) =
+      vec2_toSq (vec2BasisProd i)
+  vec2_mod_eis : ∀ a s : ℤ[X], vec2_toSq (a + eisP * s) = vec2_toSq a
+  /-- (E-identification) Square class of the actual generator
+  in `K₂`, and its identification with `B_i`: `A_i(π) = gen_i`
+  with `A_i ∈ ℚ[X]` of denominator `vec2D i ∈ {1, 243, 729}`,
+  `B_i = (vec2D i)^2 * A_i`, and `d_i^2` is a square, so `B_i`
+  and `gen_i` have the same `K₂` square class.  LABELLED: this
+  is the bridge between `vec2_toSq` on `ℤ[X]` and the generator
+  in `K₂`; it is not a statement about `ℤ[X]` alone. -/
+  vec2_gen_class : Fin 15 → vec2_sq
+  vec2_gen_class_eq_B : ∀ i : Fin 15,
+    vec2_gen_class i = vec2_toSq (vec2GenB i)
+
+/-- Derived: `B_i` has the square class of its basis product.
+Pure bookkeeping from the finite additive identity + the
+restricted perturbation and mod-`eisP` properties. -/
+theorem vec2_B_class_eq (H : FiniteCertBridgeV2) (i : Fin 15) :
+    H.vec2_toSq (vec2GenB i) =
+      H.vec2_toSq (vec2BasisProd i) := by
+  obtain ⟨w, u, s, hodd, hid⟩ := H.vec2_identities i
+  have hgroup : vec2GenB i =
+      (vec2BasisProd i * w ^ 2 + C (2 ^ 27) * u) + eisP * s := by
+    rw [hid]
+  rw [hgroup, H.vec2_mod_eis]
+  exact H.vec2_perturbation i w u hodd
+
+/-- Derived: each generator has the square class of its basis
+product (via the labelled `B_i = d_i^2 * A_i` identification). -/
+theorem vec2_class_eq (H : FiniteCertBridgeV2) (i : Fin 15) :
+    H.vec2_gen_class i = H.vec2_toSq (vec2BasisProd i) :=
+  (H.vec2_gen_class_eq_B i).trans (vec2_B_class_eq H i)
+
+/-! ## §3. G1/G2/G6 certificate shapes
+
+These are designs, not discharges: Mathlib has no Jacobian,
+Selmer group, or class-group computation.  The point is that
+each labelled field of the old bridge is now the conclusion
+of an explicit certificate shape whose finite parts are
+separated from its theory parts. -/
+
+/-- G1: 2-descent description.  `Alpha` = `K(S,2)` square
+classes, `localPred p` = `L_p` membership, `normSq` = norm a
+square.  Theory content: existence of `alpha` with this range
+(Stoll/Schaefer), automatic local conditions at good odd
+primes and `∞` (folded into `range_eq`: only `S = {2,17,P}`
+conditions appear).  Finite content: none — the rows are
+G4/G5.  LABELLED. -/
+structure G1Descent (SelmerClass Alpha : Type) where
+  alpha : SelmerClass → Alpha
+  alpha_injective : Function.Injective alpha
+  localPred : ℕ → Alpha → Prop
+  normSq : Alpha → Prop
+  range_eq : ∀ a : Alpha,
+    (∀ p ∈ [2, 17, P], localPred p a) → normSq a →
+    ∃ c : SelmerClass, alpha c = a
+  alpha_local : ∀ (c : SelmerClass) (p : ℕ),
+    p ∈ [2, 17, P] → localPred p (alpha c)
+  alpha_normSq : ∀ c : SelmerClass, normSq (alpha c)
+
+/-- G2: class number 1 + fundamental units, as a
+`bnfcertify`-shaped certificate.  Finite parts: the listed
+prime ideals are principal (explicit generators, equations in
+`K`), unit lifts are units (inverse certificates already
+checked in `ℚ[z]/(g)` form), saturation tests at small primes.
+Theory parts: Minkowski bound generation (`exists_ideal_in_class_of_norm_le`
+exists in Mathlib; bound here `≈ 4.03e6`, enumeration is not a
+`decide`), Dirichlet unit theorem (in Mathlib), signature
+`(1,6)`.  `Cl`/`IdealK` abstract until `K` is set up as a
+`NumberField` with ring of integers.  LABELLED. -/
+structure G2ClassUnits (K Cl IdealK : Type) [Field K]
+    (IsPrincipal : IdealK → Prop) (idealNorm : IdealK → ℕ)
+    (classOf : IdealK → Cl) where
+  fu : Fin 6 → Kˣ
+  class_card : Nat.card Cl = 1
+  unit_generation : ∀ u : Kˣ, ∃ (ε : Kˣ) (e : Fin 6 → ℤ),
+    (ε = 1 ∨ ε = -1) ∧
+    u = ε * fu 0 ^ e 0 * fu 1 ^ e 1 * fu 2 ^ e 2 *
+        fu 3 ^ e 3 * fu 4 ^ e 4 * fu 5 ^ e 5
+  /-- Unit rank exactly 6: independence of `fu1..fu6`
+  (Dirichlet + signature `(1,6)`; saturation is the finite
+  part — no `p`-th root of a listed unit for small `p`). -/
+  unit_independence : ∀ e : Fin 6 → ℤ,
+    fu 0 ^ e 0 * fu 1 ^ e 1 * fu 2 ^ e 2 *
+      fu 3 ^ e 3 * fu 4 ^ e 4 * fu 5 ^ e 5 = 1 →
+    ∀ i, e i = 0
+  /-- Minkowski certificate: every ideal class has a
+  representative of norm `≤ bound` (theory: Minkowski; exact
+  bound `M = 4025953.81...`, `floor(M) = 4025953`,
+  h2_c7_bridge_data.md §4), and every prime ideal of norm
+  `≤ bound` in the list is principal.  WARNING: that list has
+  285405 prime ideals, so this shape is NOT a usable finite
+  certificate as stated -- keep it labelled as the
+  `bnfcertify = 1` content, or replace it by a relation-matrix
+  certificate (what `bnfcertify` verifies internally); do not
+  inline the prime list.  Neither half is a `decide`. -/
+  minkowski_bound : ℕ
+  minkowski_representative : ∀ I : IdealK, ∃ J : IdealK,
+    idealNorm J ≤ minkowski_bound ∧ classOf J = classOf I
+  minkowski_primes : List IdealK
+  minkowski_primes_principal : ∀ I ∈ minkowski_primes,
+    IsPrincipal I
+  minkowski_primes_complete : ∀ I : IdealK,
+    idealNorm I ≤ minkowski_bound → I ∈ minkowski_primes ∨
+      ∃ J ∈ minkowski_primes, classOf J = classOf I
+
+/-- G6: rank bounds.  `rank_le` is no longer a bare inequality:
+it is the injectivity of `J(ℚ)/2J(ℚ) → Sel⁽²⁾` in coordinate
+form, from which `rank ≤ 1` is DERIVED below once
+`|Sel| = 2`.  `rank_ge_one` decomposes into the finite point
+(`c7_point`, checked in finite-certs), nontriviality of its
+descent class (`vec2(-z) = 4352`, layer 1), and the labelled
+implication torsion ⇒ trivial class + rank positivity. -/
+structure G6Rank (SelmerClass Pt : Type) (point : Pt)
+    (IsTorsion : Pt → Prop) (classOf : Pt → Coord) where
+  rank : ℕ
+  descent_injective : ∃ f : (Fin rank → ZMod 2) → SelmerClass,
+    Function.Injective f
+  /-- Finite: `vec2(-z) = 4352 = vec2(fu1·fu5·fu6)`
+  (layer 1, `basis_vec2_xor`) and point `(1,0)` on the curve
+  (`c7_point`).  Labelled: torsion ⇒ trivial descent class. -/
+  classOf_point : classOf point = basisCoord
+  torsion_class_zero : ∀ q : Pt, IsTorsion q → classOf q = zeroCoord
+  rank_ge_one : 1 ≤ rank
+
+/-- Derived: the known point is nontorsion. -/
+theorem point_nontorsion_of_g6 {SelmerClass Pt : Type}
+    {point : Pt} {IsTorsion : Pt → Prop} {classOf : Pt → Coord}
+    (H : G6Rank SelmerClass Pt point IsTorsion classOf) :
+    ¬ IsTorsion point := by
+  intro h
+  have hcoord : basisCoord = zeroCoord := by
+    rw [← H.classOf_point, H.torsion_class_zero point h]
+  exact absurd (congrArg (fun x : Coord => x.2.1) hcoord) (by decide)
+
+/-- Decomposed V2 bridge.  Compared with
+`C7SelmerCertificate`: no `selmer_dim` data, no
+`dim_eq_one_of_two`, no `rank_le_selmer` inequality field.
+Remaining labelled content is exactly
+`coord`/`coord_injective` (G1+G2+G3), `coord_local`
+(finite rows + G4/G5), `coord_surjective` (G2+G3 generation +
+G4/G5 dimension formulas — hardest), `rank_ge_one` (G6),
+plus the G6 injectivity shape and the dimension
+identification. -/
+structure C7SelmerBridgeV2 (SelmerClass : Type) where
+  coord : SelmerClass → Coord
+  coord_injective : Function.Injective coord
+  coord_local : ∀ a : SelmerClass, LocalEquations (coord a)
+  coord_surjective :
+    ∀ x : Coord, LocalEquations x → ∃ a : SelmerClass, coord a = x
+  rank : ℕ
+  descent_injective : ∃ f : (Fin rank → ZMod 2) → SelmerClass,
+    Function.Injective f
+  rank_ge_one : 1 ≤ rank
+
+/-- Two elements, from V2 alone: provisional old certificate
+with `selmer_dim = rank = 1` (both packaging fields trivial),
+then the checked `selmer_two_elements`.  This shows
+`dim_eq_one_of_two` was never load-bearing content. -/
+theorem two_elements_of_v2 {SelmerClass : Type}
+    (H : C7SelmerBridgeV2 SelmerClass) :
+    ∃ a b : SelmerClass, a ≠ b ∧ ∀ c : SelmerClass, c = a ∨ c = b :=
+  selmer_two_elements
+    { coord := H.coord
+      coord_injective := fun a b h => H.coord_injective h
+      coord_local := H.coord_local
+      coord_surjective := H.coord_surjective
+      selmer_dim := 1
+      rank := 1
+      dim_eq_one_of_two := fun _ => rfl
+      rank_le_selmer := le_refl 1
+      rank_ge_one := le_refl 1 }
+
+/-- `|Sel| = 2`.  Shape conversion (check-log error at the two
+former direct uses): `Nat.card_eq_two_iff` wants
+`∃ x y, x ≠ y ∧ {x, y} = Set.univ`, whereas
+`two_elements_of_v2` gives the `∀ c, c = a ∨ c = b` form. -/
+theorem nat_card_eq_two_of_v2 {SelmerClass : Type}
+    (H : C7SelmerBridgeV2 SelmerClass) :
+    Nat.card SelmerClass = 2 := by
+  obtain ⟨a, b, hab, hall⟩ := two_elements_of_v2 H
+  refine Nat.card_eq_two_iff.mpr ⟨a, b, hab, ?_⟩
+  exact Set.eq_univ_of_forall fun c => by
+    rcases hall c with rfl | rfl <;> simp
+
+/-- `rank ≤ 1` derived from G6 injectivity + `|Sel| = 2`:
+`2^rank = |(Fin rank → 𝔽₂)| ≤ |Sel| = 2`. -/
+theorem rank_le_one_of_v2 {SelmerClass : Type}
+    (H : C7SelmerBridgeV2 SelmerClass) : H.rank ≤ 1 := by
+  obtain ⟨f, hf⟩ := H.descent_injective
+  have hcard : Nat.card SelmerClass = 2 := nat_card_eq_two_of_v2 H
+  -- `Nat.card_le_card_of_injective` needs `[Finite SelmerClass]`
+  -- (check-log synthInstanceFailed); no instance exists for the
+  -- abstract type, so supply it from `|Sel| = 2 ≠ 0`.
+  haveI : Finite SelmerClass :=
+    Nat.finite_of_card_ne_zero (by rw [hcard]; norm_num)
+  have hle : Nat.card (Fin H.rank → ZMod 2) ≤
+      Nat.card SelmerClass :=
+    Nat.card_le_card_of_injective f hf
+  rw [hcard] at hle
+  have hpow : Nat.card (Fin H.rank → ZMod 2) = 2 ^ H.rank := by
+    simp [Nat.card_eq_fintype_card]
+  rw [hpow] at hle
+  by_contra h
+  push_neg at h
+  have : 2 ^ 2 ≤ 2 ^ H.rank :=
+    Nat.pow_le_pow_right (by norm_num) h
+  omega
+
+/-- Old certificate from V2: `dim_eq_one_of_two` and
+`rank_le_selmer` are now proved glue.  Assembly can keep
+consuming `C7SelmerCertificate` unchanged; the labelled
+content is exactly the V2 fields. -/
+def toSelmerCertificate {SelmerClass : Type}
+    (H : C7SelmerBridgeV2 SelmerClass) :
+    C7SelmerCertificate SelmerClass where
+  coord := H.coord
+  coord_injective := fun a b h => H.coord_injective h
+  coord_local := H.coord_local
+  coord_surjective := H.coord_surjective
+  selmer_dim := 1
+  rank := H.rank
+  dim_eq_one_of_two := fun _ => rfl
+  rank_le_selmer := rank_le_one_of_v2 H
+  rank_ge_one := H.rank_ge_one
+
+theorem rank_eq_one_of_v2 {SelmerClass : Type}
+    (H : C7SelmerBridgeV2 SelmerClass) : H.rank = 1 :=
+  le_antisymm (rank_le_one_of_v2 H) H.rank_ge_one
+
+/-- Dimension packaging discharged: with
+`selmer_dim := Nat.log2 (Nat.card SelmerClass)` the value is
+`1`, derived from `|Sel| = 2`.  What remains labelled is only
+the identification of an abstract `dim_{𝔽₂} Sel` (no such
+object in Mathlib yet) with this `log₂` — downstream assembly
+consumes only the numeral, via `toSelmerCertificate`. -/
+theorem log2_card_eq_one_of_v2 {SelmerClass : Type}
+    (H : C7SelmerBridgeV2 SelmerClass) :
+    Nat.log2 (Nat.card SelmerClass) = 1 := by
+  rw [nat_card_eq_two_of_v2 H]; decide
+
+/-! ## §4. `c7_vanishes` split shape (identification + annihilation)
+
+Abstract form of the exact split proved concretely in
+`h2_c7_log_vanishes`/`h2_c7_integral_def`: `I` = diskwise
+`c7Integral L`, `J` = true Coleman integral.  Both fields
+stay labelled (no Jacobian/Coleman in Mathlib); the glue is
+trivial and shows no content is hidden in the merge.
+Log valuations: unchanged — two fields
+(`log_val4`, `log_val_zero_add_five`) with the 9-obligation
+exact-tsum certificate (`C7TsumCertObligations`) as the
+discharge path; do not use a truncated `L`. -/
+
+structure VanishesShape (V : Type) [Zero V] (pt : ℤ → ℤ → Prop)
+    (I J : ℤ → ℤ → V) where
+  identification : ∀ x y : ℤ, pt x y → I x y = J x y
+  annihilation : ∀ x y : ℤ, pt x y → J x y = 0
+
+theorem vanishes_of_shape {V : Type} [Zero V] {pt : ℤ → ℤ → Prop}
+    {I J : ℤ → ℤ → V} (H : VanishesShape V pt I J) :
+    ∀ x y : ℤ, pt x y → I x y = 0 :=
+  fun x y h => (H.identification x y h).trans (H.annihilation x y h)
+
+end GoormaghtighH2C7BridgeDischarge
+
+/-! ## Staging / check risks (serialized, one Lean check)
+
+Stage as in assembly v6 footer: copy selmer-cert and
+finite-certs drafts to module names `h2_c7_selmer_cert`,
+`h2_c7_selmer_finite_certs`, this file as
+`h2_c7_bridge_discharge`, single `lean` invocation, then
+`#print axioms prime_P_unconditional toSelmerCertificate
+rank_le_one_of_v2` (expect standard-3).
+
+Data tables: norm table (15 lifts/norms), factor tables,
+Legendre sign tables (42 at 17, 56 at `P`, `0` = own prime
+ideal excluded), and `vec2` masks/`d`/`B = d^2 * A` are now
+INLINED above from `h2_c7_bridge_data.out` (hashes there:
+norm_table `2452b1bd...`, legendre 17 `49526086...`, `P`
+`d48e7cfc...`, vec2 witnesses `955c106b...`).  Still owed
+before instantiation (proof fields, not data):
+* Lean proofs of `resultant_values`/`disc_value`,
+  `legendre_readings17/P`, `LocalFactorData` contents for the
+  pinned factors, and `vec2_identities` (witnesses `w,u,s` in
+  `.out` §3, not inlined: `u` deg 52-126, `s` deg 39-113 --
+  inlining them makes each identity a concrete `ring` check,
+  at tens of KB of coefficients).
+* Minkowski: exact bound pinned (`floor(M) = 4025953`) but the
+  285405-prime-ideal list is not a usable certificate; G2 stays
+  labelled / needs a relation-matrix shape (see §3 comment).
+* API names to verify: `ZMod.natCast_mod`,
+  `ZMod.natCast_eq_natCast_iff`, `Nat.prime_dvd_prime_iff_eq`,
+  `Nat.card_eq_two_iff`, `Nat.card_le_card_of_injective`,
+  `resultant` argument order, `lucas_primality` goal order
+  (copied from checked `prime_P`); new in wave-3: `xs[i]?`
+  getElem? notation (wave-4: was `List.get?`, unknown
+  constant in this toolchain),
+  `List.getD`, `List.flatten`, `Nat.testBit`, `w.coeff 0`, and
+  the `decide` length/count theorems over inlined data.
+* `eisP` sign FIXED (`-12 * X^3`); any other file copying the
+  old `+12` relation must be corrected before wiring.
+-/

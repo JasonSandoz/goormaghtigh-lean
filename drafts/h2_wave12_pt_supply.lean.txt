@@ -1,0 +1,570 @@
+-- DRAFT, R1.H2.R1.H2 wave12: PT interface supply shapes
+-- for C13/C19. NO Lean run by author (serialized queue;
+-- staging/risks in footer). No placeholder proofs.
+-- Minimal imports only: the checked PT detector cert
+-- module (EXIT:0 wave6) plus its own ZMod/matrix imports;
+-- never `import Mathlib` wholesale.
+--
+-- WHAT THIS FILE IS. A supply-side regrouping of the 7
+-- labelled PT props per curve (`test_admissible`,
+-- `product_formula`, `odd_vanishes`, `inf_vanishes`,
+-- `pairing_eq`, `phiSel_eq`, `fake_subset`; supplier
+-- checklist (1)-(7) in h2_pt_detector_cert footer) into
+--   FINITE-INSTANCE fields (bounded tables: 12/19 tests,
+--     144/342 pairing entries, 3/6 fake generators),
+--   STANDARD fields (Hilbert reciprocity, tame formula +
+--     Selmer local conditions, sign at infinity),
+--   COLEMAN field (Phi identification; values table
+--     already in the cert, `phi_inv_id` decide-checked),
+-- plus the data tables not yet in the cert (H matrices,
+-- basis lists, L2 vec2 / Mumford coeffs, bad primes,
+-- test norms, fake generator combos + vec2), transcribed
+-- from drafts/h2_c13_pt_detector.{md,py,out},
+-- drafts/h2_c19_pt_star.{md,py,out}, h2_c19_pt_audit.md,
+-- h2_c13_kerpsi.md, h2_c19_kerpsi.md. Analysis and
+-- per-prop classification: drafts/h2_wave12_pt_supply.md.
+--
+-- PINNING WARNING. The 7 props are interface-relative:
+-- in assembly v14 `ptSel`/`loc`/`phiSel` are tied to the
+-- true Selmer/Coleman objects only through the bridge
+-- `ann_mod_four_of_pt`. A degenerate instantiation
+-- (Sel = fake combos, phiSel := phiMat o loc,
+-- admissible := True) satisfies all 7 cheaply and makes
+-- the bridge bare (V3a). Supply is only meaningful at
+-- the intended instantiation: Sel = 2-Selmer classes
+-- (N alpha a square, alpha_p in L_p), Test = named global
+-- classes in K*/K*^2, loc = L2 coords of alpha_2,
+-- phiSel = Coleman Phi (same Phi as the bridge),
+-- expTwo/Odd/Inf = Hilbert exponents at 2 / odd summed /
+-- infinity, admissible beta = beta a unit (C13: and
+-- b269(beta) = 0). Even then the props pin `loc` only
+-- modulo ker A = F-span. Nothing here discharges any
+-- field; mode B / GRH labels untouched. Leaf OPEN.
+import Mathlib.Data.ZMod.Basic
+import Mathlib.Data.Matrix.Mul
+import Mathlib.LinearAlgebra.Matrix.Notation
+import h2_pt_detector_cert
+
+namespace GoormaghtighH2Wave12PTSupply
+
+open Matrix
+open GoormaghtighH2PTDetectorCert
+
+/-! ## 1. Supply structure: 7 props regrouped
+
+`cert_id`/`phi_inv_id` are NOT fields: they are the
+checked `decide` theorems `c13_cert_id`/`c19_cert_id`
+etc. in the cert module, passed to the builder.
+Field groups are the classification; the builder below
+is bookkeeping, not discharge. -/
+
+structure PTSupply {g m r : ℕ} (Sel Test : Type)
+    (A : Matrix (Fin m) (Fin g) (ZMod 2))
+    (F : Matrix (Fin r) (Fin g) (ZMod 2))
+    (S : Matrix (Fin r) (Fin g) (ZMod 2))
+    (T : Matrix (Fin g) (Fin m) (ZMod 2))
+    (phiMat phiInv : Matrix (Fin g) (Fin g) (ZMod 2)) where
+  -- Data, pinned semantics in header. Intended:
+  -- loc = L2 coords of alpha_2, phiSel = Phi(alpha),
+  -- test = named classes, admissible = unit (+b269=0
+  -- at C13), exp* = Hilbert exponents.
+  loc : Sel → Fin g → ZMod 2
+  phiSel : Sel → Fin g → ZMod 2
+  test : Fin m → Test
+  admissible : Test → Prop
+  expTwo : Sel → Test → ZMod 2
+  expOdd : Sel → Test → ZMod 2
+  expInf : Sel → Test → ZMod 2
+  -- FINITE-INSTANCE: m named tests. Cert per test:
+  -- coeff lift + inverse mod g + integrality witness
+  -- (norm +-1 tables in section 3; C13 also b269 = 0,
+  -- residue field at the (1,2) prime above 269).
+  -- Coeff lifts owed except beta (cert BetaData).
+  finite_test_admissible : ∀ j, admissible (test j)
+  -- FINITE-INSTANCE modulo bilinearity glue: m*g
+  -- entries A j i = (L2_i, test_j)_2 (H-route or direct
+  -- alpha_j route, section 3 tables; PairingDecomp
+  -- below). As stated it quantifies over alpha; the
+  -- reduction to entries is Hilbert bilinearity +
+  -- loc identification, not finite.
+  finite_pairing_eq : ∀ (α : Sel) (j : Fin m),
+    expTwo α (test j) = (A *ᵥ loc α) j
+  -- FINITE-INSTANCE modulo closure glue: r explicit
+  -- generators (section 3) + Sel group closure +
+  -- phiSel additivity (FakeDecomp below). Membership
+  -- of generators in Sel needs the equality direction
+  -- of local conditions (contrast odd_vanishes, where
+  -- L_p subset U_p suffices).
+  finite_fake_subset : ∀ c : Fin r → ZMod 2,
+    ∃ α : Sel, phiSel α = phiMat *ᵥ (Fᵀ *ᵥ c)
+  -- STANDARD: Hilbert reciprocity in K. No finite
+  -- cert; scripts' 120 random pairs are validation.
+  std_reciprocity : ∀ (α : Sel) (β : Test),
+    expTwo α β + expOdd α β + expInf α β = 0
+  -- STANDARD + DESCENT: tame symbol + alpha local
+  -- conditions (good p unramified; bad p L_p subset
+  -- U_p; C13 L_269 = span[1,0,0,0] + b269(beta) = 0).
+  std_tame_local : ∀ (α : Sel) (β : Test),
+    admissible β → expOdd α β = 0
+  -- STANDARD: N alpha a square + one real place
+  -- (signature (1,12)/(1,18), deg 25/37 odd) gives
+  -- alpha > 0 at infinity. Admissible unused, hence
+  -- dropped here; builder re-adds it.
+  std_sign_inf : ∀ (α : Sel) (β : Test), expInf α β = 0
+  -- COLEMAN (Wall 2): Phi linear + values on L2 basis
+  -- are the phiMat table. Same Phi as v14 bridge.
+  coleman_phiSel_eq : ∀ α : Sel,
+    phiSel α = phiMat *ᵥ loc α
+
+namespace PTSupply
+
+variable {g m r : ℕ} {Sel Test : Type}
+  {A : Matrix (Fin m) (Fin g) (ZMod 2)}
+  {F : Matrix (Fin r) (Fin g) (ZMod 2)}
+  {S : Matrix (Fin r) (Fin g) (ZMod 2)}
+  {T : Matrix (Fin g) (Fin m) (ZMod 2)}
+  {phiMat phiInv : Matrix (Fin g) (Fin g) (ZMod 2)}
+
+/-- Builder: supply fields to the checked interface.
+Bookkeeping only; every field is transported, none
+discharged. `cert_id`/`phi_inv_id` are supplied by the
+cert module's `decide` theorems at each curve. -/
+def toPTInputs (H : PTSupply Sel Test A F S T phiMat phiInv)
+    (cert_id : (1 : Matrix (Fin g) (Fin g) (ZMod 2)) =
+      Fᵀ * S + T * A)
+    (phi_inv_id : phiInv * phiMat = 1) :
+    PTDetectorInputs Sel Test A F S T phiMat phiInv where
+  cert_id := cert_id
+  phi_inv_id := phi_inv_id
+  loc := H.loc
+  phiSel := H.phiSel
+  test := H.test
+  admissible := H.admissible
+  test_admissible := H.finite_test_admissible
+  expTwo := H.expTwo
+  expOdd := H.expOdd
+  expInf := H.expInf
+  product_formula := H.std_reciprocity
+  odd_vanishes := H.std_tame_local
+  inf_vanishes := fun α β _ => H.std_sign_inf α β
+  pairing_eq := H.finite_pairing_eq
+  phiSel_eq := H.coleman_phiSel_eq
+  fake_subset := H.finite_fake_subset
+
+end PTSupply
+
+/-- C13 supply shape at the explicit cert matrices
+(g = 12, m = 12 tests, r = 3, beta = fu7 index 4). -/
+abbrev C13Supply (Sel Test : Type) :=
+  PTSupply Sel Test c13A c13F c13S c13T c13PhiMat c13PhiInv
+
+/-- C19 supply shape (g = 18, m = 19 tests, r = 6,
+beta = fu1 index 1). -/
+abbrev C19Supply (Sel Test : Type) :=
+  PTSupply Sel Test c19A c19F c19S c19T c19PhiMat c19PhiInv
+
+theorem c13_inputs_of_supply {Sel Test : Type}
+    (H : C13Supply Sel Test) : C13Inputs Sel Test :=
+  H.toPTInputs c13_cert_id c13_phi_inv_id
+
+theorem c19_inputs_of_supply {Sel Test : Type}
+    (H : C19Supply Sel Test) : C19Inputs Sel Test :=
+  H.toPTInputs c19_cert_id c19_phi_inv_id
+
+/-! ## 2. Decomposition shapes for the finite fields
+
+These state the glue a supplier must provide to reduce
+the finite-instance fields to bounded tables. The
+derivations (Finset linearity over ZMod 2 for pairing;
+support induction for fake closure) are NOT proved in
+this draft; they are the first proof obligations at
+check time. No theorem below asserts them. -/
+
+/-- Pairing decomposition: a local pairing on L2 coords
+with finite entry table `pairLoc_single` (= A, the
+144/342 Hilbert entries), additivity (bilinearity
+glue), and compatibility with `expTwo` on Sel.
+Target derivation: `pairLoc x j = (A *ᵥ x) j` by
+linearity, hence `finite_pairing_eq`. -/
+structure PairingDecomp {g m : ℕ} {Sel Test : Type}
+    (A : Matrix (Fin m) (Fin g) (ZMod 2))
+    (loc : Sel → Fin g → ZMod 2)
+    (test : Fin m → Test)
+    (expTwo : Sel → Test → ZMod 2) where
+  pairLoc : (Fin g → ZMod 2) → Fin m → ZMod 2
+  expTwo_eq_pairLoc : ∀ (α : Sel) (j : Fin m),
+    expTwo α (test j) = pairLoc (loc α) j
+  pairLoc_add : ∀ (x y : Fin g → ZMod 2) (j : Fin m),
+    pairLoc (x + y) j = pairLoc x j + pairLoc y j
+  pairLoc_zero : ∀ j : Fin m, pairLoc 0 j = 0
+  pairLoc_single : ∀ (i : Fin g) (j : Fin m),
+    pairLoc (fun k => if k = i then 1 else 0) j = A j i
+
+/-- Fake decomposition: r explicit generators in Sel
+with the stated Phi-images (finite: section 3 combos,
+norm-square certs, vec2 = F rows, local coords), plus
+closure data. Target derivation: every combo c by
+support induction, hence `finite_fake_subset`. -/
+structure FakeDecomp {g r : ℕ} {Sel : Type}
+    (F : Matrix (Fin r) (Fin g) (ZMod 2))
+    (phiMat : Matrix (Fin g) (Fin g) (ZMod 2))
+    (phiSel : Sel → Fin g → ZMod 2) where
+  fakeGen : Fin r → Sel
+  fakeGen_phi : ∀ k : Fin r,
+    phiSel (fakeGen k) =
+      phiMat *ᵥ (Fᵀ *ᵥ (fun i => if i = k then 1 else 0))
+  selMul : Sel → Sel → Sel
+  selOne : Sel
+  phiSel_mul : ∀ α β : Sel,
+    phiSel (selMul α β) = phiSel α + phiSel β
+  phiSel_one : phiSel selOne = 0
+
+/-! ## 3. Data tables
+
+Transcribed from the detector/star/audit/kerpsi notes
+(see header). Tables already in the cert (A, F, S, T,
+phiMat, phiInv, test names/vec2, C13 b269, beta data)
+are not repeated. Python cross-checks this wave:
+H symmetric 27x27 / 39x39; C13 `A j i =
+vec2(L2_i)^T H vec2(test_j)` exact vs cert `c13A`;
+C13 fake generator vec2 xors = F-row L2-combo vec2,
+in F-row order. C19 L2 vec2 owed (recompute from
+Mumford coeffs below or selmer transcript). -/
+
+/-! ### C13: deg 25, genus 12, signature (1,12),
+K = Q[z]/(z^25 + 4(z^24 + ... + 1)), pi = z^13/2,
+vec2 dim 27 (levels 0,1,3,...,49,50). -/
+
+def c13Degree : ℕ := 25
+def c13Signature : ℕ × ℕ := (1, 12)
+
+/-- Odd bad primes; disc_K = 2^24 * product.
+(e,f): 538073 [(1,1),(1,1),(2,1),(1,1),(1,5),(1,15)],
+1167482317 [(1,1),(2,1),(1,1),(1,2),(1,3),(1,16)],
+3456875449 [(2,1),(1,2),(1,4),(1,17)],
+140841385373621 [(1,1),(2,1),(1,1),(1,3),(1,6),(1,12)].
+Special prime 269: (e,f) = (1,2),(1,23),
+L_269 = span[1,0,0,0] in (v1,b1,v2,b2) coords. -/
+def c13BadOdd : List ℕ :=
+  [538073, 1167482317, 3456875449, 140841385373621]
+
+/-- Test norms, cert test order
+`-1, fu1, fu2, fu3, fu7, fu8, fu9, fu10, fu12,
+fu4*fu5, fu4*fu6, fu4*fu11` (fu norms kerpsi S3,
+products multiplied out). -/
+def c13TestNorms : List ℤ :=
+  [-1, -1, -1, -1, 1, -1, -1, -1, -1, -1, 1, -1]
+
+/-- coords269 of fu4, fu5, fu6, fu11 are each
+[0,1,0,1]; all 12 tests have coords269 [0,0,0,0]
+(products xor to zero), in particular b269 = 0. -/
+def c13Coords269NonTest : List (List ℕ) :=
+  [[0, 1, 0, 1], [0, 1, 0, 1], [0, 1, 0, 1], [0, 1, 0, 1]]
+
+/-- Mumford a_j coeffs low->high, monic deg 12
+(L2 generators a_j^*(z)). -/
+def c13MumfordA : List (List ℤ) := [
+   [5, 7, 0, 3, 2, 2, 1, 4, 0, 1, 1, 0, 1],
+   [3, 6, 3, 7, 1, 6, 4, 7, 0, 5, 6, 4, 1],
+   [5, 1, 4, 0, 6, 0, 4, 5, 2, 4, 6, 1, 1],
+   [1, 3, 4, 1, 1, 1, 3, 2, 6, 0, 5, 7, 1],
+   [5, 6, 4, 7, 0, 2, 2, 4, 3, 3, 1, 3, 1],
+   [4, 1, 5, 7, 4, 0, 0, 5, 2, 2, 1, 1, 1],
+   [1, 1, 0, 6, 7, 3, 2, 3, 6, 5, 3, 3, 1],
+   [0, 7, 0, 1, 6, 5, 5, 1, 6, 3, 7, 7, 1],
+   [5, 0, 4, 0, 4, 6, 0, 5, 5, 4, 0, 3, 1],
+   [1, 0, 3, 0, 1, 1, 3, 4, 4, 6, 3, 0, 1],
+   [4, 5, 2, 4, 2, 0, 0, 1, 3, 7, 5, 7, 1],
+   [3, 5, 1, 1, 5, 1, 3, 1, 1, 0, 6, 3, 1]]
+
+/-- L2 alpha vec2 rows, recomputed from a_j^*(z)
+(detector script, all 12 match transcript). -/
+def c13L2Vec2 : List String := [
+   "000000000000001100100001010",
+   "000000000000000001111110000",
+   "000000000000000001110111010",
+   "000000000000000011110111010",
+   "000000000000000110100000000",
+   "000000000000001110100110110",
+   "000000000000000101010110000",
+   "000000000000000100000111010",
+   "000000000000001100110110100",
+   "000000000000001110010101000",
+   "000000000000000110111011010",
+   "000000000000001010011011100"]
+
+/-- Global basis of K_2^*/sq (dim 27) for H. -/
+def c13HBasis : List String :=
+  ["-1", "fu1", "fu2", "fu3", "fu4", "fu5", "fu6", "fu7",
+   "fu8", "fu9", "fu10", "fu11", "fu12", "pi", "a_3_1",
+   "a_3_2", "a_3_3", "a_3_4", "a_3_5", "a_3_6", "a_3_7",
+   "a_3_8", "a_3_9", "a_7_1", "a_11_1", "a_13_1",
+   "a_17_1"]
+
+/-- Hilbert pairing matrix H on vec2 coords, rows in
+level order 0,1,3,...,49,50 (detector .out S3).
+Pairing exponent (x,y)_2 = x^T H y. Entries built by
+reciprocity from basis odd supports + tame + sign;
+support/legendre table owed. -/
+def c13H : List String := [
+   "110011001100110000000000001",
+   "110000100100100011000000110",
+   "000110110011101100110110100",
+   "001010100011000110100101000",
+   "101110101000111100001010000",
+   "100001000011110000010100000",
+   "011110000110100000101000000",
+   "001000000101000001010000000",
+   "100010001010000010100000000",
+   "110000110100000101000000000",
+   "001101101000001010000000000",
+   "001101010000010100000000000",
+   "111011100000101000000000000",
+   "100011000001010000000000000",
+   "001010000010100000000000000",
+   "001110000101000000000000000",
+   "010100001010000000000000000",
+   "010000010100000000000000000",
+   "001100101000000000000000000",
+   "001001010000000000000000000",
+   "000010100000000000000000000",
+   "001101000000000000000000000",
+   "001010000000000000000000000",
+   "000100000000000000000000000",
+   "011000000000000000000000000",
+   "010000000000000000000000000",
+   "100000000000000000000000000"]
+
+/-- Fake generators in F-row order, norms 1, 1, 269^2.
+pi_269_1: norm 72361 = 269^2, coords269 [1,0,0,0]. -/
+def c13FakeGenNames : List String :=
+  ["-1*fu2", "fu6*fu10*fu11", "fu1*fu8*pi_269_1"]
+
+def c13FakeGenNorms : List ℤ := [1, 1, 72361]
+
+def c13Pi269Vec2 : String := "000110010111000111010100110"
+
+/-- Fake generator vec2 (= F-row L2-combo vec2,
+Python-verified xor). -/
+def c13FakeVec2 : List String :=
+  ["000000000000001000011101110",
+   "000000000000000010011101010",
+   "000000000000001000011110000"]
+
+/-! ### C19: deg 37, genus 18, signature (1,18),
+K = Q[z]/(z^37 + 4(z^36 + ... + 1)), pi = z^19/2,
+vec2 dim 39 (levels 0,1,3,...,73,74). No 269-type
+prime: every unit admissible. -/
+
+def c19Degree : ℕ := 37
+def c19Signature : ℕ × ℕ := (1, 18)
+
+/-- Odd bad primes; disc_K = 2^36 * product,
+L_p = U_p at all five (selmer transcript).
+(e,f): 433 [(2,1),(1,1),(1,2),(1,2),(1,3),(1,8),(1,19)],
+467 [(2,1),(1,3),(1,4),(1,11),(1,17)],
+22259 [(1,1),(2,1),(1,1),(1,2),(1,3),(1,28)],
+393611657377 [(2,1),(1,1),(1,2),(1,2),(1,13),(1,17)],
+huge [(1,1),(2,1),(1,2),(1,4),(1,28)]. -/
+def c19BadOdd : List ℕ :=
+  [433, 467, 22259, 393611657377,
+   362510470041896853815854444840444253302767198698173]
+
+/-- Test norms, cert test order `-1, fu1, ..., fu18`
+(audit S2; N(-1) = -1, odd degree). -/
+def c19TestNorms : List ℤ :=
+  [-1, 1, -1, -1, 1, -1, -1, -1, 1, -1, 1, 1, -1, -1,
+   1, -1, -1, 1, -1]
+
+/-- Mumford a_j coeffs low->high, monic deg 18.
+L2 vec2 owed: recompute from a_j^*(z) (star script)
+or transcribe c19_selmer transcript. -/
+def c19MumfordA : List (List ℤ) := [
+   [0, 1, 7, 7, 5, 4, 6, 5, 7, 1, 6, 6, 3, 0, 4, 3, 7, 6, 1],
+   [7, 7, 5, 4, 1, 2, 1, 3, 6, 3, 7, 7, 6, 2, 3, 3, 4, 7, 1],
+   [6, 3, 0, 6, 7, 1, 6, 6, 0, 5, 7, 0, 3, 4, 0, 1, 4, 5, 1],
+   [2, 5, 3, 1, 2, 2, 6, 0, 3, 6, 3, 0, 3, 1, 3, 6, 7, 1, 1],
+   [5, 0, 4, 0, 4, 6, 0, 5, 5, 4, 0, 3, 1, 5, 1, 1, 2, 4, 1],
+   [4, 3, 5, 5, 5, 7, 6, 6, 1, 6, 3, 7, 5, 2, 1, 3, 1, 6, 1],
+   [6, 7, 4, 6, 5, 7, 5, 1, 0, 2, 7, 2, 1, 0, 1, 0, 2, 4, 1],
+   [3, 3, 0, 3, 1, 1, 1, 0, 1, 0, 4, 6, 2, 5, 1, 0, 6, 3, 1],
+   [5, 2, 3, 0, 3, 7, 5, 2, 6, 5, 6, 7, 1, 4, 0, 4, 5, 3, 1],
+   [2, 1, 7, 3, 2, 3, 4, 5, 5, 5, 4, 2, 0, 3, 4, 7, 0, 5, 1],
+   [3, 1, 2, 6, 0, 3, 6, 0, 0, 6, 2, 0, 6, 6, 3, 2, 3, 1, 1],
+   [3, 2, 1, 6, 6, 5, 3, 7, 6, 5, 2, 0, 0, 5, 7, 2, 7, 5, 1],
+   [5, 5, 7, 3, 6, 7, 1, 6, 5, 0, 4, 3, 5, 5, 0, 1, 7, 6, 1],
+   [7, 5, 1, 7, 5, 0, 3, 4, 6, 2, 3, 4, 0, 2, 4, 0, 1, 4, 1],
+   [4, 3, 5, 3, 2, 2, 4, 3, 6, 0, 6, 6, 3, 2, 1, 1, 2, 7, 1],
+   [6, 1, 6, 7, 4, 1, 0, 6, 2, 5, 3, 1, 7, 5, 1, 5, 1, 3, 1],
+   [5, 4, 4, 2, 7, 0, 0, 4, 2, 0, 5, 0, 2, 4, 1, 3, 4, 7, 1],
+   [2, 1, 0, 5, 2, 6, 7, 7, 1, 3, 5, 0, 1, 3, 2, 3, 6, 2, 1]]
+
+/-- Global basis of K_2^*/sq (dim 39) for H:
+units + pi + 19 small elements (star .out S2, with
+odd supports printed there; legendre table owed). -/
+def c19HBasis : List String :=
+  ["-1", "fu1", "fu2", "fu3", "fu4", "fu5", "fu6", "fu7",
+   "fu8", "fu9", "fu10", "fu11", "fu12", "fu13", "fu14",
+   "fu15", "fu16", "fu17", "fu18", "pi", "-1+-1z",
+   "Phi3(z)", "1+z^2", "Phi6(z)", "1+z^4", "-1+1z",
+   "Phi12(z)", "Phi10(z)", "Phi9(z)", "Phi18(z)",
+   "Phi15(z)", "Phi20(z)", "Phi24(z)", "-2+-1z", "2+z^2",
+   "2+z^3", "2+z^4", "2+z^5", "2+z^11"]
+
+/-- Hilbert pairing matrix H on vec2 coords, rows in
+level order 0,1,3,...,73,74 (star .out S3; audit:
+entrywise equal via nfhilbert route, rank 39). -/
+def c19H : List String := [
+   "110010100000000011110000000000000000001",
+   "110011010001000010100000000000001100110",
+   "000111100101110101011011011011011110100",
+   "001011000100000110111101111011110101000",
+   "111110010011111010101101010110101010000",
+   "011100001001010100101010100101010100000",
+   "101000100111000101010100001010101000000",
+   "010010000010101010100000010101010000000",
+   "000001000001010100000000101010100000000",
+   "001100100000100000000001010101000000000",
+   "000010110000000000000010101010000000000",
+   "011011101000000000000101010100000000000",
+   "001010010100000000001010101000000000000",
+   "001011001000000000010101010000000000000",
+   "000010010000000000101010100000000000000",
+   "001101101000000001010101000000000000000",
+   "110110010000000010101010000000000000000",
+   "101000100000000101010100000000000000000",
+   "110111010000001010101000000000000000000",
+   "101100100000010101010000000000000000000",
+   "001111000000101010100000000000000000000",
+   "000110100001010101000000000000000000000",
+   "001001000010101010000000000000000000000",
+   "001110000101010100000000000000000000000",
+   "000101001010101000000000000000000000000",
+   "001110010101010000000000000000000000000",
+   "001100101010100000000000000000000000000",
+   "000011010101000000000000000000000000000",
+   "001110101010000000000000000000000000000",
+   "001101010100000000000000000000000000000",
+   "000110101000000000000000000000000000000",
+   "001101010000000000000000000000000000000",
+   "011010100000000000000000000000000000000",
+   "011101000000000000000000000000000000000",
+   "001010000000000000000000000000000000000",
+   "000100000000000000000000000000000000000",
+   "011000000000000000000000000000000000000",
+   "010000000000000000000000000000000000000",
+   "100000000000000000000000000000000000000"]
+
+/-- Fake generators in F-row order (star SEL_UNITS),
+each a unit product of norm +1 (audit S2). -/
+def c19FakeGenNames : List (List String) :=
+  [["fu1", "fu2", "fu3", "fu6", "fu7", "fu9", "fu10",
+    "fu11"],
+   ["-1", "fu1", "fu2", "fu3", "fu4", "fu6", "fu7", "fu9",
+    "fu12"],
+   ["fu1", "fu2", "fu3", "fu7", "fu9", "fu10", "fu14"],
+   ["fu1", "fu3", "fu4", "fu7", "fu8", "fu10", "fu16"],
+   ["fu1", "fu2", "fu3", "fu6", "fu7", "fu9", "fu10",
+    "fu13", "fu15", "fu17"],
+   ["fu1", "fu3", "fu4", "fu5", "fu6", "fu7", "fu9",
+    "fu13", "fu15", "fu18"]]
+
+/-- Fake generator vec2 (xor of cert test vec2 rows,
+Python-computed this wave). -/
+def c19FakeVec2 : List String :=
+  ["000000000000000000000100011011000110010",
+   "000000000000000000000111000100100110010",
+   "000000000000000000001100111001001011010",
+   "000000000000000000000110100010011001010",
+   "000000000000000000000111110010011110110",
+   "000000000000000000001110110110000100010"]
+
+/-! ## 4. Finite table consistency (decide targets)
+
+Lengths / shapes only. The load-bearing finite
+identities (A = L2vec2^T H testvec2, H symmetry/rank,
+fake vec2 = F combos, norm products) are Python-
+verified (header) and owed as bitmask-reflection
+`decide` theorems; string-table decide is not the
+route for those. -/
+
+theorem c13_table_lengths :
+    c13BadOdd.length = 4 ∧ c13TestNorms.length = 12 ∧
+      c13MumfordA.length = 12 ∧ c13L2Vec2.length = 12 ∧
+      c13HBasis.length = 27 ∧ c13H.length = 27 ∧
+      c13FakeGenNames.length = 3 ∧
+      c13FakeVec2.length = 3 := by decide
+
+theorem c19_table_lengths :
+    c19BadOdd.length = 5 ∧ c19TestNorms.length = 19 ∧
+      c19MumfordA.length = 18 ∧ c19HBasis.length = 39 ∧
+      c19H.length = 39 ∧ c19FakeGenNames.length = 6 ∧
+      c19FakeVec2.length = 6 := by decide
+
+theorem c13H_row_lengths :
+    c13H.map String.length = List.replicate 27 27 := by
+  decide
+
+theorem c19H_row_lengths :
+    c19H.map String.length = List.replicate 39 39 := by
+  decide
+
+theorem c13L2Vec2_row_lengths :
+    c13L2Vec2.map String.length =
+      List.replicate 12 27 := by decide
+
+/-- C13 admissibility table: b269 of every test is 0
+(cert table; the unit-ness half is F2/F3 data, owed). -/
+theorem c13_b269_all_zero :
+    c13TestB269 = List.replicate 12 0 := by decide
+
+theorem c13_fake_norms_square :
+    c13FakeGenNorms = [1, 1, 269 ^ 2] := by decide
+
+end GoormaghtighH2Wave12PTSupply
+
+/-!
+## Supplier checklist mapping (cert footer (1)-(7))
+
+(1) loc/phiSel/phiSel_eq  -> data + coleman_phiSel_eq
+(2) test/admissible/test_admissible
+                          -> data + finite_test_admissible
+(3) exp*/product_formula  -> data + std_reciprocity
+(4) odd_vanishes          -> std_tame_local
+(5) inf_vanishes          -> std_sign_inf (admissible
+                             dropped, builder re-adds)
+(6) pairing_eq            -> finite_pairing_eq
+                             (PairingDecomp glue)
+(7) fake_subset           -> finite_fake_subset
+                             (FakeDecomp glue)
+cert_id/phi_inv_id: checked decide theorems, passed
+to builder, counted 0. Count honesty: regrouping
+7 props -> 3 finite + 3 standard + 1 Coleman per curve
+discharges nothing; v14 atomic count (C13 15 / C19 14)
+unchanged. Owed data: test coeff lifts + inverse/
+integrality certs (except beta), C19 L2 vec2, basis
+odd-support legendre tables for H, Sturm signature
+cert, integral-basis data. Standard/descent/Coleman
+fields stay labelled (Wall 2); mode B untouched.
+
+## Check command needed (coordinator, serialized)
+
+Stage h2_pt_detector_cert first (checked wave6), then
+this file as h2_wave12_pt_supply, single lean
+invocation, LEAN_PATH as in cert footer plus staging
+dir. Expected: exit 0, standard-3 axioms for
+c13/c19_inputs_of_supply and table theorems.
+Risks (unchecked): (i) `open GoormaghtighH2PTDetectorCert`
+name resolution for c13A/C13Inputs/PTDetectorInputs and
+abbrev unfolding in c13_inputs_of_supply return type;
+(ii) structure-instance builder field order/names vs
+PTDetectorInputs (cert_id, phi_inv_id, loc, phiSel,
+test, admissible, test_admissible, expTwo, expOdd,
+expInf, product_formula, odd_vanishes, inf_vanishes,
+pairing_eq, phiSel_eq, fake_subset); (iii) `decide` on
+String.length maps / List.replicate equalities and
+ZMod 2 list equality c13_b269_all_zero; (iv) huge Nat
+literal in c19BadOdd (decide length only, no
+arithmetic); (v) if-then-else ZMod 2 vectors in
+PairingDecomp/FakeDecomp elaboration.
+-/

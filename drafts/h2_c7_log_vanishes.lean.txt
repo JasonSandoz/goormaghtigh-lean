@@ -1,0 +1,643 @@
+-- DRAFT, R1.H2.R1.H2 swarm: C7 first chunk -- log fields 3 -> 2,
+-- exact-tsum certificate skeleton with finite mod-16 data, and the
+-- minimal `vanishes` bridge.  NO Lean check run (per task; serialized
+-- queue, staging in footer).  Minimal imports: the three sibling C7
+-- modules staged before this one.  Design/provenance:
+-- drafts/h2_c7_log_vanishes.md, drafts/h2_c7_coleman_cert_design.md,
+-- drafts/h2_c7_log_vanishes_verify.py/.out (PARI, trunc 80/120/160).
+import h2_c7_coleman_formal
+import h2_c7_disk_coeffs
+import h2_c7_integral_def
+
+/-!
+# Goormaghtigh H2, `t = 7`: shrunk log fields + `vanishes` core
+
+## 1. The shrink (O2): three fields -> two
+
+Downstream the Coleman log valuations are used only through
+`annA4_valuation` (needs `v₂(L₀+L₅) = v₂(L₄) = 1`) and
+`ann_vanishes` (needs `L₄ ≠ 0`, from `v₂(L₄) = 1`).  So replace
+
+  `log_val0 : (L 0).valuation = 1`,
+  `log_val4 : (L 4).valuation = 1`,
+  `log_val5 : (L 5).valuation = 3`
+
+by the two fields of `C7LogVanishesInputs` below,
+
+  `log_val4 : (L 4).valuation = 1`,
+  `log_val_zero_add_five : (L 0 + L 5).valuation = 1`,
+
+(`log_val_sum_of_old` : old three imply the new pair, via the
+strict-ultrametric `valuation_add_eq_of_lt`; converse is false in
+general and not needed).  `annA4_valuation_of_shrunk` is then
+strictly easier than `annA4_valuation` (no ultrametric step).
+This drops the mod-16 cancellation `v₂(L₅) = 3` from the labelled
+surface; §3 keeps it as certificate data for the record.
+Do NOT shrink further to `(annA4 L).valuation = 0 ∧ L 4 ≠ 0`:
+logically sufficient but hides the Coleman content inside `annA4`
+and is not what any computation directly certifies.
+
+NOTE: `C7ColemanInputs` cannot be rebuilt from the shrunk pair
+(it literally contains `log_val0/log_val5`), so this file proves
+`integral_points_shrunk` / `no_repunit_fourteen_solution_shrunk`
+directly from `diskIntegral_ne_zero` + `c7DiskCoeffs_ok` +
+`ann_vanishes`, bypassing that structure.  Assembly patch spec
+(field deletions in `RemainingInputs`, `c7_coleman` supplies) is
+in the footer / design md.
+
+## 2. The `vanishes` bridge (O3+O4b), minimal labelled form
+
+`vanishes : ∀ x y : ℤ, x^2+x = S y -> c7Integral L x y = 0`,
+with `c7Integral` the diskwise-defined integral of
+`h2_c7_integral_def` (tiny integral + centre constant
+`L₀ + annA4 L · L₄ + L₅`, sign `(-1)^x`).  This single field is
+exactly the conjunction of the old `integral_vanishes` (O3) and
+`affine_expansion` (O4b) -- equivalence proved in the sibling
+file (`vanishes_of_old_fields`; converse definitional) -- and it
+packages precisely two genuine mathematical contents, neither
+formalizable in current Mathlib (no Jacobian, no Coleman
+integration, no formal-group log of `J`):
+
+  (i) IDENTIFICATION: the true Coleman integral `∫_∞^q ω`,
+      `ω = ω₀ + annA4 L · ω₄ + ω₅`, equals `c7Integral L x y`
+      on the affine disks: centre constants `±L_ω` with `L`
+      the Coleman log of `D₀` normalised at `(0,0)`, tiny
+      integral `= diskIntegral (c7DiskCoeffs (annA4 L)) y`
+      (coefficient identification + `tsum` convergence at
+      `v₂(y) ≥ 1`), sign by disk / hyperelliptic involution.
+  (ii) ANNIHILATION: `∫_∞^q ω = 0` at integral points, because
+      `ω` annihilates `J(ℚ)`: `dim Sel⁽²⁾(J/ℚ) = 1`
+      unconditional (hence rank `≤ 1`, in fact `= 1`), `D₀` of
+      finite index (`J(ℚ)_tors = 0`, `D₀` non-torsion;
+      saturation NOT needed, cf. `finite_index_absorption`),
+      Coleman log a homomorphism `J(ℚ) -> ℚ₂⁶` with
+      `ω(log D₀) = L₀ + annA4 L · L₄ + L₅ = 0` by construction
+      of `annA4`.
+
+Minimality: `vanishes` does not follow from the two log fields
+(they say nothing about rational points / Coleman theory), and
+the log fields do not follow from `vanishes` (with `L₄ = 0` or
+`annA4 L` non-integral, `c7Integral` is still defined and
+`vanishes` could hold vacuously on the two known points while
+`DiskCoeffs` fails and the unique-zero argument collapses).
+Both halves are load-bearing; nothing else is: rank/selmer,
+disk coefficients, expansion, centre constant are all either
+inert, proved, or definitional (sibling files).
+
+## 3. Exact-tsum certificate skeleton (O2 discharge path)
+
+`L` must eventually be the EXACT series value `Lcert` of
+`drafts/h2_c7_coleman_cert.lean.txt`
+(`63·Lcert_j = Taff_j + TinfLin_j + TinfCub_j`, `j = 0,4,5`);
+a truncated rational `L_trunc` makes `vanishes` FALSE, not
+merely unproved (dead-end entry in the cert design md).
+This section isolates exactly what the 1250-2000-line
+certificate must deliver, as nine component approximation
+obligations `C7TsumCertObligations` (error valuation `≥ 4`,
+i.e. agreement mod 16), and proves the two shrunk log fields
+-- plus `v₂(L₅) = 3` for the record -- from them by pure
+ultrametric perturbation (`valuation_eq_of_sub_valuation_gt`).
+Finite mod-16 data (computed `h2_c7_log_vanishes_verify.py`,
+PARI `factorpadic` N=60, stable trunc 80/120/160; components
+of `T_j = 63·L_j`):
+
+  j=0: Taff≡10, TinfLin≡0,  TinfCub≡0  (mod 16);  T₀≡10, L₀≡6
+  j=4: Taff≡0,  TinfLin≡8,  TinfCub≡6  (mod 16);  T₄≡14, L₄≡2
+  j=5: Taff≡0,  TinfLin≡6,  TinfCub≡2  (mod 16);  T₅≡8,  L₅≡8
+       ^^^ genuine cancellation: 6+2=8, both summands v₂=1,
+           sum v₂=3.  Component bounds alone cannot close j=5.
+  T₀+T₅≡2 (mod 16), L₀+L₅≡14 (mod 16), annA4≡9 (mod 16)
+  (mod 256: T=(26,158,152), L/2=(179,241,52), annA4=169.)
+
+Each obligation further splits (cert design O2a-O2f) as
+finite partial sum (integer congruence mod 2^k, `decide`) +
+tail bound (majorant `v₂(c_{j,n}) ≥ -n/6-C`, `t_cub` decay,
+Hensel root approximations α₁≡2380, α₂≡1474, γ≡3476 mod 4096).
+That infrastructure is NOT in this chunk; the obligations are
+labelled fields, not axioms, and no `sorry` is used here.
+-/
+
+namespace GoormaghtighH2C7LogVanishes
+
+open GoormaghtighH2C7ColemanFormal
+open GoormaghtighH2C7DiskCoeffs (c7DiskCoeffs c7DiskCoeffs_ok)
+open GoormaghtighH2C7IntegralDef (c7Integral centreConst)
+
+/-! ## §1. Shrink: annihilator unit from the two fields -/
+
+/-- Old three valuations imply the shrunk pair (the `log_val4`
+half is verbatim; this is the sum half). -/
+theorem log_val_sum_of_old {L : Fin 6 → ℚ_[2]}
+    (h0 : (L 0).valuation = 1) (h5 : (L 5).valuation = 3) :
+    (L 0 + L 5).valuation = 1 := by
+  have hL0 : L 0 ≠ 0 := ne_zero_of_valuation_eq h0 (by norm_num)
+  rw [valuation_add_eq_of_lt hL0 (by rw [h0, h5]; norm_num), h0]
+
+/-- `annA4 L` is a unit from the two shrunk fields alone.
+Same proof as `annA4_valuation` minus the ultrametric step. -/
+theorem annA4_valuation_of_shrunk {L : Fin 6 → ℚ_[2]}
+    (h4 : (L 4).valuation = 1)
+    (h05 : (L 0 + L 5).valuation = 1) :
+    (annA4 L).valuation = 0 := by
+  have hL4 : L 4 ≠ 0 := ne_zero_of_valuation_eq h4 (by norm_num)
+  have hsum : L 0 + L 5 ≠ 0 :=
+    ne_zero_of_valuation_eq h05 (by norm_num)
+  unfold annA4
+  rw [div_eq_mul_inv, Padic.valuation_mul (neg_ne_zero.mpr hsum)
+    (inv_ne_zero hL4), valuation_neg, Padic.valuation_inv, h05, h4]
+  norm_num
+
+/-- Disk coefficients OK from the shrunk pair (assembly-ready
+replacement for `c7DiskCoeffs_annA4_ok`, whose three-argument
+form should be deleted when the shrink is adopted). -/
+theorem c7DiskCoeffs_annA4_ok_of_shrunk {L : Fin 6 → ℚ_[2]}
+    (h4 : (L 4).valuation = 1)
+    (h05 : (L 0 + L 5).valuation = 1) :
+    DiskCoeffs (c7DiskCoeffs (annA4 L)) :=
+  c7DiskCoeffs_ok (annA4_valuation_of_shrunk h4 h05).ge
+
+/-! ## §2. Minimal labelled core: two log fields + `vanishes` -/
+
+/-- THE labelled C7 Coleman core after both shrinks.
+Three fields total (was: rank/selmer inert + 3 log + integral +
+vanishes + disk_coeffs + disk_coeffs_ok + affine_expansion).
+NOT axioms: structure fields, to be supplied by the assembly
+from the unconditional computations / Coleman theory, or
+eventually discharged (log fields by §3's certificate with
+`L := Lcert`; `vanishes` has no Mathlib discharge path --
+no Jacobian / Coleman integration -- and remains the genuine
+labelled hypothesis, precisely as scoped in the header). -/
+structure C7LogVanishesInputs (L : Fin 6 → ℚ_[2]) where
+  /-- (O2a) `v₂(L₄) = 1`.  Computed: `L₄ ≡ 2 (mod 16)`,
+  `L₄/2 ≡ 241 (mod 256)`.  Also gives `L₄ ≠ 0` for
+  `ann_vanishes`. -/
+  log_val4 : (L 4).valuation = 1
+  /-- (O2b) `v₂(L₀ + L₅) = 1`.  Computed: `L₀+L₅ ≡ 14
+  (mod 16)`, `(L₀+L₅)/2 ≡ 231 (mod 256)`.  Replaces the pair
+  `v₂(L₀)=1, v₂(L₅)=3`; the mod-16 cancellation inside `L₅`
+  is certificate data (§3), not labelled content. -/
+  log_val_zero_add_five : (L 0 + L 5).valuation = 1
+  /-- (O3+O4b) `vanishes`: diskwise-defined Coleman integral
+  is `0` at every integral point.  Packages exactly
+  identification (true `∫_∞^q ω` = `c7Integral`, centre
+  constants / tiny integral / sign / convergence) +
+  annihilation (`ω` kills `J(ℚ)`: Selmer dim 1, `D₀` finite
+  index, torsion trivial, log homomorphism).  See header. -/
+  vanishes : ∀ x y : ℤ, x ^ 2 + x = S y → c7Integral L x y = 0
+
+/-- Integral points are exactly `(0,0), (-1,0)`, from the
+three-field core alone.  Mirror of `integral_points`, with
+`H.vanishes` + definitional expansion in place of the old
+`integral_vanishes`/`affine_expansion` pair, and
+`c7DiskCoeffs_annA4_ok_of_shrunk` in place of the assumed
+`disk_coeffs_ok`. -/
+theorem integral_points_shrunk {L : Fin 6 → ℚ_[2]}
+    (H : C7LogVanishesInputs L) {x y : ℤ}
+    (hpt : x ^ 2 + x = S y) :
+    (x = 0 ∧ y = 0) ∨ (x = -1 ∧ y = 0) := by
+  have hy_even := even_y_of_curve hpt
+  have hy0 : y = 0 := by
+    by_contra hy0
+    have hcentre : centreConst L = 0 := ann_vanishes H.log_val4
+    have hdisk : diskIntegral (c7DiskCoeffs (annA4 L))
+        (y : ℚ_[2]) = 0 := by
+      have hvan := H.vanishes x y hpt
+      unfold c7Integral at hvan
+      rw [hcentre, add_zero] at hvan
+      have hε0 : ((-1 : ℚ_[2]) ^ x) ≠ 0 :=
+        zpow_ne_zero x (by norm_num)
+      exact (mul_eq_zero.mp hvan).resolve_left hε0
+    have hy_cast : (y : ℚ_[2]) ≠ 0 := by exact_mod_cast hy0
+    exact diskIntegral_ne_zero
+      (c7DiskCoeffs_annA4_ok_of_shrunk H.log_val4
+        H.log_val_zero_add_five)
+      hy_cast (valuation_intCast_ge_one_of_even hy_even hy0) hdisk
+  subst hy0
+  have hx : x * (x + 1) = 0 := by
+    have h := hpt
+    simp [S] at h
+    have hfac : x * (x + 1) = x ^ 2 + x := by ring
+    rw [hfac]
+    exact h
+  rcases mul_eq_zero.mp hx with hx | hx
+  · exact Or.inl ⟨hx, rfl⟩
+  · exact Or.inr ⟨by linarith, rfl⟩
+
+/-- Conditional `t = 7` closure from the three-field core. -/
+theorem no_repunit_fourteen_solution_shrunk
+    {L : Fin 6 → ℚ_[2]} (H : C7LogVanishesInputs L)
+    {x y : ℕ} (hy : 2 ≤ y) :
+    x ^ 2 + x + 1 ≠ repunit y 14 := by
+  intro hsol
+  have hpt := curve_of_repunit_fourteen hsol
+  rcases integral_points_shrunk H hpt with ⟨-, hy0⟩ | ⟨-, hy0⟩ <;>
+    simp at hy0 <;> omega
+
+/-! ## §3. Finite mod-16 data (certificate target, `decide`) -/
+
+/-- Component residues mod 16 of `T_j = 63·L_j`
+(affine / linear-∞ / cubic-∞), `j = 0, 4, 5`.
+Provenance: `h2_c7_log_vanishes_verify.out` (stable at
+truncations 80/120/160; mod-256 values in header).  These are
+the finite targets the exact-tsum certificate must hit with
+error valuation `≥ 4`; the `decide` checks below are only
+arithmetic consistency of the table, NOT the certificate. -/
+def mod16Table : Fin 3 → Fin 3 → ZMod 16
+  | 0, 0 => 10 | 0, 1 => 0 | 0, 2 => 0   -- j=0: aff/lin/cub
+  | 1, 0 => 0  | 1, 1 => 8 | 1, 2 => 6   -- j=4
+  | 2, 0 => 0  | 2, 1 => 6 | 2, 2 => 2   -- j=5 (6+2=8: cancellation)
+  | _, _ => 0
+
+theorem mod16_component_sums :
+    mod16Table 0 0 + mod16Table 0 1 + mod16Table 0 2 = 10 ∧
+    mod16Table 1 0 + mod16Table 1 1 + mod16Table 1 2 = 14 ∧
+    mod16Table 2 0 + mod16Table 2 1 + mod16Table 2 2 = 8 := by
+  decide
+
+/-- The j=5 cancellation, isolated: both infinity components
+have valuation exactly 1 (residues 6, 2 mod 16) yet sum to
+valuation 3 (residue 8).  Any certificate must compute the
+sum mod 16 jointly; separate valuation bounds give only
+`v₂ ≥ 1`.  (After the §1 shrink this is no longer labelled
+content -- `T₀+T₅ ≡ 2 (mod 16)` needs only `T₅ ≡ 0 (mod 4)`
+-- but it is retained as the certificate's hardest finite
+check and for the `v₂(L₅)=3` record.) -/
+theorem mod16_cancellation_j5 :
+    (6 : ZMod 16) + 2 = 8 ∧ (10 : ZMod 16) + 8 = 2 ∧
+    (14 : ZMod 16) = 2 * 7 ∧ (2 : ZMod 16) = 2 * 1 := by
+  decide
+
+/-- Residue-level annihilator check mod 16:
+`L₀≡6, L₄≡2, L₅≡8`, `annA4≡9`, `6 + 9·2 + 8 = 32 ≡ 0`.
+(Mod 256: `179·2 + 169·(241·2) + 52·2 ≡ 0`, the existing
+`a4_residue_certificate` in the Coleman formal file.) -/
+theorem mod16_annihilator :
+    (6 : ZMod 16) + 9 * 2 + 8 = 0 ∧ (6 : ZMod 16) + 8 = 14 := by
+  decide
+
+/-! ## §3b. Perturbation: residue + error bound -> valuation -/
+
+/-- Ultrametric perturbation, valuation form.  If `r` has
+valuation `v ≠ 0` and the error `x - r` has valuation `> v`
+(or is `0`), then `x` has valuation `v`.  Zero-error case
+split off because Mathlib's `Padic.valuation 0 = 0`. -/
+theorem valuation_eq_of_sub_valuation_gt {x r : ℚ_[2]} {v : ℤ}
+    (hr : r.valuation = v) (hv : v ≠ 0)
+    (herr : x - r = 0 ∨ v < (x - r).valuation) :
+    x.valuation = v := by
+  rcases herr with h | h
+  · have : x = r := sub_eq_zero.mp h
+    rw [this, hr]
+  · have hr0 : r ≠ 0 := ne_zero_of_valuation_eq hr hv
+    have hx : x = r + (x - r) := by ring
+    rw [hx, valuation_add_eq_of_lt hr0 (by rw [hr]; exact h), hr]
+
+/-- Error bounds add ultrametrically: if `a - r₁` and `b - r₂`
+both have valuation `≥ k` (or vanish), so does
+`(a + b) - (r₁ + r₂)`.  Used to assemble the nine component
+obligations into `T_j` bounds; stated for two summands,
+applied twice per component triple. -/
+theorem sub_valuation_ge_add {a b r₁ r₂ : ℚ_[2]} {k : ℤ}
+    (ha : a - r₁ = 0 ∨ k ≤ (a - r₁).valuation)
+    (hb : b - r₂ = 0 ∨ k ≤ (b - r₂).valuation) :
+    (a + b) - (r₁ + r₂) = 0 ∨
+      k ≤ ((a + b) - (r₁ + r₂)).valuation := by
+  have hsum : (a + b) - (r₁ + r₂) = (a - r₁) + (b - r₂) := by ring
+  rw [hsum]
+  rcases ha with ha | ha <;> rcases hb with hb | hb
+  · exact Or.inl (by rw [ha, hb, add_zero])
+  · exact Or.inr (by rw [ha, zero_add]; exact hb)
+  · exact Or.inr (by rw [hb, add_zero]; exact ha)
+  · by_cases h0 : (a - r₁) + (b - r₂) = 0
+    · exact Or.inl h0
+    · exact Or.inr (le_trans (le_min ha hb)
+        (Padic.le_valuation_add h0))
+
+/-! ## §3c. Certificate obligations and derivation of fields
+
+Components are abstract parameters here: in the discharge,
+`A j = Taff j`, `Lin j = TinfLin j`, `Cub j = TinfCub j` from
+`h2_c7_coleman_cert.lean.txt`, and
+`Lcert j = (A j + Lin j + Cub j) / 63`.  Each obligation is
+"component agrees with its mod-16 residue to error valuation
+`≥ 4`", i.e. exactly the conjunction of (finite partial-sum
+congruence mod 16) + (tail bound `v₂ ≥ 4`) + (root/coefficient
+approximation error `v₂ ≥ 4`) for that component.  Splitting
+each into those three pieces is O2a-O2e of the cert design;
+nothing in this chunk proves any obligation. -/
+
+/-- The nine mod-16 component obligations (O2a-O2e combined
+per component).  Residues from `mod16Table`. -/
+structure C7TsumCertObligations
+    (A Lin Cub : Fin 6 → ℚ_[2]) where
+  /-- j=0 affine: `-Φ₀(α₁)+Φ₀(α₂) ≡ 10 (mod 16)`.
+  Finite part: αᵢ mod 16, terms n≤1 (`h₀=1,h₁=-2`);
+  tail `v₂≥3` from `h_n` even, need `≥4` here (n≤3 terms
+  or sharper tail).  Easiest obligation. -/
+  aff0 : A 0 - 10 = 0 ∨ 4 ≤ (A 0 - 10).valuation
+  /-- j=0 linear-∞: `v₂ = 11`, bound only. -/
+  lin0 : Lin 0 = 0 ∨ 4 ≤ (Lin 0).valuation
+  /-- j=0 cubic-∞: `v₂ = 5`, bound only (`W₀` starts `-t¹⁰`). -/
+  cub0 : Cub 0 = 0 ∨ 4 ≤ (Cub 0).valuation
+  /-- j=4 affine: `v₂ = 5`, bound only. -/
+  aff4 : A 4 = 0 ∨ 4 ≤ (A 4).valuation
+  /-- j=4 linear-∞: `≡ 8 (mod 16)`, `v₂ = 3` exactly;
+  finite `t_lin` series (`t_lin/2 ≡ 101 mod 256`). -/
+  lin4 : Lin 4 - 8 = 0 ∨ 4 ≤ (Lin 4 - 8).valuation
+  /-- j=4 cubic-∞: `≡ 6 (mod 16)`; leading `-Tr(t_cub³)/3`,
+  `Tr(t_cub³) ≡ 6 (mod 16)` up to the `-1/3` unit, tail
+  n≥4 via majorant + `t_cub` decay + trace bound. -/
+  cub4 : Cub 4 - 6 = 0 ∨ 4 ≤ (Cub 4 - 6).valuation
+  /-- j=5 affine: `v₂ = 5`, bound only. -/
+  aff5 : A 5 = 0 ∨ 4 ≤ (A 5).valuation
+  /-- j=5 linear-∞: `≡ 6 (mod 16)`, `v₂ = 1`.  Half of the
+  cancellation; finite sum n≤N (`N≈60` slope 1/6). -/
+  lin5 : Lin 5 - 6 = 0 ∨ 4 ≤ (Lin 5 - 6).valuation
+  /-- j=5 cubic-∞: `≡ 2 (mod 16)`, `v₂ = 1`.  Other half;
+  finite sum in cubic-algebra coordinates mod 2^k + tail.
+  Hardest obligation (with `lin5`). -/
+  cub5 : Cub 5 - 2 = 0 ∨ 4 ≤ (Cub 5 - 2).valuation
+
+/-- `T_j := A j + Lin j + Cub j = 63 · Lcert_j`. -/
+noncomputable def tsumT (A Lin Cub : Fin 6 → ℚ_[2])
+    (j : Fin 6) : ℚ_[2] := A j + Lin j + Cub j
+
+/-- Certificate value `Lcert` from abstract components
+(components 1,2,3 unused downstream; set by the same formula
+for uniformity -- in the cert file they are set to `0`,
+which is equally valid since only `0,4,5` are consumed). -/
+noncomputable def lcertOf (A Lin Cub : Fin 6 → ℚ_[2]) :
+    Fin 6 → ℚ_[2] := fun j => tsumT A Lin Cub j / 63
+
+/-- Residue of an integer literal in `ℚ_[2]`, valuation form:
+`10, 14, 18` have valuation 1, `8` has valuation 3.
+FIX (v6 log 377-383): `norm_num [padicValNat]` unfolds
+`padicValNat` and simp hits `maxRecDepth`.  Compute instead
+by explicit factorisation via `padicValNat.mul` /
+`padicValNat.self` / `padicValNat.eq_zero_of_not_dvd` /
+`padicValNat.prime_pow` (all as used, green, in the spectral
+file); no simp-unfolding of `padicValNat` anywhere. -/
+theorem padicValNat_two_mul_odd {m : ℕ} (hm : m ≠ 0)
+    (hodd : ¬ 2 ∣ m) : padicValNat 2 (2 * m) = 1 := by
+  rw [padicValNat.mul (by norm_num) hm,
+    padicValNat.self (by norm_num),
+    padicValNat.eq_zero_of_not_dvd hodd, add_zero]
+theorem valuation_natCast_10 : ((10 : ℕ) : ℚ_[2]).valuation = 1 := by
+  rw [Padic.valuation_natCast,
+    show (10 : ℕ) = 2 * 5 by norm_num,
+    padicValNat_two_mul_odd (by norm_num) (by norm_num),
+    Nat.cast_one]
+theorem valuation_natCast_14 : ((14 : ℕ) : ℚ_[2]).valuation = 1 := by
+  rw [Padic.valuation_natCast,
+    show (14 : ℕ) = 2 * 7 by norm_num,
+    padicValNat_two_mul_odd (by norm_num) (by norm_num),
+    Nat.cast_one]
+theorem valuation_natCast_8 : ((8 : ℕ) : ℚ_[2]).valuation = 3 := by
+  rw [Padic.valuation_natCast,
+    show (8 : ℕ) = 2 ^ 3 by norm_num,
+    padicValNat.prime_pow, Nat.cast_ofNat]
+theorem valuation_natCast_18 : ((18 : ℕ) : ℚ_[2]).valuation = 1 := by
+  rw [Padic.valuation_natCast,
+    show (18 : ℕ) = 2 * 9 by norm_num,
+    padicValNat_two_mul_odd (by norm_num) (by norm_num),
+    Nat.cast_one]
+
+/-- Division by the unit 63 preserves valuation. -/
+theorem valuation_div_63 {x : ℚ_[2]} (hx : x ≠ 0) :
+    (x / 63).valuation = x.valuation := by
+  -- FIX (v6 log 389): same `norm_num [padicValNat]`
+  -- maxRecDepth; `63` is odd, so `eq_zero_of_not_dvd` alone.
+  -- Stated at `(63 : ℚ_[2])` (not the Nat cast) via
+  -- `Nat.cast_ofNat`, so the final rewrite aligns literally.
+  -- FIX (check2 log 413, motive not type correct): the
+  -- unpinned `← Nat.cast_ofNat` pattern `ofNat ?n` matches
+  -- the prime index `2 : ℕ` in `ℚ_[2]` / the implicit `p`
+  -- of `Padic.valuation` before it matches `63`, so `rw`
+  -- abstracts `p` while the `Fact (Nat.Prime 2)` instance
+  -- stays fixed and the motive `fun _a => valuation 63 = 0`
+  -- is ill-typed.  Pin `R` and `n` so the pattern is
+  -- exactly `(63 : ℚ_[2])` and only that occurrence is
+  -- abstracted (motive `fun _a : ℚ_[2] => _a.valuation = 0`).
+  have h63 : (63 : ℚ_[2]).valuation = 0 := by
+    rw [← Nat.cast_ofNat (R := ℚ_[2]) (n := 63),
+      Padic.valuation_natCast,
+      padicValNat.eq_zero_of_not_dvd (by norm_num : ¬ 2 ∣ 63),
+      Nat.cast_zero]
+  have h63' : (63 : ℚ_[2]) ≠ 0 := by norm_num
+  rw [div_eq_mul_inv, Padic.valuation_mul hx (inv_ne_zero h63'),
+    Padic.valuation_inv, h63]
+  simp
+
+/-- `T₀ ≡ 10 (mod 16)` in error-valuation form. -/
+theorem tsumT_zero_approx {A Lin Cub : Fin 6 → ℚ_[2]}
+    (H : C7TsumCertObligations A Lin Cub) :
+    tsumT A Lin Cub 0 - 10 = 0 ∨
+      4 ≤ (tsumT A Lin Cub 0 - 10).valuation := by
+  -- FIX (v6 log 402): zero-residue obligations are stated
+  -- `Lin 0 = 0 ∨ ...`, not `Lin 0 - 0 = 0 ∨ ...`, so the
+  -- implicits `a, r₁` of `sub_valuation_ge_add` cannot be
+  -- inferred from them.  Restate in `- 0` form first.
+  have hlin0 : Lin 0 - 0 = 0 ∨ 4 ≤ (Lin 0 - 0).valuation := by
+    simpa using H.lin0
+  have hcub0 : Cub 0 - 0 = 0 ∨ 4 ≤ (Cub 0 - 0).valuation := by
+    simpa using H.cub0
+  have h := sub_valuation_ge_add
+    (sub_valuation_ge_add H.aff0 hlin0) hcub0
+  -- Residue sum `((10+0)+0)` collapsed by `ring`, not simp
+  -- (simp does not reduce `ℚ_[2]` numeral sums, cf. log 455).
+  have heq : (A 0 + Lin 0 + Cub 0) - ((10 + 0) + 0 : ℚ_[2])
+      = tsumT A Lin Cub 0 - 10 := by
+    simp only [tsumT]; ring
+  rw [heq] at h
+  exact h
+
+/-- `T₄ ≡ 14 (mod 16)` in error-valuation form. -/
+theorem tsumT_four_approx {A Lin Cub : Fin 6 → ℚ_[2]}
+    (H : C7TsumCertObligations A Lin Cub) :
+    tsumT A Lin Cub 4 - 14 = 0 ∨
+      4 ≤ (tsumT A Lin Cub 4 - 14).valuation := by
+  -- FIX (v6 log 412): `H.aff4` in `- 0` form, as above.
+  have haff4 : A 4 - 0 = 0 ∨ 4 ≤ (A 4 - 0).valuation := by
+    simpa using H.aff4
+  have h := sub_valuation_ge_add
+    (sub_valuation_ge_add haff4 H.lin4) H.cub4
+  have heq : (A 4 + Lin 4 + Cub 4) - ((0 + 8) + 6 : ℚ_[2])
+      = tsumT A Lin Cub 4 - 14 := by
+    simp only [tsumT]; ring
+  rw [heq] at h
+  exact h
+
+/-- `T₅ ≡ 8 (mod 16)` in error-valuation form -- this is
+where the cancellation `6 + 2 = 8` is consumed. -/
+theorem tsumT_five_approx {A Lin Cub : Fin 6 → ℚ_[2]}
+    (H : C7TsumCertObligations A Lin Cub) :
+    tsumT A Lin Cub 5 - 8 = 0 ∨
+      4 ≤ (tsumT A Lin Cub 5 - 8).valuation := by
+  -- FIX (v6 log 422): `H.aff5` in `- 0` form, as above;
+  -- residue sum `(0+6)+2 = 8` (the cancellation) by `ring`.
+  have haff5 : A 5 - 0 = 0 ∨ 4 ≤ (A 5 - 0).valuation := by
+    simpa using H.aff5
+  have h := sub_valuation_ge_add
+    (sub_valuation_ge_add haff5 H.lin5) H.cub5
+  have heq : (A 5 + Lin 5 + Cub 5) - ((0 + 6) + 2 : ℚ_[2])
+      = tsumT A Lin Cub 5 - 8 := by
+    simp only [tsumT]; ring
+  rw [heq] at h
+  exact h
+
+/-- Shrunk field (O2a) from the certificate obligations:
+`v₂(Lcert₄) = 1`. -/
+theorem lcertOf_log_val4 {A Lin Cub : Fin 6 → ℚ_[2]}
+    (H : C7TsumCertObligations A Lin Cub) :
+    (lcertOf A Lin Cub 4).valuation = 1 := by
+  have hT : (tsumT A Lin Cub 4).valuation = 1 := by
+    apply valuation_eq_of_sub_valuation_gt
+      (r := ((14 : ℕ) : ℚ_[2])) valuation_natCast_14 (by norm_num)
+    rcases tsumT_four_approx H with h | h
+    · exact Or.inl (by exact_mod_cast h)
+    · exact Or.inr (by exact_mod_cast lt_of_lt_of_le (by norm_num) h)
+  have hT0 : tsumT A Lin Cub 4 ≠ 0 :=
+    ne_zero_of_valuation_eq hT (by norm_num)
+  unfold lcertOf
+  rw [valuation_div_63 hT0, hT]
+
+/-- Shrunk field (O2b) from the certificate obligations:
+`v₂(Lcert₀ + Lcert₅) = 1`, via `T₀ + T₅ ≡ 18 (mod 16)`,
+`v₂(18) = 1`, error valuation `≥ 4`.  Note this needs only
+`T₅ ≡ 8 (mod 16)` as stated; mod 4 (`T₅ ≡ 0`) would already
+suffice given `T₀ ≡ 2 (mod 4)` -- the shrink's saving. -/
+theorem lcertOf_log_val_zero_add_five {A Lin Cub : Fin 6 → ℚ_[2]}
+    (H : C7TsumCertObligations A Lin Cub) :
+    (lcertOf A Lin Cub 0 + lcertOf A Lin Cub 5).valuation = 1 := by
+  have hsum_approx :
+      (tsumT A Lin Cub 0 + tsumT A Lin Cub 5) - 18 = 0 ∨
+        4 ≤ ((tsumT A Lin Cub 0 + tsumT A Lin Cub 5)
+          - 18).valuation := by
+    have h := sub_valuation_ge_add
+      (tsumT_zero_approx H) (tsumT_five_approx H)
+    -- FIX (v6 log 455): `simpa` leaves `10 + 8` unreduced in
+    -- `ℚ_[2]`; collapse to `18` by `ring` and rewrite.
+    have heq : (tsumT A Lin Cub 0 + tsumT A Lin Cub 5)
+        - (10 + 8 : ℚ_[2])
+        = (tsumT A Lin Cub 0 + tsumT A Lin Cub 5) - 18 := by
+      ring
+    rw [heq] at h
+    exact h
+  have hT : (tsumT A Lin Cub 0 + tsumT A Lin Cub 5).valuation
+      = 1 := by
+    apply valuation_eq_of_sub_valuation_gt
+      (r := ((18 : ℕ) : ℚ_[2])) valuation_natCast_18 (by norm_num)
+    rcases hsum_approx with h | h
+    · exact Or.inl (by exact_mod_cast h)
+    · exact Or.inr (by exact_mod_cast lt_of_lt_of_le (by norm_num) h)
+  have hT0 : tsumT A Lin Cub 0 + tsumT A Lin Cub 5 ≠ 0 :=
+    ne_zero_of_valuation_eq hT (by norm_num)
+  have heq : lcertOf A Lin Cub 0 + lcertOf A Lin Cub 5
+      = (tsumT A Lin Cub 0 + tsumT A Lin Cub 5) / 63 := by
+    unfold lcertOf; ring
+  rw [heq, valuation_div_63 hT0, hT]
+
+/-- For the record (no longer a labelled field):
+`v₂(Lcert₅) = 3`, the mod-16 cancellation conclusion. -/
+theorem lcertOf_log_val5 {A Lin Cub : Fin 6 → ℚ_[2]}
+    (H : C7TsumCertObligations A Lin Cub) :
+    (lcertOf A Lin Cub 5).valuation = 3 := by
+  have hT : (tsumT A Lin Cub 5).valuation = 3 := by
+    apply valuation_eq_of_sub_valuation_gt
+      (r := ((8 : ℕ) : ℚ_[2])) valuation_natCast_8 (by norm_num)
+    rcases tsumT_five_approx H with h | h
+    · exact Or.inl (by exact_mod_cast h)
+    · exact Or.inr (by exact_mod_cast lt_of_lt_of_le (by norm_num) h)
+  have hT0 : tsumT A Lin Cub 5 ≠ 0 :=
+    ne_zero_of_valuation_eq hT (by norm_num)
+  unfold lcertOf
+  rw [valuation_div_63 hT0, hT]
+
+/-- Assembly of the shrunk core at `L := lcertOf A Lin Cub`:
+log fields discharged by the certificate obligations,
+`vanishes` remains the sole labelled field.  This is the
+exact end-state of the O2 subproject: instantiate
+`A/Lin/Cub := Taff/TinfLin/TinfCub`, prove the nine
+obligations (O2a-O2e), and C7 Coleman content is precisely
+`vanishes` at the explicit `Lcert`. -/
+noncomputable def coreOfCert {A Lin Cub : Fin 6 → ℚ_[2]}
+    (H : C7TsumCertObligations A Lin Cub)
+    (hvan : ∀ x y : ℤ, x ^ 2 + x = S y →
+      c7Integral (lcertOf A Lin Cub) x y = 0) :
+    C7LogVanishesInputs (lcertOf A Lin Cub) where
+  log_val4 := lcertOf_log_val4 H
+  log_val_zero_add_five := lcertOf_log_val_zero_add_five H
+  vanishes := hvan
+
+#print axioms log_val_sum_of_old
+#print axioms annA4_valuation_of_shrunk
+#print axioms integral_points_shrunk
+#print axioms no_repunit_fourteen_solution_shrunk
+#print axioms lcertOf_log_val4
+#print axioms lcertOf_log_val_zero_add_five
+#print axioms lcertOf_log_val5
+#print axioms coreOfCert
+
+end GoormaghtighH2C7LogVanishes
+
+/-! ## Assembly-v5 integration (exact patch spec)
+
+In `RemainingInputs` (with the integral-def patch also applied):
+delete `c7_log_val0`, `c7_log_val5`, `c7_integral`,
+`c7_integral_vanishes`, `c7_disk_coeffs`, `c7_disk_coeffs_ok`,
+`c7_affine_expansion`; keep `c7_log_val4`; add
+
+  c7_log_val_zero_add_five : (L 0 + L 5).valuation = 1
+  c7_vanishes : ∀ x y : ℤ,
+    x ^ 2 + x = GoormaghtighH2C7ColemanFormal.S y →
+    GoormaghtighH2C7IntegralDef.c7Integral L x y = 0
+
+Net C7 Coleman fields: 8 -> 3 (`c7_log_val4`,
+`c7_log_val_zero_add_five`, `c7_vanishes`); assembly total
+51 -> 46 (integral-def) -> 45 (this shrink).  In
+`RemainingInputs.c7_coleman`: the `C7ColemanInputs` rebuild no
+longer typechecks (it demands `log_val0/log_val5`); replace
+its use at the t=7 closure site by
+
+  GoormaghtighH2C7LogVanishes.no_repunit_fourteen_solution_shrunk
+    ⟨H.c7_log_val4, H.c7_log_val_zero_add_five, H.c7_vanishes⟩
+
+and delete `c7DiskCoeffs_annA4_ok`'s three-argument call sites
+(superseded by `c7DiskCoeffs_annA4_ok_of_shrunk` internally).
+Rank/selmer fields (`c7_selmer`) are untouched: still inert
+downstream, still the mathematical justification inside
+`c7_vanishes` (ii).
+
+## Check command needed (coordinator, serialized, one Lean)
+
+Stage after `h2_c7_coleman_formal`, `h2_c7_disk_coeffs`,
+`h2_c7_integral_def` (in that order), then this file as
+`h2_c7_log_vanishes.lean`; same LEAN_PATH recipe as the
+integral-def footer.  Expected: exit 0, `#print axioms`
+standard-3 (or fewer), no `sorry` in this file.
+Risks (updated after check2: sole error was line 413
+rewrite motive in `valuation_div_63` -- unpinned
+`← Nat.cast_ofNat` matched the `2 : ℕ` prime index;
+now pinned `(R := ℚ_[2]) (n := 63)`, recheck owed;
+everything else in check2 elaborated, incl. the literal
+valuations and `padicValNat.prime_pow` at `2^3`, with
+`sorryAx` downstream of 413 only, plus the `coreOfCert`
+defProp linter warning): (i) literal valuations explicit
+`padicValNat.mul/self/eq_zero_of_not_dvd/prime_pow`;
+(ii) zero-residue obligations restated `- 0` via `simpa`
+for `sub_valuation_ge_add` implicit inference; (iii)
+residue sums collapsed by `ring` `heq` rewrites, not simp;
+(iv) `exact_mod_cast` bridging `(14 : ℚ_[2])` vs
+`((14 : ℕ) : ℚ_[2])` in the `apply ... (r := ...)` goals
+(fallback: state obligations with `((10 : ℕ) : ℚ_[2])` etc.
+throughout); (v) `mod16Table` pattern-match definition +
+`decide` on `ZMod 16` (fallback: `rfl`-table via `![![...]]`
+matrix notation or plain `theorem ... := by decide` on
+literal sums only, deleting the table); (vi) `open` shadowing:
+`S`, `annA4`, `diskIntegral`, `repunit`, `even_y_of_curve`,
+`valuation_add_eq_of_lt`, `ne_zero_of_valuation_eq`,
+`ann_vanishes`, `curve_of_repunit_fourteen`,
+`valuation_intCast_ge_one_of_even`, `diskIntegral_ne_zero`,
+`DiskCoeffs` from ColemanFormal -- no clashes with sibling
+names expected (`integral_points_shrunk` etc. are new).
+-/

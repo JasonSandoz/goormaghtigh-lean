@@ -1,0 +1,413 @@
+-- DRAFT wave12, R1.H2.R1.H2: Phi -> Coleman bridge certificate
+-- for C13 + C19, supplying the labelled v14 field
+-- `ann_mod_four_of_pt` (drafts/h2_r1h2_assembly_v14_notes.md)
+-- from minimal labelled standard-theorem fields plus finite
+-- `decide` orthogonality.  NO Lean run by author (task
+-- instruction; serialized check owed, staging/risks in footer).
+-- No placeholder proofs.  Minimal imports: the checked PT
+-- detector module (EXIT:0 wave6: explicit `c13PhiMat/c13F`,
+-- `c19PhiMat/c19F`, `c13E0`, bad reps), the checked C13/C19
+-- vanishes cert (EXIT:0 wave5: `omegaEval`, `InFourZ2`), and
+-- the Mathlib modules used directly.  Never `import Mathlib`.
+--
+-- WHAT WAS MISSING IN v14.  PT proves `Phi(Sel) = Phi(F)` and
+-- `e0 notin Phi(Sel)` (C19: bad reps too), but neither checked
+-- module connects Phi-images to the Coleman pairing
+-- `cPattern . logJ D`.  v14 therefore carries one bundled
+-- labelled bridge field per curve.  This file decomposes that
+-- field into the four standard inputs that actually imply it,
+-- and proves the implication:
+--
+--   (B1) `cPattern` is integral: `cPattern j = (cInt j : Q2)`
+--        for a supplied `cInt : Fin g -> Z2`;
+--   (B2) `cPattern mod 2 = pat`, the explicit good pattern
+--        (C13 `[1,0,...,0,1,1]`, C19 `[1,0,1,1,0,1,0,...,0,1]`),
+--        via Mathlib's `PadicInt.toZMod : Z2 ->+* ZMod 2`;
+--   (B3) `ell(D) in 2 Z2^g`: `logJ D j = 2 * (halfLog D j : Q2)`
+--        for a supplied integral half-log `halfLog D`;
+--   (B4) `Phi(delta D) = ell(D)/2 mod 2`:
+--        `phiSel (delta D) j = toZMod (halfLog D j)`, where
+--        `delta : J -> Sel` is supplied data -- `delta D in Sel`
+--        is by typing, so the supplier must instantiate `Sel`
+--        as the actual 2-Selmer classes (the same caveat as the
+--        PT interface) and `delta` as the Kummer/descent map.
+--
+-- Finite part (proved here by `decide`, once checked):
+-- `pat in U_F = Phi(F)^perp`, i.e. `pat` dots to `0` with
+-- `PhiMat *v (F^T *v c)` for every fake combo `c`
+-- (`c13_pat_mem_UF` / `c19_pat_mem_UF`; 2^3 resp. 2^6 cases).
+-- This is the same orthogonality as the `phiSelmerRows`
+-- certificates in the Coleman-formal modules, stated against
+-- the PT matrices so no transcription between bases is hidden:
+-- (B4) is exactly the assertion that `phiSel` output
+-- coordinates, `pat`, and `logJ` coordinates all use the same
+-- differential basis `omega_j`, in the same order.
+--
+-- Proof of the bridge (generic, `ann_mod_four_of_phi_eq`):
+-- `Phi(delta D) in Phi(Sel) = Phi(F)`, so by finite
+-- orthogonality `pat . Phi(delta D) = 0` in `ZMod 2`.  The
+-- integral pairing `a := sum_j cInt j * halfLog D j` in `Z2`
+-- reduces mod 2 to that dot product (B2)+(B4), hence
+-- `a in ker toZMod = maximalIdeal Z2 = span {2}` (Mathlib
+-- `PadicInt.ker_toZMod`, `PadicInt.maximalIdeal_eq_span_p`),
+-- so `a = 2b`.  Then (B1)+(B3) give
+-- `cPattern . logJ D = 2 * (a : Q2) = 4 * (b : Q2) in 4 Z2`,
+-- which is (V3a) `InFourZ2 (omegaEval cPattern (logJ D))`.
+-- No reduction-map fields are labelled: `toZMod` and its kernel
+-- are Mathlib theorems, used directly.  (An abstract
+-- `red : Q2 -> ZMod 2` ring hom would be impossible -- `2` is
+-- invertible in `Q2` -- which is why integrality is carried in
+-- `Z2` throughout.)
+--
+-- LABELS / COUNT HONESTY.  Per curve: 4 labelled prop fields
+-- (B1)-(B4) + 3 data items (`delta`, `cPatternInt`, `halfLog`),
+-- replacing v14's 1 bundled bridge prop.  Atomic count
+-- therefore RISES: v14 total 34 -> 40 (C13 15 -> 18,
+-- C19 14 -> 17) if this decomposition is wired in; the gain is
+-- that each field is a named standard theorem (integral
+-- Coleman differentials + pattern computation; Coleman log
+-- evenness at good reduction; Phi = ell/2 mod 2 Coleman/local
+-- identification; Kummer map lands in Selmer), separately
+-- dischargeable, and none carries a GRH label.  Mode B
+-- (`modeB_lift_of_ann_mod_four`, sole GRH-strength field) is
+-- untouched: this bridge proves mod-4 annihilation only, and a
+-- mode-B generator `ell(D) = 4 e0` satisfies it nontrivially.
+-- The v14 antecedents `e0 notin Phi(Sel)` (C19: bad reps) are
+-- NOT used: `Phi(Sel) = Phi(F)` + `pat in U_F` already imply
+-- (V3a).  They are kept as ignored antecedents in
+-- `c13_ann_mod_four_of_pt` / `c19_ann_mod_four_of_pt` so those
+-- theorems have exactly the v14 field shape; the sharper
+-- `*_of_phi_eq` forms take only the equality.  Nothing here
+-- discharges (B1)-(B4), (V1)/(V2), the PT interface fields, or
+-- mode B.  Leaf OPEN.
+import h2_pt_detector_cert
+import h2_c13_c19_vanishes_cert
+import Mathlib.NumberTheory.Padics.RingHoms
+import Mathlib.Data.Fin.VecNotation
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Algebra.BigOperators.Ring.Finset
+
+namespace GoormaghtighH2PTBridge
+
+open scoped Matrix
+
+instance : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+
+/-- Dot product over `ZMod 2` (the `U_F` pairing). -/
+def dotF2 {g : ℕ} (u v : Fin g → ZMod 2) : ZMod 2 :=
+  ∑ j : Fin g, u j * v j
+
+/-- Bridge inputs, generic in genus `g` and fake rank `r`.
+
+`J` intended `J(ℚ)`, `Sel` the 2-Selmer classes (same type as
+the PT interface's `ptSel`), `phiSel` the PT field
+`ptInputs.phiSel`, `phiMat`/`F` the explicit PT matrices,
+`pat` the explicit good pattern.  Data: `delta` (Kummer map;
+`delta D ∈ Sel` by typing), `cPatternInt` (integral lift of
+`cPattern`), `halfLog` (`ell(D)/2` as an integral vector).
+Labelled props (B1)-(B4) as in the header; no GRH label on
+any of them. -/
+structure PTBridgeInputs {g r : ℕ} (J Sel : Type)
+    [AddCommGroup J]
+    (logJ : J →+ (Fin g → ℚ_[2]))
+    (cPattern : Fin g → ℚ_[2])
+    (phiSel : Sel → Fin g → ZMod 2)
+    (phiMat : Matrix (Fin g) (Fin g) (ZMod 2))
+    (F : Matrix (Fin r) (Fin g) (ZMod 2))
+    (pat : Fin g → ZMod 2) where
+  /-- Kummer/descent map `δ : J(ℚ) → Sel⁽²⁾`.  Standard
+  theorem: `δ(D) ∈ Sel` (local conditions at every place);
+  carried by typing once `Sel` is the Selmer subtype. -/
+  delta : J → Sel
+  /-- Integral lift of `cPattern` to `ℤ₂^g`. -/
+  cPatternInt : Fin g → ℤ_[2]
+  /-- `ell(D)/2 ∈ ℤ₂^g`, supplied as data (choice). -/
+  halfLog : J → Fin g → ℤ_[2]
+  /-- (B1) `cPattern` is the integral differential `cInt`:
+  Coleman differentials `ω = ∑ c_j ω_j` with `c_j ∈ ℤ₂`
+  (integral basis `ω_j` at good reduction).  Labelled. -/
+  cPattern_eq_coe : ∀ j : Fin g,
+    cPattern j = (cPatternInt j : ℚ_[2])
+  /-- (B2) `cPattern mod 2 = pat ∈ U_F`: the explicit pattern
+  computation.  The membership `pat ∈ U_F` itself is finite
+  (`decide`, below); tying the abstract `cPattern` to `pat`
+  is the labelled part. -/
+  cPattern_mod_two : ∀ j : Fin g,
+    PadicInt.toZMod (cPatternInt j) = pat j
+  /-- (B3) `ell(D) ∈ 2ℤ₂^g`: Coleman log evenness in the
+  integral basis.  Labelled (no Coleman log in Mathlib). -/
+  logJ_eq_two_mul_half : ∀ (D : J) (j : Fin g),
+    logJ D j = 2 * (halfLog D j : ℚ_[2])
+  /-- (B4) `Phi(δ D) = ell(D)/2 mod 2`, coordinatewise in the
+  `ω_j` basis: the Coleman/local identification of `Phi`.
+  Labelled; this is also the basis-alignment assertion
+  between `phiSel`, `pat`, and `logJ`. -/
+  phi_delta_eq_half_mod_two : ∀ (D : J) (j : Fin g),
+    phiSel (delta D) j = PadicInt.toZMod (halfLog D j)
+
+/-- THE BRIDGE, generic: (B1)-(B4) + finite orthogonality
+`pat ∈ U_F` + PT conclusion `Phi(Sel) = Phi(F)` imply (V3a)
+mod-4 annihilation.  The `e0`/bad-rep PT conclusions are not
+needed.  Reduction mod 2 and its kernel are Mathlib
+(`PadicInt.toZMod`, `ker_toZMod`, `maximalIdeal_eq_span_p`),
+not labelled fields. -/
+theorem ann_mod_four_of_phi_eq {g r : ℕ} {J Sel : Type}
+    [AddCommGroup J]
+    {logJ : J →+ (Fin g → ℚ_[2])}
+    {cPattern : Fin g → ℚ_[2]}
+    {phiSel : Sel → Fin g → ZMod 2}
+    {phiMat : Matrix (Fin g) (Fin g) (ZMod 2)}
+    {F : Matrix (Fin r) (Fin g) (ZMod 2)}
+    {pat : Fin g → ZMod 2}
+    (B : PTBridgeInputs J Sel logJ cPattern phiSel phiMat F pat)
+    (hOrth : ∀ c : Fin r → ZMod 2,
+      dotF2 pat (phiMat *ᵥ (Fᵀ *ᵥ c)) = 0)
+    (hPhi : {y | ∃ α : Sel, phiSel α = y} =
+      {y | ∃ c : Fin r → ZMod 2, phiMat *ᵥ (Fᵀ *ᵥ c) = y})
+    (D : J) :
+    GoormaghtighH2C13C19VanishesCert.InFourZ2
+      (GoormaghtighH2C13C19VanishesCert.omegaEval
+        cPattern (logJ D)) := by
+  -- `Phi(δ D) ∈ Phi(Sel) = Phi(F)`, so `pat . Phi(δ D) = 0`.
+  have hmem : phiSel (B.delta D) ∈
+      {y | ∃ α : Sel, phiSel α = y} :=
+    ⟨B.delta D, rfl⟩
+  rw [hPhi] at hmem
+  obtain ⟨c, hc⟩ := hmem
+  have hdot : dotF2 pat (phiSel (B.delta D)) = 0 := by
+    rw [← hc]
+    exact hOrth c
+  -- Integral pairing `a = cInt . halfLog D ∈ ℤ₂` reduces to
+  -- that dot product, hence `a ∈ ker toZMod = span {2}`.
+  set a : ℤ_[2] := ∑ j : Fin g, B.cPatternInt j * B.halfLog D j
+    with ha
+  have hred : PadicInt.toZMod a = 0 := by
+    have h1 : PadicInt.toZMod a
+        = dotF2 pat (phiSel (B.delta D)) := by
+      rw [ha, map_sum]
+      unfold dotF2
+      apply Finset.sum_congr rfl
+      intro j _
+      rw [map_mul, B.cPattern_mod_two j,
+        ← B.phi_delta_eq_half_mod_two D j]
+    rw [h1, hdot]
+  have hker : a ∈ RingHom.ker
+      (PadicInt.toZMod : ℤ_[2] →+* ZMod 2) :=
+    RingHom.mem_ker.mpr hred
+  rw [PadicInt.ker_toZMod, PadicInt.maximalIdeal_eq_span_p,
+    Ideal.mem_span_singleton] at hker
+  obtain ⟨b, hb⟩ := hker
+  -- `cPattern . logJ D = 2 * (a : ℚ₂) = 4 * (b : ℚ₂)`.
+  show ∃ b' : ℚ_[2],
+    GoormaghtighH2C13C19VanishesCert.omegaEval
+        cPattern (logJ D) = 4 * b' ∧ 0 ≤ b'.valuation
+  refine ⟨(b : ℚ_[2]), ?_, PadicInt.valuation_coe_nonneg⟩
+  have hsum : GoormaghtighH2C13C19VanishesCert.omegaEval
+        cPattern (logJ D) = 2 * (a : ℚ_[2]) := by
+    show (∑ j : Fin g, cPattern j * logJ D j) = 2 * (a : ℚ_[2])
+    rw [ha, PadicInt.coe_sum, Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro j _
+    rw [B.cPattern_eq_coe j, B.logJ_eq_two_mul_half D j,
+      PadicInt.coe_mul]
+    ring
+  rw [hsum, hb]
+  push_cast
+  ring
+
+/-! ## C13 instantiation: `g = 12`, `r = 3`, `pat = [1,0,…,0,1,1]` -/
+
+/-- Explicit good pattern, C13 (`c mod 2`, Coleman-formal
+header; `c₀` odd). -/
+def c13Pat : Fin 12 → ZMod 2 :=
+  ![1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1]
+
+/-- Finite certificate: `c13Pat ∈ U_F = Phi(F)^⊥` against the
+PT matrices (`Phi(F)` columns are the `phiSelmerRows` of the
+Coleman-formal module).  All `2^3` fake combos. -/
+set_option maxRecDepth 10000 in
+theorem c13_pat_mem_UF : ∀ c : Fin 3 → ZMod 2,
+    dotF2 c13Pat
+      (GoormaghtighH2PTDetectorCert.c13PhiMat *ᵥ
+        (GoormaghtighH2PTDetectorCert.c13Fᵀ *ᵥ c)) = 0 := by
+  decide
+
+theorem c13_pat_zero_eq_one : c13Pat 0 = 1 := by decide
+
+/-- C13 bridge, sharp form: only `Phi(Sel) = Phi(F)` is
+consumed from PT. -/
+theorem c13_ann_mod_four_of_phi_eq {J Sel : Type}
+    [AddCommGroup J]
+    {logJ : J →+ (Fin 12 → ℚ_[2])}
+    {cPattern : Fin 12 → ℚ_[2]}
+    {phiSel : Sel → Fin 12 → ZMod 2}
+    (B : PTBridgeInputs J Sel logJ cPattern phiSel
+      GoormaghtighH2PTDetectorCert.c13PhiMat
+      GoormaghtighH2PTDetectorCert.c13F c13Pat)
+    (hPhi : {y | ∃ α : Sel, phiSel α = y} =
+      {y | ∃ c : Fin 3 → ZMod 2,
+        GoormaghtighH2PTDetectorCert.c13PhiMat *ᵥ
+          (GoormaghtighH2PTDetectorCert.c13Fᵀ *ᵥ c) = y}) :
+    ∀ D : J, GoormaghtighH2C13C19VanishesCert.InFourZ2
+      (GoormaghtighH2C13C19VanishesCert.omegaEval
+        cPattern (logJ D)) :=
+  fun D => ann_mod_four_of_phi_eq B c13_pat_mem_UF hPhi D
+
+/-- C13 bridge in exactly the v14 `ann_mod_four_of_pt` field
+shape (with `phiSel := ptInputs.phiSel`, `Sel := ptSel`):
+the `e0 ∉ Phi(Sel)` antecedent is accepted and ignored --
+it is not needed for (V3a) once `pat ∈ U_F` is finite-checked.
+Wiring: replace the labelled field by
+`c13_ann_mod_four_of_pt B` for supplied `B`. -/
+theorem c13_ann_mod_four_of_pt {J Sel : Type}
+    [AddCommGroup J]
+    {logJ : J →+ (Fin 12 → ℚ_[2])}
+    {cPattern : Fin 12 → ℚ_[2]}
+    {phiSel : Sel → Fin 12 → ZMod 2}
+    (B : PTBridgeInputs J Sel logJ cPattern phiSel
+      GoormaghtighH2PTDetectorCert.c13PhiMat
+      GoormaghtighH2PTDetectorCert.c13F c13Pat) :
+    ({y | ∃ α : Sel, phiSel α = y} =
+      {y | ∃ c : Fin 3 → ZMod 2,
+        GoormaghtighH2PTDetectorCert.c13PhiMat *ᵥ
+          (GoormaghtighH2PTDetectorCert.c13Fᵀ *ᵥ c) = y}) →
+    GoormaghtighH2PTDetectorCert.c13E0 ∉
+      {y | ∃ α : Sel, phiSel α = y} →
+    ∀ D : J, GoormaghtighH2C13C19VanishesCert.InFourZ2
+      (GoormaghtighH2C13C19VanishesCert.omegaEval
+        cPattern (logJ D)) :=
+  fun hPhi _he0 => c13_ann_mod_four_of_phi_eq B hPhi
+
+/-! ## C19 instantiation: `g = 18`, `r = 6`,
+`pat = [1,0,1,1,0,1,0,…,0,1]` -/
+
+/-- Explicit good pattern, C19 (`cPattern` list in the
+Coleman-formal module; `c₀` odd). -/
+def c19Pat : Fin 18 → ZMod 2 :=
+  ![1, 0, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1]
+
+/-- Finite certificate: `c19Pat ∈ U_F = Phi(F)^⊥` against the
+PT matrices (`Phi(F)` columns are the `phiSelmerRows` of the
+Coleman-formal module, `.out` rows).  All `2^6` fake combos. -/
+set_option maxRecDepth 10000 in
+theorem c19_pat_mem_UF : ∀ c : Fin 6 → ZMod 2,
+    dotF2 c19Pat
+      (GoormaghtighH2PTDetectorCert.c19PhiMat *ᵥ
+        (GoormaghtighH2PTDetectorCert.c19Fᵀ *ᵥ c)) = 0 := by
+  decide
+
+theorem c19_pat_zero_eq_one : c19Pat 0 = 1 := by decide
+
+/-- C19 bridge, sharp form: only `Phi(Sel) = Phi(F)` is
+consumed from PT. -/
+theorem c19_ann_mod_four_of_phi_eq {J Sel : Type}
+    [AddCommGroup J]
+    {logJ : J →+ (Fin 18 → ℚ_[2])}
+    {cPattern : Fin 18 → ℚ_[2]}
+    {phiSel : Sel → Fin 18 → ZMod 2}
+    (B : PTBridgeInputs J Sel logJ cPattern phiSel
+      GoormaghtighH2PTDetectorCert.c19PhiMat
+      GoormaghtighH2PTDetectorCert.c19F c19Pat)
+    (hPhi : {y | ∃ α : Sel, phiSel α = y} =
+      {y | ∃ c : Fin 6 → ZMod 2,
+        GoormaghtighH2PTDetectorCert.c19PhiMat *ᵥ
+          (GoormaghtighH2PTDetectorCert.c19Fᵀ *ᵥ c) = y}) :
+    ∀ D : J, GoormaghtighH2C13C19VanishesCert.InFourZ2
+      (GoormaghtighH2C13C19VanishesCert.omegaEval
+        cPattern (logJ D)) :=
+  fun D => ann_mod_four_of_phi_eq B c19_pat_mem_UF hPhi D
+
+/-- C19 bridge in exactly the v14 `ann_mod_four_of_pt` field
+shape: `e0` and bad-rep antecedents accepted and ignored
+(not needed for (V3a); they remain the mode-A detector
+output / provenance for the pattern). -/
+theorem c19_ann_mod_four_of_pt {J Sel : Type}
+    [AddCommGroup J]
+    {logJ : J →+ (Fin 18 → ℚ_[2])}
+    {cPattern : Fin 18 → ℚ_[2]}
+    {phiSel : Sel → Fin 18 → ZMod 2}
+    (B : PTBridgeInputs J Sel logJ cPattern phiSel
+      GoormaghtighH2PTDetectorCert.c19PhiMat
+      GoormaghtighH2PTDetectorCert.c19F c19Pat) :
+    ({y | ∃ α : Sel, phiSel α = y} =
+      {y | ∃ c : Fin 6 → ZMod 2,
+        GoormaghtighH2PTDetectorCert.c19PhiMat *ᵥ
+          (GoormaghtighH2PTDetectorCert.c19Fᵀ *ᵥ c) = y}) →
+    GoormaghtighH2PTDetectorCert.c19E0 ∉
+      {y | ∃ α : Sel, phiSel α = y} →
+    (GoormaghtighH2PTDetectorCert.c19E0E1 ∉
+        {y | ∃ α : Sel, phiSel α = y} ∧
+      GoormaghtighH2PTDetectorCert.c19E17 ∉
+        {y | ∃ α : Sel, phiSel α = y} ∧
+      GoormaghtighH2PTDetectorCert.c19E1E17 ∉
+        {y | ∃ α : Sel, phiSel α = y}) →
+    ∀ D : J, GoormaghtighH2C13C19VanishesCert.InFourZ2
+      (GoormaghtighH2C13C19VanishesCert.omegaEval
+        cPattern (logJ D)) :=
+  fun hPhi _he0 _hbad => c19_ann_mod_four_of_phi_eq B hPhi
+
+#print axioms ann_mod_four_of_phi_eq
+#print axioms c13_pat_mem_UF
+#print axioms c19_pat_mem_UF
+#print axioms c13_ann_mod_four_of_pt
+#print axioms c19_ann_mod_four_of_pt
+
+end GoormaghtighH2PTBridge
+
+/-!
+## Supplier checklist (what remains labelled, per curve)
+
+Supply `B : PTBridgeInputs J ptSel logJ cPattern
+ptInputs.phiSel c13PhiMat c13F c13Pat` (resp. C19), with the
+same `J/logJ/cPattern/ptSel/ptInputs` as the v14 cert:
+(1) `delta`: Kummer map `J(ℚ) → Sel⁽²⁾`; `ptSel` must be the
+    actual Selmer classes so `delta D ∈ Sel` is the standard
+    local-conditions theorem, not a typing trick.
+(2) `cPatternInt` + (B1)/(B2): `cPattern` integral with the
+    explicit mod-2 pattern.  Supplier may choose `cPattern`
+    in v14 to make this true; the pattern values are the
+    computed ones (finite orthogonality is proved here).
+(3) `halfLog` + (B3): `ell(D) ∈ 2ℤ₂^g` in the `ω_j` basis.
+(4) (B4): `Phi(δ D) = ell(D)/2 mod 2` in the same basis /
+    coordinate order as `phiMat`, `F`, `pat`, `logJ`.
+Then `ann_mod_four_of_pt := c13_ann_mod_four_of_pt B` (resp.
+C19) fills the v14 field.  No GRH label attaches to (1)-(4);
+mode B remains the sole GRH-strength field.  Atomic count if
+wired: 34 -> 40 (bridge 1 -> 4 props/curve, +3 data/curve);
+do not quote the decomposition as discharge.
+
+## Check command needed (coordinator, serialized, one Lean)
+
+Stage after `h2_pt_detector_cert` and
+`h2_c13_c19_vanishes_cert` (hence after affine/disk-coeffs)
+in the usual chain, this file as `h2_wave12_pt_bridge`,
+single `lean` invocation, `-j1 -s65536 -DautoImplicit=false`.
+Expected: exit 0; `#print axioms` standard-3 or fewer
+(`decide` theorems: none/`Lean.ofReduceBool`-free kernel
+`decide` as in PT cert).
+
+Risks (unchecked): (i) `map_sum` rewrite shape for
+`PadicInt.toZMod` over `Finset.univ` (fallback:
+`rw [map_sum PadicInt.toZMod _ Finset.univ]` or
+`simp only [map_sum, map_mul]`); (ii) `RingHom.mem_ker`
+name/direction (fallback: `show a ∈ RingHom.ker _ from hred`
+if defeq, or `Ideal.mem_ker`); (iii) `PadicInt.ker_toZMod` /
+`maximalIdeal_eq_span_p` instance argument
+`Fact (Nat.Prime 2)` unification with the Coleman-formal
+instance (both `⟨Nat.prime_two⟩`, proof-irrelevant; fallback:
+delete the local instance and use the imported one);
+(iv) `push_cast` turning `((2 : ℤ_[2]) : ℚ_[2])` into
+`(2 : ℚ_[2])` after `hb : a = 2 * b` (fallback:
+`simp only [PadicInt.coe_mul, PadicInt.coe_natCast]` then
+`ring`, or `norm_cast`); (v) `show` unfolding
+`InFourZ2`/`omegaEval` (defs, defeq; fallback:
+`unfold ... InFourZ2 omegaEval` or `refine ⟨(b:ℚ_[2]), ?_, ?_⟩`
+directly); (vi) `decide` on `∀ c : Fin 6 → ZMod 2, ...`
+needs the `Fintype.decidableForallFintype` instance
+(transitively imported via PT's `Mathlib.Data.Fintype.Defs`;
+fallback: add that import explicitly, or restate
+orthogonality columnwise as a matrix identity
+`dotF2`-free `decide`); (vii) `Finset.mul_sum` name/shape
+(fallback: `Finset.sum_mul`/`mul_sum` from
+`Mathlib.Algebra.BigOperators.Ring.Finset`, add import).
+-/

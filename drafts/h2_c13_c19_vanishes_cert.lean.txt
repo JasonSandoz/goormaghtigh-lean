@@ -1,0 +1,524 @@
+-- DRAFT, R1.H2.R1.H2 swarm wave5 5/6: C13/C19 `vanishes`
+-- decomposition, analogous to the checked C7 certificate
+-- `drafts/h2_c7_vanishes_cert.lean.txt` (wave4 check EXIT:0,
+-- standard-3).  NO Lean check run by author (serialized queue;
+-- staging/risks in footer).  No placeholder proofs.
+-- Minimal imports: the checked affine-integral module and the
+-- two explicit disk-coefficient modules (wave3 checks EXIT:0,
+-- standard-3); never `import Mathlib` wholesale.
+import h2_c13_c19_affine
+import h2_c13_disk_coeffs
+import h2_c19_disk_coeffs
+
+/-!
+# Goormaghtigh H2, `t = 13, 19`: `vanishes` certificate route
+
+Assembly v12 (wave4 check EXIT:0 conditional, standard-3)
+carries, jointly per curve, annihilator data + weakened
+pattern + one merged labelled field
+
+  `c13_integral_vanishes_grh_ker_psi_eq_zero`,
+  `c19_integral_vanishes_grh_ker_psi_eq_zero`
+
+packaging (i) Coleman identification of the diskwise-defined
+integral and (ii) annihilation of `J(ℚ)` by `ω = ∑ c_j ω_j`.
+This file decomposes that joint package into primitive,
+separately auditable statements, in the shape of the C7
+V1--V3 certificate, updated for the wave4/5 detector results:
+
+* **Mode A is dead for both curves.**  The Poitou--Tate
+  detectors (`drafts/h2_c13_pt_detector.md`, `β = fu7`;
+  `drafts/h2_c19_pt_star.md`, `β = fu1`) prove
+  `Φ(Sel⁽²⁾) = Φ(F)` for C13 (`dim F = 3`) and C19
+  (`dim F = 6`), unconditional modulo their labelled
+  `Φ`/local/descent inputs: no extra `ker ψ` Selmer class
+  moves `Φ(Sel⁽²⁾)`, in particular `e₀ ∉ Φ(Sel⁽²⁾)`.
+  Hence a good-pattern representative `cPattern`
+  (C13 `c mod 2 = [1,0,…,0,1,1]`, C19
+  `c mod 2 = [1,0,1,1,0,1,0,…,0,1]`, i.e. `cPattern mod 2
+  ∈ U_F = Φ(F)^⊥`) pairs with every `D ∈ J(ℚ)` to
+  `cPattern · ℓ(D) ∈ 4ℤ₂`: `ℓ(D) ∈ 2ℤ₂^g`,
+  `Φ(δ(D)) = ℓ(D)/2 mod 2 ∈ Φ(Sel⁽²⁾) = Φ(F)`, and
+  `cPattern` is integral.  That mod-4 annihilation is
+  field (V3a) below; it is the usable output of
+  `Φ(Sel) = Φ(F)` at this abstract interface, where neither
+  `Sel`, `Φ`, nor `δ` exists in Mathlib.
+
+* **Mode B (saturation) is the only remaining mathematical
+  obstruction.**  A primitive `D ∈ J(ℚ)` with
+  `ℓ(D) ∈ 4ℤ₂^g`, `ℓ(D)/4 ≡ e₀ (mod 2)` is locally trivial
+  at 2, invisible to every level-2 detector, and forces
+  `c₀` even for every exact annihilator `c ∈ W`
+  (`modeB_generator_obstructs_lift` below is the exact-model
+  form `ℓ(D) = 4e₀`).  Excluding it is Φ-injectivity on the
+  MW image, `J(ℚ) ∩ 2J(ℚ₂) = 2J(ℚ)`, of
+  `ker ψ = 0`-strength (C13) resp. `Cl_K[2] = 0`-strength
+  (C19, where `ψ ≡ 0` makes the label sharp).  At this
+  interface it is field (V3b): the mod-4 annihilator
+  `cPattern` *lifts* to an exact annihilator
+  `c ≡ cPattern (mod 2)` with the weakened pattern
+  (`c₀` odd + integrality, C13; `c₀ = 1` + integrality
+  after unit scaling, C19) annihilating all of `J(ℚ)`.
+  Source in the intended instantiation: Φ-injectivity gives
+  `W mod 2 = Φ(J(ℚ)/2)^⊥`, and (V3a) says
+  `cPattern mod 2 ∈ Φ(J(ℚ)/2)^⊥`, so lattice duality
+  supplies the lift; the congruence then preserves the
+  pattern, which the field nevertheless asks the supplier
+  to state outright (no valuation-perturbation formalisation
+  is smuggled in here).
+
+The remaining fields are the Coleman-formal wall, as at C7:
+
+  (V1) `log_D0_eq_L`: `logJ D₀ = L`, full vector.  Unlike
+       C7 there is no sparse annihilator built from `L` and
+       no exact-tsum `Lcert` zeroing unseen components:
+       `c` is general integral, `ω` sees every component,
+       and the centre constant is `∑ c_j L_j`.  (V1) is
+       what ties the assembly parameter `L13`/`L19` to the
+       abstract log; with (V3b) it derives the centre
+       constant `∑ c_j L_j = 0` (`centre_const_eq_zero`),
+       replacing the v12 derivation from `vanishes` at
+       `(0,0)`.
+  (V2) `identification`: for every coefficient vector `c`,
+       the diskwise integral equals `ω_c(log [q - ∞])` at
+       integral points.  Quantifying over all `c` is the
+       true Coleman statement (the lift `c` of (V3b) is not
+       known when the structure is stated) and is not
+       conclusion-strength: it does not assert the integral
+       is `0`.  Tiny-integral coefficients are already
+       explicit (`c13DiskCoeffs`/`c19DiskCoeffs`, checked);
+       centre/sign are definitional; the remaining content
+       is Coleman expansion on the affine disks.
+
+What is deliberately NOT a field, and why:
+
+* No rank-one / known-span relation (the C7 (V3) shape):
+  rank is `2--3` (C13) resp. `3--6` (C19) against known
+  spans of dim `2` resp. `3`, so `n • pt =` known-span
+  combination `+` torsion is not available and may be
+  false.  Finite-index absorption along the known span
+  does not promote here.
+* No saturation of known points, no Cassels--Tate on `F`,
+  no generators of `J(ℚ)`, no rank/Selmer upper bound, no
+  `ker ψ = 0` / `Cl_K[2] = 0` as a numeral: the level-4
+  consistency models (`h2_c13_level4.md`,
+  `h2_c19_level4.md`) satisfy all of those with a bad
+  mode-B generator present.  (V3b) is exactly the statement
+  those models violate.
+* No separate torsion field: (V3b) annihilates all of the
+  abstract `J`, torsion included; in the intended
+  instantiation `logJ` kills torsion into `ℚ₂^g`, which is
+  part of the supplier's identification of `logJ`, not an
+  extra hypothesis here.
+* No full mod-2 pattern field: only the weakened pattern
+  (inside (V3b)'s conclusion, via `patternOk`) is consumed
+  downstream (weakened disk bounds, branch B).  The full
+  pattern of `cPattern` is provenance for (V3a), exactly as
+  `c7_selmer` is provenance for C7's (V3).
+
+Labels, honestly: (V3a) is unconditional modulo the
+detectors' labelled `Φ`/local/descent inputs -- mode A no
+longer carries a GRH label on either curve.  (V3b) remains
+GRH/`ker ψ = 0`-strength (mode B); (V1)/(V2) remain
+Coleman-theory labels.  Nothing here discharges any of
+them, and a closure conditional on this certificate does
+not count toward R1.H2.  The old field names
+`*_integral_vanishes_grh_ker_psi_eq_zero` should be retired
+in favour of `*_vanishes_cert` with the label split as
+above, not silently kept (their GRH label now attaches to
+(V3b) only).
+-/
+
+namespace GoormaghtighH2C13C19VanishesCert
+
+/-! ## §1. Pairing and 2-adic congruence predicates -/
+
+/-- Evaluation of `ω = ∑ c_j ω_j` on a log vector:
+`omegaEval c v = ∑ j, c j * v j`.  At `v = L` this is the
+centre constant `c13CentreConst c L` / `c19CentreConst c L`
+(definitional; see `centre_const_eq_zero`). -/
+noncomputable def omegaEval {n : ℕ} (c v : Fin n → ℚ_[2]) :
+    ℚ_[2] :=
+  ∑ j : Fin n, c j * v j
+
+/-- `a ∈ 2ℤ₂`, stated existentially because Mathlib's
+`Padic.valuation 0 = 0` by convention, so `1 ≤ a.valuation`
+is false at `a = 0`. -/
+def InTwoZ2 (a : ℚ_[2]) : Prop :=
+  ∃ b : ℚ_[2], a = 2 * b ∧ 0 ≤ b.valuation
+
+/-- `a ∈ 4ℤ₂`, existentially for the same reason.  This is
+the conclusion shape of `Φ(Sel⁽²⁾) = Φ(F)` for a
+good-pattern `cPattern`: `cPattern · ℓ(D) ∈ 4ℤ₂` for all
+`D ∈ J(ℚ)`, including the exact-annihilation case `= 0`. -/
+def InFourZ2 (a : ℚ_[2]) : Prop :=
+  ∃ b : ℚ_[2], a = 4 * b ∧ 0 ≤ b.valuation
+
+/-! ## §2. The generic certificate (V1), (V2), (V3a), (V3b)
+
+`J` is abstract (intended `J(ℚ)`), `D0 = [(0,0) - ∞]`,
+`pt x y = [(x,y) - ∞]`, `logJ` the Coleman log
+`J(ℚ) → ℚ₂ⁿ` in the basis `ω_j`, `integralOf c` the
+diskwise integral for `ω_c` (instantiated at
+`c13Integral c L13 (c13DiskCoeffs c)` resp.
+`c19Integral c L19 (c19DiskCoeffs c)`), `patternOk` the
+weakened pattern consumed downstream.  No field restates
+`vanishes`: (V2) does not assert vanishing, (V3a) is mod-4
+only, (V3b) is a lift statement about `cPattern`, and (V1)
+does not mention points. -/
+
+structure VanishesCert (J : Type) [AddCommGroup J]
+    {n : ℕ} (S : ℤ → ℤ)
+    (integralOf : (Fin n → ℚ_[2]) → ℤ → ℤ → ℚ_[2])
+    (L : Fin n → ℚ_[2])
+    (patternOk : (Fin n → ℚ_[2]) → Prop) where
+  /-- `D₀ = [(0,0) - ∞] ∈ J(ℚ)`. -/
+  D0 : J
+  /-- Point class `[(x,y) - ∞]` (only used at integral
+  points on the curve). -/
+  pt : ℤ → ℤ → J
+  /-- Coleman log `J(ℚ) → ℚ₂ⁿ`, a group homomorphism. -/
+  logJ : J →+ (Fin n → ℚ_[2])
+  /-- Good-pattern representative: integral, `c₀` odd, and
+  `cPattern mod 2 ∈ U_F = Φ(F)^⊥` (explicit patterns in the
+  header).  Its pattern properties are provenance for
+  (V3a); the pattern actually consumed downstream is the
+  one asserted for the lift in (V3b), so no pattern field
+  for `cPattern` itself is carried. -/
+  cPattern : Fin n → ℚ_[2]
+  /-- (V1) The assembly log vector is the Coleman log of
+  `D₀`, all components (`ω` sees all of them; no C7-style
+  component restriction).  Discharge route: explicit 2-adic
+  log computation + Coleman theory identifying the series
+  with `log D₀`; labelled. -/
+  log_D0_eq_L : logJ D0 = L
+  /-- (V2) Identification, for every `c`: diskwise integral
+  `= ω_c(log [q - ∞])` at integral points.  Coleman
+  expansion on the affine disks; coefficient/centre/sign
+  parts already explicit or definitional, so the remaining
+  content is exactly that the true Coleman integral equals
+  that formula.  Labelled (no Jacobian/Coleman in Mathlib). -/
+  identification : ∀ (c : Fin n → ℚ_[2]) (x y : ℤ),
+    x ^ 2 + x = S y →
+    integralOf c x y = omegaEval c (logJ (pt x y))
+  /-- (V3a) Mod-4 annihilation, the output of
+  `Φ(Sel⁽²⁾) = Φ(F)` (both curves, PT detectors
+  `β = fu7`/`fu1`; mode A dead): `cPattern · ℓ(D) ∈ 4ℤ₂`
+  for all `D`.  Unconditional modulo the detectors'
+  labelled `Φ`/local/descent inputs; no GRH label attaches
+  to this field any more.  It does NOT imply exact
+  annihilation: a mode-B generator has
+  `cPattern · ℓ(D) ≡ 4c₀ ≢ 0 (mod 8)`. -/
+  ann_mod_four_of_phi_sel_eq_phi_fake :
+    ∀ D : J, InFourZ2 (omegaEval cPattern (logJ D))
+  /-- (V3b) Mode-B saturation lift, the sole remaining
+  mathematical obstruction: given (V3a), `cPattern` lifts
+  to an exact annihilator `c ≡ cPattern (mod 2)` with the
+  weakened pattern, annihilating all of `J`.  Source:
+  Φ-injectivity `J(ℚ) ∩ 2J(ℚ₂) = 2J(ℚ)` (no primitive
+  `D` with `ℓ(D) ∈ 4ℤ₂ⁿ`, `ℓ(D)/4 ≡ e₀`), of
+  `ker ψ = 0`-strength (C13) / `Cl_K[2] = 0`-strength
+  (C19), plus lattice duality `W mod 2 = Φ(J(ℚ)/2)^⊥`.
+  Known-point saturation, CT on `F`, rank bounds, and
+  level-2 data provably do not supply this (level-4
+  consistency models).  GRH-strength label attaches here,
+  and only here, on the annihilation side. -/
+  modeB_lift_of_ann_mod_four :
+    (∀ D : J, InFourZ2 (omegaEval cPattern (logJ D))) →
+    ∃ c : Fin n → ℚ_[2],
+      (∀ j : Fin n, InTwoZ2 (c j - cPattern j)) ∧
+      patternOk c ∧
+      ∀ D : J, omegaEval c (logJ D) = 0
+
+/-- Single-field assembly form: some abstract `J` with a
+certificate.  Replaces the joint package
+{ann_coeff, pattern fields, merged vanishes} per curve;
+see the footer for the honest field/sub-obligation count. -/
+def VanishesCertExists {n : ℕ} (S : ℤ → ℤ)
+    (integralOf : (Fin n → ℚ_[2]) → ℤ → ℤ → ℚ_[2])
+    (L : Fin n → ℚ_[2])
+    (patternOk : (Fin n → ℚ_[2]) → Prop) : Prop :=
+  ∃ (J : Type) (_ : AddCommGroup J),
+    Nonempty (VanishesCert J S integralOf L patternOk)
+
+/-! ## §3. Transport (proved from the certificate) -/
+
+variable {J : Type} [AddCommGroup J] {n : ℕ} {S : ℤ → ℤ}
+  {integralOf : (Fin n → ℚ_[2]) → ℤ → ℤ → ℚ_[2]}
+  {L : Fin n → ℚ_[2]}
+  {patternOk : (Fin n → ℚ_[2]) → Prop}
+
+/-- The lifted exact annihilator supplied by (V3b) applied
+to (V3a).  This is the assembly's `ann_coeff`; it is
+*chosen*, not the explicit good-pattern representative
+(fixing `cPattern` itself as `ann_coeff` would strengthen
+the obligation -- some other lift may annihilate while
+`cPattern` does not, cf. blocker synthesis §1). -/
+noncomputable def annCoeff
+    (H : VanishesCert J S integralOf L patternOk) :
+    Fin n → ℚ_[2] :=
+  Classical.choose
+    (H.modeB_lift_of_ann_mod_four
+      H.ann_mod_four_of_phi_sel_eq_phi_fake)
+
+theorem annCoeff_spec
+    (H : VanishesCert J S integralOf L patternOk) :
+    (∀ j : Fin n, InTwoZ2 (annCoeff H j - H.cPattern j)) ∧
+    patternOk (annCoeff H) ∧
+    ∀ D : J, omegaEval (annCoeff H) (H.logJ D) = 0 :=
+  Classical.choose_spec
+    (H.modeB_lift_of_ann_mod_four
+      H.ann_mod_four_of_phi_sel_eq_phi_fake)
+
+/-- Weakened pattern for the lift (assembly pattern fields,
+via the concrete `patternOk` unfoldings in §4). -/
+theorem annCoeff_patternOk
+    (H : VanishesCert J S integralOf L patternOk) :
+    patternOk (annCoeff H) :=
+  (annCoeff_spec H).2.1
+
+/-- Exact annihilation of all of `J` (not only `D₀`, not
+only point classes): `annCoeff H ∈ W`. -/
+theorem annCoeff_annihilates
+    (H : VanishesCert J S integralOf L patternOk) (D : J) :
+    omegaEval (annCoeff H) (H.logJ D) = 0 :=
+  (annCoeff_spec H).2.2 D
+
+/-- Centre constant vanishes, from (V1) + (V3b) at `D₀`:
+`∑ c_j L_j = ω_c(log D₀) = 0`.  Replaces the v12 derivation
+from merged `vanishes` at `(0,0)`; this is where (V1) is
+load-bearing. -/
+theorem centre_const_eq_zero
+    (H : VanishesCert J S integralOf L patternOk) :
+    omegaEval (annCoeff H) L = 0 := by
+  have h := annCoeff_annihilates H H.D0
+  rw [H.log_D0_eq_L] at h
+  exact h
+
+/-- THE discharge: merged `vanishes` for the lifted
+annihilator, from (V2) identification + (V3a)/(V3b)
+annihilation.  Pure transport once the certificate is
+supplied. -/
+theorem vanishes_of_cert
+    (H : VanishesCert J S integralOf L patternOk)
+    {x y : ℤ} (hpt : x ^ 2 + x = S y) :
+    integralOf (annCoeff H) x y = 0 := by
+  rw [H.identification (annCoeff H) x y hpt]
+  exact annCoeff_annihilates H (H.pt x y)
+
+/-- Assembly-ready existential package from the
+certificate: some `c` with weakened pattern, merged
+vanishes, and centre constant `0`.  Assembly chooses this
+`c` as `ann_coeff` (footer); the existential form avoids
+extracting data from the `Prop`-valued
+`VanishesCertExists` inside this file. -/
+theorem exists_annCoeff_of_cert
+    (H : VanishesCert J S integralOf L patternOk) :
+    ∃ c : Fin n → ℚ_[2], patternOk c ∧
+      (∀ x y : ℤ, x ^ 2 + x = S y → integralOf c x y = 0) ∧
+      omegaEval c L = 0 :=
+  ⟨annCoeff H, annCoeff_patternOk H,
+    fun _ _ hpt => vanishes_of_cert H hpt,
+    centre_const_eq_zero H⟩
+
+theorem exists_annCoeff_of_certExists
+    (H : VanishesCertExists S integralOf L patternOk) :
+    ∃ c : Fin n → ℚ_[2], patternOk c ∧
+      (∀ x y : ℤ, x ^ 2 + x = S y → integralOf c x y = 0) ∧
+      omegaEval c L = 0 := by
+  obtain ⟨J, _, ⟨Hcert⟩⟩ := H
+  exact exists_annCoeff_of_cert Hcert
+
+/-! ## §4. Mode B is the exact obstruction (model form)
+
+A bad saturation generator in exact form `ℓ(D) = 4e₀`
+pairs nontrivially with every `c` with `c₀ ≠ 0`, so no
+good-pattern lift annihilating `D` exists: (V3b) fails in
+exactly the level-4 consistency models, while (V1), (V2),
+(V3a) are compatible with them (`cPattern · 4e₀ = 4c₀ ∈
+4ℤ₂`).  This is the necessity direction for (V3b) at the
+abstract interface; sufficiency is the labelled
+Φ-injectivity/lattice-duality content of (V3b) itself. -/
+
+theorem omegaEval_four_e0 {n : ℕ} [NeZero n]
+    (c : Fin n → ℚ_[2]) :
+    omegaEval c (fun j => if j = 0 then (4 : ℚ_[2]) else 0)
+      = c 0 * 4 := by
+  simp [omegaEval]
+
+theorem no_annihilator_of_bad_modeB_generator
+    {n : ℕ} [NeZero n] {c : Fin n → ℚ_[2]} (hc0 : c 0 ≠ 0) :
+    omegaEval c (fun j => if j = 0 then (4 : ℚ_[2]) else 0)
+      ≠ 0 := by
+  rw [omegaEval_four_e0]
+  exact mul_ne_zero hc0 (by norm_num)
+
+theorem modeB_generator_obstructs_lift
+    [NeZero n]
+    (H : VanishesCert J S integralOf L patternOk)
+    {D : J}
+    (hlog : H.logJ D
+      = fun j => if j = 0 then (4 : ℚ_[2]) else 0)
+    (hc0 : annCoeff H 0 ≠ 0) : False :=
+  no_annihilator_of_bad_modeB_generator hc0
+    (hlog ▸ annCoeff_annihilates H D)
+
+/-! ## §5. Concrete C13 / C19 instantiations
+
+Pattern predicates are exactly the v12 weakened pattern
+fields, bundled as `patternOk` so the generic transport
+applies verbatim.  Disk sequences are the explicit checked
+`c13DiskCoeffs c` / `c19DiskCoeffs c` of the *lifted* `c`
+(not of `cPattern`, and not the D₀-only sparse sequences
+`c13DiskCoeffs3` / `c19AnnCoeff`, which must not be
+substituted). -/
+
+/-- C13 weakened pattern (v12 fields `c13_ann_integral`,
+`c13_ann_c0_ne_zero`, `c13_ann_c0_val`). -/
+def C13PatternOk (c : Fin 12 → ℚ_[2]) : Prop :=
+  (∀ j : Fin 12, 0 ≤ (c j).valuation) ∧
+  c 0 ≠ 0 ∧ (c 0).valuation = 0
+
+/-- C19 weakened pattern (v12 fields `c19_ann_c0_eq_one`,
+`c19_ann_integral`); `c₀ = 1` is the unit scaling of the
+lift, part of the (V3b) supplier content. -/
+def C19PatternOk (c : Fin 18 → ℚ_[2]) : Prop :=
+  c 0 = 1 ∧ ∀ j : Fin 18, 0 ≤ (c j).valuation
+
+/-- C13 certificate field replacing v12's five C13 fields
+jointly.  (V3a) label: `Φ(Sel⁽²⁾) = Φ(F)`, `dim F = 3`,
+detector `β = fu7`, mode A dead.  (V3b) label: mode-B
+saturation / Φ-injectivity, `ker ψ = 0`-strength. -/
+def C13VanishesCertExists (L13 : Fin 12 → ℚ_[2]) : Prop :=
+  VanishesCertExists
+    (fun y : ℤ => GoormaghtighH2C13ColemanFormal.S y)
+    (fun c x y =>
+      GoormaghtighH2C13C19Affine.c13Integral c L13
+        (GoormaghtighH2C13DiskCoeffs.c13DiskCoeffs c) x y)
+    L13 C13PatternOk
+
+/-- C19 certificate field replacing v12's four C19 fields
+jointly.  (V3a) label: `Φ(Sel⁽²⁾) = Φ(F)`, `dim F = 6`,
+detector `β = fu1`, mode A dead.  (V3b) label: mode-B
+saturation / Φ-injectivity, `Cl_K[2] = 0`-strength. -/
+def C19VanishesCertExists (L19 : Fin 18 → ℚ_[2]) : Prop :=
+  VanishesCertExists
+    (fun y : ℤ => GoormaghtighH2C19ColemanFormal.S y)
+    (fun c x y =>
+      GoormaghtighH2C13C19Affine.c19Integral c L19
+        (GoormaghtighH2C19DiskCoeffs.c19DiskCoeffs c) x y)
+    L19 C19PatternOk
+
+/-- C13 assembly package: some annihilator with the v12
+pattern fields, merged vanishes about the explicit
+integral, and centre constant `∑ c_j L13_j = 0` (the
+`omegaEval` form is definitionally that sum). -/
+theorem c13_exists_annCoeff {L13 : Fin 12 → ℚ_[2]}
+    (H : C13VanishesCertExists L13) :
+    ∃ c : Fin 12 → ℚ_[2],
+      (∀ j : Fin 12, 0 ≤ (c j).valuation) ∧
+      c 0 ≠ 0 ∧ (c 0).valuation = 0 ∧
+      (∀ x y : ℤ,
+        x ^ 2 + x = GoormaghtighH2C13ColemanFormal.S y →
+        GoormaghtighH2C13C19Affine.c13Integral c L13
+          (GoormaghtighH2C13DiskCoeffs.c13DiskCoeffs c)
+          x y = 0) ∧
+      (∑ j : Fin 12, c j * L13 j) = 0 := by
+  obtain ⟨c, hpat, hvan, hcentre⟩ :=
+    exists_annCoeff_of_certExists H
+  exact ⟨c, hpat.1, hpat.2.1, hpat.2.2, hvan, hcentre⟩
+
+/-- C19 assembly package, analogously. -/
+theorem c19_exists_annCoeff {L19 : Fin 18 → ℚ_[2]}
+    (H : C19VanishesCertExists L19) :
+    ∃ c : Fin 18 → ℚ_[2],
+      c 0 = 1 ∧
+      (∀ j : Fin 18, 0 ≤ (c j).valuation) ∧
+      (∀ x y : ℤ,
+        x ^ 2 + x = GoormaghtighH2C19ColemanFormal.S y →
+        GoormaghtighH2C13C19Affine.c19Integral c L19
+          (GoormaghtighH2C19DiskCoeffs.c19DiskCoeffs c)
+          x y = 0) ∧
+      (∑ j : Fin 18, c j * L19 j) = 0 := by
+  obtain ⟨c, hpat, hvan, hcentre⟩ :=
+    exists_annCoeff_of_certExists H
+  exact ⟨c, hpat.1, hpat.2, hvan, hcentre⟩
+
+#print axioms vanishes_of_cert
+#print axioms centre_const_eq_zero
+#print axioms exists_annCoeff_of_certExists
+#print axioms modeB_generator_obstructs_lift
+#print axioms c13_exists_annCoeff
+#print axioms c19_exists_annCoeff
+
+end GoormaghtighH2C13C19VanishesCert
+
+/-! ## Assembly patch spec (v12 → v13, exact)
+
+In `RemainingInputs` (v12, 13 fields = C7 4 + C13 5 +
+C19 4): delete the five C13 fields (`c13_ann_coeff`,
+`c13_ann_integral`, `c13_ann_c0_ne_zero`, `c13_ann_c0_val`,
+`c13_integral_vanishes_grh_ker_psi_eq_zero`) and the four
+C19 fields (`c19_ann_coeff`, `c19_ann_c0_eq_one`,
+`c19_ann_integral`,
+`c19_integral_vanishes_grh_ker_psi_eq_zero`); add
+
+  c13_vanishes_cert :
+    GoormaghtighH2C13C19VanishesCert.C13VanishesCertExists L13
+  c19_vanishes_cert :
+    GoormaghtighH2C13C19VanishesCert.C19VanishesCertExists L19
+
+with header labels split per curve: (V1)/(V2) Coleman
+formal; (V3a) `Φ(Sel⁽²⁾) = Φ(F)` PT-detector output, mode A
+dead, unconditional modulo labelled `Φ`/local/descent
+inputs; (V3b) mode-B saturation lift, GRH/`ker ψ = 0`-
+(C13) resp. `Cl_K[2] = 0`-strength (C19).  Derived
+replacements, via `Classical.choose` on
+`c13_exists_annCoeff H.c13_vanishes_cert` resp.
+`c19_exists_annCoeff H.c19_vanishes_cert`:
+`RemainingInputs.c13_ann_coeff`/`c19_ann_coeff` (defs),
+pattern theorems, `c13_integral_vanishes`/
+`c19_integral_vanishes` (renamed, no GRH suffix -- the
+label lives in the cert field doc), centre-constant
+theorems (now from (V1)+(V3b), or directly from the
+package).  Disk-weak-ok and branch-B dispatch unchanged,
+consuming the derived pattern theorems.
+
+Count honesty: literal fields 13 → 6 is bundling, NOT
+discharge, and must not be quoted as progress (same refusal
+as v11/v12).  Atomic sub-obligations do not drop: per curve
+(V1) + (V2) + (V3a) + (V3b) with pattern (3 resp. 2 props)
+and congruence inside (V3b)'s conclusion, plus data
+`J/D0/pt/logJ/cPattern`; C7's 18 prop sub-obligations are
+untouched.  The gain is decomposition and label accuracy:
+mode A is now a separately sourced, GRH-free field on both
+curves, and the entire GRH-strength annihilation content is
+isolated in the single saturation-lift field (V3b), whose
+failure mode is exactly the level-4 consistency model
+(`modeB_generator_obstructs_lift`).  Leaf OPEN.
+
+## Check command needed (coordinator, serialized, one Lean)
+
+Stage after `h2_c13_c19_affine`, `h2_c13_disk_coeffs`,
+`h2_c19_disk_coeffs` in the usual chain, this file as
+`h2_c13_c19_vanishes_cert`, single `lean` invocation.
+Expected: exit 0; `#print axioms` standard-3 (Classical
+choice is used for `annCoeff`, as in the C7 cert).
+
+Risks (unchecked): (i) `simp [omegaEval]` closing the
+`Finset.sum` of `c j * (if j = 0 then 4 else 0)` to
+`c 0 * 4` under `[NeZero n]` (fallback:
+`Finset.sum_ite_eq'` / `Finset.sum_eq_single 0` with
+`Finset.mem_univ`); (ii) `hlog ▸ annCoeff_annihilates H D`
+motive inference in `modeB_generator_obstructs_lift`
+(fallback: `rw [hlog] at` on a named hypothesis);
+(iii) `C13PatternOk`/`C19PatternOk`/`omegaEval` defeq
+unfolding in `c13_exists_annCoeff`/`c19_exists_annCoeff`
+component extraction (fallback: `obtain` with explicit
+`show`); (iv) `S` elaboration at `ℤ` in the concrete
+`VanishesCertExists` instantiations vs the assembly curve
+equation shape (fallback: `(GoormaghtighH2C13ColemanFormal.S
+(R := ℤ))`); (v) existential destructuring of
+`VanishesCertExists` with the instance component, as in the
+C7 cert (checked there, same shape).
+-/

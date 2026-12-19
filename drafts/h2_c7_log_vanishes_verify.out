@@ -1,0 +1,48 @@
+  *** allocatemem: Warning: increasing stack size to 8003584.
+W coeffs mod256 (n=0..14, odd=0):
+  j=0: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 255, 0, 7, 0, 228]
+  j=4: [0, 0, 255, 0, 3, 0, 250, 0, 10, 0, 241, 0, 21, 0, 228]
+  j=5: [255, 0, 2, 0, 253, 0, 4, 0, 251, 0, 6, 0, 249, 0, 8]
+h coeffs mod256: [1, 254, 4, 246, 26, 186, 192, 234, 220, 106]
+roots: aff vals=[2, 1] signs=[-1, 1] beta val=-2
+aff mod4096=[2380, 1474] 4*beta mod4096=621 gamma=1/beta mod4096=3476
+t_lin val=1 t_lin/2 mod256=101
+cub coeff vals=[0, 5, 2, 2]
+Tr(1)=1 + 2 + O(2^300) Tr(beta) val=0 Tr(beta^2) val=0
+t_cub^1 coord vals=[3, 1, 8] Tr val=1 Tr mod16=2
+t_cub^2 coord vals=[6, 5, 2] Tr val=2 Tr mod16=4
+t_cub^3 coord vals=[1, 6, 3] Tr val=1 Tr mod16=6
+t_cub^4 coord vals=[2, 2, 4] Tr val=5 Tr mod16=0
+t_cub^5 coord vals=[3, 3, 3] Tr val=3 Tr mod16=8
+t_cub^6 coord vals=[2, 4, 5] Tr val=2 Tr mod16=12
+-- trunc=80
+j=0: vals aff/lin/cub/T/L = 1/11/5/1/1
+     mod16  aff/lin/cub/T/L = 10/0/0/10/6
+     mod256 aff/lin/cub/T   = 250/0/32/26  L/2 mod256=179
+j=4: vals aff/lin/cub/T/L = 5/3/1/1/1
+     mod16  aff/lin/cub/T/L = 0/8/6/14/2
+     mod256 aff/lin/cub/T   = 160/104/150/158  L/2 mod256=241
+j=5: vals aff/lin/cub/T/L = 5/1/1/3/3
+     mod16  aff/lin/cub/T/L = 0/6/2/8/8
+     mod256 aff/lin/cub/T   = 224/198/242/152  L/2 mod256=52
+-- trunc=120
+j=0: vals aff/lin/cub/T/L = 1/11/5/1/1
+     mod16  aff/lin/cub/T/L = 10/0/0/10/6
+     mod256 aff/lin/cub/T   = 250/0/32/26  L/2 mod256=179
+j=4: vals aff/lin/cub/T/L = 5/3/1/1/1
+     mod16  aff/lin/cub/T/L = 0/8/6/14/2
+     mod256 aff/lin/cub/T   = 160/104/150/158  L/2 mod256=241
+j=5: vals aff/lin/cub/T/L = 5/1/1/3/3
+     mod16  aff/lin/cub/T/L = 0/6/2/8/8
+     mod256 aff/lin/cub/T   = 224/198/242/152  L/2 mod256=52
+-- trunc=160
+j=0: vals aff/lin/cub/T/L = 1/11/5/1/1
+     mod16  aff/lin/cub/T/L = 10/0/0/10/6
+     mod256 aff/lin/cub/T   = 250/0/32/26  L/2 mod256=179
+j=4: vals aff/lin/cub/T/L = 5/3/1/1/1
+     mod16  aff/lin/cub/T/L = 0/8/6/14/2
+     mod256 aff/lin/cub/T   = 160/104/150/158  L/2 mod256=241
+j=5: vals aff/lin/cub/T/L = 5/1/1/3/3
+     mod16  aff/lin/cub/T/L = 0/6/2/8/8
+     mod256 aff/lin/cub/T   = 224/198/242/152  L/2 mod256=52
+DONE

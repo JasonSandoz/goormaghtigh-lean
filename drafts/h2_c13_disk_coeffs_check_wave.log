@@ -1,0 +1,9 @@
+/tmp/r1h2_wave/h2_c13_disk_coeffs.lean:262:2: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+'GoormaghtighH2C13DiskCoeffs.sPowCoeff_eq_zero_of_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C13DiskCoeffs.hCoeff_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C13DiskCoeffs.c13DiskCoeffs_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C13DiskCoeffs.c13_disk_coeffs_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C13DiskCoeffs.c13DiskCoeffs3_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C13DiskCoeffs.c13DiskCoeffs3_annC10D0_ok' depends on axioms: [propext, Classical.choice, Quot.sound]

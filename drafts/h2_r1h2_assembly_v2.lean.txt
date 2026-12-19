@@ -1,0 +1,334 @@
+-- DRAFT assembly v2, R1.H2.R1.H2 (branch B). NO Lean run by author;
+-- serialized check owed (exact command in footer). Minimal imports.
+-- Supersedes drafts/h2_r1h2_assembly.lean.txt (v1, checked
+-- conditional, log drafts/h2_r1h2_assembly_check.log): every v1
+-- field with discharge evidence is DELETED here and replaced by
+-- the actual theorem; only genuinely open inputs remain fields.
+--
+-- Discharged, now referenced directly (module staging in footer):
+--  * tail21/tail22: `t_le_21_unconditional` /
+--    `t_le_22_unconditional` (root namespace) in
+--    drafts/h2_spectral_hg_full.lean; hg_proved from the
+--    798-module closure; drafts/h2_spectral_hg_full_check.log
+--    shows standard-3 axioms (propext/Classical.choice/Quot.sound)
+--    for hg_proved and both tail theorems. No hg hypothesis left.
+--  * finite: `GoormaghtighH2BranchBFinite.no_branchB_finite`,
+--    drafts/h2_branchB_finite.lean.txt, check log
+--    drafts/h2_branchB_finite_check.log empty (= clean).
+--  * closed52 (part of v1 closed_small_B):
+--    `GoormaghtighH2ClosedSmall52.closed_small_52`,
+--    drafts/h2_closed_small_52_v2.lean.txt (v4 content; header
+--    still says v3). Evidence: drafts/check_logs_overnight/
+--    closed52v4.log has only if_neg/if_pos deprecation warnings
+--    and run3.out records `closed52v4 EXIT:0`. It does NOT kill
+--    the 19 pronic bases: conclusion is `t % 2520 = 1 ∧ y ∈
+--    pronicBases` (literal list in the theorem). Pronic ∩
+--    {y % 36 = 20} = {272, 380, 812, 992, 1640, 1892}; raw
+--    52 ∩ {y % 36 = 20} has 16 bases, cut to those 6 by the
+--    leaf y-preloads (%17/%13/%7). Hence closed_small_B below
+--    is narrowed, not deleted (see field doc).
+--  * closed_mod4: `GoormaghtighH2YMod4Eq2.h2_y_mod4_eq2_impossible`
+--    (h2_y_mod4_eq2_kill.lean:1939), PASS in
+--    drafts/check_logs_overnight/check_queue_run2.log (76s).
+--  * log3641: proved below (`log_3641_ge`), no field.
+--  * heq_of_repunit: proved below from `geom_sum_mul_of_one_le`.
+-- Remaining fields (labelled, nothing else): C7/C13/C19 exact3
+-- hypothesis structures + rational-point membership glue, and
+-- the narrowed closed_small_B. GRH labels on C13/C19 stand
+-- (inside their structures; bnfcertify outstanding).
+-- Repunit alignment: every component defines repunit as the same
+-- ∑-form, so cross-module uses below rely on defeq of the local
+-- definitions (alignment lemmas stated; if defeq unification
+-- fails at check, rewrite with them -- they are `rfl`).
+-- Credit: Gemini (Google) Neon High -- theorem guidance;
+-- reduction @rickmanelius; spectral OpenAI/Tariolle.
+import h2_spectral_hg_full
+import h2_branchB_finite
+import h2_closed_small_52_v2
+import h2_c7_exact3
+import h2_c13_exact3
+import h2_c19_exact3
+import h2_y_mod4_eq2_kill
+import Mathlib.Algebra.Ring.GeomSum
+import Mathlib.Analysis.Complex.ExponentialBounds
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import Mathlib.Data.Finset.Range
+import Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+
+namespace GoormaghtighH2R1H2AssemblyV2
+
+/-- Local repunit; align with `Goormaghtigh.repunit` (∑-form) at
+leaf integration. -/
+def repunit (y n : ℕ) : ℕ := ∑ i ∈ Finset.range n, y ^ i
+
+/-- Repunit alignment across component modules (all ∑-form). -/
+theorem repunit_eq_branchB :
+    repunit = GoormaghtighH2BranchBFinite.repunit := rfl
+
+theorem repunit_eq_closed52 :
+    repunit = GoormaghtighH2ClosedSmall52.repunit := rfl
+
+theorem repunit_eq_mod4 :
+    repunit = GoormaghtighH2YMod4Eq2.repunit := rfl
+
+theorem repunit_eq_c7 :
+    repunit = GoormaghtighH2C7Exact3.repunit := rfl
+
+theorem repunit_eq_c13 :
+    repunit = GoormaghtighH2C13Exact3.repunit := rfl
+
+theorem repunit_eq_c19 :
+    repunit = GoormaghtighH2C19Exact3.repunit := rfl
+
+/-- Exact leaf statement, verbatim from branch README /
+`lab/tree/R1.H2.R1.lean`, with `Goormaghtigh.repunit` replaced
+by local `repunit`. -/
+def H2 : Prop := ∀ x y t : ℕ, 2 ≤ x → 7 ≤ t → 20 ≤ y → y % 18 = 2 → t % 6 = 1 →
+  (∀ d : ℕ, d ∣ t → d % 6 = 1) → y < x →
+  x % 3 = 1 → ¬ IsSquare (y - 1) →
+  (∀ p : ℕ, p.Prime → p ∣ x ^ 2 + x + 1 → p = 3 ∨ p % 3 = 1) → ¬ 9 ∣ x ^ 2 + x + 1 →
+  x * (x + 1) % y ^ 3 = y + y ^ 2 →
+  (∃ a b : ℕ, a * b = y ∧ Nat.Coprime a b ∧ a ^ 3 ∣ x - y ∧ b ^ 3 ∣ x + y + 1) →
+  (x ^ 2 + x + 1) % (y - 1) = 2 * t % (y - 1) →
+  y % 17 ∈ ({0, 2, 3, 4, 5, 6, 8, 12, 13} : Finset ℕ) →
+  y % 13 ∈ ({0, 2, 3, 4, 6, 7, 12} : Finset ℕ) →
+  y % 7 ∈ ({0, 2, 5, 6} : Finset ℕ) →
+  jacobiSym (4 * y + 1) 241 ≠ -1 →
+  repunit x 3 ≠ repunit y (2 * t)
+
+/-! ## Glue, proved here (v1 fields `log3641`, `heq_of_repunit`) -/
+
+theorem repunit_three (x : ℕ) : repunit x 3 = x ^ 2 + x + 1 := by
+  simp [repunit, Finset.sum_range_succ]
+  ring
+
+/-- Repunit equation → `Sol.heq` form for the spectral tail. -/
+theorem heq_of_repunit {x y t : ℕ} (hy : 2 ≤ y)
+    (h : x ^ 2 + x + 1 = repunit y (2 * t)) :
+    (y - 1) * (x ^ 2 + x + 1) = y ^ (2 * t) - 1 := by
+  rw [h, repunit, mul_comm]
+  exact geom_sum_mul_of_one_le (by omega) _
+
+/-- Numeric threshold: `log 3641 = 8.2000136… ≥ 8.2`.
+Proof: `log 3600 = 4 log 2 + 2 log 3 + 2 log 5` via the d9
+bounds (`Real.log_two_gt_d9` etc., ExponentialBounds) gives
+`≥ 8.1886891228`; the ratio `3641/3600 = (1+u)/(1-u)`,
+`u = 41/7241`, contributes `log ≥ 2u = 82/7241 ≈ 0.0113244`
+by `Real.sum_range_le_log_div` at `n = 1`. Sum
+`8.20001352… > 8.2`, margin `1.35e-5`, exact rational linarith. -/
+theorem log_3641_ge : 82 / 10 ≤ Real.log 3641 := by
+  have hratio : (82 : ℝ) / 7241 ≤ Real.log (3641 / 3600) := by
+    have h := Real.sum_range_le_log_div (x := (41 : ℝ) / 7241)
+      (by norm_num) (by norm_num) 1
+    have harg : (1 + (41 : ℝ) / 7241) / (1 - (41 : ℝ) / 7241)
+        = 3641 / 3600 := by norm_num
+    rw [harg] at h
+    have h2 : (41 : ℝ) / 7241 ≤ 1 / 2 * Real.log (3641 / 3600) := by
+      simpa using h
+    linarith
+  have h3600 : Real.log 3600
+      = 4 * Real.log 2 + 2 * Real.log 3 + 2 * Real.log 5 := by
+    have hfac : (3600 : ℝ) = 2 ^ 4 * 3 ^ 2 * 5 ^ 2 := by norm_num
+    rw [hfac, Real.log_mul (by positivity) (by positivity),
+      Real.log_mul (by positivity) (by positivity),
+      Real.log_pow, Real.log_pow, Real.log_pow]
+    push_cast
+    ring
+  have hsplit : Real.log 3641
+      = Real.log 3600 + Real.log (3641 / 3600) := by
+    rw [← Real.log_mul (by norm_num) (by norm_num)]
+    congr 1
+    norm_num
+  linarith [Real.log_two_gt_d9, Real.log_three_gt_d9,
+    Real.log_five_gt_d9, hratio, h3600, hsplit]
+
+/-- Labelled remaining inputs ONLY. Everything else in v1 is
+discharged above/by referenced theorems. NOTHING here is an
+axiom. -/
+structure RemainingInputs where
+  /-- CONDITIONAL C7 (unconditional computational inputs):
+  `C7Exact3Hypotheses` from drafts/h2_c7_exact3.lean.txt
+  (check3 log, standard-3). Remaining content: O3 saturation /
+  annihilator, O4 Coleman exact3 formalisation. Valuation
+  vector is ![1,1,5,2,1,3] in that file (corrected). -/
+  c7 : GoormaghtighH2C7Exact3.C7Exact3Hypotheses
+  /-- O5 membership glue C7: every putative solution point lies
+  in the supplied rational-points set. -/
+  c7_mem : ∀ x y : ℕ, 2 ≤ y → x ^ 2 + x + 1 = repunit y 14 →
+    ((x : ℤ), (y : ℤ)) ∈ c7.rational_points
+  /-- CONDITIONAL C13, GRH-labelled inside the structure
+  (O1 selmer_dim = 3, bnfcertify not returned):
+  drafts/h2_c13_exact3.lean.txt (check2, standard-3).
+  Remaining: O3 full annihilator, O4 formalisation, GRH label
+  until bnfcertify = 1. -/
+  c13 : GoormaghtighH2C13Exact3.C13Exact3Hypotheses
+  /-- O5 membership glue C13. -/
+  c13_mem : ∀ x y : ℕ, 2 ≤ y → x ^ 2 + x + 1 = repunit y 26 →
+    ((x : ℤ), (y : ℤ)) ∈ c13.rational_points
+  /-- CONDITIONAL C19, GRH-labelled inside the structure
+  (O1 selmer_dim = 6, bnfcertify not attempted; explicit
+  `grh_input`/`ann_annihilates_JQ` Prop fields):
+  drafts/h2_c19_exact3.lean.txt (check2, standard-3).
+  Remaining: O3 full annihilator, O4 formalisation, GRH label. -/
+  c19 : GoormaghtighH2C19Exact3.C19Exact3Hypotheses
+  /-- O5 membership glue C19. -/
+  c19_mem : ∀ x y : ℕ, 2 ≤ y → x ^ 2 + x + 1 = repunit y 38 →
+    ((x : ℤ), (y : ℤ)) ∈ c19.rational_points
+  /-- OPEN, narrowed closed region. Dispatch below already
+  removes: y % 4 = 2 (mod4 theorem), t ∈ {7,13,19} (curves,
+  all y), t = 25 (divisor preload), and -- via
+  `closed_small_52` -- every 52-base case except pronic
+  `t % 2520 = 1`. What remains is exactly: y ≤ 2000,
+  y % 36 = 20, t ≥ 31, and (y not a 52-base, or t % 2520 = 1).
+  Discharge routes, neither yet a Lean theorem:
+  (a) y ∉ 52: assemble repo piecewise closures (trackB y ≤ 60,
+      mod-3, frontier 538 bases, {128,512}) -- no single
+      assembled theorem exists (drafts/h2_bridge_discharge.md §2);
+  (b) pronic t % 2520 = 1 (t ≥ 2521): spectral adapter
+      generalised to 72 ≤ y (analysis in
+      drafts/h2_pronic_small_tbound.md §3, conditional only on
+      hg, now proved -- but the Sol' generalisation is not
+      formalised), or BHV-repaired pronic route. -/
+  closed_small_B : ∀ x y t : ℕ, y ≤ 2000 → y % 36 = 20 → 31 ≤ t →
+    (y ∉ [72, 132, 156, 180, 192, 200, 240, 272, 312, 380,
+      416, 420, 432, 552, 576, 596, 600, 632, 720, 740, 756,
+      812, 816, 852, 972, 992, 1020, 1032, 1056, 1100, 1136,
+      1152, 1200, 1260, 1296, 1332, 1416, 1452, 1460, 1500,
+      1532, 1560, 1620, 1640, 1692, 1776, 1820, 1860, 1892,
+      1896, 1980, 1992] ∨ t % 2520 = 1) →
+    x ^ 2 + x + 1 = repunit y (2 * t) → False
+
+/-- Conditional assembly v2: H2 from RemainingInputs only.
+Preloads beyond y % 18 = 2, t % 6 = 1, divisor condition,
+t ≥ 7, y ≥ 20 are unused; they remain for exactness. -/
+theorem h2_of_remaining (H : RemainingInputs) : H2 := by
+  intro x y t _hx ht hy hy18 ht6 hdiv _hyx _hx3 _hnsq _hprime _h9
+    _hcube _hsplit _hmod _h17 _h13 _h7 _hjac heq
+  rw [repunit_three] at heq
+  -- Curve dispatch, reused for y ≤ 2000 and y > 3640.
+  have hcurve : t = 7 ∨ t = 13 ∨ t = 19 → False := by
+    rintro (rfl | rfl | rfl)
+    · have heq14 : x ^ 2 + x + 1 = repunit y 14 := heq
+      exact GoormaghtighH2C7Exact3.no_repunit_fourteen_solution
+        H.c7 (by omega) (H.c7_mem x y (by omega) heq14) heq14
+    · have heq26 : x ^ 2 + x + 1 = repunit y 26 := heq
+      exact GoormaghtighH2C13Exact3.no_repunit_twentysix_solution
+        H.c13 (by omega) (H.c13_mem x y (by omega) heq26) heq26
+    · have heq38 : x ^ 2 + x + 1 = repunit y 38 := heq
+      exact GoormaghtighH2C19Exact3.no_repunit_thirtyeight_solution
+        H.c19 (by omega) (H.c19_mem x y (by omega) heq38) heq38
+  -- y even (y % 18 = 2), so y % 4 ∈ {0, 2}
+  by_cases h4 : y % 4 = 2
+  · exact GoormaghtighH2YMod4Eq2.h2_y_mod4_eq2_impossible
+      (by omega) h4 (by omega) heq
+  have h4dvd : 4 ∣ y := by omega
+  have h36 : y % 36 = 20 := by
+    obtain ⟨k, hk⟩ : ∃ k, y = 4 * k := ⟨y / 4, by omega⟩
+    omega
+  have h8 : y % 12 = 8 := by omega
+  by_cases hsmall : y ≤ 2000
+  · -- t = 25 excluded by divisor preload (5 % 6 = 5 ≠ 1)
+    have h25 : t ≠ 25 := by
+      rintro rfl
+      have h5 := hdiv 5 (by norm_num)
+      norm_num at h5
+    have htcase : t = 7 ∨ t = 13 ∨ t = 19 ∨ 31 ≤ t := by omega
+    rcases htcase with h7 | h13 | h19 | ht31
+    · exact hcurve (Or.inl h7)
+    · exact hcurve (Or.inr (Or.inl h13))
+    · exact hcurve (Or.inr (Or.inr h19))
+    · refine H.closed_small_B x y t hsmall h36 ht31 ?_ heq
+      by_cases hy52 : y ∈ [72, 132, 156, 180, 192, 200, 240, 272,
+          312, 380, 416, 420, 432, 552, 576, 596, 600, 632, 720,
+          740, 756, 812, 816, 852, 972, 992, 1020, 1032, 1056,
+          1100, 1136, 1152, 1200, 1260, 1296, 1332, 1416, 1452,
+          1460, 1500, 1532, 1560, 1620, 1640, 1692, 1776, 1820,
+          1860, 1892, 1896, 1980, 1992]
+      · -- 52-base: covering certificates force t % 2520 = 1
+        exact Or.inr
+          (GoormaghtighH2ClosedSmall52.closed_small_52
+            (by omega) hy52 heq).1
+      · exact Or.inl hy52
+  · have hy2000 : 2000 < y := by omega
+    -- Spectral tail, unconditional (hg_proved in hg_full file)
+    have ht22 : t ≤ 22 := t_le_22_unconditional
+      ⟨x, y, t, hy2000, h4dvd, Or.inr h8, by omega,
+        heq_of_repunit (by omega) heq⟩
+    by_cases hfin : y ≤ 3640
+    · have htlist : t = 7 ∨ t = 13 ∨ t = 19 := by omega
+      exact GoormaghtighH2BranchBFinite.no_branchB_finite
+        hy2000 hfin h36 htlist heq
+    · have hy3641 : 3641 ≤ y := by omega
+      have hlog : 82 / 10 ≤ Real.log y :=
+        le_trans log_3641_ge
+          (Real.log_le_log (by norm_num) (by exact_mod_cast hy3641))
+      have ht21 : t ≤ 21 := t_le_21_unconditional
+        ⟨x, y, t, hy2000, h4dvd, Or.inr h8, by omega,
+          heq_of_repunit (by omega) heq⟩ hlog
+      have htlist : t = 7 ∨ t = 13 ∨ t = 19 := by omega
+      exact hcurve htlist
+
+#print axioms log_3641_ge
+#print axioms heq_of_repunit
+#print axioms h2_of_remaining
+
+end GoormaghtighH2R1H2AssemblyV2
+
+/-! ## Remaining obligations (exact)
+1. c7 + c7_mem: construct C7Exact3Hypotheses (O3 saturation,
+   O4 Coleman formalisation) + O5 membership. Computational
+   inputs unconditional.
+2. c13 + c13_mem: same, GRH label until bnfcertify = 1.
+3. c19 + c19_mem: same, GRH label (certify not attempted),
+   full-annihilator existence.
+4. closed_small_B (narrowed): (a) repo piecewise assembly for
+   y ≤ 2000, y % 36 = 20, y ∉ 52; (b) pronic t % 2520 = 1 via
+   spectral Sol' (72 ≤ y) generalisation or BHV-repaired route.
+5. Leaf integration: repunit alignment with Goormaghtigh.repunit.
+6. Serialized check of this file (below). NOT green until then.
+
+## Check command needed (coordinator, serialized, one Lean)
+Stage component drafts as modules, compile in order, then this
+file. Components were each checked before (logs in header);
+recompiling them here only produces the oleans this file imports.
+
+  cd ~/workspace/goormaghtigh-lean
+  mkdir -p /tmp/r1h2_asm
+  cp drafts/h2_spectral_hg_full.lean /tmp/r1h2_asm/
+  cp drafts/h2_branchB_finite.lean.txt \
+     /tmp/r1h2_asm/h2_branchB_finite.lean
+  cp drafts/h2_closed_small_52_v2.lean.txt \
+     /tmp/r1h2_asm/h2_closed_small_52_v2.lean
+  cp drafts/h2_c7_exact3.lean.txt /tmp/r1h2_asm/h2_c7_exact3.lean
+  cp drafts/h2_c13_exact3.lean.txt /tmp/r1h2_asm/h2_c13_exact3.lean
+  cp drafts/h2_c19_exact3.lean.txt /tmp/r1h2_asm/h2_c19_exact3.lean
+  cp h2_y_mod4_eq2_kill.lean /tmp/r1h2_asm/
+  cp drafts/h2_r1h2_assembly_v2.lean.txt \
+     /tmp/r1h2_asm/h2_r1h2_assembly_v2.lean
+  export PATH="$HOME/.elan/bin:$PATH"
+  LEAN_PATH="/tmp/r1h2_asm:$PWD/.check-oleans:$PWD"
+  LEAN_PATH="$LEAN_PATH:$HOME/workspace/oai-lean/.lake/build/lib/lean"
+  LEAN_PATH="$LEAN_PATH:$HOME/workspace/mathlib4/.lake/build/lib/lean"
+  for d in $HOME/workspace/mathlib4/.lake/packages/*/.lake/build/lib/lean
+  do LEAN_PATH="$LEAN_PATH:$d"; done
+  export LEAN_PATH
+  for f in h2_spectral_hg_full h2_branchB_finite \
+      h2_closed_small_52_v2 h2_c7_exact3 h2_c13_exact3 \
+      h2_c19_exact3 h2_y_mod4_eq2_kill h2_r1h2_assembly_v2
+  do
+    lean -j1 -s65536 -DautoImplicit=false -R /tmp/r1h2_asm \
+      -o /tmp/r1h2_asm/$f.olean /tmp/r1h2_asm/$f.lean || break
+  done
+
+Expected: exit 0; #print axioms standard-3 for log_3641_ge,
+heq_of_repunit, h2_of_remaining (the latter conditional only on
+RemainingInputs fields, which are hypotheses, not axioms).
+Risks: dependent structure fields c7_mem/c13_mem/c19_mem
+referencing c7/c13/c19 (fallback: pre-applied curve fields as
+in v1); cross-module repunit defeq (fallback: rw alignment
+lemmas); Real.log_pow argument order in rw (name verified in
+local Mathlib checkout, Log/Basic.lean:288);
+sum_range_le_log_div simpa normal form (Log/Deriv.lean:320).
+-/

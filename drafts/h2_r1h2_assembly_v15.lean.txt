@@ -1,0 +1,1256 @@
+-- DRAFT assembly v15, R1.H2.R1.H2 (branch B).
+-- NO Lean run by author (task instruction); serialized check
+-- owed (exact staging/risks in footer). Minimal imports
+-- (v14 imports + `h2_c7_v1_cert`; never `import Mathlib`
+-- wholesale). Supersedes drafts/h2_r1h2_assembly_v14.lean.txt,
+-- checked EXIT:0 conditional on 3 literal labelled
+-- RemainingInputs fields / 34 atomic props (log
+-- drafts/h2_r1h2_assembly_v14_check_wave9.log, standard-3,
+-- two defProp linter warnings only). Leaf remains OPEN;
+-- conditional on RemainingInputs only; a closure conditional
+-- on the mode-B fields below does NOT count toward R1.H2.
+--
+-- v15 CHANGES (only changes; C13/C19 certs, glue, spectral/
+-- branch-B dispatch verbatim from v14 -- the C13/C19
+-- structures keep their v14 names `C13CertV14`/`C19CertV14`
+-- inside the v15 namespace, deliberately unrenamed):
+-- (1) C7 V1 CERT WIRED. Checked module `h2_c7_v1_cert`
+--     (wave11 log drafts/h2_c7_v1_cert_check_wave11.log:
+--     axiom lines only, no errors recorded;
+--     `cantor_shape_chain`/`mumford63_valid` axiom-free,
+--     `tiny_residue_consistency` propext only, the rest
+--     incl. `toVanishesCert` standard-3
+--     propext/Classical.choice/Quot.sound; no `sorry`, no
+--     `native_decide`) proves the finite Cantor/Mumford
+--     certificate for `63*D0` (chain
+--     1,2,4,8,16,32,48,56,60,62,63, `d = 1` at every step,
+--     65 integer-scaled witness identities by `decide`),
+--     identifies the resulting `(a63,b63)` with root_data's
+--     `c0..c6`/`b0..b5` (`a63Q_eq_rootData`/
+--     `b63Q_eq_rootData`), and proves the exact tsum
+--     identity `tinyT j = 63 * Lcert63 j` for all `j`, where
+--     `tinyT` is the tiny-integral sum over the three
+--     residue disks and `Lcert63` is root_data's explicit
+--     `lcertOf` vector. `c7L_eq_Lcert63 : c7L = Lcert63`
+--     below is `rfl` (projection form vs explicit form, the
+--     same reduction as checked v14 `c7L_eq_explicit`).
+-- (2) C7 FIELD DECOMPOSED, NOT DISCHARGED. The v14 field
+--     `c7_vanishes_cert : C7VanishesCertExists c7L` is
+--     replaced by an existential over the new
+--     `C7CertV15 J`, mirroring the C13/C19 fields:
+--       * `v1 : C7V1Cert J` -- data `D0`, `logJ` plus the
+--         three labelled props
+--         `logJ ((63:Z) * D0) j = tinyT j`, `j = 0,4,5`
+--         (written `log_63D0_zero/four/five` upstream);
+--       * `pt`, (V2) `identification` (stated at `Lcert63`,
+--         exactly as upstream `toVanishesCert` consumes it;
+--         same content as v14's (V2) at `c7L` by
+--         `c7L_eq_Lcert63`), (V3) `rank_one_relation` at
+--         `v1.D0` -- verbatim v14 (V2)/(V3) content.
+--     `C7CertV15.toVanishesCertExists` wires
+--     `GoormaghtighH2C7V1Cert.toVanishesCert` into
+--     `C7VanishesCertExists c7L`; downstream
+--     `RemainingInputs.c7_vanishes` /
+--     `c7_log_vanishes_inputs` and the `t = 7` dispatch are
+--     unchanged apart from consuming the derived
+--     `H.c7_vanishes_cert_exists`. The three `log_63D0`
+--     props package exactly the two standard theorems
+--     Mathlib lacks -- Cantor/Mumford identification (the
+--     certified chain computes `63*D0` in `J(Q)`) and
+--     Coleman tiny-integral theory (log of that divisor is
+--     the disk sum, signs/`beta`-`gamma`/cubic trace as in
+--     root_data). No arithmetic is hidden in them: divisor,
+--     roots, series are explicit and now certified. But
+--     they are still LABELLED: v15 does not discharge (V1),
+--     and the Cantor certificate alone proves no log
+--     identity. Components `1,2,3` are still not asserted
+--     as log identities. Residues of `tinyT`/`Lcert63`
+--     mod `2^32`/`2^64` recorded upstream are audit data:
+--     agreement to `ErrGe 32/64` is NOT Lean-proved
+--     (upstream mod-16 obligations are the proved
+--     precision, and are all the valuation theorems
+--     consume); do not cite the residues as proved.
+-- (3) GRH LABEL UNCHANGED: mode B only, C13/C19 verbatim
+--     from v14. C7 has no GRH anywhere: (V3) rests on
+--     `dim Sel^(2) = 1` unconditional, `log_63D0`/(V2) are
+--     Coleman-formal labels. No unconditional Selmer/rank
+--     upper bound for C13/C19 (`dim Sel = 3 + dim ker psi`
+--     C13, `6 + dim ker psi` C19 stand).
+--
+-- COUNT HONESTY (read before quoting a number): literal
+-- RemainingInputs fields 3 -> 3 (C7 1 + C13 1 + C19 1),
+-- unchanged. Atomic count UNCHANGED at 34:
+--   C7:  5 props = `log_63D0` x3 + (V2) + (V3), no GRH.
+--   C13: 15 props, verbatim v14 (V1 + V2 + bridge + modeB
+--        + pattern 3 + congruence 1 + PT interface 7;
+--        PT `cert_id`/`phi_inv_id` discharged by checked
+--        `decide`, counted 0).
+--   C19: 14 props, verbatim v14 (same, pattern 2).
+--   TOTAL 34, same as v14. In particular the C7 count does
+--   NOT drop: given the checked `tinyT j = 63 * Lcert63 j`
+--   and `logJ` a homomorphism, `log_63D0` at `j` is
+--   EQUIVALENT to v14's (V1) `logJ D0 j = c7L j` (divide by
+--   the 2-adic unit 63; upstream `log_D0_*_of_v1` is the
+--   forward direction) -- neither stronger (contrast
+--   v14's PT+bridge vs bare (V3a)) nor weaker. The gain is
+--   explicitness/auditability, not logical strength and
+--   not discharge: `(a63,b63)` is no longer copied/trusted
+--   data, and the labelled residue is now stated against
+--   the certified divisor and the explicit tiny-integral
+--   series instead of against an abstract `L`. Data items
+--   likewise unchanged for C7 (`J` existential, `D0`/`logJ`
+--   now inside `v1`, `pt` at top level; `Lcert63`/`tinyT`
+--   are closed terms, not supplied data). Nothing is
+--   discharged by v15 itself; the new checked content
+--   consumed is exactly upstream `toVanishesCert` (and
+--   `log_D0_four_of_v1` in the audit theorem below).
+--
+-- L13 / L19 TIE, discharged modules, repunit alignment:
+-- verbatim v14, plus `h2_c7_v1_cert` above. `c7L` remains
+-- the closed projection-form term; `Lcert63` is its
+-- explicit form (`c7L_eq_Lcert63`, `rfl`).
+-- Credit: Gemini (Google) Neon High -- theorem guidance;
+-- reduction @rickmanelius; spectral OpenAI/Tariolle.
+import h2_spectral_hg_v2
+import h2_branchB_finite
+import h2_c7_coleman_formal
+import h2_c7_integral_def
+import h2_c7_log_vanishes
+import h2_c7_log_tsum_cert
+import h2_c7_log_inf_cert
+import h2_c7_vanishes_cert
+import h2_c7_root_data
+import h2_c7_v1_cert
+import h2_c13_coleman_formal
+import h2_c13_disk_coeffs
+import h2_c19_coleman_formal
+import h2_c19_disk_coeffs
+import h2_c13_c19_affine
+import h2_disk_weakened
+import h2_y_mod4_eq2_kill
+import h2_c13_c19_vanishes_cert
+import h2_pt_detector_cert
+import Mathlib.Algebra.Ring.GeomSum
+import Mathlib.Analysis.Complex.ExponentialBounds
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import Mathlib.Data.Finset.Range
+import Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
+import Mathlib.NumberTheory.Padics.PadicNumbers
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+
+namespace GoormaghtighH2R1H2AssemblyV15
+
+/-- Local repunit; align with `Goormaghtigh.repunit` (∑-form) at
+leaf integration. -/
+def repunit (y n : ℕ) : ℕ := ∑ i ∈ Finset.range n, y ^ i
+
+/-- Repunit alignment across component modules (all ∑-form). -/
+theorem repunit_eq_branchB :
+    repunit = GoormaghtighH2BranchBFinite.repunit := rfl
+
+theorem repunit_eq_mod4 :
+    repunit = GoormaghtighH2YMod4Eq2.repunit := rfl
+
+theorem repunit_eq_c7_coleman :
+    repunit = GoormaghtighH2C7ColemanFormal.repunit := rfl
+
+theorem repunit_eq_c13 :
+    repunit = GoormaghtighH2C13ColemanFormal.repunit := rfl
+
+theorem repunit_eq_c19 :
+    repunit = GoormaghtighH2C19ColemanFormal.repunit := rfl
+
+/-- Exact leaf statement, verbatim from branch README /
+`lab/tree/R1.H2.R1.lean`, with `Goormaghtigh.repunit` replaced
+by local `repunit`. -/
+def H2 : Prop := ∀ x y t : ℕ, 2 ≤ x → 7 ≤ t → 20 ≤ y → y % 18 = 2 → t % 6 = 1 →
+  (∀ d : ℕ, d ∣ t → d % 6 = 1) → y < x →
+  x % 3 = 1 → ¬ IsSquare (y - 1) →
+  (∀ p : ℕ, p.Prime → p ∣ x ^ 2 + x + 1 → p = 3 ∨ p % 3 = 1) → ¬ 9 ∣ x ^ 2 + x + 1 →
+  x * (x + 1) % y ^ 3 = y + y ^ 2 →
+  (∃ a b : ℕ, a * b = y ∧ Nat.Coprime a b ∧ a ^ 3 ∣ x - y ∧ b ^ 3 ∣ x + y + 1) →
+  (x ^ 2 + x + 1) % (y - 1) = 2 * t % (y - 1) →
+  y % 17 ∈ ({0, 2, 3, 4, 5, 6, 8, 12, 13} : Finset ℕ) →
+  y % 13 ∈ ({0, 2, 3, 4, 6, 7, 12} : Finset ℕ) →
+  y % 7 ∈ ({0, 2, 5, 6} : Finset ℕ) →
+  jacobiSym (4 * y + 1) 241 ≠ -1 →
+  repunit x 3 ≠ repunit y (2 * t)
+
+/-! ## Glue, proved here (v1 fields `log3641`, `heq_of_repunit`) -/
+
+theorem repunit_three (x : ℕ) : repunit x 3 = x ^ 2 + x + 1 := by
+  simp [repunit, Finset.sum_range_succ]
+  ring
+
+/-- Repunit equation → `Sol.heq` form for the spectral tail. -/
+theorem heq_of_repunit {x y t : ℕ} (hy : 2 ≤ y)
+    (h : x ^ 2 + x + 1 = repunit y (2 * t)) :
+    (y - 1) * (x ^ 2 + x + 1) = y ^ (2 * t) - 1 := by
+  rw [h, repunit, mul_comm]
+  exact geom_sum_mul_of_one_le (by omega) _
+
+/-- Numeric threshold: `log 3641 = 8.2000136… ≥ 8.2`.
+Proof: `log 3600 = 4 log 2 + 2 log 3 + 2 log 5` via the d9
+bounds (`Real.log_two_gt_d9` etc., ExponentialBounds) gives
+`≥ 8.1886891228`; the ratio `3641/3600 = (1+u)/(1-u)`,
+`u = 41/7241`, contributes `log ≥ 2u = 82/7241 ≈ 0.0113244`
+by `Real.sum_range_le_log_div` at `n = 1`. Sum
+`8.20001352… > 8.2`, margin `1.35e-5`, exact rational linarith. -/
+theorem log_3641_ge : 82 / 10 ≤ Real.log 3641 := by
+  have hratio : (82 : ℝ) / 7241 ≤ Real.log (3641 / 3600) := by
+    have h := Real.sum_range_le_log_div (x := (41 : ℝ) / 7241)
+      (by norm_num) (by norm_num) 1
+    have harg : (1 + (41 : ℝ) / 7241) / (1 - (41 : ℝ) / 7241)
+        = 3641 / 3600 := by norm_num
+    rw [harg] at h
+    have h2 : (41 : ℝ) / 7241 ≤ 1 / 2 * Real.log (3641 / 3600) := by
+      simpa using h
+    linarith
+  have h3600 : Real.log 3600
+      = 4 * Real.log 2 + 2 * Real.log 3 + 2 * Real.log 5 := by
+    have hfac : (3600 : ℝ) = 2 ^ 4 * 3 ^ 2 * 5 ^ 2 := by norm_num
+    rw [hfac, Real.log_mul (by positivity) (by positivity),
+      Real.log_mul (by positivity) (by positivity),
+      Real.log_pow, Real.log_pow, Real.log_pow]
+    push_cast
+    ring
+  have hsplit : Real.log 3641
+      = Real.log 3600 + Real.log (3641 / 3600) := by
+    rw [← Real.log_mul (by norm_num) (by norm_num)]
+    congr 1
+    norm_num
+  linarith [Real.log_two_gt_d9, Real.log_three_gt_d9,
+    Real.log_five_gt_d9, hratio, h3600, hsplit]
+
+
+/-- The concrete C7 exact-tsum log vector (v13): built from
+root_data's discharged data terms, no hypothesis consumed.
+Stated via the data projections
+(`affineRootData.α₁/α₂`, `infLinData.tLin`, `infCubData.τ`)
+so the obligation assembly below applies syntactically;
+`c7L_eq_explicit` identifies it with root_data's explicit
+`alpha1/alpha2/tLin/tau` form. Only components `0, 4, 5` are
+ever consumed. Conditional only on `h2_c7_root_data`
+checking green with unchanged exported shapes (header (1)). -/
+noncomputable def c7L : Fin 6 → ℚ_[2] :=
+  GoormaghtighH2C7LogVanishes.lcertOf
+    (GoormaghtighH2C7LogTsumCert.taffOf
+      GoormaghtighH2C7RootData.affineRootData.α₁
+      GoormaghtighH2C7RootData.affineRootData.α₂)
+    (fun j => GoormaghtighH2C7LogInfCert.tinfLinOf
+      j.val GoormaghtighH2C7RootData.infLinData.tLin)
+    (fun j => GoormaghtighH2C7LogInfCert.tinfCubOf
+      j.val GoormaghtighH2C7RootData.infCubData.τ)
+
+/-- `c7L` is root_data's explicit vector: the projections
+reduce definitionally (`affineRootData` is
+`rootDataOfHenselApprox alpha1_approx alpha2_approx` with
+`α₁ := alpha1`, `α₂ := alpha2`; `infLinData.tLin := tLin`,
+`infCubData.τ := tau`). This is the form `coreOfRootData`
+consumes. -/
+theorem c7L_eq_explicit :
+    c7L = GoormaghtighH2C7LogVanishes.lcertOf
+      (GoormaghtighH2C7LogTsumCert.taffOf
+        GoormaghtighH2C7RootData.alpha1
+        GoormaghtighH2C7RootData.alpha2)
+      (fun j => GoormaghtighH2C7LogInfCert.tinfLinOf
+        j.val GoormaghtighH2C7RootData.tLin)
+      (fun j => GoormaghtighH2C7LogInfCert.tinfCubOf
+        j.val GoormaghtighH2C7RootData.tau) :=
+  rfl
+
+/-- The nine mod-16 tsum obligations at the concrete data,
+ASSEMBLED from checked affine theorems (tsum cert, EXIT:0)
++ infinity theorems (inf cert, EXIT:0 wave4) at root_data's
+terms (EXIT:0 wave8): no labelled field is consumed. -/
+noncomputable def c7_tsum_obligations :
+    GoormaghtighH2C7LogVanishes.C7TsumCertObligations
+      (GoormaghtighH2C7LogTsumCert.taffOf
+        GoormaghtighH2C7RootData.affineRootData.α₁
+        GoormaghtighH2C7RootData.affineRootData.α₂)
+      (fun j => GoormaghtighH2C7LogInfCert.tinfLinOf
+        j.val GoormaghtighH2C7RootData.infLinData.tLin)
+      (fun j => GoormaghtighH2C7LogInfCert.tinfCubOf
+        j.val GoormaghtighH2C7RootData.infCubData.τ) :=
+  GoormaghtighH2C7LogTsumCert.obligationsOfAffine
+    GoormaghtighH2C7RootData.affineRootData
+    (GoormaghtighH2C7LogInfCert.infObligationsOfData
+      GoormaghtighH2C7RootData.infLinData
+      GoormaghtighH2C7RootData.infCubData)
+
+/-- v11 field `c7_log_val4`, DERIVED in v12 modulo data
+fields, UNCONDITIONAL since v13/wave8: `v₂(c7L 4) = 1`
+from the nine obligations
+(`lcertOf_log_val4`, checked in `h2_c7_log_vanishes`). -/
+theorem c7_log_val4 : (c7L 4).valuation = 1 :=
+  GoormaghtighH2C7LogVanishes.lcertOf_log_val4
+    c7_tsum_obligations
+
+/-- v11 field `c7_log_val_zero_add_five`, likewise
+UNCONDITIONAL: `v₂(c7L 0 + c7L 5) = 1` (the mod-16
+cancellation `lin5 + cub5 ≡ 6 + 2 = 8` is inside the
+inf cert). -/
+theorem c7_log_val_zero_add_five :
+    (c7L 0 + c7L 5).valuation = 1 :=
+  GoormaghtighH2C7LogVanishes.lcertOf_log_val_zero_add_five
+    c7_tsum_obligations
+
+
+/-! ## C7 decomposed certificate (v15)
+
+`C7CertV15` is the v14 `C7VanishesCert` with its (V1)
+fields replaced by the checked V1 certificate's labelled
+`log_63D0` fields (header (1)--(2)).
+`C7CertV15.toVanishesCertExists` is the wiring into the
+checked vanishes transport, via upstream
+`GoormaghtighH2C7V1Cert.toVanishesCert` (wave11 log,
+standard-3). -/
+
+/-- `c7L` (projection form, above) is the V1 module's
+explicit vector `Lcert63`: the same definitional
+projection reduction as `c7L_eq_explicit` (checked v14),
+composed with the definition of `Lcert63`. -/
+theorem c7L_eq_Lcert63 :
+    c7L = GoormaghtighH2C7V1Cert.Lcert63 :=
+  rfl
+
+/-- C7 certificate, decomposed: `v1` carries `D0`/`logJ`
+and the three labelled `log_63D0` props (Cantor/Mumford
+identification + Coleman tiny integrals for the certified
+`63*D0` divisor; no GRH, no arithmetic hidden -- header
+(2)); `pt`, (V2) `identification` and (V3)
+`rank_one_relation` are verbatim v14 content, with (V2)
+stated at `Lcert63` (= `c7L`, `c7L_eq_Lcert63`) exactly as
+upstream `toVanishesCert` consumes it, and (V3) at
+`v1.D0`. (V3) source unchanged: `dim Sel^(2) = 1`
+unconditional; saturation/generator/torsion-triviality
+still not needed. -/
+structure C7CertV15 (J : Type) [AddCommGroup J] where
+  /-- V1 certificate: `D0`, `logJ`, and labelled
+  `log_63D0_zero/four/five`. -/
+  v1 : GoormaghtighH2C7V1Cert.C7V1Cert J
+  /-- Point class `[(x,y) - infinity]` (only used at
+  integral points on the curve). -/
+  pt : ℤ → ℤ → J
+  /-- (V2) Identification, verbatim v14, at `Lcert63`:
+  the diskwise-defined integral equals
+  `omegaEval Lcert63 (logJ (pt x y))` at integral points.
+  Coleman-formal label; does not assert vanishing. -/
+  identification : ∀ x y : ℤ,
+    x ^ 2 + x = GoormaghtighH2C7ColemanFormal.S y →
+    GoormaghtighH2C7IntegralDef.c7Integral
+        GoormaghtighH2C7V1Cert.Lcert63 x y
+      = GoormaghtighH2C7VanishesCert.omegaEval
+          GoormaghtighH2C7V1Cert.Lcert63 (v1.logJ (pt x y))
+  /-- (V3) Rank-one relation, verbatim v14, at `v1.D0`:
+  every integral point class is rationally proportional
+  to `D0`, up to torsion. -/
+  rank_one_relation : ∀ x y : ℤ,
+    x ^ 2 + x = GoormaghtighH2C7ColemanFormal.S y →
+    ∃ n m : ℤ, ∃ T : J, n ≠ 0 ∧
+      n • pt x y = m • v1.D0 + T ∧
+      ∃ k : ℤ, k ≠ 0 ∧ k • T = 0
+
+/-- Audit: (V1) component `4` (the load-bearing one)
+recovered from the labelled `log_63D0_four` by dividing
+by 63 (upstream `log_D0_four_of_v1`, wave11 standard-3),
+restated at `c7L`. This is the forward half of the
+header's equivalence `log_63D0` x3 = (V1) x3; it
+discharges nothing. -/
+theorem C7CertV15.log_D0_four {J : Type} [AddCommGroup J]
+    (H : C7CertV15 J) : H.v1.logJ H.v1.D0 4 = c7L 4 := by
+  rw [c7L_eq_Lcert63]
+  exact GoormaghtighH2C7V1Cert.log_D0_four_of_v1 H.v1
+
+/-- Wiring into the checked vanishes certificate:
+upstream `toVanishesCert` plugs `v1` + (V2) + (V3) into
+`C7VanishesCert J Lcert63`; `c7L_eq_Lcert63` transports
+the existential to `c7L`, the form downstream consumes. -/
+theorem C7CertV15.toVanishesCertExists
+    {J : Type} [AddCommGroup J] (H : C7CertV15 J) :
+    GoormaghtighH2C7VanishesCert.C7VanishesCertExists
+      c7L := by
+  rw [c7L_eq_Lcert63]
+  exact ⟨J, inferInstance,
+    ⟨GoormaghtighH2C7V1Cert.toVanishesCert H.v1 H.pt
+      H.identification H.rank_one_relation⟩⟩
+
+/-! ## C13/C19 decomposed certificates (v14, verbatim in v15)
+
+Each structure is the checked `VanishesCert` with its
+(V3a) field replaced by PT-detector inputs + bridge
+(header (2)). `toVanishesCert`/`toC13VanishesCertExists`
+(resp. C19) is the wiring into the checked transport;
+`exists_annCoeff` is the checked package the assembly
+chooses `ann_coeff` from. -/
+
+open scoped Matrix
+
+/-- C13 certificate, decomposed: (V1), (V2) as in the
+checked vanishes cert; (V3a) split into `ptInputs`
+(checked PT interface at the explicit C13 matrices;
+`cert_id`/`phi_inv_id` supplied by `c13_cert_id`/
+`c13_phi_inv_id`, `decide`, EXIT:0 wave6) + labelled
+bridge `ann_mod_four_of_pt`; (V3b) mode-B lift, the
+SOLE GRH-strength field (`ker psi = 0`-strength;
+pattern/congruence/annihilation in its conclusion
+inherit that label). No GRH label on (V1)/(V2)/PT/bridge:
+mode A is dead (`Phi(Sel) = Phi(F)`, `dim F = 3`,
+detector `beta = fu7`) modulo the PT interface's
+descent/local/reciprocity labels and the bridge's
+Coleman-pairing identification. -/
+structure C13CertV14 (J : Type) [AddCommGroup J]
+    (L13 : Fin 12 → ℚ_[2]) where
+  /-- `D₀ = [(0,0) - ∞] ∈ J(ℚ)`. -/
+  D0 : J
+  /-- Point class `[(x,y) - ∞]`. -/
+  pt : ℤ → ℤ → J
+  /-- Coleman log `J(ℚ) → ℚ₂¹²`, a homomorphism. -/
+  logJ : J →+ (Fin 12 → ℚ_[2])
+  /-- Good-pattern representative (`c mod 2 =
+  [1,0,…,0,1,1]`, provenance for the bridge; the pattern
+  consumed downstream is the lift's, in (V3b)). -/
+  cPattern : Fin 12 → ℚ_[2]
+  /-- (V1) `logJ D0 = L13`, full vector (Coleman-formal
+  label; ties the assembly parameter `L13`). -/
+  log_D0_eq_L : logJ D0 = L13
+  /-- (V2) Identification for every `c` (Coleman-formal
+  label; does not assert vanishing). -/
+  identification : ∀ (c : Fin 12 → ℚ_[2]) (x y : ℤ),
+    x ^ 2 + x = GoormaghtighH2C13ColemanFormal.S y →
+    GoormaghtighH2C13C19Affine.c13Integral c L13
+        (GoormaghtighH2C13DiskCoeffs.c13DiskCoeffs c) x y
+      = GoormaghtighH2C13C19VanishesCert.omegaEval c
+          (logJ (pt x y))
+  /-- PT-detector Selmer/test types (intended: 2-Selmer
+  classes; global test classes in `K*/K*^2`). -/
+  ptSel : Type
+  ptTest : Type
+  /-- PT reciprocity interface at the explicit C13
+  matrices. Labelled props inside: `test_admissible`,
+  `product_formula`, `odd_vanishes`, `inf_vanishes`,
+  `pairing_eq`, `phiSel_eq`, `fake_subset` (7);
+  `cert_id`/`phi_inv_id` are the checked `decide`
+  theorems, not labelled content. No GRH. -/
+  ptInputs :
+    GoormaghtighH2PTDetectorCert.C13Inputs ptSel ptTest
+  /-- Bridge (labelled, Coleman-pairing identification):
+  from the checked PT conclusions `Phi(Sel) = Phi(F)`
+  and `e0 ∉ Phi(Sel)` to (V3a) mod-4 annihilation.
+  Packages `cPattern mod 2 ∈ U_F`, `ell(D) ∈ 2ℤ₂¹²`,
+  `Phi(delta D) = ell(D)/2 mod 2 ∈ Phi(Sel)` for
+  `D ∈ J(ℚ)`. NOT formalised in either checked module;
+  PT alone does not prove (V3a). No GRH label. -/
+  ann_mod_four_of_pt :
+    ({y | ∃ α : ptSel, ptInputs.phiSel α = y} =
+      {y | ∃ c : Fin 3 → ZMod 2,
+        GoormaghtighH2PTDetectorCert.c13PhiMat *ᵥ
+          (GoormaghtighH2PTDetectorCert.c13Fᵀ *ᵥ c) = y}) →
+    GoormaghtighH2PTDetectorCert.c13E0 ∉
+      {y | ∃ α : ptSel, ptInputs.phiSel α = y} →
+    ∀ D : J, GoormaghtighH2C13C19VanishesCert.InFourZ2
+      (GoormaghtighH2C13C19VanishesCert.omegaEval
+        cPattern (logJ D))
+  /-- (V3b) Mode-B saturation lift -- SOLE GRH-strength
+  field, `ker psi = 0`-strength (Phi-injectivity
+  `J(ℚ) ∩ 2J(ℚ₂) = 2J(ℚ)`; level-4 models violate
+  exactly this). Conclusion: lift `c ≡ cPattern (mod 2)`
+  with weakened pattern annihilating all of `J`. -/
+  modeB_lift_of_ann_mod_four :
+    (∀ D : J, GoormaghtighH2C13C19VanishesCert.InFourZ2
+      (GoormaghtighH2C13C19VanishesCert.omegaEval
+        cPattern (logJ D))) →
+    ∃ c : Fin 12 → ℚ_[2],
+      (∀ j : Fin 12,
+        GoormaghtighH2C13C19VanishesCert.InTwoZ2
+          (c j - cPattern j)) ∧
+      GoormaghtighH2C13C19VanishesCert.C13PatternOk c ∧
+      ∀ D : J,
+        GoormaghtighH2C13C19VanishesCert.omegaEval c
+          (logJ D) = 0
+
+/-- (V3a) DERIVED: bridge applied to the checked PT
+theorems `c13_phiSel_eq_phiFake`/`c13_e0_not_mem`
+(EXIT:0 wave6). This is where `ptInputs` is consumed. -/
+theorem C13CertV14.ann_mod_four {J : Type} [AddCommGroup J]
+    {L13 : Fin 12 → ℚ_[2]} (H : C13CertV14 J L13) :
+    ∀ D : J, GoormaghtighH2C13C19VanishesCert.InFourZ2
+      (GoormaghtighH2C13C19VanishesCert.omegaEval
+        H.cPattern (H.logJ D)) :=
+  H.ann_mod_four_of_pt
+    (GoormaghtighH2PTDetectorCert.c13_phiSel_eq_phiFake
+      H.ptInputs)
+    (GoormaghtighH2PTDetectorCert.c13_e0_not_mem
+      H.ptInputs)
+
+/-- Wiring into the checked vanishes certificate. -/
+def C13CertV14.toVanishesCert {J : Type} [AddCommGroup J]
+    {L13 : Fin 12 → ℚ_[2]} (H : C13CertV14 J L13) :
+    GoormaghtighH2C13C19VanishesCert.VanishesCert J
+      (fun y : ℤ => GoormaghtighH2C13ColemanFormal.S y)
+      (fun c x y =>
+        GoormaghtighH2C13C19Affine.c13Integral c L13
+          (GoormaghtighH2C13DiskCoeffs.c13DiskCoeffs c)
+          x y)
+      L13
+      GoormaghtighH2C13C19VanishesCert.C13PatternOk where
+  D0 := H.D0
+  pt := H.pt
+  logJ := H.logJ
+  cPattern := H.cPattern
+  log_D0_eq_L := H.log_D0_eq_L
+  identification := H.identification
+  ann_mod_four_of_phi_sel_eq_phi_fake := H.ann_mod_four
+  modeB_lift_of_ann_mod_four :=
+    H.modeB_lift_of_ann_mod_four
+
+theorem C13CertV14.toC13VanishesCertExists
+    {J : Type} [AddCommGroup J]
+    {L13 : Fin 12 → ℚ_[2]} (H : C13CertV14 J L13) :
+    GoormaghtighH2C13C19VanishesCert.C13VanishesCertExists
+      L13 :=
+  ⟨J, inferInstance, ⟨H.toVanishesCert⟩⟩
+
+/-- Checked package: some annihilator with weakened
+pattern, merged vanishes, centre constant `0`
+(`c13_exists_annCoeff`, EXIT:0 wave5, standard-3). -/
+theorem C13CertV14.exists_annCoeff
+    {J : Type} [AddCommGroup J]
+    {L13 : Fin 12 → ℚ_[2]} (H : C13CertV14 J L13) :
+    ∃ c : Fin 12 → ℚ_[2],
+      (∀ j : Fin 12, 0 ≤ (c j).valuation) ∧
+      c 0 ≠ 0 ∧ (c 0).valuation = 0 ∧
+      (∀ x y : ℤ,
+        x ^ 2 + x = GoormaghtighH2C13ColemanFormal.S y →
+        GoormaghtighH2C13C19Affine.c13Integral c L13
+          (GoormaghtighH2C13DiskCoeffs.c13DiskCoeffs c)
+          x y = 0) ∧
+      (∑ j : Fin 12, c j * L13 j) = 0 :=
+  GoormaghtighH2C13C19VanishesCert.c13_exists_annCoeff
+    H.toC13VanishesCertExists
+
+/-- C19 certificate, decomposed as C13. (V3b) is the
+SOLE GRH-strength field, `Cl_K[2] = 0`-strength
+(`psi ≡ 0`, label sharp). Mode A dead: `Phi(Sel) =
+Phi(F)`, `dim F = 6`, detector `beta = fu1` detecting
+all four bad reps; PT + bridge carry no GRH label. -/
+structure C19CertV14 (J : Type) [AddCommGroup J]
+    (L19 : Fin 18 → ℚ_[2]) where
+  D0 : J
+  pt : ℤ → ℤ → J
+  logJ : J →+ (Fin 18 → ℚ_[2])
+  /-- Good-pattern representative (`c mod 2 =
+  [1,0,1,1,0,1,0,…,0,1]`, provenance for the bridge). -/
+  cPattern : Fin 18 → ℚ_[2]
+  /-- (V1) `logJ D0 = L19`, full vector. -/
+  log_D0_eq_L : logJ D0 = L19
+  /-- (V2) Identification for every `c`. -/
+  identification : ∀ (c : Fin 18 → ℚ_[2]) (x y : ℤ),
+    x ^ 2 + x = GoormaghtighH2C19ColemanFormal.S y →
+    GoormaghtighH2C13C19Affine.c19Integral c L19
+        (GoormaghtighH2C19DiskCoeffs.c19DiskCoeffs c) x y
+      = GoormaghtighH2C13C19VanishesCert.omegaEval c
+          (logJ (pt x y))
+  ptSel : Type
+  ptTest : Type
+  /-- PT interface at the explicit C19 matrices; 7
+  labelled props inside as C13, `cert_id`/`phi_inv_id`
+  checked `decide`. No GRH. -/
+  ptInputs :
+    GoormaghtighH2PTDetectorCert.C19Inputs ptSel ptTest
+  /-- Bridge (labelled): checked PT conclusions
+  `Phi(Sel) = Phi(F)`, `e0 ∉ Phi(Sel)`, bad reps
+  `∉ Phi(Sel)` to (V3a). As C13: not formalised in
+  either checked module, no GRH label. -/
+  ann_mod_four_of_pt :
+    ({y | ∃ α : ptSel, ptInputs.phiSel α = y} =
+      {y | ∃ c : Fin 6 → ZMod 2,
+        GoormaghtighH2PTDetectorCert.c19PhiMat *ᵥ
+          (GoormaghtighH2PTDetectorCert.c19Fᵀ *ᵥ c) = y}) →
+    GoormaghtighH2PTDetectorCert.c19E0 ∉
+      {y | ∃ α : ptSel, ptInputs.phiSel α = y} →
+    (GoormaghtighH2PTDetectorCert.c19E0E1 ∉
+        {y | ∃ α : ptSel, ptInputs.phiSel α = y} ∧
+      GoormaghtighH2PTDetectorCert.c19E17 ∉
+        {y | ∃ α : ptSel, ptInputs.phiSel α = y} ∧
+      GoormaghtighH2PTDetectorCert.c19E1E17 ∉
+        {y | ∃ α : ptSel, ptInputs.phiSel α = y}) →
+    ∀ D : J, GoormaghtighH2C13C19VanishesCert.InFourZ2
+      (GoormaghtighH2C13C19VanishesCert.omegaEval
+        cPattern (logJ D))
+  /-- (V3b) Mode-B lift -- SOLE GRH-strength field,
+  `Cl_K[2] = 0`-strength. Lift normalised `c0 = 1`
+  (unit scaling inside `C19PatternOk`). -/
+  modeB_lift_of_ann_mod_four :
+    (∀ D : J, GoormaghtighH2C13C19VanishesCert.InFourZ2
+      (GoormaghtighH2C13C19VanishesCert.omegaEval
+        cPattern (logJ D))) →
+    ∃ c : Fin 18 → ℚ_[2],
+      (∀ j : Fin 18,
+        GoormaghtighH2C13C19VanishesCert.InTwoZ2
+          (c j - cPattern j)) ∧
+      GoormaghtighH2C13C19VanishesCert.C19PatternOk c ∧
+      ∀ D : J,
+        GoormaghtighH2C13C19VanishesCert.omegaEval c
+          (logJ D) = 0
+
+/-- (V3a) DERIVED from bridge + checked PT theorems
+`c19_phiSel_eq_phiFake`/`c19_e0_not_mem`/
+`c19_bad_not_mem` (EXIT:0 wave6). -/
+theorem C19CertV14.ann_mod_four {J : Type} [AddCommGroup J]
+    {L19 : Fin 18 → ℚ_[2]} (H : C19CertV14 J L19) :
+    ∀ D : J, GoormaghtighH2C13C19VanishesCert.InFourZ2
+      (GoormaghtighH2C13C19VanishesCert.omegaEval
+        H.cPattern (H.logJ D)) :=
+  H.ann_mod_four_of_pt
+    (GoormaghtighH2PTDetectorCert.c19_phiSel_eq_phiFake
+      H.ptInputs)
+    (GoormaghtighH2PTDetectorCert.c19_e0_not_mem
+      H.ptInputs)
+    (GoormaghtighH2PTDetectorCert.c19_bad_not_mem
+      H.ptInputs)
+
+def C19CertV14.toVanishesCert {J : Type} [AddCommGroup J]
+    {L19 : Fin 18 → ℚ_[2]} (H : C19CertV14 J L19) :
+    GoormaghtighH2C13C19VanishesCert.VanishesCert J
+      (fun y : ℤ => GoormaghtighH2C19ColemanFormal.S y)
+      (fun c x y =>
+        GoormaghtighH2C13C19Affine.c19Integral c L19
+          (GoormaghtighH2C19DiskCoeffs.c19DiskCoeffs c)
+          x y)
+      L19
+      GoormaghtighH2C13C19VanishesCert.C19PatternOk where
+  D0 := H.D0
+  pt := H.pt
+  logJ := H.logJ
+  cPattern := H.cPattern
+  log_D0_eq_L := H.log_D0_eq_L
+  identification := H.identification
+  ann_mod_four_of_phi_sel_eq_phi_fake := H.ann_mod_four
+  modeB_lift_of_ann_mod_four :=
+    H.modeB_lift_of_ann_mod_four
+
+theorem C19CertV14.toC19VanishesCertExists
+    {J : Type} [AddCommGroup J]
+    {L19 : Fin 18 → ℚ_[2]} (H : C19CertV14 J L19) :
+    GoormaghtighH2C13C19VanishesCert.C19VanishesCertExists
+      L19 :=
+  ⟨J, inferInstance, ⟨H.toVanishesCert⟩⟩
+
+theorem C19CertV14.exists_annCoeff
+    {J : Type} [AddCommGroup J]
+    {L19 : Fin 18 → ℚ_[2]} (H : C19CertV14 J L19) :
+    ∃ c : Fin 18 → ℚ_[2],
+      c 0 = 1 ∧
+      (∀ j : Fin 18, 0 ≤ (c j).valuation) ∧
+      (∀ x y : ℤ,
+        x ^ 2 + x = GoormaghtighH2C19ColemanFormal.S y →
+        GoormaghtighH2C13C19Affine.c19Integral c L19
+          (GoormaghtighH2C19DiskCoeffs.c19DiskCoeffs c)
+          x y = 0) ∧
+      (∑ j : Fin 18, c j * L19 j) = 0 :=
+  GoormaghtighH2C13C19VanishesCert.c19_exists_annCoeff
+    H.toC19VanishesCertExists
+
+/-- Labelled remaining inputs ONLY: 3 literal fields
+(v14 header count honesty: bundling/decomposition, NOT
+discharge; 34 atomic prop sub-obligations, footer).
+Everything else is discharged above/by referenced
+theorems, or provenance in the header. NOTHING here is
+an axiom. Parameterised by `L13`/`L19` only; `c7L` is
+the closed term above. -/
+structure RemainingInputs (L13 : Fin 12 → ℚ_[2])
+    (L19 : Fin 18 → ℚ_[2]) where
+  /-- C7 decomposed certificate (above): `v1`
+  (`log_63D0` x3, Cantor/Coleman labels against the
+  certified `63*D0` divisor and explicit `tinyT`) +
+  (V2) + (V3), sole C7 field, no GRH. 5 atomic props,
+  equivalent to v14's V1x3 + V2 + V3 (header count
+  honesty) -- decomposition/explicitness, NOT discharge.
+  Replaces v14's `C7VanishesCertExists c7L` field;
+  that form is derived below
+  (`RemainingInputs.c7_vanishes_cert_exists`). -/
+  c7_vanishes_cert :
+    ∃ (J : Type) (_ : AddCommGroup J),
+      Nonempty (C7CertV15 J)
+  /-- C13 decomposed certificate (above): (V1)/(V2)
+  Coleman-formal, PT inputs + bridge mode-A/no-GRH,
+  (V3b) mode-B lift SOLE GRH-strength content
+  (`ker psi = 0`-strength). 15 atomic props.
+  Replaces v13's five C13 fields jointly; `ann_coeff`
+  chosen from it below, not supplied. -/
+  c13_vanishes_pt_cert :
+    ∃ (J : Type) (_ : AddCommGroup J),
+      Nonempty (C13CertV14 J L13)
+  /-- C19 decomposed certificate: as C13, (V3b)
+  `Cl_K[2] = 0`-strength sole GRH content. 14 atomic
+  props. Replaces v13's four C19 fields jointly. -/
+  c19_vanishes_pt_cert :
+    ∃ (J : Type) (_ : AddCommGroup J),
+      Nonempty (C19CertV14 J L19)
+
+/-- v14's C7 field form, DERIVED from the decomposed
+field via `C7CertV15.toVanishesCertExists` (upstream
+`toVanishesCert`, wave11 standard-3). -/
+theorem RemainingInputs.c7_vanishes_cert_exists
+    {L13 : Fin 12 → ℚ_[2]} {L19 : Fin 18 → ℚ_[2]}
+    (H : RemainingInputs L13 L19) :
+    GoormaghtighH2C7VanishesCert.C7VanishesCertExists
+      c7L := by
+  obtain ⟨J, _, ⟨cert⟩⟩ := H.c7_vanishes_cert
+  exact cert.toVanishesCertExists
+
+/-- v11 field `c7_vanishes`, DERIVED from `log_63D0` x3 + (V2) + (V3) plus
+unconditional `v₂(c7L 4) = 1` (`vanishes_of_cert_exists`,
+vanishes cert EXIT:0 wave4): identification (V2) rewrites
+the integral as `omegaEval c7L (logJ (pt x y))`,
+annihilation transports along the
+`log_63D0`-derived (V1) + (V3), torsion logs
+vanish, division by `n ≠ 0` is `finite_index_absorption`.
+The only labelled C7 content consumed is
+`H.c7_vanishes_cert`, via the derived
+`H.c7_vanishes_cert_exists`. -/
+theorem RemainingInputs.c7_vanishes
+    {L13 : Fin 12 → ℚ_[2]} {L19 : Fin 18 → ℚ_[2]}
+    (H : RemainingInputs L13 L19) :
+    ∀ x y : ℤ,
+      x ^ 2 + x = GoormaghtighH2C7ColemanFormal.S y →
+      GoormaghtighH2C7IntegralDef.c7Integral c7L x y
+        = 0 :=
+  GoormaghtighH2C7VanishesCert.vanishes_of_cert_exists
+    H.c7_vanishes_cert_exists c7_log_val4
+
+/-- The shrunk C7 core consumed by
+`no_repunit_fourteen_solution_shrunk`, CONSTRUCTED via
+root_data's `coreOfRootData` (v12: `coreOfInfData` at the
+three data fields; v13: those are concrete terms, so the
+core is `coreOfRootData` at derived `vanishes` alone).
+Stated at root_data's explicit `lcertOf …` term, which is
+`c7L` by `c7L_eq_explicit` (definitional). -/
+noncomputable def RemainingInputs.c7_log_vanishes_inputs
+    {L13 : Fin 12 → ℚ_[2]} {L19 : Fin 18 → ℚ_[2]}
+    (H : RemainingInputs L13 L19) :
+    GoormaghtighH2C7LogVanishes.C7LogVanishesInputs
+      (GoormaghtighH2C7LogVanishes.lcertOf
+        (GoormaghtighH2C7LogTsumCert.taffOf
+          GoormaghtighH2C7RootData.alpha1
+          GoormaghtighH2C7RootData.alpha2)
+        (fun j => GoormaghtighH2C7LogInfCert.tinfLinOf
+          j.val GoormaghtighH2C7RootData.tLin)
+        (fun j => GoormaghtighH2C7LogInfCert.tinfCubOf
+          j.val GoormaghtighH2C7RootData.tau)) :=
+  GoormaghtighH2C7RootData.coreOfRootData H.c7_vanishes
+
+
+/-- C13 annihilator package from the cert field
+(checked transport, wave5/wave6). -/
+theorem RemainingInputs.c13_exists_annCoeff
+    {L13 : Fin 12 → ℚ_[2]} {L19 : Fin 18 → ℚ_[2]}
+    (H : RemainingInputs L13 L19) :
+    ∃ c : Fin 12 → ℚ_[2],
+      (∀ j : Fin 12, 0 ≤ (c j).valuation) ∧
+      c 0 ≠ 0 ∧ (c 0).valuation = 0 ∧
+      (∀ x y : ℤ,
+        x ^ 2 + x = GoormaghtighH2C13ColemanFormal.S y →
+        GoormaghtighH2C13C19Affine.c13Integral c L13
+          (GoormaghtighH2C13DiskCoeffs.c13DiskCoeffs c)
+          x y = 0) ∧
+      (∑ j : Fin 12, c j * L13 j) = 0 := by
+  obtain ⟨J, _, ⟨cert⟩⟩ := H.c13_vanishes_pt_cert
+  exact cert.exists_annCoeff
+
+/-- C13 annihilator coefficients, CHOSEN from the
+mode-B lift via the checked package (v13 field
+`c13_ann_coeff`, now a definition; not `cPattern`
+itself -- some other lift may annihilate while
+`cPattern` does not). -/
+noncomputable def RemainingInputs.c13_ann_coeff
+    {L13 : Fin 12 → ℚ_[2]} {L19 : Fin 18 → ℚ_[2]}
+    (H : RemainingInputs L13 L19) : Fin 12 → ℚ_[2] :=
+  Classical.choose H.c13_exists_annCoeff
+
+theorem RemainingInputs.c13_ann_integral
+    {L13 : Fin 12 → ℚ_[2]} {L19 : Fin 18 → ℚ_[2]}
+    (H : RemainingInputs L13 L19) :
+    ∀ j : Fin 12, 0 ≤ (H.c13_ann_coeff j).valuation :=
+  (Classical.choose_spec H.c13_exists_annCoeff).1
+
+theorem RemainingInputs.c13_ann_c0_ne_zero
+    {L13 : Fin 12 → ℚ_[2]} {L19 : Fin 18 → ℚ_[2]}
+    (H : RemainingInputs L13 L19) :
+    H.c13_ann_coeff 0 ≠ 0 :=
+  (Classical.choose_spec H.c13_exists_annCoeff).2.1
+
+theorem RemainingInputs.c13_ann_c0_val
+    {L13 : Fin 12 → ℚ_[2]} {L19 : Fin 18 → ℚ_[2]}
+    (H : RemainingInputs L13 L19) :
+    (H.c13_ann_coeff 0).valuation = 0 :=
+  (Classical.choose_spec H.c13_exists_annCoeff).2.2.1
+
+/-- C13 merged vanishes, DERIVED (renamed from v13
+`c13_integral_vanishes_grh_ker_psi_eq_zero`: the GRH
+label now attaches to the cert's mode-B field only,
+header (3); this theorem inherits it through the
+chosen lift, it is not GRH-free). -/
+theorem RemainingInputs.c13_integral_vanishes
+    {L13 : Fin 12 → ℚ_[2]} {L19 : Fin 18 → ℚ_[2]}
+    (H : RemainingInputs L13 L19) :
+    ∀ x y : ℤ,
+      x ^ 2 + x = GoormaghtighH2C13ColemanFormal.S y →
+      GoormaghtighH2C13C19Affine.c13Integral
+        H.c13_ann_coeff L13
+        (GoormaghtighH2C13DiskCoeffs.c13DiskCoeffs
+          H.c13_ann_coeff) x y = 0 :=
+  (Classical.choose_spec H.c13_exists_annCoeff).2.2.2.1
+
+/-- C13 centre constant, DERIVED from (V1)+(V3b)
+inside the cert (v13: from vanishes at `(0,0)`). -/
+theorem RemainingInputs.c13_centre_const_eq_zero
+    {L13 : Fin 12 → ℚ_[2]} {L19 : Fin 18 → ℚ_[2]}
+    (H : RemainingInputs L13 L19) :
+    ∑ j : Fin 12, H.c13_ann_coeff j * L13 j = 0 :=
+  (Classical.choose_spec H.c13_exists_annCoeff).2.2.2.2
+
+theorem RemainingInputs.c19_exists_annCoeff
+    {L13 : Fin 12 → ℚ_[2]} {L19 : Fin 18 → ℚ_[2]}
+    (H : RemainingInputs L13 L19) :
+    ∃ c : Fin 18 → ℚ_[2],
+      c 0 = 1 ∧
+      (∀ j : Fin 18, 0 ≤ (c j).valuation) ∧
+      (∀ x y : ℤ,
+        x ^ 2 + x = GoormaghtighH2C19ColemanFormal.S y →
+        GoormaghtighH2C13C19Affine.c19Integral c L19
+          (GoormaghtighH2C19DiskCoeffs.c19DiskCoeffs c)
+          x y = 0) ∧
+      (∑ j : Fin 18, c j * L19 j) = 0 := by
+  obtain ⟨J, _, ⟨cert⟩⟩ := H.c19_vanishes_pt_cert
+  exact cert.exists_annCoeff
+
+/-- C19 annihilator coefficients, CHOSEN as C13
+(normalised `c0 = 1` by the mode-B lift; do NOT
+substitute the sparse D₀-only `c19AnnCoeff L19`). -/
+noncomputable def RemainingInputs.c19_ann_coeff
+    {L13 : Fin 12 → ℚ_[2]} {L19 : Fin 18 → ℚ_[2]}
+    (H : RemainingInputs L13 L19) : Fin 18 → ℚ_[2] :=
+  Classical.choose H.c19_exists_annCoeff
+
+theorem RemainingInputs.c19_ann_c0_eq_one
+    {L13 : Fin 12 → ℚ_[2]} {L19 : Fin 18 → ℚ_[2]}
+    (H : RemainingInputs L13 L19) :
+    H.c19_ann_coeff 0 = 1 :=
+  (Classical.choose_spec H.c19_exists_annCoeff).1
+
+theorem RemainingInputs.c19_ann_integral
+    {L13 : Fin 12 → ℚ_[2]} {L19 : Fin 18 → ℚ_[2]}
+    (H : RemainingInputs L13 L19) :
+    ∀ j : Fin 18, 0 ≤ (H.c19_ann_coeff j).valuation :=
+  (Classical.choose_spec H.c19_exists_annCoeff).2.1
+
+/-- C19 merged vanishes, DERIVED (renamed as C13;
+GRH label on the cert's mode-B field only, inherited
+through the chosen lift). -/
+theorem RemainingInputs.c19_integral_vanishes
+    {L13 : Fin 12 → ℚ_[2]} {L19 : Fin 18 → ℚ_[2]}
+    (H : RemainingInputs L13 L19) :
+    ∀ x y : ℤ,
+      x ^ 2 + x = GoormaghtighH2C19ColemanFormal.S y →
+      GoormaghtighH2C13C19Affine.c19Integral
+        H.c19_ann_coeff L19
+        (GoormaghtighH2C19DiskCoeffs.c19DiskCoeffs
+          H.c19_ann_coeff) x y = 0 :=
+  (Classical.choose_spec H.c19_exists_annCoeff).2.2.1
+
+theorem RemainingInputs.c19_centre_const_eq_zero
+    {L13 : Fin 12 → ℚ_[2]} {L19 : Fin 18 → ℚ_[2]}
+    (H : RemainingInputs L13 L19) :
+    ∑ j : Fin 18, H.c19_ann_coeff j * L19 j = 0 :=
+  (Classical.choose_spec H.c19_exists_annCoeff).2.2.2
+
+/-- C13 weakened (O4a) DISCHARGED (v11): `DiskCoeffsWeak`
+for the explicit sequence, from `c13DiskCoeffs_weak_ok`
+(`h2_disk_weakened`, statement shape assumed pending its
+omega fix -- v11 header (3)) applied to the derived pattern
+theorems.  No `c₁` hypothesis.  Replaces v10's derived
+strong `RemainingInputs.c13_disk_coeffs_ok`, which needed
+the now-deleted `c13_ann_c1_even`. -/
+theorem RemainingInputs.c13_disk_coeffs_weak_ok
+    {L13 : Fin 12 → ℚ_[2]}
+    {L19 : Fin 18 → ℚ_[2]}
+    (H : RemainingInputs L13 L19) :
+    GoormaghtighH2DiskWeakened.DiskCoeffsWeak
+      (GoormaghtighH2C13DiskCoeffs.c13DiskCoeffs
+        H.c13_ann_coeff) :=
+  GoormaghtighH2DiskWeakened.c13DiskCoeffs_weak_ok
+    H.c13_ann_integral H.c13_ann_c0_ne_zero
+    H.c13_ann_c0_val
+
+/-- C19 weakened (O4a) DISCHARGED (v11): `DiskCoeffsWeak`
+for the explicit sequence `c19DiskCoeffs c19_ann_coeff`
+of the TRUE annihilator, from checked
+`c19DiskCoeffs_zero` + `c19DiskCoeffs_valuation_nonneg`
+(`h2_c19_disk_coeffs`, EXIT:0) via `diskCoeffsWeak_of`
+(shape assumed as above), applied to the derived
+pattern theorems.  No `1 ≤ v₂(c₁ - 2)` hypothesis: that
+was the strong-`DiskCoeffs` trap, gone under weakening.
+Replaces v10's labelled fields `c19_disk_coeffs` +
+`c19_disk_coeffs_ok`. -/
+theorem RemainingInputs.c19_disk_coeffs_weak_ok
+    {L13 : Fin 12 → ℚ_[2]}
+    {L19 : Fin 18 → ℚ_[2]}
+    (H : RemainingInputs L13 L19) :
+    GoormaghtighH2DiskWeakened.DiskCoeffsWeak
+      (GoormaghtighH2C19DiskCoeffs.c19DiskCoeffs
+        H.c19_ann_coeff) :=
+  GoormaghtighH2DiskWeakened.diskCoeffsWeak_of
+    (GoormaghtighH2C19DiskCoeffs.c19DiskCoeffs_zero
+      H.c19_ann_c0_eq_one)
+    (fun m =>
+      GoormaghtighH2C19DiskCoeffs.c19DiskCoeffs_valuation_nonneg
+        H.c19_ann_integral m)
+
+
+/-- C13 branch-B kill (v11 restatement): no integral
+point with `y % 36 = 20`.  Proof is the v10 mirror with
+the all-points conclusion dropped: expansion + vanishes
++ derived centre-constant vanishing force the tiny
+integral to `0` (using `c13_ann_c0_ne_zero`), and the
+weakened disk kill at `y % 36 = 20` (`v₂(y) ≥ 2`, no
+`d₁` condition) contradicts it; `y ≠ 0` is inside
+`hy36`.  Mode-B label carried by the cert field.
+The v10 classification of ALL integral points is not
+claimed. -/
+theorem RemainingInputs.c13_integral_points_branchB
+    {L13 : Fin 12 → ℚ_[2]}
+    {L19 : Fin 18 → ℚ_[2]}
+    (H : RemainingInputs L13 L19)
+    {x y : ℤ}
+    (hpt : x ^ 2 + x = GoormaghtighH2C13ColemanFormal.S y)
+    (hy36 : y % 36 = 20) : False := by
+  obtain ⟨ε, hε, hexp⟩ :=
+    GoormaghtighH2C13C19Affine.c13_affine_expansion
+      H.c13_ann_coeff L13
+      (GoormaghtighH2C13DiskCoeffs.c13DiskCoeffs
+        H.c13_ann_coeff) x y hpt
+  rw [H.c13_integral_vanishes x y hpt,
+    H.c13_centre_const_eq_zero, add_zero] at hexp
+  have hε0 : ε ≠ 0 := by rcases hε with rfl | rfl <;> norm_num
+  have hprod : H.c13_ann_coeff 0
+      * GoormaghtighH2C13ColemanFormal.diskIntegral
+          (GoormaghtighH2C13DiskCoeffs.c13DiskCoeffs
+              H.c13_ann_coeff) (y : ℚ_[2]) = 0 :=
+    (mul_eq_zero.mp hexp.symm).resolve_left hε0
+  have hdisk :
+      GoormaghtighH2C13ColemanFormal.diskIntegral
+          (GoormaghtighH2C13DiskCoeffs.c13DiskCoeffs
+              H.c13_ann_coeff) (y : ℚ_[2]) = 0 :=
+    (mul_eq_zero.mp hprod).resolve_left H.c13_ann_c0_ne_zero
+  exact GoormaghtighH2DiskWeakened.diskIntegral_ne_zero_weak_c13_of_mod36
+    H.c13_disk_coeffs_weak_ok hy36 hdisk
+
+/-- Conditional `t = 13` closure on branch B from
+RemainingInputs (v11: gains `hy36`; the former `2 ≤ y`
+hypothesis is subsumed).  Mode-B label inherited via
+the cert field. -/
+theorem RemainingInputs.c13_no_repunit_26
+    {L13 : Fin 12 → ℚ_[2]}
+    {L19 : Fin 18 → ℚ_[2]}
+    (H : RemainingInputs L13 L19)
+    {x y : ℕ} (hy36 : y % 36 = 20) :
+    x ^ 2 + x + 1 ≠ repunit y 26 := by
+  intro hsol
+  rw [repunit_eq_c13] at hsol
+  have hpt :=
+    GoormaghtighH2C13ColemanFormal.curve_of_repunit_twentysix
+      hsol
+  have hy36Z : (y : ℤ) % 36 = 20 := by exact_mod_cast hy36
+  exact H.c13_integral_points_branchB hpt hy36Z
+
+/-- C19 branch-B kill (v11 restatement): no integral
+point with `y % 36 = 20`.  As C13, without the `c0`
+factor (normalised `c0 = 1`) and with the derived
+centre-constant vanishing in place of the deleted
+`c19_ann_vanishes_D0` field.  Mode-B label carried by
+the cert field; all-points classification not claimed. -/
+theorem RemainingInputs.c19_integral_points_branchB
+    {L13 : Fin 12 → ℚ_[2]}
+    {L19 : Fin 18 → ℚ_[2]}
+    (H : RemainingInputs L13 L19)
+    {x y : ℤ}
+    (hpt : x ^ 2 + x = GoormaghtighH2C19ColemanFormal.S y)
+    (hy36 : y % 36 = 20) : False := by
+  obtain ⟨ε, hε, hexp⟩ :=
+    GoormaghtighH2C13C19Affine.c19_affine_expansion
+      H.c19_ann_coeff L19
+      (GoormaghtighH2C19DiskCoeffs.c19DiskCoeffs
+        H.c19_ann_coeff) x y hpt
+  rw [H.c19_integral_vanishes x y hpt,
+    H.c19_centre_const_eq_zero, add_zero] at hexp
+  have hε0 : ε ≠ 0 := by rcases hε with rfl | rfl <;> norm_num
+  have hdisk :
+      GoormaghtighH2C19ColemanFormal.diskIntegral
+          (GoormaghtighH2C19DiskCoeffs.c19DiskCoeffs
+              H.c19_ann_coeff) (y : ℚ_[2]) = 0 :=
+    (mul_eq_zero.mp hexp.symm).resolve_left hε0
+  exact GoormaghtighH2DiskWeakened.diskIntegral_ne_zero_weak_c19_of_mod36
+    H.c19_disk_coeffs_weak_ok hy36 hdisk
+
+/-- Conditional `t = 19` closure on branch B from
+RemainingInputs (v11: gains `hy36`).  Mode-B label
+inherited via the cert field. -/
+theorem RemainingInputs.c19_no_repunit_38
+    {L13 : Fin 12 → ℚ_[2]}
+    {L19 : Fin 18 → ℚ_[2]}
+    (H : RemainingInputs L13 L19)
+    {x y : ℕ} (hy36 : y % 36 = 20) :
+    x ^ 2 + x + 1 ≠ repunit y 38 := by
+  intro hsol
+  rw [repunit_eq_c19] at hsol
+  have hpt :=
+    GoormaghtighH2C19ColemanFormal.curve_of_repunit_thirtyeight
+      hsol
+  have hy36Z : (y : ℤ) % 36 = 20 := by exact_mod_cast hy36
+  exact H.c19_integral_points_branchB hpt hy36Z
+
+/-- Conditional assembly v15 (verbatim v14 dispatch): H2 from RemainingInputs
+only (C13/C19 mode-B fields GRH-strength, header (3);
+no unconditional Selmer/rank upper bound anywhere).
+Preloads beyond y % 18 = 2, t % 6 = 1, divisor condition,
+t ≥ 7, y ≥ 20 are unused; they remain for exactness.
+v11/v12: `h36` is derived before `hcurve` and threaded into
+the `t = 13, 19` branch-B kills. -/
+theorem h2_of_remaining {L13 : Fin 12 → ℚ_[2]} {L19 : Fin 18 → ℚ_[2]}
+    (H : RemainingInputs L13 L19) : H2 := by
+  intro x y t _hx ht hy hy18 ht6 hdiv _hyx _hx3 _hnsq _hprime _h9
+    _hcube _hsplit _hmod _h17 _h13 _h7 _hjac heq
+  rw [repunit_three] at heq
+  -- y even (y % 18 = 2), so y % 4 ∈ {0, 2}
+  by_cases h4 : y % 4 = 2
+  · exact GoormaghtighH2YMod4Eq2.h2_y_mod4_eq2_impossible
+      (by omega) h4 (by omega) heq
+  have h4dvd : 4 ∣ y := by omega
+  have h36 : y % 36 = 20 := by
+    obtain ⟨k, hk⟩ : ∃ k, y = 4 * k := ⟨y / 4, by omega⟩
+    omega
+  have h8 : y % 12 = 8 := by omega
+  -- Curve dispatch, reused for y ≤ 2000 and y > 3640;
+  -- branch-B hypothesis h36 now in scope (v11).
+  have hcurve : t = 7 ∨ t = 13 ∨ t = 19 → False := by
+    rintro (rfl | rfl | rfl)
+    · have heq14 : x ^ 2 + x + 1 = repunit y 14 := heq
+      -- Shrunk C7 core; conclusion is stated with the C7
+      -- module's repunit, defeq to local.
+      exact GoormaghtighH2C7LogVanishes.no_repunit_fourteen_solution_shrunk
+        H.c7_log_vanishes_inputs (by omega) heq14
+    · have heq26 : x ^ 2 + x + 1 = repunit y 26 := heq
+      -- Branch-B mirror; mode-B label in cert field.
+      exact H.c13_no_repunit_26 h36 heq26
+    · have heq38 : x ^ 2 + x + 1 = repunit y 38 := heq
+      -- Branch-B mirror; mode-B label in cert field.
+      exact H.c19_no_repunit_38 h36 heq38
+  by_cases hsmall : y ≤ 2000
+  · -- t = 25 excluded by divisor preload (5 % 6 = 5 ≠ 1)
+    have h25 : t ≠ 25 := by
+      rintro rfl
+      have h5 := hdiv 5 (by norm_num)
+      norm_num at h5
+    have htcase : t = 7 ∨ t = 13 ∨ t = 19 ∨ 31 ≤ t := by omega
+    rcases htcase with h7 | h13 | h19 | ht31
+    · exact hcurve (Or.inl h7)
+    · exact hcurve (Or.inr (Or.inl h13))
+    · exact hcurve (Or.inr (Or.inr h19))
+    · -- t ≥ 31 impossible on the whole slice (spectral
+      -- v2, unconditional).
+      have htlt31 : t < 31 := t_lt_31_unconditional
+        ⟨x, y, t, hy, h4dvd, Or.inr h8, by omega,
+          heq_of_repunit (by omega) heq⟩
+      omega
+  · have hy2000 : 2000 < y := by omega
+    -- Spectral tail, unconditional (hg_proved in spectral
+    -- v2).  Sol.hy is 20 ≤ y (leaf `hy`); t_le_22 gains the
+    -- 76/10 ≤ log y hypothesis, from y > 2000.
+    have hlog76 : 76 / 10 ≤ Real.log y :=
+      GoormaghtighH2Spectral.log_y_of_sol_gt2000
+        ⟨x, y, t, hy, h4dvd, Or.inr h8, by omega,
+          heq_of_repunit (by omega) heq⟩ hy2000
+    have ht22 : t ≤ 22 := t_le_22_unconditional
+      ⟨x, y, t, hy, h4dvd, Or.inr h8, by omega,
+        heq_of_repunit (by omega) heq⟩ hlog76
+    by_cases hfin : y ≤ 3640
+    · have htlist : t = 7 ∨ t = 13 ∨ t = 19 := by omega
+      exact GoormaghtighH2BranchBFinite.no_branchB_finite
+        hy2000 hfin h36 htlist heq
+    · have hy3641 : 3641 ≤ y := by omega
+      have hlog : 82 / 10 ≤ Real.log y :=
+        le_trans log_3641_ge
+          (Real.log_le_log (by norm_num) (by exact_mod_cast hy3641))
+      have ht21 : t ≤ 21 := t_le_21_unconditional
+        ⟨x, y, t, hy, h4dvd, Or.inr h8, by omega,
+          heq_of_repunit (by omega) heq⟩ hlog
+      have htlist : t = 7 ∨ t = 13 ∨ t = 19 := by omega
+      exact hcurve htlist
+
+#print axioms log_3641_ge
+#print axioms heq_of_repunit
+#print axioms c7L_eq_explicit
+#print axioms c7_log_val4
+#print axioms c7_log_val_zero_add_five
+#print axioms c7L_eq_Lcert63
+#print axioms C7CertV15.log_D0_four
+#print axioms C7CertV15.toVanishesCertExists
+#print axioms RemainingInputs.c7_vanishes_cert_exists
+#print axioms C13CertV14.ann_mod_four
+#print axioms C19CertV14.ann_mod_four
+#print axioms C13CertV14.exists_annCoeff
+#print axioms C19CertV14.exists_annCoeff
+#print axioms RemainingInputs.c7_vanishes
+#print axioms RemainingInputs.c7_log_vanishes_inputs
+#print axioms RemainingInputs.c13_integral_vanishes
+#print axioms RemainingInputs.c19_integral_vanishes
+#print axioms RemainingInputs.c13_disk_coeffs_weak_ok
+#print axioms RemainingInputs.c19_disk_coeffs_weak_ok
+#print axioms RemainingInputs.c13_centre_const_eq_zero
+#print axioms RemainingInputs.c19_centre_const_eq_zero
+#print axioms RemainingInputs.c13_integral_points_branchB
+#print axioms RemainingInputs.c13_no_repunit_26
+#print axioms RemainingInputs.c19_integral_points_branchB
+#print axioms RemainingInputs.c19_no_repunit_38
+#print axioms h2_of_remaining
+
+end GoormaghtighH2R1H2AssemblyV15
+
+/-! ## Remaining obligations (exact)
+Literal field count: 3 = C7 1 + C13 1 + C19 1, counted
+from the structure above, UNCHANGED from v14 (checked
+EXIT:0 wave9). Diff vs v14: the C7 field's type only --
+`C7VanishesCertExists c7L` replaced by an existential
+over `C7CertV15 J` (`v1` + (V2) + (V3)), with
+`C7VanishesCertExists c7L` derived via upstream
+`toVanishesCert`; C13/C19 fields, structures (v14 names
+kept), derived theorems and dispatch verbatim. This is
+decomposition/explicitness, NOT discharge: do not quote
+"3 fields" as progress, and do not quote v15 as
+discharging (V1).
+Atomic prop sub-obligations: 34 total, UNCHANGED.
+- C7 (5, no GRH): `log_63D0_zero/four/five`
+  (`logJ ((63:Z) * D0) j = tinyT j`, `j = 0,4,5`;
+  Cantor/Mumford + Coleman tiny-integral labels against
+  the certified divisor/series), (V2) identification,
+  (V3) rank-one relation; data `J` existential,
+  `D0`/`logJ` inside `v1`, `pt`. Equivalent to v14's
+  V1x3 + V2 + V3 given checked `tinyT = 63 * Lcert63`
+  (header); components `1,2,3` not asserted; upstream
+  residues mod `2^32`/`2^64` are audit data, not proved
+  `ErrGe` statements.
+- C13 (15): verbatim v14 -- V1 `log_D0_eq_L`, V2
+  `identification`, bridge `ann_mod_four_of_pt`, modeB
+  `modeB_lift_of_ann_mod_four` (SOLE GRH-strength,
+  `ker psi = 0`-strength), pattern 3 + congruence 1
+  inside modeB conclusion, PT interface 7. PT
+  `cert_id`/`phi_inv_id` discharged by checked `decide`,
+  counted 0.
+- C19 (14): as C13 with pattern 2; modeB
+  `Cl_K[2] = 0`-strength sole GRH content.
+Comparison: v14 34 = v15 34. The v15 gain is that the
+C7 labelled residue is stated against a certified
+divisor and explicit series (`a63/b63` no longer trusted
+data); logical strength and count are identical. Any
+future count drop must come from discharging a labelled
+prop (e.g. formalising Cantor/Mumford or Coleman tiny
+integrals, or the C13/C19 bridge/modeB), not from
+further decomposition.
+1. C7 `log_63D0` x3: Cantor/Mumford Jacobian theory +
+   Coleman integration for `63*D0` (finite certificate
+   and series explicit/checked upstream; the
+   identification itself is the label). No GRH.
+2. C7 (V2)/(V3): verbatim v14 (Coleman identification;
+   rank-one from `dim Sel^(2) = 1` unconditional).
+3. C13/C19 (V1)/(V2), PT inputs, bridge, modeB:
+   verbatim v14 items 2--5 (modeB sole GRH-strength
+   obligation per curve; PT alone does not prove (V3a)).
+4. Leaf integration: repunit alignment; instantiate
+   `L13`/`L19` at actual Coleman logs; C7 suppliers now
+   provide `C7CertV15` (breaking change from v14 field
+   suppliers, intended; a v14 supplier converts only by
+   supplying `log_63D0` in place of (V1) -- equivalent
+   content, not a mechanical repackaging of the same
+   proof term, since `D0`/`logJ` must be shared between
+   `v1`, (V2) and (V3)).
+5. Serialized check of this file (below). NOT green
+   until then; do not claim any `log_63D0`/(V1)/(V2)/
+   (V3)/PT/bridge/modeB discharge, any GRH discharge,
+   any unconditional Selmer/rank upper bound, or that a
+   mode-B-conditional closure counts toward R1.H2.
+   Leaf OPEN.
+
+## Check command needed (coordinator, serialized, one Lean)
+As v14 staging (wave9 recipe, /tmp/r1h2_wave) plus
+`h2_c7_v1_cert` staged after `h2_c7_root_data` and
+`h2_c7_vanishes_cert` (its only sibling imports; wave11
+log already records it checking with standard-3-or-fewer
+axioms -- reuse its olean if the staging tree is the
+wave11 one, else recompile it in the same serialized
+sequence, one Lean at a time) and before this file;
+this file as `h2_r1h2_assembly_v15`, single `lean`
+invocation, `-j1 -DautoImplicit=false` as wave9.
+Compile order: v14 order with `h2_c7_v1_cert` inserted
+after `h2_c7_root_data` (any point after root_data +
+vanishes_cert and before `h2_r1h2_assembly_v15` works;
+the import list above places it there) and
+`h2_r1h2_assembly_v15` last in place of v14.
+`#print axioms` has 26 entries (v14's 22 +
+`c7L_eq_Lcert63`, `C7CertV15.log_D0_four`,
+`C7CertV15.toVanishesCertExists`,
+`RemainingInputs.c7_vanishes_cert_exists`). Expected:
+exit 0, standard-3 throughout (`c7L_eq_Lcert63` likely
+axiom-free/`rfl`; Classical choice only where v14
+already had it), conditional only on the 3
+RemainingInputs fields / 34 atomic props above; the two
+v14 defProp linter warnings (`c7_tsum_obligations`,
+`RemainingInputs.c7_log_vanishes_inputs`) expected to
+recur verbatim, no new warnings expected.
+Risks: (0) COUNT 3 literal / 34 atomic, unchanged from
+v14 (header/footer); never quote bare 3, never quote
+v15 as a (V1) discharge. (i) `c7L_eq_Lcert63 := rfl`:
+projection-of-constructor reduction through
+`affineRootData`/`infLinData`/`infCubData` plus delta
+through `Lcert63`/`c7L` -- the same reduction checked
+in v14 `c7L_eq_explicit` and upstream
+`Lcert63_eq_projection_form` (wave11), so expected
+defeq; fallback: `by rw [c7L_eq_explicit]; rfl`, or
+`by unfold c7L GoormaghtighH2C7V1Cert.Lcert63; rfl`
+(then `C7CertV15.log_D0_four` /
+`toVanishesCertExists`, which route through the
+theorem rather than raw defeq, are unaffected).
+(ii) `C7CertV15.identification` field type vs upstream
+`toVanishesCert` argument type: copied from the checked
+upstream signature with `S`/`c7Integral`/`omegaEval`
+fully qualified (upstream opens those names; same
+constants), `H.v1.logJ` for upstream `H.logJ`; expected
+syntactic. Fallback if elaboration balks at the
+dependent `v1` projection: eta-expand,
+`fun x y h => H.identification x y h` (likewise
+`rank_one_relation`). (iii) anonymous constructor
+through `C7VanishesCertExists` def after
+`rw [c7L_eq_Lcert63]`: same pattern as checked v14
+`C13CertV14.toC13VanishesCertExists`; fallback:
+`show GoormaghtighH2C7VanishesCert.C7VanishesCertExists
+_ from ⟨J, inferInstance, ⟨...⟩⟩`, or
+`refine ⟨J, inferInstance, ⟨?_⟩⟩` after unfolding.
+(iv) `obtain ⟨J, _, ⟨cert⟩⟩` then
+`cert.toVanishesCertExists`: instance unification from
+the existential's `AddCommGroup J` component, as v14
+C13/C19; fallback: name it and `letI` it.
+(v) structure field `v1` with later fields mentioning
+`v1.logJ`/`v1.D0`: dependent-field elaboration is
+standard; supplier-side, `D0`/`logJ` are supplied once,
+inside `v1` -- no duplicated-data coherence obligation
+is introduced (contrast a flattened design, rejected
+for exactly that reason). (vi) unused-import linter:
+`h2_c7_v1_cert` directly referenced (`C7V1Cert`,
+`Lcert63`, `toVanishesCert`, `log_D0_four_of_v1`);
+all other imports verbatim v14. (vii) everything else
+is v14 verbatim (EXIT:0 wave9) with the single C7 field
+reference replaced by the derived
+`c7_vanishes_cert_exists` of identical type.
+-/

@@ -1,0 +1,179 @@
+[    0.0s] === 1. lambda0 = Phi^{-1}(e0) ===
+[    0.0s] Phi(L2) rank 12 (g=12)
+[    0.0s] transcript cross-check Phi: rows=12 match=True
+[    0.0s] transcript cross-check L2 vec2: rows=12 match=True
+[    0.0s] e0 combo over L2 generators: [0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 1, 0] indices [6, 9, 10]
+[    0.0s] lambda0 vec2 000000000000001101111000010 support levels [27, 29, 33, 35, 37, 39, 49]
+[    0.0s]  Phi^-1(e0) combo [6, 9, 10] vec2 support levels [27, 29, 33, 35, 37, 39, 49]
+[    0.0s]  Phi^-1(e1) combo [0, 3, 9, 10] vec2 support levels [29, 31, 33, 35, 37, 39, 49]
+[    0.0s]  Phi^-1(e2) combo [0, 1, 2, 3, 4, 5, 6, 8, 10, 11] vec2 support levels [31, 37, 39, 45, 47, 49]
+[    0.0s]  Phi^-1(e3) combo [0, 4, 5, 6, 7, 9, 11] vec2 support levels [33, 35, 37, 39, 49]
+[    0.0s]  Phi^-1(e4) combo [2, 4, 6, 7, 8, 11] vec2 support levels [35, 39, 43, 45]
+[    0.0s]  Phi^-1(e5) combo [0, 1, 4, 5, 6, 8, 10, 11] vec2 support levels [37, 39, 45, 47, 49]
+[    0.0s]  Phi^-1(e6) combo [3, 4, 6, 7, 9, 11] vec2 support levels [39, 47]
+[    0.0s]  Phi^-1(e7) combo [0, 2, 3, 5] vec2 support levels [41, 43, 45, 47]
+[    0.0s]  Phi^-1(e8) combo [0, 1, 5, 6, 8, 11] vec2 support levels [43, 47]
+[    0.0s]  Phi^-1(e9) combo [0, 10, 11] vec2 support levels [45, 47]
+[    0.0s]  Phi^-1(e10) combo [1, 2, 7, 9, 11] vec2 support levels [47]
+[    0.0s]  Phi^-1(e11) combo [0, 1, 2, 3, 4, 6, 7, 9, 10] vec2 support levels [49]
+[    0.0s] Phi(F) rows [[1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0], [0, 0, 1, 0, 0, 0, 0, 1, 1, 1, 0, 0], [1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1]] rank 3 e0 in Phi(F)? False
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+[    0.0s] PARI version [2, 17, 2]
+[    1.5s] bnfinit s 1.51 proposed clgp (proposer only) [1, [], []]
+[    1.6s] 269 (e,f): [(1, 2), (1, 23)]
+[    1.7s] pi^25 relation rel = [-2, -4, 18, 36, -84, -168, 236, 472, -486, -972, 630, 1260, -912, -1824, -216, -432, -3438, -6876, -12322, -24644, -49860, -99720, -199284, -398568, -797162]
+[    1.7s] vec2(pi) = 100000000000000000000000000 vec2(1+pi) = 010000000000000000000000000 vec2(1+pi^50) = 000000000000000000000000001 vec2(-1) = 000000000000011110000000000
+[    1.7s] vec2(square)=0 checks passed (5 random elements)
+[    1.7s] L2 alpha vec2 recomputed from a_j^*(z): all 12 match transcript; rank 12
+[    1.7s] A0 = prod alphaL2_j, j in [6, 9, 10] vec2(A0)=lambda0 OK; norm(A0) = 265358858542885174849265600318045489554354320093503360109539374999370950336577 signneg 0
+[    1.7s] lift(A0) = 1205906*z^24 + 1206263*z^23 + 1206483*z^22 + 1206551*z^21 + 1206718*z^20 + 1206840*z^19 + 1207000*z^18 + 1207228*z^17 + 1207416*z^16 + 1207532*z^15 + 1207373*z^14 + 1207137*z^13 + 1206935*z^12 + 1206680*z^11 + 1206567*z^10 + 1206376*z^9 + 1206208*z^8 + 1205602*z^7 + 1205963*z^6 + 1203575*z^5 + 1210003*z^4 + 1190080*z^3 + 1249720*z^2 + 1071290*z + 1607465
+[    1.7s] === 2. generator pool (bnfinit/bnfisprincipal as proposer only) ===
+[    1.7s] unit -1: norm -1 signneg 1 vec2 000000000000011110000000000 coords269 [0, 0, 0, 0]
+[    1.7s] unit fu1: norm -1 signneg 1 vec2 010000000000001010001000100 coords269 [0, 0, 0, 0]
+[    1.7s] unit fu2: norm -1 signneg 1 vec2 000000000000010110011101110 coords269 [0, 0, 0, 0]
+[    1.7s] unit fu3: norm -1 signneg 1 vec2 011001100010010111000011000 coords269 [0, 0, 0, 0]
+[    1.8s] unit fu4: norm -1 signneg 1 vec2 001101001101001010010001100 coords269 [0, 1, 0, 1]
+[    1.8s] unit fu5: norm 1 signneg 0 vec2 000101100000100111111001010 coords269 [0, 1, 0, 1]
+[    1.8s] unit fu6: norm -1 signneg 1 vec2 001010001001010000101100110 coords269 [0, 1, 0, 1]
+[    1.8s] unit fu7: norm 1 signneg 0 vec2 011110000000001010001000100 coords269 [0, 0, 0, 0]
+[    1.8s] unit fu8: norm -1 signneg 1 vec2 010110010111000101000010010 coords269 [0, 0, 0, 0]
+[    1.8s] unit fu9: norm -1 signneg 1 vec2 010001110000011000100110000 coords269 [0, 0, 0, 0]
+[    1.8s] unit fu10: norm -1 signneg 1 vec2 010110110101000110110100100 coords269 [0, 0, 0, 0]
+[    1.8s] unit fu11: norm 1 signneg 0 vec2 011100111100010100000101000 coords269 [0, 1, 0, 1]
+[    1.8s] unit fu12: norm -1 signneg 1 vec2 000110111111111101111100100 coords269 [0, 0, 0, 0]
+[    1.8s] unit vec2 rank 13
+[    1.8s] pi: norm -2 v_pr2 1 vec2 100000000000000000000000000 coords269 [0, 0, 0, 1]
+[    1.8s] pi_269_1: norm 72361 signneg 0 vec2 000110010111000111010100110 coords269 [1, 0, 0, 0]
+[    1.8s] pi_269_2: norm 76612994945315008009176098064848089082338346475130905509 signneg 0 vec2 000110010111000111010100111 coords269 [0, 0, 1, 0]
+[    1.8s] rank units+pi 14
+[    1.9s] basis add a_3_1 f=1 norm 3 signneg 0 rank 15
+[    1.9s] basis add a_3_2 f=3 norm -27 signneg 1 rank 16
+[    1.9s] basis add a_3_3 f=3 norm 27 signneg 0 rank 17
+[    1.9s] basis add a_3_4 f=3 norm 27 signneg 0 rank 18
+[    1.9s] basis add a_3_5 f=3 norm 27 signneg 0 rank 19
+[    1.9s] basis add a_3_6 f=3 norm -27 signneg 1 rank 20
+[    2.0s] basis add a_3_7 f=3 norm 27 signneg 0 rank 21
+[    2.0s] basis add a_3_8 f=3 norm 27 signneg 0 rank 22
+[    2.0s] basis add a_3_9 f=3 norm 27 signneg 0 rank 23
+[    2.0s] basis add a_7_1 f=1 norm -7 signneg 1 rank 24
+[    2.0s] basis add a_11_1 f=2 norm -121 signneg 1 rank 25
+[    2.1s] basis add a_13_1 f=1 norm 13 signneg 0 rank 26
+[    2.1s] basis add a_17_1 f=1 norm -17 signneg 1 rank 27
+[    2.1s] basis of K_2^*/sq: ['-1', 'fu1', 'fu2', 'fu3', 'fu4', 'fu5', 'fu6', 'fu7', 'fu8', 'fu9', 'fu10', 'fu11', 'fu12', 'pi', 'a_3_1', 'a_3_2', 'a_3_3', 'a_3_4', 'a_3_5', 'a_3_6', 'a_3_7', 'a_3_8', 'a_3_9', 'a_7_1', 'a_11_1', 'a_13_1', 'a_17_1']
+[    2.5s] extra validation prime gens: ['a_13_2', 'a_19_1', 'a_23_1', 'a_23_2', 'a_23_3', 'a_29_1', 'a_31_1', 'a_37_1', 'a_41_1', 'a_43_1', 'a_43_2', 'a_47_1', 'a_47_2', 'a_59_1', 'a_59_2', 'a_61_1', 'a_67_1', 'a_71_1', 'a_71_2', 'a_73_1', 'a_73_2', 'a_73_3', 'a_79_1', 'a_83_1']
+[    2.6s] bad block B_538073: (e,f) [(1, 1), (1, 1), (2, 1), (1, 1), (1, 5), (1, 15)] norm sign - digits 132 signneg 1 vec2 011010101111011111001111110 b269 1
+[    2.6s] bad block B_1167482317: (e,f) [(1, 1), (2, 1), (1, 1), (1, 2), (1, 3), (1, 16)] norm sign - digits 209 signneg 1 vec2 001001011101111101011011001 b269 0
+[    2.6s] bad block B_3456875449: (e,f) [(2, 1), (1, 2), (1, 4), (1, 17)] norm sign - digits 220 signneg 1 vec2 001000011101101000010111100 b269 0
+[    2.7s] bad block B_140841385373621: (e,f) [(1, 1), (2, 1), (1, 1), (1, 3), (1, 6), (1, 12)] norm sign - digits 326 signneg 1 vec2 010101101110011000110001011 b269 1
+[    3.2s] unramified blocks p<=200: 45 primes; generator == p for 45/45; b269 values [0]
+[    3.2s] === 3. ramified Hilbert pairing H at 2 (via reciprocity on basis) ===
+[    3.2s] M symmetric: True rank 27
+[    3.3s] H symmetric: True rank 27 (nondegenerate iff 27)
+[    3.3s] H[ 0] level  0 110011001100110000000000001
+[    3.3s] H[ 1] level  1 110000100100100011000000110
+[    3.3s] H[ 2] level  3 000110110011101100110110100
+[    3.3s] H[ 3] level  5 001010100011000110100101000
+[    3.3s] H[ 4] level  7 101110101000111100001010000
+[    3.3s] H[ 5] level  9 100001000011110000010100000
+[    3.3s] H[ 6] level 11 011110000110100000101000000
+[    3.3s] H[ 7] level 13 001000000101000001010000000
+[    3.3s] H[ 8] level 15 100010001010000010100000000
+[    3.3s] H[ 9] level 17 110000110100000101000000000
+[    3.3s] H[10] level 19 001101101000001010000000000
+[    3.3s] H[11] level 21 001101010000010100000000000
+[    3.3s] H[12] level 23 111011100000101000000000000
+[    3.3s] H[13] level 25 100011000001010000000000000
+[    3.3s] H[14] level 27 001010000010100000000000000
+[    3.3s] H[15] level 29 001110000101000000000000000
+[    3.3s] H[16] level 31 010100001010000000000000000
+[    3.3s] H[17] level 33 010000010100000000000000000
+[    3.3s] H[18] level 35 001100101000000000000000000
+[    3.3s] H[19] level 37 001001010000000000000000000
+[    3.3s] H[20] level 39 000010100000000000000000000
+[    3.3s] H[21] level 41 001101000000000000000000000
+[    3.3s] H[22] level 43 001010000000000000000000000
+[    3.3s] H[23] level 45 000100000000000000000000000
+[    3.3s] H[24] level 47 011000000000000000000000000
+[    3.3s] H[25] level 49 010000000000000000000000000
+[    3.3s] H[26] level 50 100000000000000000000000000
+[    3.3s] (a,a)=(a,-1) on vec2 basis vectors: True [1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+[    3.3s] projection formula (x,b)_K2=(Nx,b)_Q2, b=2: match True
+[    3.3s] projection formula (x,b)_K2=(Nx,b)_Q2, b=-1: match True
+[    3.3s] projection formula (x,b)_K2=(Nx,b)_Q2, b=5: match True
+[    3.3s] projection formula (x,b)_K2=(Nx,b)_Q2, b=-5: match True
+[    3.3s] projection formula (x,b)_K2=(Nx,b)_Q2, b=3: match True
+[    3.3s] projection formula (x,b)_K2=(Nx,b)_Q2, b=-3: match True
+[    3.7s] product-formula validation: 120 random global pairs (pool 57 incl. extra prime gens/pi_269/bad blocks), fails 0
+[    3.7s] === 4. beta search: equations b269(beta)=0, (lambda0,beta)_2=-1 ===
+[    3.7s] gen -1: b269 0 f=(lambda0,gen)_2 exponent 0
+[    3.7s] gen fu1: b269 0 f=(lambda0,gen)_2 exponent 0
+[    3.7s] gen fu2: b269 0 f=(lambda0,gen)_2 exponent 0
+[    3.7s] gen fu3: b269 0 f=(lambda0,gen)_2 exponent 0
+[    3.7s] gen fu4: b269 1 f=(lambda0,gen)_2 exponent 1
+[    3.7s] gen fu5: b269 1 f=(lambda0,gen)_2 exponent 0
+[    3.7s] gen fu6: b269 1 f=(lambda0,gen)_2 exponent 1
+[    3.7s] gen fu7: b269 0 f=(lambda0,gen)_2 exponent 1
+[    3.7s] gen fu8: b269 0 f=(lambda0,gen)_2 exponent 1
+[    3.7s] gen fu9: b269 0 f=(lambda0,gen)_2 exponent 1
+[    3.7s] gen fu10: b269 0 f=(lambda0,gen)_2 exponent 0
+[    3.7s] gen fu11: b269 1 f=(lambda0,gen)_2 exponent 1
+[    3.7s] gen fu12: b269 0 f=(lambda0,gen)_2 exponent 1
+[    3.7s] gen pi: b269 0 f=(lambda0,gen)_2 exponent 0
+[    3.7s] gen pi_269_1: b269 0 f=(lambda0,gen)_2 exponent 1
+[    3.7s] gen pi_269_2: b269 0 f=(lambda0,gen)_2 exponent 1
+[    3.7s] gen B_538073: b269 1 f=(lambda0,gen)_2 exponent 0
+[    3.7s] gen B_1167482317: b269 0 f=(lambda0,gen)_2 exponent 0
+[    3.7s] gen B_3456875449: b269 0 f=(lambda0,gen)_2 exponent 1
+[    3.7s] gen B_140841385373621: b269 1 f=(lambda0,gen)_2 exponent 1
+[    3.7s] unramified blocks f values: [0] (rational p: (lambda0,p)_2=(N lambda0,p)_Q2=+1, N lambda0 square)
+[    3.7s] S1 units: ngens 13 map rank 2 solution exists True kernel dim 11 single-generator detectors ['fu7', 'fu8', 'fu9', 'fu12']
+[    3.7s]  minimal-weight detector at S1 units, weight 1: ['fu7']
+[    3.7s] S2 +pi+pi_269: ngens 16 map rank 2 solution exists True kernel dim 14 single-generator detectors ['fu7', 'fu8', 'fu9', 'fu12', 'pi_269_1', 'pi_269_2']
+[    3.7s] S3 +bad blocks: ngens 20 map rank 2 solution exists True kernel dim 18 single-generator detectors ['fu7', 'fu8', 'fu9', 'fu12', 'pi_269_1', 'pi_269_2', 'B_3456875449']
+[    3.7s] S4 +unram blocks p<=200: ngens 65 map rank 2 solution exists True kernel dim 63 single-generator detectors ['fu7', 'fu8', 'fu9', 'fu12', 'pi_269_1', 'pi_269_2', 'B_3456875449']
+[    3.7s] chosen beta = fu7 (single fundamental unit; also fu8/fu9/fu12 qualify as singles if listed above)
+[    3.7s] lift(beta=fu7) = -1266/269*z^24 - 4040/269*z^23 - 1087/269*z^22 - 2394/269*z^21 - 3890/269*z^20 - 1230/269*z^19 - 8805/538*z^18 - 1257/269*z^17 - 2214/269*z^16 - 3954/269*z^15 - 1739/538*z^14 - 9157/538*z^13 - 1846/269*z^12 - 2429/269*z^11 - 3758/269*z^10 - 183/269*z^9 - 4443/269*z^8 - 1942/269*z^7 - 2628/269*z^6 - 4022/269*z^5 + 144/269*z^4 - 4631/269*z^3 - 1379/269*z^2 - 2338/269*z - 4693/269
+[    3.7s] beta: norm 1 integral True signneg 0 vec2 011110000000001010001000100 coords269 [0, 0, 0, 0] (lambda0,beta)_2 exponent 1
+[    3.7s] idealfactor(beta) = matrix(0,2) (empty => unit ideal)
+[    3.7s] === 5. direct (A0,beta)_2 via idealfactor(A0) + tame + sign ===
+[    3.9s] idealfactor(A0) rows 11
+[    3.9s]  P|23 e=1 f=1 v_P(A0)=1 leg_P(beta)=1 contrib 1
+[    3.9s]  P|23 e=1 f=1 v_P(A0)=1 leg_P(beta)=1 contrib 1
+[    3.9s]  P|379 e=1 f=1 v_P(A0)=1 leg_P(beta)=0 contrib 0
+[    3.9s]  P|1873 e=1 f=1 v_P(A0)=1 leg_P(beta)=0 contrib 0
+[    3.9s]  P|55061 e=1 f=1 v_P(A0)=1 leg_P(beta)=0 contrib 0
+[    3.9s]  P|8912269 e=1 f=1 v_P(A0)=1 leg_P(beta)=0 contrib 0
+[    3.9s]  P|31702193 e=1 f=1 v_P(A0)=1 leg_P(beta)=1 contrib 1
+[    3.9s]  P|83493663553 e=1 f=1 v_P(A0)=1 leg_P(beta)=1 contrib 1
+[    3.9s]  P|506705549593 e=1 f=1 v_P(A0)=1 leg_P(beta)=0 contrib 0
+[    3.9s]  P|31400387104297 e=1 f=1 v_P(A0)=1 leg_P(beta)=0 contrib 0
+[    3.9s]  P|34192831326419 e=1 f=1 v_P(A0)=1 leg_P(beta)=1 contrib 1
+[    3.9s] sum odd exponents 1, inf exponent 0 => (A0,beta)_2 exponent 1 by reciprocity (vec2(A0)=lambda0, so (lambda0,beta)_2=-1)
+[    3.9s] F vec2 rows: ['000000000000001000011101110', '000000000000000010011101010', '000000000000001000011110000'] rank 3 pair(F,beta) exponents [0, 0, 0]
+[    3.9s] === 6. strengthened check: Phi(Sel) = Phi(F)? ===
+[    3.9s] B0 = units, b269=0: beta-space dim 12 pair(L2,B) rank 9 left-kernel dim 3
+[    3.9s]   left-kernel combo over L2: [0, 1, 3, 8]
+[    3.9s]   left-kernel combo over L2: [0, 1, 2, 3, 4, 5, 6, 7, 9]
+[    3.9s]   left-kernel combo over L2: [4, 5, 11]
+[    3.9s] pair(L2,B0) matrix rows:
+[    3.9s]  L2[0] 010000110111
+[    3.9s]  L2[1] 010101101010
+[    3.9s]  L2[2] 000111011011
+[    3.9s]  L2[3] 010100000000
+[    3.9s]  L2[4] 010111100010
+[    3.9s]  L2[5] 010101001101
+[    3.9s]  L2[6] 010110101001
+[    3.9s]  L2[7] 010111100011
+[    3.9s]  L2[8] 010001011101
+[    3.9s]  L2[9] 010101100011
+[    3.9s]  L2[10] 000001110011
+[    3.9s]  L2[11] 000010101111
+[    3.9s] F L2-combos lie in left kernel: True; rank(F combos + left kernel) = 3 (=3 iff spans equal)
+[    3.9s] B3 = S3 pool, b269=0: beta-space dim 15 pair(L2,B) rank 9 left-kernel dim 3
+[    3.9s]   left-kernel combo over L2: [0, 1, 3, 8]
+[    3.9s]   left-kernel combo over L2: [0, 1, 2, 3, 4, 5, 6, 7, 9]
+[    3.9s]   left-kernel combo over L2: [4, 5, 11]
+[    3.9s] === VERDICT ===
+[    3.9s] GO (partial, unconditional modulo labelled Phi/local inputs): beta=fu7 is an explicit Poitou-Tate detector, e0 not in Phi(Sel^(2)); strengthened rank-9 check gives Phi(Sel^(2))=Phi(F) if left kernel = F span as logged.
+[    3.9s] NO-GO / not claimed: good-pattern annihilator in W / GRH removal still needs Phi-injectivity on MW image companion (J(Q) cap 2J(Q_2)=2J(Q)); Coleman Phi matrix and local L_p/L_269 inputs are labelled transcript inputs, not reproved here.
+[    3.9s] total s 3.9

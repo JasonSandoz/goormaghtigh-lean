@@ -1,0 +1,7 @@
+'GoormaghtighH2C19ColemanFormal.c19_mod2_exact_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C19ColemanFormal.phi_selmer_orthogonal' depends on axioms: [propext]
+'GoormaghtighH2C19ColemanFormal.annC2_valuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C19ColemanFormal.diskIntegral_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C19ColemanFormal.integral_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C19ColemanFormal.rational_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C19ColemanFormal.no_repunit_38_solution' depends on axioms: [propext, Classical.choice, Quot.sound]

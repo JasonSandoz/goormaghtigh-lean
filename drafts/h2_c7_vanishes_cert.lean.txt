@@ -1,0 +1,436 @@
+-- DRAFT, R1.H2.R1.H2 swarm wave3 8/8: C7 `vanishes`
+-- identification+annihilation certificate interface.
+-- Wave3 check (drafts/h2_c7_vanishes_cert_check_wave3.log):
+-- 5 errors, all from unknown `Pi.zsmul_apply` (x3), which
+-- left `(↑n * v) i` unreduced (`ring` failure in
+-- `omegaEval_zsmul`; `H.log_D0_four` unable to fire in
+-- `D0_nontorsion_of_cert`).  Wave4 3/8 fix: `zsmul_eq_mul`
+-- at the Pi-ring level, then `Pi.mul_apply` +
+-- `Pi.intCast_apply` to reach component form `↑n * v i`.
+-- No Lean check run in wave4 (serialized queue; recheck
+-- needed).  No `sorry`.  Design/provenance:
+-- drafts/h2_c7_vanishes_design.md.
+-- Minimal imports: the checked sibling `h2_c7_log_vanishes`
+-- (which stages ColemanFormal/DiskCoeffs/IntegralDef).
+import h2_c7_log_vanishes
+
+/-!
+# Goormaghtigh H2, `t = 7`: `c7_vanishes` certificate route
+
+The remaining C7 Coleman field is
+
+  `vanishes : ∀ x y : ℤ, x^2+x = S y → c7Integral L x y = 0`
+
+(`C7LogVanishesInputs.vanishes`, assembly v7 `c7_vanishes`;
+`dim Sel⁽²⁾ = 1` unconditional, no GRH).  Mathlib has no
+Jacobian, no Coleman integration, no formal-group log, so
+`vanishes` cannot be proved from first principles today.
+This file instead decomposes it into the three primitive
+statements that a future Jacobian/Coleman formalisation --
+or an audited external computation -- would actually supply,
+with `J(ℚ)` an *abstract* additive group (no Jacobian
+construction is smuggled in), and proves `vanishes` from
+them plus the already-checked `ann_vanishes` /
+`finite_index_absorption`:
+
+  (V1) `log_D0_zero/four/five`: the Coleman log of
+       `D₀ = [(0,0) - ∞]` has components `0, 4, 5` equal to
+       the explicit vector `L` (in the discharge,
+       `L = Lcert`, the exact tsum of
+       `h2_c7_coleman_cert_design.md`; components `1,2,3`
+       are deliberately NOT asserted -- `ω` does not see
+       them and `Lcert` sets them to `0`, so a full-vector
+       equality would be false for `Lcert`).
+  (V2) `identification`: `c7Integral L x y =
+       ω(log [q - ∞])` at integral points `q = (x,y)`,
+       `ω = ω₀ + annA4 L · ω₄ + ω₅`.  This is the Coleman
+       expansion on the affine disks (tiny integral =
+       `diskIntegral (c7DiskCoeffs (annA4 L))`, centre
+       constants `±L_ω`, sign `(-1)^x`, convergence at
+       `v₂(y) ≥ 1`), stated against the abstract log.
+  (V3) `rank_one_relation`: every integral point class is
+       rationally proportional to `D₀` up to torsion:
+       `∃ n ≠ 0, ∃ m T, n • [q-∞] = m • D₀ + T ∧ T`
+       torsion.  This is exactly what `dim Sel⁽²⁾ = 1`
+       (unconditional; `h2_c7_selmer_cert` finite kernel +
+       G1--G6 bridge) plus `D₀` non-torsion gives, via
+       Mordell--Weil rank `≤ 1`.  Note what is NOT needed:
+       no saturation of `D₀` (the index `n` is existentially
+       quantified, the `ℓ = 67` gap is irrelevant), no
+       generator of `J(ℚ)`, no triviality of torsion
+       (`log` kills torsion into `ℚ₂⁶`, proved below), no
+       Sha vanishing beyond what rank `≤ 1` already used.
+
+Annihilation is then pure algebra: `ω(log D₀) =
+L₀ + annA4 L · L₄ + L₅ = 0` by `ann_vanishes` (needs only
+`v₂(L₄) = 1`), torsion logs vanish, and
+`finite_index_absorption` divides by `n ≠ 0`.
+
+`D₀` non-torsion is moreover *derived* from (V1) +
+`v₂(L₄) = 1` (`D0_nontorsion_of_cert`), so it is not a
+fourth field: the explicit 2-adic log computation itself
+certifies it.  The two shrunk log fields
+(`log_val4`, `log_val_zero_add_five`) stay where they are
+-- they are about the explicit `L`, dischargeable by the
+exact-tsum certificate (`C7TsumCertObligations`, affine
+chunk done in `h2_c7_log_tsum_cert`), and neither imply nor
+are implied by (V1)--(V3) (see design md, minimality).
+
+Assembly use: replace the single field `c7_vanishes` by
+`c7_vanishes_cert : C7VanishesCertExists L` (below) --
+field count unchanged, but the labelled content is now
+three separately auditable statements instead of one
+merged conclusion, and `c7_selmer` becomes pure provenance
+for (V3) rather than an inert parallel field.
+-/
+
+namespace GoormaghtighH2C7VanishesCert
+
+open GoormaghtighH2C7ColemanFormal
+  (S annA4 ann_vanishes finite_index_absorption
+    ne_zero_of_valuation_eq)
+open GoormaghtighH2C7IntegralDef (c7Integral centreConst)
+open GoormaghtighH2C7LogVanishes
+  (C7LogVanishesInputs integral_points_shrunk
+    no_repunit_fourteen_solution_shrunk)
+
+/-! ## §1. The annihilator `ω` and its evaluation pairing -/
+
+/-- Annihilator coefficients: `ω = ω₀ + annA4 L · ω₄ + ω₅`,
+i.e. the vector `(1, 0, 0, 0, annA4 L, 1)` in the basis
+`ω_j = y^j dy / X`, `j = 0, …, 5`.  `annA4 L` is a 2-adic
+unit once the two shrunk log fields hold
+(`annA4_valuation_of_shrunk`); that is not needed here. -/
+noncomputable def omegaCoeff (L : Fin 6 → ℚ_[2]) :
+    Fin 6 → ℚ_[2] :=
+  fun j => if j = 0 then 1
+    else if j = 4 then annA4 L
+    else if j = 5 then 1
+    else 0
+
+theorem omegaCoeff_zero (L : Fin 6 → ℚ_[2]) :
+    omegaCoeff L 0 = 1 := by simp [omegaCoeff]
+
+theorem omegaCoeff_four (L : Fin 6 → ℚ_[2]) :
+    omegaCoeff L 4 = annA4 L := by simp [omegaCoeff]
+
+theorem omegaCoeff_five (L : Fin 6 → ℚ_[2]) :
+    omegaCoeff L 5 = 1 := by simp [omegaCoeff]
+
+/-- Evaluation of `ω` on a log vector `v ∈ ℚ₂⁶`:
+`ω(v) = v₀ + annA4 L · v₄ + v₅`.  Only components
+`0, 4, 5` are seen -- this is why (V1) asserts only those
+three components of `log D₀`, matching `Lcert`, whose
+components `1, 2, 3` are set to `0`. -/
+noncomputable def omegaEval (L : Fin 6 → ℚ_[2])
+    (v : Fin 6 → ℚ_[2]) : ℚ_[2] :=
+  v 0 + annA4 L * v 4 + v 5
+
+/-- The centre constant of `c7Integral` is `ω(L)`:
+`L` normalised at `(0,0)`, centre `+L_ω` on the `(0,0)`
+disk.  (Proved `= 0` from `v₂(L₄) = 1` by `ann_vanishes`;
+kept explicit in `c7Integral` to record where it sits.) -/
+theorem centreConst_eq_omegaEval (L : Fin 6 → ℚ_[2]) :
+    centreConst L = omegaEval L L := by
+  simp only [centreConst, omegaEval]
+
+theorem omegaEval_add (L : Fin 6 → ℚ_[2])
+    (v w : Fin 6 → ℚ_[2]) :
+    omegaEval L (v + w) = omegaEval L v + omegaEval L w := by
+  simp only [omegaEval, Pi.add_apply]
+  ring
+
+theorem omegaEval_zsmul (L : Fin 6 → ℚ_[2]) (n : ℤ)
+    (v : Fin 6 → ℚ_[2]) :
+    omegaEval L (n • v) = (n : ℚ_[2]) * omegaEval L v := by
+  simp only [omegaEval, zsmul_eq_mul, Pi.mul_apply,
+    Pi.intCast_apply]
+  ring
+
+/-- `ω` annihilates the explicit log vector `L` itself, by
+construction of `annA4`.  Needs only `L₄ ≠ 0`, here from
+`v₂(L₄) = 1`.  This is the whole annihilation input; the
+rest is transport along (V1)--(V3). -/
+theorem omegaEval_self_eq_zero {L : Fin 6 → ℚ_[2]}
+    (h4 : (L 4).valuation = 1) : omegaEval L L = 0 :=
+  ann_vanishes h4
+
+/-! ## §2. The certificate structure (V1)--(V3)
+
+`J` is abstract: in the intended instantiation
+`J = J(ℚ)`, `D0 = [(0,0) - ∞]`, `pt x y = [(x,y) - ∞]`,
+`logJ` the Coleman log `J(ℚ) → ℚ₂⁶` in the basis `ω_j`.
+No property of `J` beyond `AddCommGroup` is assumed, and
+no field below is a restatement of `vanishes`: (V2) does
+not assert the integral is `0`, (V3) does not mention
+integrals or logs, (V1) does not mention points. -/
+
+structure C7VanishesCert (J : Type) [AddCommGroup J]
+    (L : Fin 6 → ℚ_[2]) where
+  /-- `D₀ = [(0,0) - ∞] ∈ J(ℚ)`. -/
+  D0 : J
+  /-- Point class `[(x,y) - ∞]` (only used at integral
+  points on the curve). -/
+  pt : ℤ → ℤ → J
+  /-- Coleman log `J(ℚ) → ℚ₂⁶`, a group homomorphism.
+  Torsion mapping to `0` is derived, not assumed
+  (`logJ_torsion_eq_zero`). -/
+  logJ : J →+ (Fin 6 → ℚ_[2])
+  /-- (V1) `log D₀` agrees with the explicit `L` in
+  component `0`.  Discharge route: `63 • D₀` Mumford data
+  `a63/b63` (`#J(𝔽₂) = 63`), tiny integrals on the three
+  residue disks summing to `63 • L` -- the same series
+  whose valuations the tsum certificate checks.  The
+  identification of that series with `log D₀` is Coleman
+  theory; the series itself is explicit. -/
+  log_D0_zero : logJ D0 0 = L 0
+  /-- (V1) component `4` (the load-bearing one:
+  `v₂(L₄) = 1` then certifies `D₀` non-torsion). -/
+  log_D0_four : logJ D0 4 = L 4
+  /-- (V1) component `5`.  Components `1, 2, 3` are not
+  asserted: `ω` does not see them and `Lcert` zeroes
+  them, so asserting them would make the structure
+  uninstantiable at `L := Lcert`. -/
+  log_D0_five : logJ D0 5 = L 5
+  /-- (V2) Identification: the diskwise-defined integral
+  equals `ω(log [q - ∞])` at integral points.  Coleman
+  expansion on the affine disks; the tiny-integral and
+  coefficient parts are already explicit
+  (`c7DiskCoeffs`, `diskIntegral`), the centre/sign parts
+  are `centreConst`/`(-1)^x` by definition, so the
+  remaining content is exactly: true Coleman integral
+  `∫_∞^q ω` equals that formula, i.e. equals
+  `ω(log [q-∞])` with `L` normalised at `(0,0)`. -/
+  identification : ∀ x y : ℤ, x ^ 2 + x = S y →
+    c7Integral L x y = omegaEval L (logJ (pt x y))
+  /-- (V3) Rank-one relation: every integral point class
+  is rationally proportional to `D₀`, up to torsion.
+  Source: `dim Sel⁽²⁾(J/ℚ) = 1` unconditional
+  (`bnfcertify = 1`; finite kernel certificate +
+  G1--G6 bridge in `h2_c7_selmer_cert` /
+  `h2_c7_bridge_discharge`) ⇒ rank `≤ 1`, plus `D₀`
+  non-torsion (derived below from (V1) + `v₂(L₄) = 1`,
+  so not an extra hypothesis in the discharge).
+  Saturation of `D₀`, a generator of `J(ℚ)`, and
+  triviality of torsion are all unnecessary: `n` is
+  existential and torsion is killed by `logJ`. -/
+  rank_one_relation : ∀ x y : ℤ, x ^ 2 + x = S y →
+    ∃ n m : ℤ, ∃ T : J, n ≠ 0 ∧
+      n • pt x y = m • D0 + T ∧
+      ∃ k : ℤ, k ≠ 0 ∧ k • T = 0
+
+/-- Single-field assembly form: some abstract `J` with a
+certificate.  Replaces `c7_vanishes` one-for-one. -/
+def C7VanishesCertExists (L : Fin 6 → ℚ_[2]) : Prop :=
+  ∃ (J : Type) (_ : AddCommGroup J),
+    Nonempty (C7VanishesCert J L)
+
+/-! ## §3. Annihilation transport (proved) -/
+
+/-- Torsion logs vanish: `ℚ₂⁶` is torsion-free.  Hence
+triviality of `J(ℚ)_tors` (true here:
+`gcd(#J(𝔽₃), #J(𝔽₅)) = gcd(848, 14791) = 1`) is not an
+input to `vanishes`. -/
+theorem logJ_torsion_eq_zero {J : Type} [AddCommGroup J]
+    {L : Fin 6 → ℚ_[2]} (H : C7VanishesCert J L)
+    {T : J} (hT : ∃ k : ℤ, k ≠ 0 ∧ k • T = 0) :
+    H.logJ T = 0 := by
+  obtain ⟨k, hk, hkT⟩ := hT
+  have h : k • H.logJ T = 0 := by
+    rw [← map_zsmul, hkT, map_zero]
+  funext j
+  have hj := congrFun h j
+  simp only [zsmul_eq_mul, Pi.mul_apply, Pi.intCast_apply,
+    Pi.zero_apply] at hj
+  exact finite_index_absorption hk hj
+
+/-- `ω(log D₀) = 0`: (V1) transports `ann_vanishes`. -/
+theorem omegaEval_logJ_D0_eq_zero {J : Type}
+    [AddCommGroup J] {L : Fin 6 → ℚ_[2]}
+    (H : C7VanishesCert J L)
+    (h4 : (L 4).valuation = 1) :
+    omegaEval L (H.logJ H.D0) = 0 := by
+  have h : omegaEval L (H.logJ H.D0) = omegaEval L L := by
+    simp only [omegaEval, H.log_D0_zero, H.log_D0_four,
+      H.log_D0_five]
+  rw [h]
+  exact omegaEval_self_eq_zero h4
+
+/-- `D₀` is non-torsion, certified by the explicit log:
+if `k • D₀ = 0`, `k ≠ 0`, then `k • L₄ = 0` by (V1),
+contradicting `v₂(L₄) = 1`.  So the discharge of (V3)
+needs no separate non-torsion input, and no saturation
+table: this is the only place `D₀`'s arithmetic enters
+annihilation, and it comes from the 2-adic computation. -/
+theorem D0_nontorsion_of_cert {J : Type} [AddCommGroup J]
+    {L : Fin 6 → ℚ_[2]} (H : C7VanishesCert J L)
+    (h4 : (L 4).valuation = 1) :
+    ∀ k : ℤ, k • H.D0 = 0 → k = 0 := by
+  intro k hk
+  by_contra hk0
+  have hL4 : L 4 ≠ 0 :=
+    ne_zero_of_valuation_eq h4 (by norm_num)
+  have h : k • H.logJ H.D0 = 0 := by
+    rw [← map_zsmul, hk, map_zero]
+  have hj := congrFun h 4
+  simp only [zsmul_eq_mul, Pi.mul_apply, Pi.intCast_apply,
+    Pi.zero_apply, H.log_D0_four] at hj
+  exact hL4 (finite_index_absorption hk0 hj)
+
+/-- Annihilation: `ω(log [q - ∞]) = 0` at integral
+points, from (V1) + (V3) + `v₂(L₄) = 1`.  Pure group
+algebra once the certificate is supplied: multiply by
+the relation's `n ≠ 0`, use `ω(log D₀) = 0` and torsion
+vanishing, divide by `n` (`finite_index_absorption` --
+saturation of `D₀` is exactly what this avoids). -/
+theorem omegaEval_logJ_pt_eq_zero {J : Type}
+    [AddCommGroup J] {L : Fin 6 → ℚ_[2]}
+    (H : C7VanishesCert J L)
+    (h4 : (L 4).valuation = 1)
+    {x y : ℤ} (hpt : x ^ 2 + x = S y) :
+    omegaEval L (H.logJ (H.pt x y)) = 0 := by
+  obtain ⟨n, m, T, hn, hrel, hT⟩ :=
+    H.rank_one_relation x y hpt
+  have hmul : (n : ℚ_[2]) *
+      omegaEval L (H.logJ (H.pt x y)) = 0 := by
+    have step1 : (n : ℚ_[2]) *
+        omegaEval L (H.logJ (H.pt x y))
+        = omegaEval L (H.logJ (n • H.pt x y)) := by
+      rw [map_zsmul, omegaEval_zsmul]
+    rw [step1, hrel, map_add, map_zsmul, omegaEval_add,
+      omegaEval_zsmul, omegaEval_logJ_D0_eq_zero H h4,
+      logJ_torsion_eq_zero H hT]
+    simp [omegaEval]
+  exact finite_index_absorption hn hmul
+
+/-- THE discharge: `vanishes` from the certificate plus
+`v₂(L₄) = 1`.  Identification (V2) rewrites the integral
+as `ω(log [q-∞])`; annihilation kills it. -/
+theorem vanishes_of_cert {J : Type} [AddCommGroup J]
+    {L : Fin 6 → ℚ_[2]} (H : C7VanishesCert J L)
+    (h4 : (L 4).valuation = 1) :
+    ∀ x y : ℤ, x ^ 2 + x = S y → c7Integral L x y = 0 :=
+  fun x y hpt => by
+    rw [H.identification x y hpt]
+    exact omegaEval_logJ_pt_eq_zero H h4 hpt
+
+theorem vanishes_of_cert_exists {L : Fin 6 → ℚ_[2]}
+    (H : C7VanishesCertExists L)
+    (h4 : (L 4).valuation = 1) :
+    ∀ x y : ℤ, x ^ 2 + x = S y → c7Integral L x y = 0 := by
+  obtain ⟨J, _, ⟨Hcert⟩⟩ := H
+  exact vanishes_of_cert Hcert h4
+
+/-! ## §4. Assembly wiring -/
+
+/-- Rebuild the three-field core `C7LogVanishesInputs L`
+from the certificate + the two shrunk log fields.  The
+log fields are *not* consequences of the certificate
+(they are statements about the explicit `L`, discharged
+by the tsum certificate at `L := Lcert`); the certificate
+is not a consequence of them (it is Coleman/Selmer
+content).  Together they are exactly the C7 Coleman
+surface, with `vanishes` replaced by (V1)--(V3). -/
+def toLogVanishesInputs {J : Type} [AddCommGroup J]
+    {L : Fin 6 → ℚ_[2]} (H : C7VanishesCert J L)
+    (log_val4 : (L 4).valuation = 1)
+    (log_val_zero_add_five :
+      (L 0 + L 5).valuation = 1) :
+    C7LogVanishesInputs L where
+  log_val4 := log_val4
+  log_val_zero_add_five := log_val_zero_add_five
+  vanishes := vanishes_of_cert H log_val4
+
+/-- Integral points are exactly `(0,0), (-1,0)`, from
+certificate + two log fields (via `integral_points_shrunk`;
+disk unique-zero already checked downstream). -/
+theorem integral_points_of_cert {J : Type}
+    [AddCommGroup J] {L : Fin 6 → ℚ_[2]}
+    (H : C7VanishesCert J L)
+    (log_val4 : (L 4).valuation = 1)
+    (log_val_zero_add_five :
+      (L 0 + L 5).valuation = 1)
+    {x y : ℤ} (hpt : x ^ 2 + x = S y) :
+    (x = 0 ∧ y = 0) ∨ (x = -1 ∧ y = 0) :=
+  integral_points_shrunk
+    (toLogVanishesInputs H log_val4 log_val_zero_add_five)
+    hpt
+
+/-- Conditional `t = 7` closure from certificate + two
+log fields.  No GRH anywhere in C7. -/
+theorem no_repunit_fourteen_solution_of_cert
+    {J : Type} [AddCommGroup J] {L : Fin 6 → ℚ_[2]}
+    (H : C7VanishesCert J L)
+    (log_val4 : (L 4).valuation = 1)
+    (log_val_zero_add_five :
+      (L 0 + L 5).valuation = 1)
+    {x y : ℕ} (hy : 2 ≤ y) :
+    x ^ 2 + x + 1
+      ≠ GoormaghtighH2C7ColemanFormal.repunit y 14 :=
+  no_repunit_fourteen_solution_shrunk
+    (toLogVanishesInputs H log_val4 log_val_zero_add_five)
+    hy
+
+#print axioms vanishes_of_cert
+#print axioms D0_nontorsion_of_cert
+#print axioms toLogVanishesInputs
+#print axioms no_repunit_fourteen_solution_of_cert
+
+end GoormaghtighH2C7VanishesCert
+
+/-! ## Assembly patch spec (v7, exact)
+
+In `RemainingInputs`: replace
+
+  c7_vanishes : ∀ x y : ℤ,
+    x ^ 2 + x = GoormaghtighH2C7ColemanFormal.S y →
+    GoormaghtighH2C7IntegralDef.c7Integral L x y = 0
+
+by
+
+  /-- Coleman identification (V2) + log of D₀ (V1) +
+  rank-one relation (V3, from `c7_selmer` dim 1
+  unconditional + D₀ non-torsion from the explicit log).
+  See `drafts/h2_c7_vanishes_design.md`. -/
+  c7_vanishes_cert :
+    GoormaghtighH2C7VanishesCert.C7VanishesCertExists L
+
+and wherever `H.c7_vanishes` was supplied to
+`C7LogVanishesInputs.vanishes`, supply instead
+`vanishes_of_cert_exists H.c7_vanishes_cert
+H.c7_log_val4`.  Field count unchanged (44 in v7, labels
+as corrected); `c7_selmer` stays as provenance for (V3)
+and may be deleted from the load-bearing surface once
+(V3) is supplied directly -- that deletion is bookkeeping,
+not discharge, and must not be reported as progress on
+the Selmer bridge G1--G6.
+
+## Check command needed (coordinator, serialized, one Lean)
+
+Stage after `h2_c7_log_vanishes` in the usual chain
+(coleman_formal, disk_coeffs, integral_def, log_vanishes,
+then this file as `h2_c7_vanishes_cert`), single `lean`
+invocation per file as in `h2_c7_integral_def` footer.
+Expected: exit 0; `#print axioms` standard-3 (or fewer).
+
+Risks (unchecked): (i) `map_zsmul` name/form for
+`AddMonoidHom` into a Pi group (used as
+`rw [← map_zsmul, hk, map_zero]` and forward in
+`step1`/`hmul`; fallback `AddMonoidHom.map_zsmul` or
+`simp only [map_zsmul]`); (ii) `simp [omegaEval]` closing
+`m • 0`-shaped goal after the `hmul` rewrites -- the goal
+there is `(m : ℚ_[2]) * 0 + omegaEval L 0 = 0`, and
+`omegaEval L 0` unfolds to `0 + annA4 L * 0 + 0` only
+after `Pi.zero_apply` simp; fallback
+`simp only [omegaEval, Pi.zero_apply]; ring`;
+(iii) `simp [omegaCoeff]` on `Fin 6` literal (in)equalities
+`¬((4 : Fin 6) = 0)` etc. (fallback `decide` for the
+equalities, then `simp [omegaCoeff, …]`);
+(iv) `ann_vanishes h4` defeq against `omegaEval L L = 0`
+(`omegaEval` plain def, should unfold; fallback
+`show L 0 + annA4 L * L 4 + L 5 = 0`);
+(v) existential destructuring of `C7VanishesCertExists`
+with the instance component `⟨J, _, ⟨Hcert⟩⟩` -- the
+`AddCommGroup J` instance must be found by TC after
+`obtain`; if not, name it `instJ` and `letI := instJ`.
+-/

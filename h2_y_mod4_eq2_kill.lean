@@ -20,6 +20,7 @@ import Mathlib.GroupTheory.OrderOfElement
 import Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
 import Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity
 import Mathlib.RingTheory.Coprime.Basic
+import Mathlib.Tactic.NormNum.Prime
 
 /-!
 # Goormaghtigh H2 (`n = 2t ≥ 4`) — Complete Annihilation of ALL `y ≡ 2 (mod 4)`

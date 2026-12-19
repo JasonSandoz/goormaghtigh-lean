@@ -1,0 +1,71 @@
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+[0.0s] PARI [2, 17, 2]
+[0.0s] g irreducible, polsturm r1 = 1
+[0.6s] nfinit s 0.56
+[1.1s] disc factor = [2, 36; 433, 1; 467, 1; 22259, 1; 393611657377, 1; 362510470041896853815854444840444253302767198698173, 1]
+[1.1s] log|disc| = 190.29663562549158
+[1.1s] factor degrees mod 59: [2, 3, 3, 29]
+[1.1s] factor degrees mod 89: [2, 35]
+[1.1s] factor degrees mod 457: [37]
+[1.1s] ramified 2: (e,f) list [[37, 1]]
+[1.1s] ramified 433: (e,f) list [[2, 1], [1, 1], [1, 2], [1, 2], [1, 3], [1, 8], [1, 19]]
+[1.1s] ramified 467: (e,f) list [[2, 1], [1, 3], [1, 4], [1, 11], [1, 17]]
+[1.1s] ramified 22259: (e,f) list [[1, 1], [2, 1], [1, 1], [1, 2], [1, 3], [1, 28]]
+[1.1s] ramified 393611657377: (e,f) list [[2, 1], [1, 1], [1, 2], [1, 2], [1, 13], [1, 17]]
+[1.1s] ramified huge prime: (e,f) from h2_c19_selmer.md: [(1,1),(2,1),(1,2),(1,4),(1,28)] (not recomputed)
+[1.1s] genus: every ramified prime has an e-odd prime above it (odd q: e=1 primes; 2: e=37) => no nontrivial genus class
+[1.1s] cubic h disc = -6571 [-1, 1; 6571, 1] clgp = [4, [2, 2], [[2, 0, 1; 0, 2, 1; 0, 0, 1], [3, 0, 2; 0, 3, 0; 0, 0, 1]]] bnfcertify = 1
+[1.1s] candidate generation via /usr/bin/python3 + numpy (proposals only)
+ternary12 797161 kept(lognorm<30) 22479
+quinary8 966721 kept(lognorm<30) 3689
+septenary6 409585 kept(lognorm<30) 351
+pool 26519
+ 
+[28.7s] pool size 26519
+[31.2s] factor base norm<=10000: 1296 prime ideals (2.5s)
+[31.2s]   sub-base norm<=100: 21
+[31.2s]   sub-base norm<=500: 102
+[31.2s]   sub-base norm<=1000: 179
+[31.2s]   sub-base norm<=5000: 720
+[31.2s]   sub-base norm<=10000: 1296
+[40.1s] candidates exact-checked 26519, B-smooth relations 640
+[40.1s]   relations supported norm<=100: 160, F2 rank 4, sub-base size 21, nullity 17
+[40.1s]   relations supported norm<=500: 588, F2 rank 8, sub-base size 102, nullity 94
+[40.1s]   relations supported norm<=1000: 591, F2 rank 8, sub-base size 179, nullity 171
+[40.1s]   relations supported norm<=5000: 640, F2 rank 10, sub-base size 720, nullity 710
+[40.1s]   relations supported norm<=10000: 640, F2 rank 10, sub-base size 1296, nullity 1286
+[40.1s] Bach GRH bound 12 log^2|disc| = 434554
+[40.1s] Grenie-Molteni GRH bound 4.01 log^2|disc| = 145213
+[40.1s] Minkowski bound = 2.119e+28
+[40.1s] Minkowski/Bach ratio = 4.875e+22
+[40.1s] Friedman regulator lower bound R_K >= 76.0
+[40.1s] unit index m = R_H/R_K <= 9.907e+24 (and m odd)
+[40.1s] log root discriminant = 5.143, root disc = 171.3
+[40.1s] fu1..fu18 verified units (integral, norm +-1)
+[40.2s] ell=3: symbol rank 18/18, max prime used 23
+[40.4s] ell=5: symbol rank 18/18, max prime used 59
+[40.6s] ell=7: symbol rank 18/18, max prime used 37
+[40.8s] ell=11: symbol rank 18/18, max prime used 131
+[41.3s] ell=13: symbol rank 18/18, max prime used 83
+[41.7s] ell=17: symbol rank 18/18, max prime used 137
+[41.9s] ell=19: symbol rank 18/18, max prime used 227
+[42.3s] ell=23: symbol rank 18/18, max prime used 257
+[42.7s] ell=29: symbol rank 18/18, max prime used 347
+[43.1s] ell=31: symbol rank 18/18, max prime used 409
+[43.5s] ell=37: symbol rank 18/18, max prime used 223
+[44.0s] ell=41: symbol rank 18/18, max prime used 491
+[44.7s] ell=43: symbol rank 18/18, max prime used 479
+[45.4s] ell=47: symbol rank 18/18, max prime used 941
+[45.9s] ell=53: symbol rank 18/18, max prime used 719
+[46.9s] ell=59: symbol rank 18/18, max prime used 1889
+[47.5s] ell=61: symbol rank 18/18, max prime used 733
+[48.0s] ell=67: symbol rank 18/18, max prime used 401
+[48.8s] ell=71: symbol rank 18/18, max prime used 853
+[49.3s] ell=73: symbol rank 18/18, max prime used 439
+[49.8s] ell=79: symbol rank 18/18, max prime used 631
+[50.7s] ell=83: symbol rank 18/18, max prime used 1163
+[51.5s] ell=89: symbol rank 18/18, max prime used 1123
+[52.1s] ell=97: symbol rank 18/18, max prime used 617
+[52.8s] ell=101: symbol rank 18/18, max prime used 1097
+[52.8s] CERTIFIED: index m=[O_K^*:H] odd (2-saturation, prior draft) and not divisible by any prime ell<=101; m=1 or m>=103
+[52.8s] done 52.8 s

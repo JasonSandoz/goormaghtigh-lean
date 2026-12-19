@@ -1,0 +1,10 @@
+'GoormaghtighH2C13C19VanishesCert.vanishes_of_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C13C19VanishesCert.centre_const_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C13C19VanishesCert.exists_annCoeff_of_certExists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GoormaghtighH2C13C19VanishesCert.modeB_generator_obstructs_lift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GoormaghtighH2C13C19VanishesCert.c13_exists_annCoeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C13C19VanishesCert.c19_exists_annCoeff' depends on axioms: [propext, Classical.choice, Quot.sound]

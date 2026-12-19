@@ -1,0 +1,3006 @@
+-- Wave8: fix wave7's 3 errors (1879/2005/2166, all
+-- `?m - c : Nat` vs `ErrGe 0 ((-c : Int) : Q_[2])` at the
+-- second `errGe_zero_intCast -c` in the outer
+-- errGe_approx_mul of tCub_sub_Abig_x0 h0 / _x1 h1 /
+-- _x2 h1): unparenthesized `errGe_zero_intCast -c` parses
+-- as subtraction, not application to `-c` (the other 41
+-- occurrences elaborated only by expected-type recovery).
+-- Parenthesized all 44 negative occurrences
+-- `errGe_zero_intCast (-c)` in the generated monomial
+-- trees; no other change.  NO Lean run by fixer
+-- (coordinator serializes the check).
+-- Wave7: fix wave6's 72 errors (all in
+-- tCub_sub_Abig_coordGe + heartbeat timeout): generated
+-- errGe_approx_mul trees are right-associated
+-- c*(b*(u*…)) but heq monomials were left-associated;
+-- reparenthesized heq/haves to match, split into
+-- per-coordinate theorems with per-monomial typed haves,
+-- simpa-zero replaced by rw [sub_self].  NO Lean run by
+-- fixer (coordinator serializes the check).
+-- Wave6: fixes vs wave5 check log (22 errors): cast
+-- push_cast in approx_pow; y=0/y'=0 split in approx_div;
+-- linear_combination c0-cancel in Gpoly_eval_*; gamma
+-- mono to ErrGe 10 in s1_approx; hnumv ErrGe (-1) (not 1);
+-- mulU_coordGe assoc; generated-tree tactic splits joined
+-- (by-simpa-using / by-norm_num splits across lines broke
+-- parsing, hiding x1/x2) and heq sums right-nested to
+-- match right-nested errGe_add (tCub x0/x1/x2, tLin);
+-- pin k=6 in tLin h2; rw powU_three in pow_three heq;
+-- pin mono target 0 in trace_approx.  NO Lean run by
+-- fixer (coordinator serializes the check).
+-- DRAFT, R1.H2.R1.H2 swarm wave4 task 4/8: C7 Hensel roots
+-- Wave5 1/6: root-cascade fixes vs wave4 check log (101
+-- errors, maxErrors cap): noncomputable section; pinned
+-- implicit k/B/K/n in approx-calculus applications;
+-- generated monomial trees via errGe_div_two_of_approx;
+-- Abig.x2 /2; Hensel cast transport.  NO Lean run by
+-- fixer (coordinator serializes the check).
+-- alpha1/alpha2 (ErrGe 14/12), t_lin (ErrGe 4 (t_lin - 10)),
+-- and tau trace data (decay + seven finite data), discharging
+-- the three labelled data structures left by the tsum/inf
+-- certificates: `C7AffineRootData` (via
+-- `rootDataOfHenselApprox`), `C7InfLinData`, `C7InfCubData`.
+-- Predecessors: `h2_c7_log_tsum_cert` (EXIT 0, wave3 log),
+-- `h2_c7_log_inf_cert` (footer obligations 1-3 are exactly
+-- this chunk; wave3 check log still shows errors in that
+-- file, so staging this chunk is conditional on its fixes).
+-- No `sorry`.  NO Lean run by author (task instruction;
+-- coordinator serializes the check).
+-- Computation: `drafts/h2_c7_root_data.py` / `.out` (exact
+-- python + PARI factorpadic cross-check).  All finite
+-- certificates below are explicit integer/rational identities
+-- (quotient witnesses), never `decide` on the certificate.
+import h2_c7_log_inf_cert
+import Mathlib.NumberTheory.Padics.Hensel
+import Mathlib.Algebra.Polynomial.Identities
+import Mathlib.Algebra.Polynomial.Roots
+import Mathlib.Algebra.Polynomial.Degree.SmallDegree
+
+/-!
+# Goormaghtigh H2, `t = 7`: root data (Hensel roots, `t_lin`, trace)
+
+## What this discharges
+
+The tsum certificate left `ErrGe 14 (α₁ - 2380)`,
+`ErrGe 12 (α₂ - 1474)` (O2a shrunk); the inf certificate
+left `C7InfLinData` (`ErrGe 4 (t_lin - 10)`) and
+`C7InfCubData` (trace decay + `τ₁≡2, τ₃≡6, τ₅≡8, τ₉≡8
+(mod 16)`, `ErrGe 3 (τ₇)`, `ErrGe 4 (τ₁₁)`, `ErrGe 4 (τ₁₃)`).
+This file constructs all of it from the explicit Mumford
+data (`Aint` coefficients `c0..c6`, `b63` coefficients
+`b0..b5`, copied from `h2_c7_coleman_cert.lean.txt`, itself
+copied from `h2_c7_saturation.out` §D):
+
+* `α₁, α₂` are Hensel roots of `F = Aint` in `ℚ_[2]`,
+  `γ` a Hensel root of the reciprocal polynomial `Grec`,
+  `β = γ⁻¹`.  Mathlib `hensels_lemma` alone gives only
+  `‖z - a‖ < ‖F'(a)‖`; the sharp Newton bound
+  `ErrGe (m - e) (α - a)` from `ErrGe m (F a)`,
+  `v₂(F' a) = e`, `m > 2e` is proved once
+  (`exists_root_errGe`) from the Hensel root plus the
+  integral Taylor remainder (`Polynomial.binomExpansion`
+  in `ℤ_[2]`): if `v₂(α - a) < m - e` then
+  `F'(a)(α - a) = -F(a) - k(α - a)²` has left valuation
+  `e + v₂(α - a)` and right valuation `> e + v₂(α - a)`.
+  Finite data: `v₂(F 2380) = 15, v₂(F' 2380) = 1`;
+  `v₂(F 1474) = 13, v₂(F' 1474) = 1`;
+  `v₂(Grec 3476) = 14, v₂(Grec' 3476) = 2`, as explicit
+  quotient-witness identities on the 196-digit coefficients.
+* `tLin = (1/2) Σᵢ b_{5-i} γ^{2+i}` (this is
+  `b(β)/(2β⁷)` for `β = γ⁻¹`, by `γ = β⁻¹` algebra; the
+  `γ`-form is the definition, identification is
+  `vanishes`-side).  `ErrGe 4 (tLin - 10)` by monomial
+  approximation: `b_k` replaced by small `b'_k`
+  (`ErrGe 10`), `γ` by `3476` (`ErrGe 12`); finite value
+  `tLin' ≡ 10 (mod 64)` (computed `tLin ≡ 202 (mod 512)`).
+* Cubic algebra in coordinates: `u2 = g5 + s1`,
+  `u1 = g4 + s1·u2 - s2`, `u0 = g3 + s1·u1 - s2·u2 + s3`
+  are the long-division coefficients of the monic
+  reciprocal polynomial `G = X⁶ + g5 X⁵ + … + g0`
+  (`g_i = c_{6-i}/c0`) by `(X - r1)(X - r2)(X - γ)`,
+  `r1 = α₁⁻¹, r2 = α₂⁻¹`.  The residual quadratic
+  `G - D·H` vanishes at the three distinct roots
+  `r1, r2, γ`, hence is `0` (`G_eq_D_mul_H`): `H` really
+  is the cubic factor, and the alternative formulas
+  `u0 = -g0/s3`, `u1 = (s2·u0 - g1)/s3` hold.  These give
+  the precision the long-division formulas do not:
+  `ErrGe 12 (u0 - 3228)`, `ErrGe 10 (u1 - 1668)`,
+  `ErrGe 10 (u2 - 672)` (long division alone gives only
+  `ErrGe 6` for `u0`, and `τ₃ mod 16` genuinely depends
+  on `u0 mod 128`: perturbing `u0` by `2⁶` moves `τ₃`
+  by valuation exactly `3`).
+* `CubAlg = ℚ_[2]³` with multiplication `mulU u` from
+  `γ³ = -u0 - u1γ - u2γ²`, explicit trace
+  `Tr(x) = 3x0 - u2·x1 + (u2² - 2u1)·x2`,
+  `tCub` the coordinate triple of
+  `(1/2) Σᵢ b_{5-i} γ_K^{2+i}`, `τ e = Tr(tCub^e)`.
+  Decay: `tCub` is `CoordGe (-1)`, `tCub²` `CoordGe 0`,
+  `tCub³` `CoordGe 1` (finite approximations
+  `A = (-14,-48,13/2)`, `B2 = (4,1,1)`, `B3 = (2,2,2)`
+  in the `u' = (28,4,32)` algebra, `u - u'` `ErrGe 7`),
+  and coordinate multiplication is submultiplicative
+  (`u` integral), so `τ (3a + r)` is `ErrGe (a - 1)`.
+  Finite `τ_e`, `e ≤ 13`, by the grouped approximation
+  `tCub^(3a+r) ≈ B3^a · Y_r` in the `u'`-algebra
+  (element error `CoordGe 6`, algebra error `ErrGe 7`;
+  ungrouped propagation would lose `e - 1` and fail).
+
+End state: `affineRootData`, `infLinData`, `infCubData`
+are concrete terms, and `coreOfRootData` assembles them
+with `coreOfInfData`: the C7 core modulo `vanishes` at
+the fully explicit `lcertOf (taffOf α₁ α₂)
+(tinfLinOf · tLin) (tinfCubOf · τ)` alone.  That
+`a63/b63` really are `63·D₀`, the disk signs, and the
+identification of the three exact tsums with the Coleman
+integral remain inside `vanishes`, as before.
+-/
+
+namespace GoormaghtighH2C7RootData
+
+noncomputable section
+
+open Polynomial
+open GoormaghtighH2C7LogTsumCert
+  (ErrGe errGe_zero errGe_mono errGe_add errGe_neg errGe_sub
+    errGe_mul errGe_div_of_valuation_eq norm_le_of_errGe
+    valuation_ofNat_eq errGe_natCast_of_factor valuation_two
+    C7AffineRootData rootDataOfHenselApprox taffOf)
+open GoormaghtighH2C7LogInfCert
+  (C7InfLinData C7InfCubData coreOfInfData tinfLinOf tinfCubOf)
+open GoormaghtighH2C7LogVanishes
+  (C7LogVanishesInputs lcertOf valuation_eq_of_sub_valuation_gt)
+open GoormaghtighH2C7ColemanFormal (valuation_neg ne_zero_of_valuation_eq)
+
+/-! ## §0. `ErrGe` approximation calculus
+
+Monomial-level error propagation: each factor carries an
+approximation error and a valuation lower bound; the
+product error is the minimum of the two cross terms.
+Stated with an explicit target bound `B` so applications
+are `norm_num` side conditions. -/
+
+theorem errGe_zero_intCast (z : ℤ) : ErrGe 0 (z : ℚ_[2]) :=
+  Or.inr (by
+    by_cases hz : z = 0
+    · rw [hz]; simp
+    · exact (Padic.norm_le_one_iff_val_nonneg _).mp
+        (Padic.norm_int_le_one z))
+
+theorem errGe_of_intCast_eq {k : ℤ} {n : ℤ} {m : ℕ} {q : ℤ}
+    (h : n = (2 : ℤ) ^ m * q) (hk : k ≤ (m : ℤ)) :
+    ErrGe k (n : ℚ_[2]) := by
+  have hpow : ∀ m : ℕ, ErrGe (m : ℤ) ((2 : ℚ_[2]) ^ m) := by
+    intro m
+    induction m with
+    | zero => simpa using Or.inr (le_of_eq Padic.valuation_one.symm)
+    | succ m ih =>
+      have hstep : ErrGe ((m : ℤ) + 1) ((2 : ℚ_[2]) ^ (m + 1)) := by
+        rw [pow_succ]
+        exact errGe_mul ih (Or.inr (le_of_eq valuation_two.symm))
+      have hcast2 : ((m + 1 : ℕ) : ℤ) = (m : ℤ) + 1 := by push_cast; ring
+      rwa [hcast2]
+  have h2 : ErrGe (m : ℤ) (((2 : ℤ) ^ m : ℤ) : ℚ_[2]) := by
+    have hcast : (((2 : ℤ) ^ m : ℤ) : ℚ_[2]) = (2 : ℚ_[2]) ^ m := by
+      push_cast; ring
+    rw [hcast]
+    exact hpow m
+  have heq : (n : ℚ_[2]) = (((2 : ℤ) ^ m : ℤ) : ℚ_[2]) * (q : ℚ_[2]) := by
+    rw [h]; push_cast; ring
+  rw [heq]
+  exact errGe_mono (by omega)
+    (errGe_mul h2 (errGe_zero_intCast q))
+
+/-- `ErrGe` for an explicit rational `p / q`, `q` odd,
+via a `2^m · (p'/q)` witness identity in `ℚ`. -/
+theorem errGe_of_rat_eq {k : ℤ} {x : ℚ} {m : ℕ} {p q : ℤ}
+    (hq : ¬ 2 ∣ q) (h : x = (2 : ℚ) ^ m * (p / q))
+    (hk : k ≤ (m : ℤ)) : ErrGe k (x : ℚ_[2]) := by
+  have hq0 : (q : ℚ_[2]).valuation = 0 := by
+    rw [Padic.valuation_intCast,
+      padicValInt.eq_zero_of_not_dvd (by exact_mod_cast hq)]
+    simp
+  have heq : (x : ℚ_[2])
+      = (2 : ℚ_[2]) ^ m * ((p : ℚ_[2]) / (q : ℚ_[2])) := by
+    rw [h]; push_cast; ring
+  rw [heq]
+  have hpow : ErrGe (m : ℤ) ((2 : ℚ_[2]) ^ m) := by
+    have h := errGe_of_intCast_eq (n := (2 : ℤ) ^ m) (m := m) (q := 1)
+      (by ring) le_rfl
+    have hcast : (((2 : ℤ) ^ m : ℤ) : ℚ_[2]) = (2 : ℚ_[2]) ^ m := by
+      push_cast; ring
+    rwa [hcast] at h
+  have hfrac : ErrGe 0 ((p : ℚ_[2]) / (q : ℚ_[2])) := by
+    have h := errGe_div_of_valuation_eq (errGe_zero_intCast p) hq0
+    simpa using h
+  exact errGe_mono (by omega) (errGe_mul hpow hfrac)
+
+theorem errGe_approx_add {x x' y y' : ℚ_[2]} {K B : ℤ}
+    (hx : ErrGe K (x - x')) (hy : ErrGe K (y - y'))
+    (hB : B ≤ K) : ErrGe B ((x + y) - (x' + y')) := by
+  have heq : (x + y) - (x' + y') = (x - x') + (y - y') := by ring
+  rw [heq]
+  exact errGe_mono hB (errGe_add hx hy)
+
+theorem errGe_approx_sub {x x' y y' : ℚ_[2]} {K B : ℤ}
+    (hx : ErrGe K (x - x')) (hy : ErrGe K (y - y'))
+    (hB : B ≤ K) : ErrGe B ((x - y) - (x' - y')) := by
+  have heq : (x - y) - (x' - y') = (x - x') - (y - y') := by ring
+  rw [heq]
+  exact errGe_mono hB (errGe_sub hx hy)
+
+theorem errGe_approx_neg {x x' : ℚ_[2]} {K B : ℤ}
+    (hx : ErrGe K (x - x')) (hB : B ≤ K) :
+    ErrGe B ((-x) - (-x')) := by
+  have heq : (-x) - (-x') = -(x - x') := by ring
+  rw [heq]
+  exact errGe_mono hB (errGe_neg hx)
+
+theorem errGe_approx_mul {x x' y y' : ℚ_[2]}
+    {Kx vx Ky vy B : ℤ}
+    (hx : ErrGe Kx (x - x')) (hxv : ErrGe vx x)
+    (hxv' : ErrGe vx x')
+    (hy : ErrGe Ky (y - y')) (hyv : ErrGe vy y)
+    (hyv' : ErrGe vy y')
+    (hB1 : B ≤ Kx + vy) (hB2 : B ≤ vx + Ky) :
+    ErrGe B (x * y - x' * y') := by
+  have heq : x * y - x' * y'
+      = (x - x') * y + x' * (y - y') := by ring
+  rw [heq]
+  exact errGe_add
+    (errGe_mono hB1 (errGe_mul hx hyv))
+    (errGe_mono hB2 (errGe_mul hxv' hy))
+
+theorem errGe_pow_of_errGe {x : ℚ_[2]} {v : ℤ}
+    (hx : ErrGe v x) (n : ℕ) : ErrGe ((n : ℤ) * v) (x ^ n) := by
+  induction n with
+  | zero => simpa using Or.inr (le_of_eq Padic.valuation_one.symm)
+  | succ n ih =>
+    rw [pow_succ]
+    have hcast : ((n + 1 : ℕ) : ℤ) = (n : ℤ) + 1 := by
+      push_cast; ring
+    rw [hcast]
+    have h := errGe_mul ih hx
+    have heq : (n : ℤ) * v + v = ((n : ℤ) + 1) * v := by ring
+    rwa [heq] at h
+
+theorem errGe_approx_pow {x x' : ℚ_[2]} {K v B : ℤ} {n : ℕ}
+    (hx : ErrGe K (x - x')) (hxv : ErrGe v x)
+    (hxv' : ErrGe v x') (hn : 1 ≤ n)
+    (hB : B ≤ K + ((n : ℤ) - 1) * v) :
+    ErrGe B (x ^ n - x' ^ n) := by
+  revert B hn hB
+  induction n with
+  | zero => intro B hn; omega
+  | succ n ih =>
+    intro B hn hB
+    by_cases hn0 : n = 0
+    · subst hn0
+      simpa using errGe_mono (by simpa using hB) hx
+    · have hn1 : 1 ≤ n := Nat.one_le_iff_ne_zero.mpr hn0
+      push_cast at hB
+      have ih' := ih (B := K + ((n : ℤ) - 1) * v) hn1 le_rfl
+      have hpowv : ErrGe ((n : ℤ) * v) (x' ^ n) :=
+        errGe_pow_of_errGe hxv' n
+      have heq : x ^ (n + 1) - x' ^ (n + 1)
+          = (x ^ n - x' ^ n) * x + x' ^ n * (x - x') := by
+        rw [pow_succ, pow_succ]; ring
+      rw [heq]
+      apply errGe_add
+      · apply errGe_mono _ (errGe_mul ih' hxv)
+        have hbound : K + ((n : ℤ) + 1 - 1) * v
+            = K + ((n : ℤ) - 1) * v + v := by ring
+        omega
+      · apply errGe_mono _ (errGe_mul hpowv hx)
+        have hbound : K + ((n : ℤ) + 1 - 1) * v
+            = (n : ℤ) * v + K := by ring
+        omega
+
+theorem errGe_approx_div {x x' y y' : ℚ_[2]}
+    {Kx vx Ky vy B : ℤ}
+    (hx : ErrGe Kx (x - x')) (hxv : ErrGe vx x')
+    (hy : ErrGe Ky (y - y'))
+    (hyv : y.valuation = vy) (hyv' : y'.valuation = vy)
+    (hB1 : B ≤ Kx - vy) (hB2 : B ≤ vx + Ky - 2 * vy) :
+    ErrGe B (x / y - x' / y') := by
+  by_cases hy0 : y = 0
+  · subst hy0
+    simp only [Padic.valuation_zero] at hyv
+    subst hyv
+    rw [div_zero, zero_sub]
+    by_cases hy'0 : y' = 0
+    · rw [hy'0, div_zero, neg_zero]
+      exact errGe_zero B
+    · have hKy : Ky ≤ 0 := by
+        rcases hy with hzero | hval
+        · exact absurd (by simpa using hzero.symm) hy'0
+        · have hneg : (0 - y').valuation = y'.valuation := by
+            rw [zero_sub, valuation_neg]
+          omega
+      exact errGe_mono (by omega)
+        (errGe_neg (errGe_div_of_valuation_eq hxv hyv'))
+  by_cases hy'0 : y' = 0
+  · subst hy'0
+    simp only [Padic.valuation_zero] at hyv'
+    subst hyv'
+    rw [div_zero, sub_zero]
+    have hKy : Ky ≤ 0 := by
+      rcases hy with hzero | hval
+      · have : y = 0 := by simpa using hzero
+        exact absurd this hy0
+      · have hsub : (y - 0).valuation = y.valuation := by simp
+        omega
+    have hxval : ErrGe B x := by
+      have heq : x = (x - x') + x' := by ring
+      rw [heq]
+      exact errGe_add (errGe_mono (by omega) hx)
+        (errGe_mono (by omega) hxv)
+    exact errGe_mono (by omega)
+      (errGe_div_of_valuation_eq hxval hyv)
+  have heq : x / y - x' / y'
+      = (x - x') / y + x' * (y' - y) / (y * y') := by
+    field_simp
+    ring
+  rw [heq]
+  apply errGe_add
+  · exact errGe_mono hB1 (errGe_div_of_valuation_eq hx hyv)
+  · have hnum : ErrGe (vx + Ky) (x' * (y' - y)) := by
+      have h := errGe_mul hxv (errGe_neg hy)
+      have heq2 : -(y - y') = y' - y := by ring
+      rwa [heq2] at h
+    have hden : (y * y').valuation = 2 * vy := by
+      rw [Padic.valuation_mul hy0 hy'0, hyv, hyv']; ring
+    exact errGe_mono (by omega)
+      (errGe_div_of_valuation_eq hnum hden)
+
+/-- Valuation lower bound transported along an
+approximation: `x ≈ x'` to `ErrGe K`, `K ≥ v`,
+`ErrGe v x'` implies `ErrGe v x`. -/
+theorem errGe_of_approx {x x' : ℚ_[2]} {K v : ℤ}
+    (hx : ErrGe K (x - x')) (hx' : ErrGe v x')
+    (hK : v ≤ K) : ErrGe v x := by
+  have heq : x = (x - x') + x' := by ring
+  rw [heq]
+  exact errGe_add (errGe_mono hK hx) hx'
+
+/-- Monomial error after the `/2` in `tcubOf`/`tLin`:
+`ErrGe (B+1) (x - x')` gives `ErrGe B (x/2 - x'/2)`.
+Used by the generated monomial proof trees below (the
+inline `(by have h := …; rw [heq2]; exact …)` form did
+not parse at the generated indentation). -/
+theorem errGe_div_two_of_approx {x x' : ℚ_[2]} {B : ℤ}
+    (h : ErrGe (B + 1) (x - x')) :
+    ErrGe B (x / 2 - x' / 2) := by
+  have heq : x / 2 - x' / 2 = (x - x') / 2 := by ring
+  rw [heq]
+  refine errGe_mono ?_ (errGe_div_of_valuation_eq h valuation_two)
+  omega
+
+/-! ## §1. Sharp Newton bound from Mathlib Hensel -/
+
+theorem coe_aeval (F : Polynomial ℤ) (z : ℤ_[2]) :
+    ((F.aeval z : ℤ_[2]) : ℚ_[2]) = F.aeval (z : ℚ_[2]) := by
+  let φ : ℤ_[2] →ₐ[ℤ] ℚ_[2] :=
+    (Algebra.ofId ℤ_[2] ℚ_[2]).restrictScalars ℤ
+  have hφ : ∀ w : ℤ_[2], φ w = (w : ℚ_[2]) := by
+    intro w
+    show algebraMap ℤ_[2] ℚ_[2] w = (w : ℚ_[2])
+    exact PadicInt.algebraMap_apply w
+  rw [← hφ z, ← hφ (F.aeval z)]
+  exact (Polynomial.aeval_algHom_apply φ z F).symm
+
+theorem aeval_intCast (F : Polynomial ℤ) (a : ℤ) :
+    F.aeval (a : ℚ_[2]) = ((F.eval a : ℤ) : ℚ_[2]) := by
+  have h := Polynomial.aeval_algebraMap_apply_eq_algebraMap_eval
+    (R := ℤ) (A := ℚ_[2]) a F
+  simpa using h
+
+/-- **Sharp Newton bound.**  If `ErrGe m (F a)`,
+`v₂(F' a) = e > 0`, `m > 2e`, there is a root `α` of the
+integer polynomial `F` with `ErrGe (m - e) (α - a)`.
+Mathlib `hensels_lemma` gives the root and
+`‖α - a‖ < ‖F' a‖` (i.e. `v₂(α - a) > e`); the integral
+Taylor remainder upgrades this to `v₂(α - a) ≥ m - e`. -/
+theorem exists_root_errGe {F : Polynomial ℤ} {a : ℤ}
+    {m e : ℤ} (hm : 2 * e < m) (he : 0 < e)
+    (hF : ErrGe m ((F.eval a : ℤ) : ℚ_[2]))
+    (hF' : ((F.derivative.eval a : ℤ) : ℚ_[2]).valuation = e) :
+    ∃ α : ℚ_[2], F.aeval α = 0 ∧ ErrGe (m - e) (α - a) := by
+  have hF'ne : ((F.derivative.eval a : ℤ) : ℚ_[2]) ≠ 0 :=
+    ne_zero_of_valuation_eq hF' (by omega)
+  -- Hensel hypothesis in `ℤ_[2]`, transported from `ℚ_[2]`.
+  have hnorm : ‖F.aeval (a : ℤ_[2])‖
+      < ‖F.derivative.aeval (a : ℤ_[2])‖ ^ 2 := by
+    have h1 : ‖F.aeval (a : ℤ_[2])‖
+        = ‖((F.eval a : ℤ) : ℚ_[2])‖ := by
+      rw [PadicInt.norm_def, coe_aeval, PadicInt.coe_intCast,
+        aeval_intCast]
+    have h2 : ‖F.derivative.aeval (a : ℤ_[2])‖
+        = (2 : ℝ) ^ (-e) := by
+      have h3 : F.derivative.aeval (a : ℤ_[2])
+          = ((F.derivative.eval a : ℤ) : ℤ_[2]) := by
+        have h4 := Polynomial.aeval_algebraMap_apply_eq_algebraMap_eval
+          (R := ℤ) (A := ℤ_[2]) a F.derivative
+        simpa using h4
+      rw [h3, PadicInt.norm_def, PadicInt.coe_intCast,
+        Padic.norm_eq_zpow_neg_valuation hF'ne, hF']
+      norm_num
+    rw [h1, h2]
+    have hle := norm_le_of_errGe hF
+    have hlt : (2 : ℝ) ^ (-m) < ((2 : ℝ) ^ (-e)) ^ 2 := by
+      rw [← zpow_natCast, ← zpow_mul]
+      apply zpow_lt_zpow_right₀ (by norm_num)
+      simp
+      omega
+    exact lt_of_le_of_lt hle hlt
+  obtain ⟨z, hzroot, hzlt, -, -⟩ := hensels_lemma hnorm
+  refine ⟨(z : ℚ_[2]), ?_, ?_⟩
+  · rw [← coe_aeval, hzroot]
+    simp
+  · -- Taylor expansion in `ℤ_[2]`, coerced to `ℚ_[2]`.
+    obtain ⟨k, hk⟩ := (F.map (algebraMap ℤ ℤ_[2])).binomExpansion
+      (a : ℤ_[2]) (z - a)
+    have hkQ : F.aeval (z : ℚ_[2])
+        = ((F.eval a : ℤ) : ℚ_[2])
+          + ((F.derivative.eval a : ℤ) : ℚ_[2]) * ((z : ℚ_[2]) - a)
+          + (k : ℚ_[2]) * ((z : ℚ_[2]) - a) ^ 2 := by
+      have hcoe := congrArg (fun w : ℤ_[2] => (w : ℚ_[2])) hk
+      simp only [PadicInt.coe_add, PadicInt.coe_mul, PadicInt.coe_pow,
+        PadicInt.coe_sub, PadicInt.coe_intCast] at hcoe
+      have hmap : ∀ (P : Polynomial ℤ) (w : ℤ_[2]),
+          (((P.map (algebraMap ℤ ℤ_[2])).eval w : ℤ_[2]) : ℚ_[2])
+            = P.aeval (w : ℚ_[2]) := by
+        intro P w
+        rw [Polynomial.eval_map_algebraMap, coe_aeval]
+      have hderiv : (((F.map (algebraMap ℤ ℤ_[2])).derivative.eval
+            (a : ℤ_[2]) : ℤ_[2]) : ℚ_[2])
+          = ((F.derivative.eval a : ℤ) : ℚ_[2]) := by
+        rw [Polynomial.derivative_map]
+        have h := hmap F.derivative (a : ℤ_[2])
+        rwa [PadicInt.coe_intCast, aeval_intCast] at h
+      have hleft : (((F.map (algebraMap ℤ ℤ_[2])).eval
+            ((a : ℤ_[2]) + (z - a)) : ℤ_[2]) : ℚ_[2])
+          = F.aeval (z : ℚ_[2]) := by
+        have hsum : (a : ℤ_[2]) + (z - a) = z := by ring
+        rw [hsum]
+        exact hmap F z
+      have hFa : (((F.map (algebraMap ℤ ℤ_[2])).eval
+            (a : ℤ_[2]) : ℤ_[2]) : ℚ_[2])
+          = ((F.eval a : ℤ) : ℚ_[2]) := by
+        have h := hmap F (a : ℤ_[2])
+        rwa [PadicInt.coe_intCast, aeval_intCast] at h
+      rw [hleft, hFa, hderiv] at hcoe
+      exact hcoe
+    have hrootQ : F.aeval (z : ℚ_[2]) = 0 := by
+      rw [← coe_aeval, hzroot]; simp
+    -- `v₂(z - a) > e` from the Hensel norm bound.
+    have hgt : ∀ h : ℚ_[2], h ≠ 0 →
+        ‖h‖ < (2 : ℝ) ^ (-e) → e < h.valuation := by
+      intro h hh0 hlt
+      by_contra hle
+      push_neg at hle
+      rw [Padic.norm_eq_zpow_neg_valuation hh0] at hlt
+      have hge : (2 : ℝ) ^ (-e) ≤ (2 : ℝ) ^ (-h.valuation) :=
+        zpow_le_zpow_right₀ (by norm_num) (by omega)
+      exact not_lt_of_ge hge hlt
+    by_cases hza : (z : ℚ_[2]) - a = 0
+    · rw [hza]; exact errGe_zero _
+    · have hnormza : ‖(z : ℚ_[2]) - a‖ < (2 : ℝ) ^ (-e) := by
+        have h1 : ‖z - (a : ℤ_[2])‖
+            < ‖F.derivative.aeval (a : ℤ_[2])‖ := hzlt
+        have h2 : ‖F.derivative.aeval (a : ℤ_[2])‖
+            = (2 : ℝ) ^ (-e) := by
+          have h3 : F.derivative.aeval (a : ℤ_[2])
+              = ((F.derivative.eval a : ℤ) : ℤ_[2]) := by
+            have h4 :=
+              Polynomial.aeval_algebraMap_apply_eq_algebraMap_eval
+                (R := ℤ) (A := ℤ_[2]) a F.derivative
+            simpa using h4
+          rw [h3, PadicInt.norm_def, PadicInt.coe_intCast,
+            Padic.norm_eq_zpow_neg_valuation hF'ne, hF']
+          norm_num
+        rw [h2] at h1
+        have h3 : ‖z - (a : ℤ_[2])‖ = ‖(z : ℚ_[2]) - a‖ := by
+          rw [PadicInt.norm_def, PadicInt.coe_sub,
+            PadicInt.coe_intCast]
+        rwa [h3] at h1
+      have hvgt : e < ((z : ℚ_[2]) - a).valuation :=
+        hgt _ hza hnormza
+      by_contra hcon
+      -- Then `v₂(z - a) < m - e`, contradicting Taylor.
+      have hvlt : ((z : ℚ_[2]) - a).valuation < m - e := by
+        by_contra hle
+        push_neg at hle
+        exact hcon (Or.inr hle)
+      have heq : ((F.derivative.eval a : ℤ) : ℚ_[2])
+            * ((z : ℚ_[2]) - a)
+          = -((F.eval a : ℤ) : ℚ_[2])
+            - (k : ℚ_[2]) * ((z : ℚ_[2]) - a) ^ 2 := by
+        rw [hrootQ] at hkQ
+        linear_combination -hkQ
+      have hLHSval : (((F.derivative.eval a : ℤ) : ℚ_[2])
+            * ((z : ℚ_[2]) - a)).valuation
+          = e + ((z : ℚ_[2]) - a).valuation := by
+        rw [Padic.valuation_mul hF'ne hza, hF']
+      have hRHS : ErrGe (e + ((z : ℚ_[2]) - a).valuation + 1)
+          (-((F.eval a : ℤ) : ℚ_[2])
+            - (k : ℚ_[2]) * ((z : ℚ_[2]) - a) ^ 2) := by
+        apply errGe_sub
+        · exact errGe_mono (by omega) (errGe_neg hF)
+        · have hk0 : ErrGe 0 (k : ℚ_[2]) :=
+            Or.inr (PadicInt.valuation_coe_nonneg)
+          have hsq : ErrGe (2 * ((z : ℚ_[2]) - a).valuation)
+              (((z : ℚ_[2]) - a) ^ 2) := by
+            rw [pow_two]
+            have h := errGe_mul
+              (Or.inr (le_refl ((z : ℚ_[2]) - a).valuation))
+              (Or.inr (le_refl ((z : ℚ_[2]) - a).valuation))
+            have heq2 : ((z : ℚ_[2]) - a).valuation
+                + ((z : ℚ_[2]) - a).valuation
+                = 2 * ((z : ℚ_[2]) - a).valuation := by ring
+            rwa [heq2] at h
+          exact errGe_mono (by omega) (errGe_mul hk0 hsq)
+      rw [← heq] at hRHS
+      rcases hRHS with hzero | hval
+      · have : ((F.derivative.eval a : ℤ) : ℚ_[2]) = 0 ∨
+            (z : ℚ_[2]) - a = 0 :=
+          eq_zero_or_eq_zero_of_mul_eq_zero hzero
+        rcases this with h | h
+        · exact hF'ne h
+        · exact hza h
+      · rw [hLHSval] at hval
+        omega
+
+
+/-! ## §2. Explicit Mumford data
+
+`c0..c6`: coefficients of `Aint` (denominator-cleared
+Mumford `a` for `63·D₀`), low to high, copied from
+`h2_c7_coleman_cert.lean.txt`.  `b0..b5`: Mumford `b`
+coefficients.  Valuations: `v₂(c) = (3,1,0,2,2,2,4)`,
+`v₂(b) = (-1,-3,-4,-1,-2,-2)` (script `.out`). -/
+def c0 : ℤ := -3276551185420671304949054964157873431720284947491084653522539221444769474527240523700654334855634815240526779323273076377987960586269122775697011934037412524805523681464907766854912484588578116616
+def c1 : ℤ := -10862101812288263564547973333025649313803163098371688143483165357989969456145331633603158348970864747577031662005628348261679644419206643166153219194244303879935978502133455450701453002898486697766
+def c2 : ℤ := 2754734184995988745134179785698099532486777223023592301796574788702858038267607280653396491838326930471269404828832228666915385077203853058973007202201791330641807285692553578951066370832946754781
+def c3 : ℤ := -20392678637736466930032532754457631250998713247966108871292236277770565599609204007489351145169729427987660866765238201931191492612908311563499806403234696313811011769211740514179167204349535985980
+def c4 : ℤ := -2420427986517427249202553810290774235439723363371366687826379400715248382182662778845830071940395871651371376408805455551605121516702218714224220640698682874467057150766939176895212698611146260020
+def c5 : ℤ := 5138632272086994111636696897361202151202298390131646921019043851414817404958538561257039707676011260636432745992774493198288442512787541005998548334690627469304080281887939121207054992014439133596
+def c6 : ℤ := 2267400261352120742014101008214861559138978512400205951599107326837984306527128028339955265414976847434607015272728117594508441585980675038754380436650451251743479719110672725725328102411069351184
+
+def b0 : ℚ := (-1469895962409501180391741976177786025073416086536873321762997928281004202537945193034308841427301871222195177822270359294389659372897022000379784100534411822538613937767744085322848765017504567579588658701744212219294971807949529432968287339057060325604696647497656557661319802770778688743879 / 3373978495431697251559571515036502476589369675967244539178049612366368555717379373517896654598596785791589010824434488450947862193686666928551660666133950018622357214843963134357984146808264327290406104498563047038506910578369122272372584619695903351606945256452369520160180196534674423054414 : ℚ)
+def b1 : ℚ := (-28955924674113383129926932631686927969045845787172117581972488117521264442747175073719376876802378781129606916187467165093895651386703771647055582865506943477094749014789850268393200647843915301588717261620273330544459316632025346309705790128993224353598800789727061885389043518258624997809067 / 13495913981726789006238286060146009906357478703868978156712198449465474222869517494071586618394387143166356043297737953803791448774746667714206642664535800074489428859375852537431936587233057309161624417994252188154027642313476489089490338478783613406427781025809478080640720786138697692217656 : ℚ)
+def b2 : ℚ := (-169612448411902737977071681428104461196849643746916649032735345633111053029996997647213163957870669541467809179565601025094735100985331026677427656052236203068580603098035349741881035563903537530913148029404078185353462277076450028019062259053193919917752086316243469581780605299933172942052891 / 26991827963453578012476572120292019812714957407737956313424396898930948445739034988143173236788774286332712086595475907607582897549493335428413285329071600148978857718751705074863873174466114618323248835988504376308055284626952978178980676957567226812855562051618956161281441572277395384435312 : ℚ)
+def b3 : ℚ := (15944102774180761812301070752141055432129253239291759506204827093270117301501409096858300418612043770980485125701514636405554474438394944863291659025283110818074896080504125541631948524172365552390286566993676817557747736363562843776017811184608416142155121313705744876729183563538963262391299 / 3373978495431697251559571515036502476589369675967244539178049612366368555717379373517896654598596785791589010824434488450947862193686666928551660666133950018622357214843963134357984146808264327290406104498563047038506910578369122272372584619695903351606945256452369520160180196534674423054414 : ℚ)
+def b4 : ℚ := (-87953246488593708407144415742187612451827954774759708381632154506501262409697942081242499869556693820167444283619699336220680103125924715928193884346634392515127670868514807315664286788627810443710822226276651517610055411332248405974959426468657635722795028577951116712026408554563615239294937 / 6747956990863394503119143030073004953178739351934489078356099224732737111434758747035793309197193571583178021648868976901895724387373333857103321332267900037244714429687926268715968293616528654580812208997126094077013821156738244544745169239391806703213890512904739040320360393069348846108828 : ℚ)
+def b5 : ℚ := (2734648032401144025993382750825412934132315843960282768444449588556926187077659710460073911742183734593221567177344747492853705567234507439795026727576616307720338024468281617932476900924301664861362793072104223719677478814734315594427244795575798098652193678272856573422714996612920239909407 / 6747956990863394503119143030073004953178739351934489078356099224732737111434758747035793309197193571583178021648868976901895724387373333857103321332267900037244714429687926268715968293616528654580812208997126094077013821156738244544745169239391806703213890512904739040320360393069348846108828 : ℚ)
+
+/-- `F = Aint`, degree 6.  Roots `α₁ (v₂=2), α₂ (v₂=1),
+β (v₂=-2)` in `ℚ_[2]`, cubic factor with roots `v₂=-2/3`. -/
+def Fpoly : Polynomial ℤ :=
+  C c0 + C c1 * X + C c2 * X ^ 2 + C c3 * X ^ 3
+    + C c4 * X ^ 4 + C c5 * X ^ 5 + C c6 * X ^ 6
+
+/-- Reciprocal polynomial; root `γ = 1/β`, `v₂(γ) = 2`. -/
+def GrecPoly : Polynomial ℤ :=
+  C c6 + C c5 * X + C c4 * X ^ 2 + C c3 * X ^ 3
+    + C c2 * X ^ 4 + C c1 * X ^ 5 + C c0 * X ^ 6
+
+theorem c0_ne_zero : (c0 : ℚ_[2]) ≠ 0 :=
+  Int.cast_ne_zero.mpr (by norm_num [c0])
+
+/-! ### Finite Hensel data (quotient witnesses)
+
+Each identity is checked by `norm_num` on the explicit
+196-digit coefficients; the quotient is the witness.
+`F(2380) = 2^15 · q`, `F'(2380) = 2 + 4q'`, etc. -/
+theorem Fpoly_eval_2380_errGe : ErrGe 15 ((Fpoly.eval 2380 : ℤ) : ℚ_[2]) := by
+  apply errGe_of_intCast_eq (m := 15) (q := 12587899579426157093376021910251139176536280808756049032836605757287897642641167953871886415734423282663634169416372692040475357150951962404242471989176296370269206711141888087566989159030967956905044610637000053) _ (by norm_num)
+  norm_num [Fpoly, c0, c1, c2, c3, c4, c5, c6]
+
+theorem Fpoly_eval_1474_errGe : ErrGe 13 ((Fpoly.eval 1474 : ℤ) : ℚ_[2]) := by
+  apply errGe_of_intCast_eq (m := 13) (q := 2843087074489171722457774973889883716459277154376477008534722699746787388820100631164105686528881249755451063735513888705130497443399248574816763636078864525838381101505581794378569422371268533972339363148014187) _ (by norm_num)
+  norm_num [Fpoly, c0, c1, c2, c3, c4, c5, c6]
+
+theorem GrecPoly_eval_3476_errGe : ErrGe 14 ((GrecPoly.eval 3476 : ℤ) : ℚ_[2]) := by
+  apply errGe_of_intCast_eq (m := 14) (q := -353093390699303418545214715731460529362300286922178333778498924375148459617315195388398049442120675897756394818798209933402313423930500868241095785748405710529895942589054888676896231028160978248054754665719701019) _ (by norm_num)
+  norm_num [GrecPoly, c0, c1, c2, c3, c4, c5, c6]
+
+theorem Fpoly_deriv_2380_errGe : ErrGe 2 (((Fpoly.derivative.eval 2380 : ℤ) : ℚ_[2]) - 2) := by
+  have h : ((Fpoly.derivative.eval 2380 : ℤ) : ℚ_[2]) - 2
+      = (((4 * 259925369081061557920090031336902986420703420394597320624580795368026857903988832013462813820334068753281962878071658619729550681522496993404731456928421113089924235676173374121250237963827014364701639701852240948 : ℤ)) : ℚ_[2]) := by
+    norm_num [Fpoly, c0, c1, c2, c3, c4, c5, c6]
+  rw [h]
+  exact errGe_of_intCast_eq (m := 2) (q := 259925369081061557920090031336902986420703420394597320624580795368026857903988832013462813820334068753281962878071658619729550681522496993404731456928421113089924235676173374121250237963827014364701639701852240948) (by ring) (by norm_num)
+
+theorem Fpoly_deriv_1474_errGe : ErrGe 2 (((Fpoly.derivative.eval 1474 : ℤ) : ℚ_[2]) - 2) := by
+  have h : ((Fpoly.derivative.eval 1474 : ℤ) : ℚ_[2]) - 2
+      = (((4 * 23695333121231309326888318652056205110516953901271028880534352359694527012288897275009413531508898399004549012714119806880591173436247074741316590715042995351134904946067021575602238307986314390070678608784142159 : ℤ)) : ℚ_[2]) := by
+    norm_num [Fpoly, c0, c1, c2, c3, c4, c5, c6]
+  rw [h]
+  exact errGe_of_intCast_eq (m := 2) (q := 23695333121231309326888318652056205110516953901271028880534352359694527012288897275009413531508898399004549012714119806880591173436247074741316590715042995351134904946067021575602238307986314390070678608784142159) (by ring) (by norm_num)
+
+theorem GrecPoly_deriv_3476_errGe : ErrGe 3 (((GrecPoly.derivative.eval 3476 : ℤ) : ℚ_[2]) - 4) := by
+  have h : ((GrecPoly.derivative.eval 3476 : ℤ) : ℚ_[2]) - 4
+      = (((8 * -1248021484344197144696788160239728653954287843343740589971109549856966842810418108194305773174092151653759871616046198954100292922614024235403693531233112975151119764383199902563996181282630756177951994596558062105 : ℤ)) : ℚ_[2]) := by
+    norm_num [GrecPoly, c0, c1, c2, c3, c4, c5, c6]
+  rw [h]
+  exact errGe_of_intCast_eq (m := 3) (q := -1248021484344197144696788160239728653954287843343740589971109549856966842810418108194305773174092151653759871616046198954100292922614024235403693531233112975151119764383199902563996181282630756177951994596558062105) (by ring) (by norm_num)
+
+
+theorem valuation_two_pow (e : ℕ) :
+    ((2 : ℚ_[2]) ^ e).valuation = e := by
+  induction e with
+  | zero => simp
+  | succ e ih =>
+    rw [pow_succ, Padic.valuation_mul (pow_ne_zero e (by norm_num))
+      (by norm_num), ih, valuation_two]
+    push_cast; ring
+
+theorem Fpoly_deriv_2380_valuation :
+    ((Fpoly.derivative.eval 2380 : ℤ) : ℚ_[2]).valuation = 1 := by
+  apply valuation_eq_of_sub_valuation_gt (r := (2 : ℚ_[2]))
+  · simpa using valuation_two
+  · norm_num
+  · exact Fpoly_deriv_2380_errGe.imp_right (fun h => by omega)
+
+theorem Fpoly_deriv_1474_valuation :
+    ((Fpoly.derivative.eval 1474 : ℤ) : ℚ_[2]).valuation = 1 := by
+  apply valuation_eq_of_sub_valuation_gt (r := (2 : ℚ_[2]))
+  · simpa using valuation_two
+  · norm_num
+  · exact Fpoly_deriv_1474_errGe.imp_right (fun h => by omega)
+
+theorem GrecPoly_deriv_3476_valuation :
+    ((GrecPoly.derivative.eval 3476 : ℤ) : ℚ_[2]).valuation = 2 := by
+  apply valuation_eq_of_sub_valuation_gt (r := (4 : ℚ_[2]))
+  · have h : (4 : ℚ_[2]) = (2 : ℚ_[2]) ^ 2 := by norm_num
+    rw [h, valuation_two_pow]
+    norm_num
+  · norm_num
+  · exact GrecPoly_deriv_3476_errGe.imp_right (fun h => by omega)
+
+/-! ### The three roots -/
+
+theorem exists_alpha1 : ∃ α : ℚ_[2], Fpoly.aeval α = 0
+    ∧ ErrGe 14 (α - 2380) :=
+  exists_root_errGe (by norm_num) (by norm_num)
+    Fpoly_eval_2380_errGe Fpoly_deriv_2380_valuation
+
+theorem exists_alpha2 : ∃ α : ℚ_[2], Fpoly.aeval α = 0
+    ∧ ErrGe 12 (α - 1474) :=
+  exists_root_errGe (by norm_num) (by norm_num)
+    Fpoly_eval_1474_errGe Fpoly_deriv_1474_valuation
+
+theorem exists_gamma : ∃ γ : ℚ_[2], GrecPoly.aeval γ = 0
+    ∧ ErrGe 12 (γ - 3476) :=
+  exists_root_errGe (by norm_num) (by norm_num)
+    GrecPoly_eval_3476_errGe GrecPoly_deriv_3476_valuation
+
+noncomputable def alpha1 : ℚ_[2] := Classical.choose exists_alpha1
+noncomputable def alpha2 : ℚ_[2] := Classical.choose exists_alpha2
+noncomputable def gamma : ℚ_[2] := Classical.choose exists_gamma
+
+theorem alpha1_root : Fpoly.aeval alpha1 = 0 :=
+  (Classical.choose_spec exists_alpha1).1
+theorem alpha1_approx : ErrGe 14 (alpha1 - 2380) :=
+  (Classical.choose_spec exists_alpha1).2
+theorem alpha2_root : Fpoly.aeval alpha2 = 0 :=
+  (Classical.choose_spec exists_alpha2).1
+theorem alpha2_approx : ErrGe 12 (alpha2 - 1474) :=
+  (Classical.choose_spec exists_alpha2).2
+theorem gamma_root : GrecPoly.aeval gamma = 0 :=
+  (Classical.choose_spec exists_gamma).1
+theorem gamma_approx : ErrGe 12 (gamma - 3476) :=
+  (Classical.choose_spec exists_gamma).2
+
+/-- Affine root data, discharged (tsum footer obligation 1
+for the affine roots). -/
+noncomputable def affineRootData : C7AffineRootData :=
+  rootDataOfHenselApprox alpha1_approx alpha2_approx
+
+theorem alpha1_valuation : alpha1.valuation = 2 := by
+  apply valuation_eq_of_sub_valuation_gt (r := (2380 : ℚ_[2]))
+  · have h : ((2380 : ℕ) : ℚ_[2]).valuation = 2 :=
+      valuation_ofNat_eq (k := 2) (m := 595)
+        (by norm_num) (by norm_num) (by norm_num)
+    exact_mod_cast h
+  · norm_num
+  · exact alpha1_approx.imp_right (fun h => by omega)
+
+theorem alpha2_valuation : alpha2.valuation = 1 := by
+  apply valuation_eq_of_sub_valuation_gt (r := (1474 : ℚ_[2]))
+  · have h : ((1474 : ℕ) : ℚ_[2]).valuation = 1 :=
+      valuation_ofNat_eq (k := 1) (m := 737)
+        (by norm_num) (by norm_num) (by norm_num)
+    exact_mod_cast h
+  · norm_num
+  · exact alpha2_approx.imp_right (fun h => by omega)
+
+theorem gamma_valuation : gamma.valuation = 2 := by
+  apply valuation_eq_of_sub_valuation_gt (r := (3476 : ℚ_[2]))
+  · have h : ((3476 : ℕ) : ℚ_[2]).valuation = 2 :=
+      valuation_ofNat_eq (k := 2) (m := 869)
+        (by norm_num) (by norm_num) (by norm_num)
+    exact_mod_cast h
+  · norm_num
+  · exact gamma_approx.imp_right (fun h => by omega)
+
+theorem alpha1_ne_zero : alpha1 ≠ 0 :=
+  ne_zero_of_valuation_eq alpha1_valuation (by norm_num)
+theorem alpha2_ne_zero : alpha2 ≠ 0 :=
+  ne_zero_of_valuation_eq alpha2_valuation (by norm_num)
+theorem gamma_ne_zero : gamma ≠ 0 :=
+  ne_zero_of_valuation_eq gamma_valuation (by norm_num)
+
+/-- `β = 1/γ`, the linear infinity root (`v₂(β) = -2`). -/
+noncomputable def beta : ℚ_[2] := gamma⁻¹
+
+theorem beta_valuation : beta.valuation = -2 := by
+  show gamma⁻¹.valuation = -2
+  rw [Padic.valuation_inv, gamma_valuation]
+
+
+/-! ## §3. Cubic factor coefficients via long division
+
+`g_i = c_{6-i}/c0` are the monic reciprocal coefficients,
+`r1 = α₁⁻¹, r2 = α₂⁻¹`, `s1,s2,s3` their elementary
+symmetric functions with `γ`, and `u2,u1,u0` the
+long-division quotient coefficients. -/
+
+def g0 : ℚ_[2] := (((c6 : ℚ) / (c0 : ℚ) : ℚ) : ℚ_[2])
+def g1 : ℚ_[2] := (((c5 : ℚ) / (c0 : ℚ) : ℚ) : ℚ_[2])
+def g2 : ℚ_[2] := (((c4 : ℚ) / (c0 : ℚ) : ℚ) : ℚ_[2])
+def g3 : ℚ_[2] := (((c3 : ℚ) / (c0 : ℚ) : ℚ) : ℚ_[2])
+def g4 : ℚ_[2] := (((c2 : ℚ) / (c0 : ℚ) : ℚ) : ℚ_[2])
+def g5 : ℚ_[2] := (((c1 : ℚ) / (c0 : ℚ) : ℚ) : ℚ_[2])
+
+noncomputable def r1 : ℚ_[2] := alpha1⁻¹
+noncomputable def r2 : ℚ_[2] := alpha2⁻¹
+noncomputable def s1 : ℚ_[2] := r1 + r2 + gamma
+noncomputable def s2 : ℚ_[2] := r1 * r2 + r1 * gamma + r2 * gamma
+noncomputable def s3 : ℚ_[2] := r1 * r2 * gamma
+noncomputable def u2 : ℚ_[2] := g5 + s1
+noncomputable def u1 : ℚ_[2] := g4 + s1 * u2 - s2
+noncomputable def u0 : ℚ_[2] := g3 + s1 * u1 - s2 * u2 + s3
+
+/-- Monic reciprocal polynomial, roots `r1, r2, γ` and the
+three cubic roots (`v₂ = 2/3`). -/
+noncomputable def Gpoly : Polynomial ℚ_[2] :=
+  X ^ 6 + C g5 * X ^ 5 + C g4 * X ^ 4 + C g3 * X ^ 3
+    + C g2 * X ^ 2 + C g1 * X + C g0
+
+noncomputable def Dpoly : Polynomial ℚ_[2] :=
+  (X - C r1) * (X - C r2) * (X - C gamma)
+
+noncomputable def Hpoly : Polynomial ℚ_[2] :=
+  X ^ 3 + C u2 * X ^ 2 + C u1 * X + C u0
+
+theorem r1_valuation : r1.valuation = -2 := by
+  show alpha1⁻¹.valuation = -2
+  rw [Padic.valuation_inv, alpha1_valuation]
+theorem r2_valuation : r2.valuation = -1 := by
+  show alpha2⁻¹.valuation = -1
+  rw [Padic.valuation_inv, alpha2_valuation]
+theorem s3_valuation : s3.valuation = -1 := by
+  have h1 : r1 ≠ 0 := by
+    show alpha1⁻¹ ≠ 0; exact inv_ne_zero alpha1_ne_zero
+  have h2 : r2 ≠ 0 := by
+    show alpha2⁻¹ ≠ 0; exact inv_ne_zero alpha2_ne_zero
+  show (r1 * r2 * gamma).valuation = -1
+  rw [Padic.valuation_mul (mul_ne_zero h1 h2) gamma_ne_zero,
+    Padic.valuation_mul h1 h2, r1_valuation, r2_valuation,
+    gamma_valuation]
+  norm_num
+theorem s3_ne_zero : s3 ≠ 0 :=
+  ne_zero_of_valuation_eq s3_valuation (by norm_num)
+theorem r1_ne_r2 : r1 ≠ r2 := by
+  intro h
+  have := congrArg Padic.valuation h
+  rw [r1_valuation, r2_valuation] at this
+  norm_num at this
+theorem r1_ne_gamma : r1 ≠ gamma := by
+  intro h
+  have := congrArg Padic.valuation h
+  rw [r1_valuation, gamma_valuation] at this
+  norm_num at this
+theorem r2_ne_gamma : r2 ≠ gamma := by
+  intro h
+  have := congrArg Padic.valuation h
+  rw [r2_valuation, gamma_valuation] at this
+  norm_num at this
+
+theorem Gpoly_eval_r1 : Gpoly.eval r1 = 0 := by
+  have key : (c0 : ℚ_[2]) * alpha1 ^ 6 * Gpoly.eval r1
+      = Fpoly.aeval alpha1 := by
+    simp [Gpoly, Fpoly, g0, g1, g2, g3, g4, g5, r1] <;>
+      field_simp [alpha1_ne_zero, c0_ne_zero] <;>
+      linear_combination
+        (alpha1 * (c1 : ℚ_[2]) + alpha1 ^ 2 * (c2 : ℚ_[2])
+          + alpha1 ^ 3 * (c3 : ℚ_[2]) + alpha1 ^ 4 * (c4 : ℚ_[2])
+          + alpha1 ^ 5 * (c5 : ℚ_[2]) + alpha1 ^ 6 * (c6 : ℚ_[2]))
+        * mul_inv_cancel₀ c0_ne_zero
+  rw [alpha1_root] at key
+  rcases eq_zero_or_eq_zero_of_mul_eq_zero key with h | h
+  · rcases eq_zero_or_eq_zero_of_mul_eq_zero h with h | h
+    · exact absurd h c0_ne_zero
+    · exact absurd h (pow_ne_zero 6 alpha1_ne_zero)
+  · exact h
+
+theorem Gpoly_eval_r2 : Gpoly.eval r2 = 0 := by
+  have key : (c0 : ℚ_[2]) * alpha2 ^ 6 * Gpoly.eval r2
+      = Fpoly.aeval alpha2 := by
+    simp [Gpoly, Fpoly, g0, g1, g2, g3, g4, g5, r2] <;>
+      field_simp [alpha2_ne_zero, c0_ne_zero] <;>
+      linear_combination
+        (alpha2 * (c1 : ℚ_[2]) + alpha2 ^ 2 * (c2 : ℚ_[2])
+          + alpha2 ^ 3 * (c3 : ℚ_[2]) + alpha2 ^ 4 * (c4 : ℚ_[2])
+          + alpha2 ^ 5 * (c5 : ℚ_[2]) + alpha2 ^ 6 * (c6 : ℚ_[2]))
+        * mul_inv_cancel₀ c0_ne_zero
+  rw [alpha2_root] at key
+  rcases eq_zero_or_eq_zero_of_mul_eq_zero key with h | h
+  · rcases eq_zero_or_eq_zero_of_mul_eq_zero h with h | h
+    · exact absurd h c0_ne_zero
+    · exact absurd h (pow_ne_zero 6 alpha2_ne_zero)
+  · exact h
+
+theorem Gpoly_eval_gamma : Gpoly.eval gamma = 0 := by
+  have key : (c0 : ℚ_[2]) * Gpoly.eval gamma
+      = GrecPoly.aeval gamma := by
+    simp [Gpoly, GrecPoly, g0, g1, g2, g3, g4, g5] <;>
+      field_simp [c0_ne_zero] <;>
+      linear_combination
+        (gamma * (c5 : ℚ_[2]) + gamma ^ 2 * (c4 : ℚ_[2])
+          + gamma ^ 3 * (c3 : ℚ_[2]) + gamma ^ 4 * (c2 : ℚ_[2])
+          + gamma ^ 5 * (c1 : ℚ_[2]) + (c6 : ℚ_[2]))
+        * mul_inv_cancel₀ c0_ne_zero
+  rw [gamma_root] at key
+  rcases eq_zero_or_eq_zero_of_mul_eq_zero key with h | h
+  · exact absurd h c0_ne_zero
+  · exact h
+
+/-- Residual coefficients of `G - D·H`. -/
+noncomputable def Ares : ℚ_[2] := g2 - (-s1 * u0 + s2 * u1 - s3 * u2)
+noncomputable def Bres : ℚ_[2] := g1 - (s2 * u0 - s3 * u1)
+noncomputable def Cres : ℚ_[2] := g0 + s3 * u0
+
+theorem residual_eq : Gpoly - Dpoly * Hpoly
+    = C Ares * X ^ 2 + C Bres * X + C Cres := by
+  simp only [Gpoly, Dpoly, Hpoly, Ares, Bres, Cres, u0, u1, u2,
+    s1, s2, s3, C_add, C_sub, C_mul, C_neg]
+  ring
+
+theorem residual_eq_zero : Gpoly - Dpoly * Hpoly = 0 := by
+  apply eq_zero_of_natDegree_lt_card_of_eval_eq_zero
+    (ι := Fin 3) (f := ![r1, r2, gamma])
+  · intro i j hij
+    fin_cases i <;> fin_cases j <;>
+      simp_all [r1_ne_r2, r1_ne_gamma, r2_ne_gamma,
+        Ne.symm r1_ne_r2, Ne.symm r1_ne_gamma, Ne.symm r2_ne_gamma]
+  · intro i
+    fin_cases i <;>
+      simp [Dpoly, Gpoly_eval_r1, Gpoly_eval_r2, Gpoly_eval_gamma]
+  · rw [residual_eq]
+    exact lt_of_le_of_lt natDegree_quadratic_le (by norm_num)
+
+/-- `H` really is the cubic factor of the monic reciprocal
+polynomial. -/
+theorem G_eq_D_mul_H : Gpoly = Dpoly * Hpoly :=
+  eq_of_sub_eq_zero residual_eq_zero
+
+theorem Cres_eq_zero : Cres = 0 := by
+  have h := congrArg (fun P : Polynomial ℚ_[2] => P.coeff 0)
+    residual_eq_zero
+  rw [residual_eq] at h
+  simp at h
+  exact h
+
+theorem Bres_eq_zero : Bres = 0 := by
+  have h := congrArg (fun P : Polynomial ℚ_[2] => P.coeff 1)
+    residual_eq_zero
+  rw [residual_eq] at h
+  simp at h
+  exact h
+
+/-- Alternative formula for `u0` (constant coefficient);
+this is what gives `ErrGe 12` precision below. -/
+theorem u0_eq : u0 = -g0 / s3 := by
+  have h : g0 + s3 * u0 = 0 := Cres_eq_zero
+  rw [eq_div_iff s3_ne_zero]
+  linear_combination h
+
+/-- Alternative formula for `u1` (`X` coefficient). -/
+theorem u1_eq : u1 = (s2 * u0 - g1) / s3 := by
+  have h : g1 - (s2 * u0 - s3 * u1) = 0 := Bres_eq_zero
+  rw [eq_div_iff s3_ne_zero]
+  linear_combination h
+
+/-! ## §4. Small approximations to `b`, `g`, `s`, `u`
+
+`b'_k` with `ErrGe 10 (b_k - b'_k)`, `g'_0` with
+`ErrGe 12`, `g'_1, g'_5` with `ErrGe 10`; quotient
+witnesses `(b_k - b'_k) = 2^10 · (p/q)`, `q` odd, in `ℚ`. -/
+def bp0 : ℚ := (671 / 2 : ℚ)
+def bp1 : ℚ := (2339 / 8 : ℚ)
+def bp2 : ℚ := (2323 / 16 : ℚ)
+def bp3 : ℚ := (709 / 2 : ℚ)
+def bp4 : ℚ := (1 / 4 : ℚ)
+def bp5 : ℚ := (2377 / 4 : ℚ)
+def gp0 : ℚ := 2142
+def gp1 : ℚ := (1305 / 2 : ℚ)
+def gp5 : ℚ := (19 / 4 : ℚ)
+
+def s1' : ℚ := 1 / 2380 + 1 / 1474 + 3476
+def s2' : ℚ := (1 / 2380) * (1 / 1474) + (1 / 2380) * 3476
+  + (1 / 1474) * 3476
+def s3' : ℚ := (1 / 2380) * (1 / 1474) * 3476
+
+theorem b0_approx : ErrGe 10 ((b0 : ℚ_[2]) - (bp0 : ℚ_[2])) := by
+  have h := errGe_of_rat_eq (k := 10) (x := b0 - bp0) (m := 10)
+    (p := -553437344326046840370423820933068538535550264830833699324218087342381667307479846195453435771121349367334134916709004509075877649099010633071026336713122384311689189217733093585169204110932708190190838241196116451971857163501362329987290247679215153705925210052376772739942273310622093566162) (q := 1686989247715848625779785757518251238294684837983622269589024806183184277858689686758948327299298392895794505412217244225473931096843333464275830333066975009311178607421981567178992073404132163645203052249281523519253455289184561136186292309847951675803472628226184760080090098267337211527207) (by norm_num)
+    (by norm_num [b0, bp0]) (by norm_num)
+  rwa [Rat.cast_sub] at h
+
+theorem b1_approx : ErrGe 10 ((b1 : ℚ_[2]) - (bp1 : ℚ_[2])) := by
+  have h := errGe_of_rat_eq (k := 10) (x := b1 - bp1) (m := 10)
+    (p := -485207980356626381692974343196640206828651572489119214618005555393065098920193158252307069632551430635301874398848095875058278868030183196360867032703755064728508485324072843737799763225110967537563312557701386333261510160892909404766777771345624047126211093531588527308681614180366255219720) (q := 1686989247715848625779785757518251238294684837983622269589024806183184277858689686758948327299298392895794505412217244225473931096843333464275830333066975009311178607421981567178992073404132163645203052249281523519253455289184561136186292309847951675803472628226184760080090098267337211527207) (by norm_num)
+    (by norm_num [b1, bp1]) (by norm_num)
+  rwa [Rat.cast_sub] at h
+
+theorem b2_approx : ErrGe 10 ((b2 : ℚ_[2]) - (bp2 : ℚ_[2])) := by
+  have h := errGe_of_rat_eq (k := 10) (x := b2 - bp2) (m := 10)
+    (p := -249541532645008489725556274178650029770227204735282664873537595849404793121077462157485969743294728774316311355721817587943766909115746744640514008774830270367336945076861482562175269902447665629804677636992496174351760187613048434288319048756712992114820495708353922561513055638119965534653) (q := 1686989247715848625779785757518251238294684837983622269589024806183184277858689686758948327299298392895794505412217244225473931096843333464275830333066975009311178607421981567178992073404132163645203052249281523519253455289184561136186292309847951675803472628226184760080090098267337211527207) (by norm_num)
+    (by norm_num [b2, bp2]) (by norm_num)
+  rwa [Rat.cast_sub] at h
+
+theorem b3_approx : ErrGe 10 ((b3 : ℚ_[2]) - (bp3 : ℚ_[2])) := by
+  have h := errGe_of_rat_eq (k := 10) (x := b3 - bp3) (m := 10)
+    (p := -576235973562673786067171402015771031503321434028855678531452031489554460791166786530876984197553963277411044536894781015359112633409926016263804710507422934952905633096523830853649136484061200425809901112181114920699683624838032715712921599852338536134036607470048461923854832083985898296093) (q := 1686989247715848625779785757518251238294684837983622269589024806183184277858689686758948327299298392895794505412217244225473931096843333464275830333066975009311178607421981567178992073404132163645203052249281523519253455289184561136186292309847951675803472628226184760080090098267337211527207) (by norm_num)
+    (by norm_num [b3, bp3]) (by norm_num)
+  rwa [Rat.cast_sub] at h
+
+theorem b4_approx : ErrGe 10 ((b4 : ℚ_[2]) - (bp4 : ℚ_[2])) := by
+  have h := errGe_of_rat_eq (k := 10) (x := b4 - bp4) (m := 10)
+    (p := -21884823177809950447491260131764126877471347561704914709770795730635851242079255802734728563685544973892392282478495258897986824761417980808708426435473966680771203485336130098350409878425767238124029609015120371369460172514998282986119560248658590673485962208539380242213500647663806750689) (q := 1686989247715848625779785757518251238294684837983622269589024806183184277858689686758948327299298392895794505412217244225473931096843333464275830333066975009311178607421981567178992073404132163645203052249281523519253455289184561136186292309847951675803472628226184760080090098267337211527207) (by norm_num)
+    (by norm_num [b4, bp4]) (by norm_num)
+  rwa [Rat.cast_sub] at h
+
+theorem b5_approx : ErrGe 10 ((b5 : ℚ_[2]) - (bp5 : ℚ_[2])) := by
+  have h := errGe_of_rat_eq (k := 10) (x := b5 - bp5) (m := 10)
+    (p := -978329783639690195178847012419447700315511119151149866221842654958220728096442315848525415058273949262380448681070079291127607546784513949498011151116363032427966604447651831925422773823412561357369700293815936811900826597552970582304782611258057943185107969632658280795154162252160066298892) (q := 1686989247715848625779785757518251238294684837983622269589024806183184277858689686758948327299298392895794505412217244225473931096843333464275830333066975009311178607421981567178992073404132163645203052249281523519253455289184561136186292309847951675803472628226184760080090098267337211527207) (by norm_num)
+    (by norm_num [b5, bp5]) (by norm_num)
+  rwa [Rat.cast_sub] at h
+
+theorem g0_approx : ErrGe 12 (g0 - (gp0 : ℚ_[2])) := by
+  have h := errGe_of_rat_eq (k := 12) (x := (c6 : ℚ) / (c0 : ℚ) - gp0)
+    (m := 12) (p := -214252930890882264890835261054515983651855143311715806085109805897873968467525522759861497208440696749653410898612172171607810059123975880755058408909447878399205786298124484537626582949558880467) (q := 409568898177583913118631870519734178965035618436385581690317402680596184315905065462581791856954351905065847415409134547248495073283640346962126491754676565600690460183113470856864060573572264577)
+    (by norm_num) (by norm_num [gp0, c6, c0]) (by norm_num)
+  rwa [Rat.cast_sub] at h
+
+theorem g1_approx : ErrGe 10 (g1 - (gp1 : ℚ_[2])) := by
+  have h := errGe_of_rat_eq (k := 10) (x := (c5 : ℚ) / (c0 : ℚ) - gp1)
+    (m := 10) (p := -261607456147348024974474494752242873089439480789558640544979966533706896915769406771964598779416226587534198761526911234110770596319993915057165385167737097156360874321013214965092462302986042508) (q := 409568898177583913118631870519734178965035618436385581690317402680596184315905065462581791856954351905065847415409134547248495073283640346962126491754676565600690460183113470856864060573572264577)
+    (by norm_num) (by norm_num [gp1, c5, c0]) (by norm_num)
+  rwa [Rat.cast_sub] at h
+
+theorem g5_approx : ErrGe 10 (g5 - (gp5 : ℚ_[2])) := by
+  have h := errGe_of_rat_eq (k := 10) (x := (c1 : ℚ) / (c0 : ℚ) - gp5)
+    (m := 10) (p := -573915566218252579829106170254424986189964648707393061614855461898521185041389264401238982128100662208919743625478364811250386763375450441700144957572437208604767942483502983625412756213044355) (q := 409568898177583913118631870519734178965035618436385581690317402680596184315905065462581791856954351905065847415409134547248495073283640346962126491754676565600690460183113470856864060573572264577)
+    (by norm_num) (by norm_num [gp5, c1, c0]) (by norm_num)
+  rwa [Rat.cast_sub] at h
+
+
+/-- Valuation lower bounds for the small approximations,
+hence for `b_k, g_i` themselves. -/
+theorem bp0_errGe : ErrGe (-1) (bp0 : ℚ_[2]) := by
+  have h : (bp0 : ℚ_[2]) = 671 / 2 := by norm_num [bp0]
+  rw [h]
+  exact errGe_div_of_valuation_eq
+    (errGe_zero_intCast 671) valuation_two
+theorem bp1_errGe : ErrGe (-3) (bp1 : ℚ_[2]) := by
+  have h : (bp1 : ℚ_[2]) = 2339 / 8 := by norm_num [bp1]
+  rw [h]
+  have h8 : (8 : ℚ_[2]).valuation = 3 := by
+    have h2 : (8 : ℚ_[2]) = (2 : ℚ_[2]) ^ 3 := by norm_num
+    rw [h2, valuation_two_pow]; norm_num
+  exact errGe_div_of_valuation_eq (errGe_zero_intCast 2339) h8
+theorem bp2_errGe : ErrGe (-4) (bp2 : ℚ_[2]) := by
+  have h : (bp2 : ℚ_[2]) = 2323 / 16 := by norm_num [bp2]
+  rw [h]
+  have h16 : (16 : ℚ_[2]).valuation = 4 := by
+    have h2 : (16 : ℚ_[2]) = (2 : ℚ_[2]) ^ 4 := by norm_num
+    rw [h2, valuation_two_pow]; norm_num
+  exact errGe_div_of_valuation_eq (errGe_zero_intCast 2323) h16
+theorem bp3_errGe : ErrGe (-1) (bp3 : ℚ_[2]) := by
+  have h : (bp3 : ℚ_[2]) = 709 / 2 := by norm_num [bp3]
+  rw [h]
+  exact errGe_div_of_valuation_eq
+    (errGe_zero_intCast 709) valuation_two
+theorem bp4_errGe : ErrGe (-2) (bp4 : ℚ_[2]) := by
+  have h : (bp4 : ℚ_[2]) = 1 / 4 := by norm_num [bp4]
+  rw [h]
+  have h4 : (4 : ℚ_[2]).valuation = 2 := by
+    have h2 : (4 : ℚ_[2]) = (2 : ℚ_[2]) ^ 2 := by norm_num
+    rw [h2, valuation_two_pow]; norm_num
+  exact errGe_div_of_valuation_eq (errGe_zero_intCast 1) h4
+theorem bp5_errGe : ErrGe (-2) (bp5 : ℚ_[2]) := by
+  have h : (bp5 : ℚ_[2]) = 2377 / 4 := by norm_num [bp5]
+  rw [h]
+  have h4 : (4 : ℚ_[2]).valuation = 2 := by
+    have h2 : (4 : ℚ_[2]) = (2 : ℚ_[2]) ^ 2 := by norm_num
+    rw [h2, valuation_two_pow]; norm_num
+  exact errGe_div_of_valuation_eq (errGe_zero_intCast 2377) h4
+
+theorem b0_errGe : ErrGe (-1) (b0 : ℚ_[2]) :=
+  errGe_of_approx b0_approx bp0_errGe (by norm_num)
+theorem b1_errGe : ErrGe (-3) (b1 : ℚ_[2]) :=
+  errGe_of_approx b1_approx bp1_errGe (by norm_num)
+theorem b2_errGe : ErrGe (-4) (b2 : ℚ_[2]) :=
+  errGe_of_approx b2_approx bp2_errGe (by norm_num)
+theorem b3_errGe : ErrGe (-1) (b3 : ℚ_[2]) :=
+  errGe_of_approx b3_approx bp3_errGe (by norm_num)
+theorem b4_errGe : ErrGe (-2) (b4 : ℚ_[2]) :=
+  errGe_of_approx b4_approx bp4_errGe (by norm_num)
+theorem b5_errGe : ErrGe (-2) (b5 : ℚ_[2]) :=
+  errGe_of_approx b5_approx bp5_errGe (by norm_num)
+
+theorem gp0_errGe : ErrGe 1 (gp0 : ℚ_[2]) := by
+  have h : (gp0 : ℚ_[2]) = 2142 := by norm_num [gp0]
+  rw [h]
+  have h2 := errGe_natCast_of_factor (k := 1) (m := 1071) (r := 2142)
+    (s := 1) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  exact_mod_cast h2
+theorem gp1_errGe : ErrGe (-1) (gp1 : ℚ_[2]) := by
+  have h : (gp1 : ℚ_[2]) = 1305 / 2 := by norm_num [gp1]
+  rw [h]
+  exact errGe_div_of_valuation_eq
+    (errGe_zero_intCast 1305) valuation_two
+theorem gp5_errGe : ErrGe (-2) (gp5 : ℚ_[2]) := by
+  have h : (gp5 : ℚ_[2]) = 19 / 4 := by norm_num [gp5]
+  rw [h]
+  have h4 : (4 : ℚ_[2]).valuation = 2 := by
+    have h2 : (4 : ℚ_[2]) = (2 : ℚ_[2]) ^ 2 := by norm_num
+    rw [h2, valuation_two_pow]; norm_num
+  exact errGe_div_of_valuation_eq (errGe_zero_intCast 19) h4
+
+theorem g0_errGe : ErrGe 1 g0 :=
+  errGe_of_approx g0_approx gp0_errGe (by norm_num)
+theorem g1_errGe : ErrGe (-1) g1 :=
+  errGe_of_approx g1_approx gp1_errGe (by norm_num)
+theorem g5_errGe : ErrGe (-2) g5 :=
+  errGe_of_approx g5_approx gp5_errGe (by norm_num)
+
+/-! ### Approximations to `r1, r2, s1, s2, s3` -/
+
+theorem r1_approx : ErrGe 10 (r1 - ((1 / 2380 : ℚ) : ℚ_[2])) := by
+  have h1 : ((1 / 2380 : ℚ) : ℚ_[2]) = (2380 : ℚ_[2])⁻¹ := by
+    norm_num
+  rw [h1, r1]
+  have h := errGe_approx_div (x := (1 : ℚ_[2])) (x' := 1)
+    (y := alpha1) (y' := 2380) (Kx := 12) (vx := 0)
+    (Ky := 14) (vy := 2) (B := 10)
+    (by simpa using errGe_zero 12)
+    (Or.inr (le_of_eq Padic.valuation_one.symm))
+    alpha1_approx alpha1_valuation
+    (by
+      have h2 : ((2380 : ℕ) : ℚ_[2]).valuation = 2 :=
+        valuation_ofNat_eq (k := 2) (m := 595)
+          (by norm_num) (by norm_num) (by norm_num)
+      exact_mod_cast h2)
+    (by norm_num) (by norm_num)
+  simpa using h
+
+theorem r2_approx : ErrGe 10 (r2 - ((1 / 1474 : ℚ) : ℚ_[2])) := by
+  have h1 : ((1 / 1474 : ℚ) : ℚ_[2]) = (1474 : ℚ_[2])⁻¹ := by
+    norm_num
+  rw [h1, r2]
+  have h := errGe_approx_div (x := (1 : ℚ_[2])) (x' := 1)
+    (y := alpha2) (y' := 1474) (Kx := 11) (vx := 0)
+    (Ky := 12) (vy := 1) (B := 10)
+    (by simpa using errGe_zero 11)
+    (Or.inr (le_of_eq Padic.valuation_one.symm))
+    alpha2_approx alpha2_valuation
+    (by
+      have h2 : ((1474 : ℕ) : ℚ_[2]).valuation = 1 :=
+        valuation_ofNat_eq (k := 1) (m := 737)
+          (by norm_num) (by norm_num) (by norm_num)
+      exact_mod_cast h2)
+    (by norm_num) (by norm_num)
+  simpa using h
+
+theorem r1_errGe : ErrGe (-2) r1 := Or.inr (le_of_eq r1_valuation.symm)
+theorem r2_errGe : ErrGe (-1) r2 := Or.inr (le_of_eq r2_valuation.symm)
+theorem gamma_errGe : ErrGe 2 gamma :=
+  Or.inr (le_of_eq gamma_valuation.symm)
+theorem r1'_errGe : ErrGe (-2) ((1 / 2380 : ℚ) : ℚ_[2]) := by
+  have heq : ((1 / 2380 : ℚ) : ℚ_[2])
+      = -((r1 - ((1 / 2380 : ℚ) : ℚ_[2])) - r1) := by ring
+  rw [heq]
+  exact errGe_neg (errGe_sub
+    (errGe_mono (by norm_num) r1_approx) r1_errGe)
+theorem r2'_errGe : ErrGe (-1) ((1 / 1474 : ℚ) : ℚ_[2]) := by
+  have heq : ((1 / 1474 : ℚ) : ℚ_[2])
+      = -((r2 - ((1 / 1474 : ℚ) : ℚ_[2])) - r2) := by ring
+  rw [heq]
+  exact errGe_neg (errGe_sub
+    (errGe_mono (by norm_num) r2_approx) r2_errGe)
+theorem gamma'_errGe : ErrGe 2 (3476 : ℚ_[2]) := by
+  have heq : (3476 : ℚ_[2]) = -((gamma - 3476) - gamma) := by ring
+  rw [heq]
+  exact errGe_neg (errGe_sub
+    (errGe_mono (by norm_num) gamma_approx) gamma_errGe)
+
+theorem s1_approx : ErrGe 10 (s1 - (s1' : ℚ_[2])) := by
+  have hcast : (s1' : ℚ_[2])
+      = ((1 / 2380 : ℚ) : ℚ_[2]) + ((1 / 1474 : ℚ) : ℚ_[2])
+        + 3476 := by
+    simp only [s1']
+    push_cast
+    ring
+  rw [hcast, s1]
+  exact errGe_approx_add (K := 10) (B := 10)
+    (errGe_approx_add (K := 10) (B := 10) r1_approx r2_approx
+      (by norm_num))
+    (errGe_mono (by norm_num) gamma_approx) (by norm_num)
+
+theorem s2_approx : ErrGe 8 (s2 - (s2' : ℚ_[2])) := by
+  have hcast : (s2' : ℚ_[2])
+      = ((1 / 2380 : ℚ) : ℚ_[2]) * ((1 / 1474 : ℚ) : ℚ_[2])
+        + ((1 / 2380 : ℚ) : ℚ_[2]) * 3476
+        + ((1 / 1474 : ℚ) : ℚ_[2]) * 3476 := by
+    simp only [s2']
+    push_cast
+    ring
+  rw [hcast, s2]
+  apply errGe_approx_add (K := 8) (B := 8) _ _ (by norm_num)
+  · apply errGe_approx_add (K := 8) (B := 8) _ _ (by norm_num)
+    · exact errGe_approx_mul (B := 8) r1_approx r1_errGe r1'_errGe
+        r2_approx r2_errGe r2'_errGe (by norm_num) (by norm_num)
+    · exact errGe_approx_mul (B := 8) r1_approx r1_errGe r1'_errGe
+        gamma_approx gamma_errGe gamma'_errGe
+        (by norm_num) (by norm_num)
+  · exact errGe_approx_mul (B := 8) r2_approx r2_errGe r2'_errGe
+      gamma_approx gamma_errGe gamma'_errGe
+      (by norm_num) (by norm_num)
+
+theorem s3_approx : ErrGe 9 (s3 - (s3' : ℚ_[2])) := by
+  have hcast : (s3' : ℚ_[2])
+      = ((1 / 2380 : ℚ) : ℚ_[2]) * ((1 / 1474 : ℚ) : ℚ_[2])
+        * 3476 := by
+    simp only [s3']
+    push_cast
+    ring
+  rw [hcast, s3]
+  have h12 : ErrGe 8 (r1 * r2
+      - ((1 / 2380 : ℚ) : ℚ_[2]) * ((1 / 1474 : ℚ) : ℚ_[2])) :=
+    errGe_approx_mul r1_approx r1_errGe r1'_errGe
+      r2_approx r2_errGe r2'_errGe (by norm_num) (by norm_num)
+  have h12v : ErrGe (-3) (r1 * r2) :=
+    errGe_mul r1_errGe r2_errGe
+  have h12v' : ErrGe (-3)
+      (((1 / 2380 : ℚ) : ℚ_[2]) * ((1 / 1474 : ℚ) : ℚ_[2])) :=
+    errGe_mul r1'_errGe r2'_errGe
+  exact errGe_approx_mul h12 h12v h12v'
+    gamma_approx gamma_errGe gamma'_errGe
+    (by norm_num) (by norm_num)
+
+theorem s1_errGe : ErrGe (-2) s1 := by
+  show ErrGe (-2) (r1 + r2 + gamma)
+  exact errGe_add (errGe_add r1_errGe
+    (errGe_mono (by norm_num) r2_errGe))
+    (errGe_mono (by norm_num) gamma_errGe)
+theorem s2_errGe : ErrGe (-3) s2 := by
+  show ErrGe (-3) (r1 * r2 + r1 * gamma + r2 * gamma)
+  exact errGe_add (errGe_add (errGe_mul r1_errGe r2_errGe)
+    (errGe_mono (by norm_num) (errGe_mul r1_errGe gamma_errGe)))
+    (errGe_mono (by norm_num) (errGe_mul r2_errGe gamma_errGe))
+theorem s1'_errGe : ErrGe (-2) (s1' : ℚ_[2]) := by
+  have heq : (s1' : ℚ_[2]) = -((s1 - (s1' : ℚ_[2])) - s1) := by
+    ring
+  rw [heq]
+  exact errGe_neg (errGe_sub
+    (errGe_mono (by norm_num) s1_approx) s1_errGe)
+theorem s2'_errGe : ErrGe (-3) (s2' : ℚ_[2]) := by
+  have heq : (s2' : ℚ_[2]) = -((s2 - (s2' : ℚ_[2])) - s2) := by ring
+  rw [heq]
+  exact errGe_neg (errGe_sub
+    (errGe_mono (by norm_num) s2_approx) s2_errGe)
+theorem s3'_valuation : ((s3' : ℚ) : ℚ_[2]).valuation = -1 := by
+  apply valuation_eq_of_sub_valuation_gt (r := s3)
+  · exact s3_valuation
+  · norm_num
+  · have h : ErrGe 9 ((s3' : ℚ_[2]) - s3) := by
+      have heq : (s3' : ℚ_[2]) - s3 = -(s3 - (s3' : ℚ_[2])) := by
+        ring
+      rw [heq]; exact errGe_neg s3_approx
+    exact h.imp_right (fun hh => by omega)
+
+
+/-! ### Approximations to `u0, u1, u2` (big representatives)
+
+`u2 = g5 + s1` directly; `u0, u1` via the alternative
+formulas.  Explicit intermediate values:
+`-g0'/s3' = -170781660/79`, `(s2'·3228 - g1')/s3'
+= 10238717460/869`, `g5' + s1' = 1526361568/438515`,
+each within `ErrGe 12` of the big representative. -/
+
+theorem u2_approx_big : ErrGe 10 (u2 - 672) := by
+  have h1 : ErrGe 10 (u2 - ((gp5 + s1' : ℚ) : ℚ_[2])) := by
+    have hcast : ((gp5 + s1' : ℚ) : ℚ_[2])
+        = (gp5 : ℚ_[2]) + (s1' : ℚ_[2]) := by push_cast; ring
+    rw [hcast]
+    show ErrGe 10 ((g5 + s1) - ((gp5 : ℚ_[2]) + (s1' : ℚ_[2])))
+    exact errGe_approx_add g5_approx s1_approx (by norm_num)
+  have h2 : ErrGe 10 (((gp5 + s1' : ℚ) : ℚ_[2]) - 672) := by
+    have h := errGe_of_rat_eq (k := 10) (x := gp5 + s1' - 672) (m := 10) (p := 1202812) (q := 438515) (by norm_num) (by norm_num [gp0, gp1, gp5, s1', s2', s3']) (by norm_num)
+    have hcast : ((gp5 + s1' - 672 : ℚ) : ℚ_[2])
+        = ((gp5 + s1' : ℚ) : ℚ_[2]) - 672 := by push_cast; ring
+    rwa [hcast] at h
+  have heq : u2 - 672
+      = (u2 - ((gp5 + s1' : ℚ) : ℚ_[2]))
+        + (((gp5 + s1' : ℚ) : ℚ_[2]) - 672) := by ring
+  rw [heq]; exact errGe_add h1 h2
+
+theorem u0_approx_big : ErrGe 12 (u0 - 3228) := by
+  have h1 : ErrGe 12 (u0 - ((-gp0 / s3' : ℚ) : ℚ_[2])) := by
+    have hcast : ((-gp0 / s3' : ℚ) : ℚ_[2])
+        = -(gp0 : ℚ_[2]) / (s3' : ℚ_[2]) := by push_cast; ring
+    rw [hcast, u0_eq]
+    have h := errGe_approx_div (x := -g0) (x' := -(gp0 : ℚ_[2]))
+      (y := s3) (y' := (s3' : ℚ_[2])) (Kx := 12) (vx := 1)
+      (Ky := 9) (vy := -1) (B := 12)
+      (errGe_approx_neg g0_approx (by norm_num))
+      (errGe_neg gp0_errGe)
+      s3_approx s3_valuation s3'_valuation
+      (by norm_num) (by norm_num)
+    exact h
+  have h2 : ErrGe 12 (((-gp0 / s3' : ℚ) : ℚ_[2]) - 3228) := by
+    have h := errGe_of_rat_eq (k := 12) (x := -gp0 / s3' - 3228) (m := 12) (p := -41757) (q := 79) (by norm_num) (by norm_num [gp0, gp1, gp5, s1', s2', s3']) (by norm_num)
+    have hcast : ((-gp0 / s3' - 3228 : ℚ) : ℚ_[2])
+        = ((-gp0 / s3' : ℚ) : ℚ_[2]) - 3228 := by push_cast; ring
+    rwa [hcast] at h
+  have heq : u0 - 3228
+      = (u0 - ((-gp0 / s3' : ℚ) : ℚ_[2]))
+        + (((-gp0 / s3' : ℚ) : ℚ_[2]) - 3228) := by ring
+  rw [heq]; exact errGe_add h1 h2
+
+theorem u1_approx_big : ErrGe 10 (u1 - 1668) := by
+  have hnum : ErrGe 9 ((s2 * u0 - g1)
+      - ((s2' * 3228 - gp1 : ℚ) : ℚ_[2])) := by
+    have hcast : ((s2' * 3228 - gp1 : ℚ) : ℚ_[2])
+        = (s2' : ℚ_[2]) * 3228 - (gp1 : ℚ_[2]) := by
+      push_cast; ring
+    rw [hcast]
+    apply errGe_approx_sub (K := 9) (B := 9) _ _ (by norm_num)
+    · exact errGe_approx_mul (B := 9) s2_approx s2_errGe s2'_errGe
+        u0_approx_big
+        (errGe_of_approx u0_approx_big
+          (by
+            have h := errGe_natCast_of_factor (k := 2) (m := 807)
+              (r := 3228) (s := 2) (by norm_num) (by norm_num)
+              (by norm_num) (by norm_num)
+            exact_mod_cast h)
+          (by norm_num))
+        (by
+          have h := errGe_natCast_of_factor (k := 2) (m := 807)
+            (r := 3228) (s := 2) (by norm_num) (by norm_num)
+            (by norm_num) (by norm_num)
+          exact_mod_cast h)
+        (by norm_num) (by norm_num)
+    · exact errGe_mono (by norm_num) g1_approx
+  have h1 : ErrGe 10 (u1
+      - (((s2' * 3228 - gp1) / s3' : ℚ) : ℚ_[2])) := by
+    have hcast : (((s2' * 3228 - gp1) / s3' : ℚ) : ℚ_[2])
+        = ((s2' * 3228 - gp1 : ℚ) : ℚ_[2]) / (s3' : ℚ_[2]) := by
+      push_cast; ring
+    rw [hcast, u1_eq]
+    have hnumv : ErrGe (-1) ((s2' * 3228 - gp1 : ℚ) : ℚ_[2]) := by
+      have hcast2 : ((s2' * 3228 - gp1 : ℚ) : ℚ_[2])
+          = (s2' : ℚ_[2]) * 3228 - (gp1 : ℚ_[2]) := by
+        push_cast; ring
+      rw [hcast2]
+      have h3228 : ErrGe 2 (3228 : ℚ_[2]) := by
+        have h := errGe_natCast_of_factor (k := 2) (m := 807)
+          (r := 3228) (s := 2) (by norm_num) (by norm_num)
+          (by norm_num) (by norm_num)
+        exact_mod_cast h
+      have hprod : ErrGe (-1) ((s2' : ℚ_[2]) * 3228) :=
+        errGe_mul s2'_errGe h3228
+      exact errGe_mono (by norm_num)
+        (errGe_sub hprod gp1_errGe)
+    exact errGe_approx_div hnum hnumv s3_approx
+      s3_valuation s3'_valuation (by norm_num) (by norm_num)
+  have h2 : ErrGe 10 ((((s2' * 3228 - gp1) / s3' : ℚ) : ℚ_[2])
+      - 1668) := by
+    have h := errGe_of_rat_eq (k := 10) (x := (s2' * 3228 - gp1) / s3' - 1668) (m := 10) (p := 9997332) (q := 869) (by norm_num) (by norm_num [gp0, gp1, gp5, s1', s2', s3']) (by norm_num)
+    have hcast : (((s2' * 3228 - gp1) / s3' - 1668 : ℚ) : ℚ_[2])
+        = (((s2' * 3228 - gp1) / s3' : ℚ) : ℚ_[2]) - 1668 := by
+      push_cast; ring
+    rwa [hcast] at h
+  have heq : u1 - 1668
+      = (u1 - (((s2' * 3228 - gp1) / s3' : ℚ) : ℚ_[2]))
+        + ((((s2' * 3228 - gp1) / s3' : ℚ) : ℚ_[2]) - 1668) := by
+    ring
+  rw [heq]; exact errGe_add h1 h2
+
+theorem u0_errGe : ErrGe 2 u0 :=
+  errGe_of_approx u0_approx_big
+    (by
+      have h := errGe_natCast_of_factor (k := 2) (m := 807)
+        (r := 3228) (s := 2) (by norm_num) (by norm_num)
+        (by norm_num) (by norm_num)
+      exact_mod_cast h)
+    (by norm_num)
+theorem u1_errGe : ErrGe 2 u1 :=
+  errGe_of_approx u1_approx_big
+    (by
+      have h := errGe_natCast_of_factor (k := 2) (m := 417)
+        (r := 1668) (s := 2) (by norm_num) (by norm_num)
+        (by norm_num) (by norm_num)
+      exact_mod_cast h)
+    (by norm_num)
+theorem u2_errGe : ErrGe 5 u2 :=
+  errGe_of_approx u2_approx_big
+    (by
+      have h := errGe_natCast_of_factor (k := 5) (m := 21)
+        (r := 672) (s := 5) (by norm_num) (by norm_num)
+        (by norm_num) (by norm_num)
+      exact_mod_cast h)
+    (by norm_num)
+
+
+/-! ## §5. Cubic coordinate algebra
+
+`CubAlg = ℚ_[2]³`, coordinates in basis `(1, γ, γ²)`,
+multiplication from `γ³ = -u0 - u1γ - u2γ²` for a
+parameter triple `U = (u0,u1,u2)`.  `CoordGe s x` is
+coordinatewise `ErrGe s`.  Since `u` is integral,
+multiplication is submultiplicative for `CoordGe`. -/
+
+structure CubAlg where
+  x0 : ℚ_[2]
+  x1 : ℚ_[2]
+  x2 : ℚ_[2]
+
+@[ext]
+theorem CubAlg.ext {x y : CubAlg} (h0 : x.x0 = y.x0)
+    (h1 : x.x1 = y.x1) (h2 : x.x2 = y.x2) : x = y := by
+  obtain ⟨a, b, c⟩ := x
+  obtain ⟨d, e, f⟩ := y
+  obtain rfl : a = d := h0
+  obtain rfl : b = e := h1
+  obtain rfl : c = f := h2
+  rfl
+
+def oneC : CubAlg := ⟨1, 0, 0⟩
+def gamK : CubAlg := ⟨0, 1, 0⟩
+
+def addC (x y : CubAlg) : CubAlg :=
+  ⟨x.x0 + y.x0, x.x1 + y.x1, x.x2 + y.x2⟩
+def subC (x y : CubAlg) : CubAlg :=
+  ⟨x.x0 - y.x0, x.x1 - y.x1, x.x2 - y.x2⟩
+def negC (x : CubAlg) : CubAlg := ⟨-x.x0, -x.x1, -x.x2⟩
+
+def mulU (U x y : CubAlg) : CubAlg :=
+  ⟨x.x0 * y.x0 - U.x0 * (x.x1 * y.x2 + x.x2 * y.x1)
+      + U.x0 * U.x2 * x.x2 * y.x2,
+    x.x0 * y.x1 + x.x1 * y.x0 - U.x1 * (x.x1 * y.x2 + x.x2 * y.x1)
+      + (U.x1 * U.x2 - U.x0) * x.x2 * y.x2,
+    x.x0 * y.x2 + x.x1 * y.x1 + x.x2 * y.x0
+      - U.x2 * (x.x1 * y.x2 + x.x2 * y.x1)
+      + (U.x2 ^ 2 - U.x1) * x.x2 * y.x2⟩
+
+def powU (U x : CubAlg) : ℕ → CubAlg
+  | 0 => oneC
+  | n + 1 => mulU U (powU U x n) x
+
+def traceU (U x : CubAlg) : ℚ_[2] :=
+  3 * x.x0 - U.x2 * x.x1 + (U.x2 ^ 2 - 2 * U.x1) * x.x2
+
+def CoordGe (s : ℤ) (x : CubAlg) : Prop :=
+  ErrGe s x.x0 ∧ ErrGe s x.x1 ∧ ErrGe s x.x2
+
+theorem coordGe_mono {s t : ℤ} (h : s ≤ t) {x : CubAlg}
+    (hx : CoordGe t x) : CoordGe s x :=
+  ⟨errGe_mono h hx.1, errGe_mono h hx.2.1, errGe_mono h hx.2.2⟩
+
+theorem coordGe_addC {s : ℤ} {x y : CubAlg}
+    (hx : CoordGe s x) (hy : CoordGe s y) :
+    CoordGe s (addC x y) :=
+  ⟨errGe_add hx.1 hy.1, errGe_add hx.2.1 hy.2.1,
+    errGe_add hx.2.2 hy.2.2⟩
+
+theorem coordGe_subC {s : ℤ} {x y : CubAlg}
+    (hx : CoordGe s x) (hy : CoordGe s y) :
+    CoordGe s (subC x y) :=
+  ⟨errGe_sub hx.1 hy.1, errGe_sub hx.2.1 hy.2.1,
+    errGe_sub hx.2.2 hy.2.2⟩
+
+theorem coordGe_negC {s : ℤ} {x : CubAlg}
+    (hx : CoordGe s x) : CoordGe s (negC x) :=
+  ⟨errGe_neg hx.1, errGe_neg hx.2.1, errGe_neg hx.2.2⟩
+
+theorem coordGe_sub_self (s : ℤ) (x : CubAlg) :
+    CoordGe s (subC x x) := by
+  refine ⟨?_, ?_, ?_⟩ <;> simp [subC] <;> exact errGe_zero s
+
+theorem oneC_coordGe : CoordGe 0 oneC :=
+  ⟨Or.inr (le_of_eq Padic.valuation_one.symm),
+    errGe_zero 0, errGe_zero 0⟩
+
+theorem subC_addC_cancel (x y : CubAlg) :
+    addC y (subC x y) = x := by
+  ext <;> simp [addC, subC] <;> ring
+
+theorem coordGe_of_approx {s K : ℤ} {x y : CubAlg}
+    (hxy : CoordGe K (subC x y)) (hy : CoordGe s y)
+    (hK : s ≤ K) : CoordGe s x := by
+  have heq : x = addC y (subC x y) := (subC_addC_cancel x y).symm
+  rw [heq]
+  exact coordGe_addC hy (coordGe_mono hK hxy)
+
+theorem mulU_assoc (U x y z : CubAlg) :
+    mulU U (mulU U x y) z = mulU U x (mulU U y z) := by
+  ext <;> simp [mulU] <;> ring
+
+theorem mulU_comm (U x y : CubAlg) :
+    mulU U x y = mulU U y x := by
+  ext <;> simp [mulU] <;> ring
+
+theorem powU_one (U x : CubAlg) : powU U x 1 = mulU U oneC x := rfl
+
+theorem mulU_coordGe {U x y : CubAlg} {s t : ℤ}
+    (hU : CoordGe 0 U) (hx : CoordGe s x) (hy : CoordGe t y) :
+    CoordGe (s + t) (mulU U x y) := by
+  refine ⟨?_, ?_, ?_⟩ <;> simp only [mulU]
+  · apply errGe_add
+    · apply errGe_sub
+      · exact errGe_mul hx.1 hy.1
+      · have h := errGe_mul hU.1
+          (errGe_add (errGe_mul hx.2.1 hy.2.2)
+            (errGe_mul hx.2.2 hy.2.1))
+        refine errGe_mono ?_ h
+        omega
+    · have h := errGe_mul
+        (errGe_mul (errGe_mul hU.1 hU.2.2) hx.2.2) hy.2.2
+      refine errGe_mono ?_ h
+      omega
+  · apply errGe_add
+    · apply errGe_sub
+      · exact errGe_add (errGe_mul hx.1 hy.2.1)
+          (errGe_mul hx.2.1 hy.1)
+      · have h := errGe_mul hU.2.1
+          (errGe_add (errGe_mul hx.2.1 hy.2.2)
+            (errGe_mul hx.2.2 hy.2.1))
+        refine errGe_mono ?_ h
+        omega
+    · have hcoef : ErrGe 0 (U.x1 * U.x2 - U.x0) :=
+        errGe_sub (errGe_mul hU.2.1 hU.2.2) hU.1
+      have h := errGe_mul (errGe_mul hcoef hx.2.2) hy.2.2
+      refine errGe_mono ?_ h
+      omega
+  · apply errGe_add
+    · apply errGe_sub
+      · exact errGe_add (errGe_add (errGe_mul hx.1 hy.2.2)
+          (errGe_mul hx.2.1 hy.2.1)) (errGe_mul hx.2.2 hy.1)
+      · have h := errGe_mul hU.2.2
+          (errGe_add (errGe_mul hx.2.1 hy.2.2)
+            (errGe_mul hx.2.2 hy.2.1))
+        refine errGe_mono ?_ h
+        omega
+    · have hcoef : ErrGe 0 (U.x2 ^ 2 - U.x1) := by
+        apply errGe_sub _ hU.2.1
+        rw [pow_two]
+        exact errGe_mul hU.2.2 hU.2.2
+      have h := errGe_mul (errGe_mul hcoef hx.2.2) hy.2.2
+      refine errGe_mono ?_ h
+      omega
+
+theorem mulU_sub_left (U x x' y : CubAlg) :
+    mulU U (subC x x') y = subC (mulU U x y) (mulU U x' y) := by
+  ext <;> simp [mulU, subC] <;> ring
+
+theorem mulU_sub_right (U x y y' : CubAlg) :
+    mulU U x (subC y y') = subC (mulU U x y) (mulU U x y') := by
+  ext <;> simp [mulU, subC] <;> ring
+
+/-- Algebra perturbation: changing `U` by `CoordGe K`
+changes a product of `CoordGe s`, `CoordGe t` factors
+by `CoordGe (K + s + t)`. -/
+theorem mulU_perturb {U U' x y : CubAlg} {K s t : ℤ}
+    (hU : CoordGe 0 U) (hU' : CoordGe 0 U')
+    (hdiff : CoordGe K (subC U U'))
+    (hx : CoordGe s x) (hy : CoordGe t y) :
+    CoordGe (K + s + t) (subC (mulU U x y) (mulU U' x y)) := by
+  have hprod : ∀ {a a' b b' : ℚ_[2]},
+      ErrGe K (a - a') → ErrGe 0 a → ErrGe 0 a' →
+      ErrGe K (b - b') → ErrGe 0 b → ErrGe 0 b' →
+      ErrGe K (a * b - a' * b') := by
+    intro a a' b b' ha ha0 ha0' hb hb0 hb0'
+    exact errGe_approx_mul ha ha0 ha0' hb hb0 hb0'
+      (by omega) (by omega)
+  have hcoef0 : ErrGe K (U.x0 * U.x2 - U'.x0 * U'.x2) :=
+    hprod hdiff.1 hU.1 hU'.1 hdiff.2.2 hU.2.2 hU'.2.2
+  have hcoef1 : ErrGe K ((U.x1 * U.x2 - U.x0)
+      - (U'.x1 * U'.x2 - U'.x0)) :=
+    errGe_approx_sub
+      (hprod hdiff.2.1 hU.2.1 hU'.2.1 hdiff.2.2 hU.2.2 hU'.2.2)
+      hdiff.1 (by omega)
+  have hcoef2 : ErrGe K ((U.x2 ^ 2 - U.x1)
+      - (U'.x2 ^ 2 - U'.x1)) := by
+    apply errGe_approx_sub _ hdiff.2.1 (by omega)
+    have hsq : ErrGe K (U.x2 ^ 2 - U'.x2 ^ 2) := by
+      have h := errGe_approx_pow (n := 2) (B := K) hdiff.2.2 hU.2.2
+        hU'.2.2 (by norm_num) (by norm_num)
+      exact h
+    exact hsq
+  refine ⟨?_, ?_, ?_⟩ <;> simp only [mulU, subC]
+  · have heq : (x.x0 * y.x0 - U.x0 * (x.x1 * y.x2 + x.x2 * y.x1)
+          + U.x0 * U.x2 * x.x2 * y.x2)
+        - (x.x0 * y.x0 - U'.x0 * (x.x1 * y.x2 + x.x2 * y.x1)
+          + U'.x0 * U'.x2 * x.x2 * y.x2)
+        = -(U.x0 - U'.x0) * (x.x1 * y.x2 + x.x2 * y.x1)
+          + (U.x0 * U.x2 - U'.x0 * U'.x2) * (x.x2 * y.x2) := by
+      ring
+    rw [heq]
+    apply errGe_add
+    · have h := errGe_mul (errGe_neg hdiff.1)
+        (errGe_add (errGe_mul hx.2.1 hy.2.2)
+          (errGe_mul hx.2.2 hy.2.1))
+      refine errGe_mono ?_ h
+      omega
+    · have h := errGe_mul hcoef0 (errGe_mul hx.2.2 hy.2.2)
+      refine errGe_mono ?_ h
+      omega
+  · have heq : (x.x0 * y.x1 + x.x1 * y.x0
+          - U.x1 * (x.x1 * y.x2 + x.x2 * y.x1)
+          + (U.x1 * U.x2 - U.x0) * x.x2 * y.x2)
+        - (x.x0 * y.x1 + x.x1 * y.x0
+          - U'.x1 * (x.x1 * y.x2 + x.x2 * y.x1)
+          + (U'.x1 * U'.x2 - U'.x0) * x.x2 * y.x2)
+        = -(U.x1 - U'.x1) * (x.x1 * y.x2 + x.x2 * y.x1)
+          + ((U.x1 * U.x2 - U.x0) - (U'.x1 * U'.x2 - U'.x0))
+            * (x.x2 * y.x2) := by
+      ring
+    rw [heq]
+    apply errGe_add
+    · have h := errGe_mul (errGe_neg hdiff.2.1)
+        (errGe_add (errGe_mul hx.2.1 hy.2.2)
+          (errGe_mul hx.2.2 hy.2.1))
+      refine errGe_mono ?_ h
+      omega
+    · have h := errGe_mul hcoef1 (errGe_mul hx.2.2 hy.2.2)
+      refine errGe_mono ?_ h
+      omega
+  · have heq : (x.x0 * y.x2 + x.x1 * y.x1 + x.x2 * y.x0
+          - U.x2 * (x.x1 * y.x2 + x.x2 * y.x1)
+          + (U.x2 ^ 2 - U.x1) * x.x2 * y.x2)
+        - (x.x0 * y.x2 + x.x1 * y.x1 + x.x2 * y.x0
+          - U'.x2 * (x.x1 * y.x2 + x.x2 * y.x1)
+          + (U'.x2 ^ 2 - U'.x1) * x.x2 * y.x2)
+        = -(U.x2 - U'.x2) * (x.x1 * y.x2 + x.x2 * y.x1)
+          + ((U.x2 ^ 2 - U.x1) - (U'.x2 ^ 2 - U'.x1))
+            * (x.x2 * y.x2) := by
+      ring
+    rw [heq]
+    apply errGe_add
+    · have h := errGe_mul (errGe_neg hdiff.2.2)
+        (errGe_add (errGe_mul hx.2.1 hy.2.2)
+          (errGe_mul hx.2.2 hy.2.1))
+      refine errGe_mono ?_ h
+      omega
+    · have h := errGe_mul hcoef2 (errGe_mul hx.2.2 hy.2.2)
+      refine errGe_mono ?_ h
+      omega
+
+/-- Product approximation combining element and algebra
+perturbation. -/
+theorem mul_approx_coordGe {U U' x x' y y' : CubAlg}
+    {K Kx vx Ky vy B : ℤ}
+    (hU : CoordGe 0 U) (hU' : CoordGe 0 U')
+    (hUdiff : CoordGe K (subC U U'))
+    (hx : CoordGe Kx (subC x x')) (hxv : CoordGe vx x)
+    (hxv' : CoordGe vx x')
+    (hy : CoordGe Ky (subC y y')) (hyv : CoordGe vy y)
+    (hyv' : CoordGe vy y')
+    (hB1 : B ≤ Kx + vy) (hB2 : B ≤ vx + Ky)
+    (hB3 : B ≤ K + vx + vy) :
+    CoordGe B (subC (mulU U x y) (mulU U' x' y')) := by
+  have heq : subC (mulU U x y) (mulU U' x' y')
+      = addC (addC (mulU U (subC x x') y)
+          (mulU U x' (subC y y')))
+        (subC (mulU U x' y') (mulU U' x' y')) := by
+    ext <;> simp [mulU, addC, subC] <;> ring
+  rw [heq]
+  apply coordGe_addC
+  · apply coordGe_addC
+    · exact coordGe_mono hB1 (mulU_coordGe hU hx hyv)
+    · exact coordGe_mono hB2 (mulU_coordGe hU hxv' hy)
+  · exact coordGe_mono hB3 (mulU_perturb hU hU' hUdiff hxv' hyv')
+
+theorem powU_coordGe {U x : CubAlg} {t : ℤ}
+    (hU : CoordGe 0 U) (hx : CoordGe t x) (n : ℕ) :
+    CoordGe ((n : ℤ) * t) (powU U x n) := by
+  induction n with
+  | zero =>
+    simpa [powU] using oneC_coordGe
+  | succ n ih =>
+    have h := mulU_coordGe hU ih hx
+    have hcast : ((n + 1 : ℕ) : ℤ) = (n : ℤ) + 1 := by
+      push_cast; ring
+    rw [hcast]
+    have heq : ((n : ℤ) + 1) * t = (n : ℤ) * t + t := by ring
+    rw [heq]
+    exact h
+
+theorem powU_add (U x : CubAlg) (m n : ℕ) :
+    powU U x (m + n) = mulU U (powU U x m) (powU U x n) := by
+  induction n with
+  | zero =>
+    show powU U x m = mulU U (powU U x m) oneC
+    ext <;> simp [mulU, oneC] <;> ring
+  | succ n ih =>
+    have h1 : m + (n + 1) = (m + n) + 1 := by omega
+    rw [h1]
+    show mulU U (powU U x (m + n)) x
+        = mulU U (powU U x m) (mulU U (powU U x n) x)
+    rw [ih, mulU_assoc]
+
+theorem powU_mul_three (U x : CubAlg) (a : ℕ) :
+    powU U x (3 * a) = powU U (powU U x 3) a := by
+  induction a with
+  | zero => rfl
+  | succ a ih =>
+    have h1 : 3 * (a + 1) = 3 * a + 3 := by omega
+    rw [h1, powU_add, ih]
+    rfl
+
+/-- Element perturbation for powers, grouped form:
+`x^(a+1) - y^(a+1)` has `CoordGe (K + a·t)`. -/
+theorem powU_sub_succ {U x y : CubAlg} {K t : ℤ}
+    (hU : CoordGe 0 U)
+    (hxy : CoordGe K (subC x y))
+    (hx : CoordGe t x) (hy : CoordGe t y) (a : ℕ) :
+    CoordGe (K + (a : ℤ) * t)
+      (subC (powU U x (a + 1)) (powU U y (a + 1))) := by
+  induction a with
+  | zero =>
+    have hbound : K + ((0 : ℕ) : ℤ) * t = K := by simp
+    rw [hbound, powU_one, powU_one]
+    have heq : subC (mulU U oneC x) (mulU U oneC y)
+        = mulU U oneC (subC x y) := (mulU_sub_right U oneC x y).symm
+    rw [heq]
+    have h := mulU_coordGe hU oneC_coordGe hxy
+    refine coordGe_mono ?_ h
+    omega
+  | succ a ih =>
+    have heq : subC (powU U x (a + 1 + 1)) (powU U y (a + 1 + 1))
+        = addC (mulU U (subC (powU U x (a + 1))
+            (powU U y (a + 1))) x)
+          (mulU U (powU U y (a + 1)) (subC x y)) := by
+      ext <;> simp [powU, mulU, addC, subC] <;> ring
+    rw [heq]
+    apply coordGe_addC
+    · have h := mulU_coordGe hU ih hx
+      apply coordGe_mono _ h
+      have hbound : K + ((a + 1 : ℕ) : ℤ) * t
+          = K + (a : ℤ) * t + t := by push_cast; ring
+      omega
+    · have hyv := powU_coordGe hU hy (a + 1)
+      have h := mulU_coordGe hU hyv hxy
+      apply coordGe_mono _ h
+      have hbound : K + ((a + 1 : ℕ) : ℤ) * t
+          = ((a + 1 : ℕ) : ℤ) * t + K := by ring
+      omega
+
+/-- Algebra perturbation for powers (`t ≥ 0`):
+`powU U x (a+1) - powU U' x (a+1)` is `CoordGe (K + a·t)`. -/
+theorem powU_perturb_succ {U U' x : CubAlg} {K t : ℤ}
+    (hU : CoordGe 0 U) (hU' : CoordGe 0 U')
+    (hUdiff : CoordGe K (subC U U'))
+    (hx : CoordGe t x) (ht : 0 ≤ t) (a : ℕ) :
+    CoordGe (K + (a : ℤ) * t)
+      (subC (powU U x (a + 1)) (powU U' x (a + 1))) := by
+  induction a with
+  | zero =>
+    have hbound : K + ((0 : ℕ) : ℤ) * t = K := by simp
+    rw [hbound, powU_one, powU_one]
+    have h := mulU_perturb hU hU' hUdiff oneC_coordGe hx
+    refine coordGe_mono ?_ h
+    omega
+  | succ a ih =>
+    have heq : subC (powU U x (a + 1 + 1)) (powU U' x (a + 1 + 1))
+        = addC (mulU U (subC (powU U x (a + 1))
+            (powU U' x (a + 1))) x)
+          (subC (mulU U (powU U' x (a + 1)) x)
+            (mulU U' (powU U' x (a + 1)) x)) := by
+      ext <;> simp [powU, mulU, addC, subC] <;> ring
+    rw [heq]
+    apply coordGe_addC
+    · have h := mulU_coordGe hU ih hx
+      apply coordGe_mono _ h
+      have hbound : K + ((a + 1 : ℕ) : ℤ) * t
+          = K + (a : ℤ) * t + t := by push_cast; ring
+      omega
+    · have hxv := powU_coordGe hU' hx (a + 1)
+      have h := mulU_perturb hU hU' hUdiff hxv hx
+      apply coordGe_mono _ h
+      omega
+
+theorem traceU_coordGe {U x : CubAlg} {s : ℤ}
+    (hU2 : ErrGe 0 U.x2)
+    (hcoef : ErrGe 0 (U.x2 ^ 2 - 2 * U.x1))
+    (hx : CoordGe s x) : ErrGe s (traceU U x) := by
+  simp only [traceU]
+  apply errGe_add
+  · apply errGe_sub
+    · exact errGe_mono (by omega)
+        (errGe_mul (errGe_zero_intCast 3) hx.1)
+    · exact errGe_mono (by omega) (errGe_mul hU2 hx.2.1)
+  · exact errGe_mono (by omega) (errGe_mul hcoef hx.2.2)
+
+/-- Coordinate triple of `(1/2) Σᵢ b_{5-i} γ_K^{2+i}`
+in the algebra with parameter `U`, expanded as monomials
+(generated from the `γ^i` coordinate formulas;
+`h2_c7_root_data.py` verifies the expansion). -/
+def tcubOf (U : CubAlg) (b0 b1 b2 b3 b4 b5 : ℚ_[2]) : CubAlg :=
+  ⟨
+    (((-2 : ℤ) : ℚ_[2]) * b0 * U.x0 ^ 2 * U.x2 / 2) +
+    (((-1 : ℤ) : ℚ_[2]) * b0 * U.x0 * U.x1 ^ 2 / 2) +
+    (((3 : ℤ) : ℚ_[2]) * b0 * U.x0 * U.x1 * U.x2 ^ 2 / 2) +
+    (((-1 : ℤ) : ℚ_[2]) * b0 * U.x0 * U.x2 ^ 4 / 2) +
+    (((1 : ℤ) : ℚ_[2]) * b1 * U.x0 ^ 2 / 2) +
+    (((-2 : ℤ) : ℚ_[2]) * b1 * U.x0 * U.x1 * U.x2 / 2) +
+    (((1 : ℤ) : ℚ_[2]) * b1 * U.x0 * U.x2 ^ 3 / 2) +
+    (((1 : ℤ) : ℚ_[2]) * b2 * U.x0 * U.x1 / 2) +
+    (((-1 : ℤ) : ℚ_[2]) * b2 * U.x0 * U.x2 ^ 2 / 2) +
+    (((1 : ℤ) : ℚ_[2]) * b3 * U.x0 * U.x2 / 2) +
+    (((-1 : ℤ) : ℚ_[2]) * b4 * U.x0 / 2),
+    (((1 : ℤ) : ℚ_[2]) * b0 * U.x0 ^ 2 / 2) +
+    (((-4 : ℤ) : ℚ_[2]) * b0 * U.x0 * U.x1 * U.x2 / 2) +
+    (((1 : ℤ) : ℚ_[2]) * b0 * U.x0 * U.x2 ^ 3 / 2) +
+    (((-1 : ℤ) : ℚ_[2]) * b0 * U.x1 ^ 3 / 2) +
+    (((3 : ℤ) : ℚ_[2]) * b0 * U.x1 ^ 2 * U.x2 ^ 2 / 2) +
+    (((-1 : ℤ) : ℚ_[2]) * b0 * U.x1 * U.x2 ^ 4 / 2) +
+    (((2 : ℤ) : ℚ_[2]) * b1 * U.x0 * U.x1 / 2) +
+    (((-1 : ℤ) : ℚ_[2]) * b1 * U.x0 * U.x2 ^ 2 / 2) +
+    (((-2 : ℤ) : ℚ_[2]) * b1 * U.x1 ^ 2 * U.x2 / 2) +
+    (((1 : ℤ) : ℚ_[2]) * b1 * U.x1 * U.x2 ^ 3 / 2) +
+    (((1 : ℤ) : ℚ_[2]) * b2 * U.x0 * U.x2 / 2) +
+    (((1 : ℤ) : ℚ_[2]) * b2 * U.x1 ^ 2 / 2) +
+    (((-1 : ℤ) : ℚ_[2]) * b2 * U.x1 * U.x2 ^ 2 / 2) +
+    (((-1 : ℤ) : ℚ_[2]) * b3 * U.x0 / 2) +
+    (((1 : ℤ) : ℚ_[2]) * b3 * U.x1 * U.x2 / 2) +
+    (((-1 : ℤ) : ℚ_[2]) * b4 * U.x1 / 2),
+    (((2 : ℤ) : ℚ_[2]) * b0 * U.x0 * U.x1 / 2) +
+    (((-3 : ℤ) : ℚ_[2]) * b0 * U.x0 * U.x2 ^ 2 / 2) +
+    (((-3 : ℤ) : ℚ_[2]) * b0 * U.x1 ^ 2 * U.x2 / 2) +
+    (((4 : ℤ) : ℚ_[2]) * b0 * U.x1 * U.x2 ^ 3 / 2) +
+    (((-1 : ℤ) : ℚ_[2]) * b0 * U.x2 ^ 5 / 2) +
+    (((2 : ℤ) : ℚ_[2]) * b1 * U.x0 * U.x2 / 2) +
+    (((1 : ℤ) : ℚ_[2]) * b1 * U.x1 ^ 2 / 2) +
+    (((-3 : ℤ) : ℚ_[2]) * b1 * U.x1 * U.x2 ^ 2 / 2) +
+    (((1 : ℤ) : ℚ_[2]) * b1 * U.x2 ^ 4 / 2) +
+    (((-1 : ℤ) : ℚ_[2]) * b2 * U.x0 / 2) +
+    (((2 : ℤ) : ℚ_[2]) * b2 * U.x1 * U.x2 / 2) +
+    (((-1 : ℤ) : ℚ_[2]) * b2 * U.x2 ^ 3 / 2) +
+    (((-1 : ℤ) : ℚ_[2]) * b3 * U.x1 / 2) +
+    (((1 : ℤ) : ℚ_[2]) * b3 * U.x2 ^ 2 / 2) +
+    (((-1 : ℤ) : ℚ_[2]) * b4 * U.x2 / 2) +
+    (((1 : ℤ) : ℚ_[2]) * b5 / 2)⟩
+
+noncomputable def uC : CubAlg := ⟨u0, u1, u2⟩
+def ubigC : CubAlg := ⟨3228, 1668, 672⟩
+def upC : CubAlg := ⟨28, 4, 32⟩
+def Aelem : CubAlg := ⟨-14, -48, 13 / 2⟩
+def B2elem : CubAlg := ⟨4, 1, 1⟩
+def B3elem : CubAlg := ⟨2, 2, 2⟩
+
+/-- `t_cub` in coordinates. -/
+noncomputable def tCub : CubAlg :=
+  tcubOf uC (b0 : ℚ_[2]) (b1 : ℚ_[2]) (b2 : ℚ_[2])
+    (b3 : ℚ_[2]) (b4 : ℚ_[2]) (b5 : ℚ_[2])
+
+/-- Big-representative approximation to `tCub`. -/
+def Abig : CubAlg :=
+  tcubOf ubigC (bp0 : ℚ_[2]) (bp1 : ℚ_[2]) (bp2 : ℚ_[2])
+    (bp3 : ℚ_[2]) (bp4 : ℚ_[2]) (bp5 : ℚ_[2])
+
+/-- `τ e = Tr(t_cub^e)`. -/
+noncomputable def tau (e : ℕ) : ℚ_[2] :=
+  traceU uC (powU uC tCub e)
+
+/-- `t_lin = b(β)/(2β⁷)` in `γ = β⁻¹` form. -/
+noncomputable def tLin : ℚ_[2] :=
+  ((b5 : ℚ_[2]) * gamma ^ 2 + (b4 : ℚ_[2]) * gamma ^ 3
+    + (b3 : ℚ_[2]) * gamma ^ 4 + (b2 : ℚ_[2]) * gamma ^ 5
+    + (b1 : ℚ_[2]) * gamma ^ 6 + (b0 : ℚ_[2]) * gamma ^ 7) / 2
+
+def tLin' : ℚ_[2] :=
+  ((bp5 : ℚ_[2]) * 3476 ^ 2 + (bp4 : ℚ_[2]) * 3476 ^ 3
+    + (bp3 : ℚ_[2]) * 3476 ^ 4 + (bp2 : ℚ_[2]) * 3476 ^ 5
+    + (bp1 : ℚ_[2]) * 3476 ^ 6 + (bp0 : ℚ_[2]) * 3476 ^ 7) / 2
+
+theorem ubig0_errGe : ErrGe 2 (3228 : ℚ_[2]) := by
+  have h := errGe_natCast_of_factor (k := 2) (m := 807)
+    (r := 3228) (s := 2) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num)
+  exact_mod_cast h
+theorem ubig1_errGe : ErrGe 2 (1668 : ℚ_[2]) := by
+  have h := errGe_natCast_of_factor (k := 2) (m := 417)
+    (r := 1668) (s := 2) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num)
+  exact_mod_cast h
+theorem ubig2_errGe : ErrGe 5 (672 : ℚ_[2]) := by
+  have h := errGe_natCast_of_factor (k := 5) (m := 21)
+    (r := 672) (s := 5) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num)
+  exact_mod_cast h
+
+theorem uC_coordGe_zero : CoordGe 0 uC :=
+  ⟨errGe_mono (by norm_num) u0_errGe,
+    errGe_mono (by norm_num) u1_errGe,
+    errGe_mono (by norm_num) u2_errGe⟩
+theorem upC_coordGe_zero : CoordGe 0 upC := by
+  refine ⟨?_, ?_, ?_⟩ <;> simp only [upC]
+  · exact_mod_cast errGe_zero_intCast 28
+  · exact_mod_cast errGe_zero_intCast 4
+  · exact_mod_cast errGe_zero_intCast 32
+theorem ubigC_coordGe_zero : CoordGe 0 ubigC :=
+  ⟨errGe_mono (by norm_num) ubig0_errGe,
+    errGe_mono (by norm_num) ubig1_errGe,
+    errGe_mono (by norm_num) ubig2_errGe⟩
+
+/-- `u - u'` is `CoordGe 7` (`3228-28=3200=2^7·25`, etc.). -/
+theorem u_sub_up_coordGe : CoordGe 7 (subC uC upC) := by
+  refine ⟨?_, ?_, ?_⟩ <;> simp only [subC, uC, upC]
+  · have heq : u0 - 28 = (u0 - 3228) + 3200 := by ring
+    rw [heq]
+    apply errGe_add (errGe_mono (by norm_num) u0_approx_big)
+    have h := errGe_natCast_of_factor (k := 7) (m := 25)
+      (r := 3200) (s := 7) (by norm_num) (by norm_num)
+      (by norm_num) (by norm_num)
+    exact_mod_cast h
+  · have heq : u1 - 4 = (u1 - 1668) + 1664 := by ring
+    rw [heq]
+    apply errGe_add (errGe_mono (by norm_num) u1_approx_big)
+    have h := errGe_natCast_of_factor (k := 7) (m := 13)
+      (r := 1664) (s := 7) (by norm_num) (by norm_num)
+      (by norm_num) (by norm_num)
+    exact_mod_cast h
+  · have heq : u2 - 32 = (u2 - 672) + 640 := by ring
+    rw [heq]
+    apply errGe_add (errGe_mono (by norm_num) u2_approx_big)
+    have h := errGe_natCast_of_factor (k := 7) (m := 5)
+      (r := 640) (s := 7) (by norm_num) (by norm_num)
+      (by norm_num) (by norm_num)
+    exact_mod_cast h
+
+/-- `tCub - Abig` is `CoordGe 6`, `x0` coordinate
+(monomial approximation; every monomial error is
+in fact `ErrGe 7` after `/2`).  Split per coordinate
+and per monomial: the generated `errGe_approx_mul`
+trees are right-associated `c * (b * (u * …))`, so
+the monomials below are parenthesized to match
+(wave6's left-associated `heq` made unification
+assign the last `u`-factor as `y`, cascading into
+72 errors and a heartbeat timeout). -/
+theorem tCub_sub_Abig_x0_errGe :
+    ErrGe 6 (subC tCub Abig).x0 := by
+  have h0 : ErrGe 6 (((-2 : ℤ) : ℚ_[2]) * ((b0 : ℚ_[2]) * (u0 ^ 2 * u2)) / 2 - ((-2 : ℤ) : ℚ_[2]) * ((bp0 : ℚ_[2]) * ((3228 : ℚ_[2]) ^ 2 * (672 : ℚ_[2]))) / 2) :=
+    (errGe_div_two_of_approx (B := 6) (errGe_approx_mul (Kx := 100) (vx := 0) (Ky := 13) (vy := 8) (B
+      := 7) (by rw [sub_self]; exact errGe_zero 100) (errGe_zero_intCast (-2)) (errGe_zero_intCast (-2))
+      (errGe_approx_mul (Kx := 10) (vx := -1) (Ky := 14) (vy := 9) (B := 13) b0_approx b0_errGe
+      bp0_errGe (errGe_approx_mul (Kx := 14) (vx := 4) (Ky := 10) (vy := 5) (B := 14)
+      (errGe_approx_pow (n := 2) (B := 14) u0_approx_big u0_errGe ubig0_errGe (by norm_num) (by norm_num))
+      (errGe_pow_of_errGe u0_errGe 2) (errGe_pow_of_errGe ubig0_errGe 2) (errGe_mono (by norm_num)
+      u2_approx_big) u2_errGe ubig2_errGe (by norm_num) (by norm_num)) (errGe_mul
+      (errGe_pow_of_errGe u0_errGe 2) u2_errGe) (errGe_mul (errGe_pow_of_errGe ubig0_errGe 2)
+      ubig2_errGe) (by norm_num) (by norm_num)) (errGe_mul b0_errGe (errGe_mul (errGe_pow_of_errGe
+      u0_errGe 2) u2_errGe)) (errGe_mul bp0_errGe (errGe_mul (errGe_pow_of_errGe ubig0_errGe 2)
+      ubig2_errGe)) (by norm_num) (by norm_num)))
+  have h1 : ErrGe 6 (((-1 : ℤ) : ℚ_[2]) * ((b0 : ℚ_[2]) * (u0 * u1 ^ 2)) / 2 - ((-1 : ℤ) : ℚ_[2]) * ((bp0 : ℚ_[2]) * ((3228 : ℚ_[2]) * (1668 : ℚ_[2]) ^ 2)) / 2) :=
+    (errGe_div_two_of_approx (B := 6) (errGe_approx_mul (Kx := 100) (vx := 0) (Ky := 13) (vy := 5) (B := 7) (by rw [sub_self]; exact errGe_zero 100) (errGe_zero_intCast (-1)) (errGe_zero_intCast (-1)) (errGe_approx_mul (Kx := 10)
+      (vx := -1) (Ky := 14) (vy := 6) (B := 13) b0_approx b0_errGe bp0_errGe (errGe_approx_mul (Kx
+      := 12) (vx := 2) (Ky := 12) (vy := 4) (B := 14) u0_approx_big u0_errGe ubig0_errGe (errGe_mono
+      (by norm_num) (errGe_approx_pow (n := 2) (B := 12) u1_approx_big u1_errGe ubig1_errGe (by norm_num) (by norm_num))) (errGe_pow_of_errGe u1_errGe 2) (errGe_pow_of_errGe ubig1_errGe 2) (by norm_num)
+      (by norm_num)) (errGe_mul u0_errGe (errGe_pow_of_errGe u1_errGe 2)) (errGe_mul ubig0_errGe
+      (errGe_pow_of_errGe ubig1_errGe 2)) (by norm_num) (by norm_num)) (errGe_mul b0_errGe
+      (errGe_mul u0_errGe (errGe_pow_of_errGe u1_errGe 2))) (errGe_mul bp0_errGe (errGe_mul
+      ubig0_errGe (errGe_pow_of_errGe ubig1_errGe 2))) (by norm_num) (by norm_num)))
+  have h2 : ErrGe 6 (((3 : ℤ) : ℚ_[2]) * ((b0 : ℚ_[2]) * (u0 * (u1 * u2 ^ 2))) / 2 - ((3 : ℤ) : ℚ_[2]) * ((bp0 : ℚ_[2]) * ((3228 : ℚ_[2]) * ((1668 : ℚ_[2]) * (672 : ℚ_[2]) ^ 2))) / 2) :=
+    (errGe_div_two_of_approx (B := 6) (errGe_approx_mul (Kx := 100) (vx := 0) (Ky := 18)
+      (vy := 13) (B := 7) (by rw [sub_self]; exact errGe_zero 100) (errGe_zero_intCast 3) (errGe_zero_intCast
+      3) (errGe_approx_mul (Kx := 10) (vx := -1) (Ky := 19) (vy := 14) (B := 18) b0_approx b0_errGe
+      bp0_errGe (errGe_approx_mul (Kx := 12) (vx := 2) (Ky := 17) (vy := 12) (B := 19) u0_approx_big
+      u0_errGe ubig0_errGe (errGe_approx_mul (Kx := 10) (vx := 2) (Ky := 15) (vy := 10) (B := 17)
+      u1_approx_big u1_errGe ubig1_errGe (errGe_mono (by norm_num) (errGe_approx_pow (n := 2) (B := 15) u2_approx_big
+      u2_errGe ubig2_errGe (by norm_num) (by norm_num))) (errGe_pow_of_errGe u2_errGe 2)
+      (errGe_pow_of_errGe ubig2_errGe 2) (by norm_num) (by norm_num)) (errGe_mul u1_errGe
+      (errGe_pow_of_errGe u2_errGe 2)) (errGe_mul ubig1_errGe (errGe_pow_of_errGe ubig2_errGe 2))
+      (by norm_num) (by norm_num)) (errGe_mul u0_errGe (errGe_mul u1_errGe (errGe_pow_of_errGe
+      u2_errGe 2))) (errGe_mul ubig0_errGe (errGe_mul ubig1_errGe (errGe_pow_of_errGe ubig2_errGe
+      2))) (by norm_num) (by norm_num)) (errGe_mul b0_errGe (errGe_mul u0_errGe (errGe_mul u1_errGe
+      (errGe_pow_of_errGe u2_errGe 2)))) (errGe_mul bp0_errGe (errGe_mul ubig0_errGe (errGe_mul
+      ubig1_errGe (errGe_pow_of_errGe ubig2_errGe 2)))) (by norm_num) (by norm_num)))
+  have h3 : ErrGe 6 (((-1 : ℤ) : ℚ_[2]) * ((b0 : ℚ_[2]) * (u0 * u2 ^ 4)) / 2 - ((-1 : ℤ) : ℚ_[2]) * ((bp0 : ℚ_[2]) * ((3228 : ℚ_[2]) * (672 : ℚ_[2]) ^ 4)) / 2) :=
+    (errGe_div_two_of_approx (B := 6) (errGe_approx_mul (Kx := 100) (vx := 0) (Ky := 26) (vy := 21) (B := 7) (by rw [sub_self]; exact errGe_zero 100) (errGe_zero_intCast (-1)) (errGe_zero_intCast (-1)) (errGe_approx_mul (Kx := 10)
+      (vx := -1) (Ky := 27) (vy := 22) (B := 26) b0_approx b0_errGe bp0_errGe (errGe_approx_mul (Kx
+      := 12) (vx := 2) (Ky := 25) (vy := 20) (B := 27) u0_approx_big u0_errGe ubig0_errGe
+      (errGe_mono (by norm_num) (errGe_approx_pow (n := 4) (B := 25) u2_approx_big u2_errGe ubig2_errGe (by norm_num)
+      (by norm_num))) (errGe_pow_of_errGe u2_errGe 4) (errGe_pow_of_errGe ubig2_errGe 4) (by norm_num) (by norm_num)) (errGe_mul u0_errGe (errGe_pow_of_errGe u2_errGe 4)) (errGe_mul
+      ubig0_errGe (errGe_pow_of_errGe ubig2_errGe 4)) (by norm_num) (by norm_num)) (errGe_mul
+      b0_errGe (errGe_mul u0_errGe (errGe_pow_of_errGe u2_errGe 4))) (errGe_mul bp0_errGe (errGe_mul
+      ubig0_errGe (errGe_pow_of_errGe ubig2_errGe 4))) (by norm_num) (by norm_num)))
+  have h4 : ErrGe 6 (((1 : ℤ) : ℚ_[2]) * ((b1 : ℚ_[2]) * u0 ^ 2) / 2 - ((1 : ℤ) : ℚ_[2]) * ((bp1 : ℚ_[2]) * (3228 : ℚ_[2]) ^ 2) / 2) :=
+    (errGe_div_two_of_approx (B := 6) (errGe_approx_mul (Kx := 100) (vx := 0) (Ky := 11)
+      (vy := 1) (B := 7) (by rw [sub_self]; exact errGe_zero 100) (errGe_zero_intCast 1) (errGe_zero_intCast
+      1) (errGe_approx_mul (Kx := 10) (vx := -3) (Ky := 14) (vy := 4) (B := 11) b1_approx b1_errGe
+      bp1_errGe (errGe_mono (by norm_num) (errGe_approx_pow (n := 2) (B := 14) u0_approx_big u0_errGe ubig0_errGe (by norm_num) (by norm_num))) (errGe_pow_of_errGe u0_errGe 2) (errGe_pow_of_errGe ubig0_errGe 2)
+      (by norm_num) (by norm_num)) (errGe_mul b1_errGe (errGe_pow_of_errGe u0_errGe 2)) (errGe_mul
+      bp1_errGe (errGe_pow_of_errGe ubig0_errGe 2)) (by norm_num) (by norm_num)))
+  have h5 : ErrGe 6 (((-2 : ℤ) : ℚ_[2]) * ((b1 : ℚ_[2]) * (u0 * (u1 * u2))) / 2 - ((-2 : ℤ) : ℚ_[2]) * ((bp1 : ℚ_[2]) * ((3228 : ℚ_[2]) * ((1668 : ℚ_[2]) * (672 : ℚ_[2])))) / 2) :=
+    (errGe_div_two_of_approx (B := 6) (errGe_approx_mul (Kx := 100) (vx := 0) (Ky := 11) (vy := 6) (B := 7) (by rw [sub_self]; exact errGe_zero 100) (errGe_zero_intCast (-2)) (errGe_zero_intCast (-2)) (errGe_approx_mul (Kx := 10)
+      (vx := -3) (Ky := 14) (vy := 9) (B := 11) b1_approx b1_errGe bp1_errGe (errGe_approx_mul (Kx
+      := 12) (vx := 2) (Ky := 12) (vy := 7) (B := 14) u0_approx_big u0_errGe ubig0_errGe
+      (errGe_approx_mul (Kx := 10) (vx := 2) (Ky := 10) (vy := 5) (B := 12) u1_approx_big u1_errGe
+      ubig1_errGe (errGe_mono (by norm_num) u2_approx_big) u2_errGe ubig2_errGe (by norm_num) (by norm_num)) (errGe_mul u1_errGe u2_errGe) (errGe_mul ubig1_errGe ubig2_errGe) (by norm_num) (by norm_num)) (errGe_mul u0_errGe (errGe_mul u1_errGe u2_errGe)) (errGe_mul ubig0_errGe
+      (errGe_mul ubig1_errGe ubig2_errGe)) (by norm_num) (by norm_num)) (errGe_mul b1_errGe
+      (errGe_mul u0_errGe (errGe_mul u1_errGe u2_errGe))) (errGe_mul bp1_errGe (errGe_mul
+      ubig0_errGe (errGe_mul ubig1_errGe ubig2_errGe))) (by norm_num) (by norm_num)))
+  have h6 : ErrGe 6 (((1 : ℤ) : ℚ_[2]) * ((b1 : ℚ_[2]) * (u0 * u2 ^ 3)) / 2 - ((1 : ℤ) : ℚ_[2]) * ((bp1 : ℚ_[2]) * ((3228 : ℚ_[2]) * (672 : ℚ_[2]) ^ 3)) / 2) :=
+    (errGe_div_two_of_approx (B := 6) (errGe_approx_mul (Kx :=
+      100) (vx := 0) (Ky := 19) (vy := 14) (B := 7) (by rw [sub_self]; exact errGe_zero 100)
+      (errGe_zero_intCast 1) (errGe_zero_intCast 1) (errGe_approx_mul (Kx := 10) (vx := -3) (Ky :=
+      22) (vy := 17) (B := 19) b1_approx b1_errGe bp1_errGe (errGe_approx_mul (Kx := 12) (vx := 2)
+      (Ky := 20) (vy := 15) (B := 22) u0_approx_big u0_errGe ubig0_errGe (errGe_mono (by norm_num)
+      (errGe_approx_pow (n := 3) (B := 20) u2_approx_big u2_errGe ubig2_errGe (by norm_num) (by norm_num)))
+      (errGe_pow_of_errGe u2_errGe 3) (errGe_pow_of_errGe ubig2_errGe 3) (by norm_num) (by norm_num)) (errGe_mul u0_errGe (errGe_pow_of_errGe u2_errGe 3)) (errGe_mul ubig0_errGe
+      (errGe_pow_of_errGe ubig2_errGe 3)) (by norm_num) (by norm_num)) (errGe_mul b1_errGe
+      (errGe_mul u0_errGe (errGe_pow_of_errGe u2_errGe 3))) (errGe_mul bp1_errGe (errGe_mul
+      ubig0_errGe (errGe_pow_of_errGe ubig2_errGe 3))) (by norm_num) (by norm_num)))
+  have h7 : ErrGe 6 (((1 : ℤ) : ℚ_[2]) * ((b2 : ℚ_[2]) * (u0 * u1)) / 2 - ((1 : ℤ) : ℚ_[2]) * ((bp2 : ℚ_[2]) * ((3228 : ℚ_[2]) * (1668 : ℚ_[2]))) / 2) :=
+    (errGe_div_two_of_approx (B := 6) (errGe_approx_mul (Kx := 100) (vx := 0) (Ky := 8) (vy
+      := 0) (B := 7) (by rw [sub_self]; exact errGe_zero 100) (errGe_zero_intCast 1) (errGe_zero_intCast 1)
+      (errGe_approx_mul (Kx := 10) (vx := -4) (Ky := 12) (vy := 4) (B := 8) b2_approx b2_errGe
+      bp2_errGe (errGe_approx_mul (Kx := 12) (vx := 2) (Ky := 10) (vy := 2) (B := 12) u0_approx_big
+      u0_errGe ubig0_errGe (errGe_mono (by norm_num) u1_approx_big) u1_errGe ubig1_errGe (by norm_num) (by norm_num)) (errGe_mul u0_errGe u1_errGe) (errGe_mul ubig0_errGe ubig1_errGe) (by norm_num) (by norm_num)) (errGe_mul b2_errGe (errGe_mul u0_errGe u1_errGe)) (errGe_mul
+      bp2_errGe (errGe_mul ubig0_errGe ubig1_errGe)) (by norm_num) (by norm_num)))
+  have h8 : ErrGe 6 (((-1 : ℤ) : ℚ_[2]) * ((b2 : ℚ_[2]) * (u0 * u2 ^ 2)) / 2 - ((-1 : ℤ) : ℚ_[2]) * ((bp2 : ℚ_[2]) * ((3228 : ℚ_[2]) * (672 : ℚ_[2]) ^ 2)) / 2) :=
+    (errGe_div_two_of_approx (B := 6) (errGe_approx_mul (Kx := 100) (vx := 0) (Ky := 13) (vy := 8) (B := 7) (by rw [sub_self]; exact errGe_zero 100) (errGe_zero_intCast (-1)) (errGe_zero_intCast (-1)) (errGe_approx_mul (Kx :=
+      10) (vx := -4) (Ky := 17) (vy := 12) (B := 13) b2_approx b2_errGe bp2_errGe (errGe_approx_mul
+      (Kx := 12) (vx := 2) (Ky := 15) (vy := 10) (B := 17) u0_approx_big u0_errGe ubig0_errGe
+      (errGe_mono (by norm_num) (errGe_approx_pow (n := 2) (B := 15) u2_approx_big u2_errGe ubig2_errGe (by norm_num)
+      (by norm_num))) (errGe_pow_of_errGe u2_errGe 2) (errGe_pow_of_errGe ubig2_errGe 2) (by norm_num) (by norm_num)) (errGe_mul u0_errGe (errGe_pow_of_errGe u2_errGe 2)) (errGe_mul
+      ubig0_errGe (errGe_pow_of_errGe ubig2_errGe 2)) (by norm_num) (by norm_num)) (errGe_mul
+      b2_errGe (errGe_mul u0_errGe (errGe_pow_of_errGe u2_errGe 2))) (errGe_mul bp2_errGe (errGe_mul
+      ubig0_errGe (errGe_pow_of_errGe ubig2_errGe 2))) (by norm_num) (by norm_num)))
+  have h9 : ErrGe 6 (((1 : ℤ) : ℚ_[2]) * ((b3 : ℚ_[2]) * (u0 * u2)) / 2 - ((1 : ℤ) : ℚ_[2]) * ((bp3 : ℚ_[2]) * ((3228 : ℚ_[2]) * (672 : ℚ_[2]))) / 2) :=
+    (errGe_div_two_of_approx (B := 6) (errGe_approx_mul (Kx := 100) (vx := 0) (Ky := 11)
+      (vy := 6) (B := 7) (by rw [sub_self]; exact errGe_zero 100) (errGe_zero_intCast 1) (errGe_zero_intCast
+      1) (errGe_approx_mul (Kx := 10) (vx := -1) (Ky := 12) (vy := 7) (B := 11) b3_approx b3_errGe
+      bp3_errGe (errGe_approx_mul (Kx := 12) (vx := 2) (Ky := 10) (vy := 5) (B := 12) u0_approx_big
+      u0_errGe ubig0_errGe (errGe_mono (by norm_num) u2_approx_big) u2_errGe ubig2_errGe (by norm_num) (by norm_num)) (errGe_mul u0_errGe u2_errGe) (errGe_mul ubig0_errGe ubig2_errGe) (by norm_num) (by norm_num)) (errGe_mul b3_errGe (errGe_mul u0_errGe u2_errGe)) (errGe_mul
+      bp3_errGe (errGe_mul ubig0_errGe ubig2_errGe)) (by norm_num) (by norm_num)))
+  have h10 : ErrGe 6 (((-1 : ℤ) : ℚ_[2]) * ((b4 : ℚ_[2]) * u0) / 2 - ((-1 : ℤ) : ℚ_[2]) * ((bp4 : ℚ_[2]) * (3228 : ℚ_[2])) / 2) :=
+    (errGe_div_two_of_approx (B := 6) (errGe_approx_mul (Kx := 100) (vx := 0) (Ky := 10) (vy := 0) (B := 7) (by rw [sub_self]; exact errGe_zero 100) (errGe_zero_intCast (-1)) (errGe_zero_intCast (-1)) (errGe_approx_mul (Kx := 10)
+      (vx := -2) (Ky := 12) (vy := 2) (B := 10) b4_approx b4_errGe bp4_errGe (errGe_mono (by norm_num) u0_approx_big) u0_errGe ubig0_errGe (by norm_num) (by norm_num)) (errGe_mul b4_errGe
+      u0_errGe) (errGe_mul bp4_errGe ubig0_errGe) (by norm_num) (by norm_num)))
+  have heq : (subC tCub Abig).x0 =
+      (((-2 : ℤ) : ℚ_[2]) * ((b0 : ℚ_[2]) * (u0 ^ 2 * u2)) / 2 - ((-2 : ℤ) : ℚ_[2]) * ((bp0 : ℚ_[2]) * ((3228 : ℚ_[2]) ^ 2 * (672 : ℚ_[2]))) / 2) +
+      ((((-1 : ℤ) : ℚ_[2]) * ((b0 : ℚ_[2]) * (u0 * u1 ^ 2)) / 2 - ((-1 : ℤ) : ℚ_[2]) * ((bp0 : ℚ_[2]) * ((3228 : ℚ_[2]) * (1668 : ℚ_[2]) ^ 2)) / 2) +
+      ((((3 : ℤ) : ℚ_[2]) * ((b0 : ℚ_[2]) * (u0 * (u1 * u2 ^ 2))) / 2 - ((3 : ℤ) : ℚ_[2]) * ((bp0 : ℚ_[2]) * ((3228 : ℚ_[2]) * ((1668 : ℚ_[2]) * (672 : ℚ_[2]) ^ 2))) / 2) +
+      ((((-1 : ℤ) : ℚ_[2]) * ((b0 : ℚ_[2]) * (u0 * u2 ^ 4)) / 2 - ((-1 : ℤ) : ℚ_[2]) * ((bp0 : ℚ_[2]) * ((3228 : ℚ_[2]) * (672 : ℚ_[2]) ^ 4)) / 2) +
+      ((((1 : ℤ) : ℚ_[2]) * ((b1 : ℚ_[2]) * u0 ^ 2) / 2 - ((1 : ℤ) : ℚ_[2]) * ((bp1 : ℚ_[2]) * (3228 : ℚ_[2]) ^ 2) / 2) +
+      ((((-2 : ℤ) : ℚ_[2]) * ((b1 : ℚ_[2]) * (u0 * (u1 * u2))) / 2 - ((-2 : ℤ) : ℚ_[2]) * ((bp1 : ℚ_[2]) * ((3228 : ℚ_[2]) * ((1668 : ℚ_[2]) * (672 : ℚ_[2])))) / 2) +
+      ((((1 : ℤ) : ℚ_[2]) * ((b1 : ℚ_[2]) * (u0 * u2 ^ 3)) / 2 - ((1 : ℤ) : ℚ_[2]) * ((bp1 : ℚ_[2]) * ((3228 : ℚ_[2]) * (672 : ℚ_[2]) ^ 3)) / 2) +
+      ((((1 : ℤ) : ℚ_[2]) * ((b2 : ℚ_[2]) * (u0 * u1)) / 2 - ((1 : ℤ) : ℚ_[2]) * ((bp2 : ℚ_[2]) * ((3228 : ℚ_[2]) * (1668 : ℚ_[2]))) / 2) +
+      ((((-1 : ℤ) : ℚ_[2]) * ((b2 : ℚ_[2]) * (u0 * u2 ^ 2)) / 2 - ((-1 : ℤ) : ℚ_[2]) * ((bp2 : ℚ_[2]) * ((3228 : ℚ_[2]) * (672 : ℚ_[2]) ^ 2)) / 2) +
+      ((((1 : ℤ) : ℚ_[2]) * ((b3 : ℚ_[2]) * (u0 * u2)) / 2 - ((1 : ℤ) : ℚ_[2]) * ((bp3 : ℚ_[2]) * ((3228 : ℚ_[2]) * (672 : ℚ_[2]))) / 2) +
+      ((((-1 : ℤ) : ℚ_[2]) * ((b4 : ℚ_[2]) * u0) / 2 - ((-1 : ℤ) : ℚ_[2]) * ((bp4 : ℚ_[2]) * (3228 : ℚ_[2])) / 2))))))))))) := by
+    simp [subC, tCub, Abig, tcubOf, uC, ubigC]
+    ring
+  rw [heq]
+  exact errGe_add h0 (errGe_add h1 (errGe_add h2 (errGe_add h3 (errGe_add h4 (errGe_add h5 (errGe_add h6 (errGe_add h7 (errGe_add h8 (errGe_add h9 h10)))))))))
+
+/-- `tCub - Abig` is `CoordGe 6`, `x1` coordinate
+(see `tCub_sub_Abig_x0_errGe`). -/
+theorem tCub_sub_Abig_x1_errGe :
+    ErrGe 6 (subC tCub Abig).x1 := by
+  have h0 : ErrGe 6 (((1 : ℤ) : ℚ_[2]) * ((b0 : ℚ_[2]) * u0 ^ 2) / 2 - ((1 : ℤ) : ℚ_[2]) * ((bp0 : ℚ_[2]) * (3228 : ℚ_[2]) ^ 2) / 2) :=
+    (errGe_div_two_of_approx (B := 6) (errGe_approx_mul (Kx := 100) (vx := 0) (Ky := 13) (vy := 3) (B
+      := 7) (by rw [sub_self]; exact errGe_zero 100) (errGe_zero_intCast 1) (errGe_zero_intCast 1)
+      (errGe_approx_mul (Kx := 10) (vx := -1) (Ky := 14) (vy := 4) (B := 13) b0_approx b0_errGe
+      bp0_errGe (errGe_mono (by norm_num) (errGe_approx_pow (n := 2) (B := 14) u0_approx_big u0_errGe ubig0_errGe (by norm_num) (by norm_num))) (errGe_pow_of_errGe u0_errGe 2) (errGe_pow_of_errGe ubig0_errGe 2)
+      (by norm_num) (by norm_num)) (errGe_mul b0_errGe (errGe_pow_of_errGe u0_errGe 2)) (errGe_mul
+      bp0_errGe (errGe_pow_of_errGe ubig0_errGe 2)) (by norm_num) (by norm_num)))
+  have h1 : ErrGe 6 (((-4 : ℤ) : ℚ_[2]) * ((b0 : ℚ_[2]) * (u0 * (u1 * u2))) / 2 - ((-4 : ℤ) : ℚ_[2]) * ((bp0 : ℚ_[2]) * ((3228 : ℚ_[2]) * ((1668 : ℚ_[2]) * (672 : ℚ_[2])))) / 2) :=
+    (errGe_div_two_of_approx (B := 6) (errGe_approx_mul (Kx := 100) (vx := 0) (Ky := 13) (vy := 8) (B := 7) (by rw [sub_self]; exact errGe_zero 100) (errGe_zero_intCast (-4)) (errGe_zero_intCast (-4)) (errGe_approx_mul (Kx := 10)
+      (vx := -1) (Ky := 14) (vy := 9) (B := 13) b0_approx b0_errGe bp0_errGe (errGe_approx_mul (Kx
+      := 12) (vx := 2) (Ky := 12) (vy := 7) (B := 14) u0_approx_big u0_errGe ubig0_errGe
+      (errGe_approx_mul (Kx := 10) (vx := 2) (Ky := 10) (vy := 5) (B := 12) u1_approx_big u1_errGe
+      ubig1_errGe (errGe_mono (by norm_num) u2_approx_big) u2_errGe ubig2_errGe (by norm_num) (by norm_num)) (errGe_mul u1_errGe u2_errGe) (errGe_mul ubig1_errGe ubig2_errGe) (by norm_num) (by norm_num)) (errGe_mul u0_errGe (errGe_mul u1_errGe u2_errGe)) (errGe_mul ubig0_errGe
+      (errGe_mul ubig1_errGe ubig2_errGe)) (by norm_num) (by norm_num)) (errGe_mul b0_errGe
+      (errGe_mul u0_errGe (errGe_mul u1_errGe u2_errGe))) (errGe_mul bp0_errGe (errGe_mul
+      ubig0_errGe (errGe_mul ubig1_errGe ubig2_errGe))) (by norm_num) (by norm_num)))
+  have h2 : ErrGe 6 (((1 : ℤ) : ℚ_[2]) * ((b0 : ℚ_[2]) * (u0 * u2 ^ 3)) / 2 - ((1 : ℤ) : ℚ_[2]) * ((bp0 : ℚ_[2]) * ((3228 : ℚ_[2]) * (672 : ℚ_[2]) ^ 3)) / 2) :=
+    (errGe_div_two_of_approx (B := 6) (errGe_approx_mul (Kx :=
+      100) (vx := 0) (Ky := 21) (vy := 16) (B := 7) (by rw [sub_self]; exact errGe_zero 100)
+      (errGe_zero_intCast 1) (errGe_zero_intCast 1) (errGe_approx_mul (Kx := 10) (vx := -1) (Ky :=
+      22) (vy := 17) (B := 21) b0_approx b0_errGe bp0_errGe (errGe_approx_mul (Kx := 12) (vx := 2)
+      (Ky := 20) (vy := 15) (B := 22) u0_approx_big u0_errGe ubig0_errGe (errGe_mono (by norm_num)
+      (errGe_approx_pow (n := 3) (B := 20) u2_approx_big u2_errGe ubig2_errGe (by norm_num) (by norm_num)))
+      (errGe_pow_of_errGe u2_errGe 3) (errGe_pow_of_errGe ubig2_errGe 3) (by norm_num) (by norm_num)) (errGe_mul u0_errGe (errGe_pow_of_errGe u2_errGe 3)) (errGe_mul ubig0_errGe
+      (errGe_pow_of_errGe ubig2_errGe 3)) (by norm_num) (by norm_num)) (errGe_mul b0_errGe
+      (errGe_mul u0_errGe (errGe_pow_of_errGe u2_errGe 3))) (errGe_mul bp0_errGe (errGe_mul
+      ubig0_errGe (errGe_pow_of_errGe ubig2_errGe 3))) (by norm_num) (by norm_num)))
+  have h3 : ErrGe 6 (((-1 : ℤ) : ℚ_[2]) * ((b0 : ℚ_[2]) * u1 ^ 3) / 2 - ((-1 : ℤ) : ℚ_[2]) * ((bp0 : ℚ_[2]) * (1668 : ℚ_[2]) ^ 3) / 2) :=
+    (errGe_div_two_of_approx (B := 6) (errGe_approx_mul (Kx := 100) (vx := 0) (Ky := 13)
+      (vy := 5) (B := 7) (by rw [sub_self]; exact errGe_zero 100) (errGe_zero_intCast (-1)) (errGe_zero_intCast (-1)) (errGe_approx_mul (Kx := 10) (vx := -1) (Ky := 14) (vy := 6) (B := 13) b0_approx b0_errGe
+      bp0_errGe (errGe_mono (by norm_num) (errGe_approx_pow (n := 3) (B := 14) u1_approx_big u1_errGe ubig1_errGe (by norm_num) (by norm_num))) (errGe_pow_of_errGe u1_errGe 3) (errGe_pow_of_errGe ubig1_errGe 3)
+      (by norm_num) (by norm_num)) (errGe_mul b0_errGe (errGe_pow_of_errGe u1_errGe 3)) (errGe_mul
+      bp0_errGe (errGe_pow_of_errGe ubig1_errGe 3)) (by norm_num) (by norm_num)))
+  have h4 : ErrGe 6 (((3 : ℤ) : ℚ_[2]) * ((b0 : ℚ_[2]) * (u1 ^ 2 * u2 ^ 2)) / 2 - ((3 : ℤ) : ℚ_[2]) * ((bp0 : ℚ_[2]) * ((1668 : ℚ_[2]) ^ 2 * (672 : ℚ_[2]) ^ 2)) / 2) :=
+    (errGe_div_two_of_approx (B := 6) (errGe_approx_mul (Kx := 100) (vx := 0) (Ky := 18) (vy := 13) (B := 7) (by rw [sub_self]; exact errGe_zero 100) (errGe_zero_intCast 3) (errGe_zero_intCast 3) (errGe_approx_mul (Kx := 10) (vx
+      := -1) (Ky := 19) (vy := 14) (B := 18) b0_approx b0_errGe bp0_errGe (errGe_approx_mul (Kx :=
+      12) (vx := 4) (Ky := 15) (vy := 10) (B := 19) (errGe_approx_pow (n := 2) (B := 12) u1_approx_big u1_errGe
+      ubig1_errGe (by norm_num) (by norm_num)) (errGe_pow_of_errGe u1_errGe 2) (errGe_pow_of_errGe
+      ubig1_errGe 2) (errGe_mono (by norm_num) (errGe_approx_pow (n := 2) (B := 15) u2_approx_big u2_errGe ubig2_errGe
+      (by norm_num) (by norm_num))) (errGe_pow_of_errGe u2_errGe 2) (errGe_pow_of_errGe ubig2_errGe
+      2) (by norm_num) (by norm_num)) (errGe_mul (errGe_pow_of_errGe u1_errGe 2) (errGe_pow_of_errGe
+      u2_errGe 2)) (errGe_mul (errGe_pow_of_errGe ubig1_errGe 2) (errGe_pow_of_errGe ubig2_errGe 2))
+      (by norm_num) (by norm_num)) (errGe_mul b0_errGe (errGe_mul (errGe_pow_of_errGe u1_errGe 2)
+      (errGe_pow_of_errGe u2_errGe 2))) (errGe_mul bp0_errGe (errGe_mul (errGe_pow_of_errGe
+      ubig1_errGe 2) (errGe_pow_of_errGe ubig2_errGe 2))) (by norm_num) (by norm_num)))
+  have h5 : ErrGe 6 (((-1 : ℤ) : ℚ_[2]) * ((b0 : ℚ_[2]) * (u1 * u2 ^ 4)) / 2 - ((-1 : ℤ) : ℚ_[2]) * ((bp0 : ℚ_[2]) * ((1668 : ℚ_[2]) * (672 : ℚ_[2]) ^ 4)) / 2) :=
+    (errGe_div_two_of_approx (B := 6) (errGe_approx_mul (Kx :=
+      100) (vx := 0) (Ky := 26) (vy := 21) (B := 7) (by rw [sub_self]; exact errGe_zero 100)
+      (errGe_zero_intCast (-1)) (errGe_zero_intCast (-1)) (errGe_approx_mul (Kx := 10) (vx := -1) (Ky :=
+      27) (vy := 22) (B := 26) b0_approx b0_errGe bp0_errGe (errGe_approx_mul (Kx := 10) (vx := 2)
+      (Ky := 25) (vy := 20) (B := 27) u1_approx_big u1_errGe ubig1_errGe (errGe_mono (by norm_num)
+      (errGe_approx_pow (n := 4) (B := 25) u2_approx_big u2_errGe ubig2_errGe (by norm_num) (by norm_num)))
+      (errGe_pow_of_errGe u2_errGe 4) (errGe_pow_of_errGe ubig2_errGe 4) (by norm_num) (by norm_num)) (errGe_mul u1_errGe (errGe_pow_of_errGe u2_errGe 4)) (errGe_mul ubig1_errGe
+      (errGe_pow_of_errGe ubig2_errGe 4)) (by norm_num) (by norm_num)) (errGe_mul b0_errGe
+      (errGe_mul u1_errGe (errGe_pow_of_errGe u2_errGe 4))) (errGe_mul bp0_errGe (errGe_mul
+      ubig1_errGe (errGe_pow_of_errGe ubig2_errGe 4))) (by norm_num) (by norm_num)))
+  have h6 : ErrGe 6 (((2 : ℤ) : ℚ_[2]) * ((b1 : ℚ_[2]) * (u0 * u1)) / 2 - ((2 : ℤ) : ℚ_[2]) * ((bp1 : ℚ_[2]) * ((3228 : ℚ_[2]) * (1668 : ℚ_[2]))) / 2) :=
+    (errGe_div_two_of_approx (B := 6) (errGe_approx_mul (Kx := 100) (vx := 0) (Ky := 9) (vy
+      := 1) (B := 7) (by rw [sub_self]; exact errGe_zero 100) (errGe_zero_intCast 2) (errGe_zero_intCast 2)
+      (errGe_approx_mul (Kx := 10) (vx := -3) (Ky := 12) (vy := 4) (B := 9) b1_approx b1_errGe
+      bp1_errGe (errGe_approx_mul (Kx := 12) (vx := 2) (Ky := 10) (vy := 2) (B := 12) u0_approx_big
+      u0_errGe ubig0_errGe (errGe_mono (by norm_num) u1_approx_big) u1_errGe ubig1_errGe (by norm_num) (by norm_num)) (errGe_mul u0_errGe u1_errGe) (errGe_mul ubig0_errGe ubig1_errGe) (by norm_num) (by norm_num)) (errGe_mul b1_errGe (errGe_mul u0_errGe u1_errGe)) (errGe_mul
+      bp1_errGe (errGe_mul ubig0_errGe ubig1_errGe)) (by norm_num) (by norm_num)))
+  have h7 : ErrGe 6 (((-1 : ℤ) : ℚ_[2]) * ((b1 : ℚ_[2]) * (u0 * u2 ^ 2)) / 2 - ((-1 : ℤ) : ℚ_[2]) * ((bp1 : ℚ_[2]) * ((3228 : ℚ_[2]) * (672 : ℚ_[2]) ^ 2)) / 2) :=
+    (errGe_div_two_of_approx (B := 6) (errGe_approx_mul (Kx := 100) (vx := 0) (Ky := 14) (vy := 9) (B := 7) (by rw [sub_self]; exact errGe_zero 100) (errGe_zero_intCast (-1)) (errGe_zero_intCast (-1)) (errGe_approx_mul (Kx :=
+      10) (vx := -3) (Ky := 17) (vy := 12) (B := 14) b1_approx b1_errGe bp1_errGe (errGe_approx_mul
+      (Kx := 12) (vx := 2) (Ky := 15) (vy := 10) (B := 17) u0_approx_big u0_errGe ubig0_errGe
+      (errGe_mono (by norm_num) (errGe_approx_pow (n := 2) (B := 15) u2_approx_big u2_errGe ubig2_errGe (by norm_num)
+      (by norm_num))) (errGe_pow_of_errGe u2_errGe 2) (errGe_pow_of_errGe ubig2_errGe 2) (by norm_num) (by norm_num)) (errGe_mul u0_errGe (errGe_pow_of_errGe u2_errGe 2)) (errGe_mul
+      ubig0_errGe (errGe_pow_of_errGe ubig2_errGe 2)) (by norm_num) (by norm_num)) (errGe_mul
+      b1_errGe (errGe_mul u0_errGe (errGe_pow_of_errGe u2_errGe 2))) (errGe_mul bp1_errGe (errGe_mul
+      ubig0_errGe (errGe_pow_of_errGe ubig2_errGe 2))) (by norm_num) (by norm_num)))
+  have h8 : ErrGe 6 (((-2 : ℤ) : ℚ_[2]) * ((b1 : ℚ_[2]) * (u1 ^ 2 * u2)) / 2 - ((-2 : ℤ) : ℚ_[2]) * ((bp1 : ℚ_[2]) * ((1668 : ℚ_[2]) ^ 2 * (672 : ℚ_[2]))) / 2) :=
+    (errGe_div_two_of_approx (B := 6) (errGe_approx_mul (Kx := 100) (vx := 0) (Ky := 11)
+      (vy := 6) (B := 7) (by rw [sub_self]; exact errGe_zero 100) (errGe_zero_intCast (-2)) (errGe_zero_intCast (-2)) (errGe_approx_mul (Kx := 10) (vx := -3) (Ky := 14) (vy := 9) (B := 11) b1_approx b1_errGe
+      bp1_errGe (errGe_approx_mul (Kx := 12) (vx := 4) (Ky := 10) (vy := 5) (B := 14)
+      (errGe_approx_pow (n := 2) (B := 12) u1_approx_big u1_errGe ubig1_errGe (by norm_num) (by norm_num))
+      (errGe_pow_of_errGe u1_errGe 2) (errGe_pow_of_errGe ubig1_errGe 2) (errGe_mono (by norm_num)
+      u2_approx_big) u2_errGe ubig2_errGe (by norm_num) (by norm_num)) (errGe_mul
+      (errGe_pow_of_errGe u1_errGe 2) u2_errGe) (errGe_mul (errGe_pow_of_errGe ubig1_errGe 2)
+      ubig2_errGe) (by norm_num) (by norm_num)) (errGe_mul b1_errGe (errGe_mul (errGe_pow_of_errGe
+      u1_errGe 2) u2_errGe)) (errGe_mul bp1_errGe (errGe_mul (errGe_pow_of_errGe ubig1_errGe 2)
+      ubig2_errGe)) (by norm_num) (by norm_num)))
+  have h9 : ErrGe 6 (((1 : ℤ) : ℚ_[2]) * ((b1 : ℚ_[2]) * (u1 * u2 ^ 3)) / 2 - ((1 : ℤ) : ℚ_[2]) * ((bp1 : ℚ_[2]) * ((1668 : ℚ_[2]) * (672 : ℚ_[2]) ^ 3)) / 2) :=
+    (errGe_div_two_of_approx (B := 6) (errGe_approx_mul (Kx := 100) (vx := 0) (Ky := 19) (vy := 14) (B := 7) (by rw [sub_self]; exact errGe_zero 100) (errGe_zero_intCast 1) (errGe_zero_intCast 1) (errGe_approx_mul (Kx := 10) (vx
+      := -3) (Ky := 22) (vy := 17) (B := 19) b1_approx b1_errGe bp1_errGe (errGe_approx_mul (Kx :=
+      10) (vx := 2) (Ky := 20) (vy := 15) (B := 22) u1_approx_big u1_errGe ubig1_errGe (errGe_mono
+      (by norm_num) (errGe_approx_pow (n := 3) (B := 20) u2_approx_big u2_errGe ubig2_errGe (by norm_num) (by norm_num))) (errGe_pow_of_errGe u2_errGe 3) (errGe_pow_of_errGe ubig2_errGe 3) (by norm_num)
+      (by norm_num)) (errGe_mul u1_errGe (errGe_pow_of_errGe u2_errGe 3)) (errGe_mul ubig1_errGe
+      (errGe_pow_of_errGe ubig2_errGe 3)) (by norm_num) (by norm_num)) (errGe_mul b1_errGe
+      (errGe_mul u1_errGe (errGe_pow_of_errGe u2_errGe 3))) (errGe_mul bp1_errGe (errGe_mul
+      ubig1_errGe (errGe_pow_of_errGe ubig2_errGe 3))) (by norm_num) (by norm_num)))
+  have h10 : ErrGe 6 (((1 : ℤ) : ℚ_[2]) * ((b2 : ℚ_[2]) * (u0 * u2)) / 2 - ((1 : ℤ) : ℚ_[2]) * ((bp2 : ℚ_[2]) * ((3228 : ℚ_[2]) * (672 : ℚ_[2]))) / 2) :=
+    (errGe_div_two_of_approx (B := 6) (errGe_approx_mul (Kx := 100) (vx := 0) (Ky := 8) (vy
+      := 3) (B := 7) (by rw [sub_self]; exact errGe_zero 100) (errGe_zero_intCast 1) (errGe_zero_intCast 1)
+      (errGe_approx_mul (Kx := 10) (vx := -4) (Ky := 12) (vy := 7) (B := 8) b2_approx b2_errGe
+      bp2_errGe (errGe_approx_mul (Kx := 12) (vx := 2) (Ky := 10) (vy := 5) (B := 12) u0_approx_big
+      u0_errGe ubig0_errGe (errGe_mono (by norm_num) u2_approx_big) u2_errGe ubig2_errGe (by norm_num) (by norm_num)) (errGe_mul u0_errGe u2_errGe) (errGe_mul ubig0_errGe ubig2_errGe) (by norm_num) (by norm_num)) (errGe_mul b2_errGe (errGe_mul u0_errGe u2_errGe)) (errGe_mul
+      bp2_errGe (errGe_mul ubig0_errGe ubig2_errGe)) (by norm_num) (by norm_num)))
+  have h11 : ErrGe 6 (((1 : ℤ) : ℚ_[2]) * ((b2 : ℚ_[2]) * u1 ^ 2) / 2 - ((1 : ℤ) : ℚ_[2]) * ((bp2 : ℚ_[2]) * (1668 : ℚ_[2]) ^ 2) / 2) :=
+    (errGe_div_two_of_approx (B := 6) (errGe_approx_mul (Kx := 100) (vx := 0) (Ky := 8) (vy := 0) (B := 7) (by rw [sub_self]; exact errGe_zero 100) (errGe_zero_intCast 1) (errGe_zero_intCast 1) (errGe_approx_mul (Kx :=
+      10) (vx := -4) (Ky := 12) (vy := 4) (B := 8) b2_approx b2_errGe bp2_errGe (errGe_mono (by norm_num) (errGe_approx_pow (n := 2) (B := 12) u1_approx_big u1_errGe ubig1_errGe (by norm_num) (by norm_num)))
+      (errGe_pow_of_errGe u1_errGe 2) (errGe_pow_of_errGe ubig1_errGe 2) (by norm_num) (by norm_num)) (errGe_mul b2_errGe (errGe_pow_of_errGe u1_errGe 2)) (errGe_mul bp2_errGe
+      (errGe_pow_of_errGe ubig1_errGe 2)) (by norm_num) (by norm_num)))
+  have h12 : ErrGe 6 (((-1 : ℤ) : ℚ_[2]) * ((b2 : ℚ_[2]) * (u1 * u2 ^ 2)) / 2 - ((-1 : ℤ) : ℚ_[2]) * ((bp2 : ℚ_[2]) * ((1668 : ℚ_[2]) * (672 : ℚ_[2]) ^ 2)) / 2) :=
+    (errGe_div_two_of_approx (B := 6) (errGe_approx_mul (Kx := 100) (vx := 0) (Ky := 13) (vy := 8) (B := 7) (by rw [sub_self]; exact errGe_zero 100) (errGe_zero_intCast (-1)) (errGe_zero_intCast (-1)) (errGe_approx_mul (Kx := 10)
+      (vx := -4) (Ky := 17) (vy := 12) (B := 13) b2_approx b2_errGe bp2_errGe (errGe_approx_mul (Kx
+      := 10) (vx := 2) (Ky := 15) (vy := 10) (B := 17) u1_approx_big u1_errGe ubig1_errGe
+      (errGe_mono (by norm_num) (errGe_approx_pow (n := 2) (B := 15) u2_approx_big u2_errGe ubig2_errGe (by norm_num)
+      (by norm_num))) (errGe_pow_of_errGe u2_errGe 2) (errGe_pow_of_errGe ubig2_errGe 2) (by norm_num) (by norm_num)) (errGe_mul u1_errGe (errGe_pow_of_errGe u2_errGe 2)) (errGe_mul
+      ubig1_errGe (errGe_pow_of_errGe ubig2_errGe 2)) (by norm_num) (by norm_num)) (errGe_mul
+      b2_errGe (errGe_mul u1_errGe (errGe_pow_of_errGe u2_errGe 2))) (errGe_mul bp2_errGe (errGe_mul
+      ubig1_errGe (errGe_pow_of_errGe ubig2_errGe 2))) (by norm_num) (by norm_num)))
+  have h13 : ErrGe 6 (((-1 : ℤ) : ℚ_[2]) * ((b3 : ℚ_[2]) * u0) / 2 - ((-1 : ℤ) : ℚ_[2]) * ((bp3 : ℚ_[2]) * (3228 : ℚ_[2])) / 2) :=
+    (errGe_div_two_of_approx (B := 6) (errGe_approx_mul (Kx := 100) (vx := 0) (Ky := 11)
+      (vy := 1) (B := 7) (by rw [sub_self]; exact errGe_zero 100) (errGe_zero_intCast (-1)) (errGe_zero_intCast (-1)) (errGe_approx_mul (Kx := 10) (vx := -1) (Ky := 12) (vy := 2) (B := 11) b3_approx b3_errGe
+      bp3_errGe (errGe_mono (by norm_num) u0_approx_big) u0_errGe ubig0_errGe (by norm_num) (by norm_num)) (errGe_mul b3_errGe u0_errGe) (errGe_mul bp3_errGe ubig0_errGe) (by norm_num) (by norm_num)))
+  have h14 : ErrGe 6 (((1 : ℤ) : ℚ_[2]) * ((b3 : ℚ_[2]) * (u1 * u2)) / 2 - ((1 : ℤ) : ℚ_[2]) * ((bp3 : ℚ_[2]) * ((1668 : ℚ_[2]) * (672 : ℚ_[2]))) / 2) :=
+    (errGe_div_two_of_approx (B := 6) (errGe_approx_mul (Kx := 100) (vx := 0) (Ky := 11) (vy := 6) (B := 7) (by rw [sub_self]; exact errGe_zero 100) (errGe_zero_intCast 1) (errGe_zero_intCast 1) (errGe_approx_mul (Kx :=
+      10) (vx := -1) (Ky := 12) (vy := 7) (B := 11) b3_approx b3_errGe bp3_errGe (errGe_approx_mul
+      (Kx := 10) (vx := 2) (Ky := 10) (vy := 5) (B := 12) u1_approx_big u1_errGe ubig1_errGe
+      (errGe_mono (by norm_num) u2_approx_big) u2_errGe ubig2_errGe (by norm_num) (by norm_num))
+      (errGe_mul u1_errGe u2_errGe) (errGe_mul ubig1_errGe ubig2_errGe) (by norm_num) (by norm_num))
+      (errGe_mul b3_errGe (errGe_mul u1_errGe u2_errGe)) (errGe_mul bp3_errGe (errGe_mul ubig1_errGe
+      ubig2_errGe)) (by norm_num) (by norm_num)))
+  have h15 : ErrGe 6 (((-1 : ℤ) : ℚ_[2]) * ((b4 : ℚ_[2]) * u1) / 2 - ((-1 : ℤ) : ℚ_[2]) * ((bp4 : ℚ_[2]) * (1668 : ℚ_[2])) / 2) :=
+    (errGe_div_two_of_approx (B := 6) (errGe_approx_mul (Kx :=
+      100) (vx := 0) (Ky := 8) (vy := 0) (B := 7) (by rw [sub_self]; exact errGe_zero 100)
+      (errGe_zero_intCast (-1)) (errGe_zero_intCast (-1)) (errGe_approx_mul (Kx := 10) (vx := -2) (Ky :=
+      10) (vy := 2) (B := 8) b4_approx b4_errGe bp4_errGe (errGe_mono (by norm_num) u1_approx_big)
+      u1_errGe ubig1_errGe (by norm_num) (by norm_num)) (errGe_mul b4_errGe u1_errGe) (errGe_mul
+      bp4_errGe ubig1_errGe) (by norm_num) (by norm_num)))
+  have heq : (subC tCub Abig).x1 =
+      (((1 : ℤ) : ℚ_[2]) * ((b0 : ℚ_[2]) * u0 ^ 2) / 2 - ((1 : ℤ) : ℚ_[2]) * ((bp0 : ℚ_[2]) * (3228 : ℚ_[2]) ^ 2) / 2) +
+      ((((-4 : ℤ) : ℚ_[2]) * ((b0 : ℚ_[2]) * (u0 * (u1 * u2))) / 2 - ((-4 : ℤ) : ℚ_[2]) * ((bp0 : ℚ_[2]) * ((3228 : ℚ_[2]) * ((1668 : ℚ_[2]) * (672 : ℚ_[2])))) / 2) +
+      ((((1 : ℤ) : ℚ_[2]) * ((b0 : ℚ_[2]) * (u0 * u2 ^ 3)) / 2 - ((1 : ℤ) : ℚ_[2]) * ((bp0 : ℚ_[2]) * ((3228 : ℚ_[2]) * (672 : ℚ_[2]) ^ 3)) / 2) +
+      ((((-1 : ℤ) : ℚ_[2]) * ((b0 : ℚ_[2]) * u1 ^ 3) / 2 - ((-1 : ℤ) : ℚ_[2]) * ((bp0 : ℚ_[2]) * (1668 : ℚ_[2]) ^ 3) / 2) +
+      ((((3 : ℤ) : ℚ_[2]) * ((b0 : ℚ_[2]) * (u1 ^ 2 * u2 ^ 2)) / 2 - ((3 : ℤ) : ℚ_[2]) * ((bp0 : ℚ_[2]) * ((1668 : ℚ_[2]) ^ 2 * (672 : ℚ_[2]) ^ 2)) / 2) +
+      ((((-1 : ℤ) : ℚ_[2]) * ((b0 : ℚ_[2]) * (u1 * u2 ^ 4)) / 2 - ((-1 : ℤ) : ℚ_[2]) * ((bp0 : ℚ_[2]) * ((1668 : ℚ_[2]) * (672 : ℚ_[2]) ^ 4)) / 2) +
+      ((((2 : ℤ) : ℚ_[2]) * ((b1 : ℚ_[2]) * (u0 * u1)) / 2 - ((2 : ℤ) : ℚ_[2]) * ((bp1 : ℚ_[2]) * ((3228 : ℚ_[2]) * (1668 : ℚ_[2]))) / 2) +
+      ((((-1 : ℤ) : ℚ_[2]) * ((b1 : ℚ_[2]) * (u0 * u2 ^ 2)) / 2 - ((-1 : ℤ) : ℚ_[2]) * ((bp1 : ℚ_[2]) * ((3228 : ℚ_[2]) * (672 : ℚ_[2]) ^ 2)) / 2) +
+      ((((-2 : ℤ) : ℚ_[2]) * ((b1 : ℚ_[2]) * (u1 ^ 2 * u2)) / 2 - ((-2 : ℤ) : ℚ_[2]) * ((bp1 : ℚ_[2]) * ((1668 : ℚ_[2]) ^ 2 * (672 : ℚ_[2]))) / 2) +
+      ((((1 : ℤ) : ℚ_[2]) * ((b1 : ℚ_[2]) * (u1 * u2 ^ 3)) / 2 - ((1 : ℤ) : ℚ_[2]) * ((bp1 : ℚ_[2]) * ((1668 : ℚ_[2]) * (672 : ℚ_[2]) ^ 3)) / 2) +
+      ((((1 : ℤ) : ℚ_[2]) * ((b2 : ℚ_[2]) * (u0 * u2)) / 2 - ((1 : ℤ) : ℚ_[2]) * ((bp2 : ℚ_[2]) * ((3228 : ℚ_[2]) * (672 : ℚ_[2]))) / 2) +
+      ((((1 : ℤ) : ℚ_[2]) * ((b2 : ℚ_[2]) * u1 ^ 2) / 2 - ((1 : ℤ) : ℚ_[2]) * ((bp2 : ℚ_[2]) * (1668 : ℚ_[2]) ^ 2) / 2) +
+      ((((-1 : ℤ) : ℚ_[2]) * ((b2 : ℚ_[2]) * (u1 * u2 ^ 2)) / 2 - ((-1 : ℤ) : ℚ_[2]) * ((bp2 : ℚ_[2]) * ((1668 : ℚ_[2]) * (672 : ℚ_[2]) ^ 2)) / 2) +
+      ((((-1 : ℤ) : ℚ_[2]) * ((b3 : ℚ_[2]) * u0) / 2 - ((-1 : ℤ) : ℚ_[2]) * ((bp3 : ℚ_[2]) * (3228 : ℚ_[2])) / 2) +
+      ((((1 : ℤ) : ℚ_[2]) * ((b3 : ℚ_[2]) * (u1 * u2)) / 2 - ((1 : ℤ) : ℚ_[2]) * ((bp3 : ℚ_[2]) * ((1668 : ℚ_[2]) * (672 : ℚ_[2]))) / 2) +
+      ((((-1 : ℤ) : ℚ_[2]) * ((b4 : ℚ_[2]) * u1) / 2 - ((-1 : ℤ) : ℚ_[2]) * ((bp4 : ℚ_[2]) * (1668 : ℚ_[2])) / 2)))))))))))))))) := by
+    simp [subC, tCub, Abig, tcubOf, uC, ubigC]
+    ring
+  rw [heq]
+  exact errGe_add h0 (errGe_add h1 (errGe_add h2 (errGe_add h3 (errGe_add h4 (errGe_add h5 (errGe_add h6 (errGe_add h7 (errGe_add h8 (errGe_add h9 (errGe_add h10 (errGe_add h11 (errGe_add h12 (errGe_add h13 (errGe_add h14 h15))))))))))))))
+
+/-- `tCub - Abig` is `CoordGe 6`, `x2` coordinate
+(see `tCub_sub_Abig_x0_errGe`). -/
+theorem tCub_sub_Abig_x2_errGe :
+    ErrGe 6 (subC tCub Abig).x2 := by
+  have h0 : ErrGe 6 (((2 : ℤ) : ℚ_[2]) * ((b0 : ℚ_[2]) * (u0 * u1)) / 2 - ((2 : ℤ) : ℚ_[2]) * ((bp0 : ℚ_[2]) * ((3228 : ℚ_[2]) * (1668 : ℚ_[2]))) / 2) :=
+    (errGe_div_two_of_approx (B := 6) (errGe_approx_mul (Kx := 100) (vx := 0) (Ky := 11) (vy := 3) (B
+      := 7) (by rw [sub_self]; exact errGe_zero 100) (errGe_zero_intCast 2) (errGe_zero_intCast 2)
+      (errGe_approx_mul (Kx := 10) (vx := -1) (Ky := 12) (vy := 4) (B := 11) b0_approx b0_errGe
+      bp0_errGe (errGe_approx_mul (Kx := 12) (vx := 2) (Ky := 10) (vy := 2) (B := 12) u0_approx_big
+      u0_errGe ubig0_errGe (errGe_mono (by norm_num) u1_approx_big) u1_errGe ubig1_errGe (by norm_num) (by norm_num)) (errGe_mul u0_errGe u1_errGe) (errGe_mul ubig0_errGe ubig1_errGe) (by norm_num) (by norm_num)) (errGe_mul b0_errGe (errGe_mul u0_errGe u1_errGe)) (errGe_mul
+      bp0_errGe (errGe_mul ubig0_errGe ubig1_errGe)) (by norm_num) (by norm_num)))
+  have h1 : ErrGe 6 (((-3 : ℤ) : ℚ_[2]) * ((b0 : ℚ_[2]) * (u0 * u2 ^ 2)) / 2 - ((-3 : ℤ) : ℚ_[2]) * ((bp0 : ℚ_[2]) * ((3228 : ℚ_[2]) * (672 : ℚ_[2]) ^ 2)) / 2) :=
+    (errGe_div_two_of_approx (B := 6) (errGe_approx_mul (Kx := 100) (vx := 0) (Ky := 16) (vy := 11) (B := 7) (by rw [sub_self]; exact errGe_zero 100) (errGe_zero_intCast (-3)) (errGe_zero_intCast (-3)) (errGe_approx_mul (Kx :=
+      10) (vx := -1) (Ky := 17) (vy := 12) (B := 16) b0_approx b0_errGe bp0_errGe (errGe_approx_mul
+      (Kx := 12) (vx := 2) (Ky := 15) (vy := 10) (B := 17) u0_approx_big u0_errGe ubig0_errGe
+      (errGe_mono (by norm_num) (errGe_approx_pow (n := 2) (B := 15) u2_approx_big u2_errGe ubig2_errGe (by norm_num)
+      (by norm_num))) (errGe_pow_of_errGe u2_errGe 2) (errGe_pow_of_errGe ubig2_errGe 2) (by norm_num) (by norm_num)) (errGe_mul u0_errGe (errGe_pow_of_errGe u2_errGe 2)) (errGe_mul
+      ubig0_errGe (errGe_pow_of_errGe ubig2_errGe 2)) (by norm_num) (by norm_num)) (errGe_mul
+      b0_errGe (errGe_mul u0_errGe (errGe_pow_of_errGe u2_errGe 2))) (errGe_mul bp0_errGe (errGe_mul
+      ubig0_errGe (errGe_pow_of_errGe ubig2_errGe 2))) (by norm_num) (by norm_num)))
+  have h2 : ErrGe 6 (((-3 : ℤ) : ℚ_[2]) * ((b0 : ℚ_[2]) * (u1 ^ 2 * u2)) / 2 - ((-3 : ℤ) : ℚ_[2]) * ((bp0 : ℚ_[2]) * ((1668 : ℚ_[2]) ^ 2 * (672 : ℚ_[2]))) / 2) :=
+    (errGe_div_two_of_approx (B := 6) (errGe_approx_mul (Kx := 100) (vx := 0) (Ky := 13)
+      (vy := 8) (B := 7) (by rw [sub_self]; exact errGe_zero 100) (errGe_zero_intCast (-3)) (errGe_zero_intCast (-3)) (errGe_approx_mul (Kx := 10) (vx := -1) (Ky := 14) (vy := 9) (B := 13) b0_approx b0_errGe
+      bp0_errGe (errGe_approx_mul (Kx := 12) (vx := 4) (Ky := 10) (vy := 5) (B := 14)
+      (errGe_approx_pow (n := 2) (B := 12) u1_approx_big u1_errGe ubig1_errGe (by norm_num) (by norm_num))
+      (errGe_pow_of_errGe u1_errGe 2) (errGe_pow_of_errGe ubig1_errGe 2) (errGe_mono (by norm_num)
+      u2_approx_big) u2_errGe ubig2_errGe (by norm_num) (by norm_num)) (errGe_mul
+      (errGe_pow_of_errGe u1_errGe 2) u2_errGe) (errGe_mul (errGe_pow_of_errGe ubig1_errGe 2)
+      ubig2_errGe) (by norm_num) (by norm_num)) (errGe_mul b0_errGe (errGe_mul (errGe_pow_of_errGe
+      u1_errGe 2) u2_errGe)) (errGe_mul bp0_errGe (errGe_mul (errGe_pow_of_errGe ubig1_errGe 2)
+      ubig2_errGe)) (by norm_num) (by norm_num)))
+  have h3 : ErrGe 6 (((4 : ℤ) : ℚ_[2]) * ((b0 : ℚ_[2]) * (u1 * u2 ^ 3)) / 2 - ((4 : ℤ) : ℚ_[2]) * ((bp0 : ℚ_[2]) * ((1668 : ℚ_[2]) * (672 : ℚ_[2]) ^ 3)) / 2) :=
+    (errGe_div_two_of_approx (B := 6) (errGe_approx_mul (Kx := 100) (vx := 0) (Ky := 21) (vy := 16) (B := 7) (by rw [sub_self]; exact errGe_zero 100) (errGe_zero_intCast 4) (errGe_zero_intCast 4) (errGe_approx_mul (Kx := 10) (vx
+      := -1) (Ky := 22) (vy := 17) (B := 21) b0_approx b0_errGe bp0_errGe (errGe_approx_mul (Kx :=
+      10) (vx := 2) (Ky := 20) (vy := 15) (B := 22) u1_approx_big u1_errGe ubig1_errGe (errGe_mono
+      (by norm_num) (errGe_approx_pow (n := 3) (B := 20) u2_approx_big u2_errGe ubig2_errGe (by norm_num) (by norm_num))) (errGe_pow_of_errGe u2_errGe 3) (errGe_pow_of_errGe ubig2_errGe 3) (by norm_num)
+      (by norm_num)) (errGe_mul u1_errGe (errGe_pow_of_errGe u2_errGe 3)) (errGe_mul ubig1_errGe
+      (errGe_pow_of_errGe ubig2_errGe 3)) (by norm_num) (by norm_num)) (errGe_mul b0_errGe
+      (errGe_mul u1_errGe (errGe_pow_of_errGe u2_errGe 3))) (errGe_mul bp0_errGe (errGe_mul
+      ubig1_errGe (errGe_pow_of_errGe ubig2_errGe 3))) (by norm_num) (by norm_num)))
+  have h4 : ErrGe 6 (((-1 : ℤ) : ℚ_[2]) * ((b0 : ℚ_[2]) * u2 ^ 5) / 2 - ((-1 : ℤ) : ℚ_[2]) * ((bp0 : ℚ_[2]) * (672 : ℚ_[2]) ^ 5) / 2) :=
+    (errGe_div_two_of_approx (B := 6) (errGe_approx_mul (Kx := 100) (vx := 0) (Ky := 29)
+      (vy := 24) (B := 7) (by rw [sub_self]; exact errGe_zero 100) (errGe_zero_intCast (-1))
+      (errGe_zero_intCast (-1)) (errGe_approx_mul (Kx := 10) (vx := -1) (Ky := 30) (vy := 25) (B :=
+      29) b0_approx b0_errGe bp0_errGe (errGe_mono (by norm_num) (errGe_approx_pow (n := 5) (B := 30) u2_approx_big
+      u2_errGe ubig2_errGe (by norm_num) (by norm_num))) (errGe_pow_of_errGe u2_errGe 5)
+      (errGe_pow_of_errGe ubig2_errGe 5) (by norm_num) (by norm_num)) (errGe_mul b0_errGe
+      (errGe_pow_of_errGe u2_errGe 5)) (errGe_mul bp0_errGe (errGe_pow_of_errGe ubig2_errGe 5)) (by norm_num) (by norm_num)))
+  have h5 : ErrGe 6 (((2 : ℤ) : ℚ_[2]) * ((b1 : ℚ_[2]) * (u0 * u2)) / 2 - ((2 : ℤ) : ℚ_[2]) * ((bp1 : ℚ_[2]) * ((3228 : ℚ_[2]) * (672 : ℚ_[2]))) / 2) :=
+    (errGe_div_two_of_approx (B := 6) (errGe_approx_mul (Kx := 100) (vx := 0) (Ky := 9) (vy
+      := 4) (B := 7) (by rw [sub_self]; exact errGe_zero 100) (errGe_zero_intCast 2) (errGe_zero_intCast 2)
+      (errGe_approx_mul (Kx := 10) (vx := -3) (Ky := 12) (vy := 7) (B := 9) b1_approx b1_errGe
+      bp1_errGe (errGe_approx_mul (Kx := 12) (vx := 2) (Ky := 10) (vy := 5) (B := 12) u0_approx_big
+      u0_errGe ubig0_errGe (errGe_mono (by norm_num) u2_approx_big) u2_errGe ubig2_errGe (by norm_num) (by norm_num)) (errGe_mul u0_errGe u2_errGe) (errGe_mul ubig0_errGe ubig2_errGe) (by norm_num) (by norm_num)) (errGe_mul b1_errGe (errGe_mul u0_errGe u2_errGe)) (errGe_mul
+      bp1_errGe (errGe_mul ubig0_errGe ubig2_errGe)) (by norm_num) (by norm_num)))
+  have h6 : ErrGe 6 (((1 : ℤ) : ℚ_[2]) * ((b1 : ℚ_[2]) * u1 ^ 2) / 2 - ((1 : ℤ) : ℚ_[2]) * ((bp1 : ℚ_[2]) * (1668 : ℚ_[2]) ^ 2) / 2) :=
+    (errGe_div_two_of_approx (B := 6) (errGe_approx_mul (Kx := 100) (vx := 0) (Ky := 9) (vy := 1) (B := 7) (by rw [sub_self]; exact errGe_zero 100) (errGe_zero_intCast 1) (errGe_zero_intCast 1) (errGe_approx_mul (Kx :=
+      10) (vx := -3) (Ky := 12) (vy := 4) (B := 9) b1_approx b1_errGe bp1_errGe (errGe_mono (by norm_num) (errGe_approx_pow (n := 2) (B := 12) u1_approx_big u1_errGe ubig1_errGe (by norm_num) (by norm_num)))
+      (errGe_pow_of_errGe u1_errGe 2) (errGe_pow_of_errGe ubig1_errGe 2) (by norm_num) (by norm_num)) (errGe_mul b1_errGe (errGe_pow_of_errGe u1_errGe 2)) (errGe_mul bp1_errGe
+      (errGe_pow_of_errGe ubig1_errGe 2)) (by norm_num) (by norm_num)))
+  have h7 : ErrGe 6 (((-3 : ℤ) : ℚ_[2]) * ((b1 : ℚ_[2]) * (u1 * u2 ^ 2)) / 2 - ((-3 : ℤ) : ℚ_[2]) * ((bp1 : ℚ_[2]) * ((1668 : ℚ_[2]) * (672 : ℚ_[2]) ^ 2)) / 2) :=
+    (errGe_div_two_of_approx (B := 6) (errGe_approx_mul (Kx := 100) (vx := 0) (Ky := 14) (vy := 9) (B := 7) (by rw [sub_self]; exact errGe_zero 100) (errGe_zero_intCast (-3)) (errGe_zero_intCast (-3)) (errGe_approx_mul (Kx := 10)
+      (vx := -3) (Ky := 17) (vy := 12) (B := 14) b1_approx b1_errGe bp1_errGe (errGe_approx_mul (Kx
+      := 10) (vx := 2) (Ky := 15) (vy := 10) (B := 17) u1_approx_big u1_errGe ubig1_errGe
+      (errGe_mono (by norm_num) (errGe_approx_pow (n := 2) (B := 15) u2_approx_big u2_errGe ubig2_errGe (by norm_num)
+      (by norm_num))) (errGe_pow_of_errGe u2_errGe 2) (errGe_pow_of_errGe ubig2_errGe 2) (by norm_num) (by norm_num)) (errGe_mul u1_errGe (errGe_pow_of_errGe u2_errGe 2)) (errGe_mul
+      ubig1_errGe (errGe_pow_of_errGe ubig2_errGe 2)) (by norm_num) (by norm_num)) (errGe_mul
+      b1_errGe (errGe_mul u1_errGe (errGe_pow_of_errGe u2_errGe 2))) (errGe_mul bp1_errGe (errGe_mul
+      ubig1_errGe (errGe_pow_of_errGe ubig2_errGe 2))) (by norm_num) (by norm_num)))
+  have h8 : ErrGe 6 (((1 : ℤ) : ℚ_[2]) * ((b1 : ℚ_[2]) * u2 ^ 4) / 2 - ((1 : ℤ) : ℚ_[2]) * ((bp1 : ℚ_[2]) * (672 : ℚ_[2]) ^ 4) / 2) :=
+    (errGe_div_two_of_approx (B := 6) (errGe_approx_mul (Kx := 100) (vx := 0) (Ky := 22)
+      (vy := 17) (B := 7) (by rw [sub_self]; exact errGe_zero 100) (errGe_zero_intCast 1) (errGe_zero_intCast
+      1) (errGe_approx_mul (Kx := 10) (vx := -3) (Ky := 25) (vy := 20) (B := 22) b1_approx b1_errGe
+      bp1_errGe (errGe_mono (by norm_num) (errGe_approx_pow (n := 4) (B := 25) u2_approx_big u2_errGe ubig2_errGe (by norm_num) (by norm_num))) (errGe_pow_of_errGe u2_errGe 4) (errGe_pow_of_errGe ubig2_errGe 4)
+      (by norm_num) (by norm_num)) (errGe_mul b1_errGe (errGe_pow_of_errGe u2_errGe 4)) (errGe_mul
+      bp1_errGe (errGe_pow_of_errGe ubig2_errGe 4)) (by norm_num) (by norm_num)))
+  have h9 : ErrGe 6 (((-1 : ℤ) : ℚ_[2]) * ((b2 : ℚ_[2]) * u0) / 2 - ((-1 : ℤ) : ℚ_[2]) * ((bp2 : ℚ_[2]) * (3228 : ℚ_[2])) / 2) :=
+    (errGe_div_two_of_approx (B := 6) (errGe_approx_mul (Kx := 100) (vx := 0) (Ky := 8) (vy := -2) (B := 7) (by rw [sub_self]; exact errGe_zero 100) (errGe_zero_intCast (-1)) (errGe_zero_intCast (-1)) (errGe_approx_mul (Kx := 10)
+      (vx := -4) (Ky := 12) (vy := 2) (B := 8) b2_approx b2_errGe bp2_errGe (errGe_mono (by norm_num) u0_approx_big) u0_errGe ubig0_errGe (by norm_num) (by norm_num)) (errGe_mul b2_errGe
+      u0_errGe) (errGe_mul bp2_errGe ubig0_errGe) (by norm_num) (by norm_num)))
+  have h10 : ErrGe 6 (((2 : ℤ) : ℚ_[2]) * ((b2 : ℚ_[2]) * (u1 * u2)) / 2 - ((2 : ℤ) : ℚ_[2]) * ((bp2 : ℚ_[2]) * ((1668 : ℚ_[2]) * (672 : ℚ_[2]))) / 2) :=
+    (errGe_div_two_of_approx (B := 6) (errGe_approx_mul (Kx :=
+      100) (vx := 0) (Ky := 8) (vy := 3) (B := 7) (by rw [sub_self]; exact errGe_zero 100)
+      (errGe_zero_intCast 2) (errGe_zero_intCast 2) (errGe_approx_mul (Kx := 10) (vx := -4) (Ky :=
+      12) (vy := 7) (B := 8) b2_approx b2_errGe bp2_errGe (errGe_approx_mul (Kx := 10) (vx := 2) (Ky
+      := 10) (vy := 5) (B := 12) u1_approx_big u1_errGe ubig1_errGe (errGe_mono (by norm_num)
+      u2_approx_big) u2_errGe ubig2_errGe (by norm_num) (by norm_num)) (errGe_mul u1_errGe u2_errGe)
+      (errGe_mul ubig1_errGe ubig2_errGe) (by norm_num) (by norm_num)) (errGe_mul b2_errGe
+      (errGe_mul u1_errGe u2_errGe)) (errGe_mul bp2_errGe (errGe_mul ubig1_errGe ubig2_errGe)) (by norm_num) (by norm_num)))
+  have h11 : ErrGe 6 (((-1 : ℤ) : ℚ_[2]) * ((b2 : ℚ_[2]) * u2 ^ 3) / 2 - ((-1 : ℤ) : ℚ_[2]) * ((bp2 : ℚ_[2]) * (672 : ℚ_[2]) ^ 3) / 2) :=
+    (errGe_div_two_of_approx (B := 6) (errGe_approx_mul (Kx :=
+      100) (vx := 0) (Ky := 16) (vy := 11) (B := 7) (by rw [sub_self]; exact errGe_zero 100)
+      (errGe_zero_intCast (-1)) (errGe_zero_intCast (-1)) (errGe_approx_mul (Kx := 10) (vx := -4) (Ky :=
+      20) (vy := 15) (B := 16) b2_approx b2_errGe bp2_errGe (errGe_mono (by norm_num)
+      (errGe_approx_pow (n := 3) (B := 20) u2_approx_big u2_errGe ubig2_errGe (by norm_num) (by norm_num)))
+      (errGe_pow_of_errGe u2_errGe 3) (errGe_pow_of_errGe ubig2_errGe 3) (by norm_num) (by norm_num)) (errGe_mul b2_errGe (errGe_pow_of_errGe u2_errGe 3)) (errGe_mul bp2_errGe
+      (errGe_pow_of_errGe ubig2_errGe 3)) (by norm_num) (by norm_num)))
+  have h12 : ErrGe 6 (((-1 : ℤ) : ℚ_[2]) * ((b3 : ℚ_[2]) * u1) / 2 - ((-1 : ℤ) : ℚ_[2]) * ((bp3 : ℚ_[2]) * (1668 : ℚ_[2])) / 2) :=
+    (errGe_div_two_of_approx (B := 6) (errGe_approx_mul (Kx := 100) (vx := 0) (Ky := 9) (vy := 1) (B := 7) (by rw [sub_self]; exact errGe_zero 100) (errGe_zero_intCast (-1)) (errGe_zero_intCast (-1)) (errGe_approx_mul (Kx := 10)
+      (vx := -1) (Ky := 10) (vy := 2) (B := 9) b3_approx b3_errGe bp3_errGe (errGe_mono (by norm_num) u1_approx_big) u1_errGe ubig1_errGe (by norm_num) (by norm_num)) (errGe_mul b3_errGe
+      u1_errGe) (errGe_mul bp3_errGe ubig1_errGe) (by norm_num) (by norm_num)))
+  have h13 : ErrGe 6 (((1 : ℤ) : ℚ_[2]) * ((b3 : ℚ_[2]) * u2 ^ 2) / 2 - ((1 : ℤ) : ℚ_[2]) * ((bp3 : ℚ_[2]) * (672 : ℚ_[2]) ^ 2) / 2) :=
+    (errGe_div_two_of_approx (B := 6) (errGe_approx_mul (Kx :=
+      100) (vx := 0) (Ky := 14) (vy := 9) (B := 7) (by rw [sub_self]; exact errGe_zero 100)
+      (errGe_zero_intCast 1) (errGe_zero_intCast 1) (errGe_approx_mul (Kx := 10) (vx := -1) (Ky :=
+      15) (vy := 10) (B := 14) b3_approx b3_errGe bp3_errGe (errGe_mono (by norm_num)
+      (errGe_approx_pow (n := 2) (B := 15) u2_approx_big u2_errGe ubig2_errGe (by norm_num) (by norm_num)))
+      (errGe_pow_of_errGe u2_errGe 2) (errGe_pow_of_errGe ubig2_errGe 2) (by norm_num) (by norm_num)) (errGe_mul b3_errGe (errGe_pow_of_errGe u2_errGe 2)) (errGe_mul bp3_errGe
+      (errGe_pow_of_errGe ubig2_errGe 2)) (by norm_num) (by norm_num)))
+  have h14 : ErrGe 6 (((-1 : ℤ) : ℚ_[2]) * ((b4 : ℚ_[2]) * u2) / 2 - ((-1 : ℤ) : ℚ_[2]) * ((bp4 : ℚ_[2]) * (672 : ℚ_[2])) / 2) :=
+    (errGe_div_two_of_approx (B := 6) (errGe_approx_mul (Kx := 100) (vx := 0) (Ky := 8) (vy := 3) (B := 7) (by rw [sub_self]; exact errGe_zero 100) (errGe_zero_intCast (-1)) (errGe_zero_intCast (-1)) (errGe_approx_mul (Kx := 10)
+      (vx := -2) (Ky := 10) (vy := 5) (B := 8) b4_approx b4_errGe bp4_errGe (errGe_mono (by norm_num) u2_approx_big) u2_errGe ubig2_errGe (by norm_num) (by norm_num)) (errGe_mul b4_errGe
+      u2_errGe) (errGe_mul bp4_errGe ubig2_errGe) (by norm_num) (by norm_num)))
+  have h15 : ErrGe 6 (((1 : ℤ) : ℚ_[2]) * (b5 : ℚ_[2]) / 2 - ((1 : ℤ) : ℚ_[2]) * (bp5 : ℚ_[2]) / 2) :=
+    (errGe_div_two_of_approx (B := 6) (errGe_approx_mul (Kx := 100) (vx
+      := 0) (Ky := 10) (vy := -2) (B := 7) (by rw [sub_self]; exact errGe_zero 100) (errGe_zero_intCast 1)
+      (errGe_zero_intCast 1) (errGe_mono (by norm_num) b5_approx) b5_errGe bp5_errGe (by norm_num)
+      (by norm_num)))
+  have heq : (subC tCub Abig).x2 =
+      (((2 : ℤ) : ℚ_[2]) * ((b0 : ℚ_[2]) * (u0 * u1)) / 2 - ((2 : ℤ) : ℚ_[2]) * ((bp0 : ℚ_[2]) * ((3228 : ℚ_[2]) * (1668 : ℚ_[2]))) / 2) +
+      ((((-3 : ℤ) : ℚ_[2]) * ((b0 : ℚ_[2]) * (u0 * u2 ^ 2)) / 2 - ((-3 : ℤ) : ℚ_[2]) * ((bp0 : ℚ_[2]) * ((3228 : ℚ_[2]) * (672 : ℚ_[2]) ^ 2)) / 2) +
+      ((((-3 : ℤ) : ℚ_[2]) * ((b0 : ℚ_[2]) * (u1 ^ 2 * u2)) / 2 - ((-3 : ℤ) : ℚ_[2]) * ((bp0 : ℚ_[2]) * ((1668 : ℚ_[2]) ^ 2 * (672 : ℚ_[2]))) / 2) +
+      ((((4 : ℤ) : ℚ_[2]) * ((b0 : ℚ_[2]) * (u1 * u2 ^ 3)) / 2 - ((4 : ℤ) : ℚ_[2]) * ((bp0 : ℚ_[2]) * ((1668 : ℚ_[2]) * (672 : ℚ_[2]) ^ 3)) / 2) +
+      ((((-1 : ℤ) : ℚ_[2]) * ((b0 : ℚ_[2]) * u2 ^ 5) / 2 - ((-1 : ℤ) : ℚ_[2]) * ((bp0 : ℚ_[2]) * (672 : ℚ_[2]) ^ 5) / 2) +
+      ((((2 : ℤ) : ℚ_[2]) * ((b1 : ℚ_[2]) * (u0 * u2)) / 2 - ((2 : ℤ) : ℚ_[2]) * ((bp1 : ℚ_[2]) * ((3228 : ℚ_[2]) * (672 : ℚ_[2]))) / 2) +
+      ((((1 : ℤ) : ℚ_[2]) * ((b1 : ℚ_[2]) * u1 ^ 2) / 2 - ((1 : ℤ) : ℚ_[2]) * ((bp1 : ℚ_[2]) * (1668 : ℚ_[2]) ^ 2) / 2) +
+      ((((-3 : ℤ) : ℚ_[2]) * ((b1 : ℚ_[2]) * (u1 * u2 ^ 2)) / 2 - ((-3 : ℤ) : ℚ_[2]) * ((bp1 : ℚ_[2]) * ((1668 : ℚ_[2]) * (672 : ℚ_[2]) ^ 2)) / 2) +
+      ((((1 : ℤ) : ℚ_[2]) * ((b1 : ℚ_[2]) * u2 ^ 4) / 2 - ((1 : ℤ) : ℚ_[2]) * ((bp1 : ℚ_[2]) * (672 : ℚ_[2]) ^ 4) / 2) +
+      ((((-1 : ℤ) : ℚ_[2]) * ((b2 : ℚ_[2]) * u0) / 2 - ((-1 : ℤ) : ℚ_[2]) * ((bp2 : ℚ_[2]) * (3228 : ℚ_[2])) / 2) +
+      ((((2 : ℤ) : ℚ_[2]) * ((b2 : ℚ_[2]) * (u1 * u2)) / 2 - ((2 : ℤ) : ℚ_[2]) * ((bp2 : ℚ_[2]) * ((1668 : ℚ_[2]) * (672 : ℚ_[2]))) / 2) +
+      ((((-1 : ℤ) : ℚ_[2]) * ((b2 : ℚ_[2]) * u2 ^ 3) / 2 - ((-1 : ℤ) : ℚ_[2]) * ((bp2 : ℚ_[2]) * (672 : ℚ_[2]) ^ 3) / 2) +
+      ((((-1 : ℤ) : ℚ_[2]) * ((b3 : ℚ_[2]) * u1) / 2 - ((-1 : ℤ) : ℚ_[2]) * ((bp3 : ℚ_[2]) * (1668 : ℚ_[2])) / 2) +
+      ((((1 : ℤ) : ℚ_[2]) * ((b3 : ℚ_[2]) * u2 ^ 2) / 2 - ((1 : ℤ) : ℚ_[2]) * ((bp3 : ℚ_[2]) * (672 : ℚ_[2]) ^ 2) / 2) +
+      ((((-1 : ℤ) : ℚ_[2]) * ((b4 : ℚ_[2]) * u2) / 2 - ((-1 : ℤ) : ℚ_[2]) * ((bp4 : ℚ_[2]) * (672 : ℚ_[2])) / 2) +
+      ((((1 : ℤ) : ℚ_[2]) * (b5 : ℚ_[2]) / 2 - ((1 : ℤ) : ℚ_[2]) * (bp5 : ℚ_[2]) / 2)))))))))))))))) := by
+    simp [subC, tCub, Abig, tcubOf, uC, ubigC]
+    ring
+  rw [heq]
+  exact errGe_add h0 (errGe_add h1 (errGe_add h2 (errGe_add h3 (errGe_add h4 (errGe_add h5 (errGe_add h6 (errGe_add h7 (errGe_add h8 (errGe_add h9 (errGe_add h10 (errGe_add h11 (errGe_add h12 (errGe_add h13 (errGe_add h14 h15))))))))))))))
+
+/-- `tCub - Abig` is `CoordGe 6` (monomial approximation;
+every monomial error is in fact `ErrGe 7` after `/2`). -/
+theorem tCub_sub_Abig_coordGe : CoordGe 6 (subC tCub Abig) := by
+  refine ⟨?_, ?_, ?_⟩
+  · exact tCub_sub_Abig_x0_errGe
+  · exact tCub_sub_Abig_x1_errGe
+  · exact tCub_sub_Abig_x2_errGe
+
+/-- `Abig - A` is `CoordGe 6` (explicit coordinates). -/
+theorem Abig_sub_A_coordGe : CoordGe 6 (subC Abig Aelem) := by
+  refine ⟨?_, ?_, ?_⟩ <;> simp only [subC, Aelem]
+  · have heq : Abig.x0 = (-109064638635713166 : ℚ_[2]) := by
+      norm_num [Abig, tcubOf, ubigC, bp0, bp1, bp2, bp3, bp4, bp5]
+    rw [heq]
+    have heq2 : (-109064638635713166 : ℚ_[2]) - (-14 : ℚ_[2])
+        = (((64 * -1704134978683018 : ℤ)) : ℚ_[2]) := by
+      norm_num
+    rw [heq2]
+    exact errGe_of_intCast_eq (m := 6) (q := -1704134978683018)
+      (by ring) (by norm_num)
+  · have heq : Abig.x1 = (-56193919950589104 : ℚ_[2]) := by
+      norm_num [Abig, tcubOf, ubigC, bp0, bp1, bp2, bp3, bp4, bp5]
+    rw [heq]
+    have heq2 : (-56193919950589104 : ℚ_[2]) - (-48 : ℚ_[2])
+        = (((64 * -878029999227954 : ℤ)) : ℚ_[2]) := by
+      norm_num
+    rw [heq2]
+    exact errGe_of_intCast_eq (m := 6) (q := -878029999227954)
+      (by ring) (by norm_num)
+  · have heq : Abig.x2 = (-45241948023057011 / 2 : ℚ_[2]) := by
+      norm_num [Abig, tcubOf, ubigC, bp0, bp1, bp2, bp3, bp4, bp5]
+    rw [heq]
+    have heq2 : (-45241948023057011 / 2 : ℚ_[2]) - (13 / 2 : ℚ_[2])
+        = (((64 * -353452718930133 : ℤ)) : ℚ_[2]) := by
+      norm_num
+    rw [heq2]
+    exact errGe_of_intCast_eq (m := 6) (q := -353452718930133)
+      (by ring) (by norm_num)
+
+theorem tCub_sub_A_coordGe : CoordGe 6 (subC tCub Aelem) := by
+  have heq : subC tCub Aelem
+      = addC (subC tCub Abig) (subC Abig Aelem) := by
+    ext <;> simp [addC, subC] <;> ring
+  rw [heq]
+  exact coordGe_addC tCub_sub_Abig_coordGe Abig_sub_A_coordGe
+
+theorem Aelem_coordGe : CoordGe (-1) Aelem := by
+  refine ⟨?_, ?_, ?_⟩ <;> simp only [Aelem]
+  · exact errGe_mono (by norm_num : (-1 : ℤ) ≤ 0)
+      (by exact_mod_cast errGe_zero_intCast (-14))
+  · exact errGe_mono (by norm_num : (-1 : ℤ) ≤ 0)
+      (by exact_mod_cast errGe_zero_intCast (-48))
+  · exact errGe_div_of_valuation_eq
+      (errGe_zero_intCast 13) valuation_two
+theorem B2elem_coordGe : CoordGe 0 B2elem := by
+  refine ⟨?_, ?_, ?_⟩ <;> simp only [B2elem]
+  · exact_mod_cast errGe_zero_intCast 4
+  · exact Or.inr (le_of_eq Padic.valuation_one.symm)
+  · exact Or.inr (le_of_eq Padic.valuation_one.symm)
+theorem B3elem_coordGe : CoordGe 1 B3elem := by
+  refine ⟨?_, ?_, ?_⟩ <;> simp only [B3elem] <;>
+    exact Or.inr (le_of_eq valuation_two.symm)
+
+theorem tCub_coordGe : CoordGe (-1) tCub :=
+  coordGe_of_approx tCub_sub_A_coordGe Aelem_coordGe (by norm_num)
+
+/-- `ErrGe 4 (tLin - 10)` (inf footer obligation 1). -/
+theorem tLin_approx : ErrGe 4 (tLin - 10) := by
+  have h1 : ErrGe 4 (tLin - tLin') := by
+    have heq : tLin - tLin' = (((b5 : ℚ_[2]) * gamma ^ 2 / 2) - ((bp5 : ℚ_[2]) * 3476 ^ 2 / 2)) + (
+      (((b4 : ℚ_[2]) * gamma ^ 3 / 2) - ((bp4 : ℚ_[2]) * 3476 ^ 3 / 2)) + ( (((b3 : ℚ_[2]) * gamma ^ 4
+      / 2) - ((bp3 : ℚ_[2]) * 3476 ^ 4 / 2)) + ( (((b2 : ℚ_[2]) * gamma ^ 5 / 2) - ((bp2 : ℚ_[2]) *
+      3476 ^ 5 / 2)) + ( (((b1 : ℚ_[2]) * gamma ^ 6 / 2) - ((bp1 : ℚ_[2]) * 3476 ^ 6 / 2)) + ( (((b0 :
+      ℚ_[2]) * gamma ^ 7 / 2) - ((bp0 : ℚ_[2]) * 3476 ^ 7 / 2)) ))))) := by
+      simp [tLin, tLin']
+      ring
+    rw [heq]
+    exact (errGe_add (errGe_div_two_of_approx (B := 4) (errGe_approx_mul (Kx := 10) (vx := -2) (Ky := 14) (vy := 4) (B
+      := 5) b5_approx b5_errGe bp5_errGe (errGe_mono (by norm_num) (errGe_approx_pow (n := 2) (B := 14) gamma_approx
+      gamma_errGe gamma'_errGe (by norm_num) (by norm_num))) (errGe_pow_of_errGe gamma_errGe 2)
+      (errGe_pow_of_errGe gamma'_errGe 2) (by norm_num) (by norm_num))) (errGe_add (errGe_div_two_of_approx (B := 4) (errGe_approx_mul (Kx :=
+      10) (vx := -2) (Ky := 16) (vy := 6) (B := 5) b4_approx b4_errGe bp4_errGe (errGe_mono (by norm_num) (errGe_approx_pow (n := 3) (B := 16) gamma_approx gamma_errGe gamma'_errGe (by norm_num) (by norm_num))) (errGe_pow_of_errGe gamma_errGe 3) (errGe_pow_of_errGe gamma'_errGe 3) (by norm_num) (by norm_num))) (errGe_add (errGe_div_two_of_approx (B := 4) (errGe_approx_mul (Kx := 10) (vx := -1) (Ky := 18) (vy := 8) (B := 5) b3_approx
+      b3_errGe bp3_errGe (errGe_mono (by norm_num) (errGe_approx_pow (n := 4) (B := 18) gamma_approx gamma_errGe
+      gamma'_errGe (by norm_num) (by norm_num))) (errGe_pow_of_errGe gamma_errGe 4)
+      (errGe_pow_of_errGe gamma'_errGe 4) (by norm_num) (by norm_num))) (errGe_add (errGe_div_two_of_approx (B := 4) (errGe_approx_mul (Kx :=
+      10) (vx := -4) (Ky := 20) (vy := 10) (B := 5) b2_approx b2_errGe bp2_errGe (errGe_mono (by norm_num) (errGe_approx_pow (n := 5) (B := 20) gamma_approx gamma_errGe gamma'_errGe (by norm_num) (by norm_num))) (errGe_pow_of_errGe gamma_errGe 5) (errGe_pow_of_errGe gamma'_errGe 5) (by norm_num) (by norm_num))) (errGe_add (errGe_div_two_of_approx (B := 4) (errGe_approx_mul (Kx := 10) (vx := -3) (Ky := 22) (vy := 12) (B := 5) b1_approx
+      b1_errGe bp1_errGe (errGe_mono (by norm_num) (errGe_approx_pow (n := 6) (B := 22) gamma_approx gamma_errGe
+      gamma'_errGe (by norm_num) (by norm_num))) (errGe_pow_of_errGe gamma_errGe 6)
+      (errGe_pow_of_errGe gamma'_errGe 6) (by norm_num) (by norm_num))) (errGe_div_two_of_approx (B := 4) (errGe_approx_mul (Kx := 10) (vx :=
+      -1) (Ky := 24) (vy := 14) (B := 5) b0_approx b0_errGe bp0_errGe (errGe_mono (by norm_num)
+      (errGe_approx_pow (n := 7) (B := 24) gamma_approx gamma_errGe gamma'_errGe (by norm_num) (by norm_num)))
+      (errGe_pow_of_errGe gamma_errGe 7) (errGe_pow_of_errGe gamma'_errGe 7) (by norm_num) (by norm_num))))))))
+  have h2 : ErrGe 4 (tLin' - 10) := by
+    have heq : tLin' - 10 = (((64 * 16074956717707987655246971 : ℤ)) : ℚ_[2]) := by
+      norm_num [tLin', bp0, bp1, bp2, bp3, bp4, bp5]
+    rw [heq]
+    exact errGe_mono (by norm_num)
+      (errGe_of_intCast_eq (k := 6) (m := 6) (q := 16074956717707987655246971)
+        (by ring) (by norm_num))
+  have heq : tLin - 10 = (tLin - tLin') + (tLin' - 10) := by ring
+  rw [heq]; exact errGe_add h1 h2
+
+/-- Linear infinity data, discharged. -/
+noncomputable def infLinData : C7InfLinData where
+  tLin := tLin
+  tLin_approx := tLin_approx
+
+
+/-! ## §6. Powers of `tCub`: finite approximations and decay -/
+
+theorem powU_two (U x : CubAlg) : powU U x 2 = mulU U x x := by
+  show mulU U (mulU U oneC x) x = mulU U x x
+  ext <;> simp [mulU, oneC] <;> ring
+
+theorem powU_three (U x : CubAlg) :
+    powU U x 3 = mulU U (powU U x 2) x := rfl
+
+/-- `tCub² ≈ B2` to `CoordGe 5`. -/
+theorem tCub_pow_two_sub_B2 : CoordGe 5 (subC (powU uC tCub 2) B2elem) := by
+  have hA2 : mulU upC Aelem Aelem = ⟨55524, 8065, 65185⟩ := by
+    ext <;> norm_num [mulU, upC, Aelem]
+  have h1 : CoordGe 5 (subC (mulU uC tCub tCub)
+      (mulU upC Aelem Aelem)) :=
+    mul_approx_coordGe uC_coordGe_zero upC_coordGe_zero
+      u_sub_up_coordGe tCub_sub_A_coordGe tCub_coordGe
+      Aelem_coordGe tCub_sub_A_coordGe tCub_coordGe
+      Aelem_coordGe (by norm_num) (by norm_num) (by norm_num)
+  have h2 : CoordGe 5 (subC (mulU upC Aelem Aelem) B2elem) := by
+    rw [hA2]
+    refine ⟨?_, ?_, ?_⟩ <;> simp only [subC, B2elem]
+    · have heq : (55524 : ℚ_[2]) - 4
+          = (((32 * 1735 : ℤ)) : ℚ_[2]) := by norm_num
+      rw [heq]
+      exact errGe_of_intCast_eq (m := 5) (q := 1735)
+        (by ring) (by norm_num)
+    · have heq : (8065 : ℚ_[2]) - 1
+          = (((32 * 252 : ℤ)) : ℚ_[2]) := by norm_num
+      rw [heq]
+      exact errGe_of_intCast_eq (m := 5) (q := 252)
+        (by ring) (by norm_num)
+    · have heq : (65185 : ℚ_[2]) - 1
+          = (((32 * 2037 : ℤ)) : ℚ_[2]) := by norm_num
+      rw [heq]
+      exact errGe_of_intCast_eq (m := 5) (q := 2037)
+        (by ring) (by norm_num)
+  have heq : subC (powU uC tCub 2) B2elem
+      = addC (subC (mulU uC tCub tCub) (mulU upC Aelem Aelem))
+          (subC (mulU upC Aelem Aelem) B2elem) := by
+    rw [powU_two]
+    ext <;> simp [addC, subC] <;> ring
+  rw [heq]
+  exact coordGe_addC h1 h2
+
+theorem tCub_pow_two_coordGe : CoordGe 0 (powU uC tCub 2) :=
+  coordGe_of_approx tCub_pow_two_sub_B2 B2elem_coordGe (by norm_num)
+
+/-- `tCub³ ≈ B3` to `CoordGe 4`. -/
+theorem tCub_pow_three_sub_B3 :
+    CoordGe 4 (subC (powU uC tCub 3) B3elem) := by
+  have hBA : mulU upC B2elem Aelem = ⟨6930, 610, 7922⟩ := by
+    ext <;> norm_num [mulU, upC, B2elem, Aelem]
+  have h1 : CoordGe 4 (subC (mulU uC (powU uC tCub 2) tCub)
+      (mulU upC B2elem Aelem)) :=
+    mul_approx_coordGe uC_coordGe_zero upC_coordGe_zero
+      u_sub_up_coordGe tCub_pow_two_sub_B2
+      tCub_pow_two_coordGe B2elem_coordGe
+      tCub_sub_A_coordGe tCub_coordGe Aelem_coordGe
+      (by norm_num) (by norm_num) (by norm_num)
+  have h2 : CoordGe 4 (subC (mulU upC B2elem Aelem) B3elem) := by
+    rw [hBA]
+    refine ⟨?_, ?_, ?_⟩ <;> simp only [subC, B3elem]
+    · have heq : (6930 : ℚ_[2]) - 2
+          = (((16 * 433 : ℤ)) : ℚ_[2]) := by norm_num
+      rw [heq]
+      exact errGe_of_intCast_eq (m := 4) (q := 433)
+        (by ring) (by norm_num)
+    · have heq : (610 : ℚ_[2]) - 2
+          = (((16 * 38 : ℤ)) : ℚ_[2]) := by norm_num
+      rw [heq]
+      exact errGe_of_intCast_eq (m := 4) (q := 38)
+        (by ring) (by norm_num)
+    · have heq : (7922 : ℚ_[2]) - 2
+          = (((16 * 495 : ℤ)) : ℚ_[2]) := by norm_num
+      rw [heq]
+      exact errGe_of_intCast_eq (m := 4) (q := 495)
+        (by ring) (by norm_num)
+  have heq : subC (powU uC tCub 3) B3elem
+      = addC (subC (mulU uC (powU uC tCub 2) tCub)
+            (mulU upC B2elem Aelem))
+          (subC (mulU upC B2elem Aelem) B3elem) := by
+    rw [powU_three]
+    ext <;> simp [addC, subC] <;> ring
+  rw [heq]
+  exact coordGe_addC h1 h2
+
+theorem tCub_pow_three_coordGe : CoordGe 1 (powU uC tCub 3) :=
+  coordGe_of_approx tCub_pow_three_sub_B3 B3elem_coordGe
+    (by norm_num)
+
+/-- Grouped power approximation:
+`(tCub³)^a ≈ B3^a` (in the `u'`-algebra) to
+`CoordGe (a + 3)` for `a ≥ 1`. -/
+theorem pow_three_group_approx {a : ℕ} (ha : 1 ≤ a) :
+    CoordGe ((a : ℤ) + 3)
+      (subC (powU uC (powU uC tCub 3) a) (powU upC B3elem a)) := by
+  obtain ⟨a, rfl⟩ : ∃ b, a = b + 1 := ⟨a - 1, by omega⟩
+  have h1 : CoordGe (4 + (a : ℤ) * 1)
+      (subC (powU uC (powU uC tCub 3) (a + 1))
+        (powU uC B3elem (a + 1))) :=
+    powU_sub_succ uC_coordGe_zero tCub_pow_three_sub_B3
+      tCub_pow_three_coordGe B3elem_coordGe a
+  have h2 : CoordGe (7 + (a : ℤ) * 1)
+      (subC (powU uC B3elem (a + 1)) (powU upC B3elem (a + 1))) :=
+    powU_perturb_succ uC_coordGe_zero upC_coordGe_zero
+      u_sub_up_coordGe B3elem_coordGe (by norm_num) a
+  have heq : subC (powU uC (powU uC tCub 3) (a + 1))
+        (powU upC B3elem (a + 1))
+      = addC (subC (powU uC (powU uC tCub 3) (a + 1))
+            (powU uC B3elem (a + 1)))
+          (subC (powU uC B3elem (a + 1))
+            (powU upC B3elem (a + 1))) := by
+    ext <;> simp [addC, subC] <;> ring
+  rw [heq]
+  apply coordGe_addC
+  · apply coordGe_mono _ h1
+    push_cast
+    omega
+  · apply coordGe_mono _ h2
+    push_cast
+    omega
+
+/-- Trace approximation at the grouped finite value. -/
+theorem trace_approx_of_coordGe {Z Z' : CubAlg} {vz : ℤ}
+    (hZ : CoordGe 4 (subC Z Z')) (hZ' : CoordGe vz Z')
+    (hvz : -1 ≤ vz) :
+    ErrGe 4 (traceU uC Z - traceU upC Z') := by
+  have hcoef : ErrGe 0 (uC.x2 ^ 2 - 2 * uC.x1) := by
+    have h1 : ErrGe 10 (uC.x2 ^ 2) := by
+      rw [pow_two]
+      have h := errGe_mul u2_errGe u2_errGe
+      exact h
+    have h2 : ErrGe 3 (2 * uC.x1) := by
+      have h := errGe_mul (Or.inr (le_of_eq valuation_two.symm))
+        u1_errGe
+      exact h
+    exact errGe_mono (by norm_num)
+      (errGe_sub (errGe_mono (by norm_num) h1) h2)
+  have hsplit : traceU uC Z - traceU upC Z'
+      = (traceU uC Z - traceU uC Z')
+        + (traceU uC Z' - traceU upC Z') := by ring
+  rw [hsplit]
+  apply errGe_add
+  · have heq : traceU uC Z - traceU uC Z'
+        = 3 * (Z.x0 - Z'.x0) - uC.x2 * (Z.x1 - Z'.x1)
+          + (uC.x2 ^ 2 - 2 * uC.x1) * (Z.x2 - Z'.x2) := by
+      simp [traceU]; ring
+    rw [heq]
+    apply errGe_add
+    · apply errGe_sub
+      · exact errGe_mono (by omega)
+          (errGe_mul (errGe_zero_intCast 3) hZ.1)
+      · exact errGe_mono (by omega)
+          (errGe_mul (errGe_mono (by norm_num : (0 : ℤ) ≤ 5) u2_errGe) hZ.2.1)
+    · exact errGe_mono (by omega) (errGe_mul hcoef hZ.2.2)
+  · have heq : traceU uC Z' - traceU upC Z'
+        = -(uC.x2 - upC.x2) * Z'.x1
+          + ((uC.x2 ^ 2 - 2 * uC.x1)
+            - (upC.x2 ^ 2 - 2 * upC.x1)) * Z'.x2 := by
+      simp [traceU]; ring
+    rw [heq]
+    apply errGe_add
+    · have hdiff : ErrGe 7 (uC.x2 - upC.x2) := u_sub_up_coordGe.2.2
+      have h := errGe_mul (errGe_neg hdiff) hZ'.2.1
+      refine errGe_mono ?_ h
+      omega
+    · have hcoefdiff : ErrGe 7
+          ((uC.x2 ^ 2 - 2 * uC.x1)
+            - (upC.x2 ^ 2 - 2 * upC.x1)) := by
+        apply errGe_approx_sub (K := 7) (B := 7) _ _ (by norm_num)
+        · have hsq : ErrGe 12 (uC.x2 ^ 2 - upC.x2 ^ 2) := by
+            have h := errGe_approx_pow (n := 2) u_sub_up_coordGe.2.2
+              u2_errGe
+              (by
+                have h32 : ErrGe 5 (32 : ℚ_[2]) := by
+                  have h := errGe_natCast_of_factor (k := 5)
+                    (m := 1) (r := 32) (s := 5) (by norm_num)
+                    (by norm_num) (by norm_num) (by norm_num)
+                  exact_mod_cast h
+                exact h32)
+              (by norm_num) (B := 12) (by norm_num)
+            exact h
+          exact errGe_mono (by norm_num) hsq
+        · have h := errGe_mul
+            (Or.inr (le_of_eq valuation_two.symm))
+            u_sub_up_coordGe.2.1
+          have heq2 : 2 * uC.x1 - 2 * upC.x1
+              = 2 * (uC.x1 - upC.x1) := by ring
+          rw [heq2]
+          exact errGe_mono (by norm_num) h
+      have h := errGe_mul hcoefdiff hZ'.2.2
+      refine errGe_mono ?_ h
+      omega
+
+/-- Grouped finite-`τ` approximation:
+`τ (3a + r) ≈ Tr_{u'}(B3^a · Y')` to `ErrGe 4`,
+given the `Y`-approximation data. -/
+theorem tau_group_approx {a r : ℕ} {Y Y' : CubAlg}
+    {ex ey vy : ℤ}
+    (hXerr : CoordGe ex
+      (subC (powU uC (powU uC tCub 3) a) (powU upC B3elem a)))
+    (hYerr : CoordGe ey (subC Y Y'))
+    (hYval : CoordGe vy Y) (hY'val : CoordGe vy Y')
+    (hYeq : Y = powU uC tCub r)
+    (hB1 : 4 ≤ ex + vy) (hB2 : 4 ≤ (a : ℤ) + ey)
+    (hB3 : 4 ≤ 7 + (a : ℤ) + vy) (haex : (a : ℤ) ≤ ex)
+    (hvz : -1 ≤ (a : ℤ) + vy) :
+    ErrGe 4 (tau (3 * a + r)
+      - traceU upC (mulU upC (powU upC B3elem a) Y')) := by
+  have hX'val : CoordGe (a : ℤ) (powU upC B3elem a) := by
+    have h := powU_coordGe upC_coordGe_zero B3elem_coordGe a
+    simpa using h
+  have hZ : CoordGe 4
+      (subC (mulU uC (powU uC (powU uC tCub 3) a) Y)
+        (mulU upC (powU upC B3elem a) Y')) :=
+    mul_approx_coordGe uC_coordGe_zero upC_coordGe_zero
+      u_sub_up_coordGe hXerr
+      (coordGe_of_approx hXerr hX'val haex) hX'val
+      hYerr hYval hY'val hB1 hB2 hB3
+  have htau : tau (3 * a + r)
+      = traceU uC (mulU uC (powU uC (powU uC tCub 3) a) Y) := by
+    show traceU uC (powU uC tCub (3 * a + r)) = _
+    rw [powU_add, powU_mul_three, hYeq]
+  rw [htau]
+  exact trace_approx_of_coordGe hZ
+    (mulU_coordGe upC_coordGe_zero hX'val hY'val) hvz
+
+
+theorem tau_1_approx : ErrGe 4 (tau 1 - 2) := by
+  have h1 : ErrGe 4 (tau 1
+      - traceU upC (mulU upC (powU upC B3elem 0) Aelem)) :=
+    tau_group_approx (a := 0) (r := 1) (Y := tCub) (Y' := Aelem)
+      (ex := 10) (ey := 6) (vy := -1)
+      (coordGe_sub_self 10 oneC) tCub_sub_A_coordGe tCub_coordGe Aelem_coordGe (by ext <;> simp [powU, mulU, oneC] <;> ring)
+      (by norm_num) (by norm_num) (by norm_num)
+      (by norm_num) (by norm_num)
+  have h2 : traceU upC (mulU upC (powU upC B3elem 0) Aelem)
+      = (8098 : ℚ_[2]) := by
+    norm_num [traceU, mulU, powU, upC, B3elem, Aelem, B2elem, oneC]
+  rw [h2] at h1
+  have h3 : ErrGe 4 ((8098 : ℚ_[2]) - 2) := by
+    have heq : (8098 : ℚ_[2]) - 2
+        = (((16 * 506 : ℤ)) : ℚ_[2]) := by norm_num
+    rw [heq]
+    exact errGe_of_intCast_eq (m := 4) (q := 506)
+      (by ring) (by norm_num)
+  have heq : tau 1 - 2
+      = (tau 1 - (8098 : ℚ_[2]))
+        + ((8098 : ℚ_[2]) - 2) := by ring
+  rw [heq]; exact errGe_add h1 h3
+
+theorem tau_3_approx : ErrGe 4 (tau 3 - 6) := by
+  have h1 : ErrGe 4 (tau 3
+      - traceU upC (mulU upC (powU upC B3elem 1) oneC)) :=
+    tau_group_approx (a := 1) (r := 0) (Y := oneC) (Y' := oneC)
+      (ex := 4) (ey := 10) (vy := 0)
+      (pow_three_group_approx (a := 1) (by norm_num)) (coordGe_sub_self 10 oneC) oneC_coordGe oneC_coordGe (by rfl)
+      (by norm_num) (by norm_num) (by norm_num)
+      (by norm_num) (by norm_num)
+  have h2 : traceU upC (mulU upC (powU upC B3elem 1) oneC)
+      = (1974 : ℚ_[2]) := by
+    norm_num [traceU, mulU, powU, upC, B3elem, Aelem, B2elem, oneC]
+  rw [h2] at h1
+  have h3 : ErrGe 4 ((1974 : ℚ_[2]) - 6) := by
+    have heq : (1974 : ℚ_[2]) - 6
+        = (((16 * 123 : ℤ)) : ℚ_[2]) := by norm_num
+    rw [heq]
+    exact errGe_of_intCast_eq (m := 4) (q := 123)
+      (by ring) (by norm_num)
+  have heq : tau 3 - 6
+      = (tau 3 - (1974 : ℚ_[2]))
+        + ((1974 : ℚ_[2]) - 6) := by ring
+  rw [heq]; exact errGe_add h1 h3
+
+theorem tau_5_approx : ErrGe 4 (tau 5 - 8) := by
+  have h1 : ErrGe 4 (tau 5
+      - traceU upC (mulU upC (powU upC B3elem 1) B2elem)) :=
+    tau_group_approx (a := 1) (r := 2) (Y := powU uC tCub 2) (Y' := B2elem)
+      (ex := 4) (ey := 5) (vy := 0)
+      (pow_three_group_approx (a := 1) (by norm_num)) tCub_pow_two_sub_B2 tCub_pow_two_coordGe B2elem_coordGe rfl
+      (by norm_num) (by norm_num) (by norm_num)
+      (by norm_num) (by norm_num)
+  have h2 : traceU upC (mulU upC (powU upC B3elem 1) B2elem)
+      = (1953640 : ℚ_[2]) := by
+    norm_num [traceU, mulU, powU, upC, B3elem, Aelem, B2elem, oneC]
+  rw [h2] at h1
+  have h3 : ErrGe 4 ((1953640 : ℚ_[2]) - 8) := by
+    have heq : (1953640 : ℚ_[2]) - 8
+        = (((16 * 122102 : ℤ)) : ℚ_[2]) := by norm_num
+    rw [heq]
+    exact errGe_of_intCast_eq (m := 4) (q := 122102)
+      (by ring) (by norm_num)
+  have heq : tau 5 - 8
+      = (tau 5 - (1953640 : ℚ_[2]))
+        + ((1953640 : ℚ_[2]) - 8) := by ring
+  rw [heq]; exact errGe_add h1 h3
+
+theorem tau_seven_errGe : ErrGe 3 (tau 7) := by
+  have h1 : ErrGe 4 (tau 7
+      - traceU upC (mulU upC (powU upC B3elem 2) Aelem)) :=
+    tau_group_approx (a := 2) (r := 1) (Y := tCub) (Y' := Aelem)
+      (ex := 5) (ey := 6) (vy := -1)
+      (pow_three_group_approx (a := 2) (by norm_num)) tCub_sub_A_coordGe tCub_coordGe Aelem_coordGe (by ext <;> simp [powU, mulU, oneC] <;> ring)
+      (by norm_num) (by norm_num) (by norm_num)
+      (by norm_num) (by norm_num)
+  have h2 : traceU upC (mulU upC (powU upC B3elem 2) Aelem)
+      = (31680262872 : ℚ_[2]) := by
+    norm_num [traceU, mulU, powU, upC, B3elem, Aelem, B2elem, oneC]
+  rw [h2] at h1
+  have h3 : ErrGe 3 (31680262872 : ℚ_[2]) := by
+    have heq : (31680262872 : ℚ_[2])
+        = (((8 * 3960032859 : ℤ)) : ℚ_[2]) := by norm_num
+    rw [heq]
+    exact errGe_of_intCast_eq (m := 3) (q := 3960032859)
+      (by ring) (by norm_num)
+  have heq : tau 7 = (tau 7 - (31680262872 : ℚ_[2])) + 31680262872 := by
+    ring
+  rw [heq]
+  exact errGe_add (errGe_mono (by norm_num) h1) h3
+
+theorem tau_9_approx : ErrGe 4 (tau 9 - 8) := by
+  have h1 : ErrGe 4 (tau 9
+      - traceU upC (mulU upC (powU upC B3elem 3) oneC)) :=
+    tau_group_approx (a := 3) (r := 0) (Y := oneC) (Y' := oneC)
+      (ex := 6) (ey := 10) (vy := 0)
+      (pow_three_group_approx (a := 3) (by norm_num)) (coordGe_sub_self 10 oneC) oneC_coordGe oneC_coordGe (by rfl)
+      (by norm_num) (by norm_num) (by norm_num)
+      (by norm_num) (by norm_num)
+  have h2 : traceU upC (mulU upC (powU upC B3elem 3) oneC)
+      = (7688383800 : ℚ_[2]) := by
+    norm_num [traceU, mulU, powU, upC, B3elem, Aelem, B2elem, oneC]
+  rw [h2] at h1
+  have h3 : ErrGe 4 ((7688383800 : ℚ_[2]) - 8) := by
+    have heq : (7688383800 : ℚ_[2]) - 8
+        = (((16 * 480523987 : ℤ)) : ℚ_[2]) := by norm_num
+    rw [heq]
+    exact errGe_of_intCast_eq (m := 4) (q := 480523987)
+      (by ring) (by norm_num)
+  have heq : tau 9 - 8
+      = (tau 9 - (7688383800 : ℚ_[2]))
+        + ((7688383800 : ℚ_[2]) - 8) := by ring
+  rw [heq]; exact errGe_add h1 h3
+
+theorem tau_11_approx : ErrGe 4 (tau 11) := by
+  have h1 : ErrGe 4 (tau 11
+      - traceU upC (mulU upC (powU upC B3elem 3) B2elem)) :=
+    tau_group_approx (a := 3) (r := 2) (Y := powU uC tCub 2) (Y' := B2elem)
+      (ex := 6) (ey := 5) (vy := 0)
+      (pow_three_group_approx (a := 3) (by norm_num)) tCub_pow_two_sub_B2 tCub_pow_two_coordGe B2elem_coordGe rfl
+      (by norm_num) (by norm_num) (by norm_num)
+      (by norm_num) (by norm_num)
+  have h2 : traceU upC (mulU upC (powU upC B3elem 3) B2elem)
+      = (7610297975104 : ℚ_[2]) := by
+    norm_num [traceU, mulU, powU, upC, B3elem, Aelem, B2elem, oneC]
+  rw [h2] at h1
+  have h3 : ErrGe 4 ((7610297975104 : ℚ_[2]) - 0) := by
+    have heq : (7610297975104 : ℚ_[2]) - 0
+        = (((16 * 475643623444 : ℤ)) : ℚ_[2]) := by norm_num
+    rw [heq]
+    exact errGe_of_intCast_eq (m := 4) (q := 475643623444)
+      (by ring) (by norm_num)
+  have heq : tau 11
+      = (tau 11 - (7610297975104 : ℚ_[2]))
+        + (7610297975104 : ℚ_[2]) := by ring
+  rw [heq]
+  exact errGe_add h1 (by simpa using h3)
+
+theorem tau_13_approx : ErrGe 4 (tau 13) := by
+  have h1 : ErrGe 4 (tau 13
+      - traceU upC (mulU upC (powU upC B3elem 4) Aelem)) :=
+    tau_group_approx (a := 4) (r := 1) (Y := tCub) (Y' := Aelem)
+      (ex := 7) (ey := 6) (vy := -1)
+      (pow_three_group_approx (a := 4) (by norm_num)) tCub_sub_A_coordGe tCub_coordGe Aelem_coordGe (by ext <;> simp [powU, mulU, oneC] <;> ring)
+      (by norm_num) (by norm_num) (by norm_num)
+      (by norm_num) (by norm_num)
+  have h2 : traceU upC (mulU upC (powU upC B3elem 4) Aelem)
+      = (123408614901405728 : ℚ_[2]) := by
+    norm_num [traceU, mulU, powU, upC, B3elem, Aelem, B2elem, oneC]
+  rw [h2] at h1
+  have h3 : ErrGe 4 ((123408614901405728 : ℚ_[2]) - 0) := by
+    have heq : (123408614901405728 : ℚ_[2]) - 0
+        = (((16 * 7713038431337858 : ℤ)) : ℚ_[2]) := by norm_num
+    rw [heq]
+    exact errGe_of_intCast_eq (m := 4) (q := 7713038431337858)
+      (by ring) (by norm_num)
+  have heq : tau 13
+      = (tau 13 - (123408614901405728 : ℚ_[2]))
+        + (123408614901405728 : ℚ_[2]) := by ring
+  rw [heq]
+  exact errGe_add h1 (by simpa using h3)
+
+/-- Trace decay: `ErrGe (⌊e/3⌋ - 1) (τ e)` for odd `e`,
+from `tCub³` `CoordGe 1` and `tCub^r` `CoordGe (-1)`. -/
+theorem tau_decay (m : ℕ) :
+    ErrGe ((((2 * m + 1) / 3 : ℕ) : ℤ) - 1) (tau (2 * m + 1)) := by
+  obtain ⟨a, r, ha, he, hr3⟩ : ∃ a r, a = (2 * m + 1) / 3
+      ∧ 2 * m + 1 = 3 * a + r ∧ r < 3 :=
+    ⟨(2 * m + 1) / 3, (2 * m + 1) % 3, rfl, by omega,
+      Nat.mod_lt _ (by norm_num)⟩
+  rw [← ha]
+  have hYr : CoordGe (-1) (powU uC tCub r) := by
+    interval_cases r
+    · exact coordGe_mono (by norm_num) oneC_coordGe
+    · have heq : powU uC tCub 1 = mulU uC oneC tCub := rfl
+      rw [heq]
+      have h := mulU_coordGe uC_coordGe_zero oneC_coordGe
+        tCub_coordGe
+      refine coordGe_mono ?_ h
+      norm_num
+    · exact coordGe_mono (by norm_num) tCub_pow_two_coordGe
+  have hpow : CoordGe ((a : ℤ) - 1) (powU uC tCub (2 * m + 1)) := by
+    rw [he, powU_add, powU_mul_three]
+    have hX : CoordGe (a : ℤ) (powU uC (powU uC tCub 3) a) := by
+      have h := powU_coordGe uC_coordGe_zero
+        tCub_pow_three_coordGe a
+      simpa using h
+    have h := mulU_coordGe uC_coordGe_zero hX hYr
+    refine coordGe_mono ?_ h
+    omega
+  have hcoef : ErrGe 0 (uC.x2 ^ 2 - 2 * uC.x1) := by
+    have h1 : ErrGe 10 (uC.x2 ^ 2) := by
+      rw [pow_two]; exact errGe_mul u2_errGe u2_errGe
+    have h2 : ErrGe 3 (2 * uC.x1) :=
+      errGe_mul (Or.inr (le_of_eq valuation_two.symm)) u1_errGe
+    exact errGe_mono (by norm_num)
+      (errGe_sub (errGe_mono (by norm_num) h1) h2)
+  show ErrGe (((a : ℤ)) - 1)
+    (traceU uC (powU uC tCub (2 * m + 1)))
+  exact traceU_coordGe
+    (errGe_mono (by norm_num) u2_errGe) hcoef hpow
+
+/-- Cubic infinity data, discharged (inf footer
+obligation 2). -/
+noncomputable def infCubData : C7InfCubData where
+  τ := tau
+  decay := tau_decay
+  τ1_approx := tau_1_approx
+  τ3_approx := tau_3_approx
+  τ5_approx := tau_5_approx
+  τ7_errGe := tau_seven_errGe
+  τ9_approx := tau_9_approx
+  τ11_errGe := tau_11_approx
+  τ13_errGe := tau_13_approx
+
+/-! ## §7. Assembly: core modulo `vanishes` alone -/
+
+/-- End state: affine root data + `tLin` data + trace
+data (all discharged above) + `vanishes` at the explicit
+`lcertOf (taffOf alpha1 alpha2) (tinfLinOf · tLin)
+(tinfCubOf · tau)` give the three-field C7 core.
+Log valuations are theorems; the only labelled Coleman
+content left is `vanishes` (identification of the exact
+tsums with the Coleman integral + annihilation). -/
+noncomputable def coreOfRootData
+    (hvan : ∀ x y : ℤ,
+      x ^ 2 + x = GoormaghtighH2C7ColemanFormal.S y →
+      GoormaghtighH2C7IntegralDef.c7Integral
+        (lcertOf (taffOf alpha1 alpha2)
+          (fun j => tinfLinOf j.val tLin)
+          (fun j => tinfCubOf j.val tau)) x y = 0) :
+    C7LogVanishesInputs
+      (lcertOf (taffOf alpha1 alpha2)
+        (fun j => tinfLinOf j.val tLin)
+        (fun j => tinfCubOf j.val tau)) :=
+  coreOfInfData affineRootData infLinData infCubData hvan
+
+#print axioms exists_root_errGe
+#print axioms alpha1_approx
+#print axioms alpha2_approx
+#print axioms gamma_approx
+#print axioms G_eq_D_mul_H
+#print axioms u0_approx_big
+#print axioms tLin_approx
+#print axioms tCub_sub_A_coordGe
+#print axioms tau_decay
+#print axioms tau_1_approx
+#print axioms tau_13_approx
+#print axioms infCubData
+#print axioms coreOfRootData
+
+end
+
+end GoormaghtighH2C7RootData
+
+/-! ## Remaining obligations, precisely
+
+1. `vanishes` at the explicit `lcertOf (taffOf alpha1
+   alpha2) (tinfLinOf · tLin) (tinfCubOf · tau)` of
+   `coreOfRootData`: identification of the three exact
+   tsums with the Coleman integral (including that
+   `a63/b63` are `63·D₀`, disk signs `-1/+1`, `tLin`
+   and `tau` as defined here are the linear/cubic
+   infinity uniformizer values -- note `G_eq_D_mul_H`
+   already proves `Hpoly` is the cubic factor, and
+   `alpha1/alpha2/gamma` are exact roots, so the
+   remaining identification is Coleman-theoretic, not
+   algebraic) plus annihilation.  No Mathlib path.
+   Tier-1 audit item `c7_log_val4 /
+   c7_log_val_zero_add_five` is discharged modulo this
+   alone (assembly wiring: `coreOfRootData` +
+   `no_repunit_fourteen_solution_shrunk`).
+2. Predecessor `h2_c7_log_inf_cert` must check green
+   first (wave3 log shows errors there; this chunk
+   imports it and uses `C7InfLinData/C7InfCubData/
+   coreOfInfData/tinfLinOf/tinfCubOf` verbatim).
+
+## Check command needed (coordinator, serialized, one Lean)
+
+Stage after `h2_c7_coleman_formal`, `h2_c7_disk_coeffs`,
+`h2_c7_integral_def`, `h2_c7_log_vanishes`,
+`h2_c7_log_tsum_cert`, `h2_c7_log_inf_cert` (in that
+order), then this file as `h2_c7_root_data.lean`; same
+LEAN_PATH recipe as the log-vanishes footer.  Expected:
+exit 0, `#print axioms` standard-3, no `sorry`.
+Author ran NO Lean (task instruction).  Check risks,
+by site:
+(i) `aeval_intCast` / Hensel cast transport: wave5
+replaced the unknown `Algebra.algebraMap_int_eq` with
+`simpa using h` (`algebraMap_int_eq` is a root-namespace
+simp lemma in the pinned Mathlib).  `coe_aeval` via
+`restrictScalars` of
+`Algebra.ofId`: `φ w` must unfold to
+`algebraMap ℤ_[2] ℚ_[2] w`; fallback define `φ` via
+`PadicInt.Coe.ringHom` + `AlgHom` constructor.
+(ii) Finite Hensel certificates: `norm_num [Fpoly, c0,
+…, c6]` must simp-expand `eval`/`derivative` (simp
+lemmas `eval_add/mul/pow/C/X`, `derivative_add/mul`)
+and then do 200-digit integer arithmetic; derivative
+certificates additionally cast to `ℚ_[2]`.  Timing
+untested; fallback `simp only [Fpoly, eval_add, …]`
+then `norm_num`, or reduce coefficients mod `2^15`
+first (residues in script `.out` provenance).
+(iii) `errGe_of_rat_eq` identities `norm_num [b_i, bp_i]`
+in `ℚ` with 294-digit coefficients: cross-multiplication
+~600-digit; fallback clear denominators manually with
+the quotient witness as an integer identity.
+(iv) `Gpoly_eval_r1/r2/gamma`: `simp […]; field_simp;
+ring` -- simp normal form of `eval`/`aeval` expansions
+and rat-cast `g_i` must leave a field identity in
+`alpha1, c0..c6`; fallback `simp only [Gpoly, Fpoly,
+eval_add, eval_mul, eval_pow, eval_C, eval_X, map_add,
+map_mul, aeval_C, aeval_X]` + `push_cast` before
+`field_simp`, or `linear_combination` against the
+expanded root equation.
+(v) `residual_eq`: `simp only […, C_add, C_sub, C_mul,
+C_neg]; ring` in `Polynomial ℚ_[2]`; if `ring` does not
+normalize `C`-coefficients as atoms after splitting,
+fallback `Polynomial.ext` + `simp [coeff_…]` per
+coefficient, or `compute_degree`-style coefficient
+comparison.  `residual_eq_zero`: `fin_cases` +
+`simp_all` for injectivity of `![r1,r2,gamma]`
+(Matrix cons-val simp set) and eval vanishing;
+fallback explicit `Fin.forall_fin_three` /
+`Function.Injective` via `Fin.cases`.
+(vi) `CubAlg.ext` (`@[ext]`) + `ext <;> simp [mulU] <;>
+ring` for assoc/comm/sub identities: coordinate
+polynomial identities, `ring` should close; if `ext`
+does not fire, fallback `refine CubAlg.ext ?_ ?_ ?_`.
+(vii) Monomial approximation proof trees in
+`tCub_sub_Abig_coordGe` / `tLin_approx`: generated
+`errGe_approx_mul` applications with pinned
+`(Kx, vx, Ky, vy, B)`; risks are cast-atom mismatches
+(`(b_i : ℚ_[2])` vs `Rat.cast b_i`, `((c:ℤ):ℚ_[2])`
+numerals, `u0` vs `uC.x0` after `simp [tCub, …]` in
+the `heq` decomposition -- the `heq` RHS is stated in
+`u0/u1/u2` atoms, LHS unfolds to `uC.x0` etc., defeq
+by `uC` definition but `ring` sees atoms: if mismatch,
+add `uC` to the simp set (already there) so both sides
+normalize to `u0/u1/u2`).  Fallback per monomial:
+`convert … using 1 <;> push_cast <;> ring` for the
+decomposition, `exact_mod_cast` for factor proofs.
+(viii) Explicit-value `norm_num` computations:
+`Abig` coordinates (17-digit), `mulU upC Aelem Aelem`
+/ `B2elem Aelem`, finite `traceU upC (mulU upC
+(powU upC B3elem a) Y')` values (up to 10^14), `tLin'`
+(10^27): `norm_num [traceU, mulU, powU, …]` must unfold
+`powU` recursion (equation lemmas) and do the integer
+arithmetic; fallback `decide`-free `rfl`-check via
+`native_decide` is NOT acceptable (axioms); use
+`simp only [powU, mulU, traceU, …]` + `norm_num` with
+`CubAlg.ext` coordinate goals.
+(ix) `powU_sub_succ` / `powU_perturb_succ` index
+arithmetic: `omega` with `(a : ℤ) * t` atoms and the
+displayed `have : K + ((a:ℤ)+1)*t = …` identities;
+fallback `nlinarith` / `linear_combination` for the
+bound goals.  `interval_cases r` in `tau_decay`
+needs `r < 3` and `0 ≤ r` in context (the latter is
+`Nat.zero_le` automatic for `interval_cases`? if not,
+add `have : 0 ≤ r := Nat.zero_le r`).
+(x) `errGe_approx_pow` induction generalizing `B`;
+`errGe_approx_div` field_simp identity; `hensels_lemma`
+argument order/implicit `R := ℤ`, `a := (a : ℤ_[2])`
+inference from `hnorm` type.  `def` returning Prop
+warnings expected for `coreOfRootData` (as in
+predecessors, warnings only).
+-/

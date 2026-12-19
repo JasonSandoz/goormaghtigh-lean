@@ -1,0 +1,17 @@
+/tmp/r1h2_wave/h2_c19_disk_coeffs.lean:295:2: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/tmp/r1h2_wave/h2_c19_disk_coeffs.lean:413:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/tmp/r1h2_wave/h2_c19_disk_coeffs.lean:433:48: warning: This simp argument is unused:
+  add_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hsupp, hj]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'GoormaghtighH2C19DiskCoeffs.c19DiskCoeffs_ok_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C19DiskCoeffs.c19AnnC17_valuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C19DiskCoeffs.c19AnnCoeff_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C19DiskCoeffs.c19_ann_vanishes_D0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C19DiskCoeffs.c19_disk_coeffs_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C19DiskCoeffs.c19_explicit_package_of_log_val' depends on axioms: [propext, Classical.choice, Quot.sound]

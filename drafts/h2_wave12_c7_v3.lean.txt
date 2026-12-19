@@ -1,0 +1,448 @@
+import h2_c7_selmer_cert
+
+/-!
+# C7 V3 supply: one-sided Selmer/descent bridge (wave 12)
+
+Companion: `drafts/h2_wave12_c7_v3.md`.  NO Lean run by author
+(serialized check owed; staging/risks in footer).  No `sorry`.
+Minimal imports: only the checked Selmer finite-kernel module
+(`h2_c7_selmer_cert`, EXIT:0 wave3 log, standard-3) -- no Coleman,
+no assembly, never `import Mathlib` wholesale.
+
+## What this file does
+
+Assembly v14's sole C7 field is `c7_vanishes_cert`
+(`C7VanishesCertExists c7L`); its (V3) field is
+
+  `rank_one_relation : ∀ x y, x^2+x = S y →
+     ∃ n m T, n ≠ 0 ∧ n • pt x y = m • D0 + T ∧
+       ∃ k ≠ 0, k • T = 0`
+
+(`h2_c7_vanishes_cert`, EXIT:0 wave4).  The existing supply route
+(G1--G7 in `h2_c7_selmer_cert`, shapes in
+`h2_c7_bridge_discharge`, EXIT:0 wave4) proves *more* than V3
+needs: `coord_surjective`, `dim Sel = 1` as a numeral,
+`rank = 1`, `rank_ge_one`, `L_p = U_p` equalities and local
+dimension formulas.  V3 needs only an *upper* bound, hence only
+the necessity direction everywhere:
+
+* `coord : Sel → Coord` injective, `coord_local` (rows are
+  necessary), NO `coord_surjective`;
+* descent class `delta : J → Sel` with `coord ∘ delta` a
+  homomorphism to `(Coord, xor)`, kernel exactly `2J`,
+  `coord (delta D0) = basisCoord`, and every `coord (delta q)`
+  satisfying the rows;
+* one generic, curve-independent labelled lemma
+  (`MWRelationLemma`): finitely generated `J` + `J/2J` spanned
+  by `D0` (in coordinate form) ⇒ rank-one relation.  Its
+  discharge splits as Mordell--Weil finite generation (labelled,
+  Jacobian) + a generic finitely-generated-abelian-group lemma
+  (formalizable once, no curve content).  Finite generation
+  cannot be dropped: `J = ℚ ⊕ ℤ`, `D0 = (0,1)`, `delta` =
+  projection mod 2 satisfies every other field, but
+  `q = (1,0)` has no relation `n • q = m • D0 + T`.
+
+From these, `rank_one_relation_of_bridge` derives V3's exact
+shape (for every `q : J`, a fortiori for `q = pt x y`), and
+`selmer_at_most_two` derives `|Sel| ≤ 2` in pigeonhole form.
+The finite content consumed is exactly the checked
+`finite_kernel` (kernel `{0, fu1·fu5·fu6}`); everything else is
+labelled below with its G-number.  `dim Sel⁽²⁾ = 1` is an
+unconditional computation (`bnfcertify = 1`, `h_K = 1`); no GRH
+anywhere in C7.  This file is a decomposition/shrink, NOT a
+discharge of V3, and supplies no v14 field by itself.
+-/
+
+namespace GoormaghtighH2C7V3
+
+open GoormaghtighH2C7SelmerCert
+
+/-! ## §1. Coordinate xor and the finite kernel, packaged -/
+
+/-- Componentwise xor on generator coordinates: the group law of
+`K(S,2)` transported to `Coord` (generator order as in
+`h2_c7_selmer_cert`: `-1, fu1..fu6, π₂, π₁₇,₁..₃, π_P,₁..₄`). -/
+def coordXor (x y : Coord) : Coord :=
+  (bx x.1 y.1, bx x.2.1 y.2.1, bx x.2.2.1 y.2.2.1,
+   bx x.2.2.2.1 y.2.2.2.1, bx x.2.2.2.2.1 y.2.2.2.2.1,
+   bx x.2.2.2.2.2.1 y.2.2.2.2.2.1,
+   bx x.2.2.2.2.2.2.1 y.2.2.2.2.2.2.1,
+   bx x.2.2.2.2.2.2.2.1 y.2.2.2.2.2.2.2.1,
+   bx x.2.2.2.2.2.2.2.2.1 y.2.2.2.2.2.2.2.2.1,
+   bx x.2.2.2.2.2.2.2.2.2.1 y.2.2.2.2.2.2.2.2.2.1,
+   bx x.2.2.2.2.2.2.2.2.2.2.1 y.2.2.2.2.2.2.2.2.2.2.1,
+   bx x.2.2.2.2.2.2.2.2.2.2.2.1 y.2.2.2.2.2.2.2.2.2.2.2.1,
+   bx x.2.2.2.2.2.2.2.2.2.2.2.2.1 y.2.2.2.2.2.2.2.2.2.2.2.2.1,
+   bx x.2.2.2.2.2.2.2.2.2.2.2.2.2.1 y.2.2.2.2.2.2.2.2.2.2.2.2.2.1,
+   bx x.2.2.2.2.2.2.2.2.2.2.2.2.2.2 y.2.2.2.2.2.2.2.2.2.2.2.2.2.2)
+
+theorem basisCoord_ne_zeroCoord : basisCoord ≠ zeroCoord := by
+  intro h
+  exact absurd (congrArg (fun x : Coord => x.2.1) h) (by decide)
+
+/-- Finite kernel, packaged: a coordinate tuple satisfying the
+20 layer-1 rows (4 norm + 7 odd-local + 9 `L₂` annihilator) is
+`zeroCoord` or `basisCoord` (`fu1·fu5·fu6`).  This is the ONLY
+finite input V3 consumes; it is already checked
+(`finite_kernel`, axiom-free kernel `decide`). -/
+theorem coord_eq_zero_or_basis {x : Coord}
+    (hx : LocalEquations x) :
+    x = zeroCoord ∨ x = basisCoord := by
+  obtain ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13,
+    h14, h15, h16, h17, h18, h19, h20⟩ := hx
+  rcases finite_kernel _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+      h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17
+      h18 h19 h20 with h | h
+  · left
+    obtain ⟨e0, e1, e2, e3, e4, e5, e6, e7, e8, e9, e10, e11, e12,
+      e13, e14⟩ := h
+    apply Prod.ext e0
+    apply Prod.ext e1
+    apply Prod.ext e2
+    apply Prod.ext e3
+    apply Prod.ext e4
+    apply Prod.ext e5
+    apply Prod.ext e6
+    apply Prod.ext e7
+    apply Prod.ext e8
+    apply Prod.ext e9
+    apply Prod.ext e10
+    apply Prod.ext e11
+    apply Prod.ext e12
+    apply Prod.ext e13
+    exact e14
+  · right
+    obtain ⟨e0, e1, e2, e3, e4, e5, e6, e7, e8, e9, e10, e11, e12,
+      e13, e14⟩ := h
+    apply Prod.ext e0
+    apply Prod.ext e1
+    apply Prod.ext e2
+    apply Prod.ext e3
+    apply Prod.ext e4
+    apply Prod.ext e5
+    apply Prod.ext e6
+    apply Prod.ext e7
+    apply Prod.ext e8
+    apply Prod.ext e9
+    apply Prod.ext e10
+    apply Prod.ext e11
+    apply Prod.ext e12
+    apply Prod.ext e13
+    exact e14
+
+/-! ## §2. The one-sided descent bridge (labelled remainder)
+
+Compared with `C7SelmerCertificate` / `C7SelmerBridgeV2`
+(`h2_c7_bridge_discharge`): `coord_surjective`, `selmer_dim`,
+`rank`, `dim_eq_one_of_two`, `rank_le_selmer`, `rank_ge_one`
+are all DELETED -- V3 is an upper-bound statement and needs
+none of them.  What remains, with provenance:
+
+* `coord`, `coord_injective`: G1 (`α : Sel → K(S,2)` injective)
+  + G2/G3 (the 15 generators span `K(S,2)`: `h_K = 1`, units
+  `fu1..fu6`, `π_{p,j}`; completeness is the `bnfcertify = 1`
+  content, relation-matrix certificate is the only feasible
+  finite form -- Minkowski list of 285405 prime ideals is not,
+  `h2_c7_bridge_data.md` §4) + independence of the generators
+  mod squares (finite: norm/Legendre/`vec2` reading matrix,
+  once the readings are proved well-defined on square classes,
+  G4/G5 one-sided).
+* `coord_local`: necessity of the rows only.  Norm rows: G1
+  norm-square + finite norm table.  Odd rows: G4 one-sided
+  `L_p ⊆ U_p` (`p = 17, P`; equality/dimension formula NOT
+  needed) + finite factor/Legendre data (inlined in
+  `h2_c7_bridge_discharge`, proof fields owed).  `p = 2` rows:
+  G5 one-sided `L₂ ⊆ ker(rows)` (via `dim L₂ ≤ 6` upper bound
+  or direct local-descent inclusion; equality not needed) +
+  finite `vec2` witnesses (additive identity
+  `B = P_b·w² + 2^27·u + eis·s`, `eis` with `-12X³`, restricted
+  perturbation; witnesses in `h2_c7_bridge_data.out` §3, not
+  yet inlined as Lean proof fields).
+* `delta`, `delta_add`, `delta_eq_zero_iff`: G6 descent exact
+  sequence `J(ℚ)/2J(ℚ) ↪ Sel⁽²⁾`, in coordinate form.  No
+  Jacobian/Selmer in Mathlib; labelled.
+* `delta_D0`: `α(D₀)` has coordinates `fu1·fu5·fu6`.  Finite
+  part checked: `fu1_mul_fu5_mul_fu6`, `basis_vec2_xor`
+  (`vec2 = 4352 = vec2(-z)`).  Labelled part: Mumford
+  `α = a*(z)` formula for `D₀ = [(0,0) - ∞]` (G5/G6).
+* Every rational point class is locally admissible: DERIVED
+  (`delta_local_of_bridge` from `coord_local`, since `delta`
+  lands in `Sel`; G1 automatic conditions at good odd primes
+  and `∞` are folded into `coord_local`, only `S = {2,17,P}`
+  rows appear).  Note this is needed for ALL `q : J`, not only
+  integral `pt x y`: the generic lemma in §3 quantifies
+  over `J`. -/
+structure DescentCoordBridge (Sel J : Type) [AddCommGroup J] where
+  /-- The known point class `D₀ = [(0,0) - ∞]` (same `D0` as in
+  `C7VanishesCert`; wiring must identify them). -/
+  D0 : J
+  /-- G1+G2+G3: Selmer coordinates in the 15-generator basis. -/
+  coord : Sel → Coord
+  coord_injective : Function.Injective coord
+  /-- G1+G4+G5, necessity only: rows hold for every Selmer
+  class.  No surjectivity, no `L_p = U_p`, no dimension
+  formulas. -/
+  coord_local : ∀ c : Sel, LocalEquations (coord c)
+  /-- G6: descent map `J(ℚ) → Sel⁽²⁾` (abstract `Sel`). -/
+  delta : J → Sel
+  /-- G6: `coord ∘ delta` is a homomorphism to `(Coord, xor)`. -/
+  delta_add : ∀ a b : J,
+    coord (delta (a + b)) = coordXor (coord (delta a)) (coord (delta b))
+  /-- G6: descent kernel is exactly `2J`. -/
+  delta_eq_zero_iff : ∀ a : J,
+    coord (delta a) = zeroCoord ↔ ∃ b : J, a = b + b
+  /-- G5/G6 + finite `vec2 = 4352`: `D₀` maps to the kernel
+  basis.  This replaces `rank_ge_one`/`classOf_point`: no rank
+  numeral is ever formed. -/
+  delta_D0 : coord (delta D0) = basisCoord
+
+/-- Every point class satisfies the rows, derived from
+`coord_local` since `delta` lands in `Sel`. -/
+theorem delta_local_of_bridge {Sel J : Type} [AddCommGroup J]
+    (H : DescentCoordBridge Sel J) (q : J) :
+    LocalEquations (H.coord (H.delta q)) :=
+  H.coord_local (H.delta q)
+
+/-- `|Sel| ≤ 2`, pigeonhole form (no surjectivity, so no
+element with `basisCoord` coordinates is asserted to exist in
+`Sel` a priori -- `delta D0` provides one, see
+`selmer_two_elements_of_bridge`).  This is `dim Sel ≤ 1`, the
+only direction V3 consumes; `dim Sel = 1` additionally needs
+`delta_D0` + `basisCoord ≠ zeroCoord`. -/
+theorem selmer_at_most_two {Sel J : Type} [AddCommGroup J]
+    (H : DescentCoordBridge Sel J) (a b c : Sel) :
+    a = b ∨ a = c ∨ b = c := by
+  rcases coord_eq_zero_or_basis (H.coord_local a) with ha | ha <;>
+  rcases coord_eq_zero_or_basis (H.coord_local b) with hb | hb <;>
+  rcases coord_eq_zero_or_basis (H.coord_local c) with hc | hc
+  · exact Or.inl (H.coord_injective (ha.trans hb.symm))
+  · exact Or.inl (H.coord_injective (ha.trans hb.symm))
+  · exact Or.inr (Or.inl (H.coord_injective (ha.trans hc.symm)))
+  · exact Or.inr (Or.inr (H.coord_injective (hb.trans hc.symm)))
+  · exact Or.inr (Or.inr (H.coord_injective (hb.trans hc.symm)))
+  · exact Or.inr (Or.inl (H.coord_injective (ha.trans hc.symm)))
+  · exact Or.inl (H.coord_injective (ha.trans hb.symm))
+  · exact Or.inl (H.coord_injective (ha.trans hb.symm))
+
+/-- Exactly two Selmer classes, from the one-sided bridge:
+`delta 0`-class coordinates are `zeroCoord` (kernel field at
+`a = 0`), `delta D0` has `basisCoord` coordinates, and every
+class is one of the two by the finite kernel + injectivity.
+Compare `selmer_two_elements` (needs `coord_surjective`):
+here existence comes from `delta`, not surjectivity. -/
+theorem selmer_two_elements_of_bridge {Sel J : Type}
+    [AddCommGroup J] (H : DescentCoordBridge Sel J) :
+    ∃ a b : Sel, a ≠ b ∧ ∀ c : Sel, c = a ∨ c = b := by
+  have h0 : H.coord (H.delta 0) = zeroCoord :=
+    (H.delta_eq_zero_iff 0).mpr ⟨0, by simp⟩
+  refine ⟨H.delta 0, H.delta H.D0, ?_, ?_⟩
+  · intro h
+    have : zeroCoord = basisCoord := by
+      rw [← h0, ← H.delta_D0, h]
+    exact basisCoord_ne_zeroCoord this.symm
+  · intro c
+    rcases coord_eq_zero_or_basis (H.coord_local c) with hc | hc
+    · exact Or.inl (H.coord_injective (hc.trans h0.symm))
+    · exact Or.inr (H.coord_injective (hc.trans H.delta_D0.symm))
+
+/-- Descent span: every point class has coordinates `0` or
+`basisCoord`, i.e. `J/2J` is spanned by `D₀` in coordinate
+form.  Pure finite-kernel transport. -/
+theorem delta_coord_zero_or_basis {Sel J : Type} [AddCommGroup J]
+    (H : DescentCoordBridge Sel J) (q : J) :
+    H.coord (H.delta q) = zeroCoord ∨
+      H.coord (H.delta q) = basisCoord :=
+  coord_eq_zero_or_basis (delta_local_of_bridge H q)
+
+/-! ## §3. The generic Mordell--Weil remainder (G6b)
+
+`MWRelationLemma` is the ONLY remaining labelled content
+between the bridge and V3, and it is curve-independent:
+finitely generated abelian group, homomorphism to
+`(Coord, xor)` with kernel `2J`, value at `D0` the basis
+coordinate, all values in `{zeroCoord, basisCoord}` ⇒ every
+`q` is rationally proportional to `D0` up to torsion.
+
+Discharge plan (no curve content): (i) Mordell--Weil finite
+generation of `J(ℚ)` -- labelled, no Jacobian in Mathlib;
+(ii) generic lemma: `J` f.g. abelian, `J/2J` spanned by one
+class ⇒ `rank J ≤ 1` ⇒ relation (structure theorem for f.g.
+abelian groups, or tensor-with-`ℚ` dimension count:
+`dim_ℚ J⊗ℚ ≤ dim_𝔽₂ J/2J ≤ 1`); formalizable once in
+Mathlib-style generality, estimated hundreds of lines, NOT
+attempted here.  Finite generation is essential
+(countermodel `ℚ ⊕ ℤ` in header); saturation of `D0`, a
+generator, and torsion triviality are NOT needed (`n`
+existential, torsion killed downstream by `logJ`). -/
+
+/-- Finite generation, stated without big-operator imports:
+`q` is an integral combination of a fixed finite list. -/
+def zsum {J : Type} [AddCommGroup J] : List J → J
+  | [] => 0
+  | a :: l => a + zsum l
+
+def FiniteGen (J : Type) [AddCommGroup J] : Prop :=
+  ∃ gens : List J, ∀ q : J, ∃ e : List ℤ,
+    e.length = gens.length ∧
+      q = zsum (List.zipWith (fun n g => n • g) e gens)
+
+/-- G6b, generic labelled lemma (statement only).  Antecedents
+are exactly the bridge fields, so no hidden curve content:
+a supplier proves this once for all f.g. abelian `J`, or
+supplies it as the labelled Mordell--Weil input. -/
+def MWRelationLemma {Sel J : Type} [AddCommGroup J]
+    (H : DescentCoordBridge Sel J) : Prop :=
+  FiniteGen J →
+    ∀ q : J, ∃ n m : ℤ, ∃ T : J, n ≠ 0 ∧
+      n • q = m • H.D0 + T ∧ ∃ k : ℤ, k ≠ 0 ∧ k • T = 0
+
+/-- V3, derived: bridge + generic lemma + finite generation ⇒
+rank-one relation for every `q : J`.  Instantiating
+`q := pt x y` gives `C7VanishesCert.rank_one_relation`
+verbatim (wiring: identify `H.D0`/`pt` with the vanishes
+cert's fields; `S y` hypothesis unused, as it should be --
+the relation holds for all rational points). -/
+theorem rank_one_relation_of_bridge {Sel J : Type}
+    [AddCommGroup J] (H : DescentCoordBridge Sel J)
+    (hmw : MWRelationLemma H) (hfg : FiniteGen J) (q : J) :
+    ∃ n m : ℤ, ∃ T : J, n ≠ 0 ∧
+      n • q = m • H.D0 + T ∧ ∃ k : ℤ, k ≠ 0 ∧ k • T = 0 :=
+  hmw hfg q
+
+/-! ## §4. G1--G7 supply checklist, one-sided shapes
+
+Schematic structures naming what a supplier must still
+provide, per G-number, after the finite certs already checked
+or inlined.  These are NOT consumed by §2--§3 (the bridge is
+the interface); they exist so the labelled remainder is
+auditable field-by-field and no `True`-placeholder can hide
+content.  Finite parts are stated as decidable data equalities
+where the data is already pinned; theory parts are explicit
+labelled fields. -/
+
+/-- G1 one-sided: descent description, necessity only.
+`range_eq` (surjectivity onto locally admissible `α`) from
+`G1Descent` is DELETED: V3 never constructs a Selmer class
+from an `α`.  Automatic conditions at good odd primes/`∞`
+are folded into `alpha_local` (only `S = {2,17,P}` appear). -/
+structure G1Necessity (Sel Alpha : Type) where
+  alpha : Sel → Alpha
+  alpha_injective : Function.Injective alpha
+  localPred : ℕ → Alpha → Prop
+  normSq : Alpha → Prop
+  alpha_local : ∀ (c : Sel) (p : ℕ),
+    p ∈ [2, 17, 30337082355658157] → localPred p (alpha c)
+  alpha_normSq : ∀ c : Sel, normSq (alpha c)
+
+/-- G2 remainder: class/unit completeness.  Finite data pinned:
+Minkowski bound `floor(M) = 4025953`
+(`h2_c7_bridge_data.md` §4, exact bound
+`4025953.8123...`); signature `(1,6)`, regulator
+`530620.530660704 ≠ 0`, `tu = [2,-1]` (transcript).  The
+285405-prime-ideal Minkowski list is NOT a usable finite
+certificate; `relation_cert_sound` names the
+`bnfcertify`-style relation-matrix certificate (elements whose
+ideal factorisations generate the relation lattice over prime
+ideals of norm `≤ bound`, plus unit-lattice determinant
+check) as the only feasible finite form.  Until that format
+exists in Lean, `class_card`/`unit_generation` stay labelled
+as the `bnfcertify = 1` content (unconditional computation,
+no GRH).  Unit inverse certificates and `fu1·fu5·fu6 = combo`
+are already checked in `h2_c7_selmer_cert`. -/
+structure G2Remainder (K Cl : Type) [Field K] where
+  fu : Fin 6 → Kˣ
+  minkowski_bound : ℕ
+  minkowski_bound_eq : minkowski_bound = 4025953
+  class_card : Nat.card Cl = 1
+  unit_generation : ∀ u : Kˣ, ∃ (ε : Kˣ) (e : Fin 6 → ℤ),
+    (ε = 1 ∨ ε = -1) ∧
+    u = ε * fu 0 ^ e 0 * fu 1 ^ e 1 * fu 2 ^ e 2 *
+        fu 3 ^ e 3 * fu 4 ^ e 4 * fu 5 ^ e 5
+  unit_independence : ∀ e : Fin 6 → ℤ,
+    fu 0 ^ e 0 * fu 1 ^ e 1 * fu 2 ^ e 2 *
+      fu 3 ^ e 3 * fu 4 ^ e 4 * fu 5 ^ e 5 = 1 →
+    ∀ i, e i = 0
+
+/-- G4/G5 one-sided local necessity.  Finite data pinned
+(inlined in `h2_c7_bridge_discharge`, proof fields owed):
+factor degrees/exponents at 17 (`[1,1,10]`, `[2,1,1]`,
+factormod order) and at `P` (`[1,2,4,5]`, `[2,1,1,1]`),
+Legendre tables (42 readings at 17, 56 at `P`, own-prime
+entries excluded), norm table (15 lifts/norms), `vec2` masks
++ additive witnesses.  Labelled: `L_p ⊆ U_p` for odd `p`
+(NOT equality, NO dimension formula `dim L_p = s_p - 1`),
+`L₂ ⊆ ker(rows)` for `p = 2` (via `dim L₂ ≤ 6` or direct
+inclusion; `J[2](ℚ₂) = 0` from `f` having no `ℚ₂` root is
+the finite-valuation part), well-definedness of
+Legendre/`vec2`/norm readings on square classes, restricted
+perturbation `toSq (P_b·w² + 2^27·u) = toSq P_b` for basis
+products `P_b` (unrestricted form is FALSE), Eisenstein
+relation with `-12X³` (bridge-data correction; `+12X³` in
+older drafts is wrong). -/
+structure LocalNecessityData where
+  degrees17 : List ℕ
+  degrees17_eq : degrees17 = [1, 1, 10]
+  exponents17 : List ℕ
+  exponents17_eq : exponents17 = [2, 1, 1]
+  degreesP : List ℕ
+  degreesP_eq : degreesP = [1, 2, 4, 5]
+  exponentsP : List ℕ
+  exponentsP_eq : exponentsP = [2, 1, 1, 1]
+  legendre_count17 : ℕ
+  legendre_count17_eq : legendre_count17 = 42
+  legendre_countP : ℕ
+  legendre_countP_eq : legendre_countP = 56
+
+/-- G7 status, as data: `P` prime is DISCHARGED
+(`prime_P_unconditional`, `h2_c7_bridge_discharge` EXIT:0
+wave4, Pratt tree, `1 < p` repair).  Remaining G7: Rabin
+data ⇒ `Irreducible g` (generic bridge, formalizable:
+factor degree ∣ 13, ≠ 1, monic lift + Gauss), resultant/PRS
+values `disc g = 2^24·17·P` (generic PRS-step lemma;
+`π_P,2/3/4` norms `P², -P⁴, -P⁵` need CRT/Hadamard or
+smaller representatives before inlining), `disc K =
+2^12·17·P` (integral basis + maximality, index 64; finite
+trace-determinant data + Dedekind glue), signature `(1,6)`
+(elementary root isolation, finite cert possible).  None of
+G7 is consumed by V3 except through G2/G3/G4/G5 provenance:
+bad-prime set `S = {2,17,P}` and generator principality. -/
+structure G7Status where
+  P : ℕ
+  P_eq : P = 30337082355658157
+  disc_g_factorisation :
+    2 ^ 24 * 17 * P = 8652520319341317276565504
+  disc_K_factorisation :
+    2 ^ 12 * 17 * P = 2112431718589188788224
+
+theorem g7_status_data : G7Status where
+  P := 30337082355658157
+  P_eq := rfl
+  disc_g_factorisation := by norm_num
+  disc_K_factorisation := by norm_num
+
+end GoormaghtighH2C7V3
+
+/-! ## Staging / check risks (serialized, one Lean check)
+
+Stage `h2_c7_selmer_cert.lean.txt` as module
+`h2_c7_selmer_cert` (as in assembly v14 footer), this file as
+`h2_wave12_c7_v3`, single `lean` invocation.  Then
+`#print axioms coord_eq_zero_or_basis selmer_at_most_two
+selmer_two_elements_of_bridge rank_one_relation_of_bridge`
+expect standard-3 (finite kernel is axiom-free `decide`;
+transport may pull `propext`/`Classical.choice`/`Quot.sound`).
+
+Risks: (i) `open GoormaghtighH2C7SelmerCert` name clashes
+(`coord` field vs namespace names -- fields are projections
+`DescentCoordBridge.coord`, should be fine; fallback qualify);
+(ii) `LocalEquations` destructuring arity (20 rows, copied
+from checked `selmer_two_elements`); (iii) `Prod.ext` chain
+(copied verbatim from checked proof); (iv) `by simp` for
+`(0 : J) = 0 + 0` (fallback `by rw [add_zero]`); (v)
+`List.zipWith`/`zsum` structural recursion (should be fine;
+`zsum` equation lemmas unused); (vi) `norm_num` on 19-digit
+discriminant products (checked analogue
+`disc_factorisation_arithmetic` in selmer cert uses exactly
+this); (vii) structure-instance syntax in `g7_status_data`
+(fallback anonymous constructor).  No `sorry`, no `: True`
+fields, no GRH label anywhere. -/

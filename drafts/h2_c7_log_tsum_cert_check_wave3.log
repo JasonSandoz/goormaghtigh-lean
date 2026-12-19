@@ -1,0 +1,30 @@
+/tmp/r1h2_wave/h2_c7_log_tsum_cert.lean:201:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/tmp/r1h2_wave/h2_c7_log_tsum_cert.lean:271:2: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/tmp/r1h2_wave/h2_c7_log_tsum_cert.lean:316:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/tmp/r1h2_wave/h2_c7_log_tsum_cert.lean:746:0: warning: Definition `obligationsOfAffine` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+/tmp/r1h2_wave/h2_c7_log_tsum_cert.lean:763:0: warning: Definition `coreOfAffineInf` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+'GoormaghtighH2C7LogTsumCert.phiAff_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7LogTsumCert.taffOf_zero_errGe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7LogTsumCert.taffOf_four_errGe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7LogTsumCert.taffOf_five_errGe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7LogTsumCert.rootDataOfHenselApprox' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7LogTsumCert.obligationsOfAffine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7LogTsumCert.coreOfAffineInf' depends on axioms: [propext, Classical.choice, Quot.sound]

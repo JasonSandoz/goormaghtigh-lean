@@ -1,0 +1,132 @@
+/tmp/r1h2_wave/h2_c7_root_data.lean:240:30: warning: Variable name `hxv` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hxv
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:243:5: warning: Variable name `hyv'` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hyv'
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:480:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/tmp/r1h2_wave/h2_c7_root_data.lean:512:8: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/tmp/r1h2_wave/h2_c7_root_data.lean:641:4: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:648:4: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:814:52: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:815:46: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:831:52: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:832:46: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:848:51: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:849:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:1431:32: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:1431:32: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:1600:35: warning: Variable name `hxv` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hxv
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:1639:34: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:1639:34: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:2344:34: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:2344:34: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:2414:32: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:2414:32: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:2451:34: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:2451:34: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:2493:34: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:2493:34: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:2523:34: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:2523:34: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:2644:119: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:2644:119: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:2713:140: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:2713:140: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:2783:140: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:2783:140: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:2857:0: warning: Definition `coreOfRootData` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+'GoormaghtighH2C7RootData.exists_root_errGe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7RootData.alpha1_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7RootData.alpha2_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7RootData.gamma_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7RootData.G_eq_D_mul_H' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7RootData.u0_approx_big' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7RootData.tLin_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7RootData.tCub_sub_A_coordGe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7RootData.tau_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7RootData.tau_1_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7RootData.tau_13_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7RootData.infCubData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7RootData.coreOfRootData' depends on axioms: [propext, Classical.choice, Quot.sound]

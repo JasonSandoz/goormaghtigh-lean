@@ -1,0 +1,190 @@
+-- DRAFT repunit alignment, R1.H2.R1.H2. NO Lean run by author
+-- (serialized check owed; staging = assembly v5 footer staging
+-- plus the leaf preload module below). Minimal imports: only
+-- the five v5 components that define a local `repunit`, plus
+-- the two Mathlib imports v5 itself needed for the H2 statement
+-- (`jacobiSym`, Finset literals / `∑`). Spectral v2 and the C7
+-- Selmer cert define no repunit (spectral `Sol.heq` is the
+-- `(y-1)*(x^2+x+1) = y^(2*t)-1` form, bridged by v5's
+-- `heq_of_repunit`), so they are not imported here.
+--
+-- AUDIT RESULT (2026-12-19): no statement mismatch.
+--  * Exact upstream def (agent.txt preload, `@[expose] public
+--    section`, namespace `Goormaghtigh`):
+--      def repunit (base digits : ℕ) : ℕ :=
+--        ∑ i ∈ Finset.range digits, base ^ i
+--    Argument order is base first, digits second.
+--  * Assembly v5 (`GoormaghtighH2R1H2AssemblyV5.repunit`,
+--    drafts/h2_r1h2_assembly_v5.lean.txt:101) and every v5
+--    component local def are the identical ∑-form, differing
+--    only in binder names (`y n` / `a n` vs `base digits`):
+--    BranchBFinite, YMod4Eq2, C7/C13/C19ColemanFormal.
+--    Branch-wide scan (worktree top-level .lean + drafts):
+--    43 `def repunit` -- 25 `(y n)`, 16 `(a n)`,
+--    2 `(base digits)`, all body `∑ i ∈ Finset.range n, _ ^ i`;
+--    the sole other def is `repunit14 (y : ℤ) : ℤ` in
+--    h2_c7_eisenstein_v2.lean (fixed length, ℤ), not used by
+--    v5 and NOT aligned here. No other body variant exists.
+--  * v5 `H2` vs lab/tree/R1.H2.R1.lean:84-95 `H2`
+--    (`OMA.R_Goormaghtigh_goormaghtigh_conjecture_R1_H2_R1.H2`):
+--    textually identical after replacing `Goormaghtigh.repunit`
+--    by v5's local `repunit` (machine-diffed). Same binders
+--    `∀ x y t : ℕ`, same 18 preloads in the same order:
+--    2≤x, 7≤t, 20≤y, y%18=2, t%6=1, (∀ d∣t, d%6=1), y<x,
+--    x%3=1, ¬IsSquare (y-1), prime-factor, ¬9∣·,
+--    x(x+1)%y^3=y+y^2, (∃ a b, a*b=y ∧ Coprime ∧ a^3∣x-y ∧
+--    b^3∣x+y+1), mod (y-1), y%17, y%13, y%7 finsets,
+--    jacobiSym (4y+1) 241 ≠ -1; conclusion
+--    `repunit x 3 ≠ repunit y (2*t)` (2*t, not t+t, both
+--    sides; lab-internal t+t lemmas do not enter the leaf).
+--    ℕ truncated subtraction (y-1, x-y) identical both sides.
+--    No explicit 2≤y or x≠y preload on either side (implied
+--    by 20≤y<x); that is agreement, not a gap vs parent
+--    R1.H2, whose extra hyps lab `main` discharges upstream.
+--  * Names: v5 H2 is `GoormaghtighH2R1H2AssemblyV5.H2`, lab
+--    H2 is `OMA.…_R1_H2_R1.H2` -- distinct; do not `open` both
+--    namespaces at the leaf. No local shadow of `jacobiSym` /
+--    `IsSquare` in v5 or its components (grep-clean), and v5
+--    has no `open`, so both sides elaborate those names to
+--    the same Mathlib constants.
+--  * Component dispatch shapes (v5 call sites): finite/mod4
+--    take `x^2+x+1 = repunit y (2*t)`, Coleman take
+--    `x^2+x+1 ≠ repunit y 14/26/38` with `2≤y`; the ≠ leaf
+--    conclusion reaches them via v5 `repunit_three`
+--    (repunit x 3 = x^2+x+1). No preload is consumed by the
+--    alignment itself.
+-- Risks at check: (i) the leaf preload import name below is
+-- lab/tree/R1.H2.R1.lean line 1 verbatim; if the staged leaf
+-- module providing `Goormaghtigh.repunit` differs, swap that
+-- one line -- nothing else changes. (ii) Upstream repunit is
+-- under `@[expose] public section` (module system); it is
+-- public, so `rfl` defeq should cross, but if the leaf build
+-- hides the body, replace each `rfl` below by
+-- `by simp only [repunit, Goormaghtigh.repunit]` (and the
+-- component analogues). (iii) `Iff.rfl` for the H2 iff is
+-- expected to work by defeq of the two defs; the explicit
+-- preload-by-preload proof below is the robust form and is
+-- what is stated.
+import OMAReductions.R_Goormaghtigh_goormaghtigh_conjecture_R1
+import h2_branchB_finite
+import h2_y_mod4_eq2_kill
+import h2_c7_coleman_formal
+import h2_c13_coleman_formal
+import h2_c19_coleman_formal
+import Mathlib.Data.Finset.Range
+import Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
+
+namespace GoormaghtighH2RepunitAlignment
+
+/-- Assembly v5's local repunit, verbatim
+(drafts/h2_r1h2_assembly_v5.lean.txt:101). Restated rather
+than imported so this file does not pull in all of v5; at
+leaf integration, delete this def and use
+`GoormaghtighH2R1H2AssemblyV5.repunit` -- every proof below
+is unchanged, since the bodies are identical. -/
+def repunit (y n : ℕ) : ℕ := ∑ i ∈ Finset.range n, y ^ i
+
+/-! ## Pointwise / function alignment with the exact
+`Goormaghtigh.repunit` (base, digits) -/
+
+theorem repunit_eq_goormaghtigh (b n : ℕ) :
+    repunit b n = Goormaghtigh.repunit b n := rfl
+
+theorem repunit_fun_eq_goormaghtigh :
+    repunit = Goormaghtigh.repunit := rfl
+
+/-! ## Component local repunits, each aligned to upstream
+(v5 already states the five `repunit = Component.repunit`
+rfl lemmas; these are the leaf-facing forms) -/
+
+theorem branchB_repunit_eq (b n : ℕ) :
+    GoormaghtighH2BranchBFinite.repunit b n
+      = Goormaghtigh.repunit b n := rfl
+
+theorem mod4_repunit_eq (b n : ℕ) :
+    GoormaghtighH2YMod4Eq2.repunit b n
+      = Goormaghtigh.repunit b n := rfl
+
+theorem c7_repunit_eq (b n : ℕ) :
+    GoormaghtighH2C7ColemanFormal.repunit b n
+      = Goormaghtigh.repunit b n := rfl
+
+theorem c13_repunit_eq (b n : ℕ) :
+    GoormaghtighH2C13ColemanFormal.repunit b n
+      = Goormaghtigh.repunit b n := rfl
+
+theorem c19_repunit_eq (b n : ℕ) :
+    GoormaghtighH2C19ColemanFormal.repunit b n
+      = Goormaghtigh.repunit b n := rfl
+
+/-! ## Equation-form transports actually used at dispatch -/
+
+theorem eq_repunit_iff {x y t : ℕ} :
+    (x ^ 2 + x + 1 = Goormaghtigh.repunit y (2 * t))
+      ↔ x ^ 2 + x + 1 = repunit y (2 * t) := Iff.rfl
+
+theorem ne_repunit_iff {x y t : ℕ} :
+    (Goormaghtigh.repunit x 3 ≠ Goormaghtigh.repunit y (2 * t))
+      ↔ repunit x 3 ≠ repunit y (2 * t) := Iff.rfl
+
+theorem repunit_three_goormaghtigh (x : ℕ) :
+    Goormaghtigh.repunit x 3 = x ^ 2 + x + 1 := by
+  simp [Goormaghtigh.repunit, Finset.sum_range_succ]
+  ring
+
+/-! ## The two H2 statements, verbatim, and their iff -/
+
+/-- Lab leaf H2, verbatim from lab/tree/R1.H2.R1.lean:84-95
+(`OMA.R_Goormaghtigh_goormaghtigh_conjecture_R1_H2_R1.H2`).
+At leaf integration delete this restatement and use that
+constant directly. -/
+def H2_leaf : Prop := ∀ x y t : ℕ, 2 ≤ x → 7 ≤ t → 20 ≤ y → y % 18 = 2 → t % 6 = 1 →
+  (∀ d : ℕ, d ∣ t → d % 6 = 1) → y < x →
+  x % 3 = 1 → ¬ IsSquare (y - 1) →
+  (∀ p : ℕ, p.Prime → p ∣ x ^ 2 + x + 1 → p = 3 ∨ p % 3 = 1) → ¬ 9 ∣ x ^ 2 + x + 1 →
+  x * (x + 1) % y ^ 3 = y + y ^ 2 →
+  (∃ a b : ℕ, a * b = y ∧ Nat.Coprime a b ∧ a ^ 3 ∣ x - y ∧ b ^ 3 ∣ x + y + 1) →
+  (x ^ 2 + x + 1) % (y - 1) = 2 * t % (y - 1) →
+  y % 17 ∈ ({0, 2, 3, 4, 5, 6, 8, 12, 13} : Finset ℕ) →
+  y % 13 ∈ ({0, 2, 3, 4, 6, 7, 12} : Finset ℕ) →
+  y % 7 ∈ ({0, 2, 5, 6} : Finset ℕ) →
+  jacobiSym (4 * y + 1) 241 ≠ -1 →
+  Goormaghtigh.repunit x 3 ≠ Goormaghtigh.repunit y (2 * t)
+
+/-- Assembly v5 H2, verbatim from
+drafts/h2_r1h2_assembly_v5.lean.txt:122-133
+(`GoormaghtighH2R1H2AssemblyV5.H2`), with its local
+`repunit` restated above. -/
+def H2_v5 : Prop := ∀ x y t : ℕ, 2 ≤ x → 7 ≤ t → 20 ≤ y → y % 18 = 2 → t % 6 = 1 →
+  (∀ d : ℕ, d ∣ t → d % 6 = 1) → y < x →
+  x % 3 = 1 → ¬ IsSquare (y - 1) →
+  (∀ p : ℕ, p.Prime → p ∣ x ^ 2 + x + 1 → p = 3 ∨ p % 3 = 1) → ¬ 9 ∣ x ^ 2 + x + 1 →
+  x * (x + 1) % y ^ 3 = y + y ^ 2 →
+  (∃ a b : ℕ, a * b = y ∧ Nat.Coprime a b ∧ a ^ 3 ∣ x - y ∧ b ^ 3 ∣ x + y + 1) →
+  (x ^ 2 + x + 1) % (y - 1) = 2 * t % (y - 1) →
+  y % 17 ∈ ({0, 2, 3, 4, 5, 6, 8, 12, 13} : Finset ℕ) →
+  y % 13 ∈ ({0, 2, 3, 4, 6, 7, 12} : Finset ℕ) →
+  y % 7 ∈ ({0, 2, 5, 6} : Finset ℕ) →
+  jacobiSym (4 * y + 1) 241 ≠ -1 →
+  repunit x 3 ≠ repunit y (2 * t)
+
+/-- Alignment of the two H2 statements: all 18 preloads pass
+through unchanged, in order; only the repunit constant in
+the conclusion differs, and it is defeq. (`Iff.rfl` is
+expected to close this too.) -/
+theorem h2_leaf_iff_h2_v5 : H2_leaf ↔ H2_v5 := by
+  constructor <;> intro h x y t hx ht hy hy18 ht6 hdiv hyx hx3
+    hnsq hprime h9 hcube hsplit hmod h17 h13 h7 hjac <;>
+    exact h x y t hx ht hy hy18 ht6 hdiv hyx hx3 hnsq hprime
+      h9 hcube hsplit hmod h17 h13 h7 hjac
+
+/-- Leaf-facing direction: a v5 proof of H2 (e.g.
+`h2_of_remaining H`) discharges the lab leaf H2 with no
+preload massage. -/
+theorem h2_leaf_of_h2_v5 (h : H2_v5) : H2_leaf :=
+  h2_leaf_iff_h2_v5.mpr h
+
+#print axioms repunit_eq_goormaghtigh
+#print axioms h2_leaf_iff_h2_v5
+
+end GoormaghtighH2RepunitAlignment

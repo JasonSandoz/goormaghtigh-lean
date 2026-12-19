@@ -1,0 +1,191 @@
+==============================================================================
+1. BASELINE CHECK vs audit_q174 (q=7/4, cN=2/3, cD=1/2)
+   S=0.7363996666 surplus=0.0697330000 rad=3.40306633 overhead=1.12405450 C=2.31032059
+   t= 7: denom=-0.940310  NO bound (deficit 0.940310)
+   t=13: denom=-0.396260  NO bound (deficit 0.396260)
+   t=19: denom=+0.066286  C=2.310321  Lmax=34.8541  ymax=1.371e+15
+   rounded adapter t=19: denom=0.066098 Lmax=35.5531 ymax=2.758e+15
+
+==============================================================================
+2. p|N PINCH: cN = 2/3 (now), 1/2, 1/3, 1/4, 0 ;  q=7/4 exact, then q-opt
+--- t=13 ---
+  cN=0.6667 q=7/4: denom=-0.396260  NO bound (deficit 0.396260)
+           q-opt=1.7551: denom=-0.396214  NO bound (deficit 0.396214)  (S=0.736348 rad=3.3851 overhead=1.1198)
+  cN=0.5000 q=7/4: denom=-0.229594  NO bound (deficit 0.229594)
+           q-opt=1.7551: denom=-0.229547  NO bound (deficit 0.229547)  (S=0.736348 rad=3.3851 overhead=1.1198)
+  cN=0.3333 q=7/4: denom=-0.062927  NO bound (deficit 0.062927)
+           q-opt=1.7551: denom=-0.062881  NO bound (deficit 0.062881)  (S=0.736348 rad=3.3851 overhead=1.1198)
+  cN=0.2500 q=7/4: denom=+0.020406  C=1.852427  Lmax=90.7770  ymax=2.654e+39
+           q-opt=1.7576: denom=+0.020441  C=1.846163  Lmax=90.3157  ymax=1.674e+39  (S=0.736320 rad=3.3762 overhead=1.1177)
+  cN=0.0000 q=7/4: denom=+0.270406  C=1.577690  Lmax=5.8345  ymax=341.9
+           q-opt=1.7932: denom=+0.268020  C=1.544343  Lmax=5.7620  ymax=318  (S=0.735768 rad=3.2573 overhead=1.0898)
+--- t=19 ---
+  cN=0.6667 q=7/4: denom=+0.066286  C=2.310321  Lmax=34.8541  ymax=1.371e+15
+           q-opt=1.7384: denom=+0.066930  C=2.320202  Lmax=34.6663  ymax=1.136e+15  (S=0.736493 rad=3.4451 overhead=1.1341)
+  cN=0.5000 q=7/4: denom=+0.232952  C=2.127163  Lmax=9.1313  ymax=9240
+           q-opt=1.7511: denom=+0.232854  C=2.126234  Lmax=9.1312  ymax=9239  (S=0.736389 rad=3.3991 overhead=1.1231)
+  cN=0.3333 q=7/4: denom=+0.399619  C=1.944005  Lmax=4.8646  ymax=129.6
+           q-opt=1.7658: denom=+0.397650  C=1.931162  Lmax=4.8564  ymax=128.6  (S=0.736217 rad=3.3477 overhead=1.1110)
+  cN=0.2500 q=7/4: denom=+0.482952  C=1.852427  Lmax=3.8356  ymax=46.32
+           q-opt=1.7741: denom=+0.479485  C=1.833165  Lmax=3.8232  ymax=45.75  (S=0.736099 rad=3.3197 overhead=1.1044)
+  cN=0.0000 q=7/4: denom=+0.732952  C=1.577690  Lmax=2.1525  ymax=8.606
+           q-opt=1.8035: denom=+0.721748  C=1.537079  Lmax=2.1297  ymax=8.412  (S=0.735556 rad=3.2246 overhead=1.0823)
+--- t=7 ---
+  cN=0.6667 q=7/4: denom=-0.940310  NO bound (deficit 0.940310)
+           q-opt=1.8553: denom=-0.930247  NO bound (deficit 0.930247)  (S=0.734204 rad=3.0724 overhead=1.0479)
+  cN=0.5000 q=7/4: denom=-0.773643  NO bound (deficit 0.773643)
+           q-opt=1.8553: denom=-0.763580  NO bound (deficit 0.763580)  (S=0.734204 rad=3.0724 overhead=1.0479)
+  cN=0.3333 q=7/4: denom=-0.606977  NO bound (deficit 0.606977)
+           q-opt=1.8553: denom=-0.596913  NO bound (deficit 0.596913)  (S=0.734204 rad=3.0724 overhead=1.0479)
+  cN=0.2500 q=7/4: denom=-0.523643  NO bound (deficit 0.523643)
+           q-opt=1.8553: denom=-0.513580  NO bound (deficit 0.513580)  (S=0.734204 rad=3.0724 overhead=1.0479)
+  cN=0.0000 q=7/4: denom=-0.273643  NO bound (deficit 0.273643)
+           q-opt=1.8553: denom=-0.263580  NO bound (deficit 0.263580)  (S=0.734204 rad=3.0724 overhead=1.0479)
+
+==============================================================================
+3. THRESHOLDS: cN* needed (cD=1/2 fixed) for denom>0 / Lmax<=L*
+   denom = A - cN, A=(S-2/3)t-1/2-rad/(2t-1); C = Cbase + cN*(log3+1/3000)
+   cN*(L*) = (A - Cbase/L*) / (1 + (log3+1/3000)/L*)
+--- t=13 ---
+  denom>0 (any bound)        cN* q=7/4: +0.27041   best-q: +0.27045 at q~1.756
+  Lmax<=10.8 (y<=49020)      cN* q=7/4: +0.11284   best-q: +0.11394 at q~1.776
+  Lmax<=8.2 (y<=3641)        cN* q=7/4: +0.06879   best-q: +0.07045 at q~1.782
+  Lmax<=log2000=7.6009       cN* q=7/4: +0.05490   best-q: +0.05677 at q~1.784
+  Lmax<=log353=5.8665        cN* q=7/4: +0.00124   best-q: +0.00402 at q~1.792
+--- t=19 ---
+  denom>0 (any bound)        cN* q=7/4: +0.73295   best-q: +0.73365 at q~1.734
+  Lmax<=10.8 (y<=49020)      cN* q=7/4: +0.53267   best-q: +0.53267 at q~1.748
+  Lmax<=8.2 (y<=3641)        cN* q=7/4: +0.47667   best-q: +0.47669 at q~1.754
+  Lmax<=log2000=7.6009       cN* q=7/4: +0.45902   best-q: +0.45907 at q~1.754
+  Lmax<=log353=5.8665        cN* q=7/4: +0.39081   best-q: +0.39106 at q~1.760
+--- t=7 ---
+  denom>0 (any bound)        cN* q=7/4: -0.27364   best-q: -0.26358 at q~1.856   [cN*<0: impossible even cN=0]
+  Lmax<=10.8 (y<=49020)      cN* q=7/4: -0.38096   best-q: -0.36493 at q~1.888   [cN*<0: impossible even cN=0]
+  Lmax<=8.2 (y<=3641)        cN* q=7/4: -0.41097   best-q: -0.39298 at q~1.898   [cN*<0: impossible even cN=0]
+  Lmax<=log2000=7.6009       cN* q=7/4: -0.42042   best-q: -0.40180 at q~1.900   [cN*<0: impossible even cN=0]
+  Lmax<=log353=5.8665        cN* q=7/4: -0.45697   best-q: -0.43576 at q~1.912   [cN*<0: impossible even cN=0]
+
+==============================================================================
+4. OTHER-CLASS PINCH SCENARIOS (q=7/4 exact; one change at a time + combos)
+--- t=7 (baseline denom -0.940310) ---
+  baseline cN=2/3 cD=1/2                 dDenom=+0.0000 dC=+0.0000  denom=-0.940310  NO bound (deficit 0.940310)
+  cN 2/3->1/2                            dDenom=+0.1667 dC=-0.1832  denom=-0.773643  NO bound (deficit 0.773643)
+  cN 2/3->1/3                            dDenom=+0.3333 dC=-0.3663  denom=-0.606977  NO bound (deficit 0.606977)
+  cN ->0                                 dDenom=+0.6667 dC=-0.7326  denom=-0.273643  NO bound (deficit 0.273643)
+  cD 1/2->1/3                            dDenom=+0.1667 dC=+0.0000  denom=-0.773643  NO bound (deficit 0.773643)
+  cD 1/2->1/4                            dDenom=+0.2500 dC=+0.0000  denom=-0.690310  NO bound (deficit 0.690310)
+  cD ->0                                 dDenom=+0.5000 dC=+0.0000  denom=-0.440310  NO bound (deficit 0.440310)
+  three_X (1/2)log3 ->0                  dDenom=+0.0000 dC=-0.5493  denom=-0.940310  NO bound (deficit 0.940310)
+  overhead ->(1/2)log3=0.549             dDenom=+0.0000 dC=-0.5747  denom=-0.940310  NO bound (deficit 0.940310)
+  overhead ->0                           dDenom=+0.0000 dC=-1.1241  denom=-0.940310  NO bound (deficit 0.940310)
+  three+overhead ->0,0                   dDenom=+0.0000 dC=-1.6734  denom=-0.940310  NO bound (deficit 0.940310)
+  rad ->0 (c=d, illegal)                 dDenom=+0.2618 dC=+0.0000  denom=-0.678536  NO bound (deficit 0.678536)
+  slope S +0.01 (=arch -0.01)            dDenom=+0.0700 dC=-0.0139  denom=-0.870310  NO bound (deficit 0.870310)
+  cN=1/3 + cD=1/3                        dDenom=+0.5000 dC=-0.3663  denom=-0.440310  NO bound (deficit 0.440310)
+  cN=1/2 + cD=0                          dDenom=+0.6667 dC=-0.1832  denom=-0.273643  NO bound (deficit 0.273643)
+  cN=1/3 + cD=0                          dDenom=+0.8333 dC=-0.3663  denom=-0.106977  NO bound (deficit 0.106977)
+  cN=0 + cD=0                            dDenom=+1.1667 dC=-0.7326  denom=+0.226357  C=1.577690  Lmax=6.9699  ymax=1064
+  cN=1/3+cD=1/3+three0+ovh(1/2)log3      dDenom=+0.5000 dC=-1.4904  denom=-0.440310  NO bound (deficit 0.440310)
+--- t=13 (baseline denom -0.396260) ---
+  baseline cN=2/3 cD=1/2                 dDenom=+0.0000 dC=+0.0000  denom=-0.396260  NO bound (deficit 0.396260)
+  cN 2/3->1/2                            dDenom=+0.1667 dC=-0.1832  denom=-0.229594  NO bound (deficit 0.229594)
+  cN 2/3->1/3                            dDenom=+0.3333 dC=-0.3663  denom=-0.062927  NO bound (deficit 0.062927)
+  cN ->0                                 dDenom=+0.6667 dC=-0.7326  denom=+0.270406  C=1.577690  Lmax=5.8345  ymax=341.9
+  cD 1/2->1/3                            dDenom=+0.1667 dC=+0.0000  denom=-0.229594  NO bound (deficit 0.229594)
+  cD 1/2->1/4                            dDenom=+0.2500 dC=+0.0000  denom=-0.146260  NO bound (deficit 0.146260)
+  cD ->0                                 dDenom=+0.5000 dC=+0.0000  denom=+0.103740  C=2.310321  Lmax=22.2704  ymax=4.698e+09
+  three_X (1/2)log3 ->0                  dDenom=+0.0000 dC=-0.5493  denom=-0.396260  NO bound (deficit 0.396260)
+  overhead ->(1/2)log3=0.549             dDenom=+0.0000 dC=-0.5747  denom=-0.396260  NO bound (deficit 0.396260)
+  overhead ->0                           dDenom=+0.0000 dC=-1.1241  denom=-0.396260  NO bound (deficit 0.396260)
+  three+overhead ->0,0                   dDenom=+0.0000 dC=-1.6734  denom=-0.396260  NO bound (deficit 0.396260)
+  rad ->0 (c=d, illegal)                 dDenom=+0.1361 dC=+0.0000  denom=-0.260138  NO bound (deficit 0.260138)
+  slope S +0.01 (=arch -0.01)            dDenom=+0.1300 dC=-0.0139  denom=-0.266260  NO bound (deficit 0.266260)
+  cN=1/3 + cD=1/3                        dDenom=+0.5000 dC=-0.3663  denom=+0.103740  C=1.944005  Lmax=18.7393  ymax=1.375e+08
+  cN=1/2 + cD=0                          dDenom=+0.6667 dC=-0.1832  denom=+0.270406  C=2.127163  Lmax=7.8665  ymax=2609
+  cN=1/3 + cD=0                          dDenom=+0.8333 dC=-0.3663  denom=+0.437073  C=1.944005  Lmax=4.4478  ymax=85.44
+  cN=0 + cD=0                            dDenom=+1.1667 dC=-0.7326  denom=+0.770406  C=1.577690  Lmax=2.0479  ymax=7.751
+  cN=1/3+cD=1/3+three0+ovh(1/2)log3      dDenom=+0.5000 dC=-1.4904  denom=+0.103740  C=0.819951  Lmax=7.9039  ymax=2708
+--- t=19 (baseline denom +0.066286) ---
+  baseline cN=2/3 cD=1/2                 dDenom=+0.0000 dC=+0.0000  denom=+0.066286  C=2.310321  Lmax=34.8541  ymax=1.371e+15
+  cN 2/3->1/2                            dDenom=+0.1667 dC=-0.1832  denom=+0.232952  C=2.127163  Lmax=9.1313  ymax=9240
+  cN 2/3->1/3                            dDenom=+0.3333 dC=-0.3663  denom=+0.399619  C=1.944005  Lmax=4.8646  ymax=129.6
+  cN ->0                                 dDenom=+0.6667 dC=-0.7326  denom=+0.732952  C=1.577690  Lmax=2.1525  ymax=8.606
+  cD 1/2->1/3                            dDenom=+0.1667 dC=+0.0000  denom=+0.232952  C=2.310321  Lmax=9.9176  ymax=2.028e+04
+  cD 1/2->1/4                            dDenom=+0.2500 dC=+0.0000  denom=+0.316286  C=2.310321  Lmax=7.3045  ymax=1487
+  cD ->0                                 dDenom=+0.5000 dC=+0.0000  denom=+0.566286  C=2.310321  Lmax=4.0798  ymax=59.13
+  three_X (1/2)log3 ->0                  dDenom=+0.0000 dC=-0.5493  denom=+0.066286  C=1.761014  Lmax=26.5671  ymax=3.451e+11
+  overhead ->(1/2)log3=0.549             dDenom=+0.0000 dC=-0.5747  denom=+0.066286  C=1.735572  Lmax=26.1833  ymax=2.351e+11
+  overhead ->0                           dDenom=+0.0000 dC=-1.1241  denom=+0.066286  C=1.186266  Lmax=17.8963  ymax=5.919e+07
+  three+overhead ->0,0                   dDenom=+0.0000 dC=-1.6734  denom=+0.066286  C=0.636960  Lmax=9.6093  ymax=1.49e+04
+  rad ->0 (c=d, illegal)                 dDenom=+0.0920 dC=+0.0000  denom=+0.158260  C=2.310321  Lmax=14.5982  ymax=2.187e+06
+  slope S +0.01 (=arch -0.01)            dDenom=+0.1900 dC=-0.0139  denom=+0.256286  C=2.296458  Lmax=8.9605  ymax=7790
+  cN=1/3 + cD=1/3                        dDenom=+0.5000 dC=-0.3663  denom=+0.566286  C=1.944005  Lmax=3.4329  ymax=30.97
+  cN=1/2 + cD=0                          dDenom=+0.6667 dC=-0.1832  denom=+0.732952  C=2.127163  Lmax=2.9022  ymax=18.21
+  cN=1/3 + cD=0                          dDenom=+0.8333 dC=-0.3663  denom=+0.899619  C=1.944005  Lmax=2.1609  ymax=8.679
+  cN=0 + cD=0                            dDenom=+1.1667 dC=-0.7326  denom=+1.232952  C=1.577690  Lmax=1.2796  ymax=3.595
+  cN=1/3+cD=1/3+three0+ovh(1/2)log3      dDenom=+0.5000 dC=-1.4904  denom=+0.566286  C=0.819951  Lmax=1.4479  ymax=4.254
+
+==============================================================================
+5. DERIVATIVE LEVERAGE (per unit coefficient; Lmax=C/denom)
+   dDenom/d(-cN)=dDenom/d(-cD)=1 ; dDenom/dS=dDenom/d(-arch)=t ;
+   dDenom/d(-rad)=1/(2t-1) ; three_X/overhead: dDenom=0, dC=1 per unit
+   cN also dC/d(-cN)=-(log3+1/3000)=-1.0989 ; cD dC=0
+--- t19 baseline: denom=0.0663 C=2.3103 Lmax=34.8541
+    per -0.01 cN:      dLmax=-4.7129
+    per -0.01 cD:      dLmax=-4.5689
+    per -0.01 three/ovh const: dLmax=-0.1509
+    per +0.01 S / -0.01 arch:  dLmax=-25.8935  (dDenom=0.19)
+    per -0.1 rad:      dLmax=-1.3655
+    max feasible dDenom: cN->0 +0.667, cD->0 +0.500, three->0 dC=-0.549, overhead->0 dC=-1.124
+--- t13 at cN=0 (first bounded point): denom=0.2704 C=1.5777 Lmax=5.8345
+    per -0.01 cN:      dLmax=-0.2473
+    per -0.01 cD:      dLmax=-0.2081
+    per -0.01 three/ovh const: dLmax=-0.0370
+    per +0.01 S / -0.01 arch:  dLmax=-1.9289  (dDenom=0.13)
+    per -0.1 rad:      dLmax=-0.0850
+    max feasible dDenom: cN->0 +0.000, cD->0 +0.500, three->0 dC=-0.549, overhead->0 dC=-1.124
+--- t7 at cN=cD=0: denom=0.2264 C=1.5777 Lmax=6.9699
+    per -0.01 cN:      dLmax=-0.3414
+    per -0.01 cD:      dLmax=-0.2949
+    per -0.01 three/ovh const: dLmax=-0.0442
+    per +0.01 S / -0.01 arch:  dLmax=-1.6931  (dDenom=0.07)
+    per -0.1 rad:      dLmax=-0.2291
+    max feasible dDenom: cN->0 +0.000, cD->0 +0.000, three->0 dC=-0.549, overhead->0 dC=-1.124
+   budget(q) min ~-0.75431 at q~2.537; overhead min ~0.89361 (vs 1.12405 at 7/4); S max scan:
+   S(q) max ~0.736570 at q~1.715 (surplus 0.069904)
+
+==============================================================================
+6. FINITE ELIMINATION SIZE at target / resulting ranges (y%36=20)
+   t=7: greedy-by-efficiency avg eff (log2M~52) = 0.276; best components: 5:0.400 29:0.276 9:0.444 11:0.455 59:0.322 37:0.405
+   t=13: greedy-by-efficiency avg eff (log2M~52) = 0.234; best components: 9:0.444 5:0.600 7:0.571 53:0.321 17:0.471 11:0.545
+   t=19: greedy-by-efficiency avg eff (log2M~52) = 0.214; best components: 9:0.444 5:0.600 13:0.538 19:0.526 89:0.393 23:0.522
+   y<=353                       candidates y%36=20 total~10  in (2000,ymax]~0  bits=0.00
+        t= 7: direct arms~0, CRT balance classes ~N^(1-0.276) = 1
+        t=13: direct arms~0, CRT balance classes ~N^(1-0.234) = 1
+        t=19: direct arms~0, CRT balance classes ~N^(1-0.214) = 1
+   y<=exp(10.8)=49020           candidates y%36=20 total~1362  in (2000,ymax]~1306  bits=10.35
+        t= 7: direct arms~1306, CRT balance classes ~N^(1-0.276) = 179.8
+        t=13: direct arms~1306, CRT balance classes ~N^(1-0.234) = 243.3
+        t=19: direct arms~1306, CRT balance classes ~N^(1-0.214) = 282.2
+   t19 cN=1/2 ymax~9220         candidates y%36=20 total~257  in (2000,ymax]~200  bits=7.64
+        t= 7: direct arms~200, CRT balance classes ~N^(1-0.276) = 46.25
+        t=13: direct arms~200, CRT balance classes ~N^(1-0.234) = 57.82
+        t=19: direct arms~200, CRT balance classes ~N^(1-0.214) = 64.52
+   y<=3640 (branchB done)       candidates y%36=20 total~102  in (2000,ymax]~45  bits=5.49
+        t= 7: direct arms~45, CRT balance classes ~N^(1-0.276) = 15.71
+        t=13: direct arms~45, CRT balance classes ~N^(1-0.234) = 18.45
+        t=19: direct arms~45, CRT balance classes ~N^(1-0.214) = 19.96
+   t19 baseline ymax=1.37e15    candidates y%36=20 total~3.806e+13  in (2000,ymax]~3.806e+13  bits=45.11
+        t= 7: direct arms~3.806e+13, CRT balance classes ~N^(1-0.276) = 6.716e+09
+        t=13: direct arms~3.806e+13, CRT balance classes ~N^(1-0.234) = 2.509e+10
+        t=19: direct arms~3.806e+13, CRT balance classes ~N^(1-0.214) = 4.793e+10
+   exact check (integer sqrt of f_t(y)=4R_{2t}(y)-3), y%36=20:
+     t= 7 y<=   353: 10 candidates, exact solutions y=[]
+     t= 7 y<= 49020: 1362 candidates, exact solutions y=[]
+     t= 7 sieve (2000,49020] 1306 cand: 5p:66alive(E=67.5) 10p:1alive(E=1.2) 15p:0alive(E=0.0) 20p:0alive(E=0.0) 30p:0alive(E=0.0)
+     t=13 y<=   353: 10 candidates, exact solutions y=[]
+     t=13 y<= 49020: 1362 candidates, exact solutions y=[]
+     t=13 sieve (2000,49020] 1306 cand: 5p:68alive(E=70.7) 10p:5alive(E=3.8) 15p:2alive(E=0.1) 20p:0alive(E=0.0) 30p:0alive(E=0.0)
+     t=19 y<=   353: 10 candidates, exact solutions y=[]
+     t=19 y<= 49020: 1362 candidates, exact solutions y=[]
+     t=19 sieve (2000,49020] 1306 cand: 5p:115alive(E=112.8) 10p:12alive(E=7.4) 15p:1alive(E=0.4) 20p:0alive(E=0.0) 30p:0alive(E=0.0)

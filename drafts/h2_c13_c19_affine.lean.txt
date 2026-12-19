@@ -1,0 +1,666 @@
+-- DRAFT, R1.H2.R1.H2 wave2 8/8: C13/C19 integral defined
+-- diskwise, affine_expansion definitional for both.
+-- Mirror of the checked C7 file
+-- drafts/h2_c7_integral_def.lean.txt (EXIT:0,
+-- h2_c7_integral_def_check_new.log, standard-3 axioms).
+-- NO Lean run by author (serialized by coordinator; staging in
+-- footer).  Minimal imports: the two Coleman formal modules
+-- and the two parity modules used directly.  The explicit
+-- disk-coefficient modules are deliberately NOT imported
+-- (see "Why `d` is a parameter" below).
+import h2_c13_coleman_formal
+import h2_c19_coleman_formal
+import Mathlib.Algebra.Ring.Parity
+import Mathlib.Algebra.Ring.Int.Parity
+
+/-!
+# Goormaghtigh H2, `t = 13, 19`: explicit Coleman integrals
+
+Discharges assembly-v9 fields (`RemainingInputs` in
+`drafts/h2_r1h2_assembly_v9.lean.txt`, 17 fields)
+`c13_integral`, `c13_affine_expansion`, `c19_integral`,
+`c19_affine_expansion` and `c19_ann_vanishes_D0`, by defining
+both integrals diskwise, exactly as `c7Integral` does for
+`t = 7`.  The two `*_integral_vanishes_grh_ker_psi_eq_zero`
+fields are restated about the defined integrals (names and
+GRH/kerψ=0 labels preserved verbatim); no other field changes.
+Field count 17 → 12 (C7 3 + C13 5 + C19 4; exact v10 snippet
+in the footer).  Leaf remains OPEN; nothing here discharges
+GRH, kerψ=0, or any Selmer/rank bound, and a closure
+conditional on the `vanishes` fields below does NOT count
+toward R1.H2.
+
+## The definitions
+
+Integral points on `C₁₃ : x²+x = S(y)` resp. `C₁₉` have `y`
+even (proved in the Coleman modules), so lie in the affine
+disks `(0,0)` (`x` even, centre constant `+∑ c_j L_j`) or
+`(-1,0)` (`x` odd, hyperelliptic involution flips tiny
+integral and centre constant), where `c` is the annihilator
+coefficient vector, `L` the Coleman log vector normalised at
+`(x,y) = (0,0)`, and `d` the affine disk coefficient
+sequence.  Hence, mirroring the v9 expansion shapes exactly
+(C13 keeps its explicit unit factor `c₀`; C19 is normalised
+`c₀ = 1` in provenance, so no factor),
+
+  `c13Integral c L d x y := (-1)ˣ · (c 0 · diskIntegral d y
+    + ∑ j, c j * L j)`,
+  `c19Integral c L d x y := (-1)ˣ · (diskIntegral d y
+    + ∑ j, c j * L j)`,
+
+and `c13_affine_expansion` / `c19_affine_expansion` are `rfl`
+up to exhibiting `ε = (-1)ˣ`, in exactly the shape of the v9
+fields / `C13ColemanInputs.affine_expansion` /
+`C19ColemanInputs.affine_expansion`.  No curve hypothesis is
+needed for the expansion itself.
+
+## Why `d` is a parameter (unlike C7)
+
+For C7 the annihilator is determined by `L`
+(`ω = ω₀ + annA4 L · ω₄ + ω₅`), so `c7Integral L` could
+inline the explicit `c7DiskCoeffs (annA4 L)`.  For C13/C19
+the annihilator `c` is itself labelled GRH/kerψ=0-conditional
+data, and the explicit sequences `c13DiskCoeffs c` /
+`c19DiskCoeffs c` are the sibling wave tasks
+(`drafts/h2_c13_disk_coeffs.lean.txt`, checked standard-3
+with one linter warning per its wave log;
+`drafts/h2_c19_disk_coeffs.lean.txt`, whose wave log
+currently shows errors / non-standard axioms downstream --
+do NOT import it until fixed).  Parameterising by `d` keeps
+this file checkable now and symmetric in the two curves;
+when the disk-coefficient tasks land, instantiate
+`d := c13DiskCoeffs c` resp. `c19DiskCoeffs c` and the
+`vanishes` fields below become statements about the fully
+explicit integral with no restatement (audit finding 3:
+`integral`/`disk_coeffs`/`ann_coeff` must be DEFINED from
+the annihilating differential, not chosen -- that obligation
+is discharged by that instantiation plus the pattern
+hypotheses `c13DiskCoeffs_ok` / `c19DiskCoeffs_ok_of`
+require, which v9 deleted as inert and which must be
+re-supplied there; it is NOT discharged by this file).
+Until then `c`, `d` remain jointly conclusion-strength with
+`vanishes` + `disk_coeffs_ok`, exactly as in v9.
+
+## Remaining labelled core, precisely
+
+`C13AffineInputs L` (5 fields): `ann_coeff`,
+`ann_c0_ne_zero`, `disk_coeffs`, `disk_coeffs_ok`, and
+
+  `vanishes_grh_ker_psi_eq_zero : ∀ x y : ℤ,
+    x²+x = S y → c13Integral ann_coeff L disk_coeffs x y = 0`.
+
+`C19AffineInputs L` (4 fields): `ann_coeff`, `disk_coeffs`,
+`disk_coeffs_ok`, and the analogous `vanishes_...`.
+`c19_ann_vanishes_D0` is deleted as a field because it is
+now derived (`c19_centre_const_eq_zero`): `vanishes` at
+`(0,0)` gives `∑ c_j L_j = 0` directly, as was already the
+case for the C13 centre constant in v9
+(`RemainingInputs.c13_centre_const_eq_zero`, derived there
+from expansion + vanishes; the same derivation was available
+for C19 in v9 and is made explicit here).
+`c13_ann_c0_ne_zero` is NOT derivable (if `c₀ = 0` the disk
+term drops out and `vanishes` only forces the centre
+constant to `0`), so it stays.
+
+Each `vanishes` packages exactly the conjunction of the old
+(O3) `*_integral_vanishes_grh_ker_psi_eq_zero` and (O4b)
+`*_affine_expansion` for the same `c, L, d`, with no
+separate Lean statements left: (i) identification -- the
+true Coleman integral `∫_∞^q ω`, `ω = ∑ c_j ω_j`, equals
+the defined diskwise formula on the affine disks (centre
+constants `±∑ c_j L_j`, tiny integral, coefficient
+identification `d` = coefficients of `ω/c₀` resp. `ω`,
+sign, `tsum` convergence at `v₂(y) ≥ 1`); and (ii)
+annihilation -- `∫_∞^q ω = 0` at integral points, which
+rests on `ω` annihilating all of `J(ℚ)`, i.e. on
+`W = U_F`, i.e. on `kerψ = 0` for
+`ψ : Cl_K[2] → Q_loc` (`dim Sel = 3 + dim kerψ` C13,
+`6 + dim kerψ` C19; fake dims 3/6 unconditional modulo
+local/descent audit, NO unconditional upper bound on
+dim Sel/rank anywhere; equality needs exactly kerψ = 0,
+supplied e.g. by GRH `h_K = 1`), plus the Coleman log being
+a homomorphism.  Unlike C7 this does not follow from
+`D₀`-annihilation + finite-index absorption (rank ≥ 2).
+Neither half is formalisable in current Mathlib (no
+Jacobian, no Coleman integration); defining the integral by
+the expansion merges them.  This is a packaging shrink, NOT
+a proof of either half and NOT a GRH/kerψ=0 discharge:
+`c13_vanishes_of_old_fields` / `c19_vanishes_of_old_fields`
+show the old field pair implies `vanishes`, and conversely
+`integral := c13Integral c L d` makes the old expansion
+definitional and old vanishing verbatim `vanishes`.  No
+logical strength is gained or lost (values of the old
+`integral` off integral points were never used).
+
+`c13_centre_const_eq_zero`, `c13_integral_points`,
+`c13_no_repunit_26` and the C19 analogues rebuild the v9
+dispatch (`RemainingInputs.c13_centre_const_eq_zero`,
+`c13_integral_points`, `c13_no_repunit_26`,
+`c19_integral_points`, `c19_no_repunit_38`) from the shrunk
+structures, proofs adapted verbatim from v9, so assembly
+dispatch needs no other change.
+-/
+
+namespace GoormaghtighH2C13C19Affine
+
+/-! ## C13 (`t = 13`) -/
+
+/-- Centre constant `∑ c_j L_j = ∫_∞^{(0,0)} ω` (derived
+`= 0` from `vanishes` by `c13_centre_const_eq_zero`; kept
+explicit so the definition records where it sits). -/
+noncomputable def c13CentreConst (c : Fin 12 → ℚ_[2])
+    (L : Fin 12 → ℚ_[2]) : ℚ_[2] :=
+  ∑ j : Fin 12, c j * L j
+
+/-- The C13 Coleman integral of `ω = ∑ c_j ω_j` from `∞`,
+defined diskwise: sign `(-1)ˣ` by affine disk, `c₀` times
+the tiny integral with coefficient sequence `d`, plus centre
+constant.  Only its values at integral points are ever
+used. -/
+noncomputable def c13Integral (c : Fin 12 → ℚ_[2])
+    (L : Fin 12 → ℚ_[2]) (d : ℕ → ℚ_[2]) (x y : ℤ) : ℚ_[2] :=
+  (-1 : ℚ_[2]) ^ x
+    * (c 0 * GoormaghtighH2C13ColemanFormal.diskIntegral d
+          (y : ℚ_[2])
+      + c13CentreConst c L)
+
+/-- `c13_affine_expansion`, now definitional, in exactly the
+shape of the assembly-v9 field and of
+`C13ColemanInputs.affine_expansion`.  No curve hypothesis is
+needed. -/
+theorem c13_affine_expansion (c : Fin 12 → ℚ_[2])
+    (L : Fin 12 → ℚ_[2]) (d : ℕ → ℚ_[2]) (x y : ℤ)
+    (_hpt : x ^ 2 + x
+      = GoormaghtighH2C13ColemanFormal.S y) :
+    ∃ ε : ℚ_[2], (ε = 1 ∨ ε = -1) ∧
+      c13Integral c L d x y
+        = ε * (c 0
+            * GoormaghtighH2C13ColemanFormal.diskIntegral d
+                (y : ℚ_[2])
+          + ∑ j : Fin 12, c j * L j) := by
+  refine ⟨(-1 : ℚ_[2]) ^ x, ?_, rfl⟩
+  rcases Int.even_or_odd x with hx | hx
+  · exact Or.inl hx.neg_one_zpow
+  · exact Or.inr hx.neg_one_zpow
+
+/-- No strength change, forward direction: any function
+satisfying the old `integral_vanishes` + `affine_expansion`
+fields (same `c, L, d`) forces the defined `c13Integral`
+to vanish on integral points.  Converse: take
+`integral := c13Integral c L d`; expansion is
+`c13_affine_expansion` above and vanishing is `vanishes`
+verbatim. -/
+theorem c13_vanishes_of_old_fields {c : Fin 12 → ℚ_[2]}
+    {L : Fin 12 → ℚ_[2]} {d : ℕ → ℚ_[2]}
+    (integral : ℤ → ℤ → ℚ_[2])
+    (hvan : ∀ x y : ℤ,
+      x ^ 2 + x = GoormaghtighH2C13ColemanFormal.S y →
+      integral x y = 0)
+    (hexp : ∀ x y : ℤ,
+      x ^ 2 + x = GoormaghtighH2C13ColemanFormal.S y →
+      ∃ ε : ℚ_[2], (ε = 1 ∨ ε = -1) ∧
+        integral x y
+          = ε * (c 0
+              * GoormaghtighH2C13ColemanFormal.diskIntegral d
+                  (y : ℚ_[2])
+            + ∑ j : Fin 12, c j * L j))
+    {x y : ℤ}
+    (hpt : x ^ 2 + x
+      = GoormaghtighH2C13ColemanFormal.S y) :
+    c13Integral c L d x y = 0 := by
+  obtain ⟨ε, hε, hεexp⟩ := hexp x y hpt
+  rw [hvan x y hpt] at hεexp
+  have hε0 : ε ≠ 0 := by rcases hε with rfl | rfl <;> norm_num
+  have hsum : c 0
+        * GoormaghtighH2C13ColemanFormal.diskIntegral d
+            (y : ℚ_[2])
+      + c13CentreConst c L = 0 :=
+    (mul_eq_zero.mp hεexp.symm).resolve_left hε0
+  unfold c13Integral
+  rw [hsum, mul_zero]
+
+/-- The shrunk C13 labelled core: annihilator data
+(GRH/kerψ=0-conditional provenance, see header),
+disk-coefficient data, and the single annihilator statement
+`vanishes_grh_ker_psi_eq_zero` (O3+O4b merged).  NOT
+axioms.  Mirrors the five retained v9 C13 fields. -/
+structure C13AffineInputs (L : Fin 12 → ℚ_[2]) where
+  /-- C13 (O3) Annihilating differential coefficients `c_j`
+  for `ω = ∑ c_j ω_j`, annihilating all of `J(ℚ)` (not only
+  `D₀`).  Existence with pattern
+  `c mod 2 = [1,0,0,0,0,0,0,0,0,0,1,1]` is labelled content,
+  **GRH/kerψ=0-conditional**: the `V_ann` computation
+  (`W = U_F`, `dim U_F = 9`) was run against the fake Selmer
+  basis `F` (dim 3) and proves `W = U_F` using
+  `dim Sel = dim F`, i.e. `kerψ = 0`.  If `Sel ⊋ F` then
+  `W ⊆ U_true ⊆ U_F` possibly strictly and the explicit `c`
+  may pair nontrivially with an extra class; no unconditional
+  Selmer/rank upper bound is claimed.  Supplier must supply a
+  true annihilator under the kerψ=0 label. -/
+  ann_coeff : Fin 12 → ℚ_[2]
+  /-- C13 (O3) `c₀` nonzero (affine-disk leading coefficient;
+  not derivable from `vanishes`, see header). -/
+  ann_c0_ne_zero : ann_coeff 0 ≠ 0
+  /-- C13 affine disk coefficient sequence of `ω/c₀`
+  (explicit form `c13DiskCoeffs ann_coeff` in the sibling
+  disk-coefficients draft; instantiate `disk_coeffs` at it
+  when that lands, see header). -/
+  disk_coeffs : ℕ → ℚ_[2]
+  /-- C13 (O4a) Coefficient bounds (`d₀ = 1`, `d₁`
+  even-or-zero, `d_m ∈ ℤ₂`). -/
+  disk_coeffs_ok :
+    GoormaghtighH2C13ColemanFormal.DiskCoeffs disk_coeffs
+  /-- THE labelled core, **GRH/kerψ=0-conditional** (label
+  preserved from v9 field
+  `c13_integral_vanishes_grh_ker_psi_eq_zero`, NOT
+  discharged): the diskwise-defined integral vanishes at
+  every integral point.  Justification: true Coleman
+  `∫_∞^q ω` equals `c13Integral ann_coeff L disk_coeffs x y`
+  on the affine disks (Coleman expansion, centre constants
+  `±∑ c_j L_j`, coefficient identification) and is `0`
+  because `ω` annihilates `J(ℚ)` (`W = U_F` needs
+  `kerψ = 0`, so `dim Sel = dim F = 3`; Coleman log a
+  homomorphism).  Does NOT follow from `D₀`-annihilation +
+  finite-index absorption (rank ≥ 2; under the kerψ=0 label
+  rank ≤ 3, no unconditional upper bound).  No Jacobian in
+  Mathlib. -/
+  vanishes_grh_ker_psi_eq_zero : ∀ x y : ℤ,
+    x ^ 2 + x = GoormaghtighH2C13ColemanFormal.S y →
+    c13Integral ann_coeff L disk_coeffs x y = 0
+
+/-- C13 centre constant vanishes, DERIVED from `vanishes`
+at `(0,0)` (mirror of v9
+`RemainingInputs.c13_centre_const_eq_zero` /
+`ann_vanishes_D0` in the Coleman file): the tiny integral
+at `y = 0` is `0` and `(-1)⁰ = 1`. -/
+theorem c13_centre_const_eq_zero {L : Fin 12 → ℚ_[2]}
+    (H : C13AffineInputs L) :
+    ∑ j : Fin 12, H.ann_coeff j * L j = 0 := by
+  have h := H.vanishes_grh_ker_psi_eq_zero 0 0
+    GoormaghtighH2C13ColemanFormal.known_points_on_curve.1
+  unfold c13Integral at h
+  simp only [Int.cast_zero,
+    GoormaghtighH2C13ColemanFormal.diskIntegral_zero,
+    mul_zero, zero_add, zpow_zero, one_mul] at h
+  exact h
+
+/-- C13 integral points are exactly `(0,0), (-1,0)`, from
+the shrunk core (proof adapted verbatim from v9
+`RemainingInputs.c13_integral_points`; GRH/kerψ=0 label
+carried by the `vanishes` field). -/
+theorem c13_integral_points {L : Fin 12 → ℚ_[2]}
+    (H : C13AffineInputs L) {x y : ℤ}
+    (hpt : x ^ 2 + x
+      = GoormaghtighH2C13ColemanFormal.S y) :
+    (x = 0 ∧ y = 0) ∨ (x = -1 ∧ y = 0) := by
+  have hy_even :=
+    GoormaghtighH2C13ColemanFormal.even_y_of_curve hpt
+  have hy0 : y = 0 := by
+    by_contra hy0
+    obtain ⟨ε, hε, hexp⟩ :=
+      c13_affine_expansion H.ann_coeff L H.disk_coeffs x y hpt
+    rw [H.vanishes_grh_ker_psi_eq_zero x y hpt,
+      c13_centre_const_eq_zero H, add_zero] at hexp
+    have hε0 : ε ≠ 0 := by rcases hε with rfl | rfl <;> norm_num
+    have hprod : H.ann_coeff 0
+        * GoormaghtighH2C13ColemanFormal.diskIntegral
+            H.disk_coeffs (y : ℚ_[2]) = 0 :=
+      (mul_eq_zero.mp hexp.symm).resolve_left hε0
+    have hdisk :
+        GoormaghtighH2C13ColemanFormal.diskIntegral
+            H.disk_coeffs (y : ℚ_[2]) = 0 :=
+      (mul_eq_zero.mp hprod).resolve_left H.ann_c0_ne_zero
+    have hy_cast : (y : ℚ_[2]) ≠ 0 := by exact_mod_cast hy0
+    exact GoormaghtighH2C13ColemanFormal.diskIntegral_ne_zero
+      H.disk_coeffs_ok hy_cast
+      (GoormaghtighH2C13ColemanFormal.valuation_intCast_ge_one_of_even
+        hy_even hy0) hdisk
+  subst hy0
+  rw [GoormaghtighH2C13ColemanFormal.S_zero] at hpt
+  have hx : x * (x + 1) = 0 := by
+    have hfac : x * (x + 1) = x ^ 2 + x := by ring
+    rw [hfac]
+    exact hpt
+  rcases mul_eq_zero.mp hx with hx | hx
+  · exact Or.inl ⟨hx, rfl⟩
+  · exact Or.inr ⟨by linarith, rfl⟩
+
+/-- Conditional `t = 13` closure from the shrunk core alone
+(GRH/kerψ=0-conditional via `vanishes`; does not count
+toward R1.H2 until that label is discharged). -/
+theorem c13_no_repunit_26 {L : Fin 12 → ℚ_[2]}
+    (H : C13AffineInputs L) {x y : ℕ} (hy : 2 ≤ y) :
+    x ^ 2 + x + 1
+      ≠ GoormaghtighH2C13ColemanFormal.repunit y 26 := by
+  intro hsol
+  have hpt :=
+    GoormaghtighH2C13ColemanFormal.curve_of_repunit_twentysix
+      hsol
+  rcases c13_integral_points H hpt with ⟨-, hy0⟩ | ⟨-, hy0⟩ <;>
+    simp at hy0 <;> omega
+
+/-! ## C19 (`t = 19`) -/
+
+/-- Centre constant `∑ c_j L_j = ∫_∞^{(0,0)} ω` (derived
+`= 0` from `vanishes` by `c19_centre_const_eq_zero`,
+replacing the v9 field `c19_ann_vanishes_D0`). -/
+noncomputable def c19CentreConst (c : Fin 18 → ℚ_[2])
+    (L : Fin 18 → ℚ_[2]) : ℚ_[2] :=
+  ∑ j : Fin 18, c j * L j
+
+/-- The C19 Coleman integral of `ω = ∑ c_j ω_j` from `∞`,
+defined diskwise: sign `(-1)ˣ` by affine disk, tiny integral
+with coefficient sequence `d` (no `c₀` factor: `ω` is
+normalised by the unit `c₀⁻¹` in provenance), plus centre
+constant.  Only its values at integral points are ever
+used. -/
+noncomputable def c19Integral (c : Fin 18 → ℚ_[2])
+    (L : Fin 18 → ℚ_[2]) (d : ℕ → ℚ_[2]) (x y : ℤ) : ℚ_[2] :=
+  (-1 : ℚ_[2]) ^ x
+    * (GoormaghtighH2C19ColemanFormal.diskIntegral d
+          (y : ℚ_[2])
+      + c19CentreConst c L)
+
+/-- `c19_affine_expansion`, now definitional, in exactly the
+shape of the assembly-v9 field and of
+`C19ColemanInputs.affine_expansion`.  No curve hypothesis is
+needed. -/
+theorem c19_affine_expansion (c : Fin 18 → ℚ_[2])
+    (L : Fin 18 → ℚ_[2]) (d : ℕ → ℚ_[2]) (x y : ℤ)
+    (_hpt : x ^ 2 + x
+      = GoormaghtighH2C19ColemanFormal.S y) :
+    ∃ ε : ℚ_[2], (ε = 1 ∨ ε = -1) ∧
+      c19Integral c L d x y
+        = ε * (GoormaghtighH2C19ColemanFormal.diskIntegral d
+                (y : ℚ_[2])
+          + ∑ j : Fin 18, c j * L j) := by
+  refine ⟨(-1 : ℚ_[2]) ^ x, ?_, rfl⟩
+  rcases Int.even_or_odd x with hx | hx
+  · exact Or.inl hx.neg_one_zpow
+  · exact Or.inr hx.neg_one_zpow
+
+/-- No strength change, forward direction: any function
+satisfying the old `integral_vanishes` + `affine_expansion`
+fields (same `c, L, d`) forces the defined `c19Integral`
+to vanish on integral points; in particular the old
+`c19_ann_vanishes_D0` then holds by
+`c19_centre_const_eq_zero`.  Converse: take
+`integral := c19Integral c L d`; expansion is
+`c19_affine_expansion` above and vanishing is `vanishes`
+verbatim. -/
+theorem c19_vanishes_of_old_fields {c : Fin 18 → ℚ_[2]}
+    {L : Fin 18 → ℚ_[2]} {d : ℕ → ℚ_[2]}
+    (integral : ℤ → ℤ → ℚ_[2])
+    (hvan : ∀ x y : ℤ,
+      x ^ 2 + x = GoormaghtighH2C19ColemanFormal.S y →
+      integral x y = 0)
+    (hexp : ∀ x y : ℤ,
+      x ^ 2 + x = GoormaghtighH2C19ColemanFormal.S y →
+      ∃ ε : ℚ_[2], (ε = 1 ∨ ε = -1) ∧
+        integral x y
+          = ε * (GoormaghtighH2C19ColemanFormal.diskIntegral d
+                  (y : ℚ_[2])
+            + ∑ j : Fin 18, c j * L j))
+    {x y : ℤ}
+    (hpt : x ^ 2 + x
+      = GoormaghtighH2C19ColemanFormal.S y) :
+    c19Integral c L d x y = 0 := by
+  obtain ⟨ε, hε, hεexp⟩ := hexp x y hpt
+  rw [hvan x y hpt] at hεexp
+  have hε0 : ε ≠ 0 := by rcases hε with rfl | rfl <;> norm_num
+  have hsum :
+      GoormaghtighH2C19ColemanFormal.diskIntegral d
+          (y : ℚ_[2])
+      + c19CentreConst c L = 0 :=
+    (mul_eq_zero.mp hεexp.symm).resolve_left hε0
+  unfold c19Integral
+  rw [hsum, mul_zero]
+
+/-- The shrunk C19 labelled core: annihilator data
+(GRH/kerψ=0-conditional provenance, see header),
+disk-coefficient data, and the single annihilator statement
+`vanishes_grh_ker_psi_eq_zero` (O3+O4b merged;
+`ann_vanishes_D0` derived, not a field).  NOT axioms.
+Mirrors the four retained v9 C19 fields. -/
+structure C19AffineInputs (L : Fin 18 → ℚ_[2]) where
+  /-- C19 (O3) Full-`V_ann` annihilator coefficients,
+  normalised by unit `c₀⁻¹`,
+  `c mod 2 = [1,0,1,1,0,1,0,…,0,1]` (finite orthogonality
+  certified in the Coleman file; lift via `W = U_F` against
+  the fake Selmer basis `F` (dim 6) is labelled content,
+  **GRH/kerψ=0-conditional**: `W = U_F` uses
+  `dim Sel = dim F = 6`, i.e. `kerψ = 0`; if `Sel ⊋ F` then
+  `W ⊆ U_true ⊆ U_F` possibly strictly and the explicit `c`
+  may pair nontrivially with an extra class; no unconditional
+  Selmer/rank upper bound is claimed).  Supplier must supply
+  a true annihilator under the kerψ=0 label; nothing
+  discharged by saturation or by fake dim alone. -/
+  ann_coeff : Fin 18 → ℚ_[2]
+  /-- C19 affine disk coefficient sequence of `ω` (explicit
+  form `c19DiskCoeffs ann_coeff` in the sibling
+  disk-coefficients draft, currently not check-clean;
+  instantiate `disk_coeffs` at it once fixed, see header).
+  Note the sibling's warning: the sparse explicit vector
+  there is a `D₀`-only annihilator and must NOT be
+  substituted for `ann_coeff` here. -/
+  disk_coeffs : ℕ → ℚ_[2]
+  /-- C19 (O4a) Coefficient bounds (`d₀ = 1`, `d₁` even,
+  `d_m ∈ ℤ₂`). -/
+  disk_coeffs_ok :
+    GoormaghtighH2C19ColemanFormal.DiskCoeffs disk_coeffs
+  /-- THE labelled core, **GRH/kerψ=0-conditional** (label
+  preserved from v9 field
+  `c19_integral_vanishes_grh_ker_psi_eq_zero`, NOT
+  discharged): the diskwise-defined integral vanishes at
+  every integral point.  Justification: true Coleman
+  `∫_∞^q ω` equals `c19Integral ann_coeff L disk_coeffs x y`
+  on the affine disks (Coleman expansion, centre constants
+  `±∑ c_j L_j`, coefficient identification) and is `0`
+  because `ω` annihilates `J(ℚ)` (`W = U_F` needs
+  `kerψ = 0`, so `dim Sel = dim F = 6`; Coleman log a
+  homomorphism).  No Jacobian in Mathlib. -/
+  vanishes_grh_ker_psi_eq_zero : ∀ x y : ℤ,
+    x ^ 2 + x = GoormaghtighH2C19ColemanFormal.S y →
+    c19Integral ann_coeff L disk_coeffs x y = 0
+
+/-- C19 centre constant vanishes, DERIVED from `vanishes`
+at `(0,0)` -- this replaces the v9 labelled field
+`c19_ann_vanishes_D0` (same equation, now a theorem; the
+content is merged into `vanishes`, exactly as for C13). -/
+theorem c19_centre_const_eq_zero {L : Fin 18 → ℚ_[2]}
+    (H : C19AffineInputs L) :
+    ∑ j : Fin 18, H.ann_coeff j * L j = 0 := by
+  have h := H.vanishes_grh_ker_psi_eq_zero 0 0
+    GoormaghtighH2C19ColemanFormal.known_points_on_curve.1
+  unfold c19Integral at h
+  simp only [Int.cast_zero,
+    GoormaghtighH2C19ColemanFormal.diskIntegral_zero,
+    zero_add, zpow_zero, one_mul] at h
+  exact h
+
+/-- C19 integral points are exactly `(0,0), (-1,0)`, from
+the shrunk core (proof adapted verbatim from v9
+`RemainingInputs.c19_integral_points`, with
+`c19_centre_const_eq_zero` in place of the deleted field
+`c19_ann_vanishes_D0`; GRH/kerψ=0 label carried by the
+`vanishes` field). -/
+theorem c19_integral_points {L : Fin 18 → ℚ_[2]}
+    (H : C19AffineInputs L) {x y : ℤ}
+    (hpt : x ^ 2 + x
+      = GoormaghtighH2C19ColemanFormal.S y) :
+    (x = 0 ∧ y = 0) ∨ (x = -1 ∧ y = 0) := by
+  have hy_even :=
+    GoormaghtighH2C19ColemanFormal.even_y_of_curve hpt
+  have hy0 : y = 0 := by
+    by_contra hy0
+    obtain ⟨ε, hε, hexp⟩ :=
+      c19_affine_expansion H.ann_coeff L H.disk_coeffs x y hpt
+    rw [H.vanishes_grh_ker_psi_eq_zero x y hpt,
+      c19_centre_const_eq_zero H, add_zero] at hexp
+    have hε0 : ε ≠ 0 := by rcases hε with rfl | rfl <;> norm_num
+    have hdisk :
+        GoormaghtighH2C19ColemanFormal.diskIntegral
+            H.disk_coeffs (y : ℚ_[2]) = 0 :=
+      (mul_eq_zero.mp hexp.symm).resolve_left hε0
+    have hy_cast : (y : ℚ_[2]) ≠ 0 := by exact_mod_cast hy0
+    exact GoormaghtighH2C19ColemanFormal.diskIntegral_ne_zero
+      H.disk_coeffs_ok hy_cast
+      (GoormaghtighH2C19ColemanFormal.valuation_intCast_ge_one_of_even
+        hy_even hy0) hdisk
+  subst hy0
+  have hx : x * (x + 1) = 0 := by
+    have hfac : x * (x + 1) = x ^ 2 + x := by ring
+    rw [hfac]
+    exact hpt
+  rcases mul_eq_zero.mp hx with hx | hx
+  · exact Or.inl ⟨hx, rfl⟩
+  · exact Or.inr ⟨by linarith, rfl⟩
+
+/-- Conditional `t = 19` closure from the shrunk core alone
+(GRH/kerψ=0-conditional via `vanishes`; does not count
+toward R1.H2 until that label is discharged). -/
+theorem c19_no_repunit_38 {L : Fin 18 → ℚ_[2]}
+    (H : C19AffineInputs L) {x y : ℕ} (hy : 2 ≤ y) :
+    x ^ 2 + x + 1
+      ≠ GoormaghtighH2C19ColemanFormal.repunit y 38 := by
+  intro hsol
+  have hpt :=
+    GoormaghtighH2C19ColemanFormal.curve_of_repunit_thirtyeight
+      hsol
+  rcases c19_integral_points H hpt with ⟨-, hy0⟩ | ⟨-, hy0⟩ <;>
+    simp at hy0 <;> omega
+
+#print axioms c13_affine_expansion
+#print axioms c13_vanishes_of_old_fields
+#print axioms c13_centre_const_eq_zero
+#print axioms c13_integral_points
+#print axioms c13_no_repunit_26
+#print axioms c19_affine_expansion
+#print axioms c19_vanishes_of_old_fields
+#print axioms c19_centre_const_eq_zero
+#print axioms c19_integral_points
+#print axioms c19_no_repunit_38
+
+end GoormaghtighH2C13C19Affine
+
+/-! ## Assembly-v9 → v10 integration (exact)
+
+In `RemainingInputs`: delete fields `c13_integral`,
+`c13_affine_expansion`, `c19_integral`,
+`c19_affine_expansion`, `c19_ann_vanishes_D0` (5 fields);
+restate the two vanishes fields (names, GRH/kerψ=0 labels
+and docs unchanged in substance) as
+
+  c13_integral_vanishes_grh_ker_psi_eq_zero :
+    ∀ x y : ℤ,
+      x ^ 2 + x = GoormaghtighH2C13ColemanFormal.S y →
+      GoormaghtighH2C13C19Affine.c13Integral
+        c13_ann_coeff L13 c13_disk_coeffs x y = 0
+  c19_integral_vanishes_grh_ker_psi_eq_zero :
+    ∀ x y : ℤ,
+      x ^ 2 + x = GoormaghtighH2C19ColemanFormal.S y →
+      GoormaghtighH2C13C19Affine.c19Integral
+        c19_ann_coeff L19 c19_disk_coeffs x y = 0
+
+(`c13_ann_coeff`, `c13_ann_c0_ne_zero`, `c13_disk_coeffs`,
+`c13_disk_coeffs_ok`, `c19_ann_coeff`, `c19_disk_coeffs`,
+`c19_disk_coeffs_ok` and the three C7 fields unchanged.)
+Field count 17 → 12 (C7 3 + C13 5 + C19 4).  Add
+`import h2_c13_c19_affine` staged after
+`h2_c13_coleman_formal` + `h2_c19_coleman_formal`.
+
+Dispatch: either construct the shrunk structures from the
+flat fields (mirror of `RemainingInputs.c7_log_vanishes_inputs`)
+
+  def RemainingInputs.c13_affine_inputs (H : RemainingInputs
+      L L13 L19) :
+      GoormaghtighH2C13C19Affine.C13AffineInputs L13 where
+    ann_coeff := H.c13_ann_coeff
+    ann_c0_ne_zero := H.c13_ann_c0_ne_zero
+    disk_coeffs := H.c13_disk_coeffs
+    disk_coeffs_ok := H.c13_disk_coeffs_ok
+    vanishes_grh_ker_psi_eq_zero :=
+      H.c13_integral_vanishes_grh_ker_psi_eq_zero
+  -- and analogously c19_affine_inputs (no ann_vanishes_D0)
+
+and replace `RemainingInputs.c13_centre_const_eq_zero /
+c13_integral_points / c13_no_repunit_26 /
+c19_integral_points / c19_no_repunit_38` by the theorems of
+the same names here applied to those structures; or keep the
+v9 proofs with `H.c13_affine_expansion` replaced by
+`GoormaghtighH2C13C19Affine.c13_affine_expansion
+H.c13_ann_coeff L13 H.c13_disk_coeffs`,
+`H.c19_affine_expansion` analogously, and
+`H.c19_ann_vanishes_D0` by
+`GoormaghtighH2C13C19Affine.c19_centre_const_eq_zero
+H.c19_affine_inputs`.  Nothing else in v9 mentions the
+deleted fields (checked: only the structure, the five
+dispatch theorems above, header/footer prose).
+
+Later, when the disk-coefficient wave tasks land: delete
+`c13_disk_coeffs` / `c19_disk_coeffs` as data by
+instantiating `d := c13DiskCoeffs c13_ann_coeff` resp.
+`c19DiskCoeffs c19_ann_coeff` in the vanishes statements,
+and discharge `*_disk_coeffs_ok` by `c13DiskCoeffs_ok`
+(needs re-supplied `ann_integral`, `ann_c0_val`,
+`ann_c1_even`) resp. `c19DiskCoeffs_ok_of` (needs
+`ann_c0 : c 0 = 1`, `1 ≤ (c 1 - 2).valuation` -- NOT implied
+by the old `ann_even`, see that draft -- and
+`ann_integral`); do not import `h2_c19_disk_coeffs` until
+its wave-log errors are fixed, and do not substitute its
+sparse `D₀`-only `c19AnnCoeff L` for `c19_ann_coeff`.
+
+## Check command needed (coordinator, serialized, one Lean)
+
+  cd ~/workspace/branch-work/R1_H2_R1_H2
+  mkdir -p /tmp/r1h2_c13c19aff
+  cp drafts/h2_c13_coleman_formal.lean.txt \
+     /tmp/r1h2_c13c19aff/h2_c13_coleman_formal.lean
+  cp drafts/h2_c19_coleman_formal.lean.txt \
+     /tmp/r1h2_c13c19aff/h2_c19_coleman_formal.lean
+  cp drafts/h2_c13_c19_affine.lean.txt \
+     /tmp/r1h2_c13c19aff/h2_c13_c19_affine.lean
+  export PATH="$HOME/.elan/bin:$PATH"
+  LEAN_PATH="/tmp/r1h2_c13c19aff:$PWD/.check-oleans:$PWD"
+  LEAN_PATH="$LEAN_PATH:$HOME/workspace/oai-lean/.lake/build/lib/lean"
+  LEAN_PATH="$LEAN_PATH:$HOME/workspace/mathlib4/.lake/build/lib/lean"
+  for d in $HOME/workspace/mathlib4/.lake/packages/*/.lake/build/lib/lean
+  do LEAN_PATH="$LEAN_PATH:$d"; done
+  export LEAN_PATH
+  for f in h2_c13_coleman_formal h2_c19_coleman_formal \
+      h2_c13_c19_affine
+  do
+    lean -j1 -s65536 -DautoImplicit=false \
+      -R /tmp/r1h2_c13c19aff \
+      -o /tmp/r1h2_c13c19aff/$f.olean \
+      /tmp/r1h2_c13c19aff/$f.lean || break
+  done
+
+Expected: exit 0; `#print axioms` standard-3 (or fewer) for
+all ten entries.  Risks: (i) `rfl` in both
+`affine_expansion`s -- `c13CentreConst c L` /
+`c19CentreConst c L` must be defeq to the explicit `∑`
+(plain defs, as `centreConst` was in the checked C7 file;
+fallback `show` with the centre def or
+`simp only [c13Integral, c13CentreConst]`); same defeq in
+`vanishes_of_old_fields`' `hsum` type ascriptions and in
+`centre_const_eq_zero`'s final `exact h` (fallback
+`simpa [c13CentreConst] using h`).  (ii) `simp only [...]
+at h` in `centre_const_eq_zero`: `zpow_zero` for
+`(-1 : ℚ_[2]) ^ (0 : ℤ)`, `Int.cast_zero`,
+`diskIntegral_zero` names as used in v9/Coleman files.
+(iii) `Even.neg_one_zpow` / `Odd.neg_one_zpow` /
+`Int.even_or_odd` as in checked C7 file; `norm_num`,
+`linarith`, `ring`, `omega`, `∑` notation transitively
+imported via the Coleman modules' tactic/big-operator
+imports (as C7 relied on).  (iv) No `open` of either
+Coleman namespace (both define `S`, `diskIntegral`,
+`DiskCoeffs`, `repunit`, `integral_points`, ...), so all
+references are qualified; the two `Fact (Nat.Prime 2)`
+instances behind `ℚ_[2]` are imported from both modules,
+as already in assembly v9.  (v) `c19_integral_points`
+final `exact hpt` relies on `S 0` reducing to `0` by defeq,
+verbatim from checked v9 (C19 Coleman file has no
+`S_zero`); fallback `simp [GoormaghtighH2C19ColemanFormal.S]
+at hpt` as in the Coleman file's own `integral_points`.
+-/

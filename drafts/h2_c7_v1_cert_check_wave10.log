@@ -1,0 +1,134 @@
+/tmp/r1h2_wave/h2_c7_v1_cert.lean:503:26: error: failed to synthesize
+  Decidable
+    (bigB_1_1Z.length = 2 ∧
+      bigB_2_2Z.length = 4 ∧
+        bigB_4_4Z.length = 8 ∧
+          a8Z.length = 7 ∧
+            a8Z.reverse.head? = some a8Den ∧
+              b8Z.length = 6 ∧
+                bigB_8_8Z.length = 12 ∧
+                  m8_8_0aZ.length = 11 ∧
+                    m8_8_0aZ.reverse.head? = some m8_8_0aDen ∧
+                      m8_8_0bZ.length = 10 ∧
+                        m8_8_1aZ.length = 9 ∧
+                          m8_8_1aZ.reverse.head? = some m8_8_1aDen ∧
+                            m8_8_1bZ.length = 8 ∧
+                              a16Z.length = 7 ∧
+                                a16Z.reverse.head? = some a16Den ∧
+                                  b16Z.length = 6 ∧
+                                    bigB_16_16Z.length = 12 ∧
+                                      m16_16_0aZ.length = 11 ∧
+                                        m16_16_0aZ.reverse.head? = some m16_16_0aDen ∧
+                                          m16_16_0bZ.length = 10 ∧
+                                            m16_16_1aZ.length = 9 ∧
+                                              m16_16_1aZ.reverse.head? = some m16_16_1aDen ∧
+                                                m16_16_1bZ.length = 8 ∧
+                                                  a32Z.length = 7 ∧
+                                                    a32Z.reverse.head? = some a32Den ∧
+                                                      b32Z.length = 6 ∧
+                                                        bigB_32_16Z.length = 12 ∧
+                                                          m32_16_0aZ.length = 11 ∧
+                                                            m32_16_0aZ.reverse.head? = some m32_16_0aDen ∧
+                                                              m32_16_0bZ.length = 10 ∧
+                                                                m32_16_1aZ.length = 9 ∧
+                                                                  m32_16_1aZ.reverse.head? = some m32_16_1aDen ∧
+                                                                    m32_16_1bZ.length = 8 ∧
+                                                                      a48Z.length = 7 ∧
+                                                                        a48Z.reverse.head? = some a48Den ∧
+                                                                          b48Z.length = 6 ∧
+                                                                            bigB_48_8Z.length = 12 ∧
+                                                                              m48_8_0aZ.length = 11 ∧
+                                                                                m48_8_0aZ.reverse.head? =
+                                                                                    some m48_8_0aDen ∧
+                                                                                  m48_8_0bZ.length = 10 ∧
+                                                                                    m48_8_1aZ.length = 9 ∧
+                                                                                      m48_8_1aZ.reverse.head? =
+                                                                                          some m48_8_1aDen ∧
+                                                                                        m48_8_1bZ.length = 8 ∧
+                                                                                          a56Z.length = 7 ∧
+                                                                                            a56Z.reverse.head? =
+                                                                                                some a56Den ∧
+                                                                                              b56Z.length = 6 ∧
+                                                                                                bigB_56_4Z.length = 10 ∧
+                                                                                                  m56_4_0aZ.length = 9 ∧
+                                                                                                    m56_4_0aZ.reverse.head? =
+                                                                                                        some
+                                                                                                          m56_4_0aDen ∧
+                                                                                                      m56_4_0bZ.length =
+                                                                                                          8 ∧
+                                                                                                        ⋯)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/tmp/r1h2_wave/h2_c7_v1_cert.lean:506:70: error: unexpected token 'set_option'; expected 'lemma'
+/tmp/r1h2_wave/h2_c7_v1_cert.lean:509:51: error: unexpected token 'set_option'; expected 'lemma'
+/tmp/r1h2_wave/h2_c7_v1_cert.lean:512:51: error: unexpected token 'set_option'; expected 'lemma'
+/tmp/r1h2_wave/h2_c7_v1_cert.lean:515:70: error: unexpected token 'set_option'; expected 'lemma'
+/tmp/r1h2_wave/h2_c7_v1_cert.lean:518:51: error: unexpected token 'set_option'; expected 'lemma'
+/tmp/r1h2_wave/h2_c7_v1_cert.lean:521:51: error: unexpected token 'set_option'; expected 'lemma'
+/tmp/r1h2_wave/h2_c7_v1_cert.lean:524:70: error: unexpected token 'set_option'; expected 'lemma'
+/tmp/r1h2_wave/h2_c7_v1_cert.lean:527:51: error: unexpected token 'set_option'; expected 'lemma'
+/tmp/r1h2_wave/h2_c7_v1_cert.lean:530:51: error: unexpected token 'set_option'; expected 'lemma'
+/tmp/r1h2_wave/h2_c7_v1_cert.lean:533:54: error: unexpected token 'set_option'; expected 'lemma'
+/tmp/r1h2_wave/h2_c7_v1_cert.lean:536:50: error: unexpected token 'set_option'; expected 'lemma'
+/tmp/r1h2_wave/h2_c7_v1_cert.lean:539:70: error: unexpected token 'set_option'; expected 'lemma'
+/tmp/r1h2_wave/h2_c7_v1_cert.lean:542:51: error: unexpected token 'set_option'; expected 'lemma'
+/tmp/r1h2_wave/h2_c7_v1_cert.lean:545:51: error: unexpected token 'set_option'; expected 'lemma'
+/tmp/r1h2_wave/h2_c7_v1_cert.lean:548:54: error: unexpected token 'set_option'; expected 'lemma'
+/tmp/r1h2_wave/h2_c7_v1_cert.lean:551:50: error: unexpected token 'set_option'; expected 'lemma'
+/tmp/r1h2_wave/h2_c7_v1_cert.lean:554:54: error: unexpected token 'set_option'; expected 'lemma'
+/tmp/r1h2_wave/h2_c7_v1_cert.lean:557:50: error: unexpected token 'set_option'; expected 'lemma'
+/tmp/r1h2_wave/h2_c7_v1_cert.lean:560:54: error: unexpected token 'set_option'; expected 'lemma'
+/tmp/r1h2_wave/h2_c7_v1_cert.lean:563:50: error: unexpected token 'set_option'; expected 'lemma'
+/tmp/r1h2_wave/h2_c7_v1_cert.lean:566:74: error: unexpected token 'set_option'; expected 'lemma'
+/tmp/r1h2_wave/h2_c7_v1_cert.lean:569:53: error: unexpected token 'set_option'; expected 'lemma'
+/tmp/r1h2_wave/h2_c7_v1_cert.lean:572:53: error: unexpected token 'set_option'; expected 'lemma'
+/tmp/r1h2_wave/h2_c7_v1_cert.lean:575:54: error: unexpected token 'set_option'; expected 'lemma'
+/tmp/r1h2_wave/h2_c7_v1_cert.lean:578:50: error: unexpected token 'set_option'; expected 'lemma'
+/tmp/r1h2_wave/h2_c7_v1_cert.lean:581:54: error: unexpected token 'set_option'; expected 'lemma'
+/tmp/r1h2_wave/h2_c7_v1_cert.lean:584:50: error: unexpected token 'set_option'; expected 'lemma'
+/tmp/r1h2_wave/h2_c7_v1_cert.lean:587:54: error: unexpected token 'set_option'; expected 'lemma'
+/tmp/r1h2_wave/h2_c7_v1_cert.lean:590:50: error: unexpected token 'set_option'; expected 'lemma'
+/tmp/r1h2_wave/h2_c7_v1_cert.lean:593:74: error: unexpected token 'set_option'; expected 'lemma'
+/tmp/r1h2_wave/h2_c7_v1_cert.lean:596:53: error: unexpected token 'set_option'; expected 'lemma'
+/tmp/r1h2_wave/h2_c7_v1_cert.lean:599:53: error: unexpected token 'set_option'; expected 'lemma'
+/tmp/r1h2_wave/h2_c7_v1_cert.lean:602:54: error: unexpected token 'set_option'; expected 'lemma'
+/tmp/r1h2_wave/h2_c7_v1_cert.lean:605:50: error: unexpected token 'set_option'; expected 'lemma'
+/tmp/r1h2_wave/h2_c7_v1_cert.lean:608:54: error: unexpected token 'set_option'; expected 'lemma'
+/tmp/r1h2_wave/h2_c7_v1_cert.lean:611:50: error: unexpected token 'set_option'; expected 'lemma'
+/tmp/r1h2_wave/h2_c7_v1_cert.lean:614:54: error: unexpected token 'set_option'; expected 'lemma'
+/tmp/r1h2_wave/h2_c7_v1_cert.lean:617:50: error: unexpected token 'set_option'; expected 'lemma'
+/tmp/r1h2_wave/h2_c7_v1_cert.lean:620:72: error: unexpected token 'set_option'; expected 'lemma'
+/tmp/r1h2_wave/h2_c7_v1_cert.lean:623:53: error: unexpected token 'set_option'; expected 'lemma'
+/tmp/r1h2_wave/h2_c7_v1_cert.lean:626:51: error: unexpected token 'set_option'; expected 'lemma'
+/tmp/r1h2_wave/h2_c7_v1_cert.lean:629:54: error: unexpected token 'set_option'; expected 'lemma'
+/tmp/r1h2_wave/h2_c7_v1_cert.lean:632:50: error: unexpected token 'set_option'; expected 'lemma'
+/tmp/r1h2_wave/h2_c7_v1_cert.lean:635:54: error: unexpected token 'set_option'; expected 'lemma'
+/tmp/r1h2_wave/h2_c7_v1_cert.lean:638:50: error: unexpected token 'set_option'; expected 'lemma'
+/tmp/r1h2_wave/h2_c7_v1_cert.lean:641:54: error: unexpected token 'set_option'; expected 'lemma'
+/tmp/r1h2_wave/h2_c7_v1_cert.lean:644:50: error: unexpected token 'set_option'; expected 'lemma'
+/tmp/r1h2_wave/h2_c7_v1_cert.lean:647:72: error: unexpected token 'set_option'; expected 'lemma'
+/tmp/r1h2_wave/h2_c7_v1_cert.lean:650:53: error: unexpected token 'set_option'; expected 'lemma'
+/tmp/r1h2_wave/h2_c7_v1_cert.lean:653:51: error: unexpected token 'set_option'; expected 'lemma'
+/tmp/r1h2_wave/h2_c7_v1_cert.lean:656:54: error: unexpected token 'set_option'; expected 'lemma'
+/tmp/r1h2_wave/h2_c7_v1_cert.lean:659:50: error: unexpected token 'set_option'; expected 'lemma'
+/tmp/r1h2_wave/h2_c7_v1_cert.lean:662:54: error: unexpected token 'set_option'; expected 'lemma'
+/tmp/r1h2_wave/h2_c7_v1_cert.lean:665:50: error: unexpected token 'set_option'; expected 'lemma'
+/tmp/r1h2_wave/h2_c7_v1_cert.lean:668:72: error: unexpected token 'set_option'; expected 'lemma'
+/tmp/r1h2_wave/h2_c7_v1_cert.lean:671:53: error: unexpected token 'set_option'; expected 'lemma'
+/tmp/r1h2_wave/h2_c7_v1_cert.lean:674:51: error: unexpected token 'set_option'; expected 'lemma'
+/tmp/r1h2_wave/h2_c7_v1_cert.lean:677:54: error: unexpected token 'set_option'; expected 'lemma'
+/tmp/r1h2_wave/h2_c7_v1_cert.lean:680:50: error: unexpected token 'set_option'; expected 'lemma'
+/tmp/r1h2_wave/h2_c7_v1_cert.lean:683:72: error: unexpected token 'set_option'; expected 'lemma'
+/tmp/r1h2_wave/h2_c7_v1_cert.lean:686:53: error: unexpected token 'set_option'; expected 'lemma'
+/tmp/r1h2_wave/h2_c7_v1_cert.lean:689:51: error: unexpected token 'set_option'; expected 'lemma'
+/tmp/r1h2_wave/h2_c7_v1_cert.lean:692:54: error: unexpected token 'set_option'; expected 'lemma'
+/tmp/r1h2_wave/h2_c7_v1_cert.lean:695:50: error: unexpected token 'set_option'; expected 'lemma'
+/tmp/r1h2_wave/h2_c7_v1_cert.lean:698:56: error: unexpected token 'set_option'; expected 'lemma'
+'GoormaghtighH2C7V1Cert.cantor_shape_chain' does not depend on any axioms
+'GoormaghtighH2C7V1Cert.mumford63_valid' does not depend on any axioms
+'GoormaghtighH2C7V1Cert.a63Q_eq_rootData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7V1Cert.b63Q_eq_rootData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7V1Cert.tinyT_eq_63_mul_Lcert63' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7V1Cert.tiny_residue_consistency' depends on axioms: [propext]
+'GoormaghtighH2C7V1Cert.log_D0_four_of_v1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7V1Cert.toVanishesCert' depends on axioms: [propext, Classical.choice, Quot.sound]

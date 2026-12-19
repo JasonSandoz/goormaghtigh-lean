@@ -1,0 +1,8 @@
+'GoormaghtighH2C7V1Cert.cantor_shape_chain' does not depend on any axioms
+'GoormaghtighH2C7V1Cert.mumford63_valid' does not depend on any axioms
+'GoormaghtighH2C7V1Cert.a63Q_eq_rootData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7V1Cert.b63Q_eq_rootData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7V1Cert.tinyT_eq_63_mul_Lcert63' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7V1Cert.tiny_residue_consistency' depends on axioms: [propext]
+'GoormaghtighH2C7V1Cert.log_D0_four_of_v1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7V1Cert.toVanishesCert' depends on axioms: [propext, Classical.choice, Quot.sound]

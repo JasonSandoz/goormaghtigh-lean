@@ -1,0 +1,9 @@
+/tmp/r1h2_wave/h2_c7_vanishes_cert.lean:326:0: warning: Definition `toLogVanishesInputs` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+'GoormaghtighH2C7VanishesCert.vanishes_of_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7VanishesCert.D0_nontorsion_of_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7VanishesCert.toLogVanishesInputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7VanishesCert.no_repunit_fourteen_solution_of_cert' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

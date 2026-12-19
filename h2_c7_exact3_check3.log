@@ -1,0 +1,3 @@
+'GoormaghtighH2C7Exact3.c7_mod2_exact_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7Exact3.padic2_tail_strict_deg1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7Exact3.no_repunit_fourteen_solution' depends on axioms: [propext, Classical.choice, Quot.sound]

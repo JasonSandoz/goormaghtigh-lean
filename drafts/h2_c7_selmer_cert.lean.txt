@@ -1,0 +1,968 @@
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.NormNum
+
+/-!
+# Goormaghtigh H2, `t = 7` (C₇): Selmer/rank Lean certificate packaging
+
+Curve `C₇ : X² = f(y) = 1 + 4(y + … + y¹³)`, genus `g = 6`, Jacobian `J`.
+Field `K = ℚ[z]/(g)`, `g(z) = z¹³ + 4(z¹² + … + 1)`, bad primes
+`S = {2, 17, P}`, `P = 30337082355658157`.
+Source computation: `drafts/h2_c7_selmer.md`,
+`~/workspace/tools/pari/c7_selmer.py` / `.out` (PARI 2.17.2,
+`bnfcertify = 1`, `h_K = 1`, claimed `dim Sel⁽²⁾(J/ℚ) = 1`, unconditional
+at the computational level, no GRH).
+
+Status: draft, two serialized check runs
+(`drafts/h2_c7_selmer_cert_check.log`, `..._check2.log`), fixes
+below applied after check2, recheck owed (no Lean run in the fix
+pass, serialized discipline).  Check1 failed on `maxRecDepth` and
+`decide`-false span statements (dependent rows: `spanMasks` keeps
+duplicates); those were restated faithfully (independent sub-rows /
+two-way `∈` inclusions) with `set_option maxRecDepth 10000 in` on
+the large `decide`s.  Check2 then failed on (1) docstring followed
+by `set_option ... in` (invalid syntax: a docstring must attach
+directly to a declaration) at `unit_vec2_span`/`residue17_spans`/
+`residueP_spans`/`finite_kernel`/`stage_norm_one_units`/
+`stage_l2_kernel`, and (2) `Decidable (∀ … : Bool, …)` synthesis
+still failing at the three kernel theorems even with
+`Mathlib.Data.Fintype.Defs` imported (nested
+`Fintype.decidableForallFintype` under further `Bool` binders is
+not found by instance resolution), hence the `sorryAx` cascade
+into `selmer_two_elements`.  Fixes: the three span docstrings
+preceding `set_option` are now plain comments; the three kernel
+certificates are Bool reflection — `*Imp`/`*Check` Bool-valued
+functions, `*_check : *Check = true` by kernel `decide` (no
+`native_decide`), and derivation lemmas with the original
+names/statements, so downstream use is unchanged.  The
+`Fintype.Defs` import is dropped again.  Minimal imports:
+`Ring`, `NormNum`; the F₂ layer is core `Bool`/`Nat`/`List`.
+
+## Layers
+
+1. Finite F₂ certificates (`decide`): norm rows, odd-local coefficient
+   vanishing, `L₂` annihilator rows, kernel basis, spans of norm /
+   unit-`vec2` / residue / `L₂`-generator rows, Mumford
+   Artin–Schreier + separability checks over `𝔽₂[y]`.
+2. Polynomial identities over `ℚ` (`ring`): inverse certificates in
+   `ℚ[z]/(g)` for all six fundamental units `fu1, …, fu6` and for
+   the integral norm-1 combo, plus `fu1·fu5·fu6 = combo (mod g)`;
+   discriminant factorisation arithmetic (`norm_num`).
+3. Labelled bridge (`C7SelmerCertificate` structure, NOT axioms):
+   exactly the non-finite inputs.  From it, `Sel` has two elements and
+   `selmer_dim = rank = 1` are derived using layer 1.
+
+## Audit discrepancy: RESOLVED (2026-12-19, `c7_units_reexport.out`)
+
+An earlier audit claimed `N(fu3) = -39487733683`,
+`N(fu4) = 48353639830942961`, `N(fu5) = 9277743227219` from the
+printed lifts in `c7_selmer.out`, and that printed `fu1·fu5·fu6`
+was not the integral combo.  That audit was **wrong**.  Re-export
+(`drafts/c7_units_reexport.py` → `drafts/c7_units_reexport.out`,
+fresh `bnfinit(g,1)`, `polcoeff` lists; `bnfcertify` not rerun —
+it was `1` in the original transcript):
+
+* `bnf.fu[1..6]` are coefficient-identical to the printed lifts;
+  norms by both `nfeltnorm` and `polresultant(g, lift)` are
+  `-1,-1,-1,-1,-1,+1` as printed.  In particular
+  `fu3 = [-1,1,-1,-2,-2,-2,1,-1,1,-5/2,-1,-3,-1]`,
+  `fu4 = [11,-2,13,-1,13,2,11,4,15/2,11/2,4,7,2]`,
+  `fu5 = [11,19,5,3,13,7,4,16,14,3,15/2,10,5/2]` (`z⁰..z¹²`).
+* `fu1·fu5·fu6 mod g = [-483,-1719,-2673,-2555,-1476,-345,-103,
+  -940,-2146,-2714,-2182,-1007,-171]`, exactly the printed
+  integral combo, norm `1` (layer 2 now encodes this identity).
+* The real transcription errors were in this draft's `vec2Masks`:
+  `fu5: 10960 → 8912`, `π₂: 4353 → 4225`, `π₁₇,₃: 22888 → 17512`,
+  `π_P,₁: 24960 → 21632`, `π_P,₄: 29824 → 24960` (masks recomputed
+  from the `vec2` rows printed in `c7_selmer.out`).  Hence
+  `vec2(fu1) ⊕ vec2(fu5) ⊕ vec2(fu6) = 4352 = vec2(-z)` as the
+  transcript claimed (`basis_vec2_xor` below), not `6400`.
+  knock-on corrections: composed annihilator row `e₇`:
+  `22885 → 23013` (now includes `x7 = π₂`, already killed by the
+  norm/`e₀` rows, so the kernel and stage-2 rows are unchanged —
+  Python re-verified: kernel `{0, fu1·fu5·fu6}`, restricted rows
+  `[0,61,8,4,21,10,21,51,0]`), and norm-one mask `fu1fu5`:
+  `13266 → 15314`.
+
+So the identification of the kernel basis with the known point's
+class is restored at the transcript level; it remains a layer-3
+labelled input in Lean (G6), as does everything in G1–G7.
+
+## Gaps vs unconditional (layer 3 fields, unpacked)
+
+(G1) 2-descent description `Sel⁽²⁾ ≅ {α ∈ K(S,2) : α_p ∈ L_p, p ∈ S}`
+     (Stoll/Schaefer); no Jacobian/Selmer in Mathlib.
+(G2) `h_K = 1`, unit rank 6, fundamental units generate `𝒪_Kˣ/{±1}`,
+     signature `(1,6)`: `bnfcertify = 1` is a PARI certificate, not
+     Lean-checkable here; no class-group/unit-group formalisation.
+(G3) `S`-unit generation: the 15 generators, valuation matrix
+     (identity block on the 8 prime ideals above `S`), norm vectors.
+     Prime-ideal factorisations `(e,f)` above `2, 17, P`, principality
+     and the `π_{p,j}` lifts (only `π₂, π₁₇,₁, π₁₇,₂` norm-checked in
+     audit: `2, -17, 17`) are transcript data.
+(G4) Odd local conditions `L₁₇ = U₁₇`, `L_P = U_P`: layer 1 checks the
+     residue-vector spans (points at 17, torsion at `P`, units), but
+     the residue Legendre values, factorisations of `g mod p`, the
+     descent-alpha formulas, and dimension formulas
+     `dim L_p = dim U_p = s_p - 1` are labelled.
+(G5) `p = 2`: total ramification (`π = z⁷/2`, Eisenstein relation
+     `π¹³ = -2 -4π +6π² +12π³ -18π⁴ -36π⁵ -2π⁶ -4π⁷ -78π⁸ -156π⁹
+     -270π¹⁰ -540π¹¹ -1094π¹²`; quotient certificate omitted — degree
+     91 `ring` identity, coefficients audited but not encoded),
+     `vec2` square-class rows via the `π`-adic filtration, Mumford
+     alpha formula `α = a*(z)`, Hensel lift from the Artin–Schreier
+     solution (layer 1 checks AS + separability over `𝔽₂` only), and
+     `dim L₂ = g + dim J(ℚ₂)[2] = 6` (needs `f` irreducible /
+     `J[2](ℚ₂) = 0`).
+(G6) Automatic local conditions at good odd primes and `∞`;
+     `rank ≤ dim Sel⁽²⁾`; `dim_{𝔽₂} Sel = log₂ |Sel|`;
+     `rank ≥ 1` (known point nontorsion / descent class nontrivial;
+     transcript identification `fu1·fu5·fu6`, `vec2 = 4352 = vec2(-z)`
+     now re-verified, see audit section above).
+(G7) `P` prime, `disc f = 2²⁴·17·P`, `disc K = 2¹²·17·P` as values
+     (layer 2 checks only the factorisation arithmetic), `g`
+     irreducible.
+
+Generator order throughout (index : name):
+`0:-1, 1:fu1, 2:fu2, 3:fu3, 4:fu4, 5:fu5, 6:fu6, 7:π₂, 8:π₁₇,₁,
+9:π₁₇,₂, 10:π₁₇,₃, 11:π_P,₁, 12:π_P,₂, 13:π_P,₃, 14:π_P,₄`.
+Masks are little-endian: bit `i` = coordinate/generator `i`.
+`vec2` coords: `0` = valuation mod 2, `1..13` = levels
+`1,3,…,25`, `14` = level `26`, basis `{π} ∪ {1+πⁱ} ∪ {1+π²⁶}`.
+-/
+
+namespace GoormaghtighH2C7SelmerCert
+
+/-! ## Layer 1a: F₂ data rows (transcript values; derivations = G3–G5) -/
+
+/-- Bool xor, equation builder for the kernel certificates. -/
+def bx (a b : Bool) : Bool := (a && !b) || (!a && b)
+
+/-- Span of a list of F₂ masks, as a list (with duplicates iff rows
+are dependent; certificates check `length` + `Nodup`). -/
+def spanMasks (rows : List ℕ) : List ℕ :=
+  rows.foldl (fun acc r => acc ++ acc.map (fun x => x ^^^ r)) [0]
+
+/-- Norm vectors in `ℚ*/ℚ*² ≅ ⟨-1,2,17,P⟩`, coords `(sign,v₂,v₁₇,v_P)`,
+one mask per generator.  Units: `-1,fu1..fu5 ↦ (1,0,0,0)`,
+`fu6 ↦ 0`; `π₂ ↦ (0,1,0,0)`, etc. (see header order). -/
+def normVecMasks : List ℕ := [1,1,1,1,1,1,0,2,5,4,1,9,0,1,9]
+
+/-- `vec2` square-class rows in `K₂*/K₂*² ≅ 𝔽₂¹⁵`, one per generator. -/
+def vec2Masks : List ℕ := [384,6402,7330,7000,12324,8912,10962,4225,25804,1280,17512,21632,12940,12806,24960]
+
+/-- Valuation matrix, generators × prime ideals above `S`
+(order `2; 17₁,17₂,17₃; P₁,P₂,P₃,P₄`): units `0`, `π` block identity.
+This is what makes the 15 generators independent mod squares given
+unit independence (G2/G3). -/
+def valMatrix : List (List ℕ) := [[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[1,0,0,0,0,0,0,0],[0,1,0,0,0,0,0,0],[0,0,1,0,0,0,0,0],[0,0,0,1,0,0,0,0],[0,0,0,0,1,0,0,0],[0,0,0,0,0,1,0,0],[0,0,0,0,0,0,1,0],[0,0,0,0,0,0,0,1]]
+
+/-- Residue Legendre rows at 17 (coords = primes above 17, factor
+degrees `2,1,10`): unit rows, rational-point rows (`y=0,7`),
+2-torsion rows (rank 1 only — points are essential). -/
+def unitResidue17 : List ℕ := [0,7,1,1,0,7,6]
+def pointResidue17 : List ℕ := [6,1]
+def torsionResidue17 : List ℕ := [0,6,6]
+
+/-- Residue Legendre rows at `P` (factor degrees `2,2,4,5` in
+`factormod` order as printed): unit rows and 2-torsion rows. -/
+def unitResidueP : List ℕ := [0,12,10,7,7,7,11]
+def torsionResidueP : List ℕ := [1,12,6,11]
+
+/-- `L₂` generator `vec2` rows from the six Mumford divisors
+`a = [2,1,4,1,7,7,1], [3,0,3,3,6,5,1], [2,5,4,1,2,2,1],
+[4,7,0,5,6,4,1], [3,6,1,4,1,1,1], [7,0,6,0,0,5,1]`
+(coeffs low→high, `α = a*(z) = z⁶a(1/z)`; AS/separability
+certificates in layer 1d, alpha/`vec2` derivation = G5).
+All supported in coords `8..13` (levels `15,17,19,21,23,25`). -/
+def l2GenMasks : List ℕ := [8704,2560,4352,6144,6400,7680]
+
+/-- Annihilator of the `L₂` span: since the generators span the full
+support subspace on coords `8..13` (checked below), the annihilator
+is exactly the coordinate functionals `e₀,…,e₇,e₁₄`.  So
+`α₂ ∈ L₂ ⟺ vec2(α)` vanishes outside coords `8..13`, given
+`dim L₂ = 6` (G5). -/
+def l2AnnMasks : List ℕ := [1, 2, 4, 8, 16, 32, 64, 128, 16384]
+
+/-- Annihilator rows composed with `vec2`: row `k` has bit `j` iff
+generator `j`'s `vec2` has coord `k = 1`, for
+`k = 0,1,2,3,4,5,6,7,14`.  These are the `p=2` local-condition rows
+on generator coefficients. -/
+def l2ComposedRows : List ℕ := [128,8262,12560,5384,104,1044,1384,23013,19712]
+
+/-! ## Layer 1b: span certificates (`decide`) -/
+
+/-- Norm map image has `16 = 2⁴` elements: the four norm rows
+`1, 2, 4, 9` (generators `-1, π₂, π₁₇,₂, π_P,₁`) are independent
+and every norm row is a 4-bit mask, so the image is all of
+`𝔽₂⁴`; with 15 generators, `dim K(S,2) = 15 - 4 = 11`
+(linear-algebra reading, G1/G3).  (Stated this way because
+`spanMasks` of all 15 dependent rows has `2¹⁵` entries with
+duplicates.) -/
+theorem norm_image_span :
+    (spanMasks [1, 2, 4, 9]).length = 16 ∧ (spanMasks [1, 2, 4, 9]).Nodup ∧
+    ∀ m ∈ normVecMasks, m < 16 := by
+  decide
+
+/- Units inject mod squares into `K₂*/squares`: 7 unit rows span
+`128 = 2⁷` classes (given `vec2` is the square-class homomorphism,
+G5).  In particular `-1, fu1, …, fu6` are independent mod squares. -/
+set_option maxRecDepth 10000 in
+theorem unit_vec2_span :
+    (spanMasks (vec2Masks.take 7)).length = 128 ∧
+    (spanMasks (vec2Masks.take 7)).Nodup := by
+  decide
+
+/-- Norm-`+1` unit basis combos `fu6, fu1fu2, fu1fu3, fu1fu4, fu1fu5,
+(-1)fu1`: their `vec2` masks span `64 = 2⁶` classes. -/
+def normOneUnitVec2Masks : List ℕ := [10962,1440,602,10534,15314,6274]
+
+theorem norm_one_unit_vec2_span :
+    (spanMasks normOneUnitVec2Masks).length = 64 ∧
+    (spanMasks normOneUnitVec2Masks).Nodup := by
+  decide
+
+/- At 17: point rows span `4 = 2²` residue classes `= dim U₁₇`
+(G4), and the unit rows span the same subspace; torsion alone
+spans only `2 = 2¹`.  Hence `L₁₇ = U₁₇` given the dimension
+formulas and that point alphas lie in `L₁₇` (G4). -/
+set_option maxRecDepth 10000 in
+theorem residue17_spans :
+    (spanMasks pointResidue17).length = 4 ∧ (spanMasks pointResidue17).Nodup ∧
+    (∀ m ∈ spanMasks torsionResidue17, m = 0 ∨ m = 6) ∧
+    6 ∈ spanMasks torsionResidue17 ∧
+    (∀ m ∈ spanMasks unitResidue17, m ∈ spanMasks pointResidue17) ∧
+    (∀ m ∈ spanMasks pointResidue17, m ∈ spanMasks unitResidue17) := by
+  decide
+
+/- At `P`: torsion rows span `8 = 2³` residue classes `= dim U_P`
+(G4), unit rows span the same subspace.  Hence `L_P = U_P` given
+G4.  Consequence used below: Selmer classes have even valuation
+above `17` and `P`, i.e. all `π₁₇,*`, `π_P,*` coefficients vanish. -/
+set_option maxRecDepth 10000 in
+theorem residueP_spans :
+    (∀ m ∈ spanMasks torsionResidueP, m ∈ [0, 1, 6, 7, 10, 11, 12, 13]) ∧
+    (∀ m ∈ [0, 1, 6, 7, 10, 11, 12, 13], m ∈ spanMasks torsionResidueP) ∧
+    (∀ m ∈ spanMasks unitResidueP, m ∈ spanMasks torsionResidueP) ∧
+    (∀ m ∈ spanMasks torsionResidueP, m ∈ spanMasks unitResidueP) := by
+  decide
+
+/-- `L₂` generators span `64 = 2⁶` classes, all supported in coords
+`8..13`; with `dim L₂ = 6` (G5) they generate `L₂`, and the span is
+the full support subspace (next theorem). -/
+theorem l2_span :
+    (spanMasks l2GenMasks).length = 64 ∧ (spanMasks l2GenMasks).Nodup ∧
+    ∀ m ∈ spanMasks l2GenMasks, m % 256 = 0 ∧ m < 16384 := by
+  decide
+
+/-- Each support basis vector `e₈,…,e₁₃` is an explicit xor of
+`L₂` generators (indices in comments), so the span is all of the
+support subspace and `l2AnnMasks` is the full annihilator. -/
+theorem l2_support_basis :
+    l2GenMasks[3]! ^^^ l2GenMasks[4]! = 256 ∧          -- e₈  = gens 3,4
+    l2GenMasks[1]! ^^^ l2GenMasks[2]! ^^^ l2GenMasks[4]! = 512 ∧
+                                                       -- e₉  = gens 1,2,4
+    l2GenMasks[1]! ^^^ l2GenMasks[2]! ^^^ l2GenMasks[3]! ^^^
+      l2GenMasks[4]! ^^^ l2GenMasks[5]! = 1024 ∧       -- e₁₀ = gens 1,2,3,4,5
+    l2GenMasks[2]! ^^^ l2GenMasks[4]! = 2048 ∧         -- e₁₁ = gens 2,4
+    l2GenMasks[2]! ^^^ l2GenMasks[3]! ^^^ l2GenMasks[4]! = 4096 ∧
+                                                       -- e₁₂ = gens 2,3,4
+    l2GenMasks[0]! ^^^ l2GenMasks[1]! ^^^ l2GenMasks[2]! ^^^
+      l2GenMasks[4]! = 8192 := by                      -- e₁₃ = gens 0,1,2,4
+  decide
+
+/-- Annihilator rows kill every `L₂` generator (coord vanishing). -/
+theorem l2_ann_kills_gens :
+    ∀ a ∈ l2AnnMasks, ∀ g ∈ l2GenMasks, a &&& g = 0 := by
+  decide
+
+/-- Kernel basis class at `p=2` from the unit rows:
+`vec2(fu1) ⊕ vec2(fu5) ⊕ vec2(fu6) = 4352` (coords `{8,12}`),
+equal to the known-point class `vec2(-z) = 4352` and to `L₂`
+generator 2's row, hence in the `L₂` span (audit section). -/
+theorem basis_vec2_xor :
+    vec2Masks[1]! ^^^ vec2Masks[5]! ^^^ vec2Masks[6]! = 4352 ∧
+    4352 ∈ spanMasks l2GenMasks := by
+  decide
+
+/-! ## Layer 1c: kernel certificates (`decide` over `Bool` coefficients)
+
+Variables `x0,…,x14` are the F₂ coefficients of a fake-Selmer class
+in the generator order of the header.  Rows: 4 norm equations,
+7 odd-local coefficient vanishings (`π₁₇,*`, `π_P,*`), 9 composed
+`L₂` annihilator equations.  Kernel basis: `x1 = x5 = x6 = true`
+(`fu1·fu5·fu6`), all else `false`. -/
+
+/- Bool-reflection helpers for the kernel certificates below.
+`decide` cannot synthesize `Decidable (∀ … : Bool, …)` here
+(nested `Fintype.decidableForallFintype` is not found under
+further binders), so each certificate is a Bool-valued check
+function proved `= true` by kernel `decide`, plus a derivation
+lemma keeping the original name/statement.  These `iff` helpers
+are proved by case split, avoiding any `Fintype` import. -/
+theorem bool_and_eq_true_iff {a b : Bool} :
+    (a && b) = true ↔ a = true ∧ b = true := by
+  cases a <;> cases b <;> simp
+
+theorem bool_or_eq_true_iff {a b : Bool} :
+    (a || b) = true ↔ a = true ∨ b = true := by
+  cases a <;> cases b <;> simp
+
+theorem bool_not_eq_true_iff {b : Bool} :
+    (!b) = true ↔ b = false := by
+  cases b <;> simp
+
+theorem bx_eq_false_iff {a b : Bool} :
+    bx a b = false ↔ a = b := by
+  cases a <;> cases b <;> simp [bx]
+
+/-- Universal quantification over `Bool`, as a `Bool`. -/
+def allBool (f : Bool → Bool) : Bool := f false && f true
+
+theorem allBool_eq_true {f : Bool → Bool} (h : allBool f = true)
+    (b : Bool) : f b = true := by
+  simp only [allBool, bool_and_eq_true_iff] at h
+  cases b
+  · exact h.1
+  · exact h.2
+
+/- Bool implication for `finite_kernel_check`: premises (negated rows,
+in theorem hypothesis order) imply the conclusion, as a `Bool`.
+Right-associated `&&` throughout, so the derivation lemma's
+`simp only` normal form matches the stated `∧`/`∨` association. -/
+def finiteKernelImp (x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 : Bool) : Bool :=
+  !(!(bx (bx (bx (bx (bx (bx (bx (bx (bx (bx x0 x1) x2) x3) x4) x5) x8) x10) x11) x13) x14) &&
+    (!(x7) &&
+    (!(bx x8 x9) &&
+    (!(bx x11 x14) &&
+    (!(x8) &&
+    (!(x9) &&
+    (!(x10) &&
+    (!(x11) &&
+    (!(x12) &&
+    (!(x13) &&
+    (!(x14) &&
+    (!(x7) &&
+    (!(bx (bx (bx x1 x2) x6) x13) &&
+    (!(bx (bx (bx x4 x8) x12) x13) &&
+    (!(bx (bx (bx x3 x8) x10) x12) &&
+    (!(bx (bx x3 x5) x6) &&
+    (!(bx (bx x2 x4) x10) &&
+    (!(bx (bx (bx (bx x3 x5) x6) x8) x10) &&
+    (!(bx (bx (bx (bx (bx (bx (bx (bx x0 x2) x5) x6) x7) x8) x11) x12) x14) &&
+    (!(bx (bx (bx x8 x10) x11) x14))))))))))))))))))))) ||
+  ((!x0 &&
+    (!x1 &&
+    (!x2 &&
+    (!x3 &&
+    (!x4 &&
+    (!x5 &&
+    (!x6 &&
+    (!x7 &&
+    (!x8 &&
+    (!x9 &&
+    (!x10 &&
+    (!x11 &&
+    (!x12 &&
+    (!x13 &&
+    (!x14))))))))))))))) ||
+   (!x0 &&
+    (x1 &&
+    (!x2 &&
+    (!x3 &&
+    (!x4 &&
+    (x5 &&
+    (x6 &&
+    (!x7 &&
+    (!x8 &&
+    (!x9 &&
+    (!x10 &&
+    (!x11 &&
+    (!x12 &&
+    (!x13 &&
+    (!x14))))))))))))))))
+
+/- Exhaustive check over all 2¹⁵ = 32768 assignments. -/
+def finiteKernelCheck : Bool :=
+  allBool fun x0 =>
+  allBool fun x1 =>
+  allBool fun x2 =>
+  allBool fun x3 =>
+  allBool fun x4 =>
+  allBool fun x5 =>
+  allBool fun x6 =>
+  allBool fun x7 =>
+  allBool fun x8 =>
+  allBool fun x9 =>
+  allBool fun x10 =>
+  allBool fun x11 =>
+  allBool fun x12 =>
+  allBool fun x13 =>
+  allBool fun x14 =>
+    finiteKernelImp x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14
+
+set_option maxRecDepth 10000 in
+set_option maxHeartbeats 0 in
+theorem finite_kernel_check : finiteKernelCheck = true := by
+  decide
+
+theorem finite_kernel :
+    ∀ x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 : Bool,
+    (bx (bx (bx (bx (bx (bx (bx (bx (bx (bx (x0) x1) x2) x3) x4) x5) x8) x10) x11) x13) x14 = false) →  -- norm sign, row mask 27967
+    (x7 = false) →  -- norm v2, row mask 128
+    (bx (x8) x9 = false) →  -- norm v17, row mask 768
+    (bx (x11) x14 = false) →  -- norm vP, row mask 18432
+    (x8 = false) →  -- odd-local: pi17_1 coeff vanishes, row mask 256
+    (x9 = false) →  -- odd-local: pi17_2 coeff vanishes, row mask 512
+    (x10 = false) →  -- odd-local: pi17_3 coeff vanishes, row mask 1024
+    (x11 = false) →  -- odd-local: piP_1 coeff vanishes, row mask 2048
+    (x12 = false) →  -- odd-local: piP_2 coeff vanishes, row mask 4096
+    (x13 = false) →  -- odd-local: piP_3 coeff vanishes, row mask 8192
+    (x14 = false) →  -- odd-local: piP_4 coeff vanishes, row mask 16384
+    (x7 = false) →  -- L2 annihilator e0 composed, row mask 128
+    (bx (bx (bx (x1) x2) x6) x13 = false) →  -- L2 annihilator e1 composed, row mask 8262
+    (bx (bx (bx (x4) x8) x12) x13 = false) →  -- L2 annihilator e2 composed, row mask 12560
+    (bx (bx (bx (x3) x8) x10) x12 = false) →  -- L2 annihilator e3 composed, row mask 5384
+    (bx (bx (x3) x5) x6 = false) →  -- L2 annihilator e4 composed, row mask 104
+    (bx (bx (x2) x4) x10 = false) →  -- L2 annihilator e5 composed, row mask 1044
+    (bx (bx (bx (bx (x3) x5) x6) x8) x10 = false) →  -- L2 annihilator e6 composed, row mask 1384
+    (bx (bx (bx (bx (bx (bx (bx (bx (x0) x2) x5) x6) x7) x8) x11) x12) x14 = false) →  -- L2 annihilator e7 composed, row mask 23013
+    (bx (bx (bx (x8) x10) x11) x14 = false) →  -- L2 annihilator e14 composed, row mask 19712
+
+    (x0 = false ∧ x1 = false ∧ x2 = false ∧ x3 = false ∧ x4 = false ∧ x5 = false ∧ x6 = false ∧ x7 = false ∧ x8 = false ∧ x9 = false ∧ x10 = false ∧ x11 = false ∧ x12 = false ∧ x13 = false ∧ x14 = false) ∨
+    (x0 = false ∧ x1 = true ∧ x2 = false ∧ x3 = false ∧ x4 = false ∧ x5 = true ∧ x6 = true ∧ x7 = false ∧ x8 = false ∧ x9 = false ∧ x10 = false ∧ x11 = false ∧ x12 = false ∧ x13 = false ∧ x14 = false) := by
+  intro x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20
+  have h := finite_kernel_check
+  unfold finiteKernelCheck at h
+  have h := allBool_eq_true h x0
+  have h := allBool_eq_true h x1
+  have h := allBool_eq_true h x2
+  have h := allBool_eq_true h x3
+  have h := allBool_eq_true h x4
+  have h := allBool_eq_true h x5
+  have h := allBool_eq_true h x6
+  have h := allBool_eq_true h x7
+  have h := allBool_eq_true h x8
+  have h := allBool_eq_true h x9
+  have h := allBool_eq_true h x10
+  have h := allBool_eq_true h x11
+  have h := allBool_eq_true h x12
+  have h := allBool_eq_true h x13
+  have h := allBool_eq_true h x14
+  have himp := h
+  unfold finiteKernelImp at himp
+  have hprem : (!(bx (bx (bx (bx (bx (bx (bx (bx (bx (bx x0 x1) x2) x3) x4) x5) x8) x10) x11) x13) x14) &&
+      (!(x7) &&
+      (!(bx x8 x9) &&
+      (!(bx x11 x14) &&
+      (!(x8) &&
+      (!(x9) &&
+      (!(x10) &&
+      (!(x11) &&
+      (!(x12) &&
+      (!(x13) &&
+      (!(x14) &&
+      (!(x7) &&
+      (!(bx (bx (bx x1 x2) x6) x13) &&
+      (!(bx (bx (bx x4 x8) x12) x13) &&
+      (!(bx (bx (bx x3 x8) x10) x12) &&
+      (!(bx (bx x3 x5) x6) &&
+      (!(bx (bx x2 x4) x10) &&
+      (!(bx (bx (bx (bx x3 x5) x6) x8) x10) &&
+      (!(bx (bx (bx (bx (bx (bx (bx (bx x0 x2) x5) x6) x7) x8) x11) x12) x14) &&
+      (!(bx (bx (bx x8 x10) x11) x14))))))))))))))))))))) = true := by
+    simp only [bool_and_eq_true_iff, bool_not_eq_true_iff]
+    exact ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17, h18, h19, h20⟩
+  have hconcl : ((!x0 &&
+    (!x1 &&
+    (!x2 &&
+    (!x3 &&
+    (!x4 &&
+    (!x5 &&
+    (!x6 &&
+    (!x7 &&
+    (!x8 &&
+    (!x9 &&
+    (!x10 &&
+    (!x11 &&
+    (!x12 &&
+    (!x13 &&
+    (!x14))))))))))))))) ||
+   (!x0 &&
+    (x1 &&
+    (!x2 &&
+    (!x3 &&
+    (!x4 &&
+    (x5 &&
+    (x6 &&
+    (!x7 &&
+    (!x8 &&
+    (!x9 &&
+    (!x10 &&
+    (!x11 &&
+    (!x12 &&
+    (!x13 &&
+    (!x14)))))))))))))))) = true := by
+    rw [hprem] at himp
+    simpa using himp
+  simp only [bool_or_eq_true_iff, bool_and_eq_true_iff,
+    bool_not_eq_true_iff] at hconcl
+  exact hconcl
+
+/- Bool implication for `stage_norm_one_units_check`: premises (negated rows,
+in theorem hypothesis order) imply the conclusion, as a `Bool`.
+Right-associated `&&` throughout, so the derivation lemma's
+`simp only` normal form matches the stated `∧`/`∨` association. -/
+def stageNormOneUnitsImp (x0 x1 x2 x3 x4 x5 x6 x7 : Bool) : Bool :=
+  !(!(bx (bx (bx (bx (bx x0 x1) x2) x3) x4) x5) &&
+    (!x7)) ||
+  (!(bx x0 x0) &&
+    (!(bx x1 (bx (bx (bx (bx x2 x3) x4) x5) x0)) &&
+    (!(bx x2 x2) &&
+    (!(bx x3 x3) &&
+    (!(bx x4 x4) &&
+    (!(bx x5 x5) &&
+    (!(bx x6 x6) &&
+    (!x7))))))))
+
+/- Exhaustive check over all 2⁸ = 256 assignments. -/
+def stageNormOneUnitsCheck : Bool :=
+  allBool fun x0 =>
+  allBool fun x1 =>
+  allBool fun x2 =>
+  allBool fun x3 =>
+  allBool fun x4 =>
+  allBool fun x5 =>
+  allBool fun x6 =>
+  allBool fun x7 =>
+    stageNormOneUnitsImp x0 x1 x2 x3 x4 x5 x6 x7
+
+set_option maxRecDepth 10000 in
+set_option maxHeartbeats 0 in
+theorem stage_norm_one_units_check : stageNormOneUnitsCheck = true := by
+  decide
+
+/-- Staged reduction, stage 1: norm-square + odd-local conditions
+leave exactly the norm-`+1` units.  Parametrisation by
+`y0,…,y5` for basis combos `fu6, fu1fu2, fu1fu3, fu1fu4, fu1fu5,
+(-1)fu1` (so `x7 = π₂` coefficient is killed by the `v₂` norm row,
+and the sign row is `x0⊕x1⊕x2⊕x3⊕x4⊕x5 = false`).  This is the
+`dim 11 → 6` step (fake Selmer → norm-`+1` units). -/
+theorem stage_norm_one_units :
+    ∀ x0 x1 x2 x3 x4 x5 x6 x7 : Bool,
+    bx (bx (bx (bx (bx x0 x1) x2) x3) x4) x5 = false →
+    x7 = false →
+    ∃ y0 y1 y2 y3 y4 y5 : Bool,
+      x0 = y5 ∧
+      x1 = bx (bx (bx (bx y1 y2) y3) y4) y5 ∧
+      x2 = y1 ∧ x3 = y2 ∧ x4 = y3 ∧ x5 = y4 ∧ x6 = y0 ∧ x7 = false := by
+  intro x0 x1 x2 x3 x4 x5 x6 x7 h1 h2
+  have h := stage_norm_one_units_check
+  unfold stageNormOneUnitsCheck at h
+  have h := allBool_eq_true h x0
+  have h := allBool_eq_true h x1
+  have h := allBool_eq_true h x2
+  have h := allBool_eq_true h x3
+  have h := allBool_eq_true h x4
+  have h := allBool_eq_true h x5
+  have h := allBool_eq_true h x6
+  have h := allBool_eq_true h x7
+  have himp := h
+  unfold stageNormOneUnitsImp at himp
+  have hprem : (!(bx (bx (bx (bx (bx x0 x1) x2) x3) x4) x5) &&
+      (!x7)) = true := by
+    simp only [bool_and_eq_true_iff, bool_not_eq_true_iff]
+    exact ⟨h1, h2⟩
+  have hconcl : (!(bx x0 x0) &&
+    (!(bx x1 (bx (bx (bx (bx x2 x3) x4) x5) x0)) &&
+    (!(bx x2 x2) &&
+    (!(bx x3 x3) &&
+    (!(bx x4 x4) &&
+    (!(bx x5 x5) &&
+    (!(bx x6 x6) &&
+    (!x7)))))))) = true := by
+    rw [hprem] at himp
+    simpa using himp
+  simp only [bool_and_eq_true_iff, bool_not_eq_true_iff,
+    bx_eq_false_iff] at hconcl
+  exact ⟨x6, x2, x3, x4, x5, x0, rfl, hconcl.2.1, rfl, rfl, rfl, rfl,
+    rfl, hconcl.2.2.2.2.2.2.2⟩
+
+/- Bool implication for `stage_l2_kernel_check`: premises (negated rows,
+in theorem hypothesis order) imply the conclusion, as a `Bool`.
+Right-associated `&&` throughout, so the derivation lemma's
+`simp only` normal form matches the stated `∧`/`∨` association. -/
+def stageL2KernelImp (y0 y1 y2 y3 y4 y5 : Bool) : Bool :=
+  !(!(bx (bx (bx (bx y0 y2) y3) y4) y5) &&
+    (!(y3) &&
+    (!(y2) &&
+    (!(bx (bx y0 y2) y4) &&
+    (!(bx y1 y3) &&
+    (!(bx (bx y0 y2) y4) &&
+    (!(bx (bx (bx y0 y1) y4) y5)))))))) ||
+  ((!y0 &&
+    (!y1 &&
+    (!y2 &&
+    (!y3 &&
+    (!y4 &&
+    (!y5)))))) ||
+   (y0 &&
+    (!y1 &&
+    (!y2 &&
+    (!y3 &&
+    (y4 &&
+    (!y5)))))))
+
+/- Exhaustive check over all 2⁶ = 64 assignments. -/
+def stageL2KernelCheck : Bool :=
+  allBool fun y0 =>
+  allBool fun y1 =>
+  allBool fun y2 =>
+  allBool fun y3 =>
+  allBool fun y4 =>
+  allBool fun y5 =>
+    stageL2KernelImp y0 y1 y2 y3 y4 y5
+
+set_option maxRecDepth 10000 in
+set_option maxHeartbeats 0 in
+theorem stage_l2_kernel_check : stageL2KernelCheck = true := by
+  decide
+
+/-- Staged reduction, stage 2: the `L₂` annihilator rows restricted
+to the norm-`+1` unit parametrisation (nonzero rows only; two of the
+nine rows restrict to `0`).  Kernel: `y0 = y4 = true`, i.e.
+`fu6 · (fu1fu5) = fu1·fu5·fu6`.  This is the `dim 6 → 1` step. -/
+theorem stage_l2_kernel :
+    ∀ y0 y1 y2 y3 y4 y5 : Bool,
+    (bx (bx (bx (bx (y0) y2) y3) y4) y5 = false) →  -- restricted annihilator row mask 61
+    (y3 = false) →  -- restricted annihilator row mask 8
+    (y2 = false) →  -- restricted annihilator row mask 4
+    (bx (bx (y0) y2) y4 = false) →  -- restricted annihilator row mask 21
+    (bx (y1) y3 = false) →  -- restricted annihilator row mask 10
+    (bx (bx (y0) y2) y4 = false) →  -- restricted annihilator row mask 21
+    (bx (bx (bx (y0) y1) y4) y5 = false) →  -- restricted annihilator row mask 51
+
+    (y0 = false ∧ y1 = false ∧ y2 = false ∧ y3 = false ∧
+      y4 = false ∧ y5 = false) ∨
+    (y0 = true ∧ y1 = false ∧ y2 = false ∧ y3 = false ∧
+      y4 = true ∧ y5 = false) := by
+  intro y0 y1 y2 y3 y4 y5 h1 h2 h3 h4 h5 h6 h7
+  have h := stage_l2_kernel_check
+  unfold stageL2KernelCheck at h
+  have h := allBool_eq_true h y0
+  have h := allBool_eq_true h y1
+  have h := allBool_eq_true h y2
+  have h := allBool_eq_true h y3
+  have h := allBool_eq_true h y4
+  have h := allBool_eq_true h y5
+  have himp := h
+  unfold stageL2KernelImp at himp
+  have hprem : (!(bx (bx (bx (bx y0 y2) y3) y4) y5) &&
+      (!(y3) &&
+      (!(y2) &&
+      (!(bx (bx y0 y2) y4) &&
+      (!(bx y1 y3) &&
+      (!(bx (bx y0 y2) y4) &&
+      (!(bx (bx (bx y0 y1) y4) y5)))))))) = true := by
+    simp only [bool_and_eq_true_iff, bool_not_eq_true_iff]
+    exact ⟨h1, h2, h3, h4, h5, h6, h7⟩
+  have hconcl : ((!y0 &&
+    (!y1 &&
+    (!y2 &&
+    (!y3 &&
+    (!y4 &&
+    (!y5)))))) ||
+   (y0 &&
+    (!y1 &&
+    (!y2 &&
+    (!y3 &&
+    (y4 &&
+    (!y5))))))) = true := by
+    rw [hprem] at himp
+    simpa using himp
+  simp only [bool_or_eq_true_iff, bool_and_eq_true_iff,
+    bool_not_eq_true_iff] at hconcl
+  exact hconcl
+
+/-! ## Layer 1d: Mumford divisors at `p = 2`, Artin–Schreier certificates
+
+For monic degree-6 integral `a` with `a mod 2` separable,
+`b² ≡ f (mod a)` over `ℚ₂` iff `h² + h = S` is solvable in
+`𝔽₂[y]/(a mod 2)`, `S = y + … + y¹³` (mask `16382`), square root
+`1 + 2h mod 8` then Hensel (G5).  `𝔽₂[y]` is encoded as `Nat`
+bitmasks with carryless multiplication / reduction; fuel bounds the
+recursion.  Data per generator: `(a mod 2, (a mod 2)', h, u, v)` with
+`u·(a mod 2) ⊕ v·(a mod 2)' = 1` (separability Bezout). -/
+
+/-- Carryless (𝔽₂[y]) multiplication, fuel-bounded. -/
+def clMul : ℕ → ℕ → ℕ → ℕ
+  | 0, _, _ => 0
+  | fuel + 1, a, b =>
+      (if b % 2 = 1 then a else 0) ^^^ clMul fuel (2 * a) (b / 2)
+
+/-- Carryless reduction modulo a degree-6 polynomial mask. -/
+def clMod : ℕ → ℕ → ℕ → ℕ
+  | 0, a, _ => a
+  | fuel + 1, a, m =>
+      if a < 64 then a
+      else clMod fuel (a ^^^ m * 2 ^ (Nat.log2 a - 6)) m
+
+/-- `(a mod 2, derivative, h, u, v)` for the six Mumford `a` above. -/
+def mumfordData : List (ℕ × ℕ × ℕ × ℕ × ℕ) := [(122,21,8,5,31),(109,20,62,1,7),(74,5,12,1,23),(74,5,12,1,23),(117,16,58,5,26),(97,16,16,1,6)]
+
+theorem mumford_as_and_separable :
+    ∀ t ∈ mumfordData,
+      clMod 40 (clMul 20 t.2.2.1 t.2.2.1 ^^^ t.2.2.1) t.1 =
+        clMod 40 16382 t.1 ∧
+      clMul 20 t.2.2.2.1 t.1 ^^^ clMul 20 t.2.2.2.2 t.2.1 = 1 := by
+  decide
+
+/-! ## Layer 2: polynomial identities over `ℚ` (`ring`, `norm_num`)
+
+An identity `u(z)·v(z) = 1 + q(z)·g(z)` certifies that `u` is a unit
+in `K = ℚ[z]/(g)` with inverse `v` (given `g` irreducible, G7; the
+identity itself needs no irreducibility).  All six fundamental
+units are encoded (coefficients from `c7_units_reexport.out`,
+`polcoeff` lists; inverse/quotient by exact rational division),
+plus the integral combo and its identification with `fu1·fu5·fu6`. -/
+
+/-- Defining polynomial `g(z) = z¹³ + 4(z¹² + … + 1)`. -/
+def gPoly (z : ℚ) : ℚ := (4 : ℚ) + (4 : ℚ) * z + (4 : ℚ) * z ^ 2 + (4 : ℚ) * z ^ 3 + (4 : ℚ) * z ^ 4 + (4 : ℚ) * z ^ 5 + (4 : ℚ) * z ^ 6 + (4 : ℚ) * z ^ 7 + (4 : ℚ) * z ^ 8 + (4 : ℚ) * z ^ 9 + (4 : ℚ) * z ^ 10 + (4 : ℚ) * z ^ 11 + (4 : ℚ) * z ^ 12 + (1 : ℚ) * z ^ 13
+
+def fu1Poly (z : ℚ) : ℚ := (1 : ℚ) + (1 : ℚ) * z + (3/2 : ℚ) * z ^ 7 + (1/2 : ℚ) * z ^ 8
+def fu1InvPoly (z : ℚ) : ℚ := (1 : ℚ) + (2 : ℚ) * z + (2 : ℚ) * z ^ 2 + (2 : ℚ) * z ^ 3 + (2 : ℚ) * z ^ 4 + (2 : ℚ) * z ^ 5 + (2 : ℚ) * z ^ 6 + (1/2 : ℚ) * z ^ 7
+def fu1QuotPoly (z : ℚ) : ℚ := (3/4 : ℚ) * z + (1/4 : ℚ) * z ^ 2
+
+theorem fu1_unit (z : ℚ) :
+    fu1Poly z * fu1InvPoly z = 1 + fu1QuotPoly z * gPoly z := by
+  unfold fu1Poly fu1InvPoly fu1QuotPoly gPoly; ring
+
+def fu2Poly (z : ℚ) : ℚ := (-1 : ℚ) + (3 : ℚ) * z + (1 : ℚ) * z ^ 2 + (2 : ℚ) * z ^ 3 + (2 : ℚ) * z ^ 4 + (-1 : ℚ) * z ^ 5 + (1 : ℚ) * z ^ 6 + (1/2 : ℚ) * z ^ 7 + (3/2 : ℚ) * z ^ 8 + (7/2 : ℚ) * z ^ 9 + (1 : ℚ) * z ^ 10 + (3/2 : ℚ) * z ^ 11 + (1/2 : ℚ) * z ^ 12
+def fu2InvPoly (z : ℚ) : ℚ := (-15 : ℚ) + (-4 : ℚ) * z + (-13 : ℚ) * z ^ 2 + (-3 : ℚ) * z ^ 3 + (-10 : ℚ) * z ^ 4 + (-8 : ℚ) * z ^ 5 + (-9 : ℚ) * z ^ 6 + (-17/2 : ℚ) * z ^ 7 + (-5 : ℚ) * z ^ 8 + (-23/2 : ℚ) * z ^ 9 + (-13/2 : ℚ) * z ^ 10 + (-23/2 : ℚ) * z ^ 11 + (-7/2 : ℚ) * z ^ 12
+def fu2QuotPoly (z : ℚ) : ℚ := (7/2 : ℚ) + (-55/4 : ℚ) * z + (27/4 : ℚ) * z ^ 2 + (-14 : ℚ) * z ^ 3 + (5 : ℚ) * z ^ 4 + (3/2 : ℚ) * z ^ 5 + (-6 : ℚ) * z ^ 6 + (17/4 : ℚ) * z ^ 7 + (-49/4 : ℚ) * z ^ 8 + (-1 : ℚ) * z ^ 9 + (-4 : ℚ) * z ^ 10 + (-7/4 : ℚ) * z ^ 11
+
+theorem fu2_unit (z : ℚ) :
+    fu2Poly z * fu2InvPoly z = 1 + fu2QuotPoly z * gPoly z := by
+  unfold fu2Poly fu2InvPoly fu2QuotPoly gPoly; ring
+
+def fu3Poly (z : ℚ) : ℚ := (-1 : ℚ) + (1 : ℚ) * z + (-1 : ℚ) * z ^ 2 + (-2 : ℚ) * z ^ 3 + (-2 : ℚ) * z ^ 4 + (-2 : ℚ) * z ^ 5 + (1 : ℚ) * z ^ 6 + (-1 : ℚ) * z ^ 7 + (1 : ℚ) * z ^ 8 + (-5/2 : ℚ) * z ^ 9 + (-1 : ℚ) * z ^ 10 + (-3 : ℚ) * z ^ 11 + (-1 : ℚ) * z ^ 12
+def fu3InvPoly (z : ℚ) : ℚ := (3 : ℚ) + (-3 : ℚ) * z + (-2 : ℚ) * z ^ 2 + (3 : ℚ) * z ^ 3 + (-1 : ℚ) * z ^ 4 + (-3 : ℚ) * z ^ 5 + (2 : ℚ) * z ^ 6 + (1 : ℚ) * z ^ 7 + (-3 : ℚ) * z ^ 8 + (1/2 : ℚ) * z ^ 9 + (2 : ℚ) * z ^ 10 + (-5/2 : ℚ) * z ^ 11 + (-1 : ℚ) * z ^ 12
+def fu3QuotPoly (z : ℚ) : ℚ := (-1 : ℚ) + (5/2 : ℚ) * z + (-5/2 : ℚ) * z ^ 2 + (-1 : ℚ) * z ^ 3 + (7/2 : ℚ) * z ^ 4 + (-3/4 : ℚ) * z ^ 5 + (-5/4 : ℚ) * z ^ 7 + (5/2 : ℚ) * z ^ 8 + (-7/2 : ℚ) * z ^ 9 + (3/2 : ℚ) * z ^ 10 + (1 : ℚ) * z ^ 11
+
+theorem fu3_unit (z : ℚ) :
+    fu3Poly z * fu3InvPoly z = 1 + fu3QuotPoly z * gPoly z := by
+  unfold fu3Poly fu3InvPoly fu3QuotPoly gPoly; ring
+
+def fu4Poly (z : ℚ) : ℚ := (11 : ℚ) + (-2 : ℚ) * z + (13 : ℚ) * z ^ 2 + (-1 : ℚ) * z ^ 3 + (13 : ℚ) * z ^ 4 + (2 : ℚ) * z ^ 5 + (11 : ℚ) * z ^ 6 + (4 : ℚ) * z ^ 7 + (15/2 : ℚ) * z ^ 8 + (11/2 : ℚ) * z ^ 9 + (4 : ℚ) * z ^ 10 + (7 : ℚ) * z ^ 11 + (2 : ℚ) * z ^ 12
+def fu4InvPoly (z : ℚ) : ℚ := (-1 : ℚ) + (-42 : ℚ) * z + (-53 : ℚ) * z ^ 2 + (-16 : ℚ) * z ^ 3 + (5 : ℚ) * z ^ 4 + (-25 : ℚ) * z ^ 5 + (-54 : ℚ) * z ^ 6 + (-33 : ℚ) * z ^ 7 + (3/2 : ℚ) * z ^ 8 + (-19/2 : ℚ) * z ^ 9 + (-46 : ℚ) * z ^ 10 + (-91/2 : ℚ) * z ^ 11 + (-21/2 : ℚ) * z ^ 12
+def fu4QuotPoly (z : ℚ) : ℚ := (-3 : ℚ) + (-112 : ℚ) * z + (-13 : ℚ) * z ^ 2 + (-103/4 : ℚ) * z ^ 3 + (21/2 : ℚ) * z ^ 4 + (-415/4 : ℚ) * z ^ 5 + (-259/4 : ℚ) * z ^ 6 + (-59/2 : ℚ) * z ^ 7 + (45/4 : ℚ) * z ^ 8 + (-93/2 : ℚ) * z ^ 9 + (-161/2 : ℚ) * z ^ 10 + (-21 : ℚ) * z ^ 11
+
+theorem fu4_unit (z : ℚ) :
+    fu4Poly z * fu4InvPoly z = 1 + fu4QuotPoly z * gPoly z := by
+  unfold fu4Poly fu4InvPoly fu4QuotPoly gPoly; ring
+
+def fu5Poly (z : ℚ) : ℚ := (11 : ℚ) + (19 : ℚ) * z + (5 : ℚ) * z ^ 2 + (3 : ℚ) * z ^ 3 + (13 : ℚ) * z ^ 4 + (7 : ℚ) * z ^ 5 + (4 : ℚ) * z ^ 6 + (16 : ℚ) * z ^ 7 + (14 : ℚ) * z ^ 8 + (3 : ℚ) * z ^ 9 + (15/2 : ℚ) * z ^ 10 + (10 : ℚ) * z ^ 11 + (5/2 : ℚ) * z ^ 12
+def fu5InvPoly (z : ℚ) : ℚ := (-45 : ℚ) + (3 : ℚ) * z + (-20 : ℚ) * z ^ 2 + (-34 : ℚ) * z ^ 3 + (8 : ℚ) * z ^ 4 + (-38 : ℚ) * z ^ 5 + (-13 : ℚ) * z ^ 6 + (-4 : ℚ) * z ^ 7 + (-42 : ℚ) * z ^ 8 + (6 : ℚ) * z ^ 9 + (-59/2 : ℚ) * z ^ 10 + (-21 : ℚ) * z ^ 11 + (-3 : ℚ) * z ^ 12
+def fu5QuotPoly (z : ℚ) : ℚ := (-124 : ℚ) + (-163/2 : ℚ) * z + (217/2 : ℚ) * z ^ 2 + (-243/2 : ℚ) * z ^ 3 + (-90 : ℚ) * z ^ 4 + (231/2 : ℚ) * z ^ 5 + (-287/2 : ℚ) * z ^ 6 + (-401/4 : ℚ) * z ^ 7 + (117/2 : ℚ) * z ^ 8 + (-265/4 : ℚ) * z ^ 9 + (-105/2 : ℚ) * z ^ 10 + (-15/2 : ℚ) * z ^ 11
+
+theorem fu5_unit (z : ℚ) :
+    fu5Poly z * fu5InvPoly z = 1 + fu5QuotPoly z * gPoly z := by
+  unfold fu5Poly fu5InvPoly fu5QuotPoly gPoly; ring
+
+def fu6Poly (z : ℚ) : ℚ := (-17 : ℚ) + (-24 : ℚ) * z + (-18 : ℚ) * z ^ 2 + (-4 : ℚ) * z ^ 3 + (6 : ℚ) * z ^ 4 + (5 : ℚ) * z ^ 5 + (-8 : ℚ) * z ^ 6 + (-45/2 : ℚ) * z ^ 7 + (-26 : ℚ) * z ^ 8 + (-14 : ℚ) * z ^ 9 + (7/2 : ℚ) * z ^ 10 + (11 : ℚ) * z ^ 11 + (3 : ℚ) * z ^ 12
+def fu6InvPoly (z : ℚ) : ℚ := (-57 : ℚ) + (-5 : ℚ) * z + (-10 : ℚ) * z ^ 2 + (-62 : ℚ) * z ^ 3 + (8 : ℚ) * z ^ 4 + (-27 : ℚ) * z ^ 5 + (-45 : ℚ) * z ^ 6 + (-1/2 : ℚ) * z ^ 7 + (-71/2 : ℚ) * z ^ 8 + (-22 : ℚ) * z ^ 9 + (-45/2 : ℚ) * z ^ 10 + (-61/2 : ℚ) * z ^ 11 + (-8 : ℚ) * z ^ 12
+def fu6QuotPoly (z : ℚ) : ℚ := (242 : ℚ) + (485/4 : ℚ) * z + (-137/4 : ℚ) * z ^ 2 + (74 : ℚ) * z ^ 3 + (-201/2 : ℚ) * z ^ 4 + (-51/2 : ℚ) * z ^ 5 + (195 : ℚ) * z ^ 6 + (555/4 : ℚ) * z ^ 7 + (503/4 : ℚ) * z ^ 8 + (-1 : ℚ) * z ^ 9 + (-167/2 : ℚ) * z ^ 10 + (-24 : ℚ) * z ^ 11
+
+theorem fu6_unit (z : ℚ) :
+    fu6Poly z * fu6InvPoly z = 1 + fu6QuotPoly z * gPoly z := by
+  unfold fu6Poly fu6InvPoly fu6QuotPoly gPoly; ring
+
+/-- Integral norm-1 combo, coefficients `z⁰..z¹²` as printed.
+Unit in `K` by the inverse certificate, and equal to `fu1·fu5·fu6`
+in `K` by `fu1_mul_fu5_mul_fu6` below (audit section). -/
+def comboPoly (z : ℚ) : ℚ := (-483 : ℚ) + (-1719 : ℚ) * z + (-2673 : ℚ) * z ^ 2 + (-2555 : ℚ) * z ^ 3 + (-1476 : ℚ) * z ^ 4 + (-345 : ℚ) * z ^ 5 + (-103 : ℚ) * z ^ 6 + (-940 : ℚ) * z ^ 7 + (-2146 : ℚ) * z ^ 8 + (-2714 : ℚ) * z ^ 9 + (-2182 : ℚ) * z ^ 10 + (-1007 : ℚ) * z ^ 11 + (-171 : ℚ) * z ^ 12
+def comboInvPoly (z : ℚ) : ℚ := (-4783 : ℚ) + (7547 : ℚ) * z + (-5390 : ℚ) * z ^ 2 + (1448 : ℚ) * z ^ 3 + (3747 : ℚ) * z ^ 4 + (-5784 : ℚ) * z ^ 5 + (5501 : ℚ) * z ^ 6 + (-1589 : ℚ) * z ^ 7 + (-2014 : ℚ) * z ^ 8 + (5115 : ℚ) * z ^ 9 + (-4519 : ℚ) * z ^ 10 + (2462 : ℚ) * z ^ 11 + (1520 : ℚ) * z ^ 12
+def comboQuotPoly (z : ℚ) : ℚ := (577547 : ℚ) + (566647 : ℚ) * z + (-540435 : ℚ) * z ^ 2 + (-450394 : ℚ) * z ^ 3 + (-681945 : ℚ) * z ^ 4 + (-280348 : ℚ) * z ^ 5 + (662657 : ℚ) * z ^ 6 + (306095 : ℚ) * z ^ 7 + (208520 : ℚ) * z ^ 8 + (-335597 : ℚ) * z ^ 9 + (-911962 : ℚ) * z ^ 10 + (-259920 : ℚ) * z ^ 11
+
+theorem combo_unit (z : ℚ) :
+    comboPoly z * comboInvPoly z = 1 + comboQuotPoly z * gPoly z := by
+  unfold comboPoly comboInvPoly comboQuotPoly gPoly; ring
+
+/-- Quotient for `fu1·fu5·fu6 = combo + quot·g` (exact rational
+division, `c7_units_reexport.out` companion computation). -/
+def comboProdQuotPoly (z : ℚ) : ℚ := (74 : ℚ) + (649/4 : ℚ) * z + (201/2 : ℚ) * z ^ 2 + (-22 : ℚ) * z ^ 3 + (-733/4 : ℚ) * z ^ 4 + (-455/2 : ℚ) * z ^ 5 + (-147/2 : ℚ) * z ^ 6 + (-5/2 : ℚ) * z ^ 7 + (-425/4 : ℚ) * z ^ 8 + (-163/2 : ℚ) * z ^ 9 + (31/2 : ℚ) * z ^ 10 + (-245/8 : ℚ) * z ^ 11 + (-517/8 : ℚ) * z ^ 12 + (-145/8 : ℚ) * z ^ 13 + (-105/2 : ℚ) * z ^ 14 + (-781/8 : ℚ) * z ^ 15 + (-199/8 : ℚ) * z ^ 16 + (335/8 : ℚ) * z ^ 17 + (25 : ℚ) * z ^ 18 + (15/4 : ℚ) * z ^ 19
+
+/-- The kernel-basis product is the integral combo in `K`:
+`fu1·fu5·fu6 ≡ combo (mod g)`.  Together with `basis_vec2_xor`
+(`vec2 = 4352 = vec2(-z)`) this is the transcript identification
+of the Selmer basis with the known point's class (G6). -/
+theorem fu1_mul_fu5_mul_fu6 (z : ℚ) :
+    fu1Poly z * fu5Poly z * fu6Poly z =
+      comboPoly z + comboProdQuotPoly z * gPoly z := by
+  unfold fu1Poly fu5Poly fu6Poly comboPoly comboProdQuotPoly gPoly; ring
+
+/-- Discriminant factorisation arithmetic only; the values
+`disc f`, `disc K` and primality of `P` are G7 transcript data. -/
+theorem disc_factorisation_arithmetic :
+    2 ^ 24 * 17 * 30337082355658157 = 8652520319341317276565504 ∧
+    2 ^ 12 * 17 * 30337082355658157 = 2112431718589188788224 := by
+  norm_num
+
+/-! ## Layer 3: labelled bridge (NOT proved, NOT axioms)
+
+`coord` packages G1–G5: a Selmer class maps to its generator
+coefficients, injectively, satisfying exactly the layer-1 rows, and
+every row-satisfying coefficient tuple comes from a Selmer class.
+Unpacking `coord`'s existence is the whole descent + class group +
+local computation; see G1–G7 in the header. -/
+
+/-- Generator coefficients, header order. -/
+abbrev Coord := Bool × Bool × Bool × Bool × Bool × Bool × Bool ×
+  Bool × Bool × Bool × Bool × Bool × Bool × Bool × Bool
+
+/-- The layer-1 local-condition rows as a predicate on coefficients:
+4 norm rows, 7 odd-local vanishings, 9 `L₂` annihilator rows. -/
+def LocalEquations (x : Coord) : Prop :=
+  (bx (bx (bx (bx (bx (bx (bx (bx (bx (bx (x.1) (x.2.1)) (x.2.2.1)) (x.2.2.2.1)) (x.2.2.2.2.1)) (x.2.2.2.2.2.1)) (x.2.2.2.2.2.2.2.2.1)) (x.2.2.2.2.2.2.2.2.2.2.1)) (x.2.2.2.2.2.2.2.2.2.2.2.1)) (x.2.2.2.2.2.2.2.2.2.2.2.2.2.1)) (x.2.2.2.2.2.2.2.2.2.2.2.2.2.2) = false) ∧
+  (x.2.2.2.2.2.2.2.1 = false) ∧
+  (bx (x.2.2.2.2.2.2.2.2.1) (x.2.2.2.2.2.2.2.2.2.1) = false) ∧
+  (bx (x.2.2.2.2.2.2.2.2.2.2.2.1) (x.2.2.2.2.2.2.2.2.2.2.2.2.2.2) = false) ∧
+  (x.2.2.2.2.2.2.2.2.1 = false) ∧
+  (x.2.2.2.2.2.2.2.2.2.1 = false) ∧
+  (x.2.2.2.2.2.2.2.2.2.2.1 = false) ∧
+  (x.2.2.2.2.2.2.2.2.2.2.2.1 = false) ∧
+  (x.2.2.2.2.2.2.2.2.2.2.2.2.1 = false) ∧
+  (x.2.2.2.2.2.2.2.2.2.2.2.2.2.1 = false) ∧
+  (x.2.2.2.2.2.2.2.2.2.2.2.2.2.2 = false) ∧
+  (x.2.2.2.2.2.2.2.1 = false) ∧
+  (bx (bx (bx (x.2.1) (x.2.2.1)) (x.2.2.2.2.2.2.1)) (x.2.2.2.2.2.2.2.2.2.2.2.2.2.1) = false) ∧
+  (bx (bx (bx (x.2.2.2.2.1) (x.2.2.2.2.2.2.2.2.1)) (x.2.2.2.2.2.2.2.2.2.2.2.2.1)) (x.2.2.2.2.2.2.2.2.2.2.2.2.2.1) = false) ∧
+  (bx (bx (bx (x.2.2.2.1) (x.2.2.2.2.2.2.2.2.1)) (x.2.2.2.2.2.2.2.2.2.2.1)) (x.2.2.2.2.2.2.2.2.2.2.2.2.1) = false) ∧
+  (bx (bx (x.2.2.2.1) (x.2.2.2.2.2.1)) (x.2.2.2.2.2.2.1) = false) ∧
+  (bx (bx (x.2.2.1) (x.2.2.2.2.1)) (x.2.2.2.2.2.2.2.2.2.2.1) = false) ∧
+  (bx (bx (bx (bx (x.2.2.2.1) (x.2.2.2.2.2.1)) (x.2.2.2.2.2.2.1)) (x.2.2.2.2.2.2.2.2.1)) (x.2.2.2.2.2.2.2.2.2.2.1) = false) ∧
+  (bx (bx (bx (bx (bx (bx (bx (bx (x.1) (x.2.2.1)) (x.2.2.2.2.2.1)) (x.2.2.2.2.2.2.1)) (x.2.2.2.2.2.2.2.1)) (x.2.2.2.2.2.2.2.2.1)) (x.2.2.2.2.2.2.2.2.2.2.2.1)) (x.2.2.2.2.2.2.2.2.2.2.2.2.1)) (x.2.2.2.2.2.2.2.2.2.2.2.2.2.2) = false) ∧
+  (bx (bx (bx (x.2.2.2.2.2.2.2.2.1) (x.2.2.2.2.2.2.2.2.2.2.1)) (x.2.2.2.2.2.2.2.2.2.2.2.1)) (x.2.2.2.2.2.2.2.2.2.2.2.2.2.2) = false)
+
+def zeroCoord : Coord :=
+  (false, false, false, false, false, false, false, false,
+   false, false, false, false, false, false, false)
+
+/-- Kernel basis coefficients: `fu1, fu5, fu6` true, rest false. -/
+def basisCoord : Coord :=
+  (false, true, false, false, false, true, true, false,
+   false, false, false, false, false, false, false)
+
+structure C7SelmerCertificate (SelmerClass : Type) where
+  /-- G1–G5: descent coordinates in the 15-generator fake-Selmer basis. -/
+  coord : SelmerClass → Coord
+  coord_injective : ∀ a b : SelmerClass, coord a = coord b → a = b
+  /-- Norm-square, odd-local (`L₁₇ = U₁₇`, `L_P = U_P`), and
+  `p=2` (`α₂ ∈ L₂`) conditions, as layer-1 rows. -/
+  coord_local : ∀ a : SelmerClass, LocalEquations (coord a)
+  /-- Every coefficient tuple satisfying the rows is a Selmer class:
+  fake-Selmer generation (`h_K = 1`, units, `π_{p,j}`) + local
+  conditions are exactly the rows. -/
+  coord_surjective :
+    ∀ x : Coord, LocalEquations x → ∃ a : SelmerClass, coord a = x
+  selmer_dim : ℕ
+  rank : ℕ
+  /-- G6: `dim_{𝔽₂} Sel⁽²⁾ = log₂ |Sel⁽²⁾|`. -/
+  dim_eq_one_of_two :
+    (∃ a b : SelmerClass, a ≠ b ∧ ∀ c : SelmerClass, c = a ∨ c = b) →
+    selmer_dim = 1
+  /-- G6: `rank J(ℚ) ≤ dim Sel⁽²⁾`. -/
+  rank_le_selmer : rank ≤ selmer_dim
+  /-- G6: known point nontorsion.  Transcript justification via
+  nontrivial descent class `fu1·fu5·fu6` (`vec2 = 4352 = vec2(-z)`,
+  `fu1_mul_fu5_mul_fu6`), re-verified in `c7_units_reexport.out`. -/
+  rank_ge_one : 1 ≤ rank
+
+/-- From the labelled bridge + finite kernel: `Sel⁽²⁾` has exactly
+two elements.  The finite content is `finite_kernel`; everything
+else is layer 3. -/
+theorem selmer_two_elements {SelmerClass : Type}
+    (H : C7SelmerCertificate SelmerClass) :
+    ∃ a b : SelmerClass, a ≠ b ∧ ∀ c : SelmerClass, c = a ∨ c = b := by
+  obtain ⟨a0, ha0⟩ := H.coord_surjective zeroCoord (by
+    unfold LocalEquations zeroCoord; decide)
+  obtain ⟨b0, hb0⟩ := H.coord_surjective basisCoord (by
+    unfold LocalEquations basisCoord; decide)
+  refine ⟨a0, b0, ?_, ?_⟩
+  · intro h
+    have hcoord : zeroCoord = basisCoord := by
+      rw [← ha0, ← hb0, h]
+    exact absurd (congrArg (fun x : Coord => x.2.1) hcoord) (by decide)
+  · intro c
+    have hloc := H.coord_local c
+    unfold LocalEquations at hloc
+    obtain ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13,
+      h14, h15, h16, h17, h18, h19, h20⟩ := hloc
+    rcases finite_kernel _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+        h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17
+        h18 h19 h20 with h | h
+    · left
+      apply H.coord_injective
+      rw [ha0]
+      obtain ⟨e0, e1, e2, e3, e4, e5, e6, e7, e8, e9, e10, e11, e12,
+        e13, e14⟩ := h
+      apply Prod.ext e0
+      apply Prod.ext e1
+      apply Prod.ext e2
+      apply Prod.ext e3
+      apply Prod.ext e4
+      apply Prod.ext e5
+      apply Prod.ext e6
+      apply Prod.ext e7
+      apply Prod.ext e8
+      apply Prod.ext e9
+      apply Prod.ext e10
+      apply Prod.ext e11
+      apply Prod.ext e12
+      apply Prod.ext e13
+      exact e14
+    · right
+      apply H.coord_injective
+      rw [hb0]
+      obtain ⟨e0, e1, e2, e3, e4, e5, e6, e7, e8, e9, e10, e11, e12,
+        e13, e14⟩ := h
+      apply Prod.ext e0
+      apply Prod.ext e1
+      apply Prod.ext e2
+      apply Prod.ext e3
+      apply Prod.ext e4
+      apply Prod.ext e5
+      apply Prod.ext e6
+      apply Prod.ext e7
+      apply Prod.ext e8
+      apply Prod.ext e9
+      apply Prod.ext e10
+      apply Prod.ext e11
+      apply Prod.ext e12
+      apply Prod.ext e13
+      exact e14
+
+theorem selmer_dim_eq_one_and_rank_eq_one {SelmerClass : Type}
+    (H : C7SelmerCertificate SelmerClass) :
+    H.selmer_dim = 1 ∧ H.rank = 1 := by
+  have hdim : H.selmer_dim = 1 :=
+    H.dim_eq_one_of_two (selmer_two_elements H)
+  have hle := H.rank_le_selmer
+  have hge := H.rank_ge_one
+  constructor <;> omega
+
+#print axioms finite_kernel_check
+#print axioms finite_kernel
+#print axioms stage_norm_one_units_check
+#print axioms stage_norm_one_units
+#print axioms stage_l2_kernel_check
+#print axioms stage_l2_kernel
+#print axioms fu3_unit
+#print axioms fu4_unit
+#print axioms fu5_unit
+#print axioms fu1_mul_fu5_mul_fu6
+#print axioms mumford_as_and_separable
+#print axioms combo_unit
+#print axioms selmer_two_elements
+#print axioms selmer_dim_eq_one_and_rank_eq_one
+
+end GoormaghtighH2C7SelmerCert

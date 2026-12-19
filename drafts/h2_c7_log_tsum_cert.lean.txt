@@ -1,0 +1,879 @@
+-- DRAFT, R1.H2.R1.H2 swarm wave task 2/8: C7 Coleman load-bearing
+-- discharge, next chunk -- exact-tsum log-valuation certificate,
+-- AFFINE component.  Wave check
+-- (`h2_c7_log_tsum_cert_check_wave.log`) gave 25 errors, all
+-- addressed below (root causes in footer); NOT yet rechecked
+-- (coordinator serializes).  No `sorry`.
+-- Minimal imports: the checked sibling `h2_c7_log_vanishes`
+-- (which stages ColemanFormal/DiskCoeffs/IntegralDef) plus the
+-- three Mathlib modules used directly below.
+import h2_c7_log_vanishes
+import Mathlib.NumberTheory.Padics.PadicNumbers
+import Mathlib.Analysis.Normed.Group.Ultra
+import Mathlib.Topology.Algebra.InfiniteSum.NatInt
+import Mathlib.Topology.Algebra.InfiniteSum.Nonarchimedean
+
+/-!
+# Goormaghtigh H2, `t = 7`: tsum certificate, affine chunk
+
+## What this discharges
+
+`h2_c7_log_vanishes` isolated the exact-tsum certificate (O2)
+as nine mod-16 component obligations
+`C7TsumCertObligations A Lin Cub` for
+`63·Lcert_j = A j + Lin j + Cub j`, `j = 0, 4, 5`, each of the
+form "component agrees with its residue mod 16", i.e.
+`ErrGe 4 (component - residue)` in the notation below
+(`x = 0 ∨ 4 ≤ v₂(x)`; zero split off because Mathlib's
+`Padic.valuation 0 = 0`).  This file discharges the three
+AFFINE obligations `aff0/aff4/aff5` outright, for the explicit
+exact-tsum definition
+
+  `A := taffOf α₁ α₂`,  `taffOf α₁ α₂ j = -Φ_j(α₁) + Φ_j(α₂)`,
+  `Φ_j(α) = ∑' n, h_n · α^(n+j+1) / (n+j+1)`,
+
+where `h_n = hCoeff n` is the already-checked explicit integer
+coefficient sequence of `1/H(y) = (1 + 4S(y))^(-1/2)`
+(`h2_c7_disk_coeffs`: `h = 1, -2, 4, -10, 26, …`, `h_n` even
+for `n ≥ 1`), signs `-1, +1` are the disk signs of the two
+affine roots (saturation §D), and `α₁, α₂ : ℚ_[2]` are subject
+ONLY to the approximation/valuation data in
+`C7AffineRootData`:
+
+  `v₂(α₁) ≥ 2`,  `α₁ ≡ 12 (mod 16)`   (computed `α₁ ≡ 2380 mod 4096`)
+  `v₂(α₂) ≥ 1`,  `α₂ ≡ 2  (mod 16)`   (computed `α₂ ≡ 1474 mod 4096`)
+
+In particular the affine obligations do NOT need `α₁, α₂` to
+be roots of `Aint`, nor `γ = 1/β`, nor any Hensel theory:
+`rootDataOfHenselApprox` below shows the two Hensel outputs
+`ErrGe 14 (α₁ - 2380)`, `ErrGe 12 (α₂ - 1474)` (cert design
+O2a) already imply `C7AffineRootData`, valuations included
+(`2380 = 4·595`, `1474 = 2·737`, perturbation).  The root
+equation itself is identification content and stays inside
+the labelled `vanishes` field, exactly as `a63/b63` being
+`63·D₀` does (cert design, "Key logical point").
+
+Finite data consumed (all explicit rationals, proved below,
+not `decide` on the certificate): `Φ₀(α₁) ≡ 12` from the
+`n = 0` term alone (tail `n ≥ 1` has `v₂ ≥ 4` since
+`v₂(α₁) ≥ 2` and `h_n` even); `Φ₀(α₂) ≡ -42 (mod 16)` from
+the finite part `α₂ - α₂² - (5/2)α₂⁴` evaluated at the
+residue representative `α₂ = 2` (value `-42`), via the exact
+factorisation
+`α - α² - (5/2)α⁴ + 42 = (α - 2)·(1 - (α+2) - (5/2)(α³ + 2α² + 4α + 8))`
+with second factor 2-integral, the dropped `n = 2` term
+`(4/3)α₂³` of valuation `≥ 5`, and tail `n ≥ 4` of valuation
+`≥ 4`; then `-12 + (-42) - 10 = -64`, `v₂ = 6 ≥ 4`, giving
+`aff0 : taffOf α₁ α₂ 0 ≡ 10 (mod 16)` -- the computed table
+entry `Taff₀ ≡ 10`.  For `j = 4, 5` every term has
+`v₂ ≥ 4` (`e = n+j+1 ≥ 5`, `e - v₂(e) ≥ 4`), giving
+`aff4/aff5 : taffOf α₁ α₂ j ≡ 0 (mod 16)` (computed
+`v₂(Taff₄) = v₂(Taff₅) = 5`; only `≥ 4` is needed/proved).
+
+## What remains (precisely)
+
+`C7InfCertObligations Lin Cub`: the six infinity obligations
+`lin0/cub0/lin4/cub4/lin5/cub5`, verbatim from
+`C7TsumCertObligations`, for the still-to-be-defined exact
+tsums `Lin = TinfLin`, `Cub = TinfCub` (cert design O2b/O2c:
+`c_{j,n}` recursion + majorant `v₂(c_{j,n}) ≥ -n/6 - C`,
+cubic algebra/trace/`t_cub` decay; O2d tails; O2e finite
+sums, hardest `lin5 + cub5 ≡ 6 + 2 = 8 (mod 16)`, the
+cancellation).  `obligationsOfAffine` assembles
+`C7AffineRootData + C7InfCertObligations` into the full
+nine-field `C7TsumCertObligations (taffOf α₁ α₂) Lin Cub`,
+and `coreOfAffineInf` then gives the three-field core
+`C7LogVanishesInputs (lcertOf (taffOf α₁ α₂) Lin Cub)` from
+`vanishes` alone.  So after this chunk the O2 surface is:
+two Hensel approximations (O2a, affine roots only) + six
+infinity obligations (O2b--O2e) + `vanishes` (O3+O4b,
+no Mathlib discharge path).  Nothing here proves any
+infinity obligation or `vanishes`; no `sorry`, no axioms
+beyond the standard three expected.
+
+## Reusable infrastructure (§1)
+
+`ErrGe k x := x = 0 ∨ k ≤ x.valuation` calculus
+(add/sub/neg/mul/div/mono, norm and tsum forms, finite+tail
+split, summability from linear valuation growth in the
+complete nonarchimedean group `ℚ_[2]`).  This is the tail
+machinery O2d needs for `Lin/Cub` as well: any future
+component defined as a tsum whose terms satisfy
+`ErrGe 4 (term - finite part)` bounds plugs into
+`errGe_tsum` / `errGe_tsum_sub_finite` unchanged.
+-/
+
+namespace GoormaghtighH2C7LogTsumCert
+
+open Filter
+open scoped Topology
+open GoormaghtighH2C7ColemanFormal (valuation_neg)
+open GoormaghtighH2C7DiskCoeffs
+  (hCoeff hCoeff_zero hCoeff_initial hCoeff_even
+    valuation_nonneg_intCast)
+open GoormaghtighH2C7LogVanishes
+  (C7TsumCertObligations C7LogVanishesInputs lcertOf coreOfCert
+    valuation_eq_of_sub_valuation_gt)
+
+/-! ## §1. `ErrGe` calculus: error of valuation `≥ k` -/
+
+/-- `ErrGe k x`: `x` is `0` or has 2-adic valuation `≥ k`.
+This is the exact shape of every `C7TsumCertObligations`
+field (`k = 4`, agreement mod 16). -/
+abbrev ErrGe (k : ℤ) (x : ℚ_[2]) : Prop :=
+  x = 0 ∨ k ≤ x.valuation
+
+theorem errGe_zero (k : ℤ) : ErrGe k 0 := Or.inl rfl
+
+theorem errGe_mono {k l : ℤ} (hkl : k ≤ l) {x : ℚ_[2]}
+    (hx : ErrGe l x) : ErrGe k x :=
+  hx.imp_right (fun h => le_trans hkl h)
+
+theorem errGe_add {k : ℤ} {x y : ℚ_[2]}
+    (hx : ErrGe k x) (hy : ErrGe k y) : ErrGe k (x + y) := by
+  rcases hx with rfl | hx
+  · simpa using hy
+  rcases hy with rfl | hy
+  · simpa using Or.inr hx
+  by_cases h0 : x + y = 0
+  · exact Or.inl h0
+  · exact Or.inr (le_trans (le_min hx hy) (Padic.le_valuation_add h0))
+
+theorem errGe_neg {k : ℤ} {x : ℚ_[2]} (hx : ErrGe k x) :
+    ErrGe k (-x) := by
+  rcases hx with rfl | hx
+  · simp only [neg_zero]; exact errGe_zero k
+  · exact Or.inr (by rw [valuation_neg]; exact hx)
+
+theorem errGe_sub {k : ℤ} {x y : ℚ_[2]}
+    (hx : ErrGe k x) (hy : ErrGe k y) : ErrGe k (x - y) := by
+  rw [sub_eq_add_neg]
+  exact errGe_add hx (errGe_neg hy)
+
+theorem errGe_mul {k l : ℤ} {x y : ℚ_[2]}
+    (hx : ErrGe k x) (hy : ErrGe l y) : ErrGe (k + l) (x * y) := by
+  rcases hx with rfl | hx
+  · simp only [zero_mul]; exact errGe_zero _
+  rcases hy with rfl | hy
+  · simp only [mul_zero]; exact errGe_zero _
+  by_cases h0 : x * y = 0
+  · exact Or.inl h0
+  · have hx0 : x ≠ 0 := fun h => h0 (by rw [h, zero_mul])
+    have hy0 : y ≠ 0 := fun h => h0 (by rw [h, mul_zero])
+    exact Or.inr (by rw [Padic.valuation_mul hx0 hy0]; omega)
+
+/-- Division by an element of known exact valuation
+(the literal denominators `2, 3, 63, …` of the certificate). -/
+theorem errGe_div_of_valuation_eq {k l : ℤ} {x y : ℚ_[2]}
+    (hx : ErrGe k x) (hy : y.valuation = l) :
+    ErrGe (k - l) (x / y) := by
+  rcases hx with rfl | hx
+  · simp only [zero_div]; exact errGe_zero _
+  by_cases hy0 : y = 0
+  · rw [hy0, div_zero]; exact errGe_zero _
+  by_cases hx0 : x = 0
+  · rw [hx0, zero_div]; exact errGe_zero _
+  · refine Or.inr ?_
+    rw [div_eq_mul_inv, Padic.valuation_mul hx0 (inv_ne_zero hy0),
+      Padic.valuation_inv, hy]
+    omega
+
+/-- `ErrGe` in norm form: `‖x‖ ≤ 2^(-k)`. -/
+theorem norm_le_of_errGe {k : ℤ} {x : ℚ_[2]} (hx : ErrGe k x) :
+    ‖x‖ ≤ (2 : ℝ) ^ (-k) := by
+  by_cases hx0 : x = 0
+  · rw [hx0, norm_zero]
+    exact zpow_nonneg (by norm_num) _
+  · rcases hx with rfl | hx
+    · exact absurd rfl hx0
+    · rw [Padic.norm_eq_zpow_neg_valuation hx0]
+      exact zpow_le_zpow_right₀ (by norm_num) (by omega)
+
+/-- Ultrametric tsum bound in `ErrGe` form.  No summability
+hypothesis: a non-summable tsum is `0`, which satisfies
+every `ErrGe`.  This is the O2d tail engine. -/
+theorem errGe_tsum {k : ℤ} {f : ℕ → ℚ_[2]}
+    (hf : ∀ n, ErrGe k (f n)) : ErrGe k (∑' n, f n) := by
+  by_cases h0 : (∑' n, f n) = 0
+  · exact Or.inl h0
+  · refine Or.inr ?_
+    by_contra hlt
+    push_neg at hlt
+    have hnorm := IsUltrametricDist.norm_tsum_le_of_forall_le_of_nonneg
+      (zpow_nonneg (show (0 : ℝ) ≤ 2 by norm_num) (-k))
+      (fun n => norm_le_of_errGe (hf n))
+    rw [Padic.norm_eq_zpow_neg_valuation h0] at hnorm
+    push_cast at hnorm
+    have hlt' : (2 : ℝ) ^ (-k) < (2 : ℝ) ^ (-(∑' n, f n).valuation) :=
+      zpow_lt_zpow_right₀ (by norm_num) (by omega)
+    linarith
+
+/-- Summability from linear valuation growth, via the
+complete-nonarchimedean criterion (terms tend to `0`).
+Hypothesis shape `n + 1 ≤ 2·v₂(f n)` is what the affine
+terms satisfy (`v₂(term) ≥ e - v₂(e)`, `2(e - v₂(e)) ≥ e`);
+the infinity terms will satisfy a similar bound from the
+O2b majorant plus `t_lin`/`t_cub` decay. -/
+theorem summable_of_errGe_linear {f : ℕ → ℚ_[2]}
+    (hf : ∀ n, f n = 0 ∨ (n : ℤ) + 1 ≤ 2 * (f n).valuation) :
+    Summable f := by
+  apply NonarchimedeanAddGroup.summable_of_tendsto_cofinite_zero
+  rw [Nat.cofinite_eq_atTop, Metric.tendsto_atTop]
+  intro ε hε
+  obtain ⟨N, hN⟩ := exists_pow_lt_of_lt_one (y := (1 / 2 : ℝ))
+    hε (by norm_num)
+  refine ⟨2 * N, fun n hn => ?_⟩
+  rw [dist_eq_norm, sub_zero]
+  rcases hf n with h0 | hv
+  · rw [h0, norm_zero]; exact hε
+  · have hvN : (N : ℤ) ≤ (f n).valuation := by
+      have hn' : (2 * N : ℕ) ≤ n := hn
+      omega
+    have hnorm : ‖f n‖ ≤ (1 / 2 : ℝ) ^ N := by
+      have h1 : ‖f n‖ ≤ (2 : ℝ) ^ (-(N : ℤ)) :=
+        norm_le_of_errGe (Or.inr hvN)
+      have h2 : (2 : ℝ) ^ (-(N : ℤ)) = (1 / 2 : ℝ) ^ N := by
+        rw [zpow_neg, zpow_natCast, one_div, inv_pow]
+      rwa [h2] at h1
+    exact lt_of_le_of_lt hnorm hN
+
+/-- Finite part + tail, in `ErrGe` form: if every tail term
+has error valuation `≥ k`, so does `tsum - finite sum`. -/
+theorem errGe_tsum_sub_finite {k : ℤ} {f : ℕ → ℚ_[2]} {N : ℕ}
+    (hf : Summable f) (htail : ∀ n, ErrGe k (f (n + N))) :
+    ErrGe k ((∑' n, f n) - ∑ i ∈ Finset.range N, f i) := by
+  have h := hf.sum_add_tsum_nat_add N
+  have heq : (∑' n, f n) - ∑ i ∈ Finset.range N, f i
+      = ∑' n, f (n + N) := by
+    rw [← h, add_sub_cancel_left]
+  rw [heq]
+  exact errGe_tsum htail
+
+/-! ## §2. Literal valuations (explicit rational data)
+
+All via `padicValNat` factorisation, never
+`norm_num [padicValNat]` (maxRecDepth trap, sibling footer). -/
+
+theorem valuation_natCast_odd {m : ℕ} (hm : ¬ 2 ∣ m) :
+    ((m : ℚ_[2])).valuation = 0 := by
+  rw [Padic.valuation_natCast,
+    padicValNat.eq_zero_of_not_dvd hm, Nat.cast_zero]
+
+theorem valuation_natCast_two_pow_mul_odd {k m : ℕ}
+    (hm : ¬ 2 ∣ m) (hm0 : m ≠ 0) :
+    (((2 ^ k * m : ℕ) : ℚ_[2])).valuation = k := by
+  rw [Padic.valuation_natCast,
+    padicValNat.mul (pow_ne_zero k (by norm_num)) hm0,
+    padicValNat.prime_pow, padicValNat.eq_zero_of_not_dvd hm,
+    add_zero]
+
+theorem valuation_two : (2 : ℚ_[2]).valuation = 1 := by
+  simpa using Padic.valuation_p (p := 2)
+
+theorem valuation_ofNat_eq {k m : ℕ} {r : ℕ}
+    (hm : ¬ 2 ∣ m) (hm0 : m ≠ 0) (h : 2 ^ k * m = r) :
+    ((r : ℕ) : ℚ_[2]).valuation = k := by
+  rw [← h]
+  exact valuation_natCast_two_pow_mul_odd hm hm0
+
+/-- `ErrGe` for explicit numerals, via a `2^k·odd`
+factorisation supplied as a `norm_num` identity. -/
+theorem errGe_natCast_of_factor {k m r : ℕ} {s : ℤ}
+    (hm : ¬ 2 ∣ m) (hm0 : m ≠ 0) (h : 2 ^ k * m = r)
+    (hs : s ≤ (k : ℤ)) : ErrGe s ((r : ℕ) : ℚ_[2]) :=
+  Or.inr (by rw [valuation_ofNat_eq hm hm0 h]; exact hs)
+
+/-! ## §3. The affine series `Φ_j(α)` and its term bounds -/
+
+/-- `2·v₂(e) ≤ e` for `e ≥ 1` (so `e - v₂(e) ≥ e/2`). -/
+theorem two_mul_padicValNat_le {e : ℕ} (he : 1 ≤ e) :
+    2 * padicValNat 2 e ≤ e := by
+  rcases Nat.eq_zero_or_pos (padicValNat 2 e) with hv | hv
+  · rw [hv]; simp
+  · have hdvd : 2 ^ padicValNat 2 e ∣ e :=
+      (padicValNat_dvd_iff_le (by omega : e ≠ 0)).2 le_rfl
+    have hle : 2 ^ padicValNat 2 e ≤ e :=
+      Nat.le_of_dvd (by omega) hdvd
+    have key : ∀ v : ℕ, 2 * (v + 1) ≤ 2 ^ (v + 1) := by
+      intro v
+      induction v with
+      | zero => norm_num
+      | succ v ih =>
+        rw [pow_succ]
+        omega
+    obtain ⟨w, hw⟩ : ∃ w, padicValNat 2 e = w + 1 :=
+      ⟨padicValNat 2 e - 1, by omega⟩
+    rw [hw] at hle ⊢
+    exact le_trans (key w) hle
+
+/-- `e - v₂(e) ≥ 4` for `e ≥ 5`.  (Sharp enough for
+`aff4/aff5` and the `α₂` tail; computed values are `≥ 5`.) -/
+theorem sub_padicValNat_ge_four {e : ℕ} (he : 5 ≤ e) :
+    4 ≤ (e : ℤ) - padicValNat 2 e := by
+  by_cases hpv : padicValNat 2 e ≤ 1
+  · have : (5 : ℤ) ≤ e := by exact_mod_cast he
+    omega
+  · push_neg at hpv
+    have hdvd : 2 ^ padicValNat 2 e ∣ e :=
+      (padicValNat_dvd_iff_le (by omega : e ≠ 0)).2 le_rfl
+    have h4dvd : 4 ∣ e :=
+      dvd_trans (by
+        have h : (2 : ℕ) ^ 2 ∣ 2 ^ padicValNat 2 e :=
+          pow_dvd_pow 2 hpv
+        simpa using h) hdvd
+    obtain ⟨q, rfl⟩ := h4dvd
+    have hq : 2 ≤ q := by omega
+    have h2 := two_mul_padicValNat_le (e := 4 * q) (by omega)
+    have hq' : (2 : ℤ) ≤ q := by exact_mod_cast hq
+    have h2' : 2 * (padicValNat 2 (4 * q) : ℤ)
+        ≤ ((4 * q : ℕ) : ℤ) := by exact_mod_cast h2
+    push_cast at h2' ⊢
+    omega
+
+/-- Affine tiny-integral term: `h_n α^(n+j+1)/(n+j+1)`,
+`h_n = hCoeff n` the checked `1/H` coefficients. -/
+noncomputable def affTerm (j : ℕ) (α : ℚ_[2]) (n : ℕ) : ℚ_[2] :=
+  (hCoeff n : ℚ_[2]) * α ^ (n + j + 1)
+    / ((n + j + 1 : ℕ) : ℚ_[2])
+
+/-- Exact affine tiny integral `Φ_j(α) = ∑' n, h_n α^(n+j+1)/(n+j+1)`.
+This is a tsum, not a truncation: truncating `L` makes
+`vanishes` false (cert design dead-end). -/
+noncomputable def phiAff (j : ℕ) (α : ℚ_[2]) : ℚ_[2] :=
+  ∑' n, affTerm j α n
+
+/-- Affine component `A j = -Φ_j(α₁) + Φ_j(α₂)` (disk signs
+`-1, +1`), as a function on `Fin 6` matching the shape of
+`C7TsumCertObligations`' first argument. -/
+noncomputable def taffOf (α₁ α₂ : ℚ_[2]) (j : Fin 6) : ℚ_[2] :=
+  -phiAff j.val α₁ + phiAff j.val α₂
+
+theorem hCoeff_cast_errGe_zero (n : ℕ) :
+    ErrGe 0 (hCoeff n : ℚ_[2]) := by
+  by_cases h : (hCoeff n : ℚ_[2]) = 0
+  · exact Or.inl h
+  · exact Or.inr (valuation_nonneg_intCast _)
+
+/-- `h_n` even for `n ≥ 1` (`hCoeff_even`, checked sibling),
+in `ErrGe` form. -/
+theorem hCoeff_cast_errGe_one {n : ℕ} (hn : 1 ≤ n) :
+    ErrGe 1 (hCoeff n : ℚ_[2]) := by
+  obtain ⟨m, hm⟩ := hCoeff_even hn
+  by_cases hm0 : m = 0
+  · left
+    rw [hm, hm0]
+    simp
+  · right
+    have hcast : (hCoeff n : ℚ_[2]) = 2 * (m : ℚ_[2]) := by
+      rw [hm]
+      push_cast
+      ring
+    rw [hcast, Padic.valuation_mul (by norm_num)
+      (by exact_mod_cast hm0 : (m : ℚ_[2]) ≠ 0), valuation_two]
+    have := valuation_nonneg_intCast m
+    omega
+
+/-- Master affine term bound.  With `ErrGe c (h_n)` (`c = 0`
+always, `c = 1` for `n ≥ 1`) and `a ≤ v₂(α)` (`a = 1` for
+`α₂`, `a = 2` for `α₁`):
+`v₂(term) ≥ c + a·(n+j+1) - v₂(n+j+1)` (or term `= 0`). -/
+theorem affTerm_errGe {j n : ℕ} {c a : ℤ} {α : ℚ_[2]}
+    (hc : ErrGe c (hCoeff n : ℚ_[2])) (hα : a ≤ α.valuation) :
+    ErrGe (c + ((n + j + 1 : ℕ) : ℤ) * a
+      - padicValNat 2 (n + j + 1)) (affTerm j α n) := by
+  have hpow : ErrGe (((n + j + 1 : ℕ) : ℤ) * a)
+      (α ^ (n + j + 1)) := by
+    by_cases hα0 : α = 0
+    · left
+      rw [hα0]
+      exact zero_pow (by omega : n + j + 1 ≠ 0)
+    · right
+      rw [Padic.valuation_pow]
+      have he : (0 : ℤ) ≤ ((n + j + 1 : ℕ) : ℤ) := by positivity
+      calc ((n + j + 1 : ℕ) : ℤ) * a
+          ≤ ((n + j + 1 : ℕ) : ℤ) * α.valuation :=
+            mul_le_mul_of_nonneg_left hα he
+        _ = ((n + j + 1 : ℕ) : ℤ) * α.valuation := rfl
+  have hden : (((n + j + 1 : ℕ) : ℚ_[2])).valuation
+      = padicValNat 2 (n + j + 1) :=
+    Padic.valuation_natCast _
+  have h := errGe_div_of_valuation_eq (errGe_mul hc hpow) hden
+  unfold affTerm
+  exact h
+
+/-- `Φ_j(α)` is summable for `v₂(α) ≥ 1` (both affine roots;
+this is the convergence the identification inside
+`vanishes` also needs on the affine disks). -/
+theorem phiAff_summable {j : ℕ} {α : ℚ_[2]}
+    (hα : 1 ≤ α.valuation) :
+    Summable (affTerm j α) := by
+  apply summable_of_errGe_linear
+  intro n
+  have h := affTerm_errGe (j := j) (n := n) (c := 0) (a := 1)
+    (hCoeff_cast_errGe_zero n) hα
+  rcases h with h0 | hv
+  · exact Or.inl h0
+  · right
+    have h2 := two_mul_padicValNat_le (e := n + j + 1) (by omega)
+    have h2' : 2 * (padicValNat 2 (n + j + 1) : ℤ)
+        ≤ ((n + j + 1 : ℕ) : ℤ) := by exact_mod_cast h2
+    push_cast at hv h2' ⊢
+    omega
+
+theorem phiAff_errGe_of_forall {j : ℕ} {α : ℚ_[2]} {k : ℤ}
+    (h : ∀ n, ErrGe k (affTerm j α n)) :
+    ErrGe k (phiAff j α) :=
+  errGe_tsum h
+
+theorem phiAff_sub_finite_errGe {j N : ℕ} {α : ℚ_[2]} {k : ℤ}
+    (hα : 1 ≤ α.valuation)
+    (htail : ∀ n, ErrGe k (affTerm j α (n + N))) :
+    ErrGe k (phiAff j α - ∑ i ∈ Finset.range N, affTerm j α i) :=
+  errGe_tsum_sub_finite (phiAff_summable hα) htail
+
+/-- `j ≥ 4`: every affine term has `v₂ ≥ 4`
+(`e = n+j+1 ≥ 5`, `e - v₂(e) ≥ 4`).  This is `aff4/aff5`
+before assembling the two roots. -/
+theorem phiAff_errGe_four_of_ge_four {j : ℕ} (hj : 4 ≤ j)
+    {α : ℚ_[2]} (hα : 1 ≤ α.valuation) :
+    ErrGe 4 (phiAff j α) := by
+  apply phiAff_errGe_of_forall
+  intro n
+  have h := affTerm_errGe (j := j) (n := n) (c := 0) (a := 1)
+    (hCoeff_cast_errGe_zero n) hα
+  apply errGe_mono _ h
+  have hsub := sub_padicValNat_ge_four (e := n + j + 1) (by omega)
+  push_cast at hsub ⊢
+  omega
+
+/-! ## §4. Root data actually consumed by the affine part -/
+
+/-- The complete input to the affine discharge: valuations
+and mod-16 residues of the two affine roots.  Computed
+values `α₁ ≡ 2380`, `α₂ ≡ 1474 (mod 4096)` give residues
+`12, 2 (mod 16)`; `rootDataOfHenselApprox` derives this
+structure from those approximations alone.  No root
+equation, no `γ`, no Hensel theory is consumed here. -/
+structure C7AffineRootData where
+  α₁ : ℚ_[2]
+  α₂ : ℚ_[2]
+  α₁_val : 2 ≤ α₁.valuation
+  α₁_approx : ErrGe 4 (α₁ - 12)
+  α₂_val : 1 ≤ α₂.valuation
+  α₂_approx : ErrGe 4 (α₂ - 2)
+
+/-- Hensel approximations (cert design O2a outputs:
+`α₁ = 2380 mod 2^14`, `α₂ = 1474 mod 2^12`, in `ErrGe`
+form) imply `C7AffineRootData`.  Valuations by perturbation
+from `2380 = 4·595` (`v₂ = 2`), `1474 = 2·737` (`v₂ = 1`);
+residues from `2380 - 12 = 2368 = 64·37`,
+`1474 - 2 = 1472 = 64·23` (both `v₂ = 6 ≥ 4`). -/
+noncomputable def rootDataOfHenselApprox {α₁ α₂ : ℚ_[2]}
+    (h₁ : ErrGe 14 (α₁ - 2380)) (h₂ : ErrGe 12 (α₂ - 1474)) :
+    C7AffineRootData where
+  α₁ := α₁
+  α₂ := α₂
+  α₁_val := by
+    have hval : (2380 : ℚ_[2]).valuation = 2 := by
+      have h : ((2380 : ℕ) : ℚ_[2]).valuation = 2 :=
+        valuation_ofNat_eq (k := 2) (m := 595)
+          (by norm_num) (by norm_num) (by norm_num)
+      exact_mod_cast h
+    have herr : α₁ - 2380 = 0 ∨ (2 : ℤ) < (α₁ - 2380).valuation :=
+      h₁.imp_right (fun h => by omega)
+    have heq := valuation_eq_of_sub_valuation_gt hval
+      (by norm_num : (2 : ℤ) ≠ 0) herr
+    omega
+  α₁_approx := by
+    have h2368 : ErrGe 4 ((2368 : ℕ) : ℚ_[2]) :=
+      errGe_natCast_of_factor (k := 6) (m := 37)
+        (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    have heq : α₁ - 12 = (α₁ - 2380) + ((2368 : ℕ) : ℚ_[2]) := by
+      push_cast
+      ring
+    rw [heq]
+    exact errGe_add (errGe_mono (by norm_num) h₁) h2368
+  α₂_val := by
+    have hval : (1474 : ℚ_[2]).valuation = 1 := by
+      have h : ((1474 : ℕ) : ℚ_[2]).valuation = 1 :=
+        valuation_ofNat_eq (k := 1) (m := 737)
+          (by norm_num) (by norm_num) (by norm_num)
+      exact_mod_cast h
+    have herr : α₂ - 1474 = 0 ∨ (1 : ℤ) < (α₂ - 1474).valuation :=
+      h₂.imp_right (fun h => by omega)
+    have heq := valuation_eq_of_sub_valuation_gt hval
+      (by norm_num : (1 : ℤ) ≠ 0) herr
+    omega
+  α₂_approx := by
+    have h1472 : ErrGe 4 ((1472 : ℕ) : ℚ_[2]) :=
+      errGe_natCast_of_factor (k := 6) (m := 23)
+        (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    have heq : α₂ - 2 = (α₂ - 1474) + ((1472 : ℕ) : ℚ_[2]) := by
+      push_cast
+      ring
+    rw [heq]
+    exact errGe_add (errGe_mono (by norm_num) h₂) h1472
+
+/-! ## §5. `Φ₀` at the two roots (the `aff0` finite data) -/
+
+/-- `Φ₀(α₁) ≡ 12 (mod 16)`: `n = 0` term is `α₁` itself;
+tail `n ≥ 1` has `v₂ ≥ 4` (`h_n` even, `v₂(α₁) ≥ 2`,
+`e = n+1 ≥ 2`: `1 + 2e - v₂(e) ≥ 4`). -/
+theorem phiAff_zero_alpha1 (R : C7AffineRootData) :
+    ErrGe 4 (phiAff 0 R.α₁ - 12) := by
+  have htail : ErrGe 4
+      (phiAff 0 R.α₁ - ∑ i ∈ Finset.range 1, affTerm 0 R.α₁ i) := by
+    apply phiAff_sub_finite_errGe ((by norm_num : (1 : ℤ) ≤ 2).trans R.α₁_val)
+    intro n
+    have h := affTerm_errGe (j := 0) (n := n + 1) (c := 1) (a := 2)
+      (hCoeff_cast_errGe_one (by omega)) R.α₁_val
+    apply errGe_mono _ h
+    have h2 := two_mul_padicValNat_le (e := n + 1 + 0 + 1) (by omega)
+    have h2' : 2 * (padicValNat 2 (n + 1 + 0 + 1) : ℤ)
+        ≤ ((n + 1 + 0 + 1 : ℕ) : ℤ) := by exact_mod_cast h2
+    push_cast at h2' ⊢
+    omega
+  have hfin : (∑ i ∈ Finset.range 1, affTerm 0 R.α₁ i) = R.α₁ := by
+    simp [affTerm, hCoeff_zero]
+  have heq : phiAff 0 R.α₁ - 12
+      = (phiAff 0 R.α₁ - ∑ i ∈ Finset.range 1, affTerm 0 R.α₁ i)
+        + (R.α₁ - 12) := by
+    rw [hfin]; ring
+  rw [heq]
+  exact errGe_add htail R.α₁_approx
+
+/-- The Lipschitz factor at `α₂` is 2-integral:
+`G(α) = 1 - (α+2) - (5/2)(α³ + 2α² + 4α + 8)`,
+`ErrGe 0 (G α)` for `v₂(α) ≥ 1`.  (In fact the last summand
+has `v₂ ≥ 2`: bracket terms all `v₂ ≥ 3`, `v₂(5/2) = -1`.) -/
+theorem lipschitz_factor_errGe_zero {α : ℚ_[2]}
+    (hα : 1 ≤ α.valuation) :
+    ErrGe 0 (1 - (α + 2)
+      - (5 / 2) * (α ^ 3 + 2 * α ^ 2 + 4 * α + 8)) := by
+  have hα0 : ErrGe 0 α := Or.inr (by omega)
+  have h2 : ErrGe 0 (2 : ℚ_[2]) := Or.inr (by rw [valuation_two]; norm_num)
+  have hα2 : ErrGe 0 (α + 2) := errGe_add hα0 h2
+  have hpow3 : ErrGe 3 (α ^ 3) := by
+    by_cases h0 : α = 0
+    · left; rw [h0]; norm_num
+    · right
+      rw [Padic.valuation_pow]
+      push_cast
+      omega
+  have hpow2' : ErrGe 2 (α ^ 2) := by
+    by_cases h0 : α = 0
+    · left; rw [h0]; norm_num
+    · right
+      rw [Padic.valuation_pow]
+      push_cast
+      omega
+  have hpow2 : ErrGe 3 (2 * α ^ 2) := by
+    have h2val : ErrGe 1 (2 : ℚ_[2]) :=
+      Or.inr (by rw [valuation_two])
+    have h := errGe_mul h2val hpow2'
+    simpa using h
+  have hlin : ErrGe 3 (4 * α) := by
+    have h4 : ErrGe 2 (4 : ℚ_[2]) := by
+      have h : ((4 : ℕ) : ℚ_[2]).valuation = 2 :=
+        valuation_ofNat_eq (k := 2) (m := 1)
+          (by norm_num) (by norm_num) (by norm_num)
+      exact Or.inr (by exact_mod_cast h.ge)
+    have h := errGe_mul h4 (Or.inr hα : ErrGe 1 α)
+    simpa using h
+  have h8 : ErrGe 3 (8 : ℚ_[2]) := by
+    have h : ((8 : ℕ) : ℚ_[2]).valuation = 3 :=
+      valuation_ofNat_eq (k := 3) (m := 1)
+        (by norm_num) (by norm_num) (by norm_num)
+    exact Or.inr (by exact_mod_cast h.ge)
+  have hbracket : ErrGe 3 (α ^ 3 + 2 * α ^ 2 + 4 * α + 8) :=
+    errGe_add (errGe_add (errGe_add hpow3 hpow2) hlin) h8
+  have h52 : ErrGe (-1) ((5 : ℚ_[2]) / 2) := by
+    have h5 : ErrGe 0 (5 : ℚ_[2]) := by
+      have h : ((5 : ℕ) : ℚ_[2]).valuation = 0 :=
+        valuation_ofNat_eq (k := 0) (m := 5)
+          (by norm_num) (by norm_num) (by norm_num)
+      exact Or.inr (by exact_mod_cast h.ge)
+    have h := errGe_div_of_valuation_eq h5 valuation_two
+    simpa using h
+  have hlast : ErrGe 0 ((5 / 2) * (α ^ 3 + 2 * α ^ 2 + 4 * α + 8)) :=
+    errGe_mono (show (0 : ℤ) ≤ 2 by norm_num)
+      (by simpa using errGe_mul h52 hbracket)
+  have h1 : ErrGe 0 (1 : ℚ_[2]) := Or.inr (by simp)
+  have heq : (1 - (α + 2)
+        - (5 / 2) * (α ^ 3 + 2 * α ^ 2 + 4 * α + 8))
+      = 1 + (-(α + 2))
+        + (-((5 / 2) * (α ^ 3 + 2 * α ^ 2 + 4 * α + 8))) := by ring
+  rw [heq]
+  exact errGe_add (errGe_add h1 (errGe_neg hα2)) (errGe_neg hlast)
+
+/-- `Φ₀(α₂) ≡ -42 (mod 16)`, i.e. `ErrGe 4 (Φ₀(α₂) + 42)`.
+Finite part `α₂ - α₂² - (5/2)α₂⁴` at representative `2`
+is `2 - 4 - 40 = -42`; dropped `n = 2` term `(4/3)α₂³`
+has `v₂ ≥ 5`; tail `n ≥ 4` has `v₂ ≥ 4`
+(`1 + e - v₂(e)`, `e ≥ 5`). -/
+theorem phiAff_zero_alpha2 (R : C7AffineRootData) :
+    ErrGe 4 (phiAff 0 R.α₂ - (-42)) := by
+  have htail : ErrGe 4
+      (phiAff 0 R.α₂ - ∑ i ∈ Finset.range 4, affTerm 0 R.α₂ i) := by
+    apply phiAff_sub_finite_errGe R.α₂_val
+    intro n
+    have h := affTerm_errGe (j := 0) (n := n + 4) (c := 1) (a := 1)
+      (hCoeff_cast_errGe_one (by omega)) R.α₂_val
+    apply errGe_mono _ h
+    have hsub := sub_padicValNat_ge_four (e := n + 4 + 0 + 1) (by omega)
+    push_cast at hsub ⊢
+    omega
+  obtain ⟨hh0, hh1, hh2, hh3, -⟩ := hCoeff_initial
+  have hfin : (∑ i ∈ Finset.range 4, affTerm 0 R.α₂ i)
+      = R.α₂ - R.α₂ ^ 2 + (4 / 3) * R.α₂ ^ 3
+        - (5 / 2) * R.α₂ ^ 4 := by
+    simp only [Finset.sum_range_succ, Finset.sum_range_zero,
+      affTerm, hh0, hh1, hh2, hh3]
+    push_cast
+    ring_nf
+  have hcubic : ErrGe 4 ((4 / 3) * R.α₂ ^ 3) := by
+    have h43 : ErrGe 2 ((4 : ℚ_[2]) / 3) := by
+      have h4 : ErrGe 2 (4 : ℚ_[2]) := by
+        have h : ((4 : ℕ) : ℚ_[2]).valuation = 2 :=
+          valuation_ofNat_eq (k := 2) (m := 1)
+            (by norm_num) (by norm_num) (by norm_num)
+        exact Or.inr (by exact_mod_cast h.ge)
+      have h3val : (3 : ℚ_[2]).valuation = 0 := by
+        have h : ((3 : ℕ) : ℚ_[2]).valuation = 0 :=
+          valuation_ofNat_eq (k := 0) (m := 3)
+            (by norm_num) (by norm_num) (by norm_num)
+        exact_mod_cast h
+      have h := errGe_div_of_valuation_eq h4 h3val
+      simpa using h
+    have hpow3 : ErrGe 3 (R.α₂ ^ 3) := by
+      by_cases h0 : R.α₂ = 0
+      · left; rw [h0]; norm_num
+      · right
+        rw [Padic.valuation_pow]
+        have := R.α₂_val
+        push_cast
+        omega
+    exact errGe_mono (show (4 : ℤ) ≤ 5 by norm_num)
+      (by simpa using errGe_mul h43 hpow3)
+  have hlip : ErrGe 4 ((R.α₂ - 2)
+      * (1 - (R.α₂ + 2)
+        - (5 / 2) * (R.α₂ ^ 3 + 2 * R.α₂ ^ 2 + 4 * R.α₂ + 8))) := by
+    have h := errGe_mul R.α₂_approx
+      (lipschitz_factor_errGe_zero R.α₂_val)
+    simpa using h
+  have heq : phiAff 0 R.α₂ - (-42)
+      = (phiAff 0 R.α₂ - ∑ i ∈ Finset.range 4, affTerm 0 R.α₂ i)
+        + (4 / 3) * R.α₂ ^ 3
+        + (R.α₂ - 2) * (1 - (R.α₂ + 2)
+            - (5 / 2) * (R.α₂ ^ 3 + 2 * R.α₂ ^ 2 + 4 * R.α₂ + 8)) := by
+    rw [hfin]
+    ring_nf
+  rw [heq]
+  exact errGe_add (errGe_add htail hcubic) hlip
+
+/-! ## §6. The three affine obligations, discharged -/
+
+/-- `aff0`: `taffOf α₁ α₂ 0 ≡ 10 (mod 16)`.
+`-Φ₀(α₁) + Φ₀(α₂) - 10 = -(Φ₀(α₁) - 12) + (Φ₀(α₂) + 42) - 64`,
+and `v₂(64) = 6 ≥ 4`.  Matches computed `Taff₀ ≡ 10`. -/
+theorem taffOf_zero_errGe (R : C7AffineRootData) :
+    ErrGe 4 (taffOf R.α₁ R.α₂ 0 - 10) := by
+  have h64 : ErrGe 4 (-64 : ℚ_[2]) := by
+    have h : ((64 : ℕ) : ℚ_[2]).valuation = 6 :=
+      valuation_ofNat_eq (k := 6) (m := 1)
+        (by norm_num) (by norm_num) (by norm_num)
+    have h64' : ErrGe 4 (64 : ℚ_[2]) := Or.inr (by
+      rw [← Nat.cast_ofNat (R := ℚ_[2]) (n := 64), h]
+      norm_num)
+    have heq : (-64 : ℚ_[2]) = -(64 : ℚ_[2]) := by ring
+    rw [heq]
+    exact errGe_neg h64'
+  have heq : taffOf R.α₁ R.α₂ 0 - 10
+      = -(phiAff 0 R.α₁ - 12) + (phiAff 0 R.α₂ - (-42)) + (-64) := by
+    show (-phiAff 0 R.α₁ + phiAff 0 R.α₂) - 10 = _
+    ring
+  rw [heq]
+  exact errGe_add
+    (errGe_add (errGe_neg (phiAff_zero_alpha1 R))
+      (phiAff_zero_alpha2 R)) h64
+
+/-- `aff4`: `taffOf α₁ α₂ 4 ≡ 0 (mod 16)` (computed `v₂ = 5`). -/
+theorem taffOf_four_errGe (R : C7AffineRootData) :
+    ErrGe 4 (taffOf R.α₁ R.α₂ 4) := by
+  show ErrGe 4 (-phiAff 4 R.α₁ + phiAff 4 R.α₂)
+  exact errGe_add
+    (errGe_neg (phiAff_errGe_four_of_ge_four (by norm_num)
+      ((by norm_num : (1 : ℤ) ≤ 2).trans R.α₁_val)))
+    (phiAff_errGe_four_of_ge_four (by norm_num) R.α₂_val)
+
+/-- `aff5`: `taffOf α₁ α₂ 5 ≡ 0 (mod 16)` (computed `v₂ = 5`). -/
+theorem taffOf_five_errGe (R : C7AffineRootData) :
+    ErrGe 4 (taffOf R.α₁ R.α₂ 5) := by
+  show ErrGe 4 (-phiAff 5 R.α₁ + phiAff 5 R.α₂)
+  exact errGe_add
+    (errGe_neg (phiAff_errGe_four_of_ge_four (by norm_num)
+      ((by norm_num : (1 : ℤ) ≤ 2).trans R.α₁_val)))
+    (phiAff_errGe_four_of_ge_four (by norm_num) R.α₂_val)
+
+/-! ## §7. Shrunk obligation surface: six infinity fields
+
+Verbatim the `Lin/Cub` fields of `C7TsumCertObligations`;
+the three affine fields are theorems above.  Residues are
+the computed mod-16 table (`h2_c7_log_vanishes_verify.out`,
+stable truncations 80/120/160). -/
+
+structure C7InfCertObligations (Lin Cub : Fin 6 → ℚ_[2]) where
+  /-- j=0 linear-∞: `v₂ = 11`, bound only.  Needs O2b
+  majorant + `v₂(t_lin) = 1` + `W₀` starts `-t¹⁰`. -/
+  lin0 : Lin 0 = 0 ∨ 4 ≤ (Lin 0).valuation
+  /-- j=0 cubic-∞: `v₂ = 5`, bound only.  Needs O2b + O2c
+  (`t_cub` decay, trace bound). -/
+  cub0 : Cub 0 = 0 ∨ 4 ≤ (Cub 0).valuation
+  /-- j=4 linear-∞: `≡ 8 (mod 16)`, `v₂ = 3` exactly;
+  finite `t_lin` series (`t_lin/2 ≡ 101 mod 256`) + tail. -/
+  lin4 : Lin 4 - 8 = 0 ∨ 4 ≤ (Lin 4 - 8).valuation
+  /-- j=4 cubic-∞: `≡ 6 (mod 16)`; leading `-Tr(t_cub³)/3`,
+  `Tr(t_cub³) ≡ 6 (mod 16)`, tail via majorant + decay. -/
+  cub4 : Cub 4 - 6 = 0 ∨ 4 ≤ (Cub 4 - 6).valuation
+  /-- j=5 linear-∞: `≡ 6 (mod 16)`, `v₂ = 1`.  Half of the
+  cancellation `6 + 2 = 8`; finite sum `n ≤ N ≈ 60`. -/
+  lin5 : Lin 5 - 6 = 0 ∨ 4 ≤ (Lin 5 - 6).valuation
+  /-- j=5 cubic-∞: `≡ 2 (mod 16)`, `v₂ = 1`.  Other half of
+  the cancellation; finite sum in cubic coordinates + tail.
+  Hardest remaining obligation (with `lin5`). -/
+  cub5 : Cub 5 - 2 = 0 ∨ 4 ≤ (Cub 5 - 2).valuation
+
+/-- Assembly: affine root data (discharged here) + six
+infinity obligations = full nine-field certificate
+obligations at `A := taffOf α₁ α₂`. -/
+def obligationsOfAffine (R : C7AffineRootData)
+    {Lin Cub : Fin 6 → ℚ_[2]}
+    (H : C7InfCertObligations Lin Cub) :
+    C7TsumCertObligations (taffOf R.α₁ R.α₂) Lin Cub where
+  aff0 := taffOf_zero_errGe R
+  lin0 := H.lin0
+  cub0 := H.cub0
+  aff4 := taffOf_four_errGe R
+  lin4 := H.lin4
+  cub4 := H.cub4
+  aff5 := taffOf_five_errGe R
+  lin5 := H.lin5
+  cub5 := H.cub5
+
+/-- End-state of this chunk: from affine root data + six
+infinity obligations + `vanishes` at the explicit
+`lcertOf (taffOf α₁ α₂) Lin Cub`, the three-field C7 core.
+Log valuations are theorems (`coreOfCert`); the only
+labelled Coleman content left is `vanishes` itself. -/
+noncomputable def coreOfAffineInf (R : C7AffineRootData)
+    {Lin Cub : Fin 6 → ℚ_[2]}
+    (H : C7InfCertObligations Lin Cub)
+    (hvan : ∀ x y : ℤ,
+      x ^ 2 + x = GoormaghtighH2C7ColemanFormal.S y →
+      GoormaghtighH2C7IntegralDef.c7Integral
+        (lcertOf (taffOf R.α₁ R.α₂) Lin Cub) x y = 0) :
+    C7LogVanishesInputs (lcertOf (taffOf R.α₁ R.α₂) Lin Cub) :=
+  coreOfCert (obligationsOfAffine R H) hvan
+
+#print axioms phiAff_summable
+#print axioms taffOf_zero_errGe
+#print axioms taffOf_four_errGe
+#print axioms taffOf_five_errGe
+#print axioms rootDataOfHenselApprox
+#print axioms obligationsOfAffine
+#print axioms coreOfAffineInf
+
+end GoormaghtighH2C7LogTsumCert
+
+/-! ## Remaining obligations, precisely
+
+1. O2a (shrunk): produce `α₁ α₂ : ℚ_[2]` with
+   `ErrGe 14 (α₁ - 2380)`, `ErrGe 12 (α₂ - 1474)`
+   (Hensel at `Aint`, finite congruences
+   `v₂(F(2380)) = 15`, `v₂(F'(2380)) = 1`,
+   `v₂(F(1474)) = 13`, `v₂(F'(1474)) = 1`, Newton bound).
+   `γ`/reciprocal polynomial NOT needed for affine;
+   still needed for `Cub` (O2c).  Root equations are not
+   consumed by the valuation certificate at all.
+2. O2b: `ccoeff j n` exact definition (u(t) recursion +
+   series division, `W_j = -u^(5-j)/(Q + uQ')`,
+   `Q = 1 + u + … + u¹² + u¹³/4`), odd `n` vanish,
+   majorant `v₂(c_{j,n}) ≥ -n/6 - C` (riskiest lemma;
+   any slope `< 1/3` suffices).
+3. O2c: cubic algebra `K`, coordinate norm, explicit trace
+   + bound, `t_cub` decay `‖t_cub^(3m+r)‖ ≤ 2^(1-m)`,
+   `t_lin = b(β)/(2β⁷)`, `v₂(t_lin) = 1`,
+   `t_lin/2 ≡ 101 (mod 256)`.
+4. O2d/O2e: the six `C7InfCertObligations` fields for
+   `Lin := TinfLin`, `Cub := TinfCub` exact tsums:
+   `lin0/cub0` bound-only; `lin4 ≡ 8`, `cub4 ≡ 6 (mod 16)`;
+   `lin5 ≡ 6`, `cub5 ≡ 2 (mod 16)` jointly (cancellation
+   `6 + 2 = 8`, `v₂(L₅) = 3` record).  Finite sums
+   `n ≤ N ≈ 60` (slope `1/6`) as `ZMod (2^k)` congruences
+   + tails via §1 `errGe_tsum_sub_finite` once term bounds
+   are in `ErrGe` form.
+5. `vanishes` at `lcertOf (taffOf α₁ α₂) TinfLin TinfCub`
+   (identification + annihilation; no Mathlib path).
+   Tier-1 audit item `c7_log_val4/c7_log_val_zero_add_five`
+   is discharged modulo 1+4 above; assembly wiring (O2f)
+   is `coreOfAffineInf` + `no_repunit_fourteen_solution_shrunk`.
+
+## Check command needed (coordinator, serialized, one Lean)
+
+Stage after `h2_c7_coleman_formal`, `h2_c7_disk_coeffs`,
+`h2_c7_integral_def`, `h2_c7_log_vanishes` (in that order),
+then this file as `h2_c7_log_tsum_cert.lean`; same LEAN_PATH
+recipe as the log-vanishes footer.  Expected: exit 0,
+`#print axioms` standard-3, no `sorry`.
+Wave check outcome: 25 errors, no errors at former risks
+(i)--(v) (summability instance/name, `sum_add_tsum_nat_add`,
+`Metric.tendsto_atTop`/`exists_pow_lt_of_lt_one`, Fin-`show`
+reductions, `ring_nf` identities, `range 4` expansion all
+passed), so those risks are retired.  The 25 errors and
+fixes, by root cause:
+(a) `simp` normalises `-0`, `0*y`, `x*0`, `0/y`, `x/0` to `0`
+but does not unfold the `ErrGe` abbrev, leaving
+`ErrGe _ 0` (lines 143/154/156/169/171/173): now
+`simp only [...]`/`rw [...]` + `exact errGe_zero _`
+(footer (viii) fallback, generalised).
+(b) `norm_le_of_errGe` logic gap (188): the right branch
+`k ≤ v₂(0) = 0` does not imply `x ≠ 0` when `k ≤ 0`;
+now split on `x = 0` before casing on `ErrGe`.
+(c) `errGe_tsum` `linarith` (208): `hnorm` base is
+`((2:ℕ):ℝ)`, `hlt'` base is `(2:ℝ)` -- distinct atoms;
+now `push_cast at hnorm` first.
+(d) `summable_of_errGe_linear` (235): `inv_pow` needs the
+`(2⁻¹)^N` form; now `rw [..., one_div, inv_pow]`, which
+closes by `rfl` (trailing `norm_num` dropped).
+(e) `valuation_natCast_two_pow_mul_odd` (268): goal was
+already `↑k = ↑k` before `Nat.cast_ofNat`; dropped it
+(footer (vi) cast alignment otherwise passed).
+(f) `sub_padicValNat_ge_four` (329, footer (vii)):
+`push_cast` on the goal alone rewrote
+`↑(padicValNat 2 (4q))` to a `padicValRat` atom
+disconnected from the ℕ hypothesis `h2`; now cast `h2`
+to `h2'` first and `push_cast at h2' ⊢` so both sides
+rewrite identically.
+(g) `rootDataOfHenselApprox` (477/496, 3 errors each):
+implicit `k m` of `valuation_ofNat_eq` were still
+metavariables when the `norm_num` arguments elaborated;
+now pinned `(k := 2) (m := 595)` / `(k := 1) (m := 737)`,
+as at every other call site.
+(h) `omega` cannot see the structure field `R.α₁_val`
+(522/702/711): now `(1 ≤ 2).trans R.α₁_val`.
+(i) `h.le` vs `h.ge` (576/583/636): for
+`h : v₂((4:ℕ)) = 2`, `h.le : v₂ ≤ 2`; the `ErrGe`
+right branch needs `h.ge : 2 ≤ v₂` (as already at 591).
+(j) `errGe_mono (by norm_num) (by simpa using ...)`
+(595/652): the upper index `l` is a metavariable when
+the `norm_num` block elaborates, since `hx` is a tactic
+block; now the inequality type is pinned,
+`show (0:ℤ) ≤ 2` / `show (4:ℤ) ≤ 5`.
+Remaining warnings only (not errors): `push_neg`
+deprecated x2, `def` returning a Prop x2
+(`obligationsOfAffine`, `coreOfAffineInf`), one
+unnecessary-`simpa` linter note.  Recheck risk is now
+confined to the fix sites above; if `push_cast at hnorm`
+does not normalise `((2:ℕ):ℝ)` to `(2:ℝ)`, fallback is
+`exact absurd hnorm (not_le_of_gt hlt')` (defeq bases).
+-/

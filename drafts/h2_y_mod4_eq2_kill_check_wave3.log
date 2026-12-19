@@ -1,0 +1,76 @@
+/tmp/r1h2_wave/h2_y_mod4_eq2_kill.lean:369:39: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/tmp/r1h2_wave/h2_y_mod4_eq2_kill.lean:369:39: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/tmp/r1h2_wave/h2_y_mod4_eq2_kill.lean:478:48: warning: Unused tactic linter: `push_cast at hnormα` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/tmp/r1h2_wave/h2_y_mod4_eq2_kill.lean:513:83: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/tmp/r1h2_wave/h2_y_mod4_eq2_kill.lean:513:83: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/tmp/r1h2_wave/h2_y_mod4_eq2_kill.lean:618:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/r1h2_wave/h2_y_mod4_eq2_kill.lean:623:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/r1h2_wave/h2_y_mod4_eq2_kill.lean:627:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/r1h2_wave/h2_y_mod4_eq2_kill.lean:631:18: warning: Variable name `hsol` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hsol
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/r1h2_wave/h2_y_mod4_eq2_kill.lean:873:50: warning: This simp argument is unused:
+  h256z
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ZMod.natCast_mod, Nat.cast_mul, Nat.cast_add, Nat.cast_sub hsub5, Nat.cast_sub hsub1,
+    Nat.cast_sub hsub2, Nat.cast_sub hsub3, Nat.cast_sub hsub4, Nat.cast_ofNat, Nat.cast_one, h16z, h15z, hyt1sq_z]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/r1h2_wave/h2_y_mod4_eq2_kill.lean:884:50: warning: This simp argument is unused:
+  h256z
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ZMod.natCast_mod, Nat.cast_mul, Nat.cast_add, Nat.cast_sub hsub6, Nat.cast_sub hsub1,
+    Nat.cast_sub hsub2, Nat.cast_sub hsub3, Nat.cast_sub hsub4, Nat.cast_ofNat, Nat.cast_one, h16z, h15z, hyt1sq_z]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/r1h2_wave/h2_y_mod4_eq2_kill.lean:975:62: warning: Variable name `hx` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hx
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/r1h2_wave/h2_y_mod4_eq2_kill.lean:975:75: warning: Variable name `hy` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hy
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/r1h2_wave/h2_y_mod4_eq2_kill.lean:1532:25: warning: This simp argument is unused:
+  Eisen.conj_ω
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Eisen.ω, Eisen.ofInt, sq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/r1h2_wave/h2_y_mod4_eq2_kill.lean:1539:25: warning: This simp argument is unused:
+  Eisen.conj_ω
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Eisen.ω, Eisen.ofInt, sq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/r1h2_wave/h2_y_mod4_eq2_kill.lean:1512:41: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'GoormaghtighH2YMod4Eq2.h2_y_mod4_eq2_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]

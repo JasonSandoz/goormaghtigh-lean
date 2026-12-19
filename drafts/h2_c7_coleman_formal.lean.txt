@@ -1,0 +1,621 @@
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.FinCases
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Data.Nat.Prime.Basic
+import Mathlib.Data.Nat.Choose.Basic
+import Mathlib.Data.ZMod.Basic
+import Mathlib.NumberTheory.Padics.PadicNumbers
+import Mathlib.Analysis.Normed.Group.Ultra
+
+/-!
+# Goormaghtigh H2, `t = 7`: C₇ Coleman formalisation, shrunk hypotheses
+
+Status (2026-12-19, checked once: sole error was the line-408
+`omega` in `disk_term_norm_le` — `push_cast` had rewritten
+`↑(m + 2)` to `↑m + 2` inside the goal valuation, disconnecting it
+from `hge`; explicit bridged bound `hge'` now supplied, recheck
+owed, NOT green): successor to
+`drafts/h2_c7_exact3.lean.txt` (checked conditional).  Goal: shrink
+the labelled hypotheses as far as Lean-feasible, replacing the old
+`exact3` field — which was essentially the conclusion
+(`rank ≤ 1 → … → rational_points ⊆ {(0,0), (-1,0)}`, and did not even
+mention `ann_vanishes`/`coleman_log`) — by explicit, separately
+dischargeable inputs, and proving everything downstream of them.
+
+Curve `C₇ : x² + x = S(y)`, `S(y) = y + … + y¹³`, equivalently
+`X² = f(y) = 1 + 4S(y)`, `X = 2x + 1`, genus `g = 6`.
+Differential `ω = ω₀ + a₄ω₄ + ω₅`, `ω_j = y^j dy / X`.
+
+⚠️ Corrected Coleman valuations (see `drafts/h2_c7_exact3.md`,
+`drafts/h2_c7_saturation.out` §D): `v₂(L₀..L₅) = (1,1,5,2,1,3)`.
+The earlier `(1,1,4,2,3,1)` came from an unconverged cubic-infinity
+series in `drafts/h2_c7_coleman.py` and must not be used; with it
+`L₀/L₅` has valuation `-2`, not a unit.  Only `v₂(L₀)=v₂(L₄)=1`,
+`v₂(L₅)=3` are load-bearing here, so only those three are fields.
+
+What is now PROVED from the labelled inputs (intended; check owed):
+* annihilator identification: `a₄ := -(L₀+L₅)/L₄` is *defined*, and
+  `a₄` a 2-adic unit + `L₀ + a₄L₄ + L₅ = 0` are derived from the
+  three valuations alone (strict ultrametric lemma proved below).
+  Old fields `ann_a4/ann_a4_val/ann_vanishes` are gone.
+* disk unique-zero: for any coefficient sequence `d` with `d₀=1`,
+  `v₂(d₁) ≥ 1`, `v₂(d_m) ≥ 0` (`DiskCoeffs`), the disk integral
+  `diskIntegral d y = y + ∑' m, d_{m+1} y^{m+2}/(m+2)` is nonzero
+  for `y ≠ 0`, `v₂(y) ≥ 1` (termwise tail bound
+  `padic2_tail_strict_deg1` + ultrametric `tsum` bound; no
+  summability hypothesis needed for the bound).  This covers both
+  affine disks (`d₁ = -2`, from `1/X = ±(1 - 2y + 4y² - …)`) and the
+  `∞` disk (`e₁ = 0`, `ω = (-1 + (2-a₄)t² + …)dt`, `t = X/(2y⁷)`),
+  since in both cases the `m=1` coefficient is even and all
+  coefficients are 2-integral.  Old `c₀` odd / `c₁` even / `c₅` odd
+  bookkeeping is absorbed into `DiskCoeffs`.
+* integral points: `y` even is proved (parity), so every integral
+  point lies in an affine disk — no disk-cover field and no `∞`
+  disk are needed for the repunit application.  The old
+  `rational_points` set field is gone; points are quantified.
+* rational points: same conclusion over `ℚ` from three explicit
+  extra hypotheses (vanishing, `∞`-disk coefficients, disk cover
+  with the `∞` expansion), stated in the theorem, not hidden.
+* `rank = 1` from Selmer fields (as before); finite-index
+  absorption (`D₀ = nG`, `n ≠ 0` ⇒ saturation unnecessary) as an
+  explicit scalar lemma.
+
+What remains LABELLED (fields/hypotheses, NOT axioms), and why:
+(O1) `rank/selmer_dim` fields: `dim Sel⁽²⁾ = 1` unconditional
+  computation (`drafts/h2_c7_selmer.md`, `bnfcertify = 1`); Mathlib
+  has no Jacobian 2-descent/Selmer, so this cannot be formalised
+  yet.  Note `rank` is now logically inert downstream: it enters
+  only through (O3) mathematically.
+(O2) `log_val0/4/5`: Coleman log valuations, unconditional
+  computation (`drafts/h2_c7_saturation.py` §D, stable trunc
+  40–240, `±63D₀`, `factorpadic` `O(2⁶⁰)/O(2¹²⁰)`,
+  `L/2 mod 256 = (179,31,240,202,241,52)`, `a₄ ≡ 169 mod 256`).
+  Mathlib has no Coleman integration / formal-group log of `J`.
+(O3) `integral_vanishes`: `∫_∞^q ω = 0` for integral `q`.  This is
+  where rank 1 + `D₀` finite index (torsion trivial:
+  `gcd(#J(𝔽₃), #J(𝔽₅)) = gcd(848, 14791) = 1`; index `n` odd;
+  saturation at odd `ℓ ≤ 100`, `ℓ ≠ 67`, computed but *not*
+  needed — see `finite_index_absorption`) + Coleman log being a
+  homomorphism `J(ℚ) → ℚ₂⁶` enter.  No Jacobian in Mathlib.
+(O4) `disk_coeffs_ok` + `affine_expansion`: existence of the
+  coefficient sequence with `DiskCoeffs` bounds and the expansion
+  `∫_∞^q ω = ε·(diskIntegral d y + (L₀ + a₄L₄ + L₅))`, `ε = ±1`
+  by disk (`(0,0)` vs `(0,-1)`, hyperelliptic involution; centre
+  constants `±L_ω`).  The coefficient bounds are elementary
+  (`central_binom_even` ⇒ `1/X` coefficients even past `d₀`;
+  finite initial coefficients certified below), but identifying
+  the Coleman integral with the tiny-integral power series on the
+  disk is Coleman theory, absent from Mathlib.  The expansion is
+  stated with the centre constant explicit so that the derived
+  `ann_vanishes` is what kills it.
+(O5, rational only) `integralQ` vanishing + disk cover + `∞`
+  coefficients `e`: same Coleman content over `ℚ`, plus the
+  residue-disk cover of `C₇(ℚ₂)` by the three `𝔽₂`-disks and the
+  `t`-expansion at `∞`.  Not needed for `y ≥ 2` repunit closure.
+
+Companion notes: `drafts/h2_c7_coleman_formal.md`.
+-/
+
+namespace GoormaghtighH2C7ColemanFormal
+
+instance : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+
+/-- Local repunit, matching `Goormaghtigh.repunit`. -/
+def repunit (a n : ℕ) : ℕ := ∑ i ∈ Finset.range n, a ^ i
+
+/-- `S(y) = y + … + y¹³`, right side of `C₇ : x² + x = S(y)`. -/
+def S {R : Type*} [CommSemiring R] (y : R) : R :=
+  ∑ j ∈ Finset.range 13, y ^ (j + 1)
+
+theorem repunit_fourteen (y : ℕ) :
+    repunit y 14 = S y + 1 := by
+  simp [repunit, S, Finset.sum_range_succ]
+  ring
+
+theorem curve_of_repunit_fourteen {x y : ℕ}
+    (hsol : x ^ 2 + x + 1 = repunit y 14) :
+    (x : ℤ) ^ 2 + x = S (y : ℤ) := by
+  rw [repunit_fourteen] at hsol
+  have hsolZ : (x : ℤ) ^ 2 + x + 1 = S (y : ℤ) + 1 := by
+    have h := congrArg (fun n : ℕ => (n : ℤ)) hsol
+    simpa [S] using h
+  linarith
+
+theorem known_points_on_curve :
+    (0 : ℤ) ^ 2 + 0 = S 0 ∧ (-1 : ℤ) ^ 2 + (-1) = S 0 := by
+  norm_num [S]
+
+/-! ## Finite certificates (proved here, intended)
+
+These pin down the computational inputs' arithmetic shape.  They
+are provenance certificates: the load-bearing labelled fields are
+(O1)–(O5) above, not these identities. -/
+
+/-- Exactly three `𝔽₂`-disks: affine `C₇(𝔽₂) = {(0,0), (0,1)}`
+(in `(y,x)`), plus `∞`. -/
+theorem c7_mod2_exact_three (y x : ZMod 2)
+    (hpt : x ^ 2 + x = S y) :
+    (y = 0 ∧ x = 0) ∨ (y = 0 ∧ x = 1) := by
+  have hlhs : x ^ 2 + x = 0 := by fin_cases x <;> decide
+  rw [hlhs] at hpt
+  have hy : y = 0 ∨ y = 1 := (by decide : ∀ z : ZMod 2, z = 0 ∨ z = 1) y
+  have hx : x = 0 ∨ x = 1 := (by decide : ∀ z : ZMod 2, z = 0 ∨ z = 1) x
+  rcases hy with rfl | rfl
+  · rcases hx with rfl | rfl
+    · exact Or.inl ⟨rfl, rfl⟩
+    · exact Or.inr ⟨rfl, rfl⟩
+  · exfalso
+    have hrhs : S (1 : ZMod 2) = 1 := by decide
+    rw [hrhs] at hpt
+    exact zero_ne_one hpt
+
+/-- Smooth at `p = 2` in the `x`-model: `2x + 1 = 1` mod `2`.
+(The `X² = f(y)` model is singular at `2`.) -/
+theorem smooth_at_two : ∀ x : ZMod 2, 2 * x + 1 = 1 := by decide
+
+/-- `disc f = 2²⁴ · 17 · 30337082355658157` factorisation arithmetic
+(the value itself is part of (O1)'s computation). -/
+theorem disc_value_factorisation :
+    2 ^ 24 * 17 * 30337082355658157 = 8652520319341317276565504 := by
+  norm_num
+
+/-- Torsion certificate shape: `#J(𝔽₃) = 848`, `#J(𝔽₅) = 14791`
+(PARI `hyperellcharpoly`, cross-checked by point counts), and
+`gcd = 1`, so `J(ℚ)_tors = 0` by injectivity of reduction on
+prime-to-`p` torsion (that implication is (O3) content). -/
+theorem torsion_gcd_certificate : Nat.gcd 848 14791 = 1 := by decide
+
+/-- Saturation obstruction sample (`ℓ = 3` at `p = 7`):
+`#J(𝔽₇) = 149352 = 3 · 49784` with `3 ∤ 49784`; maximal order of
+`49784·D₀ mod 7` then obstructs `3 ∣ n` for `D₀ = nG`.  Full table
+in `drafts/h2_c7_saturation.out` §B; not needed for (O3), see
+`finite_index_absorption`. -/
+theorem saturation_obstruction_sample :
+    149352 = 3 * 49784 ∧ 49784 % 3 = 2 := by norm_num
+
+/-- Annihilator residue certificate: from `L/2 mod 256 =
+(179,31,240,202,241,52)` one gets `a₄ = -(L₀+L₅)/L₄ ≡
+-(179+52)/241 mod 256`, and `169` is that residue:
+`169 · 241 + 231 = 160 · 256` with `231 = 179 + 52`.  In
+particular `a₄` is odd, matching `annA4_valuation` below. -/
+theorem a4_residue_certificate :
+    (179 : ℤ) + 52 = 231 ∧ 169 * 241 + 231 = 160 * 256 := by norm_num
+
+/-- Affine disk initial coefficients: `X = H(y) = √(1+4S(y)) =
+1 + 2y + 0y² + 2y³ - 2y⁴ + …` and `1/H = 1 - 2y + 4y² - 10y³ +
+26y⁴ - …`; convolution identities through `y⁴`.  Hence the
+affine coefficient sequence `d_m` of `ω = (1 + a₄y⁴ + y⁵)/H`
+satisfies `d₀ = 1`, `d₁ = -2` (even), and `d_m ∈ ℤ₂` once
+`a₄ ∈ ℤ₂` — the general evenness/integrality is
+`central_binom_even` plus `(1+4S)^(-1/2) = ∑ (-1)^k C(2k,k) S^k`;
+packaging that as `DiskCoeffs` is part of (O4). -/
+theorem hinv_initial_coefficients :
+    (2 : ℤ) * 1 + 1 * (-2) = 0 ∧
+    0 * 1 + 2 * (-2) + 1 * 4 = 0 ∧
+    2 * 1 + 0 * (-2) + 2 * 4 + 1 * (-10) = 0 ∧
+    (-2) * 1 + 2 * (-2) + 0 * 4 + 2 * (-10) + 1 * 26 = 0 := by
+  norm_num
+
+/-- Every non-constant coefficient of `(1 + 4S)^(-1/2)` in
+`ℤ₂[[y]]` is even: the `k ≥ 1` term is `(-1)^k C(2k,k) S^k` and
+`C(2k,k)` is even.  This is the elementary core of the affine
+`DiskCoeffs` bounds in (O4). -/
+theorem central_binom_even {k : ℕ} (hk : 1 ≤ k) :
+    2 ∣ Nat.choose (2 * k) k := by
+  obtain ⟨m, rfl⟩ : ∃ m, k = m + 1 := ⟨k - 1, by omega⟩
+  have hsymm : Nat.choose (2 * m + 1) (m + 1) = Nat.choose (2 * m + 1) m := by
+    have := Nat.choose_symm (show m ≤ 2 * m + 1 by omega)
+    simpa [show 2 * m + 1 - m = m + 1 by omega] using this
+  have hrec : Nat.choose (2 * (m + 1)) (m + 1) =
+      Nat.choose (2 * m + 1) m + Nat.choose (2 * m + 1) (m + 1) := by
+    rw [show 2 * (m + 1) = (2 * m + 1) + 1 by omega]
+    exact Nat.choose_succ_succ (2 * m + 1) m
+  rw [hrec, hsymm]
+  exact ⟨Nat.choose (2 * m + 1) m, by omega⟩
+
+/-! ## Tail bound (exact-3 core, copied shape) -/
+
+private theorem two_pow_ge_add_two : ∀ e : ℕ, 3 ≤ e → e + 2 ≤ 2 ^ e
+  | 0, h => by omega
+  | 1, h => by omega
+  | 2, h => by omega
+  | 3, _ => by norm_num
+  | e + 4, _ => by
+    have ih := two_pow_ge_add_two (e + 3) (by omega)
+    rw [pow_succ]; omega
+
+/-- For disk parameter of valuation `k ≥ 1`, a tail term
+`bₙ tⁿ / n` with `n ≥ 3`, `bₙ` integral, `2^e ∣ n` has valuation
+`≥ nk - e ≥ k + 1 > k`. -/
+theorem padic2_tail_strict_deg1 {n k e : ℕ} (hn : 3 ≤ n) (hk : 1 ≤ k)
+    (hdvd : 2 ^ e ∣ n) : k + e + 1 ≤ n * k := by
+  have hmul : (n - 1) ≤ (n - 1) * k := Nat.le_mul_of_pos_right (n - 1) (by omega)
+  have hsplit : n * k = (n - 1) * k + k := by
+    calc n * k = ((n - 1) + 1) * k := by congr 1; omega
+      _ = (n - 1) * k + k := by ring
+  match e with
+  | 0 => omega
+  | 1 =>
+    have h4 : 4 ≤ n := by obtain ⟨q, rfl⟩ := hdvd; omega
+    omega
+  | 2 =>
+    have h4 : 4 ≤ n := Nat.le_of_dvd (by omega) hdvd
+    omega
+  | e + 3 =>
+    have hle : 2 ^ (e + 3) ≤ n := Nat.le_of_dvd (by omega) hdvd
+    have h2 := two_pow_ge_add_two (e + 3) (by omega)
+    omega
+
+/-! ## 2-adic valuation lemmas (missing from Mathlib API surface)
+
+Careful: Mathlib's `Padic.valuation 0 = 0` by convention, so
+valuation statements must carry nonvanishing where needed. -/
+
+theorem valuation_neg (x : ℚ_[2]) : (-x).valuation = x.valuation := by
+  by_cases hx : x = 0
+  · simp [hx]
+  · have h1 : ‖-x‖ = ‖x‖ := norm_neg x
+    rw [Padic.norm_eq_zpow_neg_valuation (neg_ne_zero.mpr hx),
+      Padic.norm_eq_zpow_neg_valuation hx] at h1
+    have h2 : (-x).valuation = x.valuation := by
+      have h3 := (zpow_right_inj₀ (show (0 : ℝ) < 2 by norm_num)
+        (show (2 : ℝ) ≠ 1 by norm_num)).mp h1
+      omega
+    exact h2
+
+theorem ne_zero_of_valuation_eq {x : ℚ_[2]} {v : ℤ}
+    (hv : x.valuation = v) (hv0 : v ≠ 0) : x ≠ 0 := by
+  rintro rfl
+  simp at hv
+  exact hv0 hv.symm
+
+/-- Strict ultrametric: smaller valuation wins. -/
+theorem valuation_add_eq_of_lt {x y : ℚ_[2]} (hx : x ≠ 0)
+    (h : x.valuation < y.valuation) :
+    (x + y).valuation = x.valuation := by
+  have hxy : x + y ≠ 0 := by
+    intro h0
+    have : x = -y := eq_neg_of_add_eq_zero_left h0
+    rw [this, valuation_neg] at h
+    exact lt_irrefl _ h
+  have h1 := Padic.le_valuation_add hxy
+  have h2 := Padic.le_valuation_add (x := x + y) (y := -y) (by simpa using hx)
+  rw [add_neg_cancel_right, valuation_neg] at h2
+  omega
+
+/-! ## Annihilator identification (derived, not assumed) -/
+
+/-- `a₄ := -(L₀ + L₅)/L₄`, so `ω = ω₀ + a₄ω₄ + ω₅` annihilates
+the Coleman log vector `L` by construction. -/
+noncomputable def annA4 (L : Fin 6 → ℚ_[2]) : ℚ_[2] :=
+  -(L 0 + L 5) / L 4
+
+theorem annA4_valuation {L : Fin 6 → ℚ_[2]}
+    (h0 : (L 0).valuation = 1) (h4 : (L 4).valuation = 1)
+    (h5 : (L 5).valuation = 3) :
+    (annA4 L).valuation = 0 := by
+  have hL0 : L 0 ≠ 0 := ne_zero_of_valuation_eq h0 (by norm_num)
+  have hL4 : L 4 ≠ 0 := ne_zero_of_valuation_eq h4 (by norm_num)
+  have hsum_val : (L 0 + L 5).valuation = 1 := by
+    rw [valuation_add_eq_of_lt hL0 (by rw [h0, h5]; norm_num), h0]
+  have hsum : L 0 + L 5 ≠ 0 := ne_zero_of_valuation_eq hsum_val (by norm_num)
+  unfold annA4
+  rw [div_eq_mul_inv, Padic.valuation_mul (neg_ne_zero.mpr hsum)
+    (inv_ne_zero hL4), valuation_neg, Padic.valuation_inv, hsum_val, h4]
+  norm_num
+
+theorem ann_vanishes {L : Fin 6 → ℚ_[2]}
+    (h4 : (L 4).valuation = 1) :
+    L 0 + annA4 L * L 4 + L 5 = 0 := by
+  have hL4 : L 4 ≠ 0 := ne_zero_of_valuation_eq h4 (by norm_num)
+  unfold annA4
+  rw [div_mul_cancel₀ _ hL4]
+  ring
+
+/-- Saturation is unnecessary: if `D₀ = nG` with `n ≠ 0` and `ω`
+annihilates `log D₀ = n • log G`, then `ω` annihilates `log G`
+(and hence `J(ℚ)`, rank 1, torsion mapping to `0`).  The computed
+saturation table (`ℓ ∤ n` for odd `ℓ ≤ 100`, `ℓ ≠ 67`) is
+therefore evidence about `n`, not a logical input to (O3). -/
+theorem finite_index_absorption {n : ℤ} (hn : n ≠ 0) {g : ℚ_[2]}
+    (h : (n : ℚ_[2]) * g = 0) : g = 0 := by
+  have hn' : (n : ℚ_[2]) ≠ 0 := by exact_mod_cast hn
+  exact (mul_eq_zero.mp h).resolve_left hn'
+
+/-! ## Disk integral and unique zero
+
+`diskIntegral d y` is the tiny integral on a residue disk with
+parameter `y` (affine: `y` itself; `∞`: `t = X/(2y⁷)`, overall
+sign absorbed by the caller), normalised so the leading term is
+`y`: i.e. `∫ (1 + d₁y + d₂y² + …) dy`.  Affine: `d_m` are the
+coefficients of `(1 + a₄y⁴ + y⁵)/H(y)`, `d₀ = 1`, `d₁ = -2`.
+Infinity: `-(ω/dt) = 1 + 0·t + (a₄-2)t² + 0·t³ + (3-3a₄)t⁴ + …`
+from `ω₅ = (-1 + 2t² - 3t⁴ + 4t⁶ - …)dt`,
+`ω₄ = (-t² + 3t⁴ - 6t⁶ + …)dt`, `ω₀ = (-t¹⁰ + …)dt`
+(`drafts/h2_c7_exact3.md` §Coleman; series in `t`, not in `u=1/y`
+— the `u`-series does not converge 2-adically on the cubic
+points, which was the source of the spurious valuations).
+In both cases `DiskCoeffs` holds; identifying the Coleman
+integral with this series is (O4)/(O5). -/
+
+/-- Coefficient bounds that make the disk kill work.  `d₀ = 1` is
+identification/provenance; the proof uses `d₁` even and all
+`d_m` 2-integral. -/
+def DiskCoeffs (d : ℕ → ℚ_[2]) : Prop :=
+  d 0 = 1 ∧ 1 ≤ (d 1).valuation ∧ ∀ m, 0 ≤ (d m).valuation
+
+noncomputable def diskIntegral (d : ℕ → ℚ_[2]) (y : ℚ_[2]) : ℚ_[2] :=
+  y + ∑' m : ℕ, d (m + 1) * y ^ (m + 2) / ((m + 2 : ℕ) : ℚ_[2])
+
+theorem diskIntegral_zero (d : ℕ → ℚ_[2]) : diskIntegral d 0 = 0 := by
+  simp [diskIntegral]
+
+/-- Termwise tail bound: every tail term has norm `≤ 2^{-(k+1)}`
+where `k = v₂(y) ≥ 1`.  The `m = 0` term uses `d₁` even
+(`v₂(d₁y²/2) ≥ 1 + 2k - 1 ≥ k+1`); `m ≥ 1` uses
+`padic2_tail_strict_deg1` with `n = m+2 ≥ 3`.  This is where the
+old template's hypotheses on `c₂, c₃, c₄` are discharged: no
+condition on them beyond integrality is needed. -/
+theorem disk_term_norm_le {d : ℕ → ℚ_[2]} (hd : DiskCoeffs d)
+    {y : ℚ_[2]} (hy : y ≠ 0) (hk : 1 ≤ y.valuation) (m : ℕ) :
+    ‖d (m + 1) * y ^ (m + 2) / ((m + 2 : ℕ) : ℚ_[2])‖
+      ≤ (2 : ℝ) ^ (-(y.valuation + 1)) := by
+  obtain ⟨-, hd1, hdint⟩ := hd
+  by_cases hdm : d (m + 1) = 0
+  · simp only [hdm, zero_mul, zero_div, norm_zero]
+    exact zpow_nonneg (by norm_num) _
+  · have hcast : ((m + 2 : ℕ) : ℚ_[2]) ≠ 0 := by
+      exact_mod_cast (by omega : m + 2 ≠ 0)
+    have hterm : d (m + 1) * y ^ (m + 2) / ((m + 2 : ℕ) : ℚ_[2]) ≠ 0 :=
+      div_ne_zero (mul_ne_zero hdm (pow_ne_zero _ hy)) hcast
+    have hval : (d (m + 1) * y ^ (m + 2) / ((m + 2 : ℕ) : ℚ_[2])).valuation
+        = (d (m + 1)).valuation + (m + 2 : ℕ) * y.valuation
+          - (padicValNat 2 (m + 2) : ℤ) := by
+      rw [div_eq_mul_inv,
+        Padic.valuation_mul (mul_ne_zero hdm (pow_ne_zero _ hy))
+          (inv_ne_zero hcast),
+        Padic.valuation_mul hdm (pow_ne_zero _ hy),
+        Padic.valuation_pow, Padic.valuation_inv, Padic.valuation_natCast]
+      push_cast
+      ring
+    have hge : y.valuation + 1
+        ≤ (d (m + 1) * y ^ (m + 2) / ((m + 2 : ℕ) : ℚ_[2])).valuation := by
+      rw [hval]
+      rcases Nat.eq_zero_or_pos m with rfl | hm
+      · have he : padicValNat 2 (0 + 2) = 1 := by
+          norm_num [padicValNat_self]
+        rw [he]
+        push_cast
+        omega
+      · have hdvd : 2 ^ padicValNat 2 (m + 2) ∣ m + 2 :=
+          (padicValNat_dvd_iff_le (show m + 2 ≠ 0 by omega)).2 le_rfl
+        have htail := padic2_tail_strict_deg1 (n := m + 2)
+          (k := y.valuation.toNat) (e := padicValNat 2 (m + 2))
+          (by omega) (by omega) hdvd
+        have hk' : (y.valuation.toNat : ℤ) = y.valuation :=
+          Int.toNat_of_nonneg (by omega)
+        have htailZ : ((y.valuation.toNat + padicValNat 2 (m + 2) + 1 : ℕ) : ℤ)
+            ≤ (((m + 2) * y.valuation.toNat : ℕ) : ℤ) := by
+          exact_mod_cast htail
+        push_cast at htailZ
+        rw [hk'] at htailZ
+        have := hdint (m + 1)
+        push_cast
+        omega
+    rw [Padic.norm_eq_zpow_neg_valuation hterm]
+    push_cast
+    apply zpow_le_zpow_right₀ (by norm_num : (1 : ℝ) ≤ 2)
+    -- `push_cast` rewrote `↑(m + 2)` to `↑m + 2` inside the goal's
+    -- valuation, so the goal atom differs from `hge`/`hval`'s and
+    -- `omega` cannot see the tail bound (check log, line 408).
+    -- Restate the explicit valuation bound in the goal's cast form
+    -- (with the coefficient bound) before `omega`.
+    have hcast_eq : ((m : ℚ_[2]) + 2) = ((m + 2 : ℕ) : ℚ_[2]) := by
+      push_cast
+      ring
+    have hge' : y.valuation + 1
+        ≤ (d (m + 1) * y ^ (m + 2) / ((m : ℚ_[2]) + 2)).valuation := by
+      rw [hcast_eq]
+      exact hge
+    have : 0 ≤ (d (m + 1)).valuation := hdint (m + 1)
+    omega
+
+/-- Unique zero in the disk: `diskIntegral d y ≠ 0` for
+`y ≠ 0` with `v₂(y) ≥ 1`.  Uses the ultrametric `tsum` bound,
+which needs no summability hypothesis (a non-summable `tsum` is
+`0`); convergence identification is inside (O4)/(O5). -/
+theorem diskIntegral_ne_zero {d : ℕ → ℚ_[2]} (hd : DiskCoeffs d)
+    {y : ℚ_[2]} (hy : y ≠ 0) (hk : 1 ≤ y.valuation) :
+    diskIntegral d y ≠ 0 := by
+  have htail : ‖∑' m : ℕ, d (m + 1) * y ^ (m + 2) / ((m + 2 : ℕ) : ℚ_[2])‖
+      ≤ (2 : ℝ) ^ (-(y.valuation + 1)) :=
+    IsUltrametricDist.norm_tsum_le_of_forall_le_of_nonneg
+      (zpow_nonneg (by norm_num) _)
+      (fun m => disk_term_norm_le hd hy hk m)
+  have hynorm : ‖y‖ = (2 : ℝ) ^ (-y.valuation) := by
+    have h := Padic.norm_eq_zpow_neg_valuation hy
+    push_cast at h
+    exact h
+  have hlt : (2 : ℝ) ^ (-(y.valuation + 1)) < ‖y‖ := by
+    rw [hynorm]
+    exact zpow_lt_zpow_right₀ (by norm_num : (1 : ℝ) < 2) (by omega)
+  intro h0
+  have htail_eq : (∑' m : ℕ, d (m + 1) * y ^ (m + 2) / ((m + 2 : ℕ) : ℚ_[2]))
+      = -y := eq_neg_of_add_eq_zero_right h0
+  rw [htail_eq, norm_neg] at htail
+  linarith
+
+/-! ## Labelled inputs (NOT proved, NOT axioms) -/
+
+structure C7ColemanInputs (L : Fin 6 → ℚ_[2]) where
+  /-- (O1) `rank J(C₇)(ℚ)`, supplied by the 2-descent. -/
+  rank : ℕ
+  rank_ge_one : 1 ≤ rank
+  /-- (O1) `dim_{𝔽₂} Sel⁽²⁾(J/ℚ) = 1`, unconditional computation
+  (`drafts/h2_c7_selmer.md`). -/
+  selmer_dim : ℕ
+  selmer_dim_eq_one : selmer_dim = 1
+  rank_le_selmer : rank ≤ selmer_dim
+  /-- (O2) Coleman log valuations, only the three load-bearing
+  ones.  Full vector `(1,1,5,2,1,3)`; see header warning. -/
+  log_val0 : (L 0).valuation = 1
+  log_val4 : (L 4).valuation = 1
+  log_val5 : (L 5).valuation = 3
+  /-- Coleman integral `∫_∞^{(x,y)} ω` for integral points,
+  `ω = ω₀ + annA4 L · ω₄ + ω₅`. -/
+  integral : ℤ → ℤ → ℚ_[2]
+  /-- (O3) `ω` annihilates `J(ℚ)`: rank 1, `D₀` finite index,
+  torsion trivial, Coleman log a homomorphism.  Saturation of
+  `D₀` is not required (`finite_index_absorption`). -/
+  integral_vanishes : ∀ x y : ℤ, x ^ 2 + x = S y → integral x y = 0
+  /-- Affine disk coefficient sequence of `ω`. -/
+  disk_coeffs : ℕ → ℚ_[2]
+  /-- (O4a) Coefficient bounds: `d₀ = 1`, `d₁ = -2` even,
+  `d_m ∈ ℤ₂`.  Elementary core: `central_binom_even`,
+  `hinv_initial_coefficients`, `annA4_valuation`. -/
+  disk_coeffs_ok : DiskCoeffs disk_coeffs
+  /-- (O4b) Affine disk expansion with centre constant explicit:
+  `∫_∞^q ω = ε·(tiny integral + L_ω)`, `ε = +1` on disk `(0,0)`,
+  `ε = -1` on disk `(0,-1)` (involution flips both the tiny
+  integral and the centre constant `±L_ω`).  Coleman content:
+  integral = centre constant + tiny integral on the residue
+  disk.  Every integral point is in an affine disk because `y`
+  is even (`even_y_of_curve` below) — no cover field needed. -/
+  affine_expansion : ∀ x y : ℤ, x ^ 2 + x = S y →
+    ∃ ε : ℚ_[2], (ε = 1 ∨ ε = -1) ∧
+      integral x y = ε * (diskIntegral disk_coeffs (y : ℚ_[2])
+        + (L 0 + annA4 L * L 4 + L 5))
+
+theorem rank_eq_one {L : Fin 6 → ℚ_[2]} (H : C7ColemanInputs L) :
+    H.rank = 1 := by
+  have hlo := H.rank_ge_one
+  have h := H.rank_le_selmer
+  rw [H.selmer_dim_eq_one] at h
+  omega
+
+theorem annA4_unit {L : Fin 6 → ℚ_[2]} (H : C7ColemanInputs L) :
+    (annA4 L).valuation = 0 :=
+  annA4_valuation H.log_val0 H.log_val4 H.log_val5
+
+/-! ## Integral points (derived) -/
+
+/-- Integral points have `y` even: `x²+x` is even and
+`S(y) ≡ y (mod 2)` (13 odd terms).  Hence no integral point lies
+in the `∞` disk, and the repunit closure needs no (O5). -/
+theorem even_y_of_curve {x y : ℤ} (hpt : x ^ 2 + x = S y) : Even y := by
+  have hcast : (x : ZMod 2) ^ 2 + (x : ZMod 2) = S (y : ZMod 2) := by
+    have h := congrArg (fun n : ℤ => (n : ZMod 2)) hpt
+    simpa [S] using h
+  rcases c7_mod2_exact_three (y : ZMod 2) (x : ZMod 2) hcast with
+    ⟨hy, -⟩ | ⟨hy, -⟩ <;> exact ZMod.intCast_eq_zero_iff_even.mp hy
+
+theorem valuation_intCast_ge_one_of_even {y : ℤ} (hy : Even y) (hy0 : y ≠ 0) :
+    1 ≤ (y : ℚ_[2]).valuation := by
+  rw [Padic.valuation_intCast]
+  have h2 : (2 : ℤ) ^ 1 ∣ y := by
+    obtain ⟨k, hk⟩ := hy
+    exact ⟨k, by rw [hk]; ring⟩
+  rcases (padicValInt_dvd_iff 1 y).mp h2 with h | h
+  · exact absurd h hy0
+  · exact_mod_cast h
+
+/-- Integral points on `C₇` are exactly `(0,0), (-1,0)`,
+conditional on (O1)–(O4).  Proof: `y` even; if `y ≠ 0` then
+`v₂(y) ≥ 1`, the affine expansion and derived `ann_vanishes`
+give `ε · diskIntegral d y = 0`, contradicting
+`diskIntegral_ne_zero`; so `y = 0` and `x(x+1) = 0`. -/
+theorem integral_points {L : Fin 6 → ℚ_[2]} (H : C7ColemanInputs L)
+    {x y : ℤ} (hpt : x ^ 2 + x = S y) :
+    (x = 0 ∧ y = 0) ∨ (x = -1 ∧ y = 0) := by
+  have hy_even := even_y_of_curve hpt
+  have hy0 : y = 0 := by
+    by_contra hy0
+    obtain ⟨ε, hε, hexp⟩ := H.affine_expansion x y hpt
+    rw [H.integral_vanishes x y hpt, ann_vanishes H.log_val4,
+      add_zero] at hexp
+    have hε0 : ε ≠ 0 := by rcases hε with rfl | rfl <;> norm_num
+    have hdisk : diskIntegral H.disk_coeffs (y : ℚ_[2]) = 0 :=
+      (mul_eq_zero.mp hexp.symm).resolve_left hε0
+    have hy_cast : (y : ℚ_[2]) ≠ 0 := by exact_mod_cast hy0
+    exact diskIntegral_ne_zero H.disk_coeffs_ok hy_cast
+      (valuation_intCast_ge_one_of_even hy_even hy0) hdisk
+  subst hy0
+  have hx : x * (x + 1) = 0 := by
+    have h := hpt
+    simp [S] at h
+    have hfac : x * (x + 1) = x ^ 2 + x := by ring
+    rw [hfac]
+    exact h
+  rcases mul_eq_zero.mp hx with hx | hx
+  · exact Or.inl ⟨hx, rfl⟩
+  · exact Or.inr ⟨by linarith, rfl⟩
+
+/-- Conditional `t = 7` closure, both branches: no solution with
+`y ≥ 2`.  Unconditional closure awaits (O1)–(O4) formalisation;
+the computational inputs behind them are already unconditional. -/
+theorem no_repunit_fourteen_solution {L : Fin 6 → ℚ_[2]}
+    (H : C7ColemanInputs L) {x y : ℕ} (hy : 2 ≤ y) :
+    x ^ 2 + x + 1 ≠ repunit y 14 := by
+  intro hsol
+  have hpt := curve_of_repunit_fourteen hsol
+  rcases integral_points H hpt with ⟨-, hy0⟩ | ⟨-, hy0⟩ <;>
+    simp at hy0 <;> omega
+
+/-! ## Rational points (derived from explicit extra hypotheses)
+
+(O5) is stated here, not hidden in a structure: Coleman integral
+over `ℚ` vanishing on rational points, `∞`-disk coefficients, and
+the three-disk cover with expansions.  Affine case reuses
+`H.disk_coeffs`; `∞` case: `∫_∞^q ω = -diskIntegral e t`,
+`t = X/(2y⁷)`, `v₂(t) ≥ 1`, `t ≠ 0` for affine `q` in the `∞`
+disk (centre `∞` has integral `0`, no constant term). -/
+
+theorem rational_points {L : Fin 6 → ℚ_[2]} (H : C7ColemanInputs L)
+    (integralQ : ℚ → ℚ → ℚ_[2])
+    (hvan : ∀ x y : ℚ, x ^ 2 + x = S y → integralQ x y = 0)
+    (e : ℕ → ℚ_[2]) (he : DiskCoeffs e)
+    (hcover : ∀ x y : ℚ, x ^ 2 + x = S y →
+      (∃ ε : ℚ_[2], (ε = 1 ∨ ε = -1) ∧ 1 ≤ (y : ℚ_[2]).valuation ∧
+        integralQ x y = ε * (diskIntegral H.disk_coeffs (y : ℚ_[2])
+          + (L 0 + annA4 L * L 4 + L 5)))
+      ∨ (∃ t : ℚ_[2], t ≠ 0 ∧ 1 ≤ t.valuation ∧
+        integralQ x y = -diskIntegral e t))
+    {x y : ℚ} (hpt : x ^ 2 + x = S y) :
+    (x = 0 ∧ y = 0) ∨ (x = -1 ∧ y = 0) := by
+  have hy0 : y = 0 := by
+    rcases hcover x y hpt with ⟨ε, hε, hk, hexp⟩ | ⟨t, ht, hk, hexp⟩
+    · by_contra hy0
+      rw [hvan x y hpt, ann_vanishes H.log_val4, add_zero] at hexp
+      have hε0 : ε ≠ 0 := by rcases hε with rfl | rfl <;> norm_num
+      have hdisk : diskIntegral H.disk_coeffs (y : ℚ_[2]) = 0 :=
+        (mul_eq_zero.mp hexp.symm).resolve_left hε0
+      have hy_cast : (y : ℚ_[2]) ≠ 0 := by exact_mod_cast hy0
+      exact diskIntegral_ne_zero H.disk_coeffs_ok hy_cast hk hdisk
+    · exfalso
+      rw [hvan x y hpt] at hexp
+      have hdisk : diskIntegral e t = 0 := by
+        have := hexp.symm
+        simpa using this
+      exact diskIntegral_ne_zero he ht hk hdisk
+  subst hy0
+  have hx : x * (x + 1) = 0 := by
+    have h := hpt
+    simp [S] at h
+    have hfac : x * (x + 1) = x ^ 2 + x := by ring
+    rw [hfac]
+    exact h
+  rcases mul_eq_zero.mp hx with hx | hx
+  · exact Or.inl ⟨hx, rfl⟩
+  · exact Or.inr ⟨by linarith, rfl⟩
+
+#print axioms c7_mod2_exact_three
+#print axioms annA4_valuation
+#print axioms diskIntegral_ne_zero
+#print axioms integral_points
+#print axioms rational_points
+#print axioms no_repunit_fourteen_solution
+
+end GoormaghtighH2C7ColemanFormal

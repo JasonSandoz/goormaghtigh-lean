@@ -1,0 +1,558 @@
+-- DRAFT, R1.H2.R1.H2 swarm wave task 3/8: C13 disk coefficients.
+-- NO Lean run by author (serialized by coordinator; staging in
+-- footer).  Minimal imports: the C13 Coleman formal module (for
+-- `DiskCoeffs`, `central_binom_even`, `valuation_neg`,
+-- `annC10D0`, `annC10D0_valuation`) plus the three Mathlib
+-- modules used directly, mirroring the checked
+-- `drafts/h2_c7_disk_coeffs.lean.txt` (EXIT:0,
+-- `h2_c7_disk_coeffs_check_new.log`).
+import h2_c13_coleman_formal
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.NumberTheory.Padics.PadicNumbers
+
+/-!
+# Goormaghtigh H2, `t = 13`: explicit affine disk coefficients
+
+Discharges assembly-v8 fields `c13_disk_coeffs` +
+`c13_disk_coeffs_ok` (`RemainingInputs` in
+`drafts/h2_r1h2_assembly_v8.lean.txt`, 44 fields), i.e. Coleman
+(O4a) in `drafts/h2_c13_coleman_formal.lean.txt`.  It does NOT
+discharge (O4b) `c13_affine_expansion`: identifying the Coleman
+integral with the tiny-integral series remains labelled Coleman
+content, but that field must now be restated with the explicit
+sequence below in place of the formerly free `c13_disk_coeffs`
+(exact integration snippet in the footer; field count 44 → 42).
+The annihilator fields themselves (`c13_ann_coeff` and pattern,
+GRH/kerψ=0-conditional via `h2_vann_mod2.md`) are untouched:
+this file is unconditional *given* the coefficient hypotheses
+stated in `c13DiskCoeffs_ok`, and in fact needs only three of
+them — integrality of all `c_j`, `c₀` a unit, `c₁` even-or-zero.
+The rest of the pattern (`c₂,…,c₉` even-or-zero, `c₁₀`, `c₁₁`
+units) is inert for the affine `DiskCoeffs` bounds, exactly as
+the Coleman file's `disk_term_norm_le` doc records; `c₁₁` a unit
+matters at `∞` (O5), not here.
+
+## ⚠️ Correction: the pattern is mod 2, not an exact 3-term form
+
+The annihilator pattern `c mod 2 = [1,0,0,0,0,0,0,0,0,0,1,1]`
+(`h2_vann_mod2.md` §3, `W = U`, GRH-inherited) says `c₀, c₁₀,
+c₁₁` are units and `c₁,…,c₉` are even-or-zero.  It does **not**
+say `ω = ω₀ + c₁₀ω₁₀ + ω₁₁` exactly: that 3-term differential,
+with `c₁₀ := annC10D0 L = -(L₀ + L₁₁)/L₁₀`, is the `D₀`-only
+annihilator of the Coleman file, which at rank `2–3` is not
+known to annihilate `J(ℚ)` (`h2_vann_mod2.md` §3: "the C₁₃/C₁₉
+examples are not the D₀-only differentials").  Defining the
+disk coefficients from the 3-term form alone would therefore
+**not** discharge the assembly fields: `c13_affine_expansion`
+is about `ω/c₀` for the full `c = c13_ann_coeff`, whose middle
+coefficients are even but not known to be `0`, and whose `c₀,
+c₁₁` are units but not known to be `1`.  Accordingly the main
+definition below is the full 12-coefficient sequence
+`c13DiskCoeffs c`; the 3-term sequence `c13DiskCoeffs3 a b`
+(coefficients of `(1 + ay¹⁰ + by¹¹)/H`) is included afterwards
+as the exact analogue of the checked C7 construction, with
+`a := annC10D0 L`, `b := 1` giving the `D₀`-only differential's
+disk coefficients.  Its `DiskCoeffs` proof is provenance /
+pattern compatibility only and must not be wired into the
+assembly in place of `c13DiskCoeffs c13_ann_coeff`.
+
+Exact `c₁₀` unit data used: `annC10D0_valuation` (Coleman
+file) — `(annC10D0 L).valuation = 0` from `v₂(L₀) = v₂(L₁₀) =
+1`, `v₂(L₁₁) = 2` alone (entries of the (O2) vector
+`v₂(L) = (1,1,2,2,3,2,2,2,2,3,1,2)`), plus
+`annC10D0_vanishes : L₀ + annC10D0 L · L₁₀ + L₁₁ = 0`.  The
+numerical refinement `c₁₀ ≡ 3 (mod 8)` (`h2_c13_coleman.md`)
+is not a Lean field anywhere and is not needed here: a unit
+coefficient at shift `10` is harmless for the tail bound.
+
+## Construction
+
+On either affine disk, `ω/c₀ = (∑_{j=0}^{11} (c_j/c₀) y^j)/H(y)`
+with `ω_j = y^j dy / X`, `X = H(y) = √(1 + 4S(y))`,
+`S(y) = y + … + y²⁵`.  Hence the coefficient sequence of
+`(ω/c₀)/dy` is that of `(∑ (c_j/c₀) y^j) · (1/H)`, where
+
+  `1/H = (1 + 4S)^(-1/2) = ∑_{k≥0} (-1)^k C(2k,k) S^k`
+
+(the `4^k` from `u = 4S` cancels the `4^(-k)` in
+`binom(-1/2,k) = (-1)^k C(2k,k)/4^k`).  Writing `h_m` for the
+coefficient of `y^m` in `1/H`,
+
+  `d_m = ∑_{j=0}^{11} (c_j/c₀) · h_{m-j}`
+        (shifted term `0` if `j > m`),
+
+written out as an explicit 12-term sum below, mirroring the
+checked C7 3-term definition.  `h_m` is the finite sum over
+`k ≤ m` of `(-1)^k C(2k,k) · [y^m]S^k`; the truncation is
+complete, not an approximation, because `S^k` has minimum
+degree `k` (`sPowCoeff_eq_zero_of_lt`), where `[y^m]S^k` is
+defined by the convolution recursion against
+`S = ∑_{j=0}^{24} y^{j+1}` (terms with `j + 1 > m` omitted
+from the recursion sum, as they contribute `[y^{<0}]S^k = 0`;
+this also keeps `decide` for the initial coefficients small,
+unlike a literal `Finset.range 25` recursion).  All `h_m` are
+integers, `h₀ = 1`, `h₁ = -2`, and `h_m` is even for `m ≥ 1`
+(`hCoeff_even`, via `central_binom_even`).  Python-verified
+against `(1 + 4S)g² = 1` coefficientwise to order 15:
+`h = 1, -2, 4, -10, 26, -70, 192, -534, 1500, -4246, 12092,
+-34606, 99442, …` (initial segment agrees with C7, since `S`
+has all coefficients `1`; cf. `hinv_initial_coefficients` in
+the Coleman file).  E.g. symbolically `d₀ = 1`,
+`d₁ = -2 + c₁/c₀`, and for the 3-term form
+`d₁₀ = 12092 + a`, `d₁₁ = -34606 - 2a + b`.
+
+## What is proved (intended; check owed)
+
+`c13DiskCoeffs_ok`: for any `c : Fin 12 → ℚ_[2]` with all
+`c_j` 2-integral, `c₀` a unit (`c₀ ≠ 0`, `v₂(c₀) = 0` — both
+needed, since Mathlib's `Padic.valuation 0 = 0`), and `c₁`
+even-or-zero, `DiskCoeffs (c13DiskCoeffs c)` in the C13 sense:
+`d₀ = 1`, `d₁ = 0 ∨ 1 ≤ v₂(d₁)` (in fact `d₁ = -2 + c₁/c₀`
+with both summands even-or-zero), and `0 ≤ v₂(d_m)` for all
+`m`.  Integrality is termwise: `c_j/c₀` is 2-integral
+(quotient by a unit), `h_{m-j}` is an integer cast, and sums
+of 2-integral terms are 2-integral (zero cases split off
+because of the `valuation 0 = 0` convention).
+
+`c13DiskCoeffs3_ok` / `c13DiskCoeffs3_annC10D0_ok`: the
+3-term analogue, `DiskCoeffs (c13DiskCoeffs3 a b)` for
+2-integral `a, b` (here `d₁ = -2`, `v₂(d₁) = 1`, as in C7),
+specialised to `a = annC10D0 L`, `b = 1` from the three (O2)
+valuations above.  Provenance only; see the correction box.
+-/
+
+namespace GoormaghtighH2C13DiskCoeffs
+
+open GoormaghtighH2C13ColemanFormal
+  (DiskCoeffs central_binom_even valuation_neg annC10D0
+    annC10D0_valuation)
+
+/-- `[y^m] S^k` for `S = y + … + y²⁵`, by convolution recursion
+in `k`: `[y^m] S^{k+1} = ∑_{j=0}^{24} [y^{m-(j+1)}] S^k`,
+terms with `j + 1 > m` omitted (they would contribute
+`[y^{<0}] S^k = 0`), i.e. the sum runs over
+`j < min 25 m`.  An integer. -/
+def sPowCoeff : ℕ → ℕ → ℤ
+  | 0, m => if m = 0 then 1 else 0
+  | k + 1, m =>
+      ∑ j ∈ Finset.range (min 25 m), sPowCoeff k (m - (j + 1))
+
+/-- `S^k` has minimum degree `k`, so the `k`-sum defining
+`hCoeff m` below is complete at `k ≤ m`. -/
+theorem sPowCoeff_eq_zero_of_lt : ∀ {k m : ℕ}, m < k →
+    sPowCoeff k m = 0
+  | 0, m, h => (Nat.not_lt_zero m h).elim
+  | k + 1, m, h => by
+      simp only [sPowCoeff]
+      apply Finset.sum_eq_zero
+      intro j hj
+      rw [Finset.mem_range] at hj
+      exact sPowCoeff_eq_zero_of_lt (by omega)
+
+/-- `h_m = [y^m] (1 + 4S)^(-1/2) = [y^m] 1/H(y)`, as the finite
+sum `∑_{k=0}^{m} (-1)^k C(2k,k) [y^m] S^k`.  An integer. -/
+def hCoeff (m : ℕ) : ℤ :=
+  ∑ k ∈ Finset.range (m + 1),
+    (-1 : ℤ) ^ k * (Nat.choose (2 * k) k : ℤ) * sPowCoeff k m
+
+theorem hCoeff_zero : hCoeff 0 = 1 := by decide
+
+theorem hCoeff_one : hCoeff 1 = -2 := by decide
+
+/-- Initial coefficients, matching `hinv_initial_coefficients`
+in the Coleman file: `1/H = 1 - 2y + 4y² - 10y³ + 26y⁴ - …`.
+Provenance only; `hCoeff_zero`/`hCoeff_one` are load-bearing. -/
+theorem hCoeff_initial :
+    hCoeff 0 = 1 ∧ hCoeff 1 = -2 ∧ hCoeff 2 = 4 ∧
+      hCoeff 3 = -10 ∧ hCoeff 4 = 26 := by decide
+
+/-- Every non-constant coefficient of `1/H` is even: for
+`m ≥ 1` the `k = 0` term is `[y^m] 1 = 0`, and for `k ≥ 1`
+the central binomial coefficient `C(2k,k)` is even. -/
+theorem hCoeff_even {m : ℕ} (hm : 1 ≤ m) : 2 ∣ hCoeff m := by
+  unfold hCoeff
+  apply Finset.dvd_sum
+  intro k _
+  rcases k with _ | k
+  · simp [sPowCoeff, show m ≠ 0 by omega]
+  · obtain ⟨c, hc⟩ := central_binom_even (show 1 ≤ k + 1 by omega)
+    refine ⟨(-1 : ℤ) ^ (k + 1) * (c : ℤ) * sPowCoeff (k + 1) m, ?_⟩
+    rw [hc]
+    push_cast
+    ring
+
+/-! ## 2-integrality is preserved (zero cases split off,
+since `Padic.valuation 0 = 0` by convention; the first three
+lemmas are verbatim from the checked C7 file) -/
+
+theorem valuation_nonneg_intCast (z : ℤ) :
+    0 ≤ ((z : ℚ_[2])).valuation :=
+  (Padic.norm_le_one_iff_val_nonneg _).mp (Padic.norm_int_le_one z)
+
+theorem valuation_nonneg_add {x y : ℚ_[2]}
+    (hx : 0 ≤ x.valuation) (hy : 0 ≤ y.valuation) :
+    0 ≤ (x + y).valuation := by
+  by_cases h : x + y = 0
+  · rw [h]
+    simp [Padic.valuation_zero]
+  · exact le_trans (le_min hx hy) (Padic.le_valuation_add h)
+
+theorem valuation_nonneg_mul {x y : ℚ_[2]}
+    (hx : 0 ≤ x.valuation) (hy : 0 ≤ y.valuation) :
+    0 ≤ (x * y).valuation := by
+  by_cases hx0 : x = 0
+  · rw [hx0]
+    simp [Padic.valuation_zero]
+  · by_cases hy0 : y = 0
+    · rw [hy0]
+      simp [Padic.valuation_zero]
+    · rw [Padic.valuation_mul hx0 hy0]
+      omega
+
+/-- Dividing a 2-integral by a unit stays 2-integral.  Both
+unit hypotheses are needed: `valuation 0 = 0` by convention,
+so `v₂(c₀) = 0` alone does not exclude `c₀ = 0`. -/
+theorem valuation_nonneg_div_unit {x c₀ : ℚ_[2]}
+    (hc₀ : c₀ ≠ 0) (hc₀val : c₀.valuation = 0)
+    (hx : 0 ≤ x.valuation) :
+    0 ≤ (x / c₀).valuation := by
+  by_cases hx0 : x = 0
+  · rw [hx0]
+    simp [Padic.valuation_zero]
+  · rw [div_eq_mul_inv,
+      Padic.valuation_mul hx0 (inv_ne_zero hc₀),
+      Padic.valuation_inv, hc₀val]
+    omega
+
+/-- Even-or-zero is preserved under addition (the C13
+`DiskCoeffs` disjunction at `d₁`). -/
+theorem even_or_zero_add {x y : ℚ_[2]}
+    (hx : x = 0 ∨ 1 ≤ x.valuation)
+    (hy : y = 0 ∨ 1 ≤ y.valuation) :
+    x + y = 0 ∨ 1 ≤ (x + y).valuation := by
+  rcases hx with rfl | hx
+  · simpa using hy
+  · rcases hy with rfl | hy
+    · simpa using Or.inr hx
+    · by_cases h : x + y = 0
+      · exact Or.inl h
+      · exact Or.inr
+          (le_trans (le_min hx hy) (Padic.le_valuation_add h))
+
+/-- Even-or-zero is preserved under division by a unit:
+`c₁/c₀` is even-or-zero given `c₁` even-or-zero, `c₀` a unit. -/
+theorem even_or_zero_div_unit {x c₀ : ℚ_[2]}
+    (hc₀ : c₀ ≠ 0) (hc₀val : c₀.valuation = 0)
+    (hx : x = 0 ∨ 1 ≤ x.valuation) :
+    x / c₀ = 0 ∨ 1 ≤ (x / c₀).valuation := by
+  rcases hx with rfl | hx
+  · exact Or.inl (by simp)
+  · have hx0 : x ≠ 0 := by
+      rintro rfl
+      simp at hx
+    refine Or.inr ?_
+    rw [div_eq_mul_inv,
+      Padic.valuation_mul hx0 (inv_ne_zero hc₀),
+      Padic.valuation_inv, hc₀val]
+    omega
+
+theorem valuation_neg_two : (-2 : ℚ_[2]).valuation = 1 := by
+  rw [valuation_neg]
+  simpa using Padic.valuation_p (p := 2)
+
+/-! ## The full 12-coefficient sequence (assembly discharge) -/
+
+/-- The explicit affine disk coefficient sequence of
+`ω/c₀`, `ω = ∑_{j=0}^{11} c_j ω_j`, i.e. of
+`(∑ (c_j/c₀) y^j)/H(y)`: `d_m = ∑_{j=0}^{11} (c_j/c₀)·h_{m-j}`,
+shifted terms `0` below their shift, written out in full.
+Assembly use: `c := c13_ann_coeff`.  Note this is **not** the
+3-term `D₀`-only sequence `c13DiskCoeffs3` below: the middle
+coefficients `c₁,…,c₉` are even-or-zero by the mod-2 pattern,
+not known to vanish, and `c₀` is a unit, not known to be `1`. -/
+noncomputable def c13DiskCoeffs (c : Fin 12 → ℚ_[2]) (m : ℕ) :
+    ℚ_[2] :=
+  (if 0 ≤ m then (c 0 / c 0) * (hCoeff (m - 0) : ℚ_[2]) else 0)
+    + (if 1 ≤ m then (c 1 / c 0) * (hCoeff (m - 1) : ℚ_[2]) else 0)
+    + (if 2 ≤ m then (c 2 / c 0) * (hCoeff (m - 2) : ℚ_[2]) else 0)
+    + (if 3 ≤ m then (c 3 / c 0) * (hCoeff (m - 3) : ℚ_[2]) else 0)
+    + (if 4 ≤ m then (c 4 / c 0) * (hCoeff (m - 4) : ℚ_[2]) else 0)
+    + (if 5 ≤ m then (c 5 / c 0) * (hCoeff (m - 5) : ℚ_[2]) else 0)
+    + (if 6 ≤ m then (c 6 / c 0) * (hCoeff (m - 6) : ℚ_[2]) else 0)
+    + (if 7 ≤ m then (c 7 / c 0) * (hCoeff (m - 7) : ℚ_[2]) else 0)
+    + (if 8 ≤ m then (c 8 / c 0) * (hCoeff (m - 8) : ℚ_[2]) else 0)
+    + (if 9 ≤ m then (c 9 / c 0) * (hCoeff (m - 9) : ℚ_[2]) else 0)
+    + (if 10 ≤ m then (c 10 / c 0) * (hCoeff (m - 10) : ℚ_[2]) else 0)
+    + (if 11 ≤ m then (c 11 / c 0) * (hCoeff (m - 11) : ℚ_[2]) else 0)
+
+theorem c13DiskCoeffs_zero {c : Fin 12 → ℚ_[2]} (hc₀ : c 0 ≠ 0) :
+    c13DiskCoeffs c 0 = 1 := by
+  simp [c13DiskCoeffs, hCoeff_zero, hc₀]
+
+/-- `d₁ = -2 + c₁/c₀`: the `-2` is `h₁`, the `c₁/c₀` term is
+the shift-`1` contribution against `h₀ = 1`; shifts `≥ 2` do
+not contribute. -/
+theorem c13DiskCoeffs_one {c : Fin 12 → ℚ_[2]} (hc₀ : c 0 ≠ 0) :
+    c13DiskCoeffs c 1 = -2 + c 1 / c 0 := by
+  simp [c13DiskCoeffs, hCoeff_zero, hCoeff_one, hc₀]
+
+/-- One shifted term `(c_j/c₀)·h_{m-j}` (or `0` below its
+shift) is 2-integral given `c_j/c₀` 2-integral. -/
+theorem diskTerm_valuation_nonneg {x : ℚ_[2]}
+    (hx : 0 ≤ x.valuation) (j m : ℕ) :
+    0 ≤ (if j ≤ m then x * (hCoeff (m - j) : ℚ_[2])
+      else 0).valuation := by
+  split_ifs
+  · exact valuation_nonneg_mul hx (valuation_nonneg_intCast _)
+  · simp [Padic.valuation_zero]
+
+theorem c13DiskCoeffs_valuation_nonneg {c : Fin 12 → ℚ_[2]}
+    (hInt : ∀ j : Fin 12, 0 ≤ (c j).valuation)
+    (hc₀ : c 0 ≠ 0) (hc₀val : (c 0).valuation = 0) (m : ℕ) :
+    0 ≤ (c13DiskCoeffs c m).valuation := by
+  unfold c13DiskCoeffs
+  refine valuation_nonneg_add ?_
+    (diskTerm_valuation_nonneg
+      (valuation_nonneg_div_unit hc₀ hc₀val (hInt 11)) 11 m)
+  refine valuation_nonneg_add ?_
+    (diskTerm_valuation_nonneg
+      (valuation_nonneg_div_unit hc₀ hc₀val (hInt 10)) 10 m)
+  refine valuation_nonneg_add ?_
+    (diskTerm_valuation_nonneg
+      (valuation_nonneg_div_unit hc₀ hc₀val (hInt 9)) 9 m)
+  refine valuation_nonneg_add ?_
+    (diskTerm_valuation_nonneg
+      (valuation_nonneg_div_unit hc₀ hc₀val (hInt 8)) 8 m)
+  refine valuation_nonneg_add ?_
+    (diskTerm_valuation_nonneg
+      (valuation_nonneg_div_unit hc₀ hc₀val (hInt 7)) 7 m)
+  refine valuation_nonneg_add ?_
+    (diskTerm_valuation_nonneg
+      (valuation_nonneg_div_unit hc₀ hc₀val (hInt 6)) 6 m)
+  refine valuation_nonneg_add ?_
+    (diskTerm_valuation_nonneg
+      (valuation_nonneg_div_unit hc₀ hc₀val (hInt 5)) 5 m)
+  refine valuation_nonneg_add ?_
+    (diskTerm_valuation_nonneg
+      (valuation_nonneg_div_unit hc₀ hc₀val (hInt 4)) 4 m)
+  refine valuation_nonneg_add ?_
+    (diskTerm_valuation_nonneg
+      (valuation_nonneg_div_unit hc₀ hc₀val (hInt 3)) 3 m)
+  refine valuation_nonneg_add ?_
+    (diskTerm_valuation_nonneg
+      (valuation_nonneg_div_unit hc₀ hc₀val (hInt 2)) 2 m)
+  exact valuation_nonneg_add
+    (diskTerm_valuation_nonneg
+      (valuation_nonneg_div_unit hc₀ hc₀val (hInt 0)) 0 m)
+    (diskTerm_valuation_nonneg
+      (valuation_nonneg_div_unit hc₀ hc₀val (hInt 1)) 1 m)
+
+/-- (O4a) discharged for the explicit sequence: `DiskCoeffs`
+(C13 form, `d₁` even-or-zero) holds for `c13DiskCoeffs c`
+given only integrality of all `c_j`, `c₀` a unit, and `c₁`
+even-or-zero.  The remaining pattern hypotheses
+(`c₂,…,c₉` even-or-zero, `c₁₀`, `c₁₁` units) are not needed
+for the affine bounds and are deliberately not assumed. -/
+theorem c13DiskCoeffs_ok {c : Fin 12 → ℚ_[2]}
+    (hInt : ∀ j : Fin 12, 0 ≤ (c j).valuation)
+    (hc₀ : c 0 ≠ 0) (hc₀val : (c 0).valuation = 0)
+    (hc₁ : c 1 = 0 ∨ 1 ≤ (c 1).valuation) :
+    DiskCoeffs (c13DiskCoeffs c) := by
+  refine ⟨c13DiskCoeffs_zero hc₀, ?_, fun m =>
+    c13DiskCoeffs_valuation_nonneg hInt hc₀ hc₀val m⟩
+  rw [c13DiskCoeffs_one hc₀]
+  exact even_or_zero_add (Or.inr (by rw [valuation_neg_two]))
+    (even_or_zero_div_unit hc₀ hc₀val hc₁)
+
+/-- Existential packaging, if the assembly prefers to keep an
+existence-shaped slot: the witness is the explicit sequence,
+not a free choice. -/
+theorem c13_disk_coeffs_exists {c : Fin 12 → ℚ_[2]}
+    (hInt : ∀ j : Fin 12, 0 ≤ (c j).valuation)
+    (hc₀ : c 0 ≠ 0) (hc₀val : (c 0).valuation = 0)
+    (hc₁ : c 1 = 0 ∨ 1 ≤ (c 1).valuation) :
+    ∃ d : ℕ → ℚ_[2], DiskCoeffs d ∧ d = c13DiskCoeffs c :=
+  ⟨c13DiskCoeffs c, c13DiskCoeffs_ok hInt hc₀ hc₀val hc₁, rfl⟩
+
+/-! ## The 3-term `D₀`-only sequence (provenance, NOT the
+assembly discharge; exact analogue of the checked C7 form) -/
+
+/-- Coefficient sequence of `(1 + ay¹⁰ + by¹¹)/H(y)`, i.e. of
+the normalised 3-term differential `ω₀ + aω₁₀ + bω₁₁`:
+`d_m = h_m + a·h_{m-10} + b·h_{m-11}`, shifted terms `0`
+below their shift.  With `a := annC10D0 L`, `b := 1` this is
+the `D₀`-only annihilator `ω₀ + c₁₀ω₁₀ + ω₁₁`.  It is **not**
+the disk sequence of the full annihilator `∑ c_jω_j` (middle
+coefficients even-or-zero, not zero; `c₀, c₁₁` units, not
+`1`), so it does not discharge any assembly field. -/
+noncomputable def c13DiskCoeffs3 (a b : ℚ_[2]) (m : ℕ) : ℚ_[2] :=
+  (hCoeff m : ℚ_[2])
+    + (if 10 ≤ m then a * (hCoeff (m - 10) : ℚ_[2]) else 0)
+    + (if 11 ≤ m then b * (hCoeff (m - 11) : ℚ_[2]) else 0)
+
+theorem c13DiskCoeffs3_zero (a b : ℚ_[2]) :
+    c13DiskCoeffs3 a b 0 = 1 := by
+  simp [c13DiskCoeffs3, hCoeff_zero]
+
+theorem c13DiskCoeffs3_one (a b : ℚ_[2]) :
+    c13DiskCoeffs3 a b 1 = -2 := by
+  simp [c13DiskCoeffs3, hCoeff_one]
+
+theorem c13DiskCoeffs3_valuation_nonneg {a b : ℚ_[2]}
+    (ha : 0 ≤ a.valuation) (hb : 0 ≤ b.valuation) (m : ℕ) :
+    0 ≤ (c13DiskCoeffs3 a b m).valuation := by
+  unfold c13DiskCoeffs3
+  apply valuation_nonneg_add _ _
+  · apply valuation_nonneg_add _ _
+    · exact valuation_nonneg_intCast _
+    · split_ifs
+      · exact valuation_nonneg_mul ha (valuation_nonneg_intCast _)
+      · simp [Padic.valuation_zero]
+  · split_ifs
+    · exact valuation_nonneg_mul hb (valuation_nonneg_intCast _)
+    · simp [Padic.valuation_zero]
+
+/-- `DiskCoeffs` for the 3-term sequence whenever `a, b` are
+2-integral (unit strength not needed: `d₁ = -2` involves
+neither).  Mirrors checked `c7DiskCoeffs_ok`. -/
+theorem c13DiskCoeffs3_ok {a b : ℚ_[2]}
+    (ha : 0 ≤ a.valuation) (hb : 0 ≤ b.valuation) :
+    DiskCoeffs (c13DiskCoeffs3 a b) := by
+  refine ⟨c13DiskCoeffs3_zero a b, ?_, fun m =>
+    c13DiskCoeffs3_valuation_nonneg ha hb m⟩
+  rw [c13DiskCoeffs3_one]
+  exact Or.inr (by rw [valuation_neg_two])
+
+/-- Assembly-shaped provenance corollary for the `D₀`-only
+differential: with `a₄`-analogue `c₁₀ := annC10D0 L`, the
+three (O2) log valuations `v₂(L₀) = v₂(L₁₀) = 1`,
+`v₂(L₁₁) = 2` make `c₁₀` a unit (`annC10D0_valuation`), hence
+`DiskCoeffs (c13DiskCoeffs3 (annC10D0 L) 1)`.  This shows the
+exact-3 pattern is compatible with `D₀`; it does **not**
+discharge `c13_disk_coeffs`/`c13_disk_coeffs_ok`, which are
+about the full annihilator (see correction box in header).
+The numerical `c₁₀ ≡ 3 (mod 8)` is not used. -/
+theorem c13DiskCoeffs3_annC10D0_ok {L : Fin 12 → ℚ_[2]}
+    (h0 : (L 0).valuation = 1) (h10 : (L 10).valuation = 1)
+    (h11 : (L 11).valuation = 2) :
+    DiskCoeffs (c13DiskCoeffs3 (annC10D0 L) 1) :=
+  c13DiskCoeffs3_ok (annC10D0_valuation h0 h10 h11).ge
+    (by rw [Padic.valuation_one])
+
+#print axioms sPowCoeff_eq_zero_of_lt
+#print axioms hCoeff_even
+#print axioms c13DiskCoeffs_ok
+#print axioms c13_disk_coeffs_exists
+#print axioms c13DiskCoeffs3_ok
+#print axioms c13DiskCoeffs3_annC10D0_ok
+
+end GoormaghtighH2C13DiskCoeffs
+
+/-! ## Assembly-v8 integration (exact)
+
+In `RemainingInputs`: delete fields `c13_disk_coeffs` and
+`c13_disk_coeffs_ok` (44 → 42 fields; C13 21 → 19); restate
+`c13_affine_expansion` (still labelled (O4b), Coleman
+identification) with
+`GoormaghtighH2C13DiskCoeffs.c13DiskCoeffs c13_ann_coeff`
+in place of `c13_disk_coeffs` inside `diskIntegral`.  In the
+in-file mirrors, replace the two remaining uses:
+`diskIntegral H.c13_disk_coeffs` →
+`diskIntegral (GoormaghtighH2C13DiskCoeffs.c13DiskCoeffs
+  H.c13_ann_coeff)` (in `RemainingInputs.c13_integral_points`,
+two places), and `H.c13_disk_coeffs_ok` →
+`GoormaghtighH2C13DiskCoeffs.c13DiskCoeffs_ok
+  H.c13_ann_integral H.c13_ann_c0_ne_zero H.c13_ann_c0_val
+  H.c13_ann_c1_even`.  Add `import h2_c13_disk_coeffs`
+(staged after `h2_c13_coleman_formal`, before the assembly).
+No other v8 code mentions `c13_disk_coeffs` (checked by
+grep: definition, ok-field, expansion, and the three mirror
+uses above; remaining hits are doc comments to update).  The same replacement applies to
+`C13ColemanInputs.disk_coeffs`/`disk_coeffs_ok` in the
+Coleman file if dispatch is ever rewired to it.  No GRH label
+changes: `c13_ann_coeff` and its pattern fields remain
+GRH/kerψ=0-conditional; this file only removes the free
+choice of disk sequence given them.  Do NOT wire in
+`c13DiskCoeffs3 (annC10D0 L13) 1`: that is the `D₀`-only
+differential, not `ω/c₀` for the full annihilator.
+
+## Check command needed (coordinator, serialized, one Lean)
+
+  cd ~/workspace/branch-work/R1_H2_R1_H2
+  mkdir -p /tmp/r1h2_c13disk
+  cp drafts/h2_c13_coleman_formal.lean.txt \
+     /tmp/r1h2_c13disk/h2_c13_coleman_formal.lean
+  cp drafts/h2_c13_disk_coeffs.lean.txt \
+     /tmp/r1h2_c13disk/h2_c13_disk_coeffs.lean
+  export PATH="$HOME/.elan/bin:$PATH"
+  LEAN_PATH="/tmp/r1h2_c13disk:$PWD/.check-oleans:$PWD"
+  LEAN_PATH="$LEAN_PATH:$HOME/workspace/oai-lean/.lake/build/lib/lean"
+  LEAN_PATH="$LEAN_PATH:$HOME/workspace/mathlib4/.lake/build/lib/lean"
+  for d in $HOME/workspace/mathlib4/.lake/packages/*/.lake/build/lib/lean
+  do LEAN_PATH="$LEAN_PATH:$d"; done
+  export LEAN_PATH
+  for f in h2_c13_coleman_formal h2_c13_disk_coeffs
+  do
+    lean -j1 -s65536 -DautoImplicit=false -R /tmp/r1h2_c13disk \
+      -o /tmp/r1h2_c13disk/$f.olean /tmp/r1h2_c13disk/$f.lean || break
+  done
+
+Expected: exit 0; `#print axioms` standard-3 (or fewer) for
+all six listed theorems (conditional only on the stated
+valuation hypotheses, which are not axioms).
+Risks: (i) `decide` for `hCoeff_zero/one/initial` — kernel
+reduction through `Finset.sum` and `Nat.choose`; kept small
+(`m ≤ 4`, recursion branching `min 25 m ≤ 4`, unlike a literal
+`range 25` recursion) and the C7 analogues checked, but if
+`decide` stalls on the match definition, fallback
+`by norm_num [hCoeff, sPowCoeff, Finset.sum_range_succ]`
+(`Mathlib.Tactic.NormNum` already imported transitively via
+the Coleman module) or drop `hCoeff_initial` (provenance
+only; do not weaken `hCoeff_zero/one`).
+(ii) `simp only [sPowCoeff]` unfolding the equation lemmas
+of the match definition in `sPowCoeff_eq_zero_of_lt`, and
+`omega` closing `m - (j + 1) < k` from `hj : j < min 25 m`
+and `h : m < k + 1` (omega understands `min`; fallback:
+`have hj' : j < m := lt_of_lt_of_le hj (min_le_right _ _)`
+before the recursive call, or state the `k + 1` equation as
+a separate `rfl`-lemma `sPowCoeff_succ` and rewrite with it).
+(iii) `simp [c13DiskCoeffs, hCoeff_zero/one, hc₀]` reducing
+the twelve `if`s at `m = 0, 1`, `div_self` via `hc₀`, and the
+integer casts `((1 : ℤ) : ℚ_[2])`, `((-2 : ℤ) : ℚ_[2])` to
+`1`, `-2`, landing exactly on `1` resp. `-2 + c 1 / c 0`
+(fallback: `norm_num [c13DiskCoeffs, hCoeff_zero, hc₀]`, or
+restate `c13DiskCoeffs_one` with RHS in whatever normal form
+simp produces and adjust `even_or_zero_add` argument order;
+the C7 3-term analogues checked with the same simp set).
+(iv) the `refine valuation_nonneg_add ?_ (diskTerm …)`
+chain in `c13DiskCoeffs_valuation_nonneg`: unification of
+each `diskTerm_valuation_nonneg` conclusion with the
+corresponding explicit `if`-term, incl. `Fin 12` literals
+`c 11` etc. against `hInt 11` (fallback: replace the chain
+by `repeat' apply valuation_nonneg_add` followed by
+`all_goals first | exact diskTerm_valuation_nonneg
+(valuation_nonneg_div_unit hc₀ hc₀val (hInt 0)) 0 m | …`
+over all twelve `j`, or prove a `Finset.sum` form of the
+definition first).
+(v) `valuation_neg_two`: `valuation_neg` applied to
+`(-2 : ℚ_[2])` needs the numeral to elaborate as
+`-(2 : ℚ_[2])`, and `simpa using Padic.valuation_p (p := 2)`
+bridges `((2 : ℕ) : ℚ_[2])` vs `(2 : ℚ_[2])` — verbatim from
+checked C7 `c7DiskCoeffs_one_valuation`, low risk; likewise
+`Padic.valuation_one`, `Padic.valuation_mul/inv` names as
+used in the Coleman file.  `Or.inr (by rw [valuation_neg_two])`
+for goals `1 ≤ (-2 : ℚ_[2]).valuation`: after `rw` the goal
+is `1 ≤ 1`, closed by `rfl`-`le_refl` automatically by `rw`;
+fallback `by rw [valuation_neg_two]` → `le_of_eq
+valuation_neg_two.symm`.
+(vi) anonymous-constructor `refine ⟨_, ?_, _⟩` against the
+C13 `DiskCoeffs` definition (fallback: `unfold DiskCoeffs` /
+`show _ ∧ _ ∧ _` first; `obtain` on it already works in the
+Coleman file, and the C7 analogue checked).
+(vii) `even_or_zero_div_unit`'s `simp at hx` deriving
+`False` from `1 ≤ (0 : ℚ_[2]).valuation` via
+`Padic.valuation_zero` (fallback: `rw [Padic.valuation_zero]
+at hx; omega`), and `Or.inl (by simp)` for
+`(0 : ℚ_[2]) / c₀ = 0` (`zero_div`).
+-/

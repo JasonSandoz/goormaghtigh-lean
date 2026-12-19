@@ -1,0 +1,224 @@
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+[    0.1s] start 2026-12-19T15:47:01.617572+00:00
+[    0.1s] PARI version [2, 17, 2]
+[    0.1s] g = z^25 + 4*z^24 + 4*z^23 + 4*z^22 + 4*z^21 + 4*z^20 + 4*z^19 + 4*z^18 + 4*z^17 + 4*z^16 + 4*z^15 + 4*z^14 + 4*z^13 + 4*z^12 + 4*z^11 + 4*z^10 + 4*z^9 + 4*z^8 + 4*z^7 + 4*z^6 + 4*z^5 + 4*z^4 + 4*z^3 + 4*z^2 + 4*z + 4  irreducible: 1  r1: 1
+[    0.2s] nfinit s 0.11
+[    0.2s] disc_K = 5131276625031220962583755683685140497929601024
+[    0.2s] factor(disc_K) = [2, 24; 538073, 1; 1167482317, 1; 3456875449, 1; 140841385373621, 1]
+[    0.2s] log|disc|=105.251684 sqrt|disc|=7.163293e+22
+[    0.2s] Minkowski bound M = 2.270804e+14  sqrt(M) = 1.506919e+07
+[    0.2s] Bach GRH bound 12 log^2|disc| = 132935.0; Grenie-Molteni 4.01 log^2|disc| = 44422.4
+[    0.2s] M / Bach12 = 1.708e+09;  M/10000 = 2.271e+10; sqrt(M)/10000 = 1506.9
+[    0.2s] subfields (nfsubfields): [[z, 0], [z^25 + 4*z^24 + 4*z^23 + 4*z^22 + 4*z^21 + 4*z^20 + 4*z^19 + 4*z^18 + 4*z^17 + 4*z^16 + 4*z^15 + 4*z^14 + 4*z^13 + 4*z^12 + 4*z^11 + 4*z^10 + 4*z^9 + 4*z^8 + 4*z^7 + 4*z^6 + 4*z^5 + 4*z^4 + 4*z^3 + 4*z^2 + 4*z + 4, z]]
+[    0.2s] === genus: ramified primes, e/f lists ===
+[    0.2s] p=2: (e,f) list [(25, 1)]
+[    0.2s] p=538073: (e,f) list [(1, 1), (1, 1), (2, 1), (1, 1), (1, 5), (1, 15)]
+[    0.2s] p=1167482317: (e,f) list [(1, 1), (2, 1), (1, 1), (1, 2), (1, 3), (1, 16)]
+[    0.2s] p=3456875449: (e,f) list [(2, 1), (1, 2), (1, 4), (1, 17)]
+[    0.2s] p=140841385373621: (e,f) list [(1, 1), (2, 1), (1, 1), (1, 3), (1, 6), (1, 12)]
+[    0.2s] genus candidates after odd ramified primes (d squarefree): [1, -1, 2, -2]
+[    0.2s] vec2(-1) support positions [13, 14, 15, 16] (levels 25,27,29,31); unramified classes are 0 and position 26 only => K(sqrt(-1))/K ramified at P2
+[    0.2s] genus conclusion: no nontrivial K(sqrt d)/K unramified at all finite primes; independently ker-psi norm condition N(d)=d^25 square forces d a rational square. Genus part of ker psi = 0. This bounds only the rational-d subspace of Cl_K[2], not Cl_K[2] itself.
+[    0.2s] === units (bnfinit proposals, verified) + saturation ===
+[    2.4s] bnfinit s 2.2 GRH-proposed clgp [1, [], []]
+[    2.5s] fu norms [-1, -1, -1, -1, 1, -1, 1, -1, -1, -1, 1, -1] integral-basis denoms ['1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1']
+[    2.5s] R_H (regulator of proposed units, from roots) = 1.9837533727e+13
+[    2.5s] bnf.reg = 19837533727171.600454812589834706423690389454416465
+[    2.5s] 2-saturation: Legendre rank 13/13 on (-1,fu1..fu12), degree-1 primes used (p,a)=[(3, 2), (7, 3), (13, 9), (17, 13), (19, 4), (23, 17), (31, 21), (37, 5), (41, 33), (43, 30), (47, 30), (67, 8), (71, 11)]
+[    2.5s] ell=3 rank=12/12 rows=13 primes_tried=15 max_p=139 rows_sha256[:16]=08691be81ef437e4
+[    2.5s] ell=5 rank=12/12 rows=12 primes_tried=15 max_p=281 rows_sha256[:16]=3f4773f14b2c7f25
+[    2.6s] ell=7 rank=12/12 rows=12 primes_tried=20 max_p=673 rows_sha256[:16]=54956d51f00a2a0d
+[    2.6s] ell=11 rank=12/12 rows=12 primes_tried=19 max_p=1123 rows_sha256[:16]=438359413cd93c6d
+[    2.6s] ell=13 rank=12/12 rows=12 primes_tried=18 max_p=1301 rows_sha256[:16]=1d3214a3460e84e7
+[    2.6s] ell=17 rank=12/12 rows=12 primes_tried=20 max_p=1973 rows_sha256[:16]=b1c313a62b7bd998
+[    2.6s] ell=19 rank=12/12 rows=12 primes_tried=23 max_p=3041 rows_sha256[:16]=039ee1308a72b2ab
+[    2.6s] ell=23 rank=12/12 rows=12 primes_tried=16 max_p=1979 rows_sha256[:16]=372a4c24f630e028
+[    2.6s] ell=29 rank=12/12 rows=13 primes_tried=25 max_p=5743 rows_sha256[:16]=5bee1574373fe12f
+[    2.6s] ell=31 rank=12/12 rows=12 primes_tried=14 max_p=3163 rows_sha256[:16]=92462f0e0ddf2e90
+[    2.6s] ell=37 rank=12/12 rows=12 primes_tried=25 max_p=7253 rows_sha256[:16]=2268625cacbd0c57
+[    2.6s] ell=41 rank=12/12 rows=12 primes_tried=18 max_p=5659 rows_sha256[:16]=543e73097df7ca04
+[    2.6s] ell=43 rank=12/12 rows=12 primes_tried=19 max_p=5591 rows_sha256[:16]=863d45f6267caa5d
+[    2.6s] ell=47 rank=12/12 rows=12 primes_tried=20 max_p=6299 rows_sha256[:16]=504389f58d816164
+[    2.6s] ell=53 rank=12/12 rows=12 primes_tried=17 max_p=7103 rows_sha256[:16]=ce3335719a103a9a
+[    2.6s] ell=59 rank=12/12 rows=12 primes_tried=21 max_p=9323 rows_sha256[:16]=0f8dccf7569dc114
+[    2.6s] ell=61 rank=12/12 rows=12 primes_tried=18 max_p=8053 rows_sha256[:16]=a2c78ae76d670381
+[    2.6s] ell=67 rank=12/12 rows=12 primes_tried=16 max_p=7639 rows_sha256[:16]=f4f5b6602b902f13
+[    2.7s] ell=71 rank=12/12 rows=12 primes_tried=21 max_p=12497 rows_sha256[:16]=a75f8aaf82599f58
+[    2.7s] ell=73 rank=12/12 rows=12 primes_tried=17 max_p=9491 rows_sha256[:16]=6581fa1d3fee08c7
+[    2.7s] ell=79 rank=12/12 rows=12 primes_tried=18 max_p=10271 rows_sha256[:16]=f23ae5dc50ccf584
+[    2.7s] ell=83 rank=12/12 rows=12 primes_tried=15 max_p=10459 rows_sha256[:16]=117ed7bfccc47e50
+[    2.7s] ell=89 rank=12/12 rows=12 primes_tried=16 max_p=9791 rows_sha256[:16]=2c0021f9368797d5
+[    2.7s] ell=97 rank=12/12 rows=12 primes_tried=22 max_p=19013 rows_sha256[:16]=656922050475675f
+[    2.7s] ell=101 rank=12/12 rows=12 primes_tried=21 max_p=16363 rows_sha256[:16]=0ab036c1a8c63371
+[    2.7s] ell=103 rank=12/12 rows=12 primes_tried=19 max_p=15451 rows_sha256[:16]=907c64a0bbfdbd42
+[    2.7s] ell=107 rank=12/12 rows=12 primes_tried=16 max_p=13697 rows_sha256[:16]=fd7d3786cb7020c5
+[    2.7s] ell=109 rank=12/12 rows=12 primes_tried=20 max_p=23327 rows_sha256[:16]=892e7319cde1e300
+[    2.7s] ell=113 rank=12/12 rows=12 primes_tried=14 max_p=9719 rows_sha256[:16]=8c51ef6df2759c36
+[    2.7s] ell=127 rank=12/12 rows=12 primes_tried=15 max_p=18289 rows_sha256[:16]=978667fdcbecd762
+[    2.7s] ell=131 rank=12/12 rows=12 primes_tried=16 max_p=18341 rows_sha256[:16]=702e4c68571a6681
+[    2.7s] ell=137 rank=12/12 rows=12 primes_tried=19 max_p=20551 rows_sha256[:16]=5c38c4afed0c0e98
+[    2.7s] ell=139 rank=12/12 rows=12 primes_tried=17 max_p=21407 rows_sha256[:16]=cf70b2640e61657e
+[    2.7s] ell=149 rank=12/12 rows=12 primes_tried=17 max_p=17881 rows_sha256[:16]=c080b8b004650011
+[    2.7s] ell=151 rank=12/12 rows=12 primes_tried=15 max_p=16007 rows_sha256[:16]=7449e191333bab41
+[    2.7s] ell=157 rank=12/12 rows=12 primes_tried=29 max_p=53381 rows_sha256[:16]=22d6575ea663c7c9
+[    2.8s] ell=163 rank=12/12 rows=12 primes_tried=23 max_p=34231 rows_sha256[:16]=b2ed9f74c6cd7483
+[    2.8s] ell=167 rank=12/12 rows=12 primes_tried=17 max_p=31397 rows_sha256[:16]=d80f37d329effe2e
+[    2.8s] ell=173 rank=12/12 rows=12 primes_tried=25 max_p=39791 rows_sha256[:16]=b0865e3ea15f6079
+[    2.8s] ell=179 rank=12/12 rows=12 primes_tried=18 max_p=28283 rows_sha256[:16]=23e2d484a087c049
+[    2.8s] ell=181 rank=12/12 rows=12 primes_tried=18 max_p=23893 rows_sha256[:16]=85ae8436bb7cf814
+[    2.8s] ell=191 rank=12/12 rows=12 primes_tried=24 max_p=41257 rows_sha256[:16]=96d894da4d8ab43e
+[    2.8s] ell=193 rank=12/12 rows=12 primes_tried=22 max_p=35899 rows_sha256[:16]=648eeb1d589037ae
+[    2.8s] ell=197 rank=12/12 rows=12 primes_tried=20 max_p=36643 rows_sha256[:16]=de5954e3bc100fb4
+[    2.8s] ell=199 rank=12/12 rows=12 primes_tried=17 max_p=43781 rows_sha256[:16]=7bcd9485fca7f206
+[    2.8s] ell=211 rank=12/12 rows=12 primes_tried=25 max_p=53173 rows_sha256[:16]=521e4c7bc2c99327
+[    2.8s] ell=223 rank=12/12 rows=12 primes_tried=18 max_p=37019 rows_sha256[:16]=c94e0c492024d3e7
+[    2.8s] ell=227 rank=12/12 rows=12 primes_tried=17 max_p=39499 rows_sha256[:16]=384a77128b35fb7e
+[    2.8s] ell=229 rank=12/12 rows=12 primes_tried=14 max_p=26107 rows_sha256[:16]=25e583c2985b4e3b
+[    2.9s] ell=233 rank=12/12 rows=12 primes_tried=18 max_p=34019 rows_sha256[:16]=257fec3386c6b076
+[    2.9s] ell=239 rank=12/12 rows=12 primes_tried=18 max_p=40153 rows_sha256[:16]=afaad106983d9d56
+[    2.9s] ell=241 rank=12/12 rows=12 primes_tried=17 max_p=38561 rows_sha256[:16]=1e645faf55b96f8b
+[    2.9s] ell=251 rank=12/12 rows=12 primes_tried=18 max_p=39659 rows_sha256[:16]=59d35c57f8ad5e0b
+[    2.9s] ell=257 rank=12/12 rows=12 primes_tried=19 max_p=63737 rows_sha256[:16]=8097a20d4e10c591
+[    2.9s] ell=263 rank=12/12 rows=12 primes_tried=16 max_p=44711 rows_sha256[:16]=84646b1f892256bc
+[    2.9s] ell=269 rank=12/12 rows=12 primes_tried=21 max_p=61333 rows_sha256[:16]=03d2e4455aef6d86
+[    2.9s] ell=271 rank=12/12 rows=12 primes_tried=15 max_p=48239 rows_sha256[:16]=c25cd30826b60680
+[    2.9s] ell=277 rank=12/12 rows=12 primes_tried=17 max_p=32687 rows_sha256[:16]=c9ef1994efa74a92
+[    2.9s] ell=281 rank=12/12 rows=12 primes_tried=23 max_p=62383 rows_sha256[:16]=5d26eec0409b53ac
+[    3.0s] ell=283 rank=12/12 rows=12 primes_tried=15 max_p=42451 rows_sha256[:16]=97dba37ea14e7b74
+[    3.0s] ell=293 rank=12/12 rows=12 primes_tried=18 max_p=49811 rows_sha256[:16]=259506e76969ed30
+[    3.0s] ell=307 rank=12/12 rows=12 primes_tried=18 max_p=51577 rows_sha256[:16]=d7d6e59d3d6d23ea
+[    3.0s] ell=311 rank=12/12 rows=12 primes_tried=20 max_p=57847 rows_sha256[:16]=1b00783ca50673ef
+[    3.0s] ell=313 rank=12/12 rows=12 primes_tried=16 max_p=57593 rows_sha256[:16]=a29f30edb16385bf
+[    3.0s] ell=317 rank=12/12 rows=12 primes_tried=14 max_p=66571 rows_sha256[:16]=9d3267c791be61a1
+[    3.0s] ell=331 rank=12/12 rows=12 primes_tried=15 max_p=51637 rows_sha256[:16]=1240148b325157a7
+[    3.1s] ell=337 rank=12/12 rows=12 primes_tried=21 max_p=76837 rows_sha256[:16]=3cf2a9ef12ebe192
+[    3.1s] ell=347 rank=12/12 rows=12 primes_tried=24 max_p=79811 rows_sha256[:16]=029532c999a64d70
+[    3.1s] ell=349 rank=12/12 rows=12 primes_tried=17 max_p=76781 rows_sha256[:16]=245038dae6b6cac2
+[    3.1s] ell=353 rank=12/12 rows=12 primes_tried=16 max_p=67777 rows_sha256[:16]=9f1307f4667659af
+[    3.1s] ell=359 rank=12/12 rows=12 primes_tried=17 max_p=64621 rows_sha256[:16]=130b4ac4fe96f5d1
+[    3.1s] ell=367 rank=12/12 rows=12 primes_tried=24 max_p=78539 rows_sha256[:16]=526a71058f849a9c
+[    3.1s] ell=373 rank=12/12 rows=12 primes_tried=22 max_p=75347 rows_sha256[:16]=1db5ee870fc3607b
+[    3.1s] ell=379 rank=12/12 rows=12 primes_tried=22 max_p=100057 rows_sha256[:16]=0462404336f2da71
+[    3.1s] ell=383 rank=12/12 rows=12 primes_tried=19 max_p=85027 rows_sha256[:16]=f22b9911144efb63
+[    3.2s] ell=389 rank=12/12 rows=12 primes_tried=18 max_p=82469 rows_sha256[:16]=53e038736f576838
+[    3.2s] ell=397 rank=12/12 rows=12 primes_tried=16 max_p=50023 rows_sha256[:16]=11ad12184c0a67da
+[    3.2s] ell=401 rank=12/12 rows=12 primes_tried=19 max_p=68171 rows_sha256[:16]=5a30a08b7e44cadb
+[    3.2s] ell=409 rank=12/12 rows=12 primes_tried=26 max_p=95707 rows_sha256[:16]=df4c869ea6a1b76d
+[    3.2s] ell=419 rank=12/12 rows=12 primes_tried=18 max_p=76259 rows_sha256[:16]=8071314233f9cf6b
+[    3.2s] ell=421 rank=12/12 rows=12 primes_tried=15 max_p=65677 rows_sha256[:16]=63904fe8796d53c7
+[    3.2s] ell=431 rank=12/12 rows=12 primes_tried=22 max_p=93097 rows_sha256[:16]=ed43a5f0c8588ba8
+[    3.2s] ell=433 rank=12/12 rows=12 primes_tried=14 max_p=49363 rows_sha256[:16]=893c2c80e1e40a0b
+[    3.2s] ell=439 rank=12/12 rows=12 primes_tried=21 max_p=97459 rows_sha256[:16]=fe9ea58242ac19e2
+[    3.3s] ell=443 rank=12/12 rows=12 primes_tried=17 max_p=64679 rows_sha256[:16]=4d78e3fa0f36548a
+[    3.3s] ell=449 rank=12/12 rows=12 primes_tried=16 max_p=87107 rows_sha256[:16]=6ae7642ae607d115
+[    3.3s] ell=457 rank=12/12 rows=12 primes_tried=18 max_p=98713 rows_sha256[:16]=a7ce3a3ad904960c
+[    3.3s] ell=461 rank=12/12 rows=12 primes_tried=20 max_p=99577 rows_sha256[:16]=62c042bd8307a665
+[    3.3s] ell=463 rank=12/12 rows=12 primes_tried=22 max_p=104639 rows_sha256[:16]=34435a30027a5b3b
+[    3.3s] ell=467 rank=12/12 rows=12 primes_tried=17 max_p=82193 rows_sha256[:16]=50b85d28cc46bed3
+[    3.3s] ell=479 rank=12/12 rows=12 primes_tried=17 max_p=66103 rows_sha256[:16]=a4f782a022fff611
+[    3.3s] ell=487 rank=12/12 rows=12 primes_tried=18 max_p=110063 rows_sha256[:16]=936da246baa929a5
+[    3.3s] ell=491 rank=12/12 rows=12 primes_tried=18 max_p=89363 rows_sha256[:16]=310c4d9f9a0d4806
+[    3.4s] ell=499 rank=12/12 rows=12 primes_tried=25 max_p=145709 rows_sha256[:16]=0d8d4a0ba2227fc4
+[    3.4s] ell=503 rank=12/12 rows=12 primes_tried=17 max_p=82493 rows_sha256[:16]=39ddd6b0de4a6c03
+[    3.4s] ell=509 rank=12/12 rows=12 primes_tried=20 max_p=83477 rows_sha256[:16]=acbf6040a21b0861
+[    3.4s] ell=521 rank=12/12 rows=12 primes_tried=20 max_p=138587 rows_sha256[:16]=7691ebdfaea50158
+[    3.4s] ell=523 rank=12/12 rows=12 primes_tried=23 max_p=115061 rows_sha256[:16]=bec7c48fa4e0b789
+[    3.4s] ell=541 rank=12/12 rows=12 primes_tried=17 max_p=86561 rows_sha256[:16]=7c614178706bdb06
+[    3.5s] ell=547 rank=12/12 rows=12 primes_tried=21 max_p=144409 rows_sha256[:16]=4e486ec07d57e552
+[    3.5s] ell=557 rank=12/12 rows=12 primes_tried=16 max_p=114743 rows_sha256[:16]=7165eac37d675bd0
+[    3.5s] ell=563 rank=12/12 rows=12 primes_tried=18 max_p=92333 rows_sha256[:16]=6646019864891051
+[    3.5s] ell=569 rank=12/12 rows=12 primes_tried=19 max_p=129733 rows_sha256[:16]=22d6540f13405411
+[    3.5s] ell=571 rank=12/12 rows=12 primes_tried=19 max_p=98213 rows_sha256[:16]=7323895280a0dfa3
+[    3.6s] ell=577 rank=12/12 rows=12 primes_tried=23 max_p=123479 rows_sha256[:16]=33f5b2865145c296
+[    3.6s] ell=587 rank=12/12 rows=12 primes_tried=18 max_p=170231 rows_sha256[:16]=76d92ac7ccbf2e93
+[    3.6s] ell=593 rank=12/12 rows=12 primes_tried=16 max_p=100811 rows_sha256[:16]=781500660a63bf6a
+[    3.6s] ell=599 rank=12/12 rows=12 primes_tried=19 max_p=125791 rows_sha256[:16]=df3495edbd7036dc
+[    3.6s] ell=601 rank=12/12 rows=12 primes_tried=26 max_p=144241 rows_sha256[:16]=88150ccbd631b3b6
+[    3.6s] ell=607 rank=12/12 rows=12 primes_tried=14 max_p=75269 rows_sha256[:16]=73a458a207dec37c
+[    3.7s] ell=613 rank=12/12 rows=12 primes_tried=17 max_p=105437 rows_sha256[:16]=bc431eea15203f4e
+[    3.7s] ell=617 rank=12/12 rows=12 primes_tried=20 max_p=134507 rows_sha256[:16]=77d588b4c287c243
+[    3.7s] ell=619 rank=12/12 rows=12 primes_tried=19 max_p=143609 rows_sha256[:16]=cf90403c431dc8c5
+[    3.7s] ell=631 rank=12/12 rows=12 primes_tried=20 max_p=123677 rows_sha256[:16]=1cf4b8631dca8726
+[    3.8s] ell=641 rank=12/12 rows=12 primes_tried=17 max_p=103843 rows_sha256[:16]=c01b7941ca9b8e32
+[    3.8s] ell=643 rank=12/12 rows=12 primes_tried=18 max_p=106739 rows_sha256[:16]=a3a2256c39d38a23
+[    3.8s] ell=647 rank=12/12 rows=12 primes_tried=22 max_p=147517 rows_sha256[:16]=7a2daf480bf28179
+[    3.8s] ell=653 rank=12/12 rows=12 primes_tried=20 max_p=126683 rows_sha256[:16]=3649c95a46f86d20
+[    3.8s] ell=659 rank=12/12 rows=12 primes_tried=18 max_p=139709 rows_sha256[:16]=15713badd288e747
+[    3.8s] ell=661 rank=12/12 rows=12 primes_tried=14 max_p=89897 rows_sha256[:16]=3d538447891fbfc3
+[    3.8s] ell=673 rank=12/12 rows=12 primes_tried=21 max_p=176327 rows_sha256[:16]=686482d1a2642ed7
+[    3.8s] ell=677 rank=12/12 rows=12 primes_tried=13 max_p=85303 rows_sha256[:16]=d65c705e75a9e50c
+[    3.9s] ell=683 rank=12/12 rows=12 primes_tried=20 max_p=173483 rows_sha256[:16]=aea52cd5de2b6c52
+[    3.9s] ell=691 rank=12/12 rows=12 primes_tried=15 max_p=103651 rows_sha256[:16]=873cea6526bb391e
+[    3.9s] ell=701 rank=12/12 rows=12 primes_tried=24 max_p=152819 rows_sha256[:16]=9970a3b404e3e9be
+[    3.9s] ell=709 rank=12/12 rows=12 primes_tried=16 max_p=121949 rows_sha256[:16]=1622ca050fb72c99
+[    3.9s] ell=719 rank=12/12 rows=12 primes_tried=17 max_p=130859 rows_sha256[:16]=aa2df1cf095c6e30
+[    4.0s] ell=727 rank=12/12 rows=12 primes_tried=21 max_p=186113 rows_sha256[:16]=b0e5ea87a748e309
+[    4.0s] ell=733 rank=12/12 rows=12 primes_tried=23 max_p=192047 rows_sha256[:16]=a08a553c05d8b020
+[    4.0s] ell=739 rank=12/12 rows=12 primes_tried=20 max_p=146323 rows_sha256[:16]=af1a55578f1703b4
+[    4.0s] ell=743 rank=12/12 rows=12 primes_tried=16 max_p=126311 rows_sha256[:16]=aef0c304d3b56f1c
+[    4.0s] ell=751 rank=12/12 rows=12 primes_tried=20 max_p=187751 rows_sha256[:16]=930774888a02af5a
+[    4.1s] ell=757 rank=12/12 rows=12 primes_tried=19 max_p=161999 rows_sha256[:16]=232741aa69707d84
+[    4.1s] ell=761 rank=12/12 rows=12 primes_tried=23 max_p=188729 rows_sha256[:16]=2bbbf64c429f9a02
+[    4.1s] ell=769 rank=12/12 rows=12 primes_tried=21 max_p=183023 rows_sha256[:16]=e6e1a68753937fb3
+[    4.1s] ell=773 rank=12/12 rows=12 primes_tried=25 max_p=219533 rows_sha256[:16]=3ceeeca763c5f54c
+[    4.1s] ell=787 rank=12/12 rows=12 primes_tried=21 max_p=173141 rows_sha256[:16]=638a0c1c50fac918
+[    4.1s] ell=797 rank=12/12 rows=12 primes_tried=14 max_p=109987 rows_sha256[:16]=e7176186f0988313
+[    4.2s] ell=809 rank=12/12 rows=12 primes_tried=19 max_p=135913 rows_sha256[:16]=5564e1b476b6f3cf
+[    4.2s] ell=811 rank=12/12 rows=12 primes_tried=14 max_p=107053 rows_sha256[:16]=e30f8adf305d99f6
+[    4.2s] ell=821 rank=12/12 rows=12 primes_tried=21 max_p=172411 rows_sha256[:16]=5578860fa6b982ef
+[    4.2s] ell=823 rank=12/12 rows=12 primes_tried=18 max_p=133327 rows_sha256[:16]=1cc3a8d97368a2bc
+[    4.2s] ell=827 rank=12/12 rows=12 primes_tried=16 max_p=119089 rows_sha256[:16]=848bc530ae913c0a
+[    4.2s] ell=829 rank=12/12 rows=12 primes_tried=18 max_p=139273 rows_sha256[:16]=e3856b0f2ef67f9b
+[    4.2s] ell=839 rank=12/12 rows=12 primes_tried=18 max_p=157733 rows_sha256[:16]=311048276f312c57
+[    4.3s] ell=853 rank=12/12 rows=12 primes_tried=14 max_p=136481 rows_sha256[:16]=9c28de42f3408fe6
+[    4.3s] ell=857 rank=12/12 rows=12 primes_tried=19 max_p=171401 rows_sha256[:16]=b079a1421bc15a71
+[    4.3s] ell=859 rank=12/12 rows=12 primes_tried=24 max_p=226777 rows_sha256[:16]=db9858144c98165a
+[    4.3s] ell=863 rank=12/12 rows=12 primes_tried=13 max_p=100109 rows_sha256[:16]=2f056c2acad57598
+[    4.3s] ell=877 rank=12/12 rows=12 primes_tried=24 max_p=226267 rows_sha256[:16]=15abeb4b664d9411
+[    4.3s] ell=881 rank=12/12 rows=12 primes_tried=23 max_p=186773 rows_sha256[:16]=1bbb7af6324598c6
+[    4.4s] ell=883 rank=12/12 rows=12 primes_tried=18 max_p=199559 rows_sha256[:16]=7ad6cd9f10c3e031
+[    4.4s] ell=887 rank=12/12 rows=12 primes_tried=18 max_p=154339 rows_sha256[:16]=795fd9b91ed25d41
+[    4.4s] ell=907 rank=12/12 rows=12 primes_tried=19 max_p=217681 rows_sha256[:16]=917010b19b6614b0
+[    4.5s] ell=911 rank=12/12 rows=12 primes_tried=16 max_p=154871 rows_sha256[:16]=cad6d8ac2ceef3e9
+[    4.5s] ell=919 rank=12/12 rows=12 primes_tried=25 max_p=257321 rows_sha256[:16]=5899a3d3c7c425fc
+[    4.5s] ell=929 rank=12/12 rows=12 primes_tried=20 max_p=217387 rows_sha256[:16]=391d03b015f78c63
+[    4.6s] ell=937 rank=12/12 rows=12 primes_tried=18 max_p=146173 rows_sha256[:16]=bdbf870a41fd3f24
+[    4.6s] ell=941 rank=12/12 rows=12 primes_tried=25 max_p=316177 rows_sha256[:16]=9e67d1563848fd68
+[    4.6s] ell=947 rank=12/12 rows=12 primes_tried=13 max_p=130687 rows_sha256[:16]=4ef23bbdb4920a48
+[    4.6s] ell=953 rank=12/12 rows=12 primes_tried=17 max_p=247781 rows_sha256[:16]=3188140e7e7984f9
+[    4.7s] ell=967 rank=12/12 rows=12 primes_tried=20 max_p=237883 rows_sha256[:16]=3cbc7e537b9208b5
+[    4.7s] ell=971 rank=12/12 rows=12 primes_tried=18 max_p=182549 rows_sha256[:16]=231c0f73146ed45b
+[    4.7s] ell=977 rank=12/12 rows=12 primes_tried=21 max_p=254021 rows_sha256[:16]=7fa432e45f45341e
+[    4.7s] ell=983 rank=12/12 rows=12 primes_tried=16 max_p=178907 rows_sha256[:16]=6e617efea3d3058b
+[    4.7s] ell=991 rank=12/12 rows=12 primes_tried=26 max_p=356761 rows_sha256[:16]=bfabff6d824ccea9
+[    4.7s] ell=997 rank=12/12 rows=12 primes_tried=15 max_p=149551 rows_sha256[:16]=48bed85545a96772
+[    4.8s] ell=1009 rank=12/12 rows=12 primes_tried=14 max_p=155387 rows_sha256[:16]=2cd546047c447744
+[    4.8s] ell-saturation: all 168 odd primes ell<=1009 rank 12/12 in 2.2s; max rows used 13, max p used 356761
+[    4.8s] => index m=[O_K^*:H] divisible by no prime <=1009 (2-saturation gives m odd). Hence m=1 or m>=1013 (next prime), in fact every prime factor of m exceeds 1009. No upper bound on m is obtained here.
+[    4.8s] === explicit principality: prime ideals above p<=10000 ===
+[  109.6s] sweep p<=10000: 4783 prime ideals, verification failures 0, 104.9s (45.6 ideals/s)
+[  109.7s] each verified alpha is integral, |N alpha|=N P, v_P(alpha)=1, hence (alpha)=P exactly: all these prime ideals are principal, unconditionally (bnfisprincipal only proposes alpha).
+[  109.7s] structural consequence: a Minkowski representative a (N a<=M) of any class factors as (principal part above p<=10000) x (at most 3 prime factors above p>10000, counting multiplicity, since 10000^4=1e16>M). For ker psi this still allows [P], [PQ], [PQR] with large primes; no dimension bound follows.
+[  110.0s] factor base N P<=667: 140 prime ideals (all principal by sweep); Belabas GRH criterion LHS=14.0918 RHS=14.1108 holds=False
+[  110.7s] factor base N P<=1000: 185 prime ideals (all principal by sweep); Belabas GRH criterion LHS=16.8720 RHS=13.5380 holds=True
+[  113.0s] saved 185 explicit generators (N P<=1000) to /home/hatch/workspace/branch-work/R1_H2_R1_H2/drafts/h2_c13_kerpsi_gens.txt sha256=835cff01e459dc6eff631817b656c0a335c995875dad296c7be0f1bdcde1db63
+[  113.0s] === analytic h/m via Euler product (numeric, no tail bound) ===
+[  113.0s] predicted Res if h=m: 1.0484153828
+[  113.1s] X=1000: primes=168 A(X)=1.0405916498 h/m estimate=0.992538 (0.2s)
+[  113.5s] X=10000: primes=1229 A(X)=1.0451471155 h/m estimate=0.996883 (0.4s)
+[  116.5s] X=100000: primes=9592 A(X)=1.0504200697 h/m estimate=1.001912 (3.0s)
+[  141.0s] X=1000000: primes=78498 A(X)=1.0489092292 h/m estimate=1.000471 (24.4s)
+[  141.0s] numeric reading: h/m ~ 1.000, consistent with h=m=1 (GRH bnfinit). Combined with ell-saturation: either m=1, or m>=1013 with all prime factors >1009 and (numerically) h~m>=1013. The Euler tail is NOT rigorously bounded here; unconditional explicit Chebotarev/Linnik bounds (least nonprincipal prime ideal) are of size |disc|^A, A>=2 in current explicit forms, i.e. >> 10000, so the sweep + saturation do not exclude the large-m alternative.
+[  141.0s] === annihilator pattern vs k=dim ker psi ===
+[  141.0s] k: dimSel=3+k rank<=3+k dimVann>=9-k  pattern?
+[  141.0s] k=0: dimSel=3 rank<=3 dimVann>=9  W=U_F (dim9), explicit c in W: YES
+[  141.0s] k=1: dimSel=4 rank<=4 dimVann>=8  W subset U_F, dim W>=8, c may pair nontrivially with Phi(extra): NOT implied
+[  141.0s] k=2: dimSel=5 rank<=5 dimVann>=7  W subset U_F, dim W>=7, c may pair nontrivially with Phi(extra): NOT implied
+[  141.0s] k=3: dimSel=6 rank<=6 dimVann>=6  W subset U_F, dim W>=6, c may pair nontrivially with Phi(extra): NOT implied
+[  141.0s] k=4: dimSel=7 rank<=7 dimVann>=5  W subset U_F, dim W>=5, c may pair nontrivially with Phi(extra): NOT implied
+[  141.0s] k=5: dimSel=8 rank<=8 dimVann>=4  W subset U_F, dim W>=4, c may pair nontrivially with Phi(extra): NOT implied
+[  141.0s] k=6: dimSel=9 rank<=9 dimVann>=3  W subset U_F, dim W>=3, c may pair nontrivially with Phi(extra): NOT implied
+[  141.0s] k=7: dimSel=10 rank<=10 dimVann>=2  W subset U_F, dim W>=2, c may pair nontrivially with Phi(extra): NOT implied
+[  141.0s] threshold dimSel<=10 needs k<=7; pattern needs k=0 or Phi(extra classes) computed / multi-differential argument. Rank bound alone does not give the pattern (W could be {c in U_F : c0=0}, dim 8).
+[  141.0s] VERDICT: NO-GO for unconditional ker psi=0, dim ker psi<=7, or annihilator pattern from relation-matrix/saturation/genus/partial Minkowski data at feasible bounds. Partial certificates above are unconditional; the missing input is exactly a generation bound for Cl_K (Minkowski 2.27e14 unconditional vs Bach 1.33e5 GRH) or an equivalent global bound on Cl_K[2]/ker psi.
+[  141.0s] end 2026-12-19T15:49:22.551727+00:00 total 141.0s

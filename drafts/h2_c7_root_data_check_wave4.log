@@ -1,0 +1,506 @@
+/tmp/r1h2_wave/h2_c7_root_data.lean:143:24: error: Application type mismatch: The argument
+  ih
+has type
+  n = 2 ^ m * q → k ≤ ↑m → ↑(2 ^ m) = 2 ^ m → ErrGe (↑m) (2 ^ m)
+but is expected to have type
+  ErrGe (↑m) (2 ^ m)
+in the application
+  errGe_mul ih
+/tmp/r1h2_wave/h2_c7_root_data.lean:199:30: warning: Variable name `hxv` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hxv
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:202:5: warning: Variable name `hyv'` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hyv'
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:250:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(n + 1)
+in the target expression
+  B ≤ K + (↑n - 1) * v + v
+
+x x' : ℚ_[2]
+K v : ℤ
+hx : ErrGe K (x - x')
+hxv : ErrGe v x
+hxv' : ErrGe v x'
+n : ℕ
+ih : ∀ {B : ℤ}, 1 ≤ n → B ≤ K + (↑n - 1) * v → ErrGe B (x ^ n - x' ^ n)
+B : ℤ
+hn : 1 ≤ n + 1
+hB : B ≤ K + (↑n + 1 - 1) * v
+hn0 : ¬n = 0
+hn1 : 1 ≤ n
+ih' : ErrGe (K + (↑n - 1) * v) (x ^ n - x' ^ n)
+hpowv : ErrGe (↑n * v) (x' ^ n)
+heq : x ^ (n + 1) - x' ^ (n + 1) = (x ^ n - x' ^ n) * x + x' ^ n * (x - x')
+hcast : ↑(n + 1) = ↑n + 1
+⊢ B ≤ K + (↑n - 1) * v + v
+/tmp/r1h2_wave/h2_c7_root_data.lean:255:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(n + 1)
+in the target expression
+  B ≤ ↑n * v + K
+
+x x' : ℚ_[2]
+K v : ℤ
+hx : ErrGe K (x - x')
+hxv : ErrGe v x
+hxv' : ErrGe v x'
+n : ℕ
+ih : ∀ {B : ℤ}, 1 ≤ n → B ≤ K + (↑n - 1) * v → ErrGe B (x ^ n - x' ^ n)
+B : ℤ
+hn : 1 ≤ n + 1
+hB : B ≤ K + (↑n + 1 - 1) * v
+hn0 : ¬n = 0
+hn1 : 1 ≤ n
+ih' : ErrGe (K + (↑n - 1) * v) (x ^ n - x' ^ n)
+hpowv : ErrGe (↑n * v) (x' ^ n)
+heq : x ^ (n + 1) - x' ^ (n + 1) = (x ^ n - x' ^ n) * x + x' ^ n * (x - x')
+hcast : ↑(n + 1) = ↑n + 1
+⊢ B ≤ ↑n * v + K
+/tmp/r1h2_wave/h2_c7_root_data.lean:276:10: error: Application type mismatch: The argument
+  errGe_div_of_valuation_eq hxv hyv'
+has type
+  ErrGe (vx - 0) (x' / y')
+but is expected to have type
+  ErrGe (vx + Ky - 2 * 0) (0 - x' / y')
+in the application
+  errGe_mono hB2 (errGe_div_of_valuation_eq hxv hyv')
+/tmp/r1h2_wave/h2_c7_root_data.lean:277:4: error: Type mismatch
+  this
+has type
+  ErrGe B (x / 0 - x' / y')
+but is expected to have type
+  ErrGe B (x / y - x' / y')
+/tmp/r1h2_wave/h2_c7_root_data.lean:282:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?a / 0
+in the target expression
+  ErrGe B (x / y - x' / y')
+
+case pos
+x x' y y' : ℚ_[2]
+Kx vx Ky B : ℤ
+hx : ErrGe Kx (x - x')
+hxv : ErrGe vx x'
+hy : ErrGe Ky (y - y')
+hy0 : ¬y = 0
+hy'0 : y' = 0
+hyv : y.valuation = 0
+hB1 : B ≤ Kx - 0
+hB2 : B ≤ vx + Ky - 2 * 0
+⊢ ErrGe B (x / y - x' / y')
+/tmp/r1h2_wave/h2_c7_root_data.lean:333:7: error(lean.unknownIdentifier): Unknown constant `Algebra.algebraMap_int_eq`
+/tmp/r1h2_wave/h2_c7_root_data.lean:330:54: error: unsolved goals
+F : ℤ[X]
+a : ℤ
+h : (aeval ((algebraMap ℤ ℚ_[2]) a)) F = (algebraMap ℤ ℚ_[2]) (eval a F)
+⊢ (aeval ↑a) F = ↑(eval a F)
+/tmp/r1h2_wave/h2_c7_root_data.lean:356:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (aeval ↑?z) ?F
+in the target expression
+  ‖(aeval ↑a) F‖ = ‖↑(eval a F)‖
+
+F : ℤ[X]
+a m e : ℤ
+hm : 2 * e < m
+he : 0 < e
+hF : ErrGe m ↑(eval a F)
+hF' : (↑(eval a (derivative F))).valuation = e
+hF'ne : ↑(eval a (derivative F)) ≠ 0
+⊢ ‖(aeval ↑a) F‖ = ‖↑(eval a F)‖
+/tmp/r1h2_wave/h2_c7_root_data.lean:368:13: error(lean.unknownIdentifier): Unknown constant `Algebra.algebraMap_int_eq`
+/tmp/r1h2_wave/h2_c7_root_data.lean:363:28: error: unsolved goals
+F : ℤ[X]
+a m e : ℤ
+hm : 2 * e < m
+he : 0 < e
+hF : ErrGe m ↑(eval a F)
+hF' : (↑(eval a (derivative F))).valuation = e
+hF'ne : ↑(eval a (derivative F)) ≠ 0
+h1 : ‖(aeval ↑a) F‖ = ‖↑(eval a F)‖
+h3 : (aeval ↑a) (derivative F) = ↑(eval a (derivative F))
+⊢ ↑2 ^ (-e) = 2 ^ (-e)
+/tmp/r1h2_wave/h2_c7_root_data.lean:398:21: error: Application type mismatch: The argument
+  derivative (map (algebraMap ℤ ℤ_[2]) F)
+has type
+  ℤ_[2][X]
+but is expected to have type
+  ℚ_[2][X]
+in the application
+  eval (↑↑a) (derivative (map (algebraMap ℤ ℤ_[2]) F))
+/tmp/r1h2_wave/h2_c7_root_data.lean:424:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/tmp/r1h2_wave/h2_c7_root_data.lean:441:17: error(lean.unknownIdentifier): Unknown constant `Algebra.algebraMap_int_eq`
+/tmp/r1h2_wave/h2_c7_root_data.lean:435:32: error: unsolved goals
+F : ℤ[X]
+a m e : ℤ
+hm : 2 * e < m
+he : 0 < e
+hF : ErrGe m ↑(eval a F)
+hF' : (↑(eval a (derivative F))).valuation = e
+hF'ne : ↑(eval a (derivative F)) ≠ 0
+hnorm : ‖(aeval ↑a) F‖ < ‖(aeval ↑a) (derivative F)‖ ^ 2
+z : ℤ_[2]
+hzroot : (aeval z) F = 0
+hzlt : ‖z - ↑a‖ < ‖(aeval ↑a) (derivative F)‖
+k : ℤ_[2]
+hk :
+  eval (↑a + (z - ↑a)) (map (algebraMap ℤ ℤ_[2]) F) =
+    eval (↑a) (map (algebraMap ℤ ℤ_[2]) F) + eval (↑a) (derivative (map (algebraMap ℤ ℤ_[2]) F)) * (z - ↑a) +
+      k * (z - ↑a) ^ 2
+hkQ : (aeval ↑z) F = ↑(eval a F) + ↑(eval a (derivative F)) * (↑z - ↑a) + ↑k * (↑z - ↑a) ^ 2
+hrootQ : (aeval ↑z) F = 0
+hgt : ∀ (h : ℚ_[2]), h ≠ 0 → ‖h‖ < 2 ^ (-e) → e < h.valuation
+hza : ¬↑z - ↑a = 0
+h1 : ‖z - ↑a‖ < ‖(aeval ↑a) (derivative F)‖
+h3 : (aeval ↑a) (derivative F) = ↑(eval a (derivative F))
+⊢ ↑2 ^ (-e) = 2 ^ (-e)
+/tmp/r1h2_wave/h2_c7_root_data.lean:455:8: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/tmp/r1h2_wave/h2_c7_root_data.lean:521:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'instAdd', which is 'noncomputable'
+/tmp/r1h2_wave/h2_c7_root_data.lean:526:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'instAdd', which is 'noncomputable'
+/tmp/r1h2_wave/h2_c7_root_data.lean:584:4: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:591:4: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:692:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'instFieldPadic', which is 'noncomputable'
+/tmp/r1h2_wave/h2_c7_root_data.lean:693:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'instFieldPadic', which is 'noncomputable'
+/tmp/r1h2_wave/h2_c7_root_data.lean:694:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'instFieldPadic', which is 'noncomputable'
+/tmp/r1h2_wave/h2_c7_root_data.lean:695:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'instFieldPadic', which is 'noncomputable'
+/tmp/r1h2_wave/h2_c7_root_data.lean:696:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'instFieldPadic', which is 'noncomputable'
+/tmp/r1h2_wave/h2_c7_root_data.lean:697:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'instFieldPadic', which is 'noncomputable'
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/tmp/r1h2_wave/h2_c7_root_data.lean:756:30: error: unsolved goals
+⊢ ↑c0 * alpha1 ^ 6 * (↑c0)⁻¹ * ↑c6 + ↑c0 * alpha1 ^ 6 * alpha1⁻¹ ^ 6 + ↑c0 * alpha1 ^ 7 * ↑c1 * (↑c0)⁻¹ * alpha1⁻¹ ^ 6 +
+            ↑c0 * alpha1 ^ 8 * (↑c0)⁻¹ * ↑c2 * alpha1⁻¹ ^ 6 +
+          ↑c0 * alpha1 ^ 9 * (↑c0)⁻¹ * ↑c3 * alpha1⁻¹ ^ 6 +
+        ↑c0 * alpha1 ^ 10 * (↑c0)⁻¹ * ↑c4 * alpha1⁻¹ ^ 6 +
+      ↑c0 * alpha1 ^ 11 * (↑c0)⁻¹ * ↑c5 * alpha1⁻¹ ^ 6 =
+    ↑c0 + alpha1 * ↑c1 + alpha1 ^ 2 * ↑c2 + alpha1 ^ 3 * ↑c3 + alpha1 ^ 4 * ↑c4 + alpha1 ^ 5 * ↑c5 + alpha1 ^ 6 * ↑c6
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/tmp/r1h2_wave/h2_c7_root_data.lean:768:30: error: unsolved goals
+⊢ ↑c0 * alpha2 ^ 6 * (↑c0)⁻¹ * ↑c6 + ↑c0 * alpha2 ^ 6 * alpha2⁻¹ ^ 6 + ↑c0 * alpha2 ^ 7 * ↑c1 * (↑c0)⁻¹ * alpha2⁻¹ ^ 6 +
+            ↑c0 * alpha2 ^ 8 * (↑c0)⁻¹ * ↑c2 * alpha2⁻¹ ^ 6 +
+          ↑c0 * alpha2 ^ 9 * (↑c0)⁻¹ * ↑c3 * alpha2⁻¹ ^ 6 +
+        ↑c0 * alpha2 ^ 10 * (↑c0)⁻¹ * ↑c4 * alpha2⁻¹ ^ 6 +
+      ↑c0 * alpha2 ^ 11 * (↑c0)⁻¹ * ↑c5 * alpha2⁻¹ ^ 6 =
+    ↑c0 + alpha2 * ↑c1 + alpha2 ^ 2 * ↑c2 + alpha2 ^ 3 * ↑c3 + alpha2 ^ 4 * ↑c4 + alpha2 ^ 5 * ↑c5 + alpha2 ^ 6 * ↑c6
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/tmp/r1h2_wave/h2_c7_root_data.lean:780:32: error: unsolved goals
+⊢ ↑c0 * gamma * (↑c0)⁻¹ * ↑c5 + ↑c0 * gamma ^ 2 * (↑c0)⁻¹ * ↑c4 + ↑c0 * gamma ^ 3 * (↑c0)⁻¹ * ↑c3 +
+            ↑c0 * gamma ^ 4 * (↑c0)⁻¹ * ↑c2 +
+          ↑c0 * gamma ^ 5 * ↑c1 * (↑c0)⁻¹ +
+        ↑c0 * gamma ^ 6 +
+      ↑c0 * (↑c0)⁻¹ * ↑c6 =
+    ↑c0 * gamma ^ 6 + gamma * ↑c5 + gamma ^ 2 * ↑c4 + gamma ^ 3 * ↑c3 + gamma ^ 4 * ↑c2 + gamma ^ 5 * ↑c1 + ↑c6
+/tmp/r1h2_wave/h2_c7_root_data.lean:836:2: error: ring failed, ring expressions not equal
+h : g0 + s3 * u0 = 0
+⊢ u0 + u0 * s3 + g0 + g0 * s3⁻¹ = 0
+/tmp/r1h2_wave/h2_c7_root_data.lean:842:2: error: ring failed, ring expressions not equal
+h : g1 - (s2 * u0 - s3 * u1) = 0
+⊢ u1 + u1 * s3 + g1 + g1 * s3⁻¹ - s2 * u0 - s2 * u0 * s3⁻¹ = 0
+/tmp/r1h2_wave/h2_c7_root_data.lean:867:29: error: unsolved goals
+⊢ ?m.15 ≤ 10
+/tmp/r1h2_wave/h2_c7_root_data.lean:864:63: error: unsolved goals
+⊢ ErrGe 10 (↑b0 - ↑bp0)
+/tmp/r1h2_wave/h2_c7_root_data.lean:873:29: error: unsolved goals
+⊢ ?m.15 ≤ 10
+/tmp/r1h2_wave/h2_c7_root_data.lean:870:63: error: unsolved goals
+⊢ ErrGe 10 (↑b1 - ↑bp1)
+/tmp/r1h2_wave/h2_c7_root_data.lean:879:29: error: unsolved goals
+⊢ ?m.15 ≤ 10
+/tmp/r1h2_wave/h2_c7_root_data.lean:876:63: error: unsolved goals
+⊢ ErrGe 10 (↑b2 - ↑bp2)
+/tmp/r1h2_wave/h2_c7_root_data.lean:885:29: error: unsolved goals
+⊢ ?m.15 ≤ 10
+/tmp/r1h2_wave/h2_c7_root_data.lean:882:63: error: unsolved goals
+⊢ ErrGe 10 (↑b3 - ↑bp3)
+/tmp/r1h2_wave/h2_c7_root_data.lean:891:29: error: unsolved goals
+⊢ ?m.15 ≤ 10
+/tmp/r1h2_wave/h2_c7_root_data.lean:888:63: error: unsolved goals
+⊢ ErrGe 10 (↑b4 - ↑bp4)
+/tmp/r1h2_wave/h2_c7_root_data.lean:897:29: error: unsolved goals
+⊢ ?m.15 ≤ 10
+/tmp/r1h2_wave/h2_c7_root_data.lean:894:63: error: unsolved goals
+⊢ ErrGe 10 (↑b5 - ↑bp5)
+/tmp/r1h2_wave/h2_c7_root_data.lean:903:47: error: unsolved goals
+⊢ ?m.12 ≤ 12
+/tmp/r1h2_wave/h2_c7_root_data.lean:900:53: error: unsolved goals
+⊢ ErrGe 12 (g0 - ↑gp0)
+/tmp/r1h2_wave/h2_c7_root_data.lean:909:47: error: unsolved goals
+⊢ ?m.12 ≤ 10
+/tmp/r1h2_wave/h2_c7_root_data.lean:906:53: error: unsolved goals
+⊢ ErrGe 10 (g1 - ↑gp1)
+/tmp/r1h2_wave/h2_c7_root_data.lean:915:47: error: unsolved goals
+⊢ ?m.12 ≤ 10
+/tmp/r1h2_wave/h2_c7_root_data.lean:912:53: error: unsolved goals
+⊢ ErrGe 10 (g5 - ↑gp5)
+/tmp/r1h2_wave/h2_c7_root_data.lean:1042:50: error: unsolved goals
+⊢ -2 ≤ ?m.18
+/tmp/r1h2_wave/h2_c7_root_data.lean:1047:6: error: Type mismatch
+  errGe_neg
+    (errGe_sub
+      (errGe_mono
+        (Mathlib.Meta.NormNum.isInt_le_true
+          (Mathlib.Meta.NormNum.isInt_neg (Eq.refl Neg.neg)
+            (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.isNat_ofNat ℤ (Eq.refl 2)))
+            (Eq.refl (Int.negOfNat 2)))
+          (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.isNat_ofNat ℤ (Eq.refl 10))) (Eq.refl true))
+        r1_approx)
+      r1_errGe)
+has type
+  ErrGe (-2) (-(r1 - ↑(1 / 2380) - r1))
+but is expected to have type
+  -2 ≤ (-(r1 - ↑(1 / 2380) - r1)).valuation
+/tmp/r1h2_wave/h2_c7_root_data.lean:1042:18: error: Application type mismatch: The argument
+  errGe_neg r1_approx
+has type
+  ErrGe 10 (-(r1 - ↑(1 / 2380)))
+but is expected to have type
+  ErrGe ?m.18 (↑(1 / 2380) - r1)
+in the application
+  errGe_of_approx (errGe_neg r1_approx)
+/tmp/r1h2_wave/h2_c7_root_data.lean:1070:43: error: unsolved goals
+hcast : ↑s1' = ↑(1 / 2380) + ↑(1 / 1474) + 3476
+⊢ False
+/tmp/r1h2_wave/h2_c7_root_data.lean:1082:30: error: unsolved goals
+hcast : ↑s2' = ↑(1 / 2380) * ↑(1 / 1474) + ↑(1 / 2380) * 3476 + ↑(1 / 1474) * 3476
+⊢ 8 ≤ ?m.94
+/tmp/r1h2_wave/h2_c7_root_data.lean:1083:4: error: Tactic `apply` failed: could not unify the type of `errGe_approx_add ?m.105 ?m.106 ?m.107`
+  ErrGe ?m.104 (?m.99 + ?m.101 - (?m.100 + ?m.102))
+with the goal
+  ℤ
+
+hcast : ↑s2' = ↑(1 / 2380) * ↑(1 / 1474) + ↑(1 / 2380) * 3476 + ↑(1 / 1474) * 3476
+⊢ ℤ
+/tmp/r1h2_wave/h2_c7_root_data.lean:1083:32: error: unsolved goals
+hcast : ↑s2' = ↑(1 / 2380) * ↑(1 / 1474) + ↑(1 / 2380) * 3476 + ↑(1 / 1474) * 3476
+⊢ ?m.104 ≤ ?m.103
+/tmp/r1h2_wave/h2_c7_root_data.lean:1090:22: error: unsolved goals
+hcast : ↑s2' = ↑(1 / 2380) * ↑(1 / 1474) + ↑(1 / 2380) * 3476 + ↑(1 / 1474) * 3476
+⊢ sorry ≤ ?m.109
+/tmp/r1h2_wave/h2_c7_root_data.lean:1093:9: error: unsolved goals
+hcast : ↑s2' = ↑(1 / 2380) * ↑(1 / 1474) + ↑(1 / 2380) * 3476 + ↑(1 / 1474) * 3476
+⊢ ?m.120 ≤ 12
+/tmp/r1h2_wave/h2_c7_root_data.lean:1093:23: error: unsolved goals
+hcast : ↑s2' = ↑(1 / 2380) * ↑(1 / 1474) + ↑(1 / 2380) * 3476 + ↑(1 / 1474) * 3476
+⊢ ?m.120 ≤ 11
+/tmp/r1h2_wave/h2_c7_root_data.lean:1073:52: error: unsolved goals
+hcast : ↑s2' = ↑(1 / 2380) * ↑(1 / 1474) + ↑(1 / 2380) * 3476 + ↑(1 / 1474) * 3476
+⊢ ErrGe sorry (r2 * gamma - ↑(1 / 1474) * 3476)
+/tmp/r1h2_wave/h2_c7_root_data.lean:1127:50: error: unsolved goals
+⊢ -2 ≤ ?m.10
+/tmp/r1h2_wave/h2_c7_root_data.lean:1132:6: error: Type mismatch
+  errGe_neg
+    (errGe_sub
+      (errGe_mono
+        (Mathlib.Meta.NormNum.isInt_le_true
+          (Mathlib.Meta.NormNum.isInt_neg (Eq.refl Neg.neg)
+            (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.isNat_ofNat ℤ (Eq.refl 2)))
+            (Eq.refl (Int.negOfNat 2)))
+          (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.isNat_ofNat ℤ (Eq.refl 10))) (Eq.refl true))
+        s1_approx)
+      s1_errGe)
+has type
+  ErrGe (-2) (-(s1 - ↑s1' - s1))
+but is expected to have type
+  -2 ≤ (-(s1 - ↑s1' - s1)).valuation
+/tmp/r1h2_wave/h2_c7_root_data.lean:1127:18: error: Application type mismatch: The argument
+  errGe_neg s1_approx
+has type
+  ErrGe 10 (-(s1 - ↑s1'))
+but is expected to have type
+  ErrGe ?m.10 (↑s1' - s1)
+in the application
+  errGe_of_approx (errGe_neg s1_approx)
+/tmp/r1h2_wave/h2_c7_root_data.lean:1166:152: error: unsolved goals
+h1 : ErrGe 10 (u2 - ↑(gp5 + s1'))
+⊢ ?m.96 ≤ 10
+/tmp/r1h2_wave/h2_c7_root_data.lean:1189:149: error: unsolved goals
+h1 : ErrGe 12 (u0 - ↑(-gp0 / s3'))
+⊢ ?m.111 ≤ 12
+/tmp/r1h2_wave/h2_c7_root_data.lean:1205:32: error: unsolved goals
+hcast : ↑(s2' * 3228 - gp1) = ↑s2' * 3228 - ↑gp1
+⊢ 9 ≤ ?m.79
+/tmp/r1h2_wave/h2_c7_root_data.lean:1220:9: error: unsolved goals
+hcast : ↑(s2' * 3228 - gp1) = ↑s2' * 3228 - ↑gp1
+⊢ ?m.92 ≤ 10
+/tmp/r1h2_wave/h2_c7_root_data.lean:1220:23: error: unsolved goals
+hcast : ↑(s2' * 3228 - gp1) = ↑s2' * 3228 - ↑gp1
+⊢ ?m.92 ≤ 9
+/tmp/r1h2_wave/h2_c7_root_data.lean:1221:24: error: unsolved goals
+hcast : ↑(s2' * 3228 - gp1) = ↑s2' * 3228 - ↑gp1
+⊢ sorry ≤ ?m.138
+/tmp/r1h2_wave/h2_c7_root_data.lean:1200:45: error: unsolved goals
+hcast : ↑(s2' * 3228 - gp1) = ↑s2' * 3228 - ↑gp1
+⊢ ErrGe sorry (g1 - ↑gp1)
+/tmp/r1h2_wave/h2_c7_root_data.lean:1240:24: error: unsolved goals
+hnum : ErrGe 9 (s2 * u0 - g1 - ↑(s2' * 3228 - gp1))
+hcast : ↑((s2' * 3228 - gp1) / s3') = ↑(s2' * 3228 - gp1) / ↑s3'
+hcast2 : ↑(s2' * 3228 - gp1) = ↑s2' * 3228 - ↑gp1
+h3228 : ErrGe 2 3228
+hprod : ErrGe (-1) (↑s2' * 3228)
+⊢ False
+/tmp/r1h2_wave/h2_c7_root_data.lean:1246:165: error: unsolved goals
+hnum : ErrGe 9 (s2 * u0 - g1 - ↑(s2' * 3228 - gp1))
+h1 : ErrGe 10 (u1 - ↑((s2' * 3228 - gp1) / s3'))
+⊢ ?m.358 ≤ 10
+/tmp/r1h2_wave/h2_c7_root_data.lean:1306:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'instOnePadic', which is 'noncomputable'
+/tmp/r1h2_wave/h2_c7_root_data.lean:1307:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'instZeroPadic', which is 'noncomputable'
+/tmp/r1h2_wave/h2_c7_root_data.lean:1309:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'instAddPadic', which is 'noncomputable'
+/tmp/r1h2_wave/h2_c7_root_data.lean:1311:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'instSubPadic', which is 'noncomputable'
+/tmp/r1h2_wave/h2_c7_root_data.lean:1313:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'instNegPadic', which is 'noncomputable'
+/tmp/r1h2_wave/h2_c7_root_data.lean:1315:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'instAddPadic', which is 'noncomputable'
+/tmp/r1h2_wave/h2_c7_root_data.lean:1324:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'oneC', which is 'noncomputable'
+/tmp/r1h2_wave/h2_c7_root_data.lean:1328:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'instAddPadic', which is 'noncomputable'
+/tmp/r1h2_wave/h2_c7_root_data.lean:1364:32: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:1364:32: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:1396:27: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  a + b - c ≥ 1
+where
+ a := s
+ b := t
+ c := ?m.112
+/tmp/r1h2_wave/h2_c7_root_data.lean:1408:27: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  a + b - c ≥ 1
+where
+ a := s
+ b := t
+ c := ?m.252
+/tmp/r1h2_wave/h2_c7_root_data.lean:1422:27: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  a + b - c ≥ 1
+where
+ a := s
+ b := t
+ c := ?m.422
+/tmp/r1h2_wave/h2_c7_root_data.lean:1459:9: error: unsolved goals
+U U' x y : CubAlg
+K s t : ℤ
+hU : CoordGe 0 U
+hU' : CoordGe 0 U'
+hdiff : CoordGe K (subC U U')
+hx : CoordGe s x
+hy : CoordGe t y
+hprod :
+  ∀ {a a' b b' : ℚ_[2]},
+    ErrGe K (a - a') → ErrGe 0 a → ErrGe 0 a' → ErrGe K (b - b') → ErrGe 0 b → ErrGe 0 b' → ErrGe K (a * b - a' * b')
+hcoef0 : ErrGe K (U.x0 * U.x2 - U'.x0 * U'.x2)
+hcoef1 : ErrGe K (U.x1 * U.x2 - U.x0 - (U'.x1 * U'.x2 - U'.x0))
+⊢ 1 ≤ ?m.290
+/tmp/r1h2_wave/h2_c7_root_data.lean:1521:35: warning: Variable name `hxv` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hxv
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:1545:15: error: Type mismatch: After simplification, term
+  Or.inr (le_of_eq (Eq.symm Padic.valuation_one))
+ has type
+  True
+but is expected to have type
+  ErrGe 0 1
+/tmp/r1h2_wave/h2_c7_root_data.lean:1564:34: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:1564:34: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:1591:4: error: 'show' tactic failed, pattern
+  CoordGe (K + 0) (subC (mulU U oneC x) (mulU U oneC y))
+is not definitionally equal to target
+  CoordGe (K + ↑0 * t) (subC (powU U x (0 + 1)) (powU U y (0 + 1)))
+/tmp/r1h2_wave/h2_c7_root_data.lean:1635:4: error: 'show' tactic failed, pattern
+  CoordGe (K + 0) (subC (mulU U oneC x) (mulU U' oneC x))
+is not definitionally equal to target
+  CoordGe (K + ↑0 * t) (subC (powU U x (0 + 1)) (powU U' x (0 + 1)))
+/tmp/r1h2_wave/h2_c7_root_data.lean:1685:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'instAddPadic', which is 'noncomputable'
+/tmp/r1h2_wave/h2_c7_root_data.lean:1732:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'instRingPadic', which is 'noncomputable'
+/tmp/r1h2_wave/h2_c7_root_data.lean:1733:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'instRingPadic', which is 'noncomputable'
+/tmp/r1h2_wave/h2_c7_root_data.lean:1734:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'instNegPadic', which is 'noncomputable'
+/tmp/r1h2_wave/h2_c7_root_data.lean:1735:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'instRingPadic', which is 'noncomputable'
+/tmp/r1h2_wave/h2_c7_root_data.lean:1736:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'instRingPadic', which is 'noncomputable'
+/tmp/r1h2_wave/h2_c7_root_data.lean:1744:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'tcubOf', which is 'noncomputable'
+/tmp/r1h2_wave/h2_c7_root_data.lean:1758:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'instDivPadic', which is 'noncomputable'
+/tmp/r1h2_wave/h2_c7_root_data.lean:1855:16: error: unexpected token '('; expected ')', ',' or ':'
+/tmp/r1h2_wave/h2_c7_root_data.lean:1842:16: error: Type mismatch: After simplification, term
+  errGe_zero 100
+ has type
+  ErrGe 100 0
+but is expected to have type
+  ErrGe 100 (?m.966 - ?m.967)
+/tmp/r1h2_wave/h2_c7_root_data.lean:1842:69: error: Type mismatch
+  ?m.995 - 2
+has type
+  ℕ
+of sort `Type` but is expected to have type
+  ErrGe 0 ?m.967
+of sort `Prop`
+/tmp/r1h2_wave/h2_c7_root_data.lean:1820:62: error: unsolved goals
+case refine_2
+⊢ ErrGe 6 (subC tCub Abig).x1
+
+case refine_3
+⊢ ErrGe 6 (subC tCub Abig).x2
+/tmp/r1h2_wave/h2_c7_root_data.lean:2431:57: error: unsolved goals
+⊢ False
+/tmp/r1h2_wave/h2_c7_root_data.lean:2435:53: error: unsolved goals
+heq : Abig.x2 = -45241948023057011
+⊢ False
+/tmp/r1h2_wave/h2_c7_root_data.lean:2437:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  -45241948023057011 - 13
+in the target expression
+  ErrGe 6 (-45241948023057011 - 13 / 2)
+
+case refine_3
+heq : Abig.x2 = -45241948023057011
+heq2 : -45241948023057011 - 13 = ↑(64 * -353452718930133)
+⊢ ErrGe 6 (-45241948023057011 - 13 / 2)
+/tmp/r1h2_wave/h2_c7_root_data.lean:2444:34: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:2444:34: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:2450:22: error: unsolved goals
+⊢ -1 ≤ ?m.17
+/tmp/r1h2_wave/h2_c7_root_data.lean:2452:22: error: unsolved goals
+⊢ -1 ≤ ?m.28
+/tmp/r1h2_wave/h2_c7_root_data.lean:2484:74: error: maximum number of errors (100; from option `maxErrors`) reached, exiting

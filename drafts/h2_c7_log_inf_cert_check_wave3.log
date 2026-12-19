@@ -1,0 +1,112 @@
+/tmp/r1h2_wave/h2_c7_log_inf_cert.lean:125:8: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  DecidableEq ι
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/tmp/r1h2_wave/h2_c7_log_inf_cert.lean:121:30: error: unsolved goals
+case inst
+ι : Type u_1
+k : ℤ
+s : Finset ι
+f : ι → ℚ_[2]
+⊢ DecidableEq ι
+/tmp/r1h2_wave/h2_c7_log_inf_cert.lean:132:6: error: Type mismatch: After simplification, term
+  Or.inr (of_eq_true (Eq.trans (congrArg (LE.le 0) Padic.valuation_one) (Std.le_refl._simp_1 0)))
+ has type
+  True
+but is expected to have type
+  ErrGe 0 1
+/tmp/r1h2_wave/h2_c7_log_inf_cert.lean:216:6: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/tmp/r1h2_wave/h2_c7_log_inf_cert.lean:221:6: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/tmp/r1h2_wave/h2_c7_log_inf_cert.lean:226:6: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/tmp/r1h2_wave/h2_c7_log_inf_cert.lean:243:6: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/tmp/r1h2_wave/h2_c7_log_inf_cert.lean:245:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ecoeffTerm j m 0 0
+in the target expression
+  -∑ s ∈ Finset.range (0 + 1), ecoeffTerm j m 0 s = -((-1) ^ (m + j - 5) * ↑((m + 1).choose (m + j - 5)))
+
+j m : ℕ
+h5 : 5 ≤ m + j
+hr : m + j - 5 < 13
+hdiv : (m + j - 5) / 13 + 1 = 1
+hterm : ecoeffTerm j m 0 0 = (-1) ^ (m + j - 5) * ↑((m + 1).choose (m + j - 5))
+⊢ -∑ s ∈ Finset.range (0 + 1), ecoeffTerm j m 0 s = -((-1) ^ (m + j - 5) * ↑((m + 1).choose (m + j - 5)))
+/tmp/r1h2_wave/h2_c7_log_inf_cert.lean:241:22: warning: This simp argument is unused:
+  show 13 * 0 + 0 ≤ m + j - 5 by omega
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [ecoeffTerm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/r1h2_wave/h2_c7_log_inf_cert.lean:270:47: error: unsolved goals
+⊢ ↑(Nat.choose 4 2) = 6
+/tmp/r1h2_wave/h2_c7_log_inf_cert.lean:272:46: error: unsolved goals
+⊢ ↑(Nat.choose 5 3) = 10
+/tmp/r1h2_wave/h2_c7_log_inf_cert.lean:274:47: error: unsolved goals
+⊢ ↑(Nat.choose 6 4) = 15
+/tmp/r1h2_wave/h2_c7_log_inf_cert.lean:276:45: error: unsolved goals
+⊢ ↑(Nat.choose 7 5) = 21
+/tmp/r1h2_wave/h2_c7_log_inf_cert.lean:363:6: error: Type mismatch: After simplification, term
+  errGe_mul hpow (errGe_zero_natCast ?m.184)
+ has type
+  ErrGe 0 ((-1) ^ (m + j - 5 - (13 * k + s)) * ↑?m.184)
+but is expected to have type
+  ErrGe 0
+    ((-1) ^ (m + j - 5 - (13 * k + s)) *
+      (↑((m + k).choose m) * ↑(k.choose s) * 3 ^ (k - s) * ↑((m + 1).choose (m + j - 5 - (13 * k + s)))))
+/tmp/r1h2_wave/h2_c7_log_inf_cert.lean:387:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/tmp/r1h2_wave/h2_c7_log_inf_cert.lean:821:16: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HDiv Prop ℚ_[2] ?m.280
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/tmp/r1h2_wave/h2_c7_log_inf_cert.lean:823:28: error: unsolved goals
+D : C7InfLinData
+ht : ErrGe 1 D.tLin
+hfactor : ErrGe 2 (D.tLin ^ 2 + 10 * D.tLin + 100)
+hprod : ErrGe 4 (-((D.tLin - 10) * (D.tLin ^ 2 + 10 * D.tLin + 100)) / ↑3)
+⊢ ?m.283 % 2 = 1
+/tmp/r1h2_wave/h2_c7_log_inf_cert.lean:823:42: error: unsolved goals
+D : C7InfLinData
+ht : ErrGe 1 D.tLin
+hfactor : ErrGe 2 (D.tLin ^ 2 + 10 * D.tLin + 100)
+hprod : ErrGe 4 (-((D.tLin - 10) * (D.tLin ^ 2 + 10 * D.tLin + 100)) / ↑3)
+⊢ 16 ∣ ?m.282
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/tmp/r1h2_wave/h2_c7_log_inf_cert.lean:943:51: error: unsolved goals
+C : C7InfCubData
+h0 : cubTerm 4 C.τ 0 = 0
+⊢ -6 + cubTerm 4 C.τ 1 + cubTerm 4 C.τ 2 + cubTerm 4 C.τ 3 + cubTerm 4 C.τ 4 + cubTerm 4 C.τ 5 + cubTerm 4 C.τ 6 =
+    -22 + cubTerm 4 C.τ 1 + cubTerm 4 C.τ 2 + cubTerm 4 C.τ 3 + cubTerm 4 C.τ 4 + cubTerm 4 C.τ 5 + cubTerm 4 C.τ 6
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/tmp/r1h2_wave/h2_c7_log_inf_cert.lean:974:33: error: unsolved goals
+C : C7InfCubData
+⊢ -2 + cubTerm 5 C.τ 0 + cubTerm 5 C.τ 1 + cubTerm 5 C.τ 2 + cubTerm 5 C.τ 3 + cubTerm 5 C.τ 4 + cubTerm 5 C.τ 5 +
+      cubTerm 5 C.τ 6 =
+    -34 + cubTerm 5 C.τ 0 + cubTerm 5 C.τ 1 + cubTerm 5 C.τ 2 + cubTerm 5 C.τ 3 + cubTerm 5 C.τ 4 + cubTerm 5 C.τ 5 +
+      cubTerm 5 C.τ 6
+/tmp/r1h2_wave/h2_c7_log_inf_cert.lean:996:0: warning: Definition `infObligationsOfData` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+/tmp/r1h2_wave/h2_c7_log_inf_cert.lean:1011:0: warning: Definition `coreOfInfData` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+'GoormaghtighH2C7LogInfCert.ecoeff_errGe' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GoormaghtighH2C7LogInfCert.tinfLinOf_summable' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GoormaghtighH2C7LogInfCert.tinfCubOf_summable' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GoormaghtighH2C7LogInfCert.tinfLinOf_zero_errGe' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GoormaghtighH2C7LogInfCert.tinfLinOf_four_errGe' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GoormaghtighH2C7LogInfCert.tinfLinOf_five_errGe' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GoormaghtighH2C7LogInfCert.tinfCubOf_zero_errGe' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GoormaghtighH2C7LogInfCert.tinfCubOf_four_errGe' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GoormaghtighH2C7LogInfCert.tinfCubOf_five_errGe' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GoormaghtighH2C7LogInfCert.infObligationsOfData' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GoormaghtighH2C7LogInfCert.coreOfInfData' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

@@ -1,0 +1,24 @@
+'GoormaghtighH2R1H2AssemblyV10.log_3641_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2R1H2AssemblyV10.heq_of_repunit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2R1H2AssemblyV10.RemainingInputs.c7_log_vanishes_inputs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GoormaghtighH2R1H2AssemblyV10.RemainingInputs.c13_disk_coeffs_ok' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GoormaghtighH2R1H2AssemblyV10.RemainingInputs.c13_centre_const_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GoormaghtighH2R1H2AssemblyV10.RemainingInputs.c13_integral_points' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GoormaghtighH2R1H2AssemblyV10.RemainingInputs.c13_no_repunit_26' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GoormaghtighH2R1H2AssemblyV10.RemainingInputs.c19_integral_points' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GoormaghtighH2R1H2AssemblyV10.RemainingInputs.c19_no_repunit_38' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GoormaghtighH2R1H2AssemblyV10.h2_of_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]

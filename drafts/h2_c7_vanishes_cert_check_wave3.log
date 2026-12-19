@@ -1,0 +1,39 @@
+/tmp/r1h2_wave/h2_c7_vanishes_cert.lean:139:24: error(lean.unknownIdentifier): Unknown identifier `Pi.zsmul_apply`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/tmp/r1h2_wave/h2_c7_vanishes_cert.lean:138:57: error: unsolved goals
+L : Fin 6 → ℚ_[2]
+n : ℤ
+v : Fin 6 → ℚ_[2]
+⊢ (↑n * v) 0 + annA4 L * (↑n * v) 4 + (↑n * v) 5 = annA4 L * ↑n * v 4 + ↑n * v 0 + ↑n * v 5
+/tmp/r1h2_wave/h2_c7_vanishes_cert.lean:235:13: error(lean.unknownIdentifier): Unknown identifier `Pi.zsmul_apply`
+/tmp/r1h2_wave/h2_c7_vanishes_cert.lean:268:13: error(lean.unknownIdentifier): Unknown identifier `Pi.zsmul_apply`
+/tmp/r1h2_wave/h2_c7_vanishes_cert.lean:270:41: error: Application type mismatch: The argument
+  hj
+has type
+  (↑k * H.logJ H.D0) 4 = 0
+but is expected to have type
+  ↑k * L 4 = 0
+in the application
+  finite_index_absorption hk0 hj
+/tmp/r1h2_wave/h2_c7_vanishes_cert.lean:269:4: warning: This simp argument is unused:
+  H.log_D0_four
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Pi.zsmul_apply, zsmul_eq_mul, Pi.zero_apply] at hj
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/r1h2_wave/h2_c7_vanishes_cert.lean:318:0: warning: Definition `toLogVanishesInputs` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+'GoormaghtighH2C7VanishesCert.vanishes_of_cert' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GoormaghtighH2C7VanishesCert.D0_nontorsion_of_cert' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GoormaghtighH2C7VanishesCert.toLogVanishesInputs' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GoormaghtighH2C7VanishesCert.no_repunit_fourteen_solution_of_cert' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,101 @@
+/tmp/r1h2_asm_v6/h2_c7_selmer_finite_certs.lean:171:6: error: unsolved goals
+case neg
+n : ℕ
+hn : 0 < n
+fuel : ℕ
+ih : ∀ (a e : ℕ), e < 2 ^ fuel → powMod fuel a e n = a ^ e % n
+a e : ℕ
+he : e < 2 ^ (fuel + 1)
+he0 : ¬e = 0
+hlt : e / 2 < 2 ^ fuel
+hbase : (a * a % n) ^ (e / 2) % n = (a ^ 2) ^ (e / 2) % n
+key : a ^ e % n = (if e % 2 = 0 then (a * a % n) ^ (e / 2) else a * (a * a % n) ^ (e / 2)) % n
+hpar : ¬e % 2 = 0
+⊢ a * ((a * a % n) ^ (e / 2) % n) % n = a * (a * a % n) ^ (e / 2) % n
+/tmp/r1h2_asm_v6/h2_c7_selmer_finite_certs.lean:339:10: warning: Variable name `z` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _z
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/r1h2_asm_v6/h2_c7_selmer_finite_certs.lean:340:10: warning: Variable name `z` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _z
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/r1h2_asm_v6/h2_c7_selmer_finite_certs.lean:457:13: warning: Variable name `z` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _z
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/r1h2_asm_v6/h2_c7_selmer_finite_certs.lean:489:12: warning: Variable name `z` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _z
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/r1h2_asm_v6/h2_c7_selmer_finite_certs.lean:521:13: warning: Variable name `z` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _z
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/r1h2_asm_v6/h2_c7_selmer_finite_certs.lean:595:13: warning: Variable name `z` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _z
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/r1h2_asm_v6/h2_c7_selmer_finite_certs.lean:657:13: warning: Variable name `z` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _z
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/r1h2_asm_v6/h2_c7_selmer_finite_certs.lean:734:13: warning: Variable name `z` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _z
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/r1h2_asm_v6/h2_c7_selmer_finite_certs.lean:811:13: warning: Variable name `z` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _z
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/r1h2_asm_v6/h2_c7_selmer_finite_certs.lean:878:15: warning: Variable name `z` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _z
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/r1h2_asm_v6/h2_c7_selmer_finite_certs.lean:901:16: warning: Variable name `z` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _z
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/r1h2_asm_v6/h2_c7_selmer_finite_certs.lean:948:16: warning: Variable name `z` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _z
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/r1h2_asm_v6/h2_c7_selmer_finite_certs.lean:974:17: warning: Variable name `z` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _z
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/r1h2_asm_v6/h2_c7_selmer_finite_certs.lean:1038:15: warning: Variable name `z` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _z
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/r1h2_asm_v6/h2_c7_selmer_finite_certs.lean:1190:0: error: unterminated comment
+/tmp/r1h2_asm_v6/h2_c7_selmer_finite_certs.lean:1057:50: error: Unexpected tactic
+  ring

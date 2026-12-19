@@ -1,0 +1,47 @@
+[    0.0s] === 1. F2 data: Phi(F), e0, lambda0 ===
+[    0.0s] Phi(F) rows [[1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0], [0, 0, 1, 0, 0, 0, 0, 1, 1, 1, 0, 0], [1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1]] rank 3
+[    0.0s] e0 in Phi(F)? False
+[    0.0s] lambda0=Phi^-1(e0): L2 combo indices [6, 9, 10]
+[    0.0s] === 2. PARI nfinit: descent alphas of D0, D5 ===
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+[    0.1s] PARI version [2, 17, 2]
+[    0.4s] D0: alpha=Mod(-z,g) norm=4 idealfactor (p,e,f,exp)=[(2, 25, 1, 2)]
+[    0.4s]    coords269=[0, 0, 0, 0] vec2=000000000000001010000000100 support idx [14, 16, 24]
+[    0.4s]    L2 combo [0, 1, 2, 3, 6, 7, 9, 11] Phi(D0)=[1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0]  F combo (vec2 identification)=[1, 1, 0]
+[    0.4s] D5: alpha=Mod(1+z+z^2+z^3+z^4,g) norm=1 idealfactor (p,e,f,exp)=[]
+[    0.4s]    coords269=[0, 0, 0, 0] vec2=000000000000001000011101110 support idx [14, 19, 20, 21, 23, 24, 25]
+[    0.4s]    L2 combo [0, 1, 2, 3, 4, 5, 6, 7, 9] Phi(D5)=[1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0]  F combo (vec2 identification)=[1, 0, 0]
+[    0.4s] Phi(D0) known [1,1,0,0,0,0,0,0,0,0,1,0] match: True
+[    0.4s] rank Phi(D0,D5) = 2  rank F-combos of D0,D5 = 2
+[    0.4s] === 3. Coleman logs (Frobenius, h2_c13_coleman machinery) ===
+[   20.8s] frobenius done; L vals [1, 1, 2, 2, 3, 2, 2, 2, 2, 3, 1, 2] L precision bits [26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26]
+[   20.9s] D5 b coefficients mod 2^16: [65535, 0, 0, 0] (expect [-1,0,0,0] mod 2^16)
+[   21.2s] ell(D0) mod 32 = [14, 6, 28, 28, 8, 28, 4, 4, 28, 24, 26, 4]
+[   21.2s]    ell/2 mod 4 = [3, 3, 2, 2, 0, 2, 2, 2, 2, 0, 1, 2]   ell/2 mod 2 = [1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0] match Phi(D0) from descent: True
+[   21.2s] ell(D5) mod 32 = [14, 10, 2, 0, 4, 16, 8, 22, 30, 6, 18, 12]
+[   21.2s]    ell/2 mod 4 = [3, 1, 1, 0, 2, 0, 0, 3, 3, 3, 1, 2]   ell/2 mod 2 = [1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0] match Phi(D5) from descent: True
+[   21.2s] ell(D5) precision bits [16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16] ell(D5) vals [1, 1, 1, 5, 2, 4, 3, 1, 1, 1, 1, 2]
+[   21.2s] ell(D5) trunc220 stability mod 8: True
+[   21.2s] combos aD0+bD5 with ell in 4Z2^12 (a,b mod 2): [(0, 0)]
+[   21.2s] combos aD0+bD5 with ell in 8Z2^12 (a,b mod 4): [(0, 0)]
+[   21.2s] dim {c mod2: c.Phi(D0)=c.Phi(D5)=0} = 10  count check 1024  some with c0=1: True
+[   21.2s] good c = [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1] c.Phi(F) = [0, 0, 0] c.Phi(D0),c.Phi(D5) = 0 0
+[   21.2s] === 4. CT pairing on F (alternating, MW kernel) ===
+[   21.2s] F-coords delta(D0)=[1, 1, 0] delta(D5)=[1, 0, 0]; alternating CT matrices on F with both in kernel: [(0, 0, 0)]
+[   21.2s] === 5. abstract consistency model with D_bad, ell=4e0 ===
+[   21.2s] rank Phi(D0),Phi(D5) = 2  rank +e0 = 3  e0 in Phi(F)? False
+[   21.2s] dim W_model = 9  count 512  all c0=0: True  good_c in W_model: False
+[   21.2s] 2e0 in span_{Z/4}{ell(D0)/2, ell(D5)/2, 2Phi(F)} mod 4? False
+[   21.2s] model dims: dim Sel=4, dim Phi(Sel)=3, rank=3, dim MW image=3, dim Sha[2]=1, CT matrix 4x4 zero (kernel contains MW image, alternating)
+[   21.2s] === 6. K(i) cost (nfinit only) ===
+[   21.2s] K(i) defining poly degree 50
+[   24.4s] nfinit(K(i)) s 3.23 signature [0, 25] unit rank 0+25-1=24
+[   24.4s] log10|disc K(i)| = 99.2472  log|disc| = 228.53 (K: 105.25)
+[   24.4s] Minkowski bound K(i) = 10^31.78 = 6.039e+31 (K: 2.27e14)
+[   24.5s]  primes of K(i) above 2: 1  (e,f)=[(50, 1)]
+[   25.2s]  primes of K(i) above 269: 4  (e,f)=[(1, 2), (1, 2), (1, 23), (1, 23)]
+[   25.3s]  primes of K(i) above 538073: 12  (e,f)=[(2, 1), (1, 1), (1, 1), (1, 1), (1, 1), (2, 1), (1, 1), (1, 1), (1, 5), (1, 5), (1, 15), (1, 15)]
+[   25.3s]  primes of K(i) above 1167482317: 12  (e,f)=[(2, 1), (1, 1), (1, 1), (2, 1), (1, 1), (1, 1), (1, 2), (1, 2), (1, 3), (1, 3), (1, 16), (1, 16)]
+[   25.4s]  primes of K(i) above 3456875449: 8  (e,f)=[(2, 1), (2, 1), (1, 2), (1, 2), (1, 4), (1, 4), (1, 17), (1, 17)]
+[   25.5s]  primes of K(i) above 140841385373621: 12  (e,f)=[(1, 1), (1, 1), (2, 1), (2, 1), (1, 1), (1, 1), (1, 3), (1, 3), (1, 6), (1, 6), (1, 12), (1, 12)]
+[   25.5s] DONE. Verdict in .md: NO-GO for exclusion by known-point saturation / CT on F / level-2 data; level-4 detector = dual 4-Selmer object, at least K(i)-scale class/unit problem.

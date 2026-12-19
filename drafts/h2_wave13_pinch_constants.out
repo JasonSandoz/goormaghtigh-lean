@@ -1,0 +1,125 @@
+--- q=1.737 t=19 ---
+  K        = 1.27140105405822
+  S        = 0.736502181976167
+  rad      = 3.45020638821769
+  budget   = -0.512629754287706
+  over     = 1.13528867871446
+  C        = 2.32141265663668
+  C_sharp  = 2.22535533715583
+  den_ad   = 0.0669593029106672
+  den_ex   = 0.0693502546639285
+  score(t,t-1)=13.9026835879973 loss(t)=0.0908578695499194 rad/(2t-1)=0.0932488213031807
+  S*t-score(t)=0.0908578695499194 (=loss(t) check)
+  Lmax adapter=34.6690087221 exact=33.4737437935 exact+v2sharp=32.0886397309 ymax exact=3.4471662e+14
+
+--- q=1.754 t=13 ---
+  K        = 1.27760749953383
+  S        = 0.736359415209095
+  rad      = 3.38887930910830
+  budget   = -0.527230607689362
+  over     = 1.12068782531280
+  C        = 2.30700971999917
+  C_sharp  = 2.16800960032973
+  den_ad   = -0.396216107979426
+  den_ex   = -0.391195832962052
+  score(t,t-1)=9.44213750037128 loss(t)=0.130534897346958 rad/(2t-1)=0.135555172364332
+  S*t-score(t)=0.130534897346958 (=loss(t) check)
+  denom<=0 both ways: NO finite upper bound on log y
+
+--- q=1.74 t=19 ---
+  K        = 1.27249850877620
+  S        = 0.736482456151892
+  rad      = 3.43918515885460
+  budget   = -0.515262569022521
+  over     = 1.13265586397964
+  C        = 2.31880718770083
+  C_sharp  = 2.22305671066095
+  den_ad   = 0.0668823833133104
+  den_ex   = 0.0692656974864667
+  score(t,t-1)=13.9025990308198 loss(t)=0.0905676360661571 rad/(2t-1)=0.0929509502393134
+  S*t-score(t)=0.0905676360661571 (=loss(t) check)
+  Lmax adapter=34.6699246173 exact=33.4769918134 exact+v2sharp=32.0946267970 ymax exact=3.4583808e+14
+
+--- q=1.75 t=19 ---
+  K        = 1.27614987498674
+  S        = 0.736399666631309
+  rad      = 3.40306633329798
+  budget   = -0.523863935526954
+  over     = 1.12405449747521
+  C        = 2.31032059184194
+  C_sharp  = 2.21557570031648
+  den_ad   = 0.0662855668967262
+  den_ex   = 0.0686438511558504
+  score(t,t-1)=13.9019771844892 loss(t)=0.0896164815056860 rad/(2t-1)=0.0919747657648102
+  S*t-score(t)=0.0896164815056860 (=loss(t) check)
+  Lmax adapter=34.8540519453 exact=33.6566284225 exact+v2sharp=32.2763898442 ymax exact=4.1389293e+14
+
+--- q=1.75 t=13 ---
+  K        = 1.27614987498674
+  S        = 0.736399666631309
+  rad      = 3.40306633329798
+  budget   = -0.523863935526954
+  over     = 1.12405449747521
+  C        = 2.31032059184194
+  C_sharp  = 2.17073856946064
+  den_ad   = -0.396260320458236
+  den_ex   = -0.391219028828403
+  score(t,t-1)=9.44211430450493 loss(t)=0.131081361702086 rad/(2t-1)=0.136122653331919
+  S*t-score(t)=0.131081361702086 (=loss(t) check)
+  denom<=0 both ways: NO finite upper bound on log y
+
+--- claim arithmetic ---
+their Cnet/denom = 2.735/0.06935 = 39.4376351839 (claim 39.44: arithmetic OK given inputs)
+their denom 0.06935 vs exact 0.0693502546639 diff -2.54664e-7 (rounding)
+their C13 slope -0.391 vs exact -0.391195832962 diff 0.000195833 (rounding)
+adapter denom19(q=1.737)=0.0669593029107; exact-adapter=0.00239095175326 = rad/37-loss(19)=0.00239095175326
+Cnet-ourC = 2.735-2.32141265664 = 0.413587343363
+mixed: theirC/adapterDenom=40.84570599 ourC/theirDenom=33.47386671
+
+--- Cnet=2.735 decomposition hunt (q=1.737, ours C above) ---
+  ours                               2.32141265664  diff vs 2.735 -0.41358734
+  no p2 credit                       3.34242147846  diff vs 2.735 0.60742148
+  half p2 credit (-S log2 only)      2.83191706755  diff vs 2.735 0.096917068
+  arch log4 not (2/3)log4            2.78351077701  diff vs 2.735 0.048510777
+  both p3 costs (+active loss)       2.43649588959  diff vs 2.735 -0.29850411
+  overhead |R|=3                     2.72687776474  diff vs 2.735 -0.0081222353
+  overhead |R|=3 + N log4            2.91866581305  diff vs 2.735 0.18366581
+  constUB adapter rounded            2.35000000000  diff vs 2.735 -0.38500000
+  implied overhead=1.54887602208 budget=-0.0990424109244 |R|=3.024465930 budget-const=4.416412657
+  implied arch coeff of log4=0.9650068713 implied p2 credit=0.607421478463 = 1.189845701 * S log2
+  diff/log3=0.3764634236 diff/log2=0.5966804092 exp(diff)=1.512232965
+
+--- q optimality (exact denom, t=19 Lmax; t=13 denom) ---
+  t19 exact Lmax min 33.4721959729 at q=1.7381000 (claim q=1.737 near-opt)
+  t13 exact denom max -0.391195832962 at q=1.7540000 (claim q=1.754)
+
+--- pinch variants: LB=1/2 -> logy>=10.8 ; LB=1/3 -> y>=353 ---
+  log(353)=5.86646805693 exp(10.8)=49020.801
+  (formula for LB not in named files; test natural readings)
+  [theirs] C=2.735000000 den13=-0.3910000000 den19=0.06935000000
+    A extra-gain LB=0.500000: den13+LB=0.1090000000 Lmax=25.09174312
+    B rad-share LB=0.500000: den19=0.1147789348 Lmax=23.82841421 ymax=2.2312529e+10
+    A extra-gain LB=0.333333: den13+LB=-0.05766666667 still <=0, no bound
+    B rad-share LB=0.333333: den19=0.1299219130 Lmax=21.05110628 ymax=1.3879675e+9
+    B with LB=0: Lmax=17.07157088 (already >10.8 and >log353; smaller LB only lowers Lmax to this floor)
+    C sign-flip C/|den13|=6.994884910 exp=1091.0381 (direction invalid: den13<0 gives L>=C/den13<0, trivial)
+    LB needed A for Lmax=10.8: 0.6442407407; for Lmax=log353: 0.8572089648
+    LB needed B for Lmax=10.8: -1.023938506; for Lmax=log353: -3.367909646 (negative=impossible)
+  [ours exact] C=2.307009720 den13=-0.3911958330 den19=0.06935025466
+    A extra-gain LB=0.500000: den13+LB=0.1088041670 Lmax=21.20332137
+    B rad-share LB=0.500000: den19=0.1147791894 Lmax=20.22503093 ymax=6.0760219e+8
+    A extra-gain LB=0.333333: den13+LB=-0.05786249963 still <=0, no bound
+    B rad-share LB=0.333333: den19=0.1299221677 Lmax=17.86771802 ymax=57524300.
+    B with LB=0: Lmax=14.48998088 (already >10.8 and >log353; smaller LB only lowers Lmax to this floor)
+    C sign-flip C/|den13|=5.897326928 exp=364.06300 (direction invalid: den13<0 gives L>=C/den13<0, trivial)
+    LB needed A for Lmax=10.8: 0.6048078441; for Lmax=log353: 0.7844494393
+    LB needed B for Lmax=10.8: -0.6024518560; for Lmax=log353: -2.591967129 (negative=impossible)
+  [ours adapter q=7/4] C=2.310320592 den13=-0.3962603205 den19=0.06628556690
+    A extra-gain LB=0.500000: den13+LB=0.1037396795 Lmax=22.27036561
+    B rad-share LB=0.500000: den19=0.1122729498 Lmax=20.57771348 ymax=8.6454462e+8
+    A extra-gain LB=0.333333: den13+LB=-0.06292698712 still <=0, no bound
+    B rad-share LB=0.333333: den19=0.1276020774 Lmax=18.10566598 ymax=72977810.
+    B with LB=0: Lmax=14.59822909 (already >10.8 and >log353; smaller LB only lowers Lmax to this floor)
+    C sign-flip C/|den13|=5.830310209 exp=340.46428 (direction invalid: den13<0 gives L>=C/den13<0, trivial)
+    LB needed A for Lmax=10.8: 0.6101788938; for Lmax=log353: 0.7900782991
+    LB needed B for Lmax=10.8: -0.6051468595; for Lmax=log353: -2.561111670 (negative=impossible)

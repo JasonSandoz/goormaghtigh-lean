@@ -1,0 +1,607 @@
+-- DRAFT, R1.H2.R1.H2 swarm wave task 4/8: C19 explicit disk
+-- coefficients + ann_vanishes_D0 finite linear algebra.
+-- NO Lean check by author (serialized by coordinator; staging in
+-- footer).  Minimal imports: the C19 Coleman formal module (for
+-- `DiskCoeffs`, `central_binom_even`, `valuation_neg`,
+-- `valuation_add_eq_of_lt`, `ne_zero_of_valuation_eq`,
+-- `cPattern`, `phi_selmer_orthogonal`) plus the Mathlib modules
+-- used directly.
+import h2_c19_coleman_formal
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Data.Fin.VecNotation
+import Mathlib.NumberTheory.Padics.PadicNumbers
+
+/-!
+# Goormaghtigh H2, `t = 19`: explicit disk coefficients, D₀ finite check
+
+Discharges, for an EXPLICIT coefficient vector constructed from
+`L19`, the assembly-v8 fields `c19_disk_coeffs` +
+`c19_disk_coeffs_ok` (Coleman (O4a)) and `c19_ann_vanishes_D0`,
+given only the certified (O2) log valuations at
+`j ∈ {0, 2, 3, 5, 17}`.  Pattern data are the `.out` rows
+(`h2_vann_mod2_c19.out`, via `phi_selmer_orthogonal` in the
+Coleman file), NOT the mis-transcribed `h2_vann_mod2.md` §3
+rows 3–6.  GRH label untouched: nothing here proves the
+annihilator annihilates `J(ℚ)`; see the integration warning.
+
+## Two traps in the fields as stated (why the explicit route)
+
+1. `c19_ann_even` (`1 ≤ v₂(c₁)`) does NOT imply `DiskCoeffs`:
+   `d₁ = c₁ - 2`, and `c₁ = 2` gives `d₁ = 0`, whose Mathlib
+   valuation is `0` by convention, violating `1 ≤ v₂(d₁)`.
+   The general theorem below therefore takes
+   `1 ≤ v₂(c 1 - 2)` (implied e.g. by `c 1 = 0`, or
+   `2 ≤ v₂(c 1)`), not `ann_even` alone.
+2. Pattern + log valuations do NOT imply
+   `∑ c_j L19_j = 0` for an abstract `c`.  The equation is
+   instead SOLVED for `c₁₇`: with the sparse pattern vector
+   `c₀ = c₂ = c₃ = c₅ = 1`, `c_j = 0` for
+   `j ∉ {0,2,3,5,17}` (so `c₁ = 0`, trap 1 avoided), set
+   `c₁₇ := -(L₀+L₂+L₃+L₅)/L₁₇`.  Then `∑ c_j L_j = 0` by
+   construction, and `c₁₇` is a unit: `v₂(L₀) = 1` strictly
+   dominates `v₂(L₂) = v₂(L₃) = 2`, `v₂(L₅) = 3`, so the
+   numerator has valuation exactly `1 = v₂(L₁₇)`.  Hence
+   `c mod 2 = [1,0,1,1,0,1,0,…,0,1] = cPattern`, matching
+   the `.out` good pattern.  (Solving for `c₂` instead would
+   fail: `v₂(L₀+L₁₇) = 2` and `v₂(L₃) = 2` cancel mod 8,
+   making that `c₂` even.)
+   Corollary trap: the sparse `c` does NOT satisfy
+   `c19_ann_even` as stated, since `c_j = 0` has valuation
+   `0` by convention.  What holds is the stronger
+   `c_j = 0` on the even list (`c19AnnCoeff_even_zero`);
+   the field must be deleted or restated zero-allowed.
+
+⚠️ INTEGRATION WARNING.  The explicit `c` above is a
+D₀-only annihilator, NOT the full-`V_ann` (`W = U`,
+GRH/`ker ψ = 0`-conditional) annihilator behind
+`c19_integral_vanishes_grh_ker_psi_eq_zero`.  Deleting
+`c19_ann_vanishes_D0`/`c19_disk_coeffs(_ok)` by substituting
+this `c` into `c19_affine_expansion` silently strengthens
+the remaining labelled fields to "the D₀-only differential
+annihilates `J(ℚ)`", which is unproved and false if
+`rank > 1`.  Genuine use: (a) the general
+`c19DiskCoeffs_ok_of` applies to the true `W = U`
+coefficients once supplied with `c₀ = 1`, integrality, and
+the extra `1 ≤ v₂(c₁ - 2)` check (a finite mod-4 check on
+the lift, not in current data); (b) the explicit package
+shows (O4a) + D₀-vanishing + pattern are finite linear
+algebra given certified `L19`, isolating the remaining
+content in `integral_vanishes` + `affine_expansion`
+identification for the SAME `c`.  Field-count effect and
+exact snippet in the footer.
+
+## Construction
+
+`S(y) = y + … + y³⁷`, `X = H(y) = √(1 + 4S(y))`,
+`ω = (∑_{j<18} c_j y^j) dy / H(y)`, and as in C7
+`1/H = (1 + 4S)^(-1/2) = ∑_{k≥0} (-1)^k C(2k,k) S^k`.
+`h_m = [y^m] 1/H` is the finite sum over `k ≤ m` (complete:
+`S^k` has minimum degree `k`), `h = 1, -2, 4, -10, 26, -70,
+192, …` (Python-verified: convolution `(1 + 4S)h² = 1`
+coefficientwise to order 29; same initial segment as C7
+since `S` agrees through `y¹³`).  Disk coefficients
+`d_m = ∑_{j<18, j≤m} c_j h_{m-j}`; for the explicit `c`,
+`d = 1, -2, 5, -11, 28, -75, 206, …` (the `c₁₇` term first
+enters at `m = 17`).
+-/
+
+namespace GoormaghtighH2C19DiskCoeffs
+
+open GoormaghtighH2C19ColemanFormal
+  (DiskCoeffs central_binom_even valuation_neg
+   valuation_add_eq_of_lt ne_zero_of_valuation_eq cPattern
+   dot2 phiSelmerRows phi_selmer_orthogonal)
+
+/-- The `.out`-row finite certificate, restated: `cPattern`
+(the mod-2 pattern of `c19AnnCoeff` below) is orthogonal to
+every `Φ(selmer basis class)` row from
+`h2_vann_mod2_c19.out` and to `L/2 mod 2`.  (Proof and rows
+in the Coleman file; §3 of the `.md` is mis-transcribed.) -/
+theorem c19_pattern_orthogonal :
+    phiSelmerRows.map (dot2 cPattern) = [0, 0, 0, 0, 0, 0] ∧
+    dot2 cPattern [1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1]
+      = 0 :=
+  phi_selmer_orthogonal
+
+/-! ## The `1/H` coefficients (C7 construction, `S` to `y³⁷`) -/
+
+/-- `[y^m] S^k` for `S = y + … + y³⁷`, by convolution
+recursion in `k`.  An integer. -/
+def sPowCoeff : ℕ → ℕ → ℤ
+  | 0, m => if m = 0 then 1 else 0
+  | k + 1, m =>
+      ∑ j ∈ Finset.range 37,
+        if j + 1 ≤ m then sPowCoeff k (m - (j + 1)) else 0
+
+/-- `S^k` has minimum degree `k`, so the `k`-sum defining
+`hCoeff m` is complete at `k ≤ m`. -/
+theorem sPowCoeff_eq_zero_of_lt : ∀ {k m : ℕ}, m < k →
+    sPowCoeff k m = 0
+  | 0, m, h => (Nat.not_lt_zero m h).elim
+  | k + 1, m, h => by
+      simp only [sPowCoeff]
+      apply Finset.sum_eq_zero
+      intro j _
+      split_ifs with hj
+      · exact sPowCoeff_eq_zero_of_lt (by omega)
+      · rfl
+
+/-- `h_m = [y^m] (1 + 4S)^(-1/2) = [y^m] 1/H(y)`. -/
+def hCoeff (m : ℕ) : ℤ :=
+  ∑ k ∈ Finset.range (m + 1),
+    (-1 : ℤ) ^ k * (Nat.choose (2 * k) k : ℤ) * sPowCoeff k m
+
+theorem hCoeff_zero : hCoeff 0 = 1 := by decide
+
+theorem hCoeff_one : hCoeff 1 = -2 := by decide
+
+/-- Initial coefficients, matching
+`hinv_initial_coefficients` in the Coleman file. -/
+theorem hCoeff_initial :
+    hCoeff 0 = 1 ∧ hCoeff 1 = -2 ∧ hCoeff 2 = 4 ∧
+      hCoeff 3 = -10 ∧ hCoeff 4 = 26 := by decide
+
+/-- Every non-constant coefficient of `1/H` is even
+(`central_binom_even`); provenance for `d₁ = c₁ - 2`. -/
+theorem hCoeff_even {m : ℕ} (hm : 1 ≤ m) : 2 ∣ hCoeff m := by
+  unfold hCoeff
+  apply Finset.dvd_sum
+  intro k _
+  rcases k with _ | k
+  · simp [sPowCoeff, show m ≠ 0 by omega]
+  · obtain ⟨c, hc⟩ := central_binom_even (show 1 ≤ k + 1 by omega)
+    refine ⟨(-1 : ℤ) ^ (k + 1) * (c : ℤ) * sPowCoeff (k + 1) m, ?_⟩
+    rw [hc]
+    push_cast
+    ring
+
+/-! ## 2-integrality is preserved (zero cases split off,
+since `Padic.valuation 0 = 0` by convention; copied shape
+from the checked C7 disk file) -/
+
+theorem valuation_nonneg_intCast (z : ℤ) :
+    0 ≤ ((z : ℚ_[2])).valuation :=
+  (Padic.norm_le_one_iff_val_nonneg _).mp (Padic.norm_int_le_one z)
+
+theorem valuation_nonneg_add {x y : ℚ_[2]}
+    (hx : 0 ≤ x.valuation) (hy : 0 ≤ y.valuation) :
+    0 ≤ (x + y).valuation := by
+  by_cases h : x + y = 0
+  · rw [h]
+    simp [Padic.valuation_zero]
+  · exact le_trans (le_min hx hy) (Padic.le_valuation_add h)
+
+theorem valuation_nonneg_mul {x y : ℚ_[2]}
+    (hx : 0 ≤ x.valuation) (hy : 0 ≤ y.valuation) :
+    0 ≤ (x * y).valuation := by
+  by_cases hx0 : x = 0
+  · rw [hx0]
+    simp [Padic.valuation_zero]
+  · by_cases hy0 : y = 0
+    · rw [hy0]
+      simp [Padic.valuation_zero]
+    · rw [Padic.valuation_mul hx0 hy0]
+      omega
+
+theorem valuation_nonneg_sum {ι : Type*} [DecidableEq ι] (s : Finset ι)
+    (f : ι → ℚ_[2]) (hf : ∀ j ∈ s, 0 ≤ (f j).valuation) :
+    0 ≤ (∑ j ∈ s, f j).valuation := by
+  revert hf
+  induction s using Finset.induction_on with
+  | empty =>
+      intro _
+      simp [Padic.valuation_zero]
+  | insert a s ha ih =>
+      intro hf
+      rw [Finset.sum_insert ha]
+      exact valuation_nonneg_add (hf a (Finset.mem_insert_self a s))
+        (ih (fun j hj => hf j (Finset.mem_insert_of_mem hj)))
+
+/-- Valuation lower bound with the zero exception made
+explicit (needed for the strict-ultrametric step, where a
+vanishing tail has valuation `0` by convention). -/
+theorem valuation_ge_or_zero_add {x y : ℚ_[2]} {k : ℤ}
+    (hx : x = 0 ∨ k ≤ x.valuation)
+    (hy : y = 0 ∨ k ≤ y.valuation) :
+    x + y = 0 ∨ k ≤ (x + y).valuation := by
+  rcases hx with rfl | hx
+  · simpa using hy
+  · rcases hy with rfl | hy
+    · simpa using Or.inr hx
+    · by_cases h : x + y = 0
+      · exact Or.inl h
+      · exact Or.inr
+          (le_trans (le_min hx hy) (Padic.le_valuation_add h))
+
+/-! ## Explicit disk coefficients for a general `c` -/
+
+/-- Affine disk coefficient sequence of
+`ω = (∑_{j<18} c_j y^j)/H(y)`:
+`d_m = ∑_{j<18, j≤m} c_j · h_{m-j}`. -/
+noncomputable def c19DiskCoeffs (c : Fin 18 → ℚ_[2]) (m : ℕ) :
+    ℚ_[2] :=
+  ∑ j : Fin 18,
+    if j.val ≤ m then c j * (hCoeff (m - j.val) : ℚ_[2]) else 0
+
+theorem c19DiskCoeffs_zero {c : Fin 18 → ℚ_[2]} (hc0 : c 0 = 1) :
+    c19DiskCoeffs c 0 = 1 := by
+  unfold c19DiskCoeffs
+  rw [Finset.sum_eq_single 0]
+  · simp [hc0, hCoeff_zero]
+  · intro j _ hj
+    have hjv : ¬ j.val ≤ 0 := by
+      simp only [Nat.le_zero]
+      exact fun hv => hj (Fin.ext hv)
+    simp [hjv]
+  · simp
+
+theorem c19DiskCoeffs_one {c : Fin 18 → ℚ_[2]} (hc0 : c 0 = 1) :
+    c19DiskCoeffs c 1 = c 1 - 2 := by
+  unfold c19DiskCoeffs
+  have hsum : (∑ j : Fin 18,
+        if j.val ≤ 1 then c j * (hCoeff (1 - j.val) : ℚ_[2]) else 0)
+      = ∑ j ∈ ({0, 1} : Finset (Fin 18)),
+        if j.val ≤ 1 then c j * (hCoeff (1 - j.val) : ℚ_[2]) else 0 :=
+    (Finset.sum_subset (Finset.subset_univ _) (fun j _ hj => by
+      have hj01 : ¬ (j = 0 ∨ j = 1) := by
+        simp only [Finset.mem_insert, Finset.mem_singleton,
+          not_or] at hj
+        exact not_or.mpr hj
+      have hjv : ¬ j.val ≤ 1 := by
+        intro hv
+        apply hj01
+        exact (by decide :
+          ∀ j : Fin 18, j.val ≤ 1 → j = 0 ∨ j = 1) j hv
+      simp [hjv])).symm
+  rw [hsum, Finset.sum_pair (by decide : (0 : Fin 18) ≠ 1)]
+  simp [hc0, hCoeff_zero, hCoeff_one]
+  ring
+
+theorem c19DiskCoeffs_valuation_nonneg {c : Fin 18 → ℚ_[2]}
+    (hc : ∀ j : Fin 18, 0 ≤ (c j).valuation) (m : ℕ) :
+    0 ≤ (c19DiskCoeffs c m).valuation := by
+  unfold c19DiskCoeffs
+  apply valuation_nonneg_sum
+  intro j _
+  split_ifs
+  · exact valuation_nonneg_mul (hc j) (valuation_nonneg_intCast _)
+  · simp [Padic.valuation_zero]
+
+/-- (O4a) for a general coefficient vector.  NOTE the
+hypothesis `hd1`: `c19_ann_even` alone (`1 ≤ v₂(c 1)`) is
+insufficient, since `c 1 = 2` gives `d₁ = 0` of valuation
+`0` by convention.  `hd1` is the finite check owed on any
+supplied `W = U` lift. -/
+theorem c19DiskCoeffs_ok_of {c : Fin 18 → ℚ_[2]}
+    (hc0 : c 0 = 1) (hd1 : 1 ≤ (c 1 - 2).valuation)
+    (hc : ∀ j : Fin 18, 0 ≤ (c j).valuation) :
+    DiskCoeffs (c19DiskCoeffs c) := by
+  refine ⟨c19DiskCoeffs_zero hc0, ?_,
+    fun m => c19DiskCoeffs_valuation_nonneg hc m⟩
+  rw [c19DiskCoeffs_one hc0]
+  exact hd1
+
+/-- Corollary when `c₁ = 0` exactly (the explicit sparse
+vector below): then `d₁ = -2`, valuation `1`. -/
+theorem c19DiskCoeffs_ok_of_c1_eq_zero {c : Fin 18 → ℚ_[2]}
+    (hc0 : c 0 = 1) (hc1 : c 1 = 0)
+    (hc : ∀ j : Fin 18, 0 ≤ (c j).valuation) :
+    DiskCoeffs (c19DiskCoeffs c) := by
+  apply c19DiskCoeffs_ok_of hc0 _ hc
+  rw [hc1]
+  simp only [zero_sub]
+  rw [valuation_neg]
+  simpa using Padic.valuation_p (p := 2)
+
+/-! ## The explicit D₀ annihilator, solved from `L19`
+
+`c19AnnCoeff L` is the sparse pattern vector with `c₁₇`
+solved from `∑ c_j L_j = 0`.  It is a D₀-only annihilator;
+full-`V_ann` membership (GRH/`ker ψ = 0`) is NOT claimed. -/
+
+/-- Solved top coefficient `c₁₇ = -(L₀+L₂+L₃+L₅)/L₁₇`. -/
+noncomputable def c19AnnC17 (L : Fin 18 → ℚ_[2]) : ℚ_[2] :=
+  -(L 0 + L 2 + L 3 + L 5) / L 17
+
+/-- Explicit coefficient vector: `1` at `j ∈ {0,2,3,5}`,
+`c19AnnC17 L` at `j = 17`, `0` elsewhere.  Mod 2 this is
+`cPattern` once `c19AnnC17` is shown a unit. -/
+noncomputable def c19AnnCoeff (L : Fin 18 → ℚ_[2]) (j : Fin 18) :
+    ℚ_[2] :=
+  (if j ∈ ({0, 2, 3, 5} : Finset (Fin 18)) then 1 else 0)
+    + (if j = 17 then c19AnnC17 L else 0)
+
+theorem c19AnnCoeff_zero (L : Fin 18 → ℚ_[2]) :
+    c19AnnCoeff L 0 = 1 := by
+  simp [c19AnnCoeff]
+
+theorem c19AnnCoeff_one (L : Fin 18 → ℚ_[2]) :
+    c19AnnCoeff L 1 = 0 := by
+  simp [c19AnnCoeff]
+
+theorem c19AnnCoeff_seventeen (L : Fin 18 → ℚ_[2]) :
+    c19AnnCoeff L 17 = c19AnnC17 L := by
+  simp [c19AnnCoeff]
+
+/-- Even-list coefficients vanish exactly.  This is
+stronger than, and does NOT imply as stated,
+`c19_ann_even` (`1 ≤ v₂(c_j)` fails at `c_j = 0` by the
+valuation convention); that field must be deleted or
+restated zero-allowed on integration. -/
+theorem c19AnnCoeff_even_zero (L : Fin 18 → ℚ_[2]) :
+    ∀ j ∈ ([1, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+        : List (Fin 18)),
+      c19AnnCoeff L j = 0 := by
+  intro j hj
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hj
+  rcases hj with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
+    rfl | rfl | rfl | rfl | rfl <;> simp [c19AnnCoeff]
+
+/-- Numerator valuation: `v₂(L₀+L₂+L₃+L₅) = 1`, since
+`v₂(L₀) = 1` strictly dominates the tail
+(`v₂(L₂) = v₂(L₃) = 2`, `v₂(L₅) = 3`; only `2 ≤ v₂(L₅)`
+is used).  Finite check on certified (O2) data. -/
+theorem c19AnnC17_num_valuation {L : Fin 18 → ℚ_[2]}
+    (h0 : (L 0).valuation = 1) (h2 : (L 2).valuation = 2)
+    (h3 : (L 3).valuation = 2) (h5 : (L 5).valuation = 3) :
+    (L 0 + L 2 + L 3 + L 5).valuation = 1 := by
+  have htail : L 2 + L 3 + L 5 = 0 ∨
+      2 ≤ (L 2 + L 3 + L 5).valuation :=
+    valuation_ge_or_zero_add
+      (valuation_ge_or_zero_add (Or.inr h2.ge) (Or.inr h3.ge))
+      (Or.inr (by omega))
+  have hL0 : L 0 ≠ 0 := ne_zero_of_valuation_eq h0 (by norm_num)
+  have hsplit : L 0 + L 2 + L 3 + L 5
+      = L 0 + (L 2 + L 3 + L 5) := by ring
+  rw [hsplit]
+  rcases htail with htail | htail
+  · rw [htail, add_zero]
+    exact h0
+  · have hlt : (L 0).valuation < (L 2 + L 3 + L 5).valuation := by
+      rw [h0]
+      omega
+    rw [valuation_add_eq_of_lt hL0 hlt]
+    exact h0
+
+/-- `c₁₇` is a unit (the `∞`-disk exact-3 condition and
+the last `1` of `cPattern`), from (O2) valuations alone. -/
+theorem c19AnnC17_valuation {L : Fin 18 → ℚ_[2]}
+    (h0 : (L 0).valuation = 1) (h2 : (L 2).valuation = 2)
+    (h3 : (L 3).valuation = 2) (h5 : (L 5).valuation = 3)
+    (h17 : (L 17).valuation = 1) :
+    (c19AnnC17 L).valuation = 0 := by
+  have hnum := c19AnnC17_num_valuation h0 h2 h3 h5
+  have hnum0 : L 0 + L 2 + L 3 + L 5 ≠ 0 :=
+    ne_zero_of_valuation_eq hnum (by norm_num)
+  have hL17 : L 17 ≠ 0 := ne_zero_of_valuation_eq h17 (by norm_num)
+  unfold c19AnnC17
+  rw [div_eq_mul_inv, Padic.valuation_mul (neg_ne_zero.mpr hnum0)
+    (inv_ne_zero hL17), valuation_neg, Padic.valuation_inv,
+    hnum, h17]
+  norm_num
+
+/-- Odd-list coefficients are units: `c₂ = c₃ = c₅ = 1`
+exactly, `c₁₇` a unit by `c19AnnC17_valuation`.  Together
+with `c19AnnCoeff_zero`/`_even_zero` this is the full
+`cPattern` mod-2 statement in valuation form. -/
+theorem c19AnnCoeff_odd {L : Fin 18 → ℚ_[2]}
+    (h0 : (L 0).valuation = 1) (h2 : (L 2).valuation = 2)
+    (h3 : (L 3).valuation = 2) (h5 : (L 5).valuation = 3)
+    (h17 : (L 17).valuation = 1) :
+    ∀ j ∈ ([2, 3, 5, 17] : List (Fin 18)),
+      (c19AnnCoeff L j).valuation = 0 := by
+  intro j hj
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hj
+  rcases hj with rfl | rfl | rfl | rfl
+  · simp [c19AnnCoeff, Padic.valuation_one]
+  · simp [c19AnnCoeff, Padic.valuation_one]
+  · simp [c19AnnCoeff, Padic.valuation_one]
+  · rw [c19AnnCoeff_seventeen]
+    exact c19AnnC17_valuation h0 h2 h3 h5 h17
+
+theorem c19AnnCoeff_integral {L : Fin 18 → ℚ_[2]}
+    (h0 : (L 0).valuation = 1) (h2 : (L 2).valuation = 2)
+    (h3 : (L 3).valuation = 2) (h5 : (L 5).valuation = 3)
+    (h17 : (L 17).valuation = 1) (j : Fin 18) :
+    0 ≤ (c19AnnCoeff L j).valuation := by
+  by_cases hj : j = 17
+  · subst hj
+    simp [c19AnnCoeff_seventeen,
+      c19AnnC17_valuation h0 h2 h3 h5 h17]
+  · unfold c19AnnCoeff
+    rw [if_neg hj, add_zero]
+    split_ifs
+    · simp [Padic.valuation_one]
+    · simp [Padic.valuation_zero]
+
+/-- `c19_ann_vanishes_D0` as a finite check: for the
+explicit `c19AnnCoeff L`, `∑ c_j L_j = 0` needs only
+`L₁₇ ≠ 0` (supplied by `v₂(L₁₇) = 1`); it is the defining
+equation of `c₁₇`, expanded over the support
+`{0,2,3,5,17}`.  D₀-only: no `J(ℚ)` annihilation claimed. -/
+theorem c19_ann_vanishes_D0 {L : Fin 18 → ℚ_[2]}
+    (h17 : (L 17).valuation = 1) :
+    ∑ j : Fin 18, c19AnnCoeff L j * L j = 0 := by
+  have hL17 : L 17 ≠ 0 := ne_zero_of_valuation_eq h17 (by norm_num)
+  have hterm : ∀ j : Fin 18, c19AnnCoeff L j * L j
+      = (if j ∈ ({0, 2, 3, 5} : Finset (Fin 18)) then L j else 0)
+        + (if j = 17 then c19AnnC17 L * L j else 0) := by
+    intro j
+    unfold c19AnnCoeff
+    by_cases hsupp : j ∈ ({0, 2, 3, 5} : Finset (Fin 18)) <;>
+      by_cases hj : j = 17 <;> simp [hsupp, hj, add_mul]
+  rw [Finset.sum_congr rfl (fun j _ => hterm j),
+    Finset.sum_add_distrib, Finset.sum_ite_mem,
+    Finset.sum_ite_eq']
+  have hsupp_sum : ∑ j ∈ ({0, 2, 3, 5} : Finset (Fin 18)), L j
+      = L 0 + L 2 + L 3 + L 5 := by
+    rw [Finset.sum_insert (by decide),
+      Finset.sum_insert (by decide),
+      Finset.sum_insert (by decide), Finset.sum_singleton]
+    ring
+  simp only [Finset.mem_univ, ite_true]
+  rw [show Finset.univ ∩ ({0, 2, 3, 5} : Finset (Fin 18))
+        = {0, 2, 3, 5} from by ext j; simp,
+    hsupp_sum]
+  unfold c19AnnC17
+  rw [div_mul_cancel₀ _ hL17]
+  ring
+
+/-- Assembly-ready (O4a): `DiskCoeffs` for the explicit
+disk coefficients of the explicit `c`, from (O2)
+valuations at `{0,2,3,5,17}` alone. -/
+theorem c19_disk_coeffs_ok {L : Fin 18 → ℚ_[2]}
+    (h0 : (L 0).valuation = 1) (h2 : (L 2).valuation = 2)
+    (h3 : (L 3).valuation = 2) (h5 : (L 5).valuation = 3)
+    (h17 : (L 17).valuation = 1) :
+    DiskCoeffs (c19DiskCoeffs (c19AnnCoeff L)) :=
+  c19DiskCoeffs_ok_of_c1_eq_zero (c19AnnCoeff_zero L)
+    (c19AnnCoeff_one L)
+    (c19AnnCoeff_integral h0 h2 h3 h5 h17)
+
+/-- Full explicit package from the assembly's certified
+`c19_log_val` field shape (entry `11` unused, as is
+`c19_log_val_eleven`/`_zero_add_seventeen`): normalisation,
+odd pattern, even vanishing, integrality, D₀-vanishing,
+and (O4a).  NOT included, by design: `c19_ann_even` as
+stated (false at the zero coefficients, see above),
+`integral_vanishes`, `affine_expansion`. -/
+theorem c19_explicit_package_of_log_val {L19 : Fin 18 → ℚ_[2]}
+    (hlog : ∀ j : Fin 18, j ≠ 11 →
+      (L19 j).valuation
+        = ![1, 1, 2, 2, 3, 3, 2, 2, 2, 3, 3, 3, 2, 1, 1, 2, 2, 1] j) :
+    c19AnnCoeff L19 0 = 1
+      ∧ (∀ j ∈ ([2, 3, 5, 17] : List (Fin 18)),
+          (c19AnnCoeff L19 j).valuation = 0)
+      ∧ (∀ j ∈ ([1, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+            : List (Fin 18)),
+          c19AnnCoeff L19 j = 0)
+      ∧ (∀ j : Fin 18, 0 ≤ (c19AnnCoeff L19 j).valuation)
+      ∧ ∑ j : Fin 18, c19AnnCoeff L19 j * L19 j = 0
+      ∧ DiskCoeffs (c19DiskCoeffs (c19AnnCoeff L19)) := by
+  have h0 : (L19 0).valuation = 1 := by
+    have h := hlog 0 (by decide)
+    simpa using h
+  have h2 : (L19 2).valuation = 2 := by
+    have h := hlog 2 (by decide)
+    simpa using h
+  have h3 : (L19 3).valuation = 2 := by
+    have h := hlog 3 (by decide)
+    simpa using h
+  have h5 : (L19 5).valuation = 3 := by
+    have h := hlog 5 (by decide)
+    simpa using h
+  have h17 : (L19 17).valuation = 1 := by
+    have h := hlog 17 (by decide)
+    simpa using h
+  exact ⟨c19AnnCoeff_zero L19,
+    c19AnnCoeff_odd h0 h2 h3 h5 h17,
+    c19AnnCoeff_even_zero L19,
+    c19AnnCoeff_integral h0 h2 h3 h5 h17,
+    c19_ann_vanishes_D0 h17,
+    c19_disk_coeffs_ok h0 h2 h3 h5 h17⟩
+
+#print axioms c19DiskCoeffs_ok_of
+#print axioms c19AnnC17_valuation
+#print axioms c19AnnCoeff_odd
+#print axioms c19_ann_vanishes_D0
+#print axioms c19_disk_coeffs_ok
+#print axioms c19_explicit_package_of_log_val
+
+end GoormaghtighH2C19DiskCoeffs
+
+/-! ## Assembly-v8 integration (exact) and effect
+
+Definitions to substitute (add
+`import h2_c19_disk_coeffs` after `h2_c19_coleman_formal`):
+
+  c19_ann_coeff   := GoormaghtighH2C19DiskCoeffs.c19AnnCoeff L19
+  c19_disk_coeffs := GoormaghtighH2C19DiskCoeffs.c19DiskCoeffs
+                       (GoormaghtighH2C19DiskCoeffs.c19AnnCoeff L19)
+
+Fields then supplied by `c19_explicit_package_of_log_val
+H.c19_log_val` and deletable: `c19_ann_c0`, `c19_ann_odd`,
+`c19_ann_integral`, `c19_ann_vanishes_D0`,
+`c19_disk_coeffs_ok` (5 proof fields), plus the two data
+carriers above if the definitions are inlined into
+`c19_affine_expansion`.  `c19_ann_even` is NOT supplied
+(false for the sparse vector at zero coefficients,
+valuation convention); delete it or restate as
+`c19AnnCoeff_even_zero` — it is inert on the assembly path.
+`c19_log_val_eleven` and
+`c19_log_val_zero_add_seventeen` are unused by this file.
+
+⚠️ Net effect is bookkeeping, NOT a discharge of (O3):
+with the substitution, `c19_affine_expansion` +
+`c19_integral_vanishes_grh_ker_psi_eq_zero` jointly assert
+annihilation of `J(ℚ)` by the D₀-only differential above,
+which the `W = U` computation does not give (it gives a
+different, non-sparse `c` with the same mod-2 pattern).
+Do NOT integrate the substitution as progress unless those
+two fields are simultaneously re-anchored to the true
+`W = U` coefficients — in which case use instead
+`c19DiskCoeffs_ok_of` with `c := c19_ann_coeff`, deleting
+only `c19_disk_coeffs`/`c19_disk_coeffs_ok` (2 fields) at
+the cost of one new finite check `1 ≤ v₂(c19_ann_coeff 1
+- 2)` on the lift (not implied by `c19_ann_even`; `c₁ = 2`
+is the obstruction), and `c19_ann_vanishes_D0` remains a
+labelled field for that `c`.  Either way the GRH/`ker ψ
+= 0` label on `integral_vanishes` is untouched.
+
+## Check command needed (coordinator, serialized, one Lean)
+
+  cd ~/workspace/branch-work/R1_H2_R1_H2
+  mkdir -p /tmp/r1h2_c19disk
+  cp drafts/h2_c19_coleman_formal.lean.txt \
+     /tmp/r1h2_c19disk/h2_c19_coleman_formal.lean
+  cp drafts/h2_c19_disk_coeffs.lean.txt \
+     /tmp/r1h2_c19disk/h2_c19_disk_coeffs.lean
+  export PATH="$HOME/.elan/bin:$PATH"
+  LEAN_PATH="/tmp/r1h2_c19disk:$PWD/.check-oleans:$PWD"
+  LEAN_PATH="$LEAN_PATH:$HOME/workspace/oai-lean/.lake/build/lib/lean"
+  LEAN_PATH="$LEAN_PATH:$HOME/workspace/mathlib4/.lake/build/lib/lean"
+  for d in $HOME/workspace/mathlib4/.lake/packages/*/.lake/build/lib/lean
+  do LEAN_PATH="$LEAN_PATH:$d"; done
+  export LEAN_PATH
+  for f in h2_c19_coleman_formal h2_c19_disk_coeffs
+  do
+    lean -j1 -s65536 -DautoImplicit=false -R /tmp/r1h2_c19disk \
+      -o /tmp/r1h2_c19disk/$f.olean /tmp/r1h2_c19disk/$f.lean || break
+  done
+
+Expected: exit 0; `#print axioms` standard-3 (or fewer),
+conditional only on the stated valuation hypotheses.
+Risks: (i) `decide` for `hCoeff_zero/one/initial` (kernel
+reduction through `Finset.range 37` in `sPowCoeff`; `m ≤ 4`
+so only `j + 1 ≤ 4` terms are nonzero, but the sum still
+has 37 summands — fallback `by norm_num [hCoeff,
+sPowCoeff, Finset.sum_range_succ]`, needs
+`Mathlib.Tactic.NormNum`, or restrict the recursion sum to
+`Finset.range (min 37 m)`-shape and re-verify values).
+(ii) `simp [c19AnnCoeff]` evaluating literal
+`Finset (Fin 18)` membership / `Fin` literal equalities in
+`c19AnnCoeff_zero/one/seventeen/even_zero/odd` (fallback:
+`rw [if_pos (by decide), if_neg (by decide)]; simp` per
+case, or `norm_num [c19AnnCoeff]`).
+(iii) `Finset.sum_eq_single` goal order in
+`c19DiskCoeffs_zero`, `Nat.le_zero` name, `Fin.ext` on
+`j.val = 0` vs `(0 : Fin 18).val` (fallback:
+`Fin.eq_of_val_eq` after `simpa`).
+(iv) the `decide` lemma
+`∀ j : Fin 18, j.val ≤ 1 → j = 0 ∨ j = 1` in
+`c19DiskCoeffs_one` (fallback: `interval_cases h : j.val`
++ `Fin.ext`; needs `Mathlib.Tactic.IntervalCases`).
+(v) `Finset.sum_ite_mem` / `Finset.sum_ite_eq'` exact
+forms in `c19_ann_vanishes_D0`, and the three
+`Finset.sum_insert (by decide)` rewrites expanding the
+support sum (fallback: `simp [Finset.sum_insert,
+Finset.sum_singleton]` + `ring_nf`).
+(vi) `simpa using h` extracting vector entries in
+`c19_explicit_package_of_log_val` (same pattern as the
+checked `log_val_zero`/`log_val_two` in the Coleman file;
+fallback `Matrix.cons_val` simp set).
+(vii) `valuation_ge_or_zero_add` `simpa using hy` in the
+`x = 0` branch (goal `0 + y = 0 ∨ k ≤ (0 + y).valuation`
+vs `hy`; fallback `simpa only [zero_add] using hy`).
+-/

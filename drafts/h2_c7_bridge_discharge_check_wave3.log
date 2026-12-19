@@ -1,0 +1,60 @@
+/tmp/r1h2_wave/h2_c7_bridge_discharge.lean:362:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'instZero', which is 'noncomputable'
+/tmp/r1h2_wave/h2_c7_bridge_discharge.lean:367:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'polyOfCoeffs', which is 'noncomputable'
+/tmp/r1h2_wave/h2_c7_bridge_discharge.lean:388:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'genLiftsQ', which is 'noncomputable'
+/tmp/r1h2_wave/h2_c7_bridge_discharge.lean:397:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'polyOfCoeffs', which is 'noncomputable'
+/tmp/r1h2_wave/h2_c7_bridge_discharge.lean:404:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'polyOfCoeffs', which is 'noncomputable'
+/tmp/r1h2_wave/h2_c7_bridge_discharge.lean:414:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'polyOfCoeffs', which is 'noncomputable'
+/tmp/r1h2_wave/h2_c7_bridge_discharge.lean:428:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'polyOfCoeffs', which is 'noncomputable'
+/tmp/r1h2_wave/h2_c7_bridge_discharge.lean:491:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'polyOfCoeffs', which is 'noncomputable'
+/tmp/r1h2_wave/h2_c7_bridge_discharge.lean:522:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'X', which is 'noncomputable'
+/tmp/r1h2_wave/h2_c7_bridge_discharge.lean:529:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'instMul', which is 'noncomputable'
+/tmp/r1h2_wave/h2_c7_bridge_discharge.lean:534:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'vec2BasisProdOfMask', which is 'noncomputable'
+/tmp/r1h2_wave/h2_c7_bridge_discharge.lean:537:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'vec2GensBData', which is 'noncomputable'
+/tmp/r1h2_wave/h2_c7_bridge_discharge.lean:602:4: error(lean.unknownIdentifier): Unknown constant `List.get?`
+/tmp/r1h2_wave/h2_c7_bridge_discharge.lean:603:4: error(lean.unknownIdentifier): Unknown constant `List.get?`
+/tmp/r1h2_wave/h2_c7_bridge_discharge.lean:604:4: error(lean.unknownIdentifier): Unknown constant `List.get?`
+/tmp/r1h2_wave/h2_c7_bridge_discharge.lean:605:4: error(lean.unknownIdentifier): Unknown constant `List.get?`
+/tmp/r1h2_wave/h2_c7_bridge_discharge.lean:609:4: error(lean.unknownIdentifier): Unknown constant `List.get?`
+/tmp/r1h2_wave/h2_c7_bridge_discharge.lean:610:4: error(lean.unknownIdentifier): Unknown constant `List.get?`
+/tmp/r1h2_wave/h2_c7_bridge_discharge.lean:611:4: error(lean.unknownIdentifier): Unknown constant `List.get?`
+/tmp/r1h2_wave/h2_c7_bridge_discharge.lean:612:4: error(lean.unknownIdentifier): Unknown constant `List.get?`
+/tmp/r1h2_wave/h2_c7_bridge_discharge.lean:674:14: error: No goals to be solved
+/tmp/r1h2_wave/h2_c7_bridge_discharge.lean:815:29: warning: Variable name `a` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _a
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/r1h2_wave/h2_c7_bridge_discharge.lean:815:31: warning: Variable name `b` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _b
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/r1h2_wave/h2_c7_bridge_discharge.lean:845:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/tmp/r1h2_wave/h2_c7_bridge_discharge.lean:855:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/tmp/r1h2_wave/h2_c7_bridge_discharge.lean:868:25: warning: Variable name `a` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _a
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/r1h2_wave/h2_c7_bridge_discharge.lean:868:27: warning: Variable name `b` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _b
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`

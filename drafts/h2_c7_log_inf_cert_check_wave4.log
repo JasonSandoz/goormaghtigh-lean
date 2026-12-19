@@ -1,0 +1,25 @@
+/tmp/r1h2_wave/h2_c7_log_inf_cert.lean:218:6: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/tmp/r1h2_wave/h2_c7_log_inf_cert.lean:223:6: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/tmp/r1h2_wave/h2_c7_log_inf_cert.lean:228:6: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/tmp/r1h2_wave/h2_c7_log_inf_cert.lean:245:6: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/tmp/r1h2_wave/h2_c7_log_inf_cert.lean:379:6: warning: Unused tactic linter: `push_cast` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/tmp/r1h2_wave/h2_c7_log_inf_cert.lean:395:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/tmp/r1h2_wave/h2_c7_log_inf_cert.lean:1013:0: warning: Definition `infObligationsOfData` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+/tmp/r1h2_wave/h2_c7_log_inf_cert.lean:1028:0: warning: Definition `coreOfInfData` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+'GoormaghtighH2C7LogInfCert.ecoeff_errGe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7LogInfCert.tinfLinOf_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7LogInfCert.tinfCubOf_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7LogInfCert.tinfLinOf_zero_errGe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7LogInfCert.tinfLinOf_four_errGe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7LogInfCert.tinfLinOf_five_errGe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7LogInfCert.tinfCubOf_zero_errGe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7LogInfCert.tinfCubOf_four_errGe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7LogInfCert.tinfCubOf_five_errGe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7LogInfCert.infObligationsOfData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7LogInfCert.coreOfInfData' depends on axioms: [propext, Classical.choice, Quot.sound]

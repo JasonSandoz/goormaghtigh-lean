@@ -1,0 +1,252 @@
+-- DRAFT SKELETON, R1.H2.R1.H2 C7 Coleman certificate (O2 discharge design).
+-- NO Lean check run (serialized queue); sorries are labelled obligations
+-- O2a-O2f, see drafts/h2_c7_coleman_cert_design.md.  Minimal imports.
+-- WARNING: series must be the corrected t = X/(2y^7) infinity series of
+-- drafts/h2_c7_saturation.py section D.  The u = 1/y cubic series in
+-- drafts/h2_c7_coleman.py DIVERGES 2-adically (spurious valuations
+-- (1,1,4,2,3,1)); do not reuse it.  Correct: v2(L) = (1,1,5,2,1,3).
+import Mathlib.NumberTheory.Padics.PadicNumbers
+import Mathlib.NumberTheory.Padics.Hensel
+import Mathlib.Analysis.Normed.Group.Ultra
+import Mathlib.RingTheory.AdjoinRoot
+import Mathlib.Tactic.NormNum
+
+namespace GoormaghtighH2C7ColemanCert
+
+instance : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+
+/-! ## Certificate data: Mumford (a, b) for 63 * D0
+
+Copied programmatically from `drafts/h2_c7_saturation.out` section D
+(Cantor over Q, `drafts/h2_c7_saturation.py`).  NOTE: for the valuation
+theorems below, a63/b63 are just explicit rational data; that they
+really are 63 * D0 is Coleman identification content and stays inside
+the labelled (O3)/(O4) fields of the assembly.  a63 coefficients have
+195-196 digit numerators, b63 292-294 digits; v2(a63) =
+(-1,-3,-4,-2,-2,-2,0), v2(b63) = (-1,-3,-4,-1,-2,-2). -/
+
+/-- Mumford a-coefficients of 63 * D0, low to high (a63 6 = 1). -/
+def a63 : ℕ → ℚ
+  | 0 => (-409568898177583913118631870519734178965035618436385581690317402680596184315905065462581791856954351905065847415409134547248495073283640346962126491754676565600690460183113470856864060573572264577 / 283425032669015092751762626026857694892372314050025743949888415854748038315891003542494408176872105929325876909091014699313555198247584379844297554581306406467934964888834090715666012801383668898 : ℚ)
+  | 1 => (-5431050906144131782273986666512824656901581549185844071741582678994984728072665816801579174485432373788515831002814174130839822209603321583076609597122151939967989251066727725350726501449243348883 / 1133700130676060371007050504107430779569489256200102975799553663418992153263564014169977632707488423717303507636364058797254220792990337519377190218325225625871739859555336362862664051205534675592 : ℚ)
+  | 2 => (2754734184995988745134179785698099532486777223023592301796574788702858038267607280653396491838326930471269404828832228666915385077203853058973007202201791330641807285692553578951066370832946754781 / 2267400261352120742014101008214861559138978512400205951599107326837984306527128028339955265414976847434607015272728117594508441585980675038754380436650451251743479719110672725725328102411069351184 : ℚ)
+  | 3 => (-5098169659434116732508133188614407812749678311991527217823059069442641399902301001872337786292432356996915216691309550482797873153227077890874951600808674078452752942302935128544791801087383996495 / 566850065338030185503525252053715389784744628100051487899776831709496076631782007084988816353744211858651753818182029398627110396495168759688595109162612812935869929777668181431332025602767337796 : ℚ)
+  | 4 => (-605106996629356812300638452572693558859930840842841671956594850178812095545665694711457517985098967912842844102201363887901280379175554678556055160174670718616764287691734794223803174652786565005 / 566850065338030185503525252053715389784744628100051487899776831709496076631782007084988816353744211858651753818182029398627110396495168759688595109162612812935869929777668181431332025602767337796 : ℚ)
+  | 5 => (1284658068021748527909174224340300537800574597532911730254760962853704351239634640314259926919002815159108186498193623299572110628196885251499637083672656867326020070471984780301763748003609783399 / 566850065338030185503525252053715389784744628100051487899776831709496076631782007084988816353744211858651753818182029398627110396495168759688595109162612812935869929777668181431332025602767337796 : ℚ)
+  | 6 => (1 / 1 : ℚ)
+  | _ => 0
+
+/-- Mumford b-coefficients of 63 * D0, low to high. -/
+def b63 : ℕ → ℚ
+  | 0 => (-1469895962409501180391741976177786025073416086536873321762997928281004202537945193034308841427301871222195177822270359294389659372897022000379784100534411822538613937767744085322848765017504567579588658701744212219294971807949529432968287339057060325604696647497656557661319802770778688743879 / 3373978495431697251559571515036502476589369675967244539178049612366368555717379373517896654598596785791589010824434488450947862193686666928551660666133950018622357214843963134357984146808264327290406104498563047038506910578369122272372584619695903351606945256452369520160180196534674423054414 : ℚ)
+  | 1 => (-28955924674113383129926932631686927969045845787172117581972488117521264442747175073719376876802378781129606916187467165093895651386703771647055582865506943477094749014789850268393200647843915301588717261620273330544459316632025346309705790128993224353598800789727061885389043518258624997809067 / 13495913981726789006238286060146009906357478703868978156712198449465474222869517494071586618394387143166356043297737953803791448774746667714206642664535800074489428859375852537431936587233057309161624417994252188154027642313476489089490338478783613406427781025809478080640720786138697692217656 : ℚ)
+  | 2 => (-169612448411902737977071681428104461196849643746916649032735345633111053029996997647213163957870669541467809179565601025094735100985331026677427656052236203068580603098035349741881035563903537530913148029404078185353462277076450028019062259053193919917752086316243469581780605299933172942052891 / 26991827963453578012476572120292019812714957407737956313424396898930948445739034988143173236788774286332712086595475907607582897549493335428413285329071600148978857718751705074863873174466114618323248835988504376308055284626952978178980676957567226812855562051618956161281441572277395384435312 : ℚ)
+  | 3 => (15944102774180761812301070752141055432129253239291759506204827093270117301501409096858300418612043770980485125701514636405554474438394944863291659025283110818074896080504125541631948524172365552390286566993676817557747736363562843776017811184608416142155121313705744876729183563538963262391299 / 3373978495431697251559571515036502476589369675967244539178049612366368555717379373517896654598596785791589010824434488450947862193686666928551660666133950018622357214843963134357984146808264327290406104498563047038506910578369122272372584619695903351606945256452369520160180196534674423054414 : ℚ)
+  | 4 => (-87953246488593708407144415742187612451827954774759708381632154506501262409697942081242499869556693820167444283619699336220680103125924715928193884346634392515127670868514807315664286788627810443710822226276651517610055411332248405974959426468657635722795028577951116712026408554563615239294937 / 6747956990863394503119143030073004953178739351934489078356099224732737111434758747035793309197193571583178021648868976901895724387373333857103321332267900037244714429687926268715968293616528654580812208997126094077013821156738244544745169239391806703213890512904739040320360393069348846108828 : ℚ)
+  | 5 => (2734648032401144025993382750825412934132315843960282768444449588556926187077659710460073911742183734593221567177344747492853705567234507439795026727576616307720338024468281617932476900924301664861362793072104223719677478814734315594427244795575798098652193678272856573422714996612920239909407 / 6747956990863394503119143030073004953178739351934489078356099224732737111434758747035793309197193571583178021648868976901895724387373333857103321332267900037244714429687926268715968293616528654580812208997126094077013821156738244544745169239391806703213890512904739040320360393069348846108828 : ℚ)
+  | _ => 0
+
+/-- Integer model of a63 (denominator cleared; 196-197 digit coeffs,
+Aint mod 8 = [0,2,5,4,4,4,0] low to high).  Roots in Q2: alpha1
+(v2 = 2, approx 2380 mod 4096), alpha2 (v2 = 1, approx 1474),
+beta (v2 = -2, 4*beta = 621 mod 4096); remaining cubic factor
+(4y^3 + 2012y^2 + 96y + 1175 mod 4096, coeff valuations (0,5,2,2))
+has roots of v2 = -2/3, NOT in Q2: trace over cubic algebra needed. -/
+def Aint : Polynomial ℤ :=
+    Polynomial.C (-3276551185420671304949054964157873431720284947491084653522539221444769474527240523700654334855634815240526779323273076377987960586269122775697011934037412524805523681464907766854912484588578116616 : ℤ) * Polynomial.X ^ 0 +
+    Polynomial.C (-10862101812288263564547973333025649313803163098371688143483165357989969456145331633603158348970864747577031662005628348261679644419206643166153219194244303879935978502133455450701453002898486697766 : ℤ) * Polynomial.X ^ 1 +
+    Polynomial.C (2754734184995988745134179785698099532486777223023592301796574788702858038267607280653396491838326930471269404828832228666915385077203853058973007202201791330641807285692553578951066370832946754781 : ℤ) * Polynomial.X ^ 2 +
+    Polynomial.C (-20392678637736466930032532754457631250998713247966108871292236277770565599609204007489351145169729427987660866765238201931191492612908311563499806403234696313811011769211740514179167204349535985980 : ℤ) * Polynomial.X ^ 3 +
+    Polynomial.C (-2420427986517427249202553810290774235439723363371366687826379400715248382182662778845830071940395871651371376408805455551605121516702218714224220640698682874467057150766939176895212698611146260020 : ℤ) * Polynomial.X ^ 4 +
+    Polynomial.C (5138632272086994111636696897361202151202298390131646921019043851414817404958538561257039707676011260636432745992774493198288442512787541005998548334690627469304080281887939121207054992014439133596 : ℤ) * Polynomial.X ^ 5 +
+    Polynomial.C (2267400261352120742014101008214861559138978512400205951599107326837984306527128028339955265414976847434607015272728117594508441585980675038754380436650451251743479719110672725725328102411069351184 : ℤ) * Polynomial.X ^ 6
+
+/-! ## Roots via Hensel (O2a)
+
+Mathlib `hensels_lemma` is for roots in Z_[p] only, which covers
+alpha1, alpha2 directly and gamma = 1/beta (v2 = 2) via the reciprocal
+polynomial.  Finite Hensel data (probed 2026-12-19, PARI/python):
+  F(2380) v2 = 15, F'(2380) v2 = 1;  F(1474) v2 = 13, F'(1474) v2 = 1;
+  Grec(3476) v2 = 14, Grec'(3476) v2 = 2, gamma = 3476 mod 4096.
+Hensel hypothesis ||F(a)|| < ||F'(a)||^2 is then a finite congruence
+check on 197-digit integers mod 2^15 (decide in ZMod (2^15) or
+norm_num; kernel Nat reduction should cope, timing untested).
+Newton bound lemma to prove once: v2(F(a)) >= m, v2(F'(a)) = e,
+m > 2e  ==>  v2(alpha - a) >= m - e.  This upgrades Hensel existence
+to alpha1 = 2380 mod 2^14, alpha2 = 1474 mod 2^12, gamma mod 2^12,
+which is all the finite certificate consumes. -/
+
+/-- Reciprocal polynomial, root gamma = 1 / beta. -/
+def Grec : Polynomial ℤ := Aint.reverse  -- check name/API at staging
+
+theorem exists_alpha1 : ∃ α : ℤ_[2], Polynomial.aeval α Aint = 0 ∧
+    ‖α - 2380‖ ≤ (2 : ℝ) ^ (-14 : ℤ) := by
+  sorry -- O2a: hensels_lemma at a = 2380 + Newton bound
+
+theorem exists_alpha2 : ∃ α : ℤ_[2], Polynomial.aeval α Aint = 0 ∧
+    ‖α - 1474‖ ≤ (2 : ℝ) ^ (-12 : ℤ) := by
+  sorry -- O2a: hensels_lemma at a = 1474 + Newton bound
+
+theorem exists_gamma : ∃ γ : ℤ_[2], Polynomial.aeval γ Grec = 0 ∧
+    ‖γ - 3476‖ ≤ (2 : ℝ) ^ (-12 : ℤ) := by
+  sorry -- O2a: hensels_lemma at a = 3476 for Grec + Newton bound
+
+/-- The three Q2-rational divisor y-coordinates, chosen once. -/
+noncomputable def alpha1 : ℚ_[2] := (Classical.choose exists_alpha1 : ℤ_[2])
+noncomputable def alpha2 : ℚ_[2] := (Classical.choose exists_alpha2 : ℤ_[2])
+noncomputable def beta : ℚ_[2] :=
+  ((Classical.choose exists_gamma : ℤ_[2]) : ℚ_[2])⁻¹
+
+/-! ## Series coefficients (O2b)
+
+Affine: 1/H(y), H = sqrt(1 + 4S(y)), coefficients h_n in Z, h_0 = 1,
+h_n even for n >= 1 (1, -2, 4, -10, 26, -70, 192, ...).  Define h by
+the convolution recursion from H * (1/H) = 1, or closed form
+sum_k (-1)^k C(2k,k) S(y)^k coefficient extraction; integrality +
+evenness is the already-drafted `central_binom_even` core.
+
+Infinity: W_j(t) = -u(t)^(5-j) / (Q(u) + u Q'(u)), t^2 = u Q(u),
+Q(u) = 1 + u + ... + u^12 + u^13/4, omega_j = W_j(t) dt.
+Coefficients c j n in Q, odd n vanish; W_5 = -1 + 2t^2 - 3t^4 + ...,
+W_4 = -t^2 + 3t^4 - 6t^6 + ..., W_0 = -t^10 + 7t^12 - 28t^14 + ....
+NOT integral for large n (the u^13/4 term): v2(c 5 40) = 0,
+v2(c 5 80) = -3, v2(c 5 200) = -10.  Empirical bound (n <= 200):
+v2(c j n) >= -n/6.  O2b is the majorant/induction proof of a bound
+v2(c j n) >= -n/6 - C (any slope < 1/3 works; slope 1/4 also holds
+empirically and may have an easier majorant).  Define c via formal
+recursion: u(t) from t^2 = u Q(u) coefficient-by-coefficient, then
+series division; Mathlib PowerSeries API (inv, comp) or bare
+recursion on Nat -> Q with convolution sums.  Bare recursion is
+probably less API-fragile. -/
+
+/-- Affine coefficients h_n of 1 / sqrt(1 + 4S(y)). -/
+def hcoeff : ℕ → ℚ := sorry -- O2b: convolution recursion
+
+theorem hcoeff_integral (n : ℕ) : ∃ m : ℤ, hcoeff n = m := by
+  sorry -- O2b
+
+theorem hcoeff_even {n : ℕ} (hn : 1 ≤ n) :
+    ∃ m : ℤ, hcoeff n = 2 * m := by
+  sorry -- O2b: central_binom_even core
+
+/-- Infinity coefficients c j n of W_j(t), j = 0, 4, 5 used. -/
+def ccoeff : ℕ → ℕ → ℚ := sorry -- O2b: u(t) recursion + division
+
+theorem ccoeff_bound (j n : ℕ) :
+    -(n : ℚ) / 6 - 2 ≤ (ccoeff j n : ℚ_[2]).valuation := by
+  sorry -- O2b: majorant bound, riskiest analytic lemma
+
+/-! ## Cubic algebra and trace (O2c)
+
+Cubic factor = Aint / ((y - alpha1)(y - alpha2)(y - beta)) in Q2[y]:
+exact division from three distinct roots (Polynomial dvd API), monic
+degree 3, coefficients explicit polynomials in alpha1, alpha2, beta
+and a63.  Work in gamma = 1/y basis: K = AdjoinRoot Grec3 where
+Grec3(z) = z^3 + (c1/c0) z^2 + (c2/c0) z + c3/c0 has coefficient
+valuations (2, 2, 5) for (const, z, z^2) -- integral reduction, so
+coordinate sup-norm on basis (1, gamma, gamma^2) is submultiplicative.
+Trace: Tr(1) = 3, Tr(gamma) = -c1/c0 (v2 = 5),
+Tr(gamma^2) = (c1/c0)^2 - 2(c2/c0) (v2 = 3), hence
+||Tr x|| <= ||x||_coord.  Prove via Algebra.trace + powerBasis, or
+define trace by the explicit formula and prove it equals
+Algebra.trace only if needed -- for the DEFINITION of Lcert the
+explicit formula suffices; identification with Coleman log is (O3)/(O4)
+content anyway.  t_cub = (gamma^2 b63 5 + gamma^3 b63 4 + ... +
+gamma^7 b63 0) / 2 in K; probed coordinate valuations:
+t_cub (1,4,-1), t_cub^2 (2,0,0), t_cub^3 (1,1,1), Tr(t_cub) v2 = 1,
+Tr(t_cub^3) v2 = 1.  Hence ||t_cub^(3m+r)||_coord <= 2^(1-m):
+geometric decay with ratio 1/2 per three powers. -/
+
+/-- Cubic algebra K = Q2[gamma] / (reciprocal cubic factor). -/
+abbrev K := AdjoinRoot (sorry : Polynomial ℚ_[2]) -- O2c: Grec3
+
+/-- Coordinate sup-norm on K in basis (1, gamma, gamma^2). -/
+def coordNorm : K → ℝ := sorry -- O2c
+
+/-- Explicit trace K -> Q2 (formula above). -/
+def traceK : K → ℚ_[2] := sorry -- O2c
+
+/-- Infinity uniformizer value at cubic points, t = X / (2y^7). -/
+def tCub : K := sorry -- O2c: (sum gamma^(2+i) b63 (5-i)) / 2
+
+theorem traceK_norm_le (x : K) : ‖traceK x‖ ≤ coordNorm x := by
+  sorry -- O2c: trace basis valuations (0,5,3)
+
+theorem tCub_pow_coordNorm (m r : ℕ) (hr : r < 3) :
+    coordNorm (tCub ^ (3 * m + r)) ≤ (2 : ℝ) ^ (1 - (m : ℤ)) := by
+  sorry -- O2c: finite check of tCub, tCub^2, tCub^3 coords + submult.
+
+/-! ## Definition of Lcert (exact series, NOT a truncation)
+
+CRITICAL: L must be the exact tsum value.  A truncated rational
+L_trunc makes the assembly fields c7_integral_vanishes /
+c7_affine_expansion FALSE (annA4 L_trunc is only congruent to the
+true annihilator mod 256, so omega would not annihilate J(Q));
+the assembly would become vacuous.  See design doc, dead-end entry.
+
+Only components 0, 4, 5 are load-bearing downstream; set others 0.
+Signs: alpha1 disk sign -1, alpha2 sign +1 (saturation.out signs
+[-1, 1] for roots of valuation (2, 1)).  t_lin = b(beta) / (2 beta^7),
+v2(t_lin) = 1.  63 * Lcert_j = Taff_j + TinfLin_j + TinfCub_j. -/
+
+/-- Affine tiny-integral sum, j = 0, 4, 5. -/
+noncomputable def Taff (j : ℕ) : ℚ_[2] :=
+  (-1) * ∑' n : ℕ, (hcoeff n : ℚ_[2]) * alpha1 ^ (n + j + 1) / (n + j + 1)
+  + ∑' n : ℕ, (hcoeff n : ℚ_[2]) * alpha2 ^ (n + j + 1) / (n + j + 1)
+
+/-- Linear infinity tiny integral. -/
+noncomputable def TinfLin (j : ℕ) : ℚ_[2] :=
+  ∑' n : ℕ, (ccoeff j n : ℚ_[2]) * tLin ^ (n + 1) / (n + 1)
+where
+  tLin : ℚ_[2] := (∑ i ∈ Finset.range 6, (b63 i : ℚ_[2]) * beta ^ i)
+    / (2 * beta ^ 7)
+
+/-- Cubic infinity tiny integral, via trace. -/
+noncomputable def TinfCub (j : ℕ) : ℚ_[2] :=
+  ∑' n : ℕ, (ccoeff j n : ℚ_[2]) / (n + 1) * traceK (tCub ^ (n + 1))
+
+/-- The certificate Coleman log vector.  Instantiate assembly L := Lcert;
+then c7_log_val0/4/5 are theorems below, and (O3)/(O4) fields are
+unchanged in form (they now assert identification of this explicit
+vector with the Coleman integral -- exactly the content they already
+carried for abstract L). -/
+noncomputable def Lcert : Fin 6 → ℚ_[2] := fun j =>
+  if j = 0 ∨ j = 4 ∨ j = 5
+  then (Taff j + TinfLin j + TinfCub j) / 63
+  else 0
+
+/-! ## Valuation proof strategy (O2d-O2f)
+
+Perturbation principle (already in h2_c7_coleman_formal.lean.txt):
+valuation_add_eq_of_lt -- if ||L_j - R_j|| < 2^(-v_j) for explicit
+rational R_j of valuation v_j, then v2(L_j) = v_j.  Precision needed:
+T_0 mod 4, T_4 mod 4, T_5 mod 16 (T = 63 L, 63 a unit).
+Component valuations (saturation.out): Taff (1,5,5) for j=(0,4,5),
+TinfLin (11,3,1), TinfCub (5,1,1).  So:
+  j=0: only Taff mod 4 matters (alpha_i mod 4, n <= 1 terms:
+       h_0 = 1, h_1 = -2; tail v2 >= 3 by hcoeff_even + v2(alpha) >= 1);
+  j=4: only TinfCub mod 4 matters (W_4 first term -t^2, Tr(t^3) v2 = 1
+       gives the v2 = 1; tail n >= 4 bounded via ccoeff_bound +
+       tCub_pow_coordNorm + traceK_norm_le);
+  j=5: TinfLin + TinfCub mod 16, genuine cancellation v2 = 1 + 1 -> 3;
+       finite sum n <= N (N ~ 60 at slope 1/6, ~90 at slope 1/4)
+       in K-coordinates mod 2^k, plus t_lin series mod 16.
+Finite sums are integer congruences: represent K-coordinates and
+alpha/beta approximations as integers mod 2^k (k = 8..12 suffices
+after valuation losses: a63 v2 >= -4, beta v2 = -2, c3 v2 = 2) and
+close by decide in ZMod (2^k) / norm_num.  Error propagation lemmas
+(alpha approx -> Taff approx; cubic coeff approx -> trace approx)
+are Lipschitz bounds from the same norm estimates.  O2d = tail bounds,
+O2e = finite congruence certificates, O2f = assembly wiring
+(instantiate L := Lcert in RemainingInputs, delete three fields). -/
+
+theorem Lcert_val0 : (Lcert 0).valuation = 1 := by
+  sorry -- O2d + O2e
+
+theorem Lcert_val4 : (Lcert 4).valuation = 1 := by
+  sorry -- O2d + O2e
+
+theorem Lcert_val5 : (Lcert 5).valuation = 3 := by
+  sorry -- O2d + O2e (mod 16 cancellation)
+
+end GoormaghtighH2C7ColemanCert

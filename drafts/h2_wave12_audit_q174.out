@@ -1,0 +1,81 @@
+alpha = (4/3)^(-1/8) = 0.964678629960309
+
+--- q=1.74 ---
+  K         = 1.27249850877620
+  S         = 0.736482456151892
+  surplus   = 0.0698157894852258
+  rad       = 3.43918515885460
+  budget    = -0.515262569022521
+  overhead  = 1.13265586397964
+  C         = 2.31880718770083
+  C parts: overhead=1.132655864 (2/3)log4=0.9241962407 -2Slog2=-1.020981476 (7/6)log3=1.281714337 eps=0.00122222
+
+--- q=7/4 ---
+  K         = 1.27614987498674
+  S         = 0.736399666631309
+  surplus   = 0.0697329999646423
+  rad       = 3.40306633329798
+  budget    = -0.523863935526954
+  overhead  = 1.12405449747521
+  C         = 2.31032059184194
+  C parts: overhead=1.124054497 (2/3)log4=0.9241962407 -2Slog2=-1.020866705 (7/6)log3=1.281714337 eps=0.00122222
+
+--- fixed-t y bounds: Lmax=C/denom, ymax=exp(Lmax) (denom>0 only) ---
+t=18: [q=1.74] denom=-0.008244889043 <=0: NO finite y bound  [q=7/4] denom=-0.008703133969 <=0: NO finite y bound  
+t=19: [q=1.74] denom=0.06688238331 Lmax=34.66992462 ymax=1.1401368e+15  [q=7/4] denom=0.06628556690 Lmax=34.85405195 ymax=1.3706369e+15  
+t=20: [q=1.74] denom=0.1414648882 Lmax=16.39139731 ymax=13142967.  [q=7/4] denom=0.1407352215 Lmax=16.41607955 ymax=13471401.  
+t=21: [q=1.74] denom=0.2155823477 Lmax=10.75601603 ymax=46911.402  [q=7/4] denom=0.2147247147 Lmax=10.75945354 ymax=47072.938  
+t=22: [q=1.74] denom=0.2892996518 Lmax=8.015243618 ymax=3026.7467  [q=7/4] denom=0.2883182550 Lmax=8.013091615 ymax=3020.2401  
+t=23: [q=1.74] denom=0.3626701546 Lmax=6.393708327 ymax=598.07031  [q=7/4] denom=0.3615686362 Lmax=6.389715148 ymax=595.68687  
+
+--- t bound as function of L=log y (real root of denom(t)=C/L; integer t must be <= floor, f increasing in t) ---
+L=7.60090246 (y=2000.00): [q=1.74] t<=22.2145650 (int 22)  [q=7/4] t<=22.2130780 (int 22)  
+L=8.20000000 (y=3640.95): [q=1.74] t<=21.9113776 (int 21)  [q=7/4] t<=21.9105012 (int 21)  
+L=10.0000000 (y=22026.5): [q=1.74] t<=21.2206536 (int 21)  [q=7/4] t<=21.2211506 (int 21)  
+L=20.0000000 (y=4.85165e+8): [q=1.74] t<=19.6570161 (int 19)  [q=7/4] t<=19.6605170 (int 19)  
+L=30.0000000 (y=1.06865e+13): [q=1.74] t<=19.1391821 (int 19)  [q=7/4] t<=19.1436407 (int 19)  
+L=39.4804188 (y=1.40000e+17): [q=1.74] t<=18.8911540 (int 18)  [q=7/4] t<=18.8960638 (int 18)  
+L=40.0000000 (y=2.35385e+17): [q=1.74] t<=18.8809686 (int 18)  [q=7/4] t<=18.8858968 (int 18)  
+
+--- claimed bound 1.4e17: log = 39.4804188175 ---
+[q=1.74] t=19: Lmax=34.6699246173 ymax=1.140136763e+15 claim/ymax=122.79229 margin denom*log(claim)-C=0.3217373170 C needed for claim sharp=2.640544505 denom needed=0.05873309497
+[q=7/4] t=19: Lmax=34.8540519453 ymax=1.370636938e+15 claim/ymax=102.14229 margin denom*log(claim)-C=0.3066613508 C needed for claim sharp=2.616981943 denom needed=0.05851813788
+
+--- variants at t=19 (what would have to change to get ~1.4e17?) ---
+  exact q=1.74                                               denom=0.0668823833 Lmax=34.6699246 ymax=1.140137e+15
+  exact q=7/4                                                denom=0.0662855669 Lmax=34.8540519 ymax=1.370637e+15
+  adapter rounded q=7/4 (slopeLB,radLossUB,constUB=2.35)     denom=0.0660982883 Lmax=35.5531143 ymax=2.757537e+15
+  q=1.74 exact S/rad but constUB=2.35 retained               denom=0.0668823833 Lmax=35.1363077 ymax=1.817626e+15
+  q=1.74 S/rad, overhead frozen at q=7/4 (budget not updated) denom=0.0668823833 Lmax=34.5413203 ymax=1.002547e+15
+  q=1.74, rad loss dropped (as if c=d=m, NOT allowed: d<=depth-1) denom=0.159833334 Lmax=14.5076570 ymax=1998000.
+  q=1.74, p=2 extra +2Slog2 dropped (m=t*v2, no +2)          denom=0.0668823833 Lmax=49.9352520 ymax=4.859643e+21
+  q=1.74, both p=3 costs added (active loss + off-class; wrong branch) denom=0.0668823833 Lmax=36.3901194 ymax=6.368366e+15
+  q=1.74, arch log4 instead of (2/3)log4                     denom=0.0668823833 Lmax=41.5790403 ymax=1.141689e+18
+  proposed q=1.74 roundings: slopeLB=0.73648000 radLossUB=3.4392000 overhead<=1.14000 Cmin=2.326154729 constUB=2.33000
+  q=1.74 Lean-style rounded (above)                          denom=0.0668353153 Lmax=34.8618090 ymax=1.381310e+15
+
+--- score(c,c-1) vs S*c - rad/(2c-1) at q=1.74; c=d comparison ---
+  c= 19: score(m,m-1)=13.9025990308 lower=13.9002157166 gap=0.00238331 score(m,m)=13.9931666669 (=S*m=13.9931666669)
+  c= 38: score(m,m-1)=27.9410730602 lower=27.9404775317 gap=0.000595529 score(m,m)=27.9863333338 (=S*m=27.9863333338)
+  c= 40: score(m,m-1)=29.4163017123 lower=29.4157642567 gap=0.000537456 score(m,m)=29.4592982461 (=S*m=29.4592982461)
+  c= 76: score(m,m-1)=55.9500394700 lower=55.9498906069 gap=0.000148863 score(m,m)=55.9726666675 (=S*m=55.9726666675)
+
+--- optimising q for t=19 (minimise Lmax(q)=C(q)/denom(19,q)) ---
+  scan optimum q~1.73850 Lmax~34.66630444 ymax~1.1360167e+15
+  q=1.60000: S=0.7341089077 rad=4.06744224 budget=-0.361655471 overhead=1.28626296 C=2.47570472 denom19=0.00480504134 Lmax=515.230681 ymax=5.778852e+223
+  q=1.65000: S=0.7358527278 rad=3.81277580 budget=-0.424485976 overhead=1.22343246 C=2.41045677 denom19=0.0448205011 Lmax=53.7802281 ymax=2.272251e+23
+  q=1.70000: S=0.7365344255 rad=3.59367728 budget=-0.478056391 overhead=1.16986204 C=2.35594132 denom19=0.0636943388 Lmax=36.9882374 ymax=1.158210e+16
+  q=1.74000: S=0.7364824562 rad=3.43918516 budget=-0.515262569 overhead=1.13265586 C=2.31880719 denom19=0.0668823833 Lmax=34.6699246 ymax=1.140137e+15
+  q=1.75000: S=0.7363996666 rad=3.40306633 budget=-0.523863936 overhead=1.12405450 C=2.31032059 denom19=0.0662855669 Lmax=34.8540519 ymax=1.370637e+15
+  q=1.80000: S=0.7356304895 rad=3.23563049 budget=-0.563099576 overhead=1.08481886 C=2.27215126 denom19=0.0561964954 Lmax=40.4322590 ymax=3.626661e+17
+  q=1.90000: S=0.7327060590 rad=2.95492828 budget=-0.625521455 overhead=1.02239698 C=2.21378350 denom19=0.00821886103 Lmax=269.354049 ymax=9.527464e+116
+  q=2.00000: S=0.7285232036 rad=2.72852320 budget=-0.671116917 overhead=0.976801516 C=2.17398671 denom19=-0.0651363345 no bound
+  slope S(q) max ~0.7365704183 at q~1.71550
+
+--- branch arithmetic y%36=20 ---
+  y=20: y%36=20 y%12=8 4|y=True 3|y=False v2>=2 (y/4=5)
+  y=56: y%36=20 y%12=8 4|y=True 3|y=False v2>=2 (y/4=14)
+  y=92: y%36=20 y%12=8 4|y=True 3|y=False v2>=2 (y/4=23)
+  y=2000: y%36=20 y%12=8 4|y=True 3|y=False v2>=2 (y/4=500)
+  y=2036: y%36=20 y%12=8 4|y=True 3|y=False v2>=2 (y/4=509)
+  y%36=20 => y%12=8, 4|y, 3 not | y, v2(y)>=2; p=3 is off-class (-1/2 log3), never Active.

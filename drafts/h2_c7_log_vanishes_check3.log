@@ -1,0 +1,13 @@
+/tmp/r1h2_asm_v6/h2_c7_log_vanishes.lean:556:0: warning: Definition `coreOfCert` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+'GoormaghtighH2C7LogVanishes.log_val_sum_of_old' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7LogVanishes.annA4_valuation_of_shrunk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7LogVanishes.integral_points_shrunk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7LogVanishes.no_repunit_fourteen_solution_shrunk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GoormaghtighH2C7LogVanishes.lcertOf_log_val4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7LogVanishes.lcertOf_log_val_zero_add_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7LogVanishes.lcertOf_log_val5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7LogVanishes.coreOfCert' depends on axioms: [propext, Classical.choice, Quot.sound]

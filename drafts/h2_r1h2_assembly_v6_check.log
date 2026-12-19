@@ -1,0 +1,7 @@
+'GoormaghtighH2R1H2AssemblyV6.log_3641_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2R1H2AssemblyV6.heq_of_repunit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2R1H2AssemblyV6.RemainingInputs.c7_o1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2R1H2AssemblyV6.RemainingInputs.c7_coleman' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2R1H2AssemblyV6.RemainingInputs.c13_coleman' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2R1H2AssemblyV6.RemainingInputs.c19_coleman' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2R1H2AssemblyV6.h2_of_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]

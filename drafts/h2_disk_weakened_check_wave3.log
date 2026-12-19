@@ -1,0 +1,19 @@
+'GoormaghtighH2DiskWeakened.DiskCoeffsWeak.of_c13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2DiskWeakened.DiskCoeffsWeak.of_c19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2DiskWeakened.c13DiskCoeffs_weak_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2DiskWeakened.disk_term_valuation_ge_weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2DiskWeakened.disk_term_norm_le_weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2DiskWeakened.diskIntegral_ne_zero_weak_c13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2DiskWeakened.diskIntegral_ne_zero_weak_c19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2DiskWeakened.valuation_intCast_ge_two_of_mod36' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GoormaghtighH2DiskWeakened.valuation_natCast_ge_two_of_mod36' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GoormaghtighH2DiskWeakened.diskIntegral_ne_zero_weak_c13_of_mod36' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GoormaghtighH2DiskWeakened.diskIntegral_ne_zero_weak_c19_of_mod36' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

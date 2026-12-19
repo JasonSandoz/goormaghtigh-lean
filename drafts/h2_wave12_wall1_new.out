@@ -1,0 +1,49 @@
+=== (0) curves ===
+t=13 deg f=25 g=12 disc(f) prime factors: {2: 48, 269: 2, 538073: 1, 1167482317: 1, 3456875449: 1, 140841385373621: 1}
+t=19 deg f=37 g=18 disc(f) prime factors: {2: 72, 433: 1, 467: 1, 22259: 1, 393611657377: 1, 362510470041896853815854444840444253302767198698173: 1}
+
+=== (1) Frobenius charpoly at p=5 (PARI hyperellpadicfrobenius) ===
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+t=13 g=12 p=5 precision n=120 Weil-recovery ok=True
+  charpoly coeffs (low->high): [244140625, 48828125, 9765625, 5859375, 3515625, 3906250, 1500000, -43750, 217500, 103750, 58750, 18500, -1150, 3700, 2350, 830, 348, -14, 96, 50, 9, 3, 1, 1, 1]
+  reciprocal coeffs[k]==5^(g-k)*coeffs[2g-k] (k<g): True
+  factor degrees over Q: [24]  (irreducible => J simple over Q, no isogeny factor/quotient)
+  trace(Frob)=-1, #C(F_5)=7
+t=19 g=18 p=5 precision n=160 Weil-recovery ok=True
+  charpoly coeffs (low->high): [3814697265625, 762939453125, 762939453125, 518798828125, 61035156250, 119628906250, 23925781250, 2246093750, 5019531250, -1902343750, -27343750, -145468750, -161359375, 43015625, -3234375, 23665625, 12200000, 4330000, 3700000, 866000, 488000, 189325, -5175, 13765, -10327, -1862, -70, -974, 514, 46, 98, 98, 10, 17, 5, 1, 1]
+  reciprocal coeffs[k]==5^(g-k)*coeffs[2g-k] (k<g): True
+  factor degrees over Q: [36]  (irreducible => J simple over Q, no isogeny factor/quotient)
+  trace(Frob)=-1, #C(F_5)=7
+
+=== (2) Galois cycle types: f mod p factor degrees ===
+t=13 deg=25: {'(n-1)-cycle': (7, (24, 1)), 'prime-cycle-power': (11, (23, 2), (2, 23)), 'n-cycle': (307, (25,))}
+  n-cycle=transitive; (n-1)-cycle odd + primitive (block argument); prime-cycle power + Jordan => Gal=S_n if all found
+t=19 deg=37: {'prime-cycle-power': (11, (17, 16, 3, 1), (17, 48)), '(n-1)-cycle': (47, (36, 1)), 'n-cycle': (457, (37,))}
+  n-cycle=transitive; (n-1)-cycle odd + primitive (block argument); prime-cycle power + Jordan => Gal=S_n if all found
+
+=== (3) Eisenstein factorisation ===
+t=13: R_2t == (y+1)*Phi_t*Phi_2t : True  deg Phi_t=12
+  gcd(Phi_t(y),Phi_2t(y)) resultant=4096, Phi_t(-1)=1, Phi_2t(-1)=13, Phi_t(1)=13
+  Phi_t factor degrees over Q(sqrt-3): [12]
+    factor: y**12 + y**11 + y**10 + y**9 + y**8 + y**7 + y**6 + y**5 + y**4 + y**3 + y**2 + y + 1
+  sieve primes p<5000, p=1 mod t, p=2 mod3: 27 primes, surviving residue density ~0.5766 (ignoring p^2 lifts)
+t=19: R_2t == (y+1)*Phi_t*Phi_2t : True  deg Phi_t=18
+  gcd(Phi_t(y),Phi_2t(y)) resultant=262144, Phi_t(-1)=1, Phi_2t(-1)=19, Phi_t(1)=19
+  Phi_t factor degrees over Q(sqrt-3): [18]
+    factor: y**18 + y**17 + y**16 + y**15 + y**14 + y**13 + y**12 + y**11 + y**10 + y**9 + y**8 + y**7 + y**6 + y**5 + y**4 + y**3 + y**2 + y + 1
+  sieve primes p<5000, p=1 mod t, p=2 mod3: 19 primes, surviving residue density ~0.7288 (ignoring p^2 lifts)
+
+=== (4) generator hunt: rational factors of f-b^2, small b ===
+t=13: 1460 b (up to sign) tried, factor hits 2<=deg<=g: [((-1, 0, 0, 0), 4, 'x^4 + x^3 + x^2 + x + 1'), ((-1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), 4, 'x^4 + x^3 + x^2 + x + 1'), ((2, 0, 0, 0, 0, -3, 0, 0, 0, 0, 0, 0, 0), 4, 'x^4 + x^3 + x^2 + x + 1'), ((1, 0, 0, 0, 0, -2, 0, 0, 0, 0, 0, 0, 0), 4, 'x^4 + x^3 + x^2 + x + 1'), ((3, 0, 0, 0, 0, -2, 0, 0, 0, 0, 0, 0, 0), 4, 'x^4 + x^3 + x^2 + x + 1'), ((0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 0, 0), 4, 'x^4 + x^3 + x^2 + x + 1'), ((2, 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 0, 0), 4, 'x^4 + x^3 + x^2 + x + 1'), ((2, 0, 0, 0, 0, 0, 0, 0, 0, 0, -3, 0, 0), 4, 'x^4 + x^3 + x^2 + x + 1'), ((1, 0, 0, 0, 0, 0, 0, 0, 0, 0, -2, 0, 0), 4, 'x^4 + x^3 + x^2 + x + 1'), ((3, 0, 0, 0, 0, 0, 0, 0, 0, 0, -2, 0, 0), 4, 'x^4 + x^3 + x^2 + x + 1'), ((0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0), 4, 'x^4 + x^3 + x^2 + x + 1'), ((2, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0), 4, 'x^4 + x^3 + x^2 + x + 1')]
+t=19: 1460 b (up to sign) tried, factor hits 2<=deg<=g: [((-1, -2, 0, 0), 4, 'x^4 + x^3 + x^2 + x + 1'), ((-1, -2, 0, 0), 6, 'x^6 + x^5 + x^4 + x^3 + x^2 + x + 1'), ((-1, -2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), 4, 'x^4 + x^3 + x^2 + x + 1'), ((-1, -2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), 6, 'x^6 + x^5 + x^4 + x^3 + x^2 + x + 1'), ((-1, 0, 0, 0, 0, 0, -2, 0, 0, 0, 0, 0, 0), 4, 'x^4 + x^3 + x^2 + x + 1'), ((-1, 0, 0, 0, 0, 0, 0, 0, -2, 0, 0, 0, 0), 6, 'x^6 + x^5 + x^4 + x^3 + x^2 + x + 1'), ((-1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -2, 0), 4, 'x^4 + x^3 + x^2 + x + 1')]
+
+=== (5) feasibility arithmetic ===
+t=13 g=12 r_lb=2 r_GRH<=3 dimF=3 QC needs r<g+rho-1: rho=1 => r<=11 (margin vs GRH 8, but finite-index MW unknown, subgroup rank 2)
+   2-covering of C genus 23, Prym dim 11; covering Jac rank = r + r_Prym, Chabauty needs < 23
+   unit eq: deg Q(zeta_3t)=24, unit rank 11; Phi_t irreducible over Q(omega) deg 12; S-unit eq unknowns ~ unit rank + |S|
+   odd-l descent: dim J[l]= 24, splitting field deg |GL_24(F_l)|; l=3: log10|GL| ~ 275
+t=19 g=18 r_lb=3 r_GRH<=6 dimF=6 QC needs r<g+rho-1: rho=1 => r<=17 (margin vs GRH 11, but finite-index MW unknown, subgroup rank 3)
+   2-covering of C genus 35, Prym dim 17; covering Jac rank = r + r_Prym, Chabauty needs < 35
+   unit eq: deg Q(zeta_3t)=36, unit rank 17; Phi_t irreducible over Q(omega) deg 18; S-unit eq unknowns ~ unit rank + |S|
+   odd-l descent: dim J[l]= 36, splitting field deg |GL_36(F_l)|; l=3: log10|GL| ~ 618
+DONE

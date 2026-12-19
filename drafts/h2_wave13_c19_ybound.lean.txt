@@ -1,0 +1,269 @@
+/-!
+# Wave 13 — C19 (`t = 19`) y-bound corollary, adapter names
+
+STATUS: UNCHECKED DRAFT. No Lean run by author (coordinator
+serializes checks); no commit. Companion notes with exact
+arithmetic: `drafts/h2_wave13_c19_ybound.md`.
+
+## Staging (read before checking)
+
+Preferred: append this file verbatim after the tail of
+`drafts/h2_spectral_hg_v2.lean.txt` (i.e. after
+`t_lt_31_unconditional` and its `#print axioms` lines). That
+context already provides everything used here, under the actual
+adapter names (no invented adapter names are used):
+
+* `GoormaghtighH2Spectral.Sol` (hg_v2 slice: `20 ≤ y`, `4 ∣ y`,
+  `y % 12 ∈ {0, 8}`, `t ≥ 6`), opened below;
+* `slopeLB = 73639/100000`, `radLossUB = 34032/10000`,
+  `constUB = 235/100` (adapter §3);
+* `score_lower` (adapter §12):
+  `slopeLB * c - radLossUB / (2*c - 1)
+     ≤ Shape.score (7/4) (Real.log (4/3) / 4) c (c - 1)` for `1 ≤ c`;
+* `spectral_ineq` (adapter §15, from `spectral_ineq_of_global`
+  §6): `(slopeLB - 2/3) * t * log y
+     ≤ (7/6 + radLossUB / (2*t - 1)) * log y + constUB`,
+  conditional only on `hg : Global Shape.Local`;
+* `hg_proved : Global Shape.Local` (hg_v2 tail, root namespace).
+
+`cutoff_22` / `cutoff_23` (adapter §4) are `private` and are not
+used; the `t = 19` arithmetic below is the same pattern at fixed
+`t`, giving a bound on `log y` instead of on `t`.
+
+Standalone alternative: if the coordinator stages hg_v2 (or the
+adapter) as an importable module, add that import above this
+header (module name is the coordinator's staging choice; none is
+invented here) and keep the two `open` lines. If staged on the
+adapter alone (no hg_v2 tail), delete the final
+`hg_proved`-unconditional block; everything above it only needs
+`spectral_ineq` / `score_lower` / the three constants. No new
+imports are needed in either staging: `norm_num` / `linarith`
+arrive with hg_v2's existing tactic imports. Never
+`import Mathlib` wholesale (branch rule).
+
+## Claims adapted and verified (exact arithmetic in the .md)
+
+* `score(19,18) ≥ 13.894` at `q = 7/4`: true, with margin.
+  Adapter `score_lower` at `c = 19` gives the stronger
+  `score ≥ slopeLB*19 - radLossUB/37 = 51427897/3700000
+  = 13.89943162… ≥ 13.899 > 13.894`
+  (exact score `13.90197718…`; at `q = 1.74`, `13.90259903…`,
+  but nothing here needs `q ≠ 7/4`).
+* Surplus `≥ 3/50`: true, with margin. The exact surplus of
+  `spectral_ineq` at `t = 19` is
+  `(slopeLB - 2/3)*19 - (7/6 + radLossUB/37)
+     = 733691/11100000 = 0.06609828… ≥ 3/50 = 0.06`.
+  Even the crude `score ≥ 13.894` alone gives surplus
+  `≥ 13.894 - 38/3 - 7/6 = 91/1500 = 0.060666… ≥ 3/50`.
+* `log y ≥ 42` impossible at `t = 19`: true and very crude.
+  Sharper, from the exact surplus and `constUB = 235/100`:
+  `log y ≤ (235/100) / (733691/11100000) = 26085000/733691
+  = 35.55311432…`, hence `log y ≤ 35.56` and `log y < 36`.
+  (Crude chain alone: `log y ≤ 235/6 = 39.166…` from surplus
+  `3/50`, resp. `≤ 3525/91 = 38.736…` from `score ≥ 13.894`;
+  both already kill `42`.)
+
+No `y % 36 = 20` hypothesis is needed: the bound holds for every
+`Sol` with `t = 19` on the whole hg_v2 slice. A `y % 36 = 20`
+wrapper is included only as an interface convenience. The score
+lemmas are a cross-check of the surplus chain, not load-bearing:
+the y-bound itself is pure rearrangement of `spectral_ineq`.
+-/
+
+open OAI.NumberTheory.Beal OAI.NumberTheory.Beal.Cyclic
+open GoormaghtighH2Spectral
+
+namespace GoormaghtighH2C19YBound
+
+/-! ## 1. Score at `(c, d) = (19, 18)`, via adapter `score_lower` -/
+
+/-- Adapter lower bound for the active score at `c = 19`, `d = 18`
+(the `mActive = 19` case: `t = 19`, `v_p(y) = 1`, `p ≠ 2, 3`),
+in the exact form `score_lower` states it. The numeric side is
+`slopeLB * 19 - radLossUB / 37 = 51427897 / 3700000
+= 13.89943162…`, so `13.899` (and a fortiori the claimed
+`13.894`) is a valid lower bound. -/
+theorem c19_score_19_18_ge_sharp :
+    13899 / 1000
+      ≤ Shape.score (7 / 4) (Real.log (4 / 3) / 4) 19 18 := by
+  have hnum : (13899 / 1000 : ℝ)
+      ≤ slopeLB * 19 - radLossUB / (2 * 19 - 1) := by
+    unfold slopeLB radLossUB
+    norm_num
+  have h := score_lower (c := (19 : ℝ)) (by norm_num)
+  have h18 : (19 : ℝ) - 1 = 18 := by norm_num
+  rw [h18] at h
+  linarith [hnum, h]
+
+/-- The claimed bound `score(19, 18) ≥ 13.894` at `q = 7/4`,
+verbatim. -/
+theorem c19_score_19_18_ge :
+    13894 / 1000
+      ≤ Shape.score (7 / 4) (Real.log (4 / 3) / 4) 19 18 := by
+  have h := c19_score_19_18_ge_sharp
+  linarith [h]
+
+/-- Same bound in `gain`'s own spelling,
+`Shape.hex.weightLog true` in place of `Real.log (4 / 3) / 4`
+(adapter `gain`, §3; the identification is the
+`simp [Shape.weightLog]` step already used in
+`gain_active_lower_ne_three`, §12). CHECK RISK: this is the only
+lemma depending on that simp normal form; if it fails at the
+serialized check, delete this lemma — nothing below uses it. -/
+theorem c19_score_19_18_ge_weightLog :
+    13894 / 1000
+      ≤ Shape.score (7 / 4) (Shape.hex.weightLog true) 19 18 := by
+  simpa [Shape.weightLog] using c19_score_19_18_ge
+
+/-! ## 2. Surplus at `t = 19`: exact value and the `3 / 50` bound -/
+
+/-- Exact surplus of `spectral_ineq` at `t = 19`:
+LHS coefficient `(slopeLB - 2/3) * 19 = 397423 / 300000
+= 1.32474333…` minus RHS coefficient
+`7 / 6 + radLossUB / 37 = 174637 / 138750 = 1.25864504…`. -/
+theorem c19_surplus_eq :
+    (slopeLB - 2 / 3) * 19 - (7 / 6 + radLossUB / (2 * 19 - 1))
+      = 733691 / 11100000 := by
+  unfold slopeLB radLossUB
+  norm_num
+
+/-- The claimed surplus bound `≥ 3 / 50` (exact surplus
+`0.06609828…`, margin `0.00609828…`). -/
+theorem c19_surplus_ge :
+    3 / 50
+      ≤ (slopeLB - 2 / 3) * 19 - (7 / 6 + radLossUB / (2 * 19 - 1)) := by
+  rw [c19_surplus_eq]
+  norm_num
+
+/-- The surplus chain through the score bound alone, for the
+record: `score ≥ 13.894` already gives surplus
+`13.894 - (2/3) * 19 - 7 / 6 = 91 / 1500 = 0.060666… ≥ 3 / 50`,
+where `(2/3) * 19` is the Archimedean coefficient and `7 / 6`
+the `N`/`D` cost coefficient in `spectral_ineq`. (The exact
+surplus above is sharper because it uses
+`slopeLB * 19 - radLossUB / 37 = 13.89943162…`, not `13.894`.) -/
+theorem c19_surplus_ge_of_score_claim :
+    3 / 50 ≤ 13894 / 1000 - 2 / 3 * 19 - 7 / 6 := by
+  norm_num
+
+/-! ## 3. Pure arithmetic: `spectral_ineq` at `t = 19` bounds `L = log y` -/
+
+/-- Exact bound: surplus `733691 / 11100000` times `L` is at most
+`constUB = 235 / 100`, so
+`L ≤ 26085000 / 733691 = 35.55311432…`. Stated for a bare real
+`L` (no sign hypothesis needed: the surplus is positive). -/
+theorem c19_L_le_exact {L : ℝ}
+    (h : (slopeLB - 2 / 3) * (19 : ℝ) * L
+      ≤ (7 / 6 + radLossUB / (2 * (19 : ℝ) - 1)) * L + constUB) :
+    L ≤ 26085000 / 733691 := by
+  have key : (733691 / 11100000 : ℝ) * L ≤ 235 / 100 := by
+    unfold slopeLB radLossUB constUB at h
+    linarith [h]
+  linarith [key]
+
+/-- Decimal form: `L ≤ 35.56` (margin at `35.56`:
+surplus `* 35.56 - 2.35 = 0.00045513… > 0`). -/
+theorem c19_L_le_35_56 {L : ℝ}
+    (h : (slopeLB - 2 / 3) * (19 : ℝ) * L
+      ≤ (7 / 6 + radLossUB / (2 * (19 : ℝ) - 1)) * L + constUB) :
+    L ≤ 3556 / 100 := by
+  have hle := c19_L_le_exact h
+  linarith [hle]
+
+/-- Integer form: `L < 36` (margin at `36`:
+surplus `* 36 - 2.35 = 0.02953837… > 0`). -/
+theorem c19_L_lt_36 {L : ℝ}
+    (h : (slopeLB - 2 / 3) * (19 : ℝ) * L
+      ≤ (7 / 6 + radLossUB / (2 * (19 : ℝ) - 1)) * L + constUB) :
+    L < 36 := by
+  have hle := c19_L_le_exact h
+  linarith [hle]
+
+/-- The claimed exclusion, verbatim: `L ≥ 42` is impossible
+(margin at `42`: surplus `* 42 - 2.35 = 0.42612810… > 0`). -/
+theorem c19_not_L_ge_42 {L : ℝ}
+    (h : (slopeLB - 2 / 3) * (19 : ℝ) * L
+      ≤ (7 / 6 + radLossUB / (2 * (19 : ℝ) - 1)) * L + constUB) :
+    ¬ 42 ≤ L := by
+  have hlt := c19_L_lt_36 h
+  linarith [hlt]
+
+/-! ## 4. Corollary for a solution `s : Sol` with `s.t = 19`,
+conditional only on `hg` (adapter staging) -/
+
+/-- `log y ≤ 26085000 / 733691 = 35.55311432…` for any `Sol`
+with `t = 19`, conditional only on `hg : Global Shape.Local`
+(via adapter `spectral_ineq`). No `y % 36 = 20` needed. -/
+theorem c19_log_y_le_exact_of_global (hg : Global Shape.Local)
+    (s : Sol) (ht : s.t = 19) :
+    Real.log s.y ≤ 26085000 / 733691 := by
+  have h := spectral_ineq hg s
+  have htR : (s.t : ℝ) = 19 := by exact_mod_cast ht
+  rw [htR] at h
+  exact c19_L_le_exact h
+
+/-- `log y < 36` at `t = 19`, conditional only on `hg`. -/
+theorem c19_log_y_lt_36_of_global (hg : Global Shape.Local)
+    (s : Sol) (ht : s.t = 19) :
+    Real.log s.y < 36 := by
+  have hle := c19_log_y_le_exact_of_global hg s ht
+  linarith [hle]
+
+/-- `log y ≥ 42` impossible at `t = 19`, conditional only on
+`hg`. -/
+theorem c19_not_log_y_ge_42_of_global (hg : Global Shape.Local)
+    (s : Sol) (ht : s.t = 19) :
+    ¬ 42 ≤ Real.log s.y := by
+  have hlt := c19_log_y_lt_36_of_global hg s ht
+  linarith [hlt]
+
+/-! ## 5. Unconditional form (hg_v2 staging: needs `hg_proved`)
+
+Delete this section if staged on the adapter alone. -/
+
+/-- `log y ≤ 26085000 / 733691 = 35.55311432…` for any `Sol`
+with `t = 19`, unconditional via hg_v2's `hg_proved`.
+In particular `y < exp 35.56 ≈ 2.89e15` (numeric gloss only;
+no `exp` bound is formalized here). -/
+theorem c19_log_y_le_exact (s : Sol) (ht : s.t = 19) :
+    Real.log s.y ≤ 26085000 / 733691 :=
+  c19_log_y_le_exact_of_global hg_proved s ht
+
+/-- `log y ≤ 35.56` at `t = 19`, unconditional. -/
+theorem c19_log_y_le_35_56 (s : Sol) (ht : s.t = 19) :
+    Real.log s.y ≤ 3556 / 100 := by
+  have hle := c19_log_y_le_exact s ht
+  linarith [hle]
+
+/-- `log y < 36` at `t = 19`, unconditional. -/
+theorem c19_log_y_lt_36 (s : Sol) (ht : s.t = 19) :
+    Real.log s.y < 36 :=
+  c19_log_y_lt_36_of_global hg_proved s ht
+
+/-- `log y ≥ 42` impossible at `t = 19`, unconditional.
+This is the claimed C19 exclusion, with `36` (indeed `35.56`)
+in place of `42`. -/
+theorem c19_not_log_y_ge_42 (s : Sol) (ht : s.t = 19) :
+    ¬ 42 ≤ Real.log s.y :=
+  c19_not_log_y_ge_42_of_global hg_proved s ht
+
+/-- Interface wrapper for the C19 class as usually stated
+(`t = 19`, `y % 36 = 20`): the congruence is not used, the
+spectral bound already applies on the whole `Sol` slice. -/
+theorem c19_log_y_lt_36_of_y_mod_36 (s : Sol) (ht : s.t = 19)
+    (_hy36 : s.y % 36 = 20) :
+    Real.log s.y < 36 :=
+  c19_log_y_lt_36 s ht
+
+#print axioms c19_score_19_18_ge_sharp
+#print axioms c19_score_19_18_ge
+#print axioms c19_score_19_18_ge_weightLog
+#print axioms c19_surplus_eq
+#print axioms c19_surplus_ge
+#print axioms c19_L_le_exact
+#print axioms c19_log_y_le_exact_of_global
+#print axioms c19_log_y_le_exact
+#print axioms c19_log_y_lt_36
+#print axioms c19_not_log_y_ge_42
+
+end GoormaghtighH2C19YBound

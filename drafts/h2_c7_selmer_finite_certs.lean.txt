@@ -1,0 +1,1202 @@
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.NormNum.Prime
+import Mathlib.NumberTheory.LucasPrimality
+
+/-!
+# C7 Selmer certificate: finite-certificate discharge draft (G1-G7 audit)
+
+Branch R1.H2.R1.H2, companion to `drafts/h2_c7_selmer_cert.lean.txt`
+(which is EXIT:0, check4 log: F2 kernel axiom-free, unit inverse
+certificates, Mumford Artin-Schreier, combo identity, disc arithmetic;
+conditional on labelled `C7SelmerCertificate`).
+
+STATUS: DRAFT, check2 EXIT:1 with 3 errors (171 powMod_eq odd
+case, 1057 unexpected `ring`, 1190 unterminated comment from a
+nested doc-comment opener inside a block comment at 1060, which
+also masked everything after 1059); all three fixed 2026-12-19,
+awaiting serialized recheck. Nothing claimed green.  Hardened 2026-12-19 (static review,
+Python re-verification of all finite data; still UNCHECKED in Lean):
+powMod base case fixed (powMod_eq was FALSE as stated), PrattGlue
+given the necessary exponent bound (ne_one field was FALSE without
+it), prime_P rewritten to use the pratt_* components directly
+(no `decide [P]`, no metavariable witness, no norm_num on the large
+Pratt nodes), Mathlib.Tactic.NormNum.Prime import added (norm_num
+cannot prove Nat.Prime goals without it; it was NOT in the previous
+import closure).  FiniteCertBridge fields are `True` placeholders
+carrying NO content: a green check of this file does NOT discharge
+G7, it only checks the finite identities + conditional prime_P.  Finite data below was generated and
+verified in Python/sympy + PARI transcript (`c7_selmer.out`,
+`bnfcertify = 1`), not in Lean.
+
+## Audit summary (detail in report to parent)
+
+Already finite + checked in the companion file: norm/vec2/residue/L2
+F2 rows as *data*, spans, kernel {0, fu1*fu5*fu6}, unit inverse
+certificates in Q[z]/(g), fu1*fu5*fu6 = combo, Mumford AS/separability,
+disc factorisation arithmetic.
+
+This file adds finite certificates formalizable NOW (decide/ring +
+existing Mathlib glue):
+  (A) P = 30337082355658157 prime: Pratt tree, witness 2 at P and
+      both large nodes, `lucas_primality` (Mathlib.NumberTheory.LucasPrimality).
+  (B) g irreducible over Q: Rabin test mod 5 (g mod 5 irreducible,
+      Frobenius chain x^(5^k) mod g, k=1..13, Bezout gcd(g, x^5-x)=1
+      mod 5), as integer polynomial identities
+      x_k^5 = q_k*g + x_{k+1} + 5*r_k.  Bridge to `Irreducible` is a
+      general lemma (map to (ZMod 5)[X], degree of an irreducible
+      factor divides 13 via
+      `natDegree_dvd_of_dvd_X_pow_card_pow_sub_X`, degree 1 excluded
+      by the Bezout identity, then
+      `Polynomial.Monic.irreducible_of_irreducible_map`); stated as
+      labelled bridge field below, NOT descent theory.
+  (C) disc g = 2^24*17*P and generator norms N(u) (fu1..fu6,
+      pi_2, pi_17_1..3, pi_P_1): Euclidean PRS identities
+      p_i = q_i*p_{i+1} + p_{i+2} over Q, ring-checkable; resultant
+      value then follows from Mathlib resultant lemmas
+      (`resultant_add_mul_left`, `resultant_add_left_deg`,
+      `resultant_C_left/right`) by a generic PRS-step lemma
+      (labelled bridge field; formula verified numerically).
+      pi_P_2/3/4 norms (+P^2, -P^4, -P^5)
+      are NOT inlined: Q-PRS coefficients grow to 334/560/587 digits;
+      use resultant mod many small primes + Hadamard bound (CRT), or
+      smaller square-class representatives, before inlining.
+  (D) Factorisations of g mod 17 and mod P as product identities
+      over ZMod p (ring).  Irreducibility of the factors (Rabin,
+      degrees 1,1,10 resp. 1,2,4,5) and residue Legendre values
+      (powmod in (ZMod p)[z]/(factor)) are finite powmod-poly
+      computations; data tables are in the companion file, the
+      powmod-poly decide layer is specified but not encoded here.
+  (E) Eisenstein relation for pi = z^7/2 at p=2: quotient identity
+      (degree 91) - specified, not inlined (coefficients audited in
+      transcript); vec2 rows are then truncated-ring identities
+      generator = (basis product) * square mod p^27 in
+      (Z/2^k)[pi]/(Eisenstein), decide-checkable once encoded.
+      The bridge 1 + p^27 subset squares in K_2 and
+      K_2^*/squares = F2^15 is local-field theory (no Mathlib
+      general local field / Hensel beyond Q_p).
+
+Genuine theory / infrastructure gaps (not finite certificates):
+  G1 descent description Sel = {alpha in K(S,2) : alpha_p in L_p}
+     (no Jacobian/Selmer in Mathlib);
+  G2 h_K = 1 and fu1..fu6 generate O_K^*/{+-1}: bnfcertify is a
+     finite PARI certificate in principle (Minkowski bound here
+     approx 4.03e6, Mathlib has `exists_ideal_in_class_of_norm_le`
+     and Dirichlet unit theorem), but verifying it in Lean needs
+     class-group/unit-saturation infrastructure that does not exist;
+     enumeration to the Minkowski bound is not a Lean decide;
+  G3 S-unit generation from G2 + pi valuations (general Dedekind
+     argument, moderate) - valuation matrix itself is finite (C)+(D);
+  G4/G5 dim L_p = s_p - 1 (odd p), dim L_2 = g + dim J(Q_2)[2] = 6,
+     alpha formulas (point/torsion/Mumford alpha in L_p), Hensel
+     lift: local descent theory.  Finite parts: residue spans,
+     AS checks, vec2 rows, f has no Q_2 root (2-adic valuation
+     argument, formalizable), total ramification e=13 (valuation
+     argument + ramification glue);
+  G6 rank <= dim Sel (MW/Selmer exact sequence), rank >= 1
+     (point (1,0) finite, nontorsion via nontrivial descent class
+     vec2(-z)=4352 finite, implication is descent theory);
+     dim = log2 |Sel| is packaging: refactor SelmerClass to a
+     finite F2-module and selmer_dim := finrank, then it is a
+     linear-algebra lemma (see end of file);
+  G7 disc K = 2^12*17*P: needs integral basis + maximality
+     (index 64); finite data (basis, trace determinant) + Dedekind
+     discriminant glue (Mathlib has NumberField discriminant).
+     Signature (1,6): one real root, elementary; unit rank 6 then
+     Dirichlet (Mathlib) once K is set up as a NumberField.
+
+Field map for `C7SelmerCertificate`:
+  coord / coord_injective : G1+G2+G3 packaging (genuine);
+  coord_local             : finite rows (C)(D)(E) + G4/G5 bridges;
+  coord_surjective        : G2+G3 generation + G4/G5 dim formulas
+                            (hardest field);
+  selmer_dim, rank        : inert data;
+  dim_eq_one_of_two       : packaging, dischargeable by refactor;
+  rank_le_selmer          : genuine (G6);
+  rank_ge_one             : finite point/vec2 + genuine implication.
+-/
+
+namespace GoormaghtighH2C7FiniteCerts
+
+/-- The huge bad prime. -/
+def P : ℕ := 30337082355658157
+
+/-! ## (A) Pratt primality certificate for P
+
+`powMod fuel a e n` is fuel-bounded modular exponentiation
+(structural recursion, kernel `decide`-friendly; fuel 60 > log2 P).
+Witness `a = 2` at P and at both large nodes of the Pratt tree:
+P-1 = 2^2*13*6663227*87555989, 6663227-1 = 2*191*17443,
+87555989-1 = 2^2*13*29*58061, and recursively below. -/
+
+def powMod : ℕ → ℕ → ℕ → ℕ → ℕ
+  | 0, _, e, n => if e = 0 then 1 % n else 0
+  | fuel + 1, a, e, n =>
+      if e = 0 then 1 % n
+      else if e % 2 = 0 then powMod fuel ((a * a) % n) (e / 2) n
+      else (a * powMod fuel ((a * a) % n) (e / 2) n) % n
+
+/-- Glue lemma (to prove once, by induction on fuel generalising
+`a, e`, splitting on parity of `e`): the finite computation really
+is modular exponentiation. -/
+theorem powMod_eq (fuel a e n : ℕ) (he : e < 2 ^ fuel) (hn : 0 < n) :
+    powMod fuel a e n = a ^ e % n := by
+  induction fuel generalizing a e with
+  | zero => simp at he; subst he; simp [powMod]
+  | succ fuel ih =>
+    by_cases he0 : e = 0
+    · subst he0; simp [powMod]
+    · have hlt : e / 2 < 2 ^ fuel := by
+        rw [Nat.div_lt_iff_lt_mul (by norm_num : 0 < 2)]
+        calc e < 2 ^ (fuel + 1) := he
+          _ = 2 ^ fuel * 2 := by rw [pow_succ]
+      -- `ih` takes no `hn` argument: `n`/`hn` are fixed before the
+      -- induction, only `he` is reverted (see v6 log `ih` type).
+      have hbase : ((a * a) % n) ^ (e / 2) % n = (a ^ 2) ^ (e / 2) % n := by
+        rw [← Nat.pow_mod, pow_two]
+      have key : a ^ e % n =
+          (if e % 2 = 0 then ((a * a) % n) ^ (e / 2)
+           else a * ((a * a) % n) ^ (e / 2)) % n := by
+        by_cases hpar : e % 2 = 0
+        · simp only [hpar, ite_true]
+          conv_lhs => rw [show e = 2 * (e / 2) by omega]
+          rw [pow_mul]
+          exact hbase.symm
+        · simp only [hpar, ite_false]
+          conv_lhs => rw [show e = 2 * (e / 2) + 1 by omega]
+          rw [pow_add, pow_mul, pow_one, Nat.mul_mod, ← hbase,
+            Nat.mul_mod a (((a * a) % n) ^ (e / 2)) n]
+          exact congrArg (· % n) (mul_comm _ _)
+      rw [key]
+      by_cases hpar : e % 2 = 0
+      · simp only [powMod, he0, hpar, ite_false, ite_true]
+        exact ih _ _ hlt
+      · simp only [powMod, he0, hpar, ite_false]
+        -- goal: a * (X % n) % n = a * X % n, exactly `Nat.mul_mod_mod`
+        rw [ih _ _ hlt, Nat.mul_mod_mod]
+
+/-- Pratt node p = 30337082355658157, witness 2: a^(p-1) = 1 mod p and
+a^((p-1)/q) mod p = [30337082355658156, 22846512609103596, 20353776484950478, 12159045048240351] for q in [2, 13, 6663227, 87555989], all != 1. -/
+theorem pratt_30337082355658157 :
+    powMod 60 2 (30337082355658157 - 1) 30337082355658157 = 1 ∧
+    powMod 60 2 ((30337082355658157 - 1) / 2) 30337082355658157 = 30337082355658156 ∧
+    powMod 60 2 ((30337082355658157 - 1) / 13) 30337082355658157 = 22846512609103596 ∧
+    powMod 60 2 ((30337082355658157 - 1) / 6663227) 30337082355658157 = 20353776484950478 ∧
+    powMod 60 2 ((30337082355658157 - 1) / 87555989) 30337082355658157 = 12159045048240351 := by
+  decide
+
+/-- Pratt node p = 6663227, witness 2: a^(p-1) = 1 mod p and
+a^((p-1)/q) mod p = [6663226, 1492540, 4956155] for q in [2, 191, 17443], all != 1. -/
+theorem pratt_6663227 :
+    powMod 60 2 (6663227 - 1) 6663227 = 1 ∧
+    powMod 60 2 ((6663227 - 1) / 2) 6663227 = 6663226 ∧
+    powMod 60 2 ((6663227 - 1) / 191) 6663227 = 1492540 ∧
+    powMod 60 2 ((6663227 - 1) / 17443) 6663227 = 4956155 := by
+  decide
+
+/-- Pratt node p = 87555989, witness 2: a^(p-1) = 1 mod p and
+a^((p-1)/q) mod p = [87555988, 67292795, 61573596, 39565904] for q in [2, 13, 29, 58061], all != 1. -/
+theorem pratt_87555989 :
+    powMod 60 2 (87555989 - 1) 87555989 = 1 ∧
+    powMod 60 2 ((87555989 - 1) / 2) 87555989 = 87555988 ∧
+    powMod 60 2 ((87555989 - 1) / 13) 87555989 = 67292795 ∧
+    powMod 60 2 ((87555989 - 1) / 29) 87555989 = 61573596 ∧
+    powMod 60 2 ((87555989 - 1) / 58061) 87555989 = 39565904 := by
+  decide
+
+/-- Pratt node p = 191, witness 19: a^(p-1) = 1 mod p and
+a^((p-1)/q) mod p = [190, 39, 52] for q in [2, 5, 19], all != 1. -/
+theorem pratt_191 :
+    powMod 60 19 (191 - 1) 191 = 1 ∧
+    powMod 60 19 ((191 - 1) / 2) 191 = 190 ∧
+    powMod 60 19 ((191 - 1) / 5) 191 = 39 ∧
+    powMod 60 19 ((191 - 1) / 19) 191 = 52 := by
+  decide
+
+/-- Pratt node p = 17443, witness 2: a^(p-1) = 1 mod p and
+a^((p-1)/q) mod p = [17442, 6122, 13213, 11717] for q in [2, 3, 17, 19], all != 1. -/
+theorem pratt_17443 :
+    powMod 60 2 (17443 - 1) 17443 = 1 ∧
+    powMod 60 2 ((17443 - 1) / 2) 17443 = 17442 ∧
+    powMod 60 2 ((17443 - 1) / 3) 17443 = 6122 ∧
+    powMod 60 2 ((17443 - 1) / 17) 17443 = 13213 ∧
+    powMod 60 2 ((17443 - 1) / 19) 17443 = 11717 := by
+  decide
+
+/-- Pratt node p = 58061, witness 3: a^(p-1) = 1 mod p and
+a^((p-1)/q) mod p = [58060, 56529, 47168] for q in [2, 5, 2903], all != 1. -/
+theorem pratt_58061 :
+    powMod 60 3 (58061 - 1) 58061 = 1 ∧
+    powMod 60 3 ((58061 - 1) / 2) 58061 = 58060 ∧
+    powMod 60 3 ((58061 - 1) / 5) 58061 = 56529 ∧
+    powMod 60 3 ((58061 - 1) / 2903) 58061 = 47168 := by
+  decide
+
+/-- Pratt node p = 2903, witness 5: a^(p-1) = 1 mod p and
+a^((p-1)/q) mod p = [2902, 25] for q in [2, 1451], all != 1. -/
+theorem pratt_2903 :
+    powMod 60 5 (2903 - 1) 2903 = 1 ∧
+    powMod 60 5 ((2903 - 1) / 2) 2903 = 2902 ∧
+    powMod 60 5 ((2903 - 1) / 1451) 2903 = 25 := by
+  decide
+
+/-- Pratt node p = 1451, witness 2: a^(p-1) = 1 mod p and
+a^((p-1)/q) mod p = [1450, 712, 347] for q in [2, 5, 29], all != 1. -/
+theorem pratt_1451 :
+    powMod 60 2 (1451 - 1) 1451 = 1 ∧
+    powMod 60 2 ((1451 - 1) / 2) 1451 = 1450 ∧
+    powMod 60 2 ((1451 - 1) / 5) 1451 = 712 ∧
+    powMod 60 2 ((1451 - 1) / 29) 1451 = 347 := by
+  decide
+
+
+/-- Conversion glue: a `powMod` value gives the `ZMod p` power.
+(Proof sketch: `powMod_eq`, then `Nat.ModEq` to `ZMod` cast via
+`ZMod.natCast_eq_natCast_iff`, `push_cast`.)  The bound `e < 2^59`
+is essential: without it `zmod_pow_ne_one_of_powMod` is FALSE
+(e.g. a=2, e=2^60+2, p=7: powMod 60 2 e 7 = 0 ≠ 1 but 2^e = 1 in
+ZMod 7, since fuel exhaustion returns 0 for e ≥ 2^59).  All uses
+below have e ≤ P - 1 < 2^55.  Glue obligation A1: prove these
+fields (and prime_dvd_mem) to make prime_P unconditional modulo
+the two internal Pratt nodes. -/
+structure PrattGlue where
+  zmod_pow_eq_one_of_powMod :
+    ∀ (a e p : ℕ), 0 < p → e < 2 ^ 59 → powMod 60 a e p = 1 →
+      (a : ZMod p) ^ e = 1
+  zmod_pow_ne_one_of_powMod :
+    ∀ (a e p v : ℕ), 0 < p → e < 2 ^ 59 → powMod 60 a e p = v →
+      v ≠ 1 → (a : ZMod p) ^ e ≠ 1
+  /-- Prime divisor of a factored integer is one of the factors
+  (induction via `Nat.Prime.dvd_mul`, `Nat.prime_dvd_prime_iff_eq`). -/
+  prime_dvd_mem :
+    ∀ (q n : ℕ) (qs : List ℕ), q.Prime → q ∣ n →
+      n = qs.foldr (· * ·) 1 → (∀ r ∈ qs, r.Prime) → q ∈ qs
+
+/-- P is prime, conditional only on the elementary glue above and
+primality of the small Pratt leaves (2, 3, 5, 13, 17, 19, 29 by
+`norm_num`) and internal nodes (same argument recursively;
+`pratt_6663227`, `pratt_87555989`, etc.).  In the checked version
+each node gets a theorem like this one, leaves first. -/
+theorem prime_P (G : PrattGlue)
+    (h6663227 : Nat.Prime 6663227) (h87555989 : Nat.Prime 87555989) :
+    Nat.Prime P := by
+  obtain ⟨h1, h2, h13, h666, h875⟩ := pratt_30337082355658157
+  apply lucas_primality P (2 : ZMod P)
+  · exact G.zmod_pow_eq_one_of_powMod 2 (P - 1) P (by decide)
+      (by decide)
+      (by show powMod 60 2 (30337082355658157 - 1) 30337082355658157 = 1
+          exact h1)
+  · intro q hq hqdvd
+    have hfac : P - 1 = [2, 2, 13, 6663227, 87555989].foldr (· * ·) 1 := by
+      decide
+    have hmem := G.prime_dvd_mem q (P - 1) [2, 2, 13, 6663227, 87555989]
+      hq hqdvd hfac (by
+        intro r hr
+        simp only [List.mem_cons, List.not_mem_nil, or_false] at hr
+        rcases hr with rfl | rfl | rfl | rfl | rfl
+        · norm_num
+        · norm_num
+        · norm_num
+        · exact h6663227
+        · exact h87555989)
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hmem
+    rcases hmem with rfl | rfl | rfl | rfl | rfl
+    · exact G.zmod_pow_ne_one_of_powMod 2 ((P - 1) / 2) P
+        30337082355658156 (by decide) (by decide)
+        (by show powMod 60 2 ((30337082355658157 - 1) / 2)
+              30337082355658157 = 30337082355658156
+            exact h2) (by norm_num)
+    · exact G.zmod_pow_ne_one_of_powMod 2 ((P - 1) / 2) P
+        30337082355658156 (by decide) (by decide)
+        (by show powMod 60 2 ((30337082355658157 - 1) / 2)
+              30337082355658157 = 30337082355658156
+            exact h2) (by norm_num)
+    · exact G.zmod_pow_ne_one_of_powMod 2 ((P - 1) / 13) P
+        22846512609103596 (by decide) (by decide)
+        (by show powMod 60 2 ((30337082355658157 - 1) / 13)
+              30337082355658157 = 22846512609103596
+            exact h13) (by norm_num)
+    · exact G.zmod_pow_ne_one_of_powMod 2 ((P - 1) / 6663227) P
+        20353776484950478 (by decide) (by decide)
+        (by show powMod 60 2 ((30337082355658157 - 1) / 6663227)
+              30337082355658157 = 20353776484950478
+            exact h666) (by norm_num)
+    · exact G.zmod_pow_ne_one_of_powMod 2 ((P - 1) / 87555989) P
+        12159045048240351 (by decide) (by decide)
+        (by show powMod 60 2 ((30337082355658157 - 1) / 87555989)
+              30337082355658157 = 12159045048240351
+            exact h875) (by norm_num)
+
+
+/-! ## (B) Rabin irreducibility certificate for g mod 5
+
+`g5x_k` is x^(5^k) mod g over F5, coefficients lifted to -2..2.
+Identities over Q: `g5x_k^5 = g5q_k * g + g5x_{k+1} + 5 * g5r_k`,
+k = 0..12, with `g5x_0 = g5x_13 = z`.  Hence in (ZMod 5)[X],
+x^(5^13) = x (mod g) and, with the Bezout identity below,
+gcd(g, x^5 - x) = 1 in (ZMod 5)[X]: Rabin => g mod 5 irreducible
+(13 prime), hence g irreducible over Z and Q.  The last implication
+is the labelled bridge field `rabin_bridge` in `FiniteCertBridge`. -/
+
+def gPoly (z : ℚ) : ℚ := (4 : ℚ) + (4 : ℚ) * z + (4 : ℚ) * z ^ 2 + (4 : ℚ) * z ^ 3 + (4 : ℚ) * z ^ 4 + (4 : ℚ) * z ^ 5 + (4 : ℚ) * z ^ 6 + (4 : ℚ) * z ^ 7 + (4 : ℚ) * z ^ 8 + (4 : ℚ) * z ^ 9 + (4 : ℚ) * z ^ 10 + (4 : ℚ) * z ^ 11 + (4 : ℚ) * z ^ 12 + (1 : ℚ) * z ^ 13
+def g5x0 (z : ℚ) : ℚ := (1 : ℚ) * z
+def g5q0 (z : ℚ) : ℚ := (0 : ℚ)
+def g5r0 (z : ℚ) : ℚ := (0 : ℚ)
+def g5x1 (z : ℚ) : ℚ := (1 : ℚ) * z ^ 5
+theorem g5_step0 (z : ℚ) :
+    g5x0 z ^ 5 = g5q0 z * gPoly z + g5x1 z + 5 * g5r0 z := by
+  unfold g5x0 g5q0 g5r0 g5x1 gPoly; ring
+
+def g5q1 (z : ℚ) : ℚ := (-2 : ℚ) + (-1 : ℚ) * z + (2 : ℚ) * z ^ 2 + (1 : ℚ) * z ^ 3 + (-2 : ℚ) * z ^ 4 + (-1 : ℚ) * z ^ 5 + (2 : ℚ) * z ^ 6 + (1 : ℚ) * z ^ 7 + (-2 : ℚ) * z ^ 8 + (-1 : ℚ) * z ^ 9 + (2 : ℚ) * z ^ 10 + (1 : ℚ) * z ^ 11 + (1 : ℚ) * z ^ 12
+def g5r1 (z : ℚ) : ℚ := (2 : ℚ) + (2 : ℚ) * z + (1 : ℚ) * z ^ 2 + (2 : ℚ) * z ^ 4 + (2 : ℚ) * z ^ 5 + (1 : ℚ) * z ^ 6 + (2 : ℚ) * z ^ 8 + (2 : ℚ) * z ^ 9 + (1 : ℚ) * z ^ 10 + (-1 : ℚ) * z ^ 12 + (-2 : ℚ) * z ^ 13 + (-3 : ℚ) * z ^ 14 + (-2 : ℚ) * z ^ 15 + (-1 : ℚ) * z ^ 16 + (-2 : ℚ) * z ^ 17 + (-3 : ℚ) * z ^ 18 + (-2 : ℚ) * z ^ 19 + (-1 : ℚ) * z ^ 20 + (-2 : ℚ) * z ^ 21 + (-3 : ℚ) * z ^ 22 + (-2 : ℚ) * z ^ 23 + (-1 : ℚ) * z ^ 24
+def g5x2 (z : ℚ) : ℚ := (-2 : ℚ) + (2 : ℚ) * z + (-1 : ℚ) * z ^ 2 + (-2 : ℚ) * z ^ 4 + (2 : ℚ) * z ^ 5 + (-1 : ℚ) * z ^ 6 + (-2 : ℚ) * z ^ 8 + (2 : ℚ) * z ^ 9 + (-1 : ℚ) * z ^ 10 + (1 : ℚ) * z ^ 12
+theorem g5_step1 (z : ℚ) :
+    g5x1 z ^ 5 = g5q1 z * gPoly z + g5x2 z + 5 * g5r1 z := by
+  unfold g5x1 g5q1 g5r1 g5x2 gPoly; ring
+
+def g5q2 (z : ℚ) : ℚ := (1 : ℚ) + (2 : ℚ) * z + (1 : ℚ) * z ^ 2 + (-1 : ℚ) * z ^ 3 + (-2 : ℚ) * z ^ 5 + (1 : ℚ) * z ^ 6 + (-2 : ℚ) * z ^ 8 + (-1 : ℚ) * z ^ 9 + (-1 : ℚ) * z ^ 10 + (2 : ℚ) * z ^ 11 + (1 : ℚ) * z ^ 12 + (1 : ℚ) * z ^ 13 + (-2 : ℚ) * z ^ 14 + (2 : ℚ) * z ^ 16 + (1 : ℚ) * z ^ 17 + (1 : ℚ) * z ^ 18 + (-1 : ℚ) * z ^ 19 + (1 : ℚ) * z ^ 20 + (-1 : ℚ) * z ^ 21 + (-1 : ℚ) * z ^ 23 + (-2 : ℚ) * z ^ 25 + (-2 : ℚ) * z ^ 26 + (2 : ℚ) * z ^ 28 + (-1 : ℚ) * z ^ 29 + (1 : ℚ) * z ^ 30 + (2 : ℚ) * z ^ 32 + (-2 : ℚ) * z ^ 33 + (2 : ℚ) * z ^ 34 + (1 : ℚ) * z ^ 35 + (-2 : ℚ) * z ^ 36 + (1 : ℚ) * z ^ 37 + (1 : ℚ) * z ^ 38 + (-2 : ℚ) * z ^ 39 + (-1 : ℚ) * z ^ 40 + (2 : ℚ) * z ^ 41 + (1 : ℚ) * z ^ 42 + (-2 : ℚ) * z ^ 43 + (-1 : ℚ) * z ^ 44 + (2 : ℚ) * z ^ 45 + (1 : ℚ) * z ^ 46 + (1 : ℚ) * z ^ 47
+def g5r2 (z : ℚ) : ℚ := (-7 : ℚ) + (30 : ℚ) * z + (-83 : ℚ) * z ^ 2 + (126 : ℚ) * z ^ 3 + (-178 : ℚ) * z ^ 4 + (278 : ℚ) * z ^ 5 + (-474 : ℚ) * z ^ 6 + (670 : ℚ) * z ^ 7 + (-826 : ℚ) * z ^ 8 + (1075 : ℚ) * z ^ 9 + (-1559 : ℚ) * z ^ 10 + (2080 : ℚ) * z ^ 11 + (-2387 : ℚ) * z ^ 12 + (2681 : ℚ) * z ^ 13 + (-3351 : ℚ) * z ^ 14 + (4163 : ℚ) * z ^ 15 + (-4557 : ℚ) * z ^ 16 + (4686 : ℚ) * z ^ 17 + (-5221 : ℚ) * z ^ 18 + (6071 : ℚ) * z ^ 19 + (-6403 : ℚ) * z ^ 20 + (6058 : ℚ) * z ^ 21 + (-5921 : ℚ) * z ^ 22 + (6333 : ℚ) * z ^ 23 + (-6480 : ℚ) * z ^ 24 + (5793 : ℚ) * z ^ 25 + (-4982 : ℚ) * z ^ 26 + (4818 : ℚ) * z ^ 27 + (-4776 : ℚ) * z ^ 28 + (4052 : ℚ) * z ^ 29 + (-2922 : ℚ) * z ^ 30 + (2307 : ℚ) * z ^ 31 + (-2213 : ℚ) * z ^ 32 + (1905 : ℚ) * z ^ 33 + (-1150 : ℚ) * z ^ 34 + (552 : ℚ) * z ^ 35 + (-456 : ℚ) * z ^ 36 + (468 : ℚ) * z ^ 37 + (-196 : ℚ) * z ^ 38 + (-170 : ℚ) * z ^ 39 + (232 : ℚ) * z ^ 40 + (-64 : ℚ) * z ^ 41 + (-28 : ℚ) * z ^ 42 + (-65 : ℚ) * z ^ 43 + (140 : ℚ) * z ^ 44 + (-88 : ℚ) * z ^ 45 + (1 : ℚ) * z ^ 46 + (6 : ℚ) * z ^ 47 + (25 : ℚ) * z ^ 48 + (-26 : ℚ) * z ^ 49 + (-17 : ℚ) * z ^ 50 + (39 : ℚ) * z ^ 51 + (-27 : ℚ) * z ^ 52 + (-5 : ℚ) * z ^ 53 + (11 : ℚ) * z ^ 54 + (-9 : ℚ) * z ^ 55 + (-2 : ℚ) * z ^ 56 + (-1 : ℚ) * z ^ 57 + (-3 : ℚ) * z ^ 58 + (-1 : ℚ) * z ^ 59
+def g5x3 (z : ℚ) : ℚ := (-1 : ℚ) + (-2 : ℚ) * z + (-1 : ℚ) * z ^ 2 + (-2 : ℚ) * z ^ 3 + (-2 : ℚ) * z ^ 4 + (-2 : ℚ) * z ^ 5 + (2 : ℚ) * z ^ 6 + (2 : ℚ) * z ^ 7 + (-1 : ℚ) * z ^ 9 + (2 : ℚ) * z ^ 10 + (1 : ℚ) * z ^ 12
+theorem g5_step2 (z : ℚ) :
+    g5x2 z ^ 5 = g5q2 z * gPoly z + g5x3 z + 5 * g5r2 z := by
+  unfold g5x2 g5q2 g5r2 g5x3 gPoly; ring
+
+def g5q3 (z : ℚ) : ℚ := (-1 : ℚ) + (2 : ℚ) * z + (-1 : ℚ) * z ^ 2 + (-1 : ℚ) * z ^ 3 + (1 : ℚ) * z ^ 4 + (-1 : ℚ) * z ^ 5 + (-2 : ℚ) * z ^ 6 + (-1 : ℚ) * z ^ 7 + (2 : ℚ) * z ^ 8 + (-1 : ℚ) * z ^ 9 + (2 : ℚ) * z ^ 10 + (2 : ℚ) * z ^ 11 + (2 : ℚ) * z ^ 12 + (-2 : ℚ) * z ^ 15 + (2 : ℚ) * z ^ 16 + (-2 : ℚ) * z ^ 17 + (2 : ℚ) * z ^ 18 + (2 : ℚ) * z ^ 19 + (2 : ℚ) * z ^ 20 + (-2 : ℚ) * z ^ 21 + (1 : ℚ) * z ^ 22 + (2 : ℚ) * z ^ 24 + (-1 : ℚ) * z ^ 25 + (1 : ℚ) * z ^ 26 + (1 : ℚ) * z ^ 28 + (1 : ℚ) * z ^ 29 + (2 : ℚ) * z ^ 30 + (-2 : ℚ) * z ^ 31 + (2 : ℚ) * z ^ 32 + (2 : ℚ) * z ^ 33 + (-1 : ℚ) * z ^ 34 + (2 : ℚ) * z ^ 35 + (1 : ℚ) * z ^ 36 + (-1 : ℚ) * z ^ 37 + (1 : ℚ) * z ^ 38 + (-2 : ℚ) * z ^ 39 + (-1 : ℚ) * z ^ 40 + (2 : ℚ) * z ^ 41 + (1 : ℚ) * z ^ 42 + (-2 : ℚ) * z ^ 43 + (-1 : ℚ) * z ^ 44 + (2 : ℚ) * z ^ 45 + (1 : ℚ) * z ^ 46 + (1 : ℚ) * z ^ 47
+def g5r3 (z : ℚ) : ℚ := (1 : ℚ) + (-3 : ℚ) * z + (-9 : ℚ) * z ^ 2 + (-25 : ℚ) * z ^ 3 + (-60 : ℚ) * z ^ 4 + (-124 : ℚ) * z ^ 5 + (-230 : ℚ) * z ^ 6 + (-375 : ℚ) * z ^ 7 + (-539 : ℚ) * z ^ 8 + (-701 : ℚ) * z ^ 9 + (-825 : ℚ) * z ^ 10 + (-811 : ℚ) * z ^ 11 + (-579 : ℚ) * z ^ 12 + (-179 : ℚ) * z ^ 13 + (320 : ℚ) * z ^ 14 + (951 : ℚ) * z ^ 15 + (1627 : ℚ) * z ^ 16 + (1998 : ℚ) * z ^ 17 + (1897 : ℚ) * z ^ 18 + (1638 : ℚ) * z ^ 19 + (1340 : ℚ) * z ^ 20 + (594 : ℚ) * z ^ 21 + (-481 : ℚ) * z ^ 22 + (-1106 : ℚ) * z ^ 23 + (-1118 : ℚ) * z ^ 24 + (-1458 : ℚ) * z ^ 25 + (-1974 : ℚ) * z ^ 26 + (-1722 : ℚ) * z ^ 27 + (-688 : ℚ) * z ^ 28 + (-358 : ℚ) * z ^ 29 + (-426 : ℚ) * z ^ 30 + (-32 : ℚ) * z ^ 31 + (950 : ℚ) * z ^ 32 + (912 : ℚ) * z ^ 33 + (480 : ℚ) * z ^ 34 + (255 : ℚ) * z ^ 35 + (681 : ℚ) * z ^ 36 + (466 : ℚ) * z ^ 37 + (216 : ℚ) * z ^ 38 + (-211 : ℚ) * z ^ 39 + (-52 : ℚ) * z ^ 40 + (-155 : ℚ) * z ^ 41 + (-1 : ℚ) * z ^ 42 + (-196 : ℚ) * z ^ 43 + (-96 : ℚ) * z ^ 44 + (-171 : ℚ) * z ^ 45 + (28 : ℚ) * z ^ 46 + (-75 : ℚ) * z ^ 47 + (34 : ℚ) * z ^ 48 + (-39 : ℚ) * z ^ 49 + (28 : ℚ) * z ^ 50 + (-13 : ℚ) * z ^ 51 + (32 : ℚ) * z ^ 52 + (-13 : ℚ) * z ^ 53 + (18 : ℚ) * z ^ 54 + (-7 : ℚ) * z ^ 55 + (6 : ℚ) * z ^ 56 + (-4 : ℚ) * z ^ 57 + (-1 : ℚ) * z ^ 59
+def g5x4 (z : ℚ) : ℚ := (-2 : ℚ) + (1 : ℚ) * z + (-1 : ℚ) * z ^ 3 + (2 : ℚ) * z ^ 5 + (2 : ℚ) * z ^ 6 + (1 : ℚ) * z ^ 7 + (-2 : ℚ) * z ^ 8 + (2 : ℚ) * z ^ 9 + (-2 : ℚ) * z ^ 10 + (1 : ℚ) * z ^ 11 + (-2 : ℚ) * z ^ 12
+theorem g5_step3 (z : ℚ) :
+    g5x3 z ^ 5 = g5q3 z * gPoly z + g5x4 z + 5 * g5r3 z := by
+  unfold g5x3 g5q3 g5r3 g5x4 gPoly; ring
+
+def g5q4 (z : ℚ) : ℚ := (1 : ℚ) + (-2 : ℚ) * z + (2 : ℚ) * z ^ 4 + (2 : ℚ) * z ^ 5 + (-1 : ℚ) * z ^ 6 + (-2 : ℚ) * z ^ 7 + (-1 : ℚ) * z ^ 8 + (2 : ℚ) * z ^ 9 + (2 : ℚ) * z ^ 11 + (2 : ℚ) * z ^ 12 + (2 : ℚ) * z ^ 13 + (-2 : ℚ) * z ^ 15 + (-1 : ℚ) * z ^ 16 + (-1 : ℚ) * z ^ 17 + (2 : ℚ) * z ^ 18 + (1 : ℚ) * z ^ 19 + (2 : ℚ) * z ^ 20 + (-2 : ℚ) * z ^ 23 + (-1 : ℚ) * z ^ 24 + (-1 : ℚ) * z ^ 26 + (-2 : ℚ) * z ^ 27 + (1 : ℚ) * z ^ 28 + (2 : ℚ) * z ^ 30 + (2 : ℚ) * z ^ 31 + (-2 : ℚ) * z ^ 33 + (-2 : ℚ) * z ^ 34 + (-1 : ℚ) * z ^ 35 + (2 : ℚ) * z ^ 36 + (1 : ℚ) * z ^ 38 + (-2 : ℚ) * z ^ 39 + (-1 : ℚ) * z ^ 40 + (2 : ℚ) * z ^ 41 + (-1 : ℚ) * z ^ 42 + (-1 : ℚ) * z ^ 43 + (2 : ℚ) * z ^ 44 + (1 : ℚ) * z ^ 45 + (-2 : ℚ) * z ^ 46 + (-2 : ℚ) * z ^ 47
+def g5r4 (z : ℚ) : ℚ := (-7 : ℚ) + (17 : ℚ) * z + (-15 : ℚ) * z ^ 2 + (-7 : ℚ) * z ^ 3 + (29 : ℚ) * z ^ 4 + (6 : ℚ) * z ^ 5 + (-42 : ℚ) * z ^ 6 + (23 : ℚ) * z ^ 7 + (21 : ℚ) * z ^ 8 + (67 : ℚ) * z ^ 9 + (-223 : ℚ) * z ^ 10 + (85 : ℚ) * z ^ 11 + (56 : ℚ) * z ^ 12 + (-50 : ℚ) * z ^ 13 + (-212 : ℚ) * z ^ 14 + (146 : ℚ) * z ^ 15 + (154 : ℚ) * z ^ 16 + (286 : ℚ) * z ^ 17 + (-604 : ℚ) * z ^ 18 + (638 : ℚ) * z ^ 19 + (-216 : ℚ) * z ^ 20 + (301 : ℚ) * z ^ 21 + (-892 : ℚ) * z ^ 22 + (145 : ℚ) * z ^ 23 + (-132 : ℚ) * z ^ 24 + (416 : ℚ) * z ^ 25 + (-1118 : ℚ) * z ^ 26 + (1234 : ℚ) * z ^ 27 + (-804 : ℚ) * z ^ 28 + (1940 : ℚ) * z ^ 29 + (-1691 : ℚ) * z ^ 30 + (1399 : ℚ) * z ^ 31 + (-1073 : ℚ) * z ^ 32 + (1116 : ℚ) * z ^ 33 + (-1602 : ℚ) * z ^ 34 + (961 : ℚ) * z ^ 35 + (-1740 : ℚ) * z ^ 36 + (2177 : ℚ) * z ^ 37 + (-2414 : ℚ) * z ^ 38 + (2542 : ℚ) * z ^ 39 + (-2292 : ℚ) * z ^ 40 + (2527 : ℚ) * z ^ 41 + (-1884 : ℚ) * z ^ 42 + (1656 : ℚ) * z ^ 43 + (-1532 : ℚ) * z ^ 44 + (1421 : ℚ) * z ^ 45 + (-1522 : ℚ) * z ^ 46 + (1475 : ℚ) * z ^ 47 + (-1691 : ℚ) * z ^ 48 + (1644 : ℚ) * z ^ 49 + (-1530 : ℚ) * z ^ 50 + (1372 : ℚ) * z ^ 51 + (-1096 : ℚ) * z ^ 52 + (851 : ℚ) * z ^ 53 + (-560 : ℚ) * z ^ 54 + (370 : ℚ) * z ^ 55 + (-209 : ℚ) * z ^ 56 + (106 : ℚ) * z ^ 57 + (-45 : ℚ) * z ^ 58 + (18 : ℚ) * z ^ 59 + (-6 : ℚ) * z ^ 60
+def g5x5 (z : ℚ) : ℚ := (-1 : ℚ) + (-1 : ℚ) * z + (-1 : ℚ) * z ^ 2 + (-1 : ℚ) * z ^ 3 + (1 : ℚ) * z ^ 4 + (-1 : ℚ) * z ^ 5 + (2 : ℚ) * z ^ 6 + (-1 : ℚ) * z ^ 8 + (1 : ℚ) * z ^ 9 + (1 : ℚ) * z ^ 10 + (-2 : ℚ) * z ^ 11
+theorem g5_step4 (z : ℚ) :
+    g5x4 z ^ 5 = g5q4 z * gPoly z + g5x5 z + 5 * g5r4 z := by
+  unfold g5x4 g5q4 g5r4 g5x5 gPoly; ring
+
+def g5q5 (z : ℚ) : ℚ := (-1 : ℚ) + (2 : ℚ) * z + (1 : ℚ) * z ^ 2 + (2 : ℚ) * z ^ 5 + (-1 : ℚ) * z ^ 6 + (-2 : ℚ) * z ^ 7 + (2 : ℚ) * z ^ 8 + (1 : ℚ) * z ^ 11 + (-1 : ℚ) * z ^ 12 + (1 : ℚ) * z ^ 15 + (-2 : ℚ) * z ^ 16 + (-1 : ℚ) * z ^ 18 + (1 : ℚ) * z ^ 19 + (1 : ℚ) * z ^ 20 + (2 : ℚ) * z ^ 21 + (-2 : ℚ) * z ^ 22 + (2 : ℚ) * z ^ 24 + (-2 : ℚ) * z ^ 25 + (2 : ℚ) * z ^ 28 + (-2 : ℚ) * z ^ 32 + (1 : ℚ) * z ^ 33 + (-2 : ℚ) * z ^ 34 + (-1 : ℚ) * z ^ 35 + (2 : ℚ) * z ^ 36 + (-1 : ℚ) * z ^ 37 + (-1 : ℚ) * z ^ 38 + (2 : ℚ) * z ^ 39 + (1 : ℚ) * z ^ 40 + (-2 : ℚ) * z ^ 41 + (-2 : ℚ) * z ^ 42
+def g5r5 (z : ℚ) : ℚ := (1 : ℚ) + (-2 : ℚ) * z + (-5 : ℚ) * z ^ 2 + (-9 : ℚ) * z ^ 3 + (-14 : ℚ) * z ^ 4 + (-20 : ℚ) * z ^ 5 + (-21 : ℚ) * z ^ 6 + (-14 : ℚ) * z ^ 7 + (-5 : ℚ) * z ^ 8 + (15 : ℚ) * z ^ 9 + (28 : ℚ) * z ^ 10 + (34 : ℚ) * z ^ 11 + (39 : ℚ) * z ^ 12 + (4 : ℚ) * z ^ 13 + (-4 : ℚ) * z ^ 14 + (-42 : ℚ) * z ^ 15 + (-69 : ℚ) * z ^ 16 + (-37 : ℚ) * z ^ 17 + (-72 : ℚ) * z ^ 18 + (14 : ℚ) * z ^ 19 + (31 : ℚ) * z ^ 20 + (21 : ℚ) * z ^ 21 + (112 : ℚ) * z ^ 22 + (19 : ℚ) * z ^ 23 + (9 : ℚ) * z ^ 24 + (43 : ℚ) * z ^ 25 + (-113 : ℚ) * z ^ 26 + (-10 : ℚ) * z ^ 27 + (-10 : ℚ) * z ^ 28 + (-163 : ℚ) * z ^ 29 + (157 : ℚ) * z ^ 30 + (-63 : ℚ) * z ^ 31 + (-12 : ℚ) * z ^ 32 + (154 : ℚ) * z ^ 33 + (-67 : ℚ) * z ^ 34 + (-25 : ℚ) * z ^ 35 + (146 : ℚ) * z ^ 36 + (-228 : ℚ) * z ^ 37 + (151 : ℚ) * z ^ 38 + (-17 : ℚ) * z ^ 39 + (-183 : ℚ) * z ^ 40 + (197 : ℚ) * z ^ 41 + (30 : ℚ) * z ^ 42 + (-239 : ℚ) * z ^ 43 + (256 : ℚ) * z ^ 44 + (-8 : ℚ) * z ^ 45 + (-182 : ℚ) * z ^ 46 + (138 : ℚ) * z ^ 47 + (50 : ℚ) * z ^ 48 + (-137 : ℚ) * z ^ 49 + (58 : ℚ) * z ^ 50 + (39 : ℚ) * z ^ 51 + (-38 : ℚ) * z ^ 52 + (3 : ℚ) * z ^ 53 + (18 : ℚ) * z ^ 54 + (-6 : ℚ) * z ^ 55
+def g5x6 (z : ℚ) : ℚ := (-2 : ℚ) + (1 : ℚ) * z + (2 : ℚ) * z ^ 2 + (2 : ℚ) * z ^ 3 + (2 : ℚ) * z ^ 4 + (-2 : ℚ) * z ^ 5 + (-2 : ℚ) * z ^ 6 + (1 : ℚ) * z ^ 7 + (-2 : ℚ) * z ^ 8 + (-2 : ℚ) * z ^ 9 + (2 : ℚ) * z ^ 10 + (-1 : ℚ) * z ^ 11 + (-2 : ℚ) * z ^ 12
+theorem g5_step5 (z : ℚ) :
+    g5x5 z ^ 5 = g5q5 z * gPoly z + g5x6 z + 5 * g5r5 z := by
+  unfold g5x5 g5q5 g5r5 g5x6 gPoly; ring
+
+def g5q6 (z : ℚ) : ℚ := (-1 : ℚ) + (-1 : ℚ) * z ^ 2 + (1 : ℚ) * z ^ 3 + (1 : ℚ) * z ^ 4 + (2 : ℚ) * z ^ 5 + (2 : ℚ) * z ^ 6 + (2 : ℚ) * z ^ 7 + (2 : ℚ) * z ^ 8 + (2 : ℚ) * z ^ 9 + (-2 : ℚ) * z ^ 10 + (-2 : ℚ) * z ^ 11 + (2 : ℚ) * z ^ 13 + (1 : ℚ) * z ^ 14 + (1 : ℚ) * z ^ 15 + (1 : ℚ) * z ^ 17 + (-2 : ℚ) * z ^ 18 + (2 : ℚ) * z ^ 19 + (-1 : ℚ) * z ^ 21 + (2 : ℚ) * z ^ 22 + (-1 : ℚ) * z ^ 23 + (-2 : ℚ) * z ^ 24 + (-1 : ℚ) * z ^ 25 + (2 : ℚ) * z ^ 26 + (1 : ℚ) * z ^ 28 + (-1 : ℚ) * z ^ 29 + (-1 : ℚ) * z ^ 30 + (-2 : ℚ) * z ^ 31 + (1 : ℚ) * z ^ 32 + (-2 : ℚ) * z ^ 33 + (-2 : ℚ) * z ^ 34 + (-1 : ℚ) * z ^ 35 + (2 : ℚ) * z ^ 36 + (2 : ℚ) * z ^ 37 + (2 : ℚ) * z ^ 42 + (-1 : ℚ) * z ^ 43 + (2 : ℚ) * z ^ 44 + (1 : ℚ) * z ^ 45 + (-2 : ℚ) * z ^ 46 + (-2 : ℚ) * z ^ 47
+def g5r6 (z : ℚ) : ℚ := (-6 : ℚ) + (17 : ℚ) * z + (18 : ℚ) * z ^ 2 + (-23 : ℚ) * z ^ 3 + (-50 : ℚ) * z ^ 4 + (-97 : ℚ) * z ^ 5 + (79 : ℚ) * z ^ 6 + (341 : ℚ) * z ^ 7 + (140 : ℚ) * z ^ 8 + (-202 : ℚ) * z ^ 9 + (-586 : ℚ) * z ^ 10 + (-732 : ℚ) * z ^ 11 + (273 : ℚ) * z ^ 12 + (887 : ℚ) * z ^ 13 + (682 : ℚ) * z ^ 14 + (860 : ℚ) * z ^ 15 + (-455 : ℚ) * z ^ 16 + (-1583 : ℚ) * z ^ 17 + (-538 : ℚ) * z ^ 18 + (-602 : ℚ) * z ^ 19 + (470 : ℚ) * z ^ 20 + (1990 : ℚ) * z ^ 21 + (-782 : ℚ) * z ^ 22 + (-928 : ℚ) * z ^ 23 + (878 : ℚ) * z ^ 24 + (-1210 : ℚ) * z ^ 25 + (662 : ℚ) * z ^ 26 + (2277 : ℚ) * z ^ 27 + (-1195 : ℚ) * z ^ 28 + (565 : ℚ) * z ^ 29 + (465 : ℚ) * z ^ 30 + (-3294 : ℚ) * z ^ 31 + (1168 : ℚ) * z ^ 32 + (1706 : ℚ) * z ^ 33 + (-2777 : ℚ) * z ^ 34 + (1053 : ℚ) * z ^ 35 + (1003 : ℚ) * z ^ 36 + (-2546 : ℚ) * z ^ 37 + (1375 : ℚ) * z ^ 38 + (853 : ℚ) * z ^ 39 + (-1626 : ℚ) * z ^ 40 + (2019 : ℚ) * z ^ 41 + (341 : ℚ) * z ^ 42 + (-2133 : ℚ) * z ^ 43 + (1704 : ℚ) * z ^ 44 + (788 : ℚ) * z ^ 45 + (-1876 : ℚ) * z ^ 46 + (782 : ℚ) * z ^ 47 + (907 : ℚ) * z ^ 48 + (-1220 : ℚ) * z ^ 49 + (-68 : ℚ) * z ^ 50 + (633 : ℚ) * z ^ 51 + (-378 : ℚ) * z ^ 52 + (-226 : ℚ) * z ^ 53 + (210 : ℚ) * z ^ 54 + (-47 : ℚ) * z ^ 55 + (-113 : ℚ) * z ^ 56 + (26 : ℚ) * z ^ 57 + (19 : ℚ) * z ^ 58 + (-14 : ℚ) * z ^ 59 + (-6 : ℚ) * z ^ 60
+def g5x7 (z : ℚ) : ℚ := (2 : ℚ) + (-1 : ℚ) * z + (-2 : ℚ) * z ^ 2 + (-1 : ℚ) * z ^ 3 + (-2 : ℚ) * z ^ 5 + (-1 : ℚ) * z ^ 6 + (1 : ℚ) * z ^ 7 + (-2 : ℚ) * z ^ 8 + (1 : ℚ) * z ^ 11 + (1 : ℚ) * z ^ 12
+theorem g5_step6 (z : ℚ) :
+    g5x6 z ^ 5 = g5q6 z * gPoly z + g5x7 z + 5 * g5r6 z := by
+  unfold g5x6 g5q6 g5r6 g5x7 gPoly; ring
+
+def g5q7 (z : ℚ) : ℚ := (-2 : ℚ) + (-2 : ℚ) * z + (-2 : ℚ) * z ^ 4 + (-2 : ℚ) * z ^ 5 + (-2 : ℚ) * z ^ 6 + (-1 : ℚ) * z ^ 7 + (-2 : ℚ) * z ^ 8 + (-1 : ℚ) * z ^ 9 + (2 : ℚ) * z ^ 10 + (-2 : ℚ) * z ^ 11 + (-2 : ℚ) * z ^ 14 + (-2 : ℚ) * z ^ 15 + (-1 : ℚ) * z ^ 16 + (1 : ℚ) * z ^ 17 + (-2 : ℚ) * z ^ 18 + (-2 : ℚ) * z ^ 19 + (2 : ℚ) * z ^ 21 + (-1 : ℚ) * z ^ 24 + (-1 : ℚ) * z ^ 25 + (-2 : ℚ) * z ^ 26 + (1 : ℚ) * z ^ 27 + (-2 : ℚ) * z ^ 28 + (-1 : ℚ) * z ^ 30 + (-1 : ℚ) * z ^ 31 + (-2 : ℚ) * z ^ 32 + (2 : ℚ) * z ^ 33 + (-1 : ℚ) * z ^ 34 + (2 : ℚ) * z ^ 35 + (1 : ℚ) * z ^ 36 + (-2 : ℚ) * z ^ 37 + (-1 : ℚ) * z ^ 38 + (2 : ℚ) * z ^ 39 + (1 : ℚ) * z ^ 40 + (-2 : ℚ) * z ^ 41 + (2 : ℚ) * z ^ 42 + (-2 : ℚ) * z ^ 43 + (-1 : ℚ) * z ^ 44 + (2 : ℚ) * z ^ 45 + (1 : ℚ) * z ^ 46 + (1 : ℚ) * z ^ 47
+def g5r7 (z : ℚ) : ℚ := (8 : ℚ) + (-13 : ℚ) * z + (-13 : ℚ) * z ^ 2 + (43 : ℚ) * z ^ 3 + (55 : ℚ) * z ^ 4 + (-66 : ℚ) * z ^ 5 + (-34 : ℚ) * z ^ 6 + (120 : ℚ) * z ^ 7 + (-58 : ℚ) * z ^ 8 + (-153 : ℚ) * z ^ 9 + (150 : ℚ) * z ^ 10 + (186 : ℚ) * z ^ 11 + (-289 : ℚ) * z ^ 12 + (-15 : ℚ) * z ^ 13 + (430 : ℚ) * z ^ 14 + (-8 : ℚ) * z ^ 15 + (-151 : ℚ) * z ^ 16 + (296 : ℚ) * z ^ 17 + (185 : ℚ) * z ^ 18 + (-439 : ℚ) * z ^ 19 + (-93 : ℚ) * z ^ 20 + (60 : ℚ) * z ^ 21 + (-285 : ℚ) * z ^ 22 + (-361 : ℚ) * z ^ 23 + (-253 : ℚ) * z ^ 24 + (-87 : ℚ) * z ^ 25 + (-142 : ℚ) * z ^ 26 + (63 : ℚ) * z ^ 27 + (146 : ℚ) * z ^ 28 + (342 : ℚ) * z ^ 29 + (216 : ℚ) * z ^ 30 + (130 : ℚ) * z ^ 31 + (354 : ℚ) * z ^ 32 + (192 : ℚ) * z ^ 33 + (107 : ℚ) * z ^ 34 + (-36 : ℚ) * z ^ 35 + (-65 : ℚ) * z ^ 36 + (-147 : ℚ) * z ^ 37 + (-163 : ℚ) * z ^ 38 + (-105 : ℚ) * z ^ 39 + (-108 : ℚ) * z ^ 40 + (-28 : ℚ) * z ^ 41 + (-74 : ℚ) * z ^ 42 + (-7 : ℚ) * z ^ 43 + (53 : ℚ) * z ^ 44 + (41 : ℚ) * z ^ 45 + (62 : ℚ) * z ^ 46 + (26 : ℚ) * z ^ 47 + (16 : ℚ) * z ^ 48 + (8 : ℚ) * z ^ 49 + (-7 : ℚ) * z ^ 50 + (-3 : ℚ) * z ^ 51 + (-6 : ℚ) * z ^ 52 + (-9 : ℚ) * z ^ 53 + (-11 : ℚ) * z ^ 54 + (-8 : ℚ) * z ^ 55 + (-3 : ℚ) * z ^ 56 + (-1 : ℚ) * z ^ 57
+def g5x8 (z : ℚ) : ℚ := (1 : ℚ) * z + (1 : ℚ) * z ^ 2 + (1 : ℚ) * z ^ 3 + (-1 : ℚ) * z ^ 4 + (1 : ℚ) * z ^ 5 + (-1 : ℚ) * z ^ 7 + (2 : ℚ) * z ^ 8 + (1 : ℚ) * z ^ 9 + (1 : ℚ) * z ^ 10 + (1 : ℚ) * z ^ 11 + (1 : ℚ) * z ^ 12
+theorem g5_step7 (z : ℚ) :
+    g5x7 z ^ 5 = g5q7 z * gPoly z + g5x8 z + 5 * g5r7 z := by
+  unfold g5x7 g5q7 g5r7 g5x8 gPoly; ring
+
+def g5q8 (z : ℚ) : ℚ := (-1 : ℚ) + (-2 : ℚ) * z + (-2 : ℚ) * z ^ 2 + (2 : ℚ) * z ^ 3 + (-1 : ℚ) * z ^ 4 + (-1 : ℚ) * z ^ 5 + (-2 : ℚ) * z ^ 6 + (-1 : ℚ) * z ^ 7 + (1 : ℚ) * z ^ 8 + (-2 : ℚ) * z ^ 9 + (1 : ℚ) * z ^ 10 + (1 : ℚ) * z ^ 13 + (2 : ℚ) * z ^ 14 + (2 : ℚ) * z ^ 15 + (2 : ℚ) * z ^ 16 + (1 : ℚ) * z ^ 17 + (-1 : ℚ) * z ^ 18 + (2 : ℚ) * z ^ 19 + (1 : ℚ) * z ^ 20 + (2 : ℚ) * z ^ 21 + (-1 : ℚ) * z ^ 23 + (-1 : ℚ) * z ^ 24 + (-1 : ℚ) * z ^ 25 + (-2 : ℚ) * z ^ 26 + (-2 : ℚ) * z ^ 27 + (2 : ℚ) * z ^ 28 + (2 : ℚ) * z ^ 29 + (2 : ℚ) * z ^ 31 + (-2 : ℚ) * z ^ 34 + (-1 : ℚ) * z ^ 35 + (2 : ℚ) * z ^ 36 + (-1 : ℚ) * z ^ 37 + (-1 : ℚ) * z ^ 38 + (2 : ℚ) * z ^ 39 + (1 : ℚ) * z ^ 40 + (-2 : ℚ) * z ^ 41 + (2 : ℚ) * z ^ 42 + (-2 : ℚ) * z ^ 43 + (-1 : ℚ) * z ^ 44 + (2 : ℚ) * z ^ 45 + (1 : ℚ) * z ^ 46 + (1 : ℚ) * z ^ 47
+def g5r8 (z : ℚ) : ℚ := (1 : ℚ) + (2 : ℚ) * z + (4 : ℚ) * z ^ 2 + (2 : ℚ) * z ^ 3 + (3 : ℚ) * z ^ 4 + (4 : ℚ) * z ^ 5 + (7 : ℚ) * z ^ 6 + (9 : ℚ) * z ^ 7 + (11 : ℚ) * z ^ 8 + (13 : ℚ) * z ^ 9 + (11 : ℚ) * z ^ 10 + (10 : ℚ) * z ^ 11 + (9 : ℚ) * z ^ 12 + (12 : ℚ) * z ^ 13 + (16 : ℚ) * z ^ 14 + (31 : ℚ) * z ^ 15 + (42 : ℚ) * z ^ 16 + (40 : ℚ) * z ^ 17 + (43 : ℚ) * z ^ 18 + (33 : ℚ) * z ^ 19 + (33 : ℚ) * z ^ 20 + (22 : ℚ) * z ^ 21 + (80 : ℚ) * z ^ 22 + (114 : ℚ) * z ^ 23 + (124 : ℚ) * z ^ 24 + (168 : ℚ) * z ^ 25 + (170 : ℚ) * z ^ 26 + (156 : ℚ) * z ^ 27 + (93 : ℚ) * z ^ 28 + (186 : ℚ) * z ^ 29 + (193 : ℚ) * z ^ 30 + (163 : ℚ) * z ^ 31 + (330 : ℚ) * z ^ 32 + (326 : ℚ) * z ^ 33 + (260 : ℚ) * z ^ 34 + (307 : ℚ) * z ^ 35 + (293 : ℚ) * z ^ 36 + (189 : ℚ) * z ^ 37 + (233 : ℚ) * z ^ 38 + (286 : ℚ) * z ^ 39 + (246 : ℚ) * z ^ 40 + (284 : ℚ) * z ^ 41 + (309 : ℚ) * z ^ 42 + (262 : ℚ) * z ^ 43 + (219 : ℚ) * z ^ 44 + (201 : ℚ) * z ^ 45 + (158 : ℚ) * z ^ 46 + (127 : ℚ) * z ^ 47 + (125 : ℚ) * z ^ 48 + (119 : ℚ) * z ^ 49 + (107 : ℚ) * z ^ 50 + (96 : ℚ) * z ^ 51 + (82 : ℚ) * z ^ 52 + (61 : ℚ) * z ^ 53 + (41 : ℚ) * z ^ 54 + (26 : ℚ) * z ^ 55 + (13 : ℚ) * z ^ 56 + (4 : ℚ) * z ^ 57 + (1 : ℚ) * z ^ 58
+def g5x9 (z : ℚ) : ℚ := (-1 : ℚ) + (2 : ℚ) * z + (2 : ℚ) * z ^ 3 + (1 : ℚ) * z ^ 4 + (1 : ℚ) * z ^ 5 + (-2 : ℚ) * z ^ 6 + (2 : ℚ) * z ^ 7 + (-2 : ℚ) * z ^ 8 + (1 : ℚ) * z ^ 9 + (-2 : ℚ) * z ^ 10 + (2 : ℚ) * z ^ 11 + (2 : ℚ) * z ^ 12
+theorem g5_step8 (z : ℚ) :
+    g5x8 z ^ 5 = g5q8 z * gPoly z + g5x9 z + 5 * g5r8 z := by
+  unfold g5x8 g5q8 g5r8 g5x9 gPoly; ring
+
+def g5q9 (z : ℚ) : ℚ := (2 : ℚ) + (-1 : ℚ) * z + (2 : ℚ) * z ^ 3 + (-2 : ℚ) * z ^ 8 + (1 : ℚ) * z ^ 11 + (1 : ℚ) * z ^ 12 + (1 : ℚ) * z ^ 13 + (1 : ℚ) * z ^ 14 + (-1 : ℚ) * z ^ 15 + (1 : ℚ) * z ^ 16 + (-2 : ℚ) * z ^ 17 + (-1 : ℚ) * z ^ 20 + (2 : ℚ) * z ^ 21 + (2 : ℚ) * z ^ 22 + (2 : ℚ) * z ^ 24 + (2 : ℚ) * z ^ 26 + (1 : ℚ) * z ^ 27 + (2 : ℚ) * z ^ 28 + (-2 : ℚ) * z ^ 29 + (2 : ℚ) * z ^ 30 + (-2 : ℚ) * z ^ 33 + (-1 : ℚ) * z ^ 37 + (-2 : ℚ) * z ^ 38 + (-1 : ℚ) * z ^ 39 + (2 : ℚ) * z ^ 40 + (1 : ℚ) * z ^ 41 + (-1 : ℚ) * z ^ 42 + (1 : ℚ) * z ^ 43 + (-2 : ℚ) * z ^ 44 + (-1 : ℚ) * z ^ 45 + (2 : ℚ) * z ^ 46 + (2 : ℚ) * z ^ 47
+def g5r9 (z : ℚ) : ℚ := (-2 : ℚ) + (1 : ℚ) * z + (-9 : ℚ) * z ^ 2 + (16 : ℚ) * z ^ 3 + (-33 : ℚ) * z ^ 4 + (45 : ℚ) * z ^ 5 + (-60 : ℚ) * z ^ 6 + (80 : ℚ) * z ^ 7 + (-141 : ℚ) * z ^ 8 + (200 : ℚ) * z ^ 9 + (-333 : ℚ) * z ^ 10 + (440 : ℚ) * z ^ 11 + (-542 : ℚ) * z ^ 12 + (764 : ℚ) * z ^ 13 + (-829 : ℚ) * z ^ 14 + (1226 : ℚ) * z ^ 15 + (-1411 : ℚ) * z ^ 16 + (1816 : ℚ) * z ^ 17 + (-2324 : ℚ) * z ^ 18 + (2568 : ℚ) * z ^ 19 + (-3168 : ℚ) * z ^ 20 + (3465 : ℚ) * z ^ 21 + (-3694 : ℚ) * z ^ 22 + (4524 : ℚ) * z ^ 23 + (-4522 : ℚ) * z ^ 24 + (5501 : ℚ) * z ^ 25 + (-5595 : ℚ) * z ^ 26 + (5767 : ℚ) * z ^ 27 + (-6273 : ℚ) * z ^ 28 + (5724 : ℚ) * z ^ 29 + (-5966 : ℚ) * z ^ 30 + (5784 : ℚ) * z ^ 31 + (-5160 : ℚ) * z ^ 32 + (5711 : ℚ) * z ^ 33 + (-4694 : ℚ) * z ^ 34 + (4640 : ℚ) * z ^ 35 + (-3865 : ℚ) * z ^ 36 + (2854 : ℚ) * z ^ 37 + (-2808 : ℚ) * z ^ 38 + (1752 : ℚ) * z ^ 39 + (-1368 : ℚ) * z ^ 40 + (1315 : ℚ) * z ^ 41 + (-528 : ℚ) * z ^ 42 + (812 : ℚ) * z ^ 43 + (-158 : ℚ) * z ^ 44 + (-67 : ℚ) * z ^ 45 + (136 : ℚ) * z ^ 46 + (-414 : ℚ) * z ^ 47 + (98 : ℚ) * z ^ 48 + (-200 : ℚ) * z ^ 49 + (249 : ℚ) * z ^ 50 + (150 : ℚ) * z ^ 51 + (-51 : ℚ) * z ^ 52 + (46 : ℚ) * z ^ 53 + (15 : ℚ) * z ^ 54 + (5 : ℚ) * z ^ 55 + (-65 : ℚ) * z ^ 56 + (-50 : ℚ) * z ^ 57 + (29 : ℚ) * z ^ 58 + (30 : ℚ) * z ^ 59 + (6 : ℚ) * z ^ 60
+def g5x10 (z : ℚ) : ℚ := (1 : ℚ) + (1 : ℚ) * z + (1 : ℚ) * z ^ 2 + (-2 : ℚ) * z ^ 3 + (-2 : ℚ) * z ^ 4 + (-2 : ℚ) * z ^ 6 + (-2 : ℚ) * z ^ 7 + (1 : ℚ) * z ^ 8 + (1 : ℚ) * z ^ 9 + (1 : ℚ) * z ^ 10 + (2 : ℚ) * z ^ 11 + (-2 : ℚ) * z ^ 12
+theorem g5_step9 (z : ℚ) :
+    g5x9 z ^ 5 = g5q9 z * gPoly z + g5x10 z + 5 * g5r9 z := by
+  unfold g5x9 g5q9 g5r9 g5x10 gPoly; ring
+
+def g5q10 (z : ℚ) : ℚ := (-2 : ℚ) + (-1 : ℚ) * z + (-1 : ℚ) * z ^ 2 + (1 : ℚ) * z ^ 3 + (-1 : ℚ) * z ^ 4 + (2 : ℚ) * z ^ 5 + (2 : ℚ) * z ^ 6 + (-2 : ℚ) * z ^ 8 + (-2 : ℚ) * z ^ 9 + (2 : ℚ) * z ^ 10 + (1 : ℚ) * z ^ 11 + (-1 : ℚ) * z ^ 12 + (-2 : ℚ) * z ^ 13 + (1 : ℚ) * z ^ 15 + (1 : ℚ) * z ^ 16 + (2 : ℚ) * z ^ 17 + (2 : ℚ) * z ^ 19 + (-1 : ℚ) * z ^ 21 + (-2 : ℚ) * z ^ 22 + (1 : ℚ) * z ^ 23 + (2 : ℚ) * z ^ 25 + (2 : ℚ) * z ^ 26 + (2 : ℚ) * z ^ 27 + (2 : ℚ) * z ^ 28 + (1 : ℚ) * z ^ 29 + (1 : ℚ) * z ^ 31 + (-1 : ℚ) * z ^ 32 + (-2 : ℚ) * z ^ 33 + (-2 : ℚ) * z ^ 34 + (-1 : ℚ) * z ^ 35 + (2 : ℚ) * z ^ 36 + (-1 : ℚ) * z ^ 37 + (-1 : ℚ) * z ^ 38 + (2 : ℚ) * z ^ 39 + (1 : ℚ) * z ^ 40 + (-2 : ℚ) * z ^ 41 + (-1 : ℚ) * z ^ 43 + (2 : ℚ) * z ^ 44 + (1 : ℚ) * z ^ 45 + (-2 : ℚ) * z ^ 46 + (-2 : ℚ) * z ^ 47
+def g5r10 (z : ℚ) : ℚ := (2 : ℚ) + (3 : ℚ) * z + (6 : ℚ) * z ^ 2 + (6 : ℚ) * z ^ 3 + (2 : ℚ) * z ^ 4 + (-16 : ℚ) * z ^ 5 + (-37 : ℚ) * z ^ 6 + (-34 : ℚ) * z ^ 7 + (12 : ℚ) * z ^ 8 + (81 : ℚ) * z ^ 9 + (127 : ℚ) * z ^ 10 + (137 : ℚ) * z ^ 11 + (103 : ℚ) * z ^ 12 + (-27 : ℚ) * z ^ 13 + (-288 : ℚ) * z ^ 14 + (-541 : ℚ) * z ^ 15 + (-518 : ℚ) * z ^ 16 + (-144 : ℚ) * z ^ 17 + (321 : ℚ) * z ^ 18 + (712 : ℚ) * z ^ 19 + (1004 : ℚ) * z ^ 20 + (988 : ℚ) * z ^ 21 + (428 : ℚ) * z ^ 22 + (-630 : ℚ) * z ^ 23 + (-1493 : ℚ) * z ^ 24 + (-1615 : ℚ) * z ^ 25 + (-1130 : ℚ) * z ^ 26 + (-136 : ℚ) * z ^ 27 + (913 : ℚ) * z ^ 28 + (1365 : ℚ) * z ^ 29 + (1752 : ℚ) * z ^ 30 + (1308 : ℚ) * z ^ 31 + (-435 : ℚ) * z ^ 32 + (-1181 : ℚ) * z ^ 33 + (-1226 : ℚ) * z ^ 34 + (-1378 : ℚ) * z ^ 35 + (-174 : ℚ) * z ^ 36 + (619 : ℚ) * z ^ 37 + (317 : ℚ) * z ^ 38 + (1156 : ℚ) * z ^ 39 + (780 : ℚ) * z ^ 40 + (-544 : ℚ) * z ^ 41 + (-243 : ℚ) * z ^ 42 + (-436 : ℚ) * z ^ 43 + (-604 : ℚ) * z ^ 44 + (372 : ℚ) * z ^ 45 + (157 : ℚ) * z ^ 46 + (-108 : ℚ) * z ^ 47 + (438 : ℚ) * z ^ 48 + (-41 : ℚ) * z ^ 49 + (-170 : ℚ) * z ^ 50 + (59 : ℚ) * z ^ 51 + (-168 : ℚ) * z ^ 52 + (-5 : ℚ) * z ^ 53 + (154 : ℚ) * z ^ 54 + (-40 : ℚ) * z ^ 55 + (1 : ℚ) * z ^ 56 + (18 : ℚ) * z ^ 57 + (-45 : ℚ) * z ^ 58 + (34 : ℚ) * z ^ 59 + (-6 : ℚ) * z ^ 60
+def g5x11 (z : ℚ) : ℚ := (-1 : ℚ) + (2 : ℚ) * z + (1 : ℚ) * z ^ 2 + (2 : ℚ) * z ^ 3 + (1 : ℚ) * z ^ 4 + (-1 : ℚ) * z ^ 5 + (-2 : ℚ) * z ^ 8 + (1 : ℚ) * z ^ 9 + (-1 : ℚ) * z ^ 10 + (-1 : ℚ) * z ^ 11 + (-2 : ℚ) * z ^ 12
+theorem g5_step10 (z : ℚ) :
+    g5x10 z ^ 5 = g5q10 z * gPoly z + g5x11 z + 5 * g5r10 z := by
+  unfold g5x10 g5q10 g5r10 g5x11 gPoly; ring
+
+def g5q11 (z : ℚ) : ℚ := (-1 : ℚ) + (-1 : ℚ) * z + (2 : ℚ) * z ^ 2 + (2 : ℚ) * z ^ 4 + (2 : ℚ) * z ^ 5 + (-2 : ℚ) * z ^ 6 + (-1 : ℚ) * z ^ 7 + (-1 : ℚ) * z ^ 8 + (-1 : ℚ) * z ^ 9 + (-1 : ℚ) * z ^ 10 + (-1 : ℚ) * z ^ 11 + (1 : ℚ) * z ^ 13 + (-1 : ℚ) * z ^ 14 + (-2 : ℚ) * z ^ 15 + (-1 : ℚ) * z ^ 17 + (2 : ℚ) * z ^ 18 + (-1 : ℚ) * z ^ 19 + (-1 : ℚ) * z ^ 20 + (-1 : ℚ) * z ^ 22 + (-1 : ℚ) * z ^ 23 + (-1 : ℚ) * z ^ 24 + (2 : ℚ) * z ^ 25 + (1 : ℚ) * z ^ 26 + (2 : ℚ) * z ^ 27 + (2 : ℚ) * z ^ 28 + (2 : ℚ) * z ^ 29 + (-2 : ℚ) * z ^ 30 + (1 : ℚ) * z ^ 32 + (-1 : ℚ) * z ^ 33 + (1 : ℚ) * z ^ 34 + (-2 : ℚ) * z ^ 35 + (-1 : ℚ) * z ^ 36 + (-1 : ℚ) * z ^ 37 + (2 : ℚ) * z ^ 42 + (-1 : ℚ) * z ^ 43 + (2 : ℚ) * z ^ 44 + (1 : ℚ) * z ^ 45 + (-2 : ℚ) * z ^ 46 + (-2 : ℚ) * z ^ 47
+def g5r11 (z : ℚ) : ℚ := (1 : ℚ) + (4 : ℚ) * z + (-7 : ℚ) * z ^ 2 + (10 : ℚ) * z ^ 3 + (-11 : ℚ) * z ^ 4 + (14 : ℚ) * z ^ 5 + (-4 : ℚ) * z ^ 6 + (-33 : ℚ) * z ^ 7 + (-15 : ℚ) * z ^ 8 + (-26 : ℚ) * z ^ 9 + (9 : ℚ) * z ^ 10 + (167 : ℚ) * z ^ 11 + (51 : ℚ) * z ^ 12 + (212 : ℚ) * z ^ 13 + (9 : ℚ) * z ^ 14 + (-94 : ℚ) * z ^ 15 + (-47 : ℚ) * z ^ 16 + (-179 : ℚ) * z ^ 17 + (-174 : ℚ) * z ^ 18 + (-67 : ℚ) * z ^ 19 + (-513 : ℚ) * z ^ 20 + (-158 : ℚ) * z ^ 21 + (-386 : ℚ) * z ^ 22 + (-17 : ℚ) * z ^ 23 + (274 : ℚ) * z ^ 24 + (460 : ℚ) * z ^ 25 + (488 : ℚ) * z ^ 26 + (584 : ℚ) * z ^ 27 + (264 : ℚ) * z ^ 28 + (593 : ℚ) * z ^ 29 + (226 : ℚ) * z ^ 30 + (407 : ℚ) * z ^ 31 + (-171 : ℚ) * z ^ 32 + (-221 : ℚ) * z ^ 33 + (-648 : ℚ) * z ^ 34 + (-593 : ℚ) * z ^ 35 + (-630 : ℚ) * z ^ 36 + (-319 : ℚ) * z ^ 37 + (-455 : ℚ) * z ^ 38 + (-147 : ℚ) * z ^ 39 + (-298 : ℚ) * z ^ 40 + (129 : ℚ) * z ^ 41 + (103 : ℚ) * z ^ 42 + (396 : ℚ) * z ^ 43 + (278 : ℚ) * z ^ 44 + (375 : ℚ) * z ^ 45 + (183 : ℚ) * z ^ 46 + (192 : ℚ) * z ^ 47 + (89 : ℚ) * z ^ 48 + (149 : ℚ) * z ^ 49 + (-10 : ℚ) * z ^ 50 + (-5 : ℚ) * z ^ 51 + (-94 : ℚ) * z ^ 52 + (-49 : ℚ) * z ^ 53 + (-93 : ℚ) * z ^ 54 + (-39 : ℚ) * z ^ 55 + (-41 : ℚ) * z ^ 56 + (-22 : ℚ) * z ^ 57 + (-29 : ℚ) * z ^ 58 + (-14 : ℚ) * z ^ 59 + (-6 : ℚ) * z ^ 60
+def g5x12 (z : ℚ) : ℚ := (-2 : ℚ) + (-2 : ℚ) * z + (2 : ℚ) * z ^ 4 + (1 : ℚ) * z ^ 5 + (2 : ℚ) * z ^ 6 + (1 : ℚ) * z ^ 7 + (-1 : ℚ) * z ^ 9 + (-1 : ℚ) * z ^ 10 + (2 : ℚ) * z ^ 11 + (2 : ℚ) * z ^ 12
+theorem g5_step11 (z : ℚ) :
+    g5x11 z ^ 5 = g5q11 z * gPoly z + g5x12 z + 5 * g5r11 z := by
+  unfold g5x11 g5q11 g5r11 g5x12 gPoly; ring
+
+def g5q12 (z : ℚ) : ℚ := (2 : ℚ) + (-1 : ℚ) * z + (-1 : ℚ) * z ^ 2 + (2 : ℚ) * z ^ 5 + (-2 : ℚ) * z ^ 6 + (-1 : ℚ) * z ^ 13 + (1 : ℚ) * z ^ 14 + (-1 : ℚ) * z ^ 15 + (1 : ℚ) * z ^ 16 + (-1 : ℚ) * z ^ 18 + (-1 : ℚ) * z ^ 19 + (2 : ℚ) * z ^ 21 + (-1 : ℚ) * z ^ 25 + (-1 : ℚ) * z ^ 26 + (-2 : ℚ) * z ^ 27 + (2 : ℚ) * z ^ 28 + (-2 : ℚ) * z ^ 29 + (2 : ℚ) * z ^ 30 + (-1 : ℚ) * z ^ 32 + (1 : ℚ) * z ^ 33 + (-1 : ℚ) * z ^ 34 + (2 : ℚ) * z ^ 35 + (1 : ℚ) * z ^ 36 + (-2 : ℚ) * z ^ 38 + (-1 : ℚ) * z ^ 39 + (2 : ℚ) * z ^ 40 + (1 : ℚ) * z ^ 41 + (-1 : ℚ) * z ^ 42 + (1 : ℚ) * z ^ 43 + (-2 : ℚ) * z ^ 44 + (-1 : ℚ) * z ^ 45 + (2 : ℚ) * z ^ 46 + (2 : ℚ) * z ^ 47
+def g5r12 (z : ℚ) : ℚ := (-8 : ℚ) + (-33 : ℚ) * z + (-64 : ℚ) * z ^ 2 + (-64 : ℚ) * z ^ 3 + (136 : ℚ) * z ^ 5 + (288 : ℚ) * z ^ 6 + (368 : ℚ) * z ^ 7 + (288 : ℚ) * z ^ 8 + (-32 : ℚ) * z ^ 9 + (-512 : ℚ) * z ^ 10 + (-928 : ℚ) * z ^ 11 + (-912 : ℚ) * z ^ 12 + (-350 : ℚ) * z ^ 13 + (465 : ℚ) * z ^ 14 + (1145 : ℚ) * z ^ 15 + (1216 : ℚ) * z ^ 16 + (624 : ℚ) * z ^ 17 + (-462 : ℚ) * z ^ 18 + (-1494 : ℚ) * z ^ 19 + (-1634 : ℚ) * z ^ 20 + (-634 : ℚ) * z ^ 21 + (1072 : ℚ) * z ^ 22 + (2200 : ℚ) * z ^ 23 + (2038 : ℚ) * z ^ 24 + (813 : ℚ) * z ^ 25 + (-853 : ℚ) * z ^ 26 + (-1996 : ℚ) * z ^ 27 + (-2081 : ℚ) * z ^ 28 + (-850 : ℚ) * z ^ 29 + (1039 : ℚ) * z ^ 30 + (2133 : ℚ) * z ^ 31 + (1609 : ℚ) * z ^ 32 + (-119 : ℚ) * z ^ 33 + (-1538 : ℚ) * z ^ 34 + (-1819 : ℚ) * z ^ 35 + (-1198 : ℚ) * z ^ 36 + (-97 : ℚ) * z ^ 37 + (930 : ℚ) * z ^ 38 + (1369 : ℚ) * z ^ 39 + (830 : ℚ) * z ^ 40 + (-355 : ℚ) * z ^ 41 + (-1118 : ℚ) * z ^ 42 + (-845 : ℚ) * z ^ 43 + (40 : ℚ) * z ^ 44 + (611 : ℚ) * z ^ 45 + (584 : ℚ) * z ^ 46 + (342 : ℚ) * z ^ 47 + (94 : ℚ) * z ^ 48 + (-150 : ℚ) * z ^ 49 + (-277 : ℚ) * z ^ 50 + (-144 : ℚ) * z ^ 51 + (159 : ℚ) * z ^ 52 + (310 : ℚ) * z ^ 53 + (167 : ℚ) * z ^ 54 + (-59 : ℚ) * z ^ 55 + (-113 : ℚ) * z ^ 56 + (-18 : ℚ) * z ^ 57 + (45 : ℚ) * z ^ 58 + (30 : ℚ) * z ^ 59 + (6 : ℚ) * z ^ 60
+def g5x13 (z : ℚ) : ℚ := (1 : ℚ) * z
+theorem g5_step12 (z : ℚ) :
+    g5x12 z ^ 5 = g5q12 z * gPoly z + g5x13 z + 5 * g5r12 z := by
+  unfold g5x12 g5q12 g5r12 g5x13 gPoly; ring
+
+def g5BezA (z : ℚ) : ℚ := (-1 : ℚ) + (1 : ℚ) * z + (-1 : ℚ) * z ^ 3 + (-2 : ℚ) * z ^ 4
+def g5BezB (z : ℚ) : ℚ := (1 : ℚ) * z ^ 2 + (-2 : ℚ) * z ^ 3 + (-2 : ℚ) * z ^ 4 + (-2 : ℚ) * z ^ 5 + (-1 : ℚ) * z ^ 6 + (1 : ℚ) * z ^ 7 + (1 : ℚ) * z ^ 8 + (1 : ℚ) * z ^ 9 + (2 : ℚ) * z ^ 10 + (-1 : ℚ) * z ^ 11 + (2 : ℚ) * z ^ 12
+def g5BezR (z : ℚ) : ℚ := (-1 : ℚ) + (-1 : ℚ) * z ^ 3 + (-2 : ℚ) * z ^ 4 + (-2 : ℚ) * z ^ 5 + (-2 : ℚ) * z ^ 6 + (-2 : ℚ) * z ^ 7 + (-3 : ℚ) * z ^ 8 + (-3 : ℚ) * z ^ 9 + (-3 : ℚ) * z ^ 10 + (-3 : ℚ) * z ^ 11 + (-2 : ℚ) * z ^ 12 + (-2 : ℚ) * z ^ 13 + (-2 : ℚ) * z ^ 14 + (-2 : ℚ) * z ^ 15 + (-2 : ℚ) * z ^ 16
+theorem g5_bezout (z : ℚ) :
+    g5BezA z * gPoly z + g5BezB z * (z ^ 5 - z) = 1 + 5 * g5BezR z := by
+  unfold g5BezA g5BezB g5BezR gPoly; ring
+
+
+/-! ## (C) Resultant PRS certificates: discriminant and norms
+
+Each chain is the Euclidean remainder sequence over Q; every step
+is a `ring` identity.  Resultant reading (generic PRS-step lemma,
+bridge field `resultant_of_prs`): if a = q*b + r with
+deg a = m, deg b = n, deg r = s < n, then
+  resultant a b m n = (-1)^(n*(m-s)) * (lc b)^(m-s) * resultant r b s n
+(Mathlib `resultant_add_mul_left` + `resultant_add_left_deg`),
+and resultant (C c) b 0 n = c^n up to the stated sign convention.
+Norm reading: N(u) = resultant g u (g monic, degree 13), bridge
+field `norm_eq_resultant`.  Values below were verified in sympy:
+resultant(g, u) = stated norm for every generator. -/
+
+/- PRS chain for disc: degrees [13, 12, 11, 10, 1, 0], leading coeffs ['1', '13', '-88/169', '19773/484', '-27104/19773', '87158437607805885061/139999253008384'], final constant 87158437607805885061/139999253008384. -/
+def disc_p0 (z : ℚ) : ℚ := (4 : ℚ) + (4 : ℚ) * z + (4 : ℚ) * z ^ 2 + (4 : ℚ) * z ^ 3 + (4 : ℚ) * z ^ 4 + (4 : ℚ) * z ^ 5 + (4 : ℚ) * z ^ 6 + (4 : ℚ) * z ^ 7 + (4 : ℚ) * z ^ 8 + (4 : ℚ) * z ^ 9 + (4 : ℚ) * z ^ 10 + (4 : ℚ) * z ^ 11 + (4 : ℚ) * z ^ 12 + (1 : ℚ) * z ^ 13
+def disc_p1 (z : ℚ) : ℚ := (4 : ℚ) + (8 : ℚ) * z + (12 : ℚ) * z ^ 2 + (16 : ℚ) * z ^ 3 + (20 : ℚ) * z ^ 4 + (24 : ℚ) * z ^ 5 + (28 : ℚ) * z ^ 6 + (32 : ℚ) * z ^ 7 + (36 : ℚ) * z ^ 8 + (40 : ℚ) * z ^ 9 + (44 : ℚ) * z ^ 10 + (48 : ℚ) * z ^ 11 + (13 : ℚ) * z ^ 12
+def disc_p2 (z : ℚ) : ℚ := (660/169 : ℚ) + (592/169 : ℚ) * z + (524/169 : ℚ) * z ^ 2 + (456/169 : ℚ) * z ^ 3 + (388/169 : ℚ) * z ^ 4 + (320/169 : ℚ) * z ^ 5 + (252/169 : ℚ) * z ^ 6 + (184/169 : ℚ) * z ^ 7 + (116/169 : ℚ) * z ^ 8 + (48/169 : ℚ) * z ^ 9 + (-20/169 : ℚ) * z ^ 10 + (-88/169 : ℚ) * z ^ 11
+def disc_p3 (z : ℚ) : ℚ := (15041/44 : ℚ) + (98865/242 : ℚ) * z + (177957/484 : ℚ) * z ^ 2 + (39546/121 : ℚ) * z ^ 3 + (138411/484 : ℚ) * z ^ 4 + (59319/242 : ℚ) * z ^ 5 + (98865/484 : ℚ) * z ^ 6 + (19773/121 : ℚ) * z ^ 7 + (59319/484 : ℚ) * z ^ 8 + (19773/242 : ℚ) * z ^ 9 + (19773/484 : ℚ) * z ^ 10
+def disc_p4 (z : ℚ) : ℚ := (-1936/507 : ℚ) + (-27104/19773 : ℚ) * z
+def disc_p5 (z : ℚ) : ℚ := (87158437607805885061/139999253008384 : ℚ)
+def disc_q0 (z : ℚ) : ℚ := (4/169 : ℚ) + (1/13 : ℚ) * z
+theorem disc_step0 (z : ℚ) :
+    disc_p0 z = disc_q0 z * disc_p1 z + disc_p2 z := by
+  unfold disc_p0 disc_q0 disc_p1 disc_p2; ring
+
+def disc_q1 (z : ℚ) : ℚ := (-167479/1936 : ℚ) + (-2197/88 : ℚ) * z
+theorem disc_step1 (z : ℚ) :
+    disc_p1 z = disc_q1 z * disc_p2 z + disc_p3 z := by
+  unfold disc_p1 disc_q1 disc_p2 disc_p3; ring
+
+def disc_q2 (z : ℚ) : ℚ := (1936/85683 : ℚ) + (-42592/3341637 : ℚ) * z
+theorem disc_step2 (z : ℚ) :
+    disc_p2 z = disc_q2 z * disc_p3 z + disc_p4 z := by
+  unfold disc_p2 disc_q2 disc_p3 disc_p4; ring
+
+def disc_q3 (z : ℚ) : ℚ := (44165064128893923598695/271038553824231424 : ℚ) + (-1134508793318275223745/19359896701730816 : ℚ) * z + (28956817173972388311/1382849764409344 : ℚ) * z ^ 2 + (-750936579606702801/98774983172096 : ℚ) * z ^ 3 + (18726403594580487/7055355940864 : ℚ) * z ^ 4 + (-512514021134817/503953995776 : ℚ) * z ^ 5 + (11215800252423/35996713984 : ℚ) * z ^ 6 + (-397618044993/2571193856 : ℚ) * z ^ 7 + (390971529/16696064 : ℚ) * z ^ 8 + (-390971529/13118336 : ℚ) * z ^ 9
+theorem disc_step3 (z : ℚ) :
+    disc_p3 z = disc_q3 z * disc_p4 z + disc_p5 z := by
+  unfold disc_p3 disc_q3 disc_p4 disc_p5; ring
+
+
+/-- Discriminant arithmetic once the PRS resultant is read off:
+res(g, g') = 2^24 * 17 * P (sign + since 13*12/2 = 78 even). -/
+theorem disc_value_arithmetic :
+    2 ^ 24 * 17 * P = 8652520319341317276565504 := by norm_num [P]
+
+/- PRS chain for fu1: degrees [13, 8, 7, 6, 0], leading coeffs ['1', '1/2', '1', '-1', '2'], final constant 2. -/
+def fu1_p0 (z : ℚ) : ℚ := (4 : ℚ) + (4 : ℚ) * z + (4 : ℚ) * z ^ 2 + (4 : ℚ) * z ^ 3 + (4 : ℚ) * z ^ 4 + (4 : ℚ) * z ^ 5 + (4 : ℚ) * z ^ 6 + (4 : ℚ) * z ^ 7 + (4 : ℚ) * z ^ 8 + (4 : ℚ) * z ^ 9 + (4 : ℚ) * z ^ 10 + (4 : ℚ) * z ^ 11 + (4 : ℚ) * z ^ 12 + (1 : ℚ) * z ^ 13
+def fu1_p1 (z : ℚ) : ℚ := (1 : ℚ) + (1 : ℚ) * z + (3/2 : ℚ) * z ^ 7 + (1/2 : ℚ) * z ^ 8
+def fu1_p2 (z : ℚ) : ℚ := (2 : ℚ) + (2 : ℚ) * z ^ 6 + (1 : ℚ) * z ^ 7
+def fu1_p3 (z : ℚ) : ℚ := (-1 : ℚ) * z ^ 6
+def fu1_p4 (z : ℚ) : ℚ := (2 : ℚ)
+def fu1_q0 (z : ℚ) : ℚ := (2 : ℚ) + (2 : ℚ) * z + (2 : ℚ) * z ^ 2 + (2 : ℚ) * z ^ 3 + (2 : ℚ) * z ^ 4 + (2 : ℚ) * z ^ 5
+theorem fu1_step0 (z : ℚ) :
+    fu1_p0 z = fu1_q0 z * fu1_p1 z + fu1_p2 z := by
+  unfold fu1_p0 fu1_q0 fu1_p1 fu1_p2; ring
+
+def fu1_q1 (z : ℚ) : ℚ := (1/2 : ℚ) + (1/2 : ℚ) * z
+theorem fu1_step1 (z : ℚ) :
+    fu1_p1 z = fu1_q1 z * fu1_p2 z + fu1_p3 z := by
+  unfold fu1_p1 fu1_q1 fu1_p2 fu1_p3; ring
+
+def fu1_q2 (z : ℚ) : ℚ := (-2 : ℚ) + (-1 : ℚ) * z
+theorem fu1_step2 (z : ℚ) :
+    fu1_p2 z = fu1_q2 z * fu1_p3 z + fu1_p4 z := by
+  unfold fu1_p2 fu1_q2 fu1_p3 fu1_p4; ring
+
+/-- Stated norm N(fu1) = -1 (transcript; sympy resultant check). -/
+
+/- PRS chain for fu2: degrees [13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0], leading coeffs ['1', '1/2', '-1', '3', '17/36', '-198/289', '-867/484', '-20812/23409', '-1942947/447458', '-38481388/53754867', '268774335/413674921', '827349842/806323005', '1128852207/827349842', '-1654699684/7901965449'], final constant -1654699684/7901965449. -/
+def fu2_p0 (z : ℚ) : ℚ := (4 : ℚ) + (4 : ℚ) * z + (4 : ℚ) * z ^ 2 + (4 : ℚ) * z ^ 3 + (4 : ℚ) * z ^ 4 + (4 : ℚ) * z ^ 5 + (4 : ℚ) * z ^ 6 + (4 : ℚ) * z ^ 7 + (4 : ℚ) * z ^ 8 + (4 : ℚ) * z ^ 9 + (4 : ℚ) * z ^ 10 + (4 : ℚ) * z ^ 11 + (4 : ℚ) * z ^ 12 + (1 : ℚ) * z ^ 13
+def fu2_p1 (z : ℚ) : ℚ := (-1 : ℚ) + (3 : ℚ) * z + (1 : ℚ) * z ^ 2 + (2 : ℚ) * z ^ 3 + (2 : ℚ) * z ^ 4 + (-1 : ℚ) * z ^ 5 + (1 : ℚ) * z ^ 6 + (1/2 : ℚ) * z ^ 7 + (3/2 : ℚ) * z ^ 8 + (7/2 : ℚ) * z ^ 9 + (1 : ℚ) * z ^ 10 + (3/2 : ℚ) * z ^ 11 + (1/2 : ℚ) * z ^ 12
+def fu2_p2 (z : ℚ) : ℚ := (6 : ℚ) + (-4 : ℚ) * z ^ 2 + (-2 : ℚ) * z ^ 3 + (-4 : ℚ) * z ^ 4 + (2 : ℚ) * z ^ 5 + (4 : ℚ) * z ^ 6 + (1 : ℚ) * z ^ 7 + (-6 : ℚ) * z ^ 9 + (-5 : ℚ) * z ^ 10 + (-1 : ℚ) * z ^ 11
+def fu2_p3 (z : ℚ) : ℚ := (-7 : ℚ) + (6 : ℚ) * z + (5 : ℚ) * z ^ 2 + (2 : ℚ) * z ^ 3 + (5 : ℚ) * z ^ 4 + (-5 : ℚ) * z ^ 5 + (-2 : ℚ) * z ^ 6 + (3/2 : ℚ) * z ^ 7 + (2 : ℚ) * z ^ 8 + (19/2 : ℚ) * z ^ 9 + (3 : ℚ) * z ^ 10
+def fu2_p4 (z : ℚ) : ℚ := (31/18 : ℚ) + (4/3 : ℚ) * z + (19/18 : ℚ) * z ^ 2 + (8/9 : ℚ) * z ^ 3 + (-5/18 : ℚ) * z ^ 4 + (11/18 : ℚ) * z ^ 5 + (10/9 : ℚ) * z ^ 6 + (5/4 : ℚ) * z ^ 7 + (31/18 : ℚ) * z ^ 8 + (17/36 : ℚ) * z ^ 9
+def fu2_p5 (z : ℚ) : ℚ := (-504/289 : ℚ) + (-252/289 : ℚ) * z + (-72/289 : ℚ) * z ^ 2 + (-576/289 : ℚ) * z ^ 3 + (-432/289 : ℚ) * z ^ 4 + (-396/289 : ℚ) * z ^ 5 + (-720/289 : ℚ) * z ^ 6 + (-504/289 : ℚ) * z ^ 7 + (-198/289 : ℚ) * z ^ 8
+def fu2_p6 (z : ℚ) : ℚ := (289/726 : ℚ) + (-578/1089 : ℚ) * z + (289/1089 : ℚ) * z ^ 2 + (-289/363 : ℚ) * z ^ 3 + (-2023/726 : ℚ) * z ^ 4 + (-289/198 : ℚ) * z ^ 5 + (-3757/2178 : ℚ) * z ^ 6 + (-867/484 : ℚ) * z ^ 7
+def fu2_p7 (z : ℚ) : ℚ := (-15488/7803 : ℚ) + (-968/1377 : ℚ) * z + (-4840/23409 : ℚ) * z ^ 2 + (-12584/7803 : ℚ) * z ^ 3 + (3872/7803 : ℚ) * z ^ 4 + (13552/23409 : ℚ) * z ^ 5 + (-20812/23409 : ℚ) * z ^ 6
+def fu2_p8 (z : ℚ) : ℚ := (3066579/447458 : ℚ) + (117045/20339 : ℚ) * z + (1053405/447458 : ℚ) * z ^ 2 + (2177037/447458 : ℚ) * z ^ 3 + (-23409/20339 : ℚ) * z ^ 4 + (-1942947/447458 : ℚ) * z ^ 5
+def fu2_p9 (z : ℚ) : ℚ := (-12528824/17918289 : ℚ) + (-165559460/161264601 : ℚ) * z + (-8949160/9486153 : ℚ) * z ^ 2 + (-63539036/53754867 : ℚ) * z ^ 3 + (-38481388/53754867 : ℚ) * z ^ 4
+def fu2_p10 (z : ℚ) : ℚ := (806323005/827349842 : ℚ) + (1128852207/827349842 : ℚ) * z + (268774335/413674921 : ℚ) * z ^ 2 + (268774335/413674921 : ℚ) * z ^ 3
+def fu2_p11 (z : ℚ) : ℚ := (827349842/806323005 : ℚ) * z + (827349842/806323005 : ℚ) * z ^ 2
+def fu2_p12 (z : ℚ) : ℚ := (806323005/827349842 : ℚ) + (1128852207/827349842 : ℚ) * z
+def fu2_p13 (z : ℚ) : ℚ := (-1654699684/7901965449 : ℚ)
+def fu2_q0 (z : ℚ) : ℚ := (2 : ℚ) + (2 : ℚ) * z
+theorem fu2_step0 (z : ℚ) :
+    fu2_p0 z = fu2_q0 z * fu2_p1 z + fu2_p2 z := by
+  unfold fu2_p0 fu2_q0 fu2_p1 fu2_p2; ring
+
+def fu2_q1 (z : ℚ) : ℚ := (1 : ℚ) + (-1/2 : ℚ) * z
+theorem fu2_step1 (z : ℚ) :
+    fu2_p1 z = fu2_q1 z * fu2_p2 z + fu2_p3 z := by
+  unfold fu2_p1 fu2_q1 fu2_p2 fu2_p3; ring
+
+def fu2_q2 (z : ℚ) : ℚ := (-11/18 : ℚ) + (-1/3 : ℚ) * z
+theorem fu2_step2 (z : ℚ) :
+    fu2_p2 z = fu2_q2 z * fu2_p3 z + fu2_p4 z := by
+  unfold fu2_p2 fu2_q2 fu2_p3 fu2_p4; ring
+
+def fu2_q3 (z : ℚ) : ℚ := (-882/289 : ℚ) + (108/17 : ℚ) * z
+theorem fu2_step3 (z : ℚ) :
+    fu2_p3 z = fu2_q3 z * fu2_p4 z + fu2_p5 z := by
+  unfold fu2_p3 fu2_q3 fu2_p4 fu2_p5; ring
+
+def fu2_q4 (z : ℚ) : ℚ := (-29767/39204 : ℚ) + (-4913/7128 : ℚ) * z
+theorem fu2_step4 (z : ℚ) :
+    fu2_p4 z = fu2_q4 z * fu2_p5 z + fu2_p6 z := by
+  unfold fu2_p4 fu2_q4 fu2_p5 fu2_p6; ring
+
+def fu2_q5 (z : ℚ) : ℚ := (454960/751689 : ℚ) + (31944/83521 : ℚ) * z
+theorem fu2_step5 (z : ℚ) :
+    fu2_p5 z = fu2_q5 z * fu2_p6 z + fu2_p7 z := by
+  unfold fu2_p5 fu2_q5 fu2_p6 fu2_p7; ring
+
+def fu2_q6 (z : ℚ) : ℚ := (704332593/216569672 : ℚ) + (20295603/10073008 : ℚ) * z
+theorem fu2_step6 (z : ℚ) :
+    fu2_p6 z = fu2_q6 z * fu2_p7 z + fu2_p8 z := by
+  unfold fu2_p6 fu2_q6 fu2_p7 fu2_p8; ring
+
+def fu2_q7 (z : ℚ) : ℚ := (-236060942480/1258347681603 : ℚ) + (9312495896/45482446323 : ℚ) * z
+theorem fu2_step7 (z : ℚ) :
+    fu2_p7 z = fu2_q7 z * fu2_p8 z + fu2_p9 z := by
+  unfold fu2_p7 fu2_q7 fu2_p8 fu2_p9; ring
+
+def fu2_q8 (z : ℚ) : ℚ := (-6225045980890041/740408611203272 : ℚ) + (104442857573049/17218804911704 : ℚ) * z
+theorem fu2_step8 (z : ℚ) :
+    fu2_p8 z = fu2_q8 z * fu2_p9 z + fu2_p10 z := by
+  unfold fu2_p8 fu2_q8 fu2_p9 fu2_p10; ring
+
+def fu2_q9 (z : ℚ) : ℚ := (-10365720556845808/14447928630938445 : ℚ) + (-15918785140870348/14447928630938445 : ℚ) * z
+theorem fu2_step9 (z : ℚ) :
+    fu2_p9 z = fu2_q9 z * fu2_p10 z + fu2_p11 z := by
+  unfold fu2_p9 fu2_q9 fu2_p10 fu2_p11; ring
+
+def fu2_q10 (z : ℚ) : ℚ := (216718929464076675/342253880528712482 : ℚ) * z
+theorem fu2_step10 (z : ℚ) :
+    fu2_p10 z = fu2_q10 z * fu2_p11 z + fu2_p12 z := by
+  unfold fu2_p10 fu2_q10 fu2_p11 fu2_p12; ring
+
+def fu2_q11 (z : ℚ) : ℚ := (1369015522114849928/6371536526243854245 : ℚ) + (684507761057424964/910219503749122035 : ℚ) * z
+theorem fu2_step11 (z : ℚ) :
+    fu2_p11 z = fu2_q11 z * fu2_p12 z + fu2_p13 z := by
+  unfold fu2_p11 fu2_q11 fu2_p12 fu2_p13; ring
+
+/-- Stated norm N(fu2) = -1 (transcript; sympy resultant check). -/
+
+/- PRS chain for fu3: degrees [13, 12, 10, 9, 7, 6, 5, 4, 2, 1, 0], leading coeffs ['1', '-1', '1/2', '9/2', '-4/27', '-27/16', '-16/27', '27/16', '-32/9', '-1/8', '-8'], final constant -8. -/
+def fu3_p0 (z : ℚ) : ℚ := (4 : ℚ) + (4 : ℚ) * z + (4 : ℚ) * z ^ 2 + (4 : ℚ) * z ^ 3 + (4 : ℚ) * z ^ 4 + (4 : ℚ) * z ^ 5 + (4 : ℚ) * z ^ 6 + (4 : ℚ) * z ^ 7 + (4 : ℚ) * z ^ 8 + (4 : ℚ) * z ^ 9 + (4 : ℚ) * z ^ 10 + (4 : ℚ) * z ^ 11 + (4 : ℚ) * z ^ 12 + (1 : ℚ) * z ^ 13
+def fu3_p1 (z : ℚ) : ℚ := (-1 : ℚ) + (1 : ℚ) * z + (-1 : ℚ) * z ^ 2 + (-2 : ℚ) * z ^ 3 + (-2 : ℚ) * z ^ 4 + (-2 : ℚ) * z ^ 5 + (1 : ℚ) * z ^ 6 + (-1 : ℚ) * z ^ 7 + (1 : ℚ) * z ^ 8 + (-5/2 : ℚ) * z ^ 9 + (-1 : ℚ) * z ^ 10 + (-3 : ℚ) * z ^ 11 + (-1 : ℚ) * z ^ 12
+def fu3_p2 (z : ℚ) : ℚ := (3 : ℚ) + (4 : ℚ) * z + (4 : ℚ) * z ^ 2 + (1 : ℚ) * z ^ 3 + (3 : ℚ) * z ^ 6 + (4 : ℚ) * z ^ 7 + (4 : ℚ) * z ^ 8 + (5/2 : ℚ) * z ^ 9 + (1/2 : ℚ) * z ^ 10
+def fu3_p3 (z : ℚ) : ℚ := (17 : ℚ) + (13 : ℚ) * z + (13 : ℚ) * z ^ 2 + (-4 : ℚ) * z ^ 3 + (2 : ℚ) * z ^ 4 + (19 : ℚ) * z ^ 6 + (11 : ℚ) * z ^ 7 + (15 : ℚ) * z ^ 8 + (9/2 : ℚ) * z ^ 9
+def fu3_p4 (z : ℚ) : ℚ := (-4/27 : ℚ) + (-8/27 : ℚ) * z + (4/27 : ℚ) * z ^ 2 + (8/27 : ℚ) * z ^ 3 + (2/27 : ℚ) * z ^ 4 + (-2/9 : ℚ) * z ^ 5 + (-14/27 : ℚ) * z ^ 6 + (-4/27 : ℚ) * z ^ 7
+def fu3_p5 (z : ℚ) : ℚ := (81/8 : ℚ) + (135/8 : ℚ) * z ^ 2 + (135/16 : ℚ) * z ^ 4 + (-27/16 : ℚ) * z ^ 5 + (-27/16 : ℚ) * z ^ 6
+def fu3_p6 (z : ℚ) : ℚ := (-64/27 : ℚ) + (-32/27 : ℚ) * z + (-32/9 : ℚ) * z ^ 2 + (-32/27 : ℚ) * z ^ 3 + (-16/9 : ℚ) * z ^ 4 + (-16/27 : ℚ) * z ^ 5
+def fu3_p7 (z : ℚ) : ℚ := (-27/8 : ℚ) + (27/8 : ℚ) * z ^ 3 + (27/16 : ℚ) * z ^ 4
+def fu3_p8 (z : ℚ) : ℚ := (-32/9 : ℚ) + (-64/27 : ℚ) * z + (-32/9 : ℚ) * z ^ 2
+def fu3_p9 (z : ℚ) : ℚ := (-3/16 : ℚ) + (-1/8 : ℚ) * z
+def fu3_p10 (z : ℚ) : ℚ := (-8 : ℚ)
+def fu3_q0 (z : ℚ) : ℚ := (-1 : ℚ) + (-1 : ℚ) * z
+theorem fu3_step0 (z : ℚ) :
+    fu3_p0 z = fu3_q0 z * fu3_p1 z + fu3_p2 z := by
+  unfold fu3_p0 fu3_q0 fu3_p1 fu3_p2; ring
+
+def fu3_q1 (z : ℚ) : ℚ := (-6 : ℚ) + (4 : ℚ) * z + (-2 : ℚ) * z ^ 2
+theorem fu3_step1 (z : ℚ) :
+    fu3_p1 z = fu3_q1 z * fu3_p2 z + fu3_p3 z := by
+  unfold fu3_p1 fu3_q1 fu3_p2 fu3_p3; ring
+
+def fu3_q2 (z : ℚ) : ℚ := (5/27 : ℚ) + (1/9 : ℚ) * z
+theorem fu3_step2 (z : ℚ) :
+    fu3_p2 z = fu3_q2 z * fu3_p3 z + fu3_p4 z := by
+  unfold fu3_p2 fu3_q2 fu3_p3 fu3_p4; ring
+
+def fu3_q3 (z : ℚ) : ℚ := (-1485/32 : ℚ) + (81/16 : ℚ) * z + (-243/8 : ℚ) * z ^ 2
+theorem fu3_step3 (z : ℚ) :
+    fu3_p3 z = fu3_q3 z * fu3_p4 z + fu3_p5 z := by
+  unfold fu3_p3 fu3_q3 fu3_p4 fu3_p5; ring
+
+def fu3_q4 (z : ℚ) : ℚ := (160/729 : ℚ) + (64/729 : ℚ) * z
+theorem fu3_step4 (z : ℚ) :
+    fu3_p4 z = fu3_q4 z * fu3_p5 z + fu3_p6 z := by
+  unfold fu3_p4 fu3_q4 fu3_p5 fu3_p6; ring
+
+def fu3_q5 (z : ℚ) : ℚ := (-729/128 : ℚ) + (729/256 : ℚ) * z
+theorem fu3_step5 (z : ℚ) :
+    fu3_p5 z = fu3_q5 z * fu3_p6 z + fu3_p7 z := by
+  unfold fu3_p5 fu3_q5 fu3_p6 fu3_p7; ring
+
+def fu3_q6 (z : ℚ) : ℚ := (-256/729 : ℚ) + (-256/729 : ℚ) * z
+theorem fu3_step6 (z : ℚ) :
+    fu3_p6 z = fu3_q6 z * fu3_p7 z + fu3_p8 z := by
+  unfold fu3_p6 fu3_q6 fu3_p7 fu3_p8; ring
+
+def fu3_q7 (z : ℚ) : ℚ := (459/512 : ℚ) + (-81/128 : ℚ) * z + (-243/512 : ℚ) * z ^ 2
+theorem fu3_step7 (z : ℚ) :
+    fu3_p7 z = fu3_q7 z * fu3_p8 z + fu3_p9 z := by
+  unfold fu3_p7 fu3_q7 fu3_p8 fu3_p9; ring
+
+def fu3_q8 (z : ℚ) : ℚ := (-640/27 : ℚ) + (256/9 : ℚ) * z
+theorem fu3_step8 (z : ℚ) :
+    fu3_p8 z = fu3_q8 z * fu3_p9 z + fu3_p10 z := by
+  unfold fu3_p8 fu3_q8 fu3_p9 fu3_p10; ring
+
+/-- Stated norm N(fu3) = -1 (transcript; sympy resultant check). -/
+
+/- PRS chain for fu4: degrees [13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0], leading coeffs ['1', '2', '1/4', '8', '25/256', '-1152/625', '625/1152', '1664/625', '18125/21632', '-5451264/525625', '-31011875/171714816', '-80534248704/1829700625', '1829700625/899299110528', '-85647534336/1829700625'], final constant -85647534336/1829700625. -/
+def fu4_p0 (z : ℚ) : ℚ := (4 : ℚ) + (4 : ℚ) * z + (4 : ℚ) * z ^ 2 + (4 : ℚ) * z ^ 3 + (4 : ℚ) * z ^ 4 + (4 : ℚ) * z ^ 5 + (4 : ℚ) * z ^ 6 + (4 : ℚ) * z ^ 7 + (4 : ℚ) * z ^ 8 + (4 : ℚ) * z ^ 9 + (4 : ℚ) * z ^ 10 + (4 : ℚ) * z ^ 11 + (4 : ℚ) * z ^ 12 + (1 : ℚ) * z ^ 13
+def fu4_p1 (z : ℚ) : ℚ := (11 : ℚ) + (-2 : ℚ) * z + (13 : ℚ) * z ^ 2 + (-1 : ℚ) * z ^ 3 + (13 : ℚ) * z ^ 4 + (2 : ℚ) * z ^ 5 + (11 : ℚ) * z ^ 6 + (4 : ℚ) * z ^ 7 + (15/2 : ℚ) * z ^ 8 + (11/2 : ℚ) * z ^ 9 + (4 : ℚ) * z ^ 10 + (7 : ℚ) * z ^ 11 + (2 : ℚ) * z ^ 12
+def fu4_p2 (z : ℚ) : ℚ := (5/4 : ℚ) + (-1 : ℚ) * z + (7/4 : ℚ) * z ^ 2 + (-9/4 : ℚ) * z ^ 3 + (5/4 : ℚ) * z ^ 4 + (-3 : ℚ) * z ^ 5 + (1/4 : ℚ) * z ^ 6 + (-5/2 : ℚ) * z ^ 7 + (1/8 : ℚ) * z ^ 8 + (-9/8 : ℚ) * z ^ 9 + (1/4 : ℚ) * z ^ 10 + (1/4 : ℚ) * z ^ 11
+def fu4_p3 (z : ℚ) : ℚ := (-14 : ℚ) + (8 : ℚ) * z + (-14 : ℚ) * z ^ 2 + (30 : ℚ) * z ^ 3 + (6 : ℚ) * z ^ 4 + (52 : ℚ) * z ^ 5 + (30 : ℚ) * z ^ 6 + (52 : ℚ) * z ^ 7 + (25 : ℚ) * z ^ 8 + (27 : ℚ) * z ^ 9 + (8 : ℚ) * z ^ 10
+def fu4_p4 (z : ℚ) : ℚ := (27/128 : ℚ) + (1/32 : ℚ) * z + (59/128 : ℚ) * z ^ 2 + (53/128 : ℚ) * z ^ 3 + (97/128 : ℚ) * z ^ 4 + (43/64 : ℚ) * z ^ 5 + (109/128 : ℚ) * z ^ 6 + (27/64 : ℚ) * z ^ 7 + (91/256 : ℚ) * z ^ 8 + (25/256 : ℚ) * z ^ 9
+def fu4_p5 (z : ℚ) : ℚ := (-5888/625 : ℚ) + (-5376/625 : ℚ) * z + (-4096/625 : ℚ) * z ^ 2 + (768/625 : ℚ) * z ^ 3 + (-7168/625 : ℚ) * z ^ 4 + (2816/625 : ℚ) * z ^ 5 + (-4096/625 : ℚ) * z ^ 6 + (-5376/625 : ℚ) * z ^ 7 + (-1152/625 : ℚ) * z ^ 8
+def fu4_p6 (z : ℚ) : ℚ := (625/864 : ℚ) + (625/1728 : ℚ) * z ^ 2 + (625/432 : ℚ) * z ^ 4 + (-625/3456 : ℚ) * z ^ 5 + (625/432 : ℚ) * z ^ 6 + (625/1152 : ℚ) * z ^ 7
+def fu4_p7 (z : ℚ) : ℚ := (-2816/625 : ℚ) + (-768/125 : ℚ) * z + (-512/125 : ℚ) * z ^ 2 + (1536/625 : ℚ) * z ^ 3 + (-1024/625 : ℚ) * z ^ 4 + (1024/125 : ℚ) * z ^ 5 + (1664/625 : ℚ) * z ^ 6
+def fu4_p8 (z : ℚ) : ℚ := (1875/5408 : ℚ) + (4375/10816 : ℚ) * z + (6875/5408 : ℚ) * z ^ 2 + (5625/5408 : ℚ) * z ^ 3 + (4375/5408 : ℚ) * z ^ 4 + (18125/21632 : ℚ) * z ^ 5
+def fu4_p9 (z : ℚ) : ℚ := (-3590912/525625 : ℚ) + (-5234944/525625 : ℚ) * z + (-7311616/525625 : ℚ) * z ^ 2 + (-4499456/525625 : ℚ) * z ^ 3 + (-5451264/525625 : ℚ) * z ^ 4
+def fu4_p10 (z : ℚ) : ℚ := (5781875/21464352 : ℚ) + (-44678125/171714816 : ℚ) * z + (53088125/171714816 : ℚ) * z ^ 2 + (-31011875/171714816 : ℚ) * z ^ 3
+def fu4_p11 (z : ℚ) : ℚ := (-84311974656/1829700625 : ℚ) + (22838070528/1829700625 : ℚ) * z + (-80534248704/1829700625 : ℚ) * z ^ 2
+def fu4_p12 (z : ℚ) : ℚ := (-1829700625/2697897331584 : ℚ) + (1829700625/899299110528 : ℚ) * z
+def fu4_p13 (z : ℚ) : ℚ := (-85647534336/1829700625 : ℚ)
+def fu4_q0 (z : ℚ) : ℚ := (1/4 : ℚ) + (1/2 : ℚ) * z
+theorem fu4_step0 (z : ℚ) :
+    fu4_p0 z = fu4_q0 z * fu4_p1 z + fu4_p2 z := by
+  unfold fu4_p0 fu4_q0 fu4_p1 fu4_p2; ring
+
+def fu4_q1 (z : ℚ) : ℚ := (20 : ℚ) + (8 : ℚ) * z
+theorem fu4_step1 (z : ℚ) :
+    fu4_p1 z = fu4_q1 z * fu4_p2 z + fu4_p3 z := by
+  unfold fu4_p1 fu4_q1 fu4_p2 fu4_p3; ring
+
+def fu4_q2 (z : ℚ) : ℚ := (-19/256 : ℚ) + (1/32 : ℚ) * z
+theorem fu4_step2 (z : ℚ) :
+    fu4_p2 z = fu4_q2 z * fu4_p3 z + fu4_p4 z := by
+  unfold fu4_p2 fu4_q2 fu4_p3 fu4_p4; ring
+
+def fu4_q3 (z : ℚ) : ℚ := (-13568/625 : ℚ) + (2048/25 : ℚ) * z
+theorem fu4_step3 (z : ℚ) :
+    fu4_p3 z = fu4_q3 z * fu4_p4 z + fu4_p5 z := by
+  unfold fu4_p3 fu4_q3 fu4_p4 fu4_p5; ring
+
+def fu4_q4 (z : ℚ) : ℚ := (48125/884736 : ℚ) + (-15625/294912 : ℚ) * z
+theorem fu4_step4 (z : ℚ) :
+    fu4_p4 z = fu4_q4 z * fu4_p5 z + fu4_p6 z := by
+  unfold fu4_p4 fu4_q4 fu4_p5 fu4_p6; ring
+
+def fu4_q5 (z : ℚ) : ℚ := (-2654208/390625 : ℚ) + (-1327104/390625 : ℚ) * z
+theorem fu4_step5 (z : ℚ) :
+    fu4_p5 z = fu4_q5 z * fu4_p6 z + fu4_p7 z := by
+  unfold fu4_p5 fu4_q5 fu4_p6 fu4_p7; ring
+
+def fu4_q6 (z : ℚ) : ℚ := (-390625/4672512 : ℚ) + (390625/1916928 : ℚ) * z
+theorem fu4_step6 (z : ℚ) :
+    fu4_p6 z = fu4_q6 z * fu4_p7 z + fu4_p8 z := by
+  unfold fu4_p6 fu4_q6 fu4_p7 fu4_p8; ring
+
+def fu4_q7 (z : ℚ) : ℚ := (2204041216/328515625 : ℚ) + (35995648/11328125 : ℚ) * z
+theorem fu4_step7 (z : ℚ) :
+    fu4_p7 z = fu4_q7 z * fu4_p8 z + fu4_p9 z := by
+  unfold fu4_p7 fu4_q7 fu4_p8 fu4_p9; ring
+
+def fu4_q8 (z : ℚ) : ℚ := (-328515625/29019803904 : ℚ) + (-9526953125/117921742848 : ℚ) * z
+theorem fu4_step8 (z : ℚ) :
+    fu4_p8 z = fu4_q8 z * fu4_p9 z + fu4_p10 z := by
+  unfold fu4_p8 fu4_q8 fu4_p9 fu4_p10; ring
+
+def fu4_q9 (z : ℚ) : ℚ := (140127114556735488/961736391015625 : ℚ) + (936062794727424/16300616796875 : ℚ) * z
+theorem fu4_step9 (z : ℚ) :
+    fu4_p9 z = fu4_q9 z * fu4_p10 z + fu4_p11 z := by
+  unfold fu4_p9 fu4_q9 fu4_p10 fu4_p11; ring
+
+def fu4_q10 (z : ℚ) : ℚ := (-904993943945703125/154422981293279182848 : ℚ) + (56742447069921875/13828923697905598464 : ℚ) * z
+theorem fu4_step10 (z : ℚ) :
+    fu4_p10 z = fu4_q10 z * fu4_p11 z + fu4_p12 z := by
+  unfold fu4_p10 fu4_q10 fu4_p11 fu4_p12; ring
+
+def fu4_q11 (z : ℚ) : ℚ := (-720640579368636186624/669560875425078125 : ℚ) + (-72424378226547936755712/3347804377125390625 : ℚ) * z
+theorem fu4_step11 (z : ℚ) :
+    fu4_p11 z = fu4_q11 z * fu4_p12 z + fu4_p13 z := by
+  unfold fu4_p11 fu4_q11 fu4_p12 fu4_p13; ring
+
+/-- Stated norm N(fu4) = -1 (transcript; sympy resultant check). -/
+
+/- PRS chain for fu5: degrees [13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0], leading coeffs ['1', '5/2', '1', '31/10', '816/961', '-6727/110976', '73984/6727', '-961/9248', '-10404/961', '73997/187272', '-164237544/5697769', '-518496979/12003027174', '24006054348/47183225089', '-47183225089/72018163044'], final constant -47183225089/72018163044. -/
+def fu5_p0 (z : ℚ) : ℚ := (4 : ℚ) + (4 : ℚ) * z + (4 : ℚ) * z ^ 2 + (4 : ℚ) * z ^ 3 + (4 : ℚ) * z ^ 4 + (4 : ℚ) * z ^ 5 + (4 : ℚ) * z ^ 6 + (4 : ℚ) * z ^ 7 + (4 : ℚ) * z ^ 8 + (4 : ℚ) * z ^ 9 + (4 : ℚ) * z ^ 10 + (4 : ℚ) * z ^ 11 + (4 : ℚ) * z ^ 12 + (1 : ℚ) * z ^ 13
+def fu5_p1 (z : ℚ) : ℚ := (11 : ℚ) + (19 : ℚ) * z + (5 : ℚ) * z ^ 2 + (3 : ℚ) * z ^ 3 + (13 : ℚ) * z ^ 4 + (7 : ℚ) * z ^ 5 + (4 : ℚ) * z ^ 6 + (16 : ℚ) * z ^ 7 + (14 : ℚ) * z ^ 8 + (3 : ℚ) * z ^ 9 + (15/2 : ℚ) * z ^ 10 + (10 : ℚ) * z ^ 11 + (5/2 : ℚ) * z ^ 12
+def fu5_p2 (z : ℚ) : ℚ := (4 : ℚ) + (-2/5 : ℚ) * z + (-18/5 : ℚ) * z ^ 2 + (2 : ℚ) * z ^ 3 + (14/5 : ℚ) * z ^ 4 + (-6/5 : ℚ) * z ^ 5 + (6/5 : ℚ) * z ^ 6 + (12/5 : ℚ) * z ^ 7 + (-12/5 : ℚ) * z ^ 8 + (-8/5 : ℚ) * z ^ 9 + (14/5 : ℚ) * z ^ 10 + (1 : ℚ) * z ^ 11
+def fu5_p3 (z : ℚ) : ℚ := (-1 : ℚ) + (51/5 : ℚ) * z + (84/5 : ℚ) * z ^ 2 + (6 : ℚ) * z ^ 3 + (-2/5 : ℚ) * z ^ 4 + (18/5 : ℚ) * z ^ 5 + (17/5 : ℚ) * z ^ 6 + (29/5 : ℚ) * z ^ 7 + (76/5 : ℚ) * z ^ 8 + (69/5 : ℚ) * z ^ 9 + (31/10 : ℚ) * z ^ 10
+def fu5_p4 (z : ℚ) : ℚ := (3332/961 : ℚ) + (5148/961 : ℚ) * z + (1980/961 : ℚ) * z ^ 2 + (-214/961 : ℚ) * z ^ 3 + (626/961 : ℚ) * z ^ 4 + (814/961 : ℚ) * z ^ 5 + (1778/961 : ℚ) * z ^ 6 + (4222/961 : ℚ) * z ^ 7 + (3678/961 : ℚ) * z ^ 8 + (816/961 : ℚ) * z ^ 9
+def fu5_p5 (z : ℚ) : ℚ := (-961/3264 : ℚ) + (-75919/55488 : ℚ) * z + (-43245/18496 : ℚ) * z ^ 2 + (-173941/110976 : ℚ) * z ^ 3 + (20181/36992 : ℚ) * z ^ 4 + (154721/110976 : ℚ) * z ^ 5 + (75919/110976 : ℚ) * z ^ 6 + (-6727/110976 : ℚ) * z ^ 7 + (-6727/110976 : ℚ) * z ^ 8
+def fu5_p6 (z : ℚ) : ℚ := (-73984/6727 : ℚ) + (-443904/6727 : ℚ) * z + (-887808/6727 : ℚ) * z ^ 2 + (-739840/6727 : ℚ) * z ^ 3 + (36992/6727 : ℚ) * z ^ 4 + (73984/961 : ℚ) * z ^ 5 + (369920/6727 : ℚ) * z ^ 6 + (73984/6727 : ℚ) * z ^ 7
+def fu5_p7 (z : ℚ) : ℚ := (-961/18496 : ℚ) + (961/36992 : ℚ) * z + (961/4624 : ℚ) * z ^ 2 + (4805/36992 : ℚ) * z ^ 3 + (-6727/36992 : ℚ) * z ^ 4 + (-20181/73984 : ℚ) * z ^ 5 + (-961/9248 : ℚ) * z ^ 6
+def fu5_p8 (z : ℚ) : ℚ := (-23120/961 : ℚ) + (-62424/961 : ℚ) * z + (-73984/961 : ℚ) * z ^ 2 + (-53176/961 : ℚ) * z ^ 3 + (-25432/961 : ℚ) * z ^ 4 + (-10404/961 : ℚ) * z ^ 5
+def fu5_p9 (z : ℚ) : ℚ := (-961/93636 : ℚ) + (961/2601 : ℚ) * z + (45167/46818 : ℚ) * z ^ 2 + (45167/46818 : ℚ) * z ^ 3 + (73997/187272 : ℚ) * z ^ 4
+def fu5_p10 (z : ℚ) : ℚ := (-137083104/5697769 : ℚ) + (-11985408/183799 : ℚ) * z + (-380536704/5697769 : ℚ) * z ^ 2 + (-164237544/5697769 : ℚ) * z ^ 3
+def fu5_p11 (z : ℚ) : ℚ := (-3697852081/72018163044 : ℚ) + (-860363119/12003027174 : ℚ) * z + (-518496979/12003027174 : ℚ) * z ^ 2
+def fu5_p12 (z : ℚ) : ℚ := (-72018163044/47183225089 : ℚ) + (24006054348/47183225089 : ℚ) * z
+def fu5_p13 (z : ℚ) : ℚ := (-47183225089/72018163044 : ℚ)
+def fu5_q0 (z : ℚ) : ℚ := (2/5 : ℚ) * z
+theorem fu5_step0 (z : ℚ) :
+    fu5_p0 z = fu5_q0 z * fu5_p1 z + fu5_p2 z := by
+  unfold fu5_p0 fu5_q0 fu5_p1 fu5_p2; ring
+
+def fu5_q1 (z : ℚ) : ℚ := (3 : ℚ) + (5/2 : ℚ) * z
+theorem fu5_step1 (z : ℚ) :
+    fu5_p1 z = fu5_q1 z * fu5_p2 z + fu5_p3 z := by
+  unfold fu5_p1 fu5_q1 fu5_p2 fu5_p3; ring
+
+def fu5_q2 (z : ℚ) : ℚ := (-512/961 : ℚ) + (10/31 : ℚ) * z
+theorem fu5_step2 (z : ℚ) :
+    fu5_p2 z = fu5_q2 z * fu5_p3 z + fu5_p4 z := by
+  unfold fu5_p2 fu5_q2 fu5_p3 fu5_p4; ring
+
+def fu5_q3 (z : ℚ) : ℚ := (-45167/221952 : ℚ) + (29791/8160 : ℚ) * z
+theorem fu5_step3 (z : ℚ) :
+    fu5_p3 z = fu5_q3 z * fu5_p4 z + fu5_p5 z := by
+  unfold fu5_p3 fu5_q3 fu5_p4 fu5_p5; ring
+
+def fu5_q4 (z : ℚ) : ℚ := (-317613312/6464647 : ℚ) + (-90556416/6464647 : ℚ) * z
+theorem fu5_step4 (z : ℚ) :
+    fu5_p4 z = fu5_q4 z * fu5_p5 z + fu5_p6 z := by
+  unfold fu5_p4 fu5_q4 fu5_p5 fu5_p6; ring
+
+def fu5_q5 (z : ℚ) : ℚ := (45252529/2052612096 : ℚ) + (-45252529/8210448384 : ℚ) * z
+theorem fu5_step5 (z : ℚ) :
+    fu5_p5 z = fu5_q5 z * fu5_p6 z + fu5_p7 z := by
+  unfold fu5_p5 fu5_q5 fu5_p6 fu5_p7; ring
+
+def fu5_q6 (z : ℚ) : ℚ := (-1624984576/6464647 : ℚ) + (-684204032/6464647 : ℚ) * z
+theorem fu5_step6 (z : ℚ) :
+    fu5_p6 z = fu5_q6 z * fu5_p7 z + fu5_p8 z := by
+  unfold fu5_p6 fu5_q6 fu5_p7 fu5_p8; ring
+
+def fu5_q7 (z : ℚ) : ℚ := (12005773/6927565824 : ℚ) + (923521/96216192 : ℚ) * z
+theorem fu5_step7 (z : ℚ) :
+    fu5_p7 z = fu5_q7 z * fu5_p8 z + fu5_p9 z := by
+  unfold fu5_p7 fu5_q7 fu5_p8 fu5_p9; ring
+
+def fu5_q8 (z : ℚ) : ℚ := (-432972864/5475556009 : ℚ) + (-1948377888/71111117 : ℚ) * z
+theorem fu5_step8 (z : ℚ) :
+    fu5_p8 z = fu5_q8 z * fu5_p9 z + fu5_p10 z := by
+  unfold fu5_p8 fu5_q8 fu5_p9 fu5_p10; ring
+
+def fu5_q9 (z : ℚ) : ℚ := (-3838364762309/2247830904929328 : ℚ) + (-421617812693/30757093339968 : ℚ) * z
+theorem fu5_step9 (z : ℚ) :
+    fu5_p9 z = fu5_q9 z * fu5_p10 z + fu5_p11 z := by
+  unfold fu5_p9 fu5_q9 fu5_p10 fu5_p11; ring
+
+def fu5_q10 (z : ℚ) : ℚ := (117977405045215780080/268839117232126441 : ℚ) + (1971347703623020656/2954276013539851 : ℚ) * z
+theorem fu5_step10 (z : ℚ) :
+    fu5_p10 z = fu5_q10 z * fu5_p11 z + fu5_p12 z := by
+  unfold fu5_p10 fu5_q10 fu5_p11 fu5_p12; ring
+
+def fu5_q11 (z : ℚ) : ℚ := (-14248473213302701373/36018165334945606569 : ℚ) + (-24464359668123506131/288145322679564852552 : ℚ) * z
+theorem fu5_step11 (z : ℚ) :
+    fu5_p11 z = fu5_q11 z * fu5_p12 z + fu5_p13 z := by
+  unfold fu5_p11 fu5_q11 fu5_p12 fu5_p13; ring
+
+/-- Stated norm N(fu5) = -1 (transcript; sympy resultant check). -/
+
+/- PRS chain for fu6: degrees [13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0], leading coeffs ['1', '3', '29/18', '-513/1682', '1682/513', '549/3364', '132037/33489', '12960243/20729809', '-829192360/61921161', '11675578913/3731365620', '-456719151888/19813457415361', '2397428347258681/279512120955456', '-8944387870574592/290088830018300401', '290088830018300401/71555102964596736'], final constant 290088830018300401/71555102964596736. -/
+def fu6_p0 (z : ℚ) : ℚ := (4 : ℚ) + (4 : ℚ) * z + (4 : ℚ) * z ^ 2 + (4 : ℚ) * z ^ 3 + (4 : ℚ) * z ^ 4 + (4 : ℚ) * z ^ 5 + (4 : ℚ) * z ^ 6 + (4 : ℚ) * z ^ 7 + (4 : ℚ) * z ^ 8 + (4 : ℚ) * z ^ 9 + (4 : ℚ) * z ^ 10 + (4 : ℚ) * z ^ 11 + (4 : ℚ) * z ^ 12 + (1 : ℚ) * z ^ 13
+def fu6_p1 (z : ℚ) : ℚ := (-17 : ℚ) + (-24 : ℚ) * z + (-18 : ℚ) * z ^ 2 + (-4 : ℚ) * z ^ 3 + (6 : ℚ) * z ^ 4 + (5 : ℚ) * z ^ 5 + (-8 : ℚ) * z ^ 6 + (-45/2 : ℚ) * z ^ 7 + (-26 : ℚ) * z ^ 8 + (-14 : ℚ) * z ^ 9 + (7/2 : ℚ) * z ^ 10 + (11 : ℚ) * z ^ 11 + (3 : ℚ) * z ^ 12
+def fu6_p2 (z : ℚ) : ℚ := (53/9 : ℚ) + (37/3 : ℚ) * z + (14 : ℚ) * z ^ 2 + (94/9 : ℚ) * z ^ 3 + (14/3 : ℚ) * z ^ 4 + (13/9 : ℚ) * z ^ 5 + (29/9 : ℚ) * z ^ 6 + (55/6 : ℚ) * z ^ 7 + (259/18 : ℚ) * z ^ 8 + (128/9 : ℚ) * z ^ 9 + (149/18 : ℚ) * z ^ 10 + (29/18 : ℚ) * z ^ 11
+def fu6_p3 (z : ℚ) : ℚ := (-729/841 : ℚ) + (-990/841 : ℚ) * z + (-2196/841 : ℚ) * z ^ 2 + (-1224/841 : ℚ) * z ^ 3 + (-558/841 : ℚ) * z ^ 4 + (225/841 : ℚ) * z ^ 5 + (-54/29 : ℚ) * z ^ 6 + (-5697/1682 : ℚ) * z ^ 7 + (-3069/841 : ℚ) * z ^ 8 + (-1539/841 : ℚ) * z ^ 9 + (-513/1682 : ℚ) * z ^ 10
+def fu6_p4 (z : ℚ) : ℚ := (1682/171 : ℚ) + (6728/513 : ℚ) * z + (3364/171 : ℚ) * z ^ 2 + (1682/513 : ℚ) * z ^ 3 + (-1682/513 : ℚ) * z ^ 5 + (6728/513 : ℚ) * z ^ 6 + (841/57 : ℚ) * z ^ 7 + (6728/513 : ℚ) * z ^ 8 + (1682/513 : ℚ) * z ^ 9
+def fu6_p5 (z : ℚ) : ℚ := (810/841 : ℚ) + (3663/1682 : ℚ) * z + (1908/841 : ℚ) * z ^ 2 + (828/841 : ℚ) * z ^ 3 + (-603/1682 : ℚ) * z ^ 4 + (-288/841 : ℚ) * z ^ 5 + (459/1682 : ℚ) * z ^ 6 + (486/841 : ℚ) * z ^ 7 + (549/3364 : ℚ) * z ^ 8
+def fu6_p6 (z : ℚ) : ℚ := (31958/33489 : ℚ) + (-881368/33489 : ℚ) * z + (-1507072/33489 : ℚ) * z ^ 2 + (-573562/11163 : ℚ) * z ^ 3 + (-551696/33489 : ℚ) * z ^ 4 + (79054/11163 : ℚ) * z ^ 5 + (195112/11163 : ℚ) * z ^ 6 + (132037/33489 : ℚ) * z ^ 7
+def fu6_p7 (z : ℚ) : ℚ := (20696202/20729809 : ℚ) + (24179058/20729809 : ℚ) * z + (35163450/20729809 : ℚ) * z ^ 2 + (19691532/20729809 : ℚ) * z ^ 3 + (24045102/20729809 : ℚ) * z ^ 4 + (12457908/20729809 : ℚ) * z ^ 5 + (12960243/20729809 : ℚ) * z ^ 6
+def fu6_p8 (z : ℚ) : ℚ := (-11650152658/557290449 : ℚ) + (-97222804210/1671871347 : ℚ) * z + (-16625306818/185763483 : ℚ) * z ^ 2 + (-46186014452/557290449 : ℚ) * z ^ 3 + (-80017062740/1671871347 : ℚ) * z ^ 4 + (-829192360/61921161 : ℚ) * z ^ 5
+def fu6_p9 (z : ℚ) : ℚ := (8827205507/2487577080 : ℚ) + (54359899229/7462731240 : ℚ) * z + (8207993897/829192360 : ℚ) * z ^ 2 + (2139720119/310947135 : ℚ) * z ^ 3 + (11675578913/3731365620 : ℚ) * z ^ 4
+def fu6_p10 (z : ℚ) : ℚ := (-502241812452/19813457415361 : ℚ) + (-48507753060/460778079427 : ℚ) * z + (-1558964556036/19813457415361 : ℚ) * z ^ 2 + (-456719151888/19813457415361 : ℚ) * z ^ 3
+def fu6_p11 (z : ℚ) : ℚ := (2159666858274349/279512120955456 : ℚ) + (5924223767192939/279512120955456 : ℚ) * z + (2397428347258681/279512120955456 : ℚ) * z ^ 2
+def fu6_p12 (z : ℚ) : ℚ := (-1677072725732736/290088830018300401 : ℚ) + (-8944387870574592/290088830018300401 : ℚ) * z
+def fu6_p13 (z : ℚ) : ℚ := (290088830018300401/71555102964596736 : ℚ)
+def fu6_q0 (z : ℚ) : ℚ := (1/9 : ℚ) + (1/3 : ℚ) * z
+theorem fu6_step0 (z : ℚ) :
+    fu6_p0 z = fu6_q0 z * fu6_p1 z + fu6_p2 z := by
+  unfold fu6_p0 fu6_q0 fu6_p1 fu6_p2; ring
+
+def fu6_q1 (z : ℚ) : ℚ := (-2304/841 : ℚ) + (54/29 : ℚ) * z
+theorem fu6_step1 (z : ℚ) :
+    fu6_p1 z = fu6_q1 z * fu6_p2 z + fu6_p3 z := by
+  unfold fu6_p1 fu6_q1 fu6_p2 fu6_p3; ring
+
+def fu6_q2 (z : ℚ) : ℚ := (21025/4617 : ℚ) + (-24389/4617 : ℚ) * z
+theorem fu6_step2 (z : ℚ) :
+    fu6_p2 z = fu6_q2 z * fu6_p3 z + fu6_p4 z := by
+  unfold fu6_p2 fu6_q2 fu6_p3 fu6_p4; ring
+
+def fu6_q3 (z : ℚ) : ℚ := (-263169/1414562 : ℚ) + (-263169/2829124 : ℚ) * z
+theorem fu6_step3 (z : ℚ) :
+    fu6_p3 z = fu6_q3 z * fu6_p4 z + fu6_p5 z := by
+  unfold fu6_p3 fu6_q3 fu6_p4 fu6_p5; ring
+
+def fu6_q4 (z : ℚ) : ℚ := (158430944/17179857 : ℚ) + (5658248/281637 : ℚ) * z
+theorem fu6_step4 (z : ℚ) :
+    fu6_p4 z = fu6_q4 z * fu6_p5 z + fu6_p6 z := by
+  unfold fu6_p4 fu6_q4 fu6_p5 fu6_p6; ring
+
+def fu6_q5 (z : ℚ) : ℚ := (-643792536/17433769369 : ℚ) + (18385461/444172468 : ℚ) * z
+theorem fu6_step5 (z : ℚ) :
+    fu6_p5 z = fu6_q5 z * fu6_p6 z + fu6_p7 z := by
+  unfold fu6_p5 fu6_q5 fu6_p6 fu6_p7; ring
+
+def fu6_q6 (z : ℚ) : ℚ := (1225872926950604/55989299539683 : ℚ) + (2737101790933/434025577827 : ℚ) * z
+theorem fu6_step6 (z : ℚ) :
+    fu6_p6 z = fu6_q6 z * fu6_p7 z + fu6_p8 z := by
+  unfold fu6_p6 fu6_q6 fu6_p7 fu6_p8; ring
+
+def fu6_q7 (z : ℚ) : ℚ := (4193667658114281/34377998494118480 : ℚ) + (-802513293402123/17188999247059240 : ℚ) * z
+theorem fu6_step7 (z : ℚ) :
+    fu6_p7 z = fu6_q7 z * fu6_p8 z + fu6_p9 z := by
+  unfold fu6_p7 fu6_q7 fu6_p8 fu6_p9; ring
+
+def fu6_q8 (z : ℚ) : ℚ := (-21656935821347348253200/3680616859749637062363 : ℚ) + (-343779984941184800/80329489071119777 : ℚ) * z
+theorem fu6_step8 (z : ℚ) :
+    fu6_p8 z = fu6_q8 z * fu6_p9 z + fu6_p10 z := by
+  unfold fu6_p8 fu6_q8 fu6_p9 fu6_p10; ring
+
+def fu6_q9 (z : ℚ) : ℚ := (171905118902608150661325881/1042961918506470069822720 : ℚ) + (-231333585592412373882593/1704186141350441290560 : ℚ) * z
+theorem fu6_step9 (z : ℚ) :
+    fu6_p9 z = fu6_q9 z * fu6_p10 z + fu6_p11 z := by
+  unfold fu6_p9 fu6_q9 fu6_p10 fu6_p11; ring
+
+def fu6_q10 (z : ℚ) : ℚ := (-14555785127059997588459844864/5747662680239490733527529859761 : ℚ) + (-127658538825191936546300928/47501344464789179615929998841 : ℚ) * z
+theorem fu6_step10 (z : ℚ) :
+    fu6_p10 z = fu6_q10 z * fu6_p11 z + fu6_p12 z := by
+  unfold fu6_p10 fu6_q10 fu6_p11 fu6_p12; ring
+
+def fu6_q11 (z : ℚ) : ℚ := (-25410416709338788532925209510003381/40001037189640942165164117983232 : ℚ) + (-695467184308978378756831113031081/2500064824352558885322757373952 : ℚ) * z
+theorem fu6_step11 (z : ℚ) :
+    fu6_p11 z = fu6_q11 z * fu6_p12 z + fu6_p13 z := by
+  unfold fu6_p11 fu6_q11 fu6_p12 fu6_p13; ring
+
+/-- Stated norm N(fu6) = 1 (transcript; sympy resultant check). -/
+
+/- PRS chain for pi_2_1: degrees [13, 8, 7, 0], leading coeffs ['1', '1/2', '1', '2'], final constant 2. -/
+def pi_2_1_p0 (z : ℚ) : ℚ := (4 : ℚ) + (4 : ℚ) * z + (4 : ℚ) * z ^ 2 + (4 : ℚ) * z ^ 3 + (4 : ℚ) * z ^ 4 + (4 : ℚ) * z ^ 5 + (4 : ℚ) * z ^ 6 + (4 : ℚ) * z ^ 7 + (4 : ℚ) * z ^ 8 + (4 : ℚ) * z ^ 9 + (4 : ℚ) * z ^ 10 + (4 : ℚ) * z ^ 11 + (4 : ℚ) * z ^ 12 + (1 : ℚ) * z ^ 13
+def pi_2_1_p1 (z : ℚ) : ℚ := (3/2 : ℚ) * z ^ 7 + (1/2 : ℚ) * z ^ 8
+def pi_2_1_p2 (z : ℚ) : ℚ := (4 : ℚ) + (4 : ℚ) * z + (4 : ℚ) * z ^ 2 + (4 : ℚ) * z ^ 3 + (4 : ℚ) * z ^ 4 + (4 : ℚ) * z ^ 5 + (4 : ℚ) * z ^ 6 + (1 : ℚ) * z ^ 7
+def pi_2_1_p3 (z : ℚ) : ℚ := (2 : ℚ)
+def pi_2_1_q0 (z : ℚ) : ℚ := (2 : ℚ) + (2 : ℚ) * z + (2 : ℚ) * z ^ 2 + (2 : ℚ) * z ^ 3 + (2 : ℚ) * z ^ 4 + (2 : ℚ) * z ^ 5
+theorem pi_2_1_step0 (z : ℚ) :
+    pi_2_1_p0 z = pi_2_1_q0 z * pi_2_1_p1 z + pi_2_1_p2 z := by
+  unfold pi_2_1_p0 pi_2_1_q0 pi_2_1_p1 pi_2_1_p2; ring
+
+def pi_2_1_q1 (z : ℚ) : ℚ := (-1/2 : ℚ) + (1/2 : ℚ) * z
+theorem pi_2_1_step1 (z : ℚ) :
+    pi_2_1_p1 z = pi_2_1_q1 z * pi_2_1_p2 z + pi_2_1_p3 z := by
+  unfold pi_2_1_p1 pi_2_1_q1 pi_2_1_p2 pi_2_1_p3; ring
+
+/-- Stated norm N(pi_2_1) = 2 (transcript; sympy resultant check). -/
+
+/- PRS chain for pi_17_1: degrees [13, 8, 7, 6, 5, 4, 3, 2, 1, 0], leading coeffs ['1', '-1/2', '-26', '23/338', '-34138/529', '-141772/1723969', '156881179/18997448', '-51103135120/14276187289', '-414009431381/8591714592050', '-73029574032425/12006273510049'], final constant -73029574032425/12006273510049. -/
+def pi_17_1_p0 (z : ℚ) : ℚ := (4 : ℚ) + (4 : ℚ) * z + (4 : ℚ) * z ^ 2 + (4 : ℚ) * z ^ 3 + (4 : ℚ) * z ^ 4 + (4 : ℚ) * z ^ 5 + (4 : ℚ) * z ^ 6 + (4 : ℚ) * z ^ 7 + (4 : ℚ) * z ^ 8 + (4 : ℚ) * z ^ 9 + (4 : ℚ) * z ^ 10 + (4 : ℚ) * z ^ 11 + (4 : ℚ) * z ^ 12 + (1 : ℚ) * z ^ 13
+def pi_17_1_p1 (z : ℚ) : ℚ := (-1 : ℚ) + (-1 : ℚ) * z ^ 2 + (-1 : ℚ) * z ^ 5 + (-1 : ℚ) * z ^ 7 + (-1/2 : ℚ) * z ^ 8
+def pi_17_1_p2 (z : ℚ) : ℚ := (-20 : ℚ) + (12 : ℚ) * z + (-24 : ℚ) * z ^ 2 + (12 : ℚ) * z ^ 3 + (-4 : ℚ) * z ^ 4 + (-22 : ℚ) * z ^ 5 + (8 : ℚ) * z ^ 6 + (-26 : ℚ) * z ^ 7
+def pi_17_1_p3 (z : ℚ) : ℚ := (-19/169 : ℚ) + (-25/169 : ℚ) * z + (-28/169 : ℚ) * z ^ 2 + (-12/169 : ℚ) * z ^ 3 + (-9/169 : ℚ) * z ^ 4 + (9/169 : ℚ) * z ^ 5 + (23/338 : ℚ) * z ^ 6
+def pi_17_1_p4 (z : ℚ) : ℚ := (14196/529 : ℚ) + (16224/529 : ℚ) * z + (-6084/529 : ℚ) * z ^ 2 + (-11492/529 : ℚ) * z ^ 3 + (-4732/529 : ℚ) * z ^ 4 + (-34138/529 : ℚ) * z ^ 5
+def pi_17_1_p5 (z : ℚ) : ℚ := (-162403/1723969 : ℚ) + (-170338/1723969 : ℚ) * z + (-243340/1723969 : ℚ) * z ^ 2 + (-168751/1723969 : ℚ) * z ^ 3 + (-141772/1723969 : ℚ) * z ^ 4
+def pi_17_1_p6 (z : ℚ) : ℚ := (-967146609/18997448 : ℚ) + (218944063/9498724 : ℚ) * z + (-239631691/4749362 : ℚ) * z ^ 2 + (156881179/18997448 : ℚ) * z ^ 3
+def pi_17_1_p7 (z : ℚ) : ℚ := (-54180721696/14276187289 : ℚ) + (15273948192/14276187289 : ℚ) * z + (-51103135120/14276187289 : ℚ) * z ^ 2
+def pi_17_1_p8 (z : ℚ) : ℚ := (-1099266421253/34366858368200 : ℚ) + (-414009431381/8591714592050 : ℚ) * z
+def pi_17_1_p9 (z : ℚ) : ℚ := (-73029574032425/12006273510049 : ℚ)
+def pi_17_1_q0 (z : ℚ) : ℚ := (-24 : ℚ) + (8 : ℚ) * z + (-4 : ℚ) * z ^ 2 + (-4 : ℚ) * z ^ 4 + (-2 : ℚ) * z ^ 5
+theorem pi_17_1_step0 (z : ℚ) :
+    pi_17_1_p0 z = pi_17_1_q0 z * pi_17_1_p1 z + pi_17_1_p2 z := by
+  unfold pi_17_1_p0 pi_17_1_q0 pi_17_1_p1 pi_17_1_p2; ring
+
+def pi_17_1_q1 (z : ℚ) : ℚ := (15/338 : ℚ) + (1/52 : ℚ) * z
+theorem pi_17_1_step1 (z : ℚ) :
+    pi_17_1_p1 z = pi_17_1_q1 z * pi_17_1_p2 z + pi_17_1_p3 z := by
+  unfold pi_17_1_p1 pi_17_1_q1 pi_17_1_p2 pi_17_1_p3; ring
+
+def pi_17_1_q2 (z : ℚ) : ℚ := (220376/529 : ℚ) + (-8788/23 : ℚ) * z
+theorem pi_17_1_step2 (z : ℚ) :
+    pi_17_1_p2 z = pi_17_1_q2 z * pi_17_1_p3 z + pi_17_1_p4 z := by
+  unfold pi_17_1_p2 pi_17_1_q2 pi_17_1_p3 pi_17_1_p4; ring
+
+def pi_17_1_q3 (z : ℚ) : ℚ := (-197846/291350761 : ℚ) + (-12167/11538644 : ℚ) * z
+theorem pi_17_1_step3 (z : ℚ) :
+    pi_17_1_p3 z = pi_17_1_q3 z * pi_17_1_p4 z + pi_17_1_p5 z := by
+  unfold pi_17_1_p3 pi_17_1_q3 pi_17_1_p4 pi_17_1_p5; ring
+
+def pi_17_1_q4 (z : ℚ) : ℚ := (-8293882113387/10049649992 : ℚ) + (29426426861/37498694 : ℚ) * z
+theorem pi_17_1_step4 (z : ℚ) :
+    pi_17_1_p4 z = pi_17_1_q4 z * pi_17_1_p5 z + pi_17_1_p6 z := by
+  unfold pi_17_1_p4 pi_17_1_q4 pi_17_1_p5 pi_17_1_p6; ring
+
+def pi_17_1_q5 (z : ℚ) : ℚ := (-1789209535625704/24611704324430041 : ℚ) + (-2693306197856/270458289279451 : ℚ) * z
+theorem pi_17_1_step5 (z : ℚ) :
+    pi_17_1_p5 z = pi_17_1_q5 z * pi_17_1_p6 z + pi_17_1_p7 z := by
+  unfold pi_17_1_p5 pi_17_1_q5 pi_17_1_p6 pi_17_1_p7; ring
+
+def pi_17_1_q6 (z : ℚ) : ℚ := (8752389680149486750379/652882604773244353600 : ℚ) + (-2239665093523133731/970829152079173760 : ℚ) * z
+theorem pi_17_1_step6 (z : ℚ) :
+    pi_17_1_p6 z = pi_17_1_q6 z * pi_17_1_p7 z + pi_17_1_p8 z := by
+  unfold pi_17_1_p6 pi_17_1_q6 pi_17_1_p7 pi_17_1_p8; ring
+
+def pi_17_1_q7 (z : ℚ) : ℚ := (-12257626073640872772207400/171403809272418947567161 : ℚ) + (439063551710006827796000/5910476181807549916109 : ℚ) * z
+theorem pi_17_1_step7 (z : ℚ) :
+    pi_17_1_p7 z = pi_17_1_q7 z * pi_17_1_p8 z + pi_17_1_p9 z := by
+  unfold pi_17_1_p7 pi_17_1_q7 pi_17_1_p8 pi_17_1_p9; ring
+
+/-- Stated norm N(pi_17_1) = -17 (transcript; sympy resultant check). -/
+
+/- PRS chain for pi_17_2: degrees [13, 2, 1, 0], leading coeffs ['1', '1', '1', '17'], final constant 17. -/
+def pi_17_2_p0 (z : ℚ) : ℚ := (4 : ℚ) + (4 : ℚ) * z + (4 : ℚ) * z ^ 2 + (4 : ℚ) * z ^ 3 + (4 : ℚ) * z ^ 4 + (4 : ℚ) * z ^ 5 + (4 : ℚ) * z ^ 6 + (4 : ℚ) * z ^ 7 + (4 : ℚ) * z ^ 8 + (4 : ℚ) * z ^ 9 + (4 : ℚ) * z ^ 10 + (4 : ℚ) * z ^ 11 + (4 : ℚ) * z ^ 12 + (1 : ℚ) * z ^ 13
+def pi_17_2_p1 (z : ℚ) : ℚ := (1 : ℚ) + (1 : ℚ) * z ^ 2
+def pi_17_2_p2 (z : ℚ) : ℚ := (4 : ℚ) + (1 : ℚ) * z
+def pi_17_2_p3 (z : ℚ) : ℚ := (17 : ℚ)
+def pi_17_2_q0 (z : ℚ) : ℚ := (3 : ℚ) * z + (4 : ℚ) * z ^ 2 + (1 : ℚ) * z ^ 3 + (3 : ℚ) * z ^ 5 + (4 : ℚ) * z ^ 6 + (1 : ℚ) * z ^ 7 + (3 : ℚ) * z ^ 9 + (4 : ℚ) * z ^ 10 + (1 : ℚ) * z ^ 11
+theorem pi_17_2_step0 (z : ℚ) :
+    pi_17_2_p0 z = pi_17_2_q0 z * pi_17_2_p1 z + pi_17_2_p2 z := by
+  unfold pi_17_2_p0 pi_17_2_q0 pi_17_2_p1 pi_17_2_p2; ring
+
+def pi_17_2_q1 (z : ℚ) : ℚ := (-4 : ℚ) + (1 : ℚ) * z
+theorem pi_17_2_step1 (z : ℚ) :
+    pi_17_2_p1 z = pi_17_2_q1 z * pi_17_2_p2 z + pi_17_2_p3 z := by
+  unfold pi_17_2_p1 pi_17_2_q1 pi_17_2_p2 pi_17_2_p3; ring
+
+/-- Stated norm N(pi_17_2) = 17 (transcript; sympy resultant check). -/
+
+/- PRS chain for pi_17_3: degrees [13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 0], leading coeffs ['1', '-3/2', '8/3', '43/16', '-119/1849', '5547/7', '85/16641', '-16641/25', '-850/16641', '-815409/100', '-17000/13318347', '-4439449/625', '-10625/4439449'], final constant -10625/4439449. -/
+def pi_17_3_p0 (z : ℚ) : ℚ := (4 : ℚ) + (4 : ℚ) * z + (4 : ℚ) * z ^ 2 + (4 : ℚ) * z ^ 3 + (4 : ℚ) * z ^ 4 + (4 : ℚ) * z ^ 5 + (4 : ℚ) * z ^ 6 + (4 : ℚ) * z ^ 7 + (4 : ℚ) * z ^ 8 + (4 : ℚ) * z ^ 9 + (4 : ℚ) * z ^ 10 + (4 : ℚ) * z ^ 11 + (4 : ℚ) * z ^ 12 + (1 : ℚ) * z ^ 13
+def pi_17_3_p1 (z : ℚ) : ℚ := (1 : ℚ) + (7 : ℚ) * z + (-9 : ℚ) * z ^ 2 + (6 : ℚ) * z ^ 3 + (-3 : ℚ) * z ^ 4 + (10 : ℚ) * z ^ 5 + (-2 : ℚ) * z ^ 6 + (4 : ℚ) * z ^ 7 + (-4 : ℚ) * z ^ 8 + (11/2 : ℚ) * z ^ 9 + (5/2 : ℚ) * z ^ 10 + (-9/2 : ℚ) * z ^ 11 + (-3/2 : ℚ) * z ^ 12
+def pi_17_3_p2 (z : ℚ) : ℚ := (14/3 : ℚ) + (28/3 : ℚ) * z + (8/3 : ℚ) * z ^ 2 + (2 : ℚ) * z ^ 3 + (6 : ℚ) * z ^ 4 + (26/3 : ℚ) * z ^ 5 + (28/3 : ℚ) * z ^ 6 + (16/3 : ℚ) * z ^ 7 + (4 : ℚ) * z ^ 8 + (5 : ℚ) * z ^ 9 + (28/3 : ℚ) * z ^ 10 + (8/3 : ℚ) * z ^ 11
+def pi_17_3_p3 (z : ℚ) : ℚ := (-5/16 : ℚ) + (7 : ℚ) * z + (-9/2 : ℚ) * z ^ 2 + (111/16 : ℚ) * z ^ 3 + (-57/16 : ℚ) * z ^ 4 + (175/16 : ℚ) * z ^ 5 + (1/4 : ℚ) * z ^ 6 + (31/4 : ℚ) * z ^ 7 + (-17/8 : ℚ) * z ^ 8 + (203/32 : ℚ) * z ^ 9 + (43/16 : ℚ) * z ^ 10
+def pi_17_3_p4 (z : ℚ) : ℚ := (9282/1849 : ℚ) + (3196/1849 : ℚ) * z + (1496/1849 : ℚ) * z ^ 2 + (-2550/1849 : ℚ) * z ^ 3 + (5814/1849 : ℚ) * z ^ 4 + (-306/1849 : ℚ) * z ^ 5 + (-3332/1849 : ℚ) * z ^ 6 + (-6800/1849 : ℚ) * z ^ 7 + (-2380/1849 : ℚ) * z ^ 8 + (-119/1849 : ℚ) * z ^ 9
+def pi_17_3_p5 (z : ℚ) : ℚ := (-3698 : ℚ) + (-7396/7 : ℚ) * z + (-3698/7 : ℚ) * z ^ 2 + (7396/7 : ℚ) * z ^ 3 + (-16641/7 : ℚ) * z ^ 4 + (1849/7 : ℚ) * z ^ 5 + (9245/7 : ℚ) * z ^ 6 + (18490/7 : ℚ) * z ^ 7 + (5547/7 : ℚ) * z ^ 8
+def pi_17_3_p6 (z : ℚ) : ℚ := (238/16641 : ℚ) + (-34/16641 : ℚ) * z + (136/16641 : ℚ) * z ^ 2 + (136/16641 : ℚ) * z ^ 3 + (68/5547 : ℚ) * z ^ 4 + (-17/16641 : ℚ) * z ^ 5 + (119/16641 : ℚ) * z ^ 6 + (85/16641 : ℚ) * z ^ 7
+def pi_17_3_p7 (z : ℚ) : ℚ := (-199692/25 : ℚ) + (-66564/25 : ℚ) * z + (-66564/25 : ℚ) * z ^ 2 + (-66564/25 : ℚ) * z ^ 3 + (-183051/25 : ℚ) * z ^ 4 + (-33282/25 : ℚ) * z ^ 5 + (-16641/25 : ℚ) * z ^ 6
+def pi_17_3_p8 (z : ℚ) : ℚ := (850/16641 : ℚ) + (-850/16641 : ℚ) * z + (425/16641 : ℚ) * z ^ 4 + (-850/16641 : ℚ) * z ^ 5
+def pi_17_3_p9 (z : ℚ) : ℚ := (-482589/50 : ℚ) + (-16641/10 : ℚ) * z + (-49923/25 : ℚ) * z ^ 2 + (-66564/25 : ℚ) * z ^ 3 + (-815409/100 : ℚ) * z ^ 4
+def pi_17_3_p10 (z : ℚ) : ℚ := (44200/39955041 : ℚ) + (3400/4439449 : ℚ) * z + (3400/39955041 : ℚ) * z ^ 2 + (-17000/13318347 : ℚ) * z ^ 3
+def pi_17_3_p11 (z : ℚ) : ℚ := (-31076143/2500 : ℚ) + (-13318347/1250 : ℚ) * z + (-4439449/625 : ℚ) * z ^ 2
+def pi_17_3_p12 (z : ℚ) : ℚ := (-10625/4439449 : ℚ)
+def pi_17_3_q0 (z : ℚ) : ℚ := (-2/3 : ℚ) + (-2/3 : ℚ) * z
+theorem pi_17_3_step0 (z : ℚ) :
+    pi_17_3_p0 z = pi_17_3_q0 z * pi_17_3_p1 z + pi_17_3_p2 z := by
+  unfold pi_17_3_p0 pi_17_3_q0 pi_17_3_p1 pi_17_3_p2; ring
+
+def pi_17_3_q1 (z : ℚ) : ℚ := (9/32 : ℚ) + (-9/16 : ℚ) * z
+theorem pi_17_3_step1 (z : ℚ) :
+    pi_17_3_p1 z = pi_17_3_q1 z * pi_17_3_p2 z + pi_17_3_p3 z := by
+  unfold pi_17_3_p1 pi_17_3_q1 pi_17_3_p2 pi_17_3_p3; ring
+
+def pi_17_3_q2 (z : ℚ) : ℚ := (6272/5547 : ℚ) + (128/129 : ℚ) * z
+theorem pi_17_3_step2 (z : ℚ) :
+    pi_17_3_p2 z = pi_17_3_q2 z * pi_17_3_p3 z + pi_17_3_p4 z := by
+  unfold pi_17_3_p2 pi_17_3_q2 pi_17_3_p3 pi_17_3_p4; ring
+
+def pi_17_3_q3 (z : ℚ) : ℚ := (2804933/3808 : ℚ) + (-79507/1904 : ℚ) * z
+theorem pi_17_3_step3 (z : ℚ) :
+    pi_17_3_p3 z = pi_17_3_q3 z * pi_17_3_p4 z + pi_17_3_p5 z := by
+  unfold pi_17_3_p3 pi_17_3_q3 pi_17_3_p4 pi_17_3_p5; ring
+
+def pi_17_3_q4 (z : ℚ) : ℚ := (-41650/30769209 : ℚ) + (-833/10256403 : ℚ) * z
+theorem pi_17_3_step4 (z : ℚ) :
+    pi_17_3_p4 z = pi_17_3_q4 z * pi_17_3_p5 z + pi_17_3_p6 z := by
+  unfold pi_17_3_p4 pi_17_3_q4 pi_17_3_p5 pi_17_3_p6; ring
+
+def pi_17_3_q5 (z : ℚ) : ℚ := (892307061/2975 : ℚ) + (92307627/595 : ℚ) * z
+theorem pi_17_3_step5 (z : ℚ) :
+    pi_17_3_p5 z = pi_17_3_q5 z * pi_17_3_p6 z + pi_17_3_p7 z := by
+  unfold pi_17_3_p5 pi_17_3_q5 pi_17_3_p6 pi_17_3_p7; ring
+
+def pi_17_3_q6 (z : ℚ) : ℚ := (425/92307627 : ℚ) + (-2125/276922881 : ℚ) * z
+theorem pi_17_3_step6 (z : ℚ) :
+    pi_17_3_p6 z = pi_17_3_q6 z * pi_17_3_p7 z + pi_17_3_p8 z := by
+  unfold pi_17_3_p6 pi_17_3_q6 pi_17_3_p7 pi_17_3_p8; ring
+
+def pi_17_3_q7 (z : ℚ) : ℚ := (276922881/8500 : ℚ) + (276922881/21250 : ℚ) * z
+theorem pi_17_3_step7 (z : ℚ) :
+    pi_17_3_p7 z = pi_17_3_q7 z * pi_17_3_p8 z + pi_17_3_p9 z := by
+  unfold pi_17_3_p7 pi_17_3_q7 pi_17_3_p8 pi_17_3_p9; ring
+
+def pi_17_3_q8 (z : ℚ) : ℚ := (-42500/8208541201 : ℚ) + (85000/13569221169 : ℚ) * z
+theorem pi_17_3_step8 (z : ℚ) :
+    pi_17_3_p8 z = pi_17_3_q8 z * pi_17_3_p9 z + pi_17_3_p10 z := by
+  unfold pi_17_3_p8 pi_17_3_q8 pi_17_3_p9 pi_17_3_p10; ring
+
+def pi_17_3_q9 (z : ℚ) : ℚ := (1255906803753/500000 : ℚ) + (10859900008923/1700000 : ℚ) * z
+theorem pi_17_3_step9 (z : ℚ) :
+    pi_17_3_p9 z = pi_17_3_q9 z * pi_17_3_p10 z + pi_17_3_p11 z := by
+  unfold pi_17_3_p9 pi_17_3_q9 pi_17_3_p10 pi_17_3_p11; ring
+
+def pi_17_3_q10 (z : ℚ) : ℚ := (-49937500/177378366812409 : ℚ) + (10625000/59126122270803 : ℚ) * z
+theorem pi_17_3_step10 (z : ℚ) :
+    pi_17_3_p10 z = pi_17_3_q10 z * pi_17_3_p11 z + pi_17_3_p12 z := by
+  unfold pi_17_3_p10 pi_17_3_q10 pi_17_3_p11 pi_17_3_p12; ring
+
+/-- Stated norm N(pi_17_3) = -2015993900449 (transcript; sympy resultant check). -/
+
+/- PRS chain for pi_P_1: degrees [13, 12, 11, 10, 1, 0], leading coeffs ['1', '-5', '46/25', '2525/2116', '29624/2525', '-758427058891453925/612062849929216'], final constant -758427058891453925/612062849929216. -/
+def pi_P_1_p0 (z : ℚ) : ℚ := (4 : ℚ) + (4 : ℚ) * z + (4 : ℚ) * z ^ 2 + (4 : ℚ) * z ^ 3 + (4 : ℚ) * z ^ 4 + (4 : ℚ) * z ^ 5 + (4 : ℚ) * z ^ 6 + (4 : ℚ) * z ^ 7 + (4 : ℚ) * z ^ 8 + (4 : ℚ) * z ^ 9 + (4 : ℚ) * z ^ 10 + (4 : ℚ) * z ^ 11 + (4 : ℚ) * z ^ 12 + (1 : ℚ) * z ^ 13
+def pi_P_1_p1 (z : ℚ) : ℚ := (19 : ℚ) + (9 : ℚ) * z + (-14 : ℚ) * z ^ 2 + (-8 : ℚ) * z ^ 3 + (11 : ℚ) * z ^ 4 + (1 : ℚ) * z ^ 5 + (-22 : ℚ) * z ^ 6 + (-16 : ℚ) * z ^ 7 + (3 : ℚ) * z ^ 8 + (-7 : ℚ) * z ^ 9 + (-30 : ℚ) * z ^ 10 + (-24 : ℚ) * z ^ 11 + (-5 : ℚ) * z ^ 12
+def pi_P_1_p2 (z : ℚ) : ℚ := (24/25 : ℚ) + (159/25 : ℚ) * z + (201/25 : ℚ) * z ^ 2 + (62/25 : ℚ) * z ^ 3 + (16/25 : ℚ) * z ^ 4 + (151/25 : ℚ) * z ^ 5 + (193/25 : ℚ) * z ^ 6 + (54/25 : ℚ) * z ^ 7 + (8/25 : ℚ) * z ^ 8 + (143/25 : ℚ) * z ^ 9 + (37/5 : ℚ) * z ^ 10 + (46/25 : ℚ) * z ^ 11
+def pi_P_1_p3 (z : ℚ) : ℚ := (11125/529 : ℚ) + (53025/2116 : ℚ) * z + (42925/2116 : ℚ) * z ^ 2 + (10100/529 : ℚ) * z ^ 3 + (10100/529 : ℚ) * z ^ 4 + (32825/2116 : ℚ) * z ^ 5 + (22725/2116 : ℚ) * z ^ 6 + (5050/529 : ℚ) * z ^ 7 + (5050/529 : ℚ) * z ^ 8 + (12625/2116 : ℚ) * z ^ 9 + (2525/2116 : ℚ) * z ^ 10
+def pi_P_1_p4 (z : ℚ) : ℚ := (82524/2525 : ℚ) + (29624/2525 : ℚ) * z
+def pi_P_1_p5 (z : ℚ) : ℚ := (-758427058891453925/612062849929216 : ℚ)
+def pi_P_1_q0 (z : ℚ) : ℚ := (4/25 : ℚ) + (-1/5 : ℚ) * z
+theorem pi_P_1_step0 (z : ℚ) :
+    pi_P_1_p0 z = pi_P_1_q0 z * pi_P_1_p1 z + pi_P_1_p2 z := by
+  unfold pi_P_1_p0 pi_P_1_q0 pi_P_1_p1 pi_P_1_p2; ring
+
+def pi_P_1_q1 (z : ℚ) : ℚ := (-4475/2116 : ℚ) + (-125/46 : ℚ) * z
+theorem pi_P_1_step1 (z : ℚ) :
+    pi_P_1_p1 z = pi_P_1_q1 z * pi_P_1_p2 z + pi_P_1_p3 z := by
+  unfold pi_P_1_p1 pi_P_1_q1 pi_P_1_p2 pi_P_1_p3; ring
+
+def pi_P_1_q2 (z : ℚ) : ℚ := (-19044/12625 : ℚ) + (97336/63125 : ℚ) * z
+theorem pi_P_1_step2 (z : ℚ) :
+    pi_P_1_p2 z = pi_P_1_q2 z * pi_P_1_p3 z + pi_P_1_p4 z := by
+  unfold pi_P_1_p2 pi_P_1_q2 pi_P_1_p3 pi_P_1_p4; ring
+
+def pi_P_1_q3 (z : ℚ) : ℚ := (49936658971042614375/1295124990450221056 : ℚ) + (-1209497183502450625/92508927889301504 : ℚ) * z + (35114141095004375/6607780563521536 : ℚ) * z ^ 2 + (-624638706460625/471984325965824 : ℚ) * z ^ 3 + (1552649580625/1465789832192 : ℚ) * z ^ 4 + (227322909375/2408083295744 : ℚ) * z ^ 5 + (50692594375/172005949696 : ℚ) * z ^ 6 + (2288849375/12286139264 : ℚ) * z ^ 7 + (197644375/877581376 : ℚ) * z ^ 8 + (6375625/62684384 : ℚ) * z ^ 9
+theorem pi_P_1_step3 (z : ℚ) :
+    pi_P_1_p3 z = pi_P_1_q3 z * pi_P_1_p4 z + pi_P_1_p5 z := by
+  -- `<;>` not `;`: check2 reported `ring` as "unexpected tactic",
+  -- i.e. `unfold` (simp-based, may close by rfl) left no goal for a
+  -- sequenced tactic; `<;>` applies `ring` to any remaining goals
+  -- and is a no-op if there are none.  Identity re-verified in
+  -- Python (exact fractions) 2026-12-19.
+  unfold pi_P_1_p3 pi_P_1_q3 pi_P_1_p4 pi_P_1_p5 <;> ring
+
+/- Stated norm N(pi_30337082355658157_1) = -30337082355658157 (transcript; sympy resultant check).
+   (Regular comment, not a doc comment: it was stacked directly
+   above the doc comment for `piP_norm_arithmetic`, which is the
+   v6 parse error at 1052 -- a doc comment must precede a
+   declaration.  Do NOT write the doc-comment opener literally
+   here: Lean block comments nest, so it would leave this comment
+   unterminated and comment out the rest of the file, which is
+   exactly the check2 error at 1190.) -/
+
+
+/-- Norm values not inlined as PRS chains (coefficient growth, see
+header): N(pi_P_2) = P^2, N(pi_P_3) = -P^4, N(pi_P_4) = -P^5.
+Arithmetic of the stated values: -/
+theorem piP_norm_arithmetic :
+    P ^ 2 = 920338565853985472248472640636649 ∧
+    P ^ 4 = 847023075798170753849304453862035288785458806671605315972041949201 ∧
+    P ^ 5 = 25696208807631987684376879145122059035241147304017685122522197230369674661515282557 := by
+  norm_num [P]
+
+
+/-! ## (D) Factorisations of g mod 17 and mod P
+
+Product identities over ZMod p, `ring`-checkable.  Factor degrees
+17: 1 (e=2), 1, 10 in factormod order (z+4)^2, (z+14), h10 - note
+this order differs from the bnf prime-ideal order (1,1),(2,1),(1,10)
+in the transcript; residue/valuation coordinates must use ONE
+fixed order when this is wired in.  P: 1 (e=2), 2, 4, 5. -/
+
+theorem g_factor_mod17 (z : ZMod 17) :
+    (z ^ 13 + 4 * (z ^ 12 + z ^ 11 + z ^ 10 + z ^ 9 + z ^ 8 + z ^ 7 +
+      z ^ 6 + z ^ 5 + z ^ 4 + z ^ 3 + z ^ 2 + z + 1) : ZMod 17) =
+    (z + 4) ^ 2 * (z + 14) *
+      (z ^ 10 + 16 * z ^ 9 + 10 * z ^ 7 + 8 * z ^ 6 + 10 * z ^ 5 +
+       5 * z ^ 4 + z ^ 3 + 9 * z ^ 2 + 3 * z + 7) := by
+  -- `ring` does not reduce numerals in characteristic 17: after
+  -- `ring_nf` every RHS coefficient is the unreduced integer
+  -- (1568, 2554, ...) congruent to 4 mod 17 (v6 log goal).
+  -- Reduce them explicitly; then both sides are identical.
+  ring_nf
+  simp only [(by decide : (1568 : ZMod 17) = 4),
+    (by decide : (2554 : ZMod 17) = 4),
+    (by decide : (1449 : ZMod 17) = 4),
+    (by decide : (2911 : ZMod 17) = 4),
+    (by decide : (3183 : ZMod 17) = 4),
+    (by decide : (3489 : ZMod 17) = 4),
+    (by decide : (1466 : ZMod 17) = 4),
+    (by decide : (3812 : ZMod 17) = 4),
+    (by decide : (2282 : ZMod 17) = 4),
+    (by decide : (480 : ZMod 17) = 4),
+    (by decide : (38 : ZMod 17) = 4)]
+
+
+theorem g_factor_modP (z : ZMod P) :
+    (z ^ 13 + 4 * (z ^ 12 + z ^ 11 + z ^ 10 + z ^ 9 + z ^ 8 + z ^ 7 +
+      z ^ 6 + z ^ 5 + z ^ 4 + z ^ 3 + z ^ 2 + z + 1) : ZMod P) =
+    (z + 10834672269877916) ^ 2 *
+      (z ^ 2 + 6603061861840306 * z + 1466007346845110) *
+      (z ^ 4 + 27871518014919446 * z ^ 3 + 26898302809395411 * z ^ 2 + 18419103009262977 * z + 7557597912793864) *
+      (z ^ 5 + 4530240294800734 * z ^ 4 + 16283576872494670 * z ^ 3 + 19745991205897273 * z ^ 2 +
+       28065914531553609 * z + 288582705278375) := by
+  -- As mod 17: `ring` does not reduce numerals mod P, so after
+  -- `ring_nf` the RHS coefficients are the unreduced integers
+  -- below, each congruent to 4 mod P (verified in Python against
+  -- the v6 log goal; `decide` re-verifies each in the kernel).
+  ring_nf
+  simp only [
+    (by decide : (375337353868557828885802680350137618689262624891060447636877105870301398560000 : ZMod P) = 4),
+    (by decide : (39108499004519339037139455878393642379249271829553707415597909804778296929360160 : ZMod P) = 4),
+    (by decide : (284516776208555480541641954626667275350374638590622373223978754403694610628685856 : ZMod P) = 4),
+    (by decide : (737469974543076286443765005691858424123487663227834696802459303562070192576335098 : ZMod P) = 4),
+    (by decide : (1252246875177141189399054986631401625665325601497018765784601116967010490534113138 : ZMod P) = 4),
+    (by decide : (1461514809537548693357244816501025322911413195442626313870187206834847134860743359 : ZMod P) = 4),
+    (by decide : (929860078543213757925209912754180288536763016598690967848123273563007049003305558 : ZMod P) = 4),
+    (by decide : (467977207862251798982082762528767913338760921214881142885986942411885185121249620 : ZMod P) = 4),
+    (by decide : (97872072796505304515560757516977940472826492302597867900118830698163689617293852 : ZMod P) = 4),
+    (by decide : (58004395566888208957810537494023999725962303567027942346337706941 : ZMod P) = 4),
+    (by decide : (12784760737408124164406447982724803686505202733250 : ZMod P) = 4),
+    (by decide : (1302814498744357046539055769741043 : ZMod P) = 4),
+    (by decide : (60674164711316318 : ZMod P) = 4)]
+
+
+/-! ## Labelled bridges: general lemmas, not descent theory
+
+These are the exact non-finite inputs needed to read the finite
+certificates above as number theory.  Each is a standard general
+lemma with a Mathlib route noted; none is G1/G4/G5/G6 descent.
+WARNING: the fields below are `True` placeholders carrying NO
+content (the real statements need Polynomial ℚ / resultant /
+Kummer-Dedekind language and imports).  They are NOT labelled
+obligations in the companion file's sense and must not be cited
+as discharging anything; restate with real propositions before
+wiring into C7SelmerCertificate. -/
+
+structure FiniteCertBridge where
+  /-- Rabin mod 5 (section B identities) => g irreducible over Q.
+  Route: map identities to (ZMod 5)[X]; an irreducible factor has
+  degree dividing 13 (`natDegree_dvd_of_dvd_X_pow_card_pow_sub_X`
+  applied to x^(5^13) - x) and degree != 1 (Bezout gcd with
+  x^5 - x), so degree 13; `Polynomial.Monic.irreducible_of_irreducible_map`
+  lifts to Z, Gauss to Q.  Statement here is intentionally in the
+  elementary function language of the companion file; the checked
+  version should restate with `Polynomial ℚ`. -/
+  rabin_bridge : True
+  /-- Generic PRS resultant step + norm = resultant (section C).
+  Route: `resultant_add_mul_left`, `resultant_add_left_deg`,
+  `resultant_C_left/right`; norm via roots product
+  `resultant_eq_prod_roots_sub` or charpoly of multiplication. -/
+  resultant_of_prs : True
+  /-- Factor irreducibility mod 17/P, residue Legendre values,
+  pi valuations at odd primes (Kummer-Dedekind, Mathlib
+  `NumberField.Ideal.KummerDedekind`; index prime to 17 and P
+  since disc g / disc K = 2^12), vec2 rows from truncated
+  pi-adic ring identities + 1 + p^27 subset squares in K_2. -/
+  local_finite_readings : True
+
+/-! ## Refactor note: discharging `dim_eq_one_of_two`
+
+As stated in `C7SelmerCertificate`, `SelmerClass` is an arbitrary
+`Type` and `selmer_dim` an arbitrary natural, so the field cannot
+be proved - it is packaging.  Refactor: require
+`[AddCommGroup SelmerClass] [Module (ZMod 2) SelmerClass]
+[Finite SelmerClass]` and define `selmer_dim := Module.finrank
+(ZMod 2) SelmerClass`; then card = 2 gives finrank = 1 by
+card = 2 ^ finrank (basis counting).  Likewise `rank` should be
+`Module.finrank ℚ (J(ℚ) ⊗ ℚ)` once a Jacobian exists - until then
+`rank_le_selmer` and `rank_ge_one` remain labelled G6 inputs, with
+finite parts: point (X, y) = (1, 0) satisfies X^2 = f(y) (f(0) = 1,
+`norm_num`), and vec2(-z) = 4352 = vec2(fu1*fu5*fu6) (companion
+file, `basis_vec2_xor`, checked). -/
+
+theorem c7_point : (1 : ℚ) ^ 2 =
+    1 + 4 * ((0 : ℚ) + 0 ^ 2 + 0 ^ 3 + 0 ^ 4 + 0 ^ 5 + 0 ^ 6 + 0 ^ 7 +
+      0 ^ 8 + 0 ^ 9 + 0 ^ 10 + 0 ^ 11 + 0 ^ 12 + 0 ^ 13) := by norm_num
+
+end GoormaghtighH2C7FiniteCerts

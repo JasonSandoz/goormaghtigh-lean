@@ -1,0 +1,823 @@
+/tmp/r1h2_wave/h2_c7_root_data.lean:221:30: warning: Variable name `hxv` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hxv
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:224:5: warning: Variable name `hyv'` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hyv'
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:461:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/tmp/r1h2_wave/h2_c7_root_data.lean:493:8: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/tmp/r1h2_wave/h2_c7_root_data.lean:622:4: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:629:4: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:795:52: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:796:46: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:812:52: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:813:46: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:829:51: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:830:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:1412:32: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:1412:32: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:1581:35: warning: Variable name `hxv` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hxv
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:1620:34: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:1620:34: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:1883:6: error: Application type mismatch: The argument
+  errGe_approx_mul b0_approx b0_errGe bp0_errGe
+    (errGe_approx_mul (errGe_approx_pow u0_approx_big u0_errGe ubig0_errGe ?m.1037 ?m.1038)
+      (errGe_pow_of_errGe u0_errGe 2) (errGe_pow_of_errGe ubig0_errGe 2) (errGe_mono ?m.1049 u2_approx_big) u2_errGe
+      ubig2_errGe ?m.1051 ?m.1052)
+    (errGe_mul (errGe_pow_of_errGe u0_errGe 2) u2_errGe) (errGe_mul (errGe_pow_of_errGe ubig0_errGe 2) ubig2_errGe)
+    ?m.1069 ?m.1070
+has type
+  ErrGe 13 (↑b0 * (u0 ^ 2 * u2) - ↑bp0 * (3228 ^ 2 * 672))
+but is expected to have type
+  ErrGe 13 (u2 - 672)
+in the application
+  errGe_approx_mul ?m.982 ?m.990 ?m.998
+    (errGe_approx_mul b0_approx b0_errGe bp0_errGe
+      (errGe_approx_mul (errGe_approx_pow u0_approx_big u0_errGe ubig0_errGe ?m.1037 ?m.1038)
+        (errGe_pow_of_errGe u0_errGe 2) (errGe_pow_of_errGe ubig0_errGe 2) (errGe_mono ?m.1049 u2_approx_big) u2_errGe
+        ubig2_errGe ?m.1051 ?m.1052)
+      (errGe_mul (errGe_pow_of_errGe u0_errGe 2) u2_errGe) (errGe_mul (errGe_pow_of_errGe ubig0_errGe 2) ubig2_errGe)
+      ?m.1069 ?m.1070)
+/tmp/r1h2_wave/h2_c7_root_data.lean:1891:245: error: Application type mismatch: The argument
+  errGe_approx_mul b0_approx b0_errGe bp0_errGe
+    (errGe_approx_mul u0_approx_big u0_errGe ubig0_errGe
+      (errGe_mono ?m.1167 (errGe_approx_pow u1_approx_big u1_errGe ubig1_errGe ?m.1177 ?m.1178))
+      (errGe_pow_of_errGe u1_errGe 2) (errGe_pow_of_errGe ubig1_errGe 2) ?m.1187 ?m.1188)
+    (errGe_mul u0_errGe (errGe_pow_of_errGe u1_errGe 2)) (errGe_mul ubig0_errGe (errGe_pow_of_errGe ubig1_errGe 2))
+    ?m.1205 ?m.1206
+has type
+  ErrGe 13 (↑b0 * (u0 * u1 ^ 2) - ↑bp0 * (3228 * 1668 ^ 2))
+but is expected to have type
+  ErrGe 13 (u1 ^ 2 - 1668 ^ 2)
+in the application
+  errGe_approx_mul ?m.1118 ?m.1126 ?m.1134
+    (errGe_approx_mul b0_approx b0_errGe bp0_errGe
+      (errGe_approx_mul u0_approx_big u0_errGe ubig0_errGe
+        (errGe_mono ?m.1167 (errGe_approx_pow u1_approx_big u1_errGe ubig1_errGe ?m.1177 ?m.1178))
+        (errGe_pow_of_errGe u1_errGe 2) (errGe_pow_of_errGe ubig1_errGe 2) ?m.1187 ?m.1188)
+      (errGe_mul u0_errGe (errGe_pow_of_errGe u1_errGe 2)) (errGe_mul ubig0_errGe (errGe_pow_of_errGe ubig1_errGe 2))
+      ?m.1205 ?m.1206)
+/tmp/r1h2_wave/h2_c7_root_data.lean:1899:58: error: Application type mismatch: The argument
+  errGe_zero_intCast 3
+has type
+  ErrGe 0 ↑3
+but is expected to have type
+  ErrGe 0 (↑3 * ↑b0 * u0 * u1)
+in the application
+  errGe_approx_mul ?m.1254 (errGe_zero_intCast 3)
+/tmp/r1h2_wave/h2_c7_root_data.lean:1911:282: error: Application type mismatch: The argument
+  errGe_approx_mul b0_approx b0_errGe bp0_errGe
+    (errGe_approx_mul u0_approx_big u0_errGe ubig0_errGe
+      (errGe_mono ?m.1475 (errGe_approx_pow u2_approx_big u2_errGe ubig2_errGe ?m.1485 ?m.1486))
+      (errGe_pow_of_errGe u2_errGe 4) (errGe_pow_of_errGe ubig2_errGe 4) ?m.1495 ?m.1496)
+    (errGe_mul u0_errGe (errGe_pow_of_errGe u2_errGe 4)) (errGe_mul ubig0_errGe (errGe_pow_of_errGe ubig2_errGe 4))
+    ?m.1513 ?m.1514
+has type
+  ErrGe 26 (↑b0 * (u0 * u2 ^ 4) - ↑bp0 * (3228 * 672 ^ 4))
+but is expected to have type
+  ErrGe 26 (u2 ^ 4 - 672 ^ 4)
+in the application
+  errGe_approx_mul ?m.1426 ?m.1434 ?m.1442
+    (errGe_approx_mul b0_approx b0_errGe bp0_errGe
+      (errGe_approx_mul u0_approx_big u0_errGe ubig0_errGe
+        (errGe_mono ?m.1475 (errGe_approx_pow u2_approx_big u2_errGe ubig2_errGe ?m.1485 ?m.1486))
+        (errGe_pow_of_errGe u2_errGe 4) (errGe_pow_of_errGe ubig2_errGe 4) ?m.1495 ?m.1496)
+      (errGe_mul u0_errGe (errGe_pow_of_errGe u2_errGe 4)) (errGe_mul ubig0_errGe (errGe_pow_of_errGe ubig2_errGe 4))
+      ?m.1513 ?m.1514)
+/tmp/r1h2_wave/h2_c7_root_data.lean:1919:57: error: Application type mismatch: The argument
+  errGe_zero_intCast 1
+has type
+  ErrGe 0 ↑1
+but is expected to have type
+  ErrGe 0 (↑1 * ↑b1)
+in the application
+  errGe_approx_mul ?m.1562 (errGe_zero_intCast 1)
+/tmp/r1h2_wave/h2_c7_root_data.lean:1923:277: error: Application type mismatch: The argument
+  errGe_approx_mul b1_approx b1_errGe bp1_errGe
+    (errGe_approx_mul u0_approx_big u0_errGe ubig0_errGe
+      (errGe_approx_mul u1_approx_big u1_errGe ubig1_errGe (errGe_mono ?m.1709 u2_approx_big) u2_errGe ubig2_errGe
+        ?m.1711 ?m.1712)
+      (errGe_mul u1_errGe u2_errGe) (errGe_mul ubig1_errGe ubig2_errGe) ?m.1721 ?m.1722)
+    (errGe_mul u0_errGe (errGe_mul u1_errGe u2_errGe)) (errGe_mul ubig0_errGe (errGe_mul ubig1_errGe ubig2_errGe))
+    ?m.1739 ?m.1740
+has type
+  ErrGe 11 (↑b1 * (u0 * (u1 * u2)) - ↑bp1 * (3228 * (1668 * 672)))
+but is expected to have type
+  ErrGe 11 (u2 - 672)
+in the application
+  errGe_approx_mul ?m.1646 ?m.1654 ?m.1662
+    (errGe_approx_mul b1_approx b1_errGe bp1_errGe
+      (errGe_approx_mul u0_approx_big u0_errGe ubig0_errGe
+        (errGe_approx_mul u1_approx_big u1_errGe ubig1_errGe (errGe_mono ?m.1709 u2_approx_big) u2_errGe ubig2_errGe
+          ?m.1711 ?m.1712)
+        (errGe_mul u1_errGe u2_errGe) (errGe_mul ubig1_errGe ubig2_errGe) ?m.1721 ?m.1722)
+      (errGe_mul u0_errGe (errGe_mul u1_errGe u2_errGe)) (errGe_mul ubig0_errGe (errGe_mul ubig1_errGe ubig2_errGe))
+      ?m.1739 ?m.1740)
+/tmp/r1h2_wave/h2_c7_root_data.lean:1932:6: error: Application type mismatch: The argument
+  errGe_zero_intCast 1
+has type
+  ErrGe 0 ↑1
+but is expected to have type
+  ErrGe 0 (↑1 * ↑b1 * u0)
+in the application
+  errGe_approx_mul ?m.1788 (errGe_zero_intCast 1)
+/tmp/r1h2_wave/h2_c7_root_data.lean:1940:53: error: Application type mismatch: The argument
+  errGe_zero_intCast 1
+has type
+  ErrGe 0 ↑1
+but is expected to have type
+  ErrGe 0 (↑1 * ↑b2 * u0)
+in the application
+  errGe_approx_mul ?m.1912 (errGe_zero_intCast 1)
+/tmp/r1h2_wave/h2_c7_root_data.lean:1945:190: error: Application type mismatch: The argument
+  errGe_approx_mul b2_approx b2_errGe bp2_errGe
+    (errGe_approx_mul u0_approx_big u0_errGe ubig0_errGe
+      (errGe_mono ?m.2051 (errGe_approx_pow u2_approx_big u2_errGe ubig2_errGe ?m.2061 ?m.2062))
+      (errGe_pow_of_errGe u2_errGe 2) (errGe_pow_of_errGe ubig2_errGe 2) ?m.2071 ?m.2072)
+    (errGe_mul u0_errGe (errGe_pow_of_errGe u2_errGe 2)) (errGe_mul ubig0_errGe (errGe_pow_of_errGe ubig2_errGe 2))
+    ?m.2089 ?m.2090
+has type
+  ErrGe 13 (↑b2 * (u0 * u2 ^ 2) - ↑bp2 * (3228 * 672 ^ 2))
+but is expected to have type
+  ErrGe 13 (u2 ^ 2 - 672 ^ 2)
+in the application
+  errGe_approx_mul ?m.2002 ?m.2010 ?m.2018
+    (errGe_approx_mul b2_approx b2_errGe bp2_errGe
+      (errGe_approx_mul u0_approx_big u0_errGe ubig0_errGe
+        (errGe_mono ?m.2051 (errGe_approx_pow u2_approx_big u2_errGe ubig2_errGe ?m.2061 ?m.2062))
+        (errGe_pow_of_errGe u2_errGe 2) (errGe_pow_of_errGe ubig2_errGe 2) ?m.2071 ?m.2072)
+      (errGe_mul u0_errGe (errGe_pow_of_errGe u2_errGe 2)) (errGe_mul ubig0_errGe (errGe_pow_of_errGe ubig2_errGe 2))
+      ?m.2089 ?m.2090)
+/tmp/r1h2_wave/h2_c7_root_data.lean:1953:57: error: Application type mismatch: The argument
+  errGe_zero_intCast 1
+has type
+  ErrGe 0 ↑1
+but is expected to have type
+  ErrGe 0 (↑1 * ↑b3 * u0)
+in the application
+  errGe_approx_mul ?m.2138 (errGe_zero_intCast 1)
+/tmp/r1h2_wave/h2_c7_root_data.lean:1957:267: error: Application type mismatch: The argument
+  errGe_approx_mul b4_approx b4_errGe bp4_errGe (errGe_mono ?m.2260 u0_approx_big) u0_errGe ubig0_errGe ?m.2262 ?m.2263
+has type
+  ErrGe 10 (↑b4 * u0 - ↑bp4 * 3228)
+but is expected to have type
+  ErrGe 10 (u0 - 3228)
+in the application
+  errGe_approx_mul ?m.2225 ?m.2233 ?m.2241
+    (errGe_approx_mul b4_approx b4_errGe bp4_errGe (errGe_mono ?m.2260 u0_approx_big) u0_errGe ubig0_errGe ?m.2262
+      ?m.2263)
+/tmp/r1h2_wave/h2_c7_root_data.lean:1882:16: error: Type mismatch: After simplification, term
+  errGe_zero 100
+ has type
+  ErrGe 100 0
+but is expected to have type
+  ErrGe 100 (-(2 * ↑b0 * u0 ^ 2) + 2 * ↑bp0 * 3228 ^ 2)
+/tmp/r1h2_wave/h2_c7_root_data.lean:1891:169: error: Type mismatch: After simplification, term
+  errGe_zero 100
+ has type
+  ErrGe 100 0
+but is expected to have type
+  ErrGe 100 (-(↑b0 * u0) + ↑bp0 * 3228)
+/tmp/r1h2_wave/h2_c7_root_data.lean:1899:30: error: Type mismatch: After simplification, term
+  errGe_zero 100
+ has type
+  ErrGe 100 0
+but is expected to have type
+  ErrGe 100 (3 * ↑b0 * u0 * u1 - 3 * ↑bp0 * 3228 * 1668)
+/tmp/r1h2_wave/h2_c7_root_data.lean:1911:206: error: Type mismatch: After simplification, term
+  errGe_zero 100
+ has type
+  ErrGe 100 0
+but is expected to have type
+  ErrGe 100 (-(↑b0 * u0) + ↑bp0 * 3228)
+/tmp/r1h2_wave/h2_c7_root_data.lean:1919:29: error: Type mismatch: After simplification, term
+  errGe_zero 100
+ has type
+  ErrGe 100 0
+but is expected to have type
+  ErrGe 100 (↑b1 - ↑bp1)
+/tmp/r1h2_wave/h2_c7_root_data.lean:1923:201: error: Type mismatch: After simplification, term
+  errGe_zero 100
+ has type
+  ErrGe 100 0
+but is expected to have type
+  ErrGe 100 (-(2 * ↑b1 * u0 * u1) + 2 * ↑bp1 * 3228 * 1668)
+/tmp/r1h2_wave/h2_c7_root_data.lean:1931:56: error: Type mismatch: After simplification, term
+  errGe_zero 100
+ has type
+  ErrGe 100 0
+but is expected to have type
+  ErrGe 100 (↑b1 * u0 - ↑bp1 * 3228)
+/tmp/r1h2_wave/h2_c7_root_data.lean:1940:25: error: Type mismatch: After simplification, term
+  errGe_zero 100
+ has type
+  ErrGe 100 0
+but is expected to have type
+  ErrGe 100 (↑b2 * u0 - ↑bp2 * 3228)
+/tmp/r1h2_wave/h2_c7_root_data.lean:1945:114: error: Type mismatch: After simplification, term
+  errGe_zero 100
+ has type
+  ErrGe 100 0
+but is expected to have type
+  ErrGe 100 (-(↑b2 * u0) + ↑bp2 * 3228)
+/tmp/r1h2_wave/h2_c7_root_data.lean:1953:29: error: Type mismatch: After simplification, term
+  errGe_zero 100
+ has type
+  ErrGe 100 0
+but is expected to have type
+  ErrGe 100 (↑b3 * u0 - ↑bp3 * 3228)
+/tmp/r1h2_wave/h2_c7_root_data.lean:1957:191: error: Type mismatch: After simplification, term
+  errGe_zero 100
+ has type
+  ErrGe 100 0
+but is expected to have type
+  ErrGe 100 (-↑b4 + ↑bp4)
+/tmp/r1h2_wave/h2_c7_root_data.lean:1957:244: error: Type mismatch
+  ?m.2240 - 1
+has type
+  ℕ
+of sort `Type` but is expected to have type
+  ErrGe 0 (↑(-1) * ↑bp4)
+of sort `Prop`
+/tmp/r1h2_wave/h2_c7_root_data.lean:1987:44: error: Application type mismatch: The argument
+  errGe_zero_intCast 1
+has type
+  ErrGe 0 ↑1
+but is expected to have type
+  ErrGe 0 (↑1 * ↑b0)
+in the application
+  errGe_approx_mul ?m.3763 (errGe_zero_intCast 1)
+/tmp/r1h2_wave/h2_c7_root_data.lean:1991:277: error: Application type mismatch: The argument
+  errGe_approx_mul b0_approx b0_errGe bp0_errGe
+    (errGe_approx_mul u0_approx_big u0_errGe ubig0_errGe
+      (errGe_approx_mul u1_approx_big u1_errGe ubig1_errGe (errGe_mono ?m.3910 u2_approx_big) u2_errGe ubig2_errGe
+        ?m.3912 ?m.3913)
+      (errGe_mul u1_errGe u2_errGe) (errGe_mul ubig1_errGe ubig2_errGe) ?m.3922 ?m.3923)
+    (errGe_mul u0_errGe (errGe_mul u1_errGe u2_errGe)) (errGe_mul ubig0_errGe (errGe_mul ubig1_errGe ubig2_errGe))
+    ?m.3940 ?m.3941
+has type
+  ErrGe 13 (↑b0 * (u0 * (u1 * u2)) - ↑bp0 * (3228 * (1668 * 672)))
+but is expected to have type
+  ErrGe 13 (u2 - 672)
+in the application
+  errGe_approx_mul ?m.3847 ?m.3855 ?m.3863
+    (errGe_approx_mul b0_approx b0_errGe bp0_errGe
+      (errGe_approx_mul u0_approx_big u0_errGe ubig0_errGe
+        (errGe_approx_mul u1_approx_big u1_errGe ubig1_errGe (errGe_mono ?m.3910 u2_approx_big) u2_errGe ubig2_errGe
+          ?m.3912 ?m.3913)
+        (errGe_mul u1_errGe u2_errGe) (errGe_mul ubig1_errGe ubig2_errGe) ?m.3922 ?m.3923)
+      (errGe_mul u0_errGe (errGe_mul u1_errGe u2_errGe)) (errGe_mul ubig0_errGe (errGe_mul ubig1_errGe ubig2_errGe))
+      ?m.3940 ?m.3941)
+/tmp/r1h2_wave/h2_c7_root_data.lean:2000:6: error: Application type mismatch: The argument
+  errGe_zero_intCast 1
+has type
+  ErrGe 0 ↑1
+but is expected to have type
+  ErrGe 0 (↑1 * ↑b0 * u0)
+in the application
+  errGe_approx_mul ?m.3989 (errGe_zero_intCast 1)
+/tmp/r1h2_wave/h2_c7_root_data.lean:2009:10: error: Application type mismatch: The argument
+  errGe_approx_mul b0_approx b0_errGe bp0_errGe
+    (errGe_mono ?m.4148 (errGe_approx_pow u1_approx_big u1_errGe ubig1_errGe ?m.4158 ?m.4159))
+    (errGe_pow_of_errGe u1_errGe 3) (errGe_pow_of_errGe ubig1_errGe 3) ?m.4168 ?m.4169
+has type
+  ErrGe 13 (↑b0 * u1 ^ 3 - ↑bp0 * 1668 ^ 3)
+but is expected to have type
+  ErrGe 13 (u1 ^ 3 - 1668 ^ 3)
+in the application
+  errGe_approx_mul ?m.4113 ?m.4121 ?m.4129
+    (errGe_approx_mul b0_approx b0_errGe bp0_errGe
+      (errGe_mono ?m.4148 (errGe_approx_pow u1_approx_big u1_errGe ubig1_errGe ?m.4158 ?m.4159))
+      (errGe_pow_of_errGe u1_errGe 3) (errGe_pow_of_errGe ubig1_errGe 3) ?m.4168 ?m.4169)
+/tmp/r1h2_wave/h2_c7_root_data.lean:2012:230: error: Application type mismatch: The argument
+  errGe_zero_intCast 3
+has type
+  ErrGe 0 ↑3
+but is expected to have type
+  ErrGe 0 (↑3 * ↑b0 * u1 ^ 2)
+in the application
+  errGe_approx_mul ?m.4209 (errGe_zero_intCast 3)
+/tmp/r1h2_wave/h2_c7_root_data.lean:2024:54: error: Application type mismatch: The argument
+  errGe_approx_mul b0_approx b0_errGe bp0_errGe
+    (errGe_approx_mul u1_approx_big u1_errGe ubig1_errGe
+      (errGe_mono ?m.4416 (errGe_approx_pow u2_approx_big u2_errGe ubig2_errGe ?m.4426 ?m.4427))
+      (errGe_pow_of_errGe u2_errGe 4) (errGe_pow_of_errGe ubig2_errGe 4) ?m.4436 ?m.4437)
+    (errGe_mul u1_errGe (errGe_pow_of_errGe u2_errGe 4)) (errGe_mul ubig1_errGe (errGe_pow_of_errGe ubig2_errGe 4))
+    ?m.4454 ?m.4455
+has type
+  ErrGe 26 (↑b0 * (u1 * u2 ^ 4) - ↑bp0 * (1668 * 672 ^ 4))
+but is expected to have type
+  ErrGe 26 (u2 ^ 4 - 672 ^ 4)
+in the application
+  errGe_approx_mul ?m.4367 ?m.4375 ?m.4383
+    (errGe_approx_mul b0_approx b0_errGe bp0_errGe
+      (errGe_approx_mul u1_approx_big u1_errGe ubig1_errGe
+        (errGe_mono ?m.4416 (errGe_approx_pow u2_approx_big u2_errGe ubig2_errGe ?m.4426 ?m.4427))
+        (errGe_pow_of_errGe u2_errGe 4) (errGe_pow_of_errGe ubig2_errGe 4) ?m.4436 ?m.4437)
+      (errGe_mul u1_errGe (errGe_pow_of_errGe u2_errGe 4)) (errGe_mul ubig1_errGe (errGe_pow_of_errGe ubig2_errGe 4))
+      ?m.4454 ?m.4455)
+/tmp/r1h2_wave/h2_c7_root_data.lean:2032:53: error: Application type mismatch: The argument
+  errGe_zero_intCast 2
+has type
+  ErrGe 0 ↑2
+but is expected to have type
+  ErrGe 0 (↑2 * ↑b1 * u0)
+in the application
+  errGe_approx_mul ?m.4503 (errGe_zero_intCast 2)
+/tmp/r1h2_wave/h2_c7_root_data.lean:2037:190: error: Application type mismatch: The argument
+  errGe_approx_mul b1_approx b1_errGe bp1_errGe
+    (errGe_approx_mul u0_approx_big u0_errGe ubig0_errGe
+      (errGe_mono ?m.4642 (errGe_approx_pow u2_approx_big u2_errGe ubig2_errGe ?m.4652 ?m.4653))
+      (errGe_pow_of_errGe u2_errGe 2) (errGe_pow_of_errGe ubig2_errGe 2) ?m.4662 ?m.4663)
+    (errGe_mul u0_errGe (errGe_pow_of_errGe u2_errGe 2)) (errGe_mul ubig0_errGe (errGe_pow_of_errGe ubig2_errGe 2))
+    ?m.4680 ?m.4681
+has type
+  ErrGe 14 (↑b1 * (u0 * u2 ^ 2) - ↑bp1 * (3228 * 672 ^ 2))
+but is expected to have type
+  ErrGe 14 (u2 ^ 2 - 672 ^ 2)
+in the application
+  errGe_approx_mul ?m.4593 ?m.4601 ?m.4609
+    (errGe_approx_mul b1_approx b1_errGe bp1_errGe
+      (errGe_approx_mul u0_approx_big u0_errGe ubig0_errGe
+        (errGe_mono ?m.4642 (errGe_approx_pow u2_approx_big u2_errGe ubig2_errGe ?m.4652 ?m.4653))
+        (errGe_pow_of_errGe u2_errGe 2) (errGe_pow_of_errGe ubig2_errGe 2) ?m.4662 ?m.4663)
+      (errGe_mul u0_errGe (errGe_pow_of_errGe u2_errGe 2)) (errGe_mul ubig0_errGe (errGe_pow_of_errGe ubig2_errGe 2))
+      ?m.4680 ?m.4681)
+/tmp/r1h2_wave/h2_c7_root_data.lean:2046:10: error: Application type mismatch: The argument
+  errGe_approx_mul b1_approx b1_errGe bp1_errGe
+    (errGe_approx_mul (errGe_approx_pow u1_approx_big u1_errGe ubig1_errGe ?m.4784 ?m.4785)
+      (errGe_pow_of_errGe u1_errGe 2) (errGe_pow_of_errGe ubig1_errGe 2) (errGe_mono ?m.4796 u2_approx_big) u2_errGe
+      ubig2_errGe ?m.4798 ?m.4799)
+    (errGe_mul (errGe_pow_of_errGe u1_errGe 2) u2_errGe) (errGe_mul (errGe_pow_of_errGe ubig1_errGe 2) ubig2_errGe)
+    ?m.4816 ?m.4817
+has type
+  ErrGe 11 (↑b1 * (u1 ^ 2 * u2) - ↑bp1 * (1668 ^ 2 * 672))
+but is expected to have type
+  ErrGe 11 (u2 - 672)
+in the application
+  errGe_approx_mul ?m.4729 ?m.4737 ?m.4745
+    (errGe_approx_mul b1_approx b1_errGe bp1_errGe
+      (errGe_approx_mul (errGe_approx_pow u1_approx_big u1_errGe ubig1_errGe ?m.4784 ?m.4785)
+        (errGe_pow_of_errGe u1_errGe 2) (errGe_pow_of_errGe ubig1_errGe 2) (errGe_mono ?m.4796 u2_approx_big) u2_errGe
+        ubig2_errGe ?m.4798 ?m.4799)
+      (errGe_mul (errGe_pow_of_errGe u1_errGe 2) u2_errGe) (errGe_mul (errGe_pow_of_errGe ubig1_errGe 2) ubig2_errGe)
+      ?m.4816 ?m.4817)
+/tmp/r1h2_wave/h2_c7_root_data.lean:2054:198: error: Application type mismatch: The argument
+  errGe_zero_intCast 1
+has type
+  ErrGe 0 ↑1
+but is expected to have type
+  ErrGe 0 (↑1 * ↑b1 * u1)
+in the application
+  errGe_approx_mul ?m.4865 (errGe_zero_intCast 1)
+/tmp/r1h2_wave/h2_c7_root_data.lean:2062:53: error: Application type mismatch: The argument
+  errGe_zero_intCast 1
+has type
+  ErrGe 0 ↑1
+but is expected to have type
+  ErrGe 0 (↑1 * ↑b2 * u0)
+in the application
+  errGe_approx_mul ?m.4989 (errGe_zero_intCast 1)
+/tmp/r1h2_wave/h2_c7_root_data.lean:2067:141: error: Application type mismatch: The argument
+  errGe_zero_intCast 1
+has type
+  ErrGe 0 ↑1
+but is expected to have type
+  ErrGe 0 (↑1 * ↑b2)
+in the application
+  errGe_approx_mul ?m.5079 (errGe_zero_intCast 1)
+/tmp/r1h2_wave/h2_c7_root_data.lean:2070:267: error: Application type mismatch: The argument
+  errGe_approx_mul b2_approx b2_errGe bp2_errGe
+    (errGe_approx_mul u1_approx_big u1_errGe ubig1_errGe
+      (errGe_mono ?m.5212 (errGe_approx_pow u2_approx_big u2_errGe ubig2_errGe ?m.5222 ?m.5223))
+      (errGe_pow_of_errGe u2_errGe 2) (errGe_pow_of_errGe ubig2_errGe 2) ?m.5232 ?m.5233)
+    (errGe_mul u1_errGe (errGe_pow_of_errGe u2_errGe 2)) (errGe_mul ubig1_errGe (errGe_pow_of_errGe ubig2_errGe 2))
+    ?m.5250 ?m.5251
+has type
+  ErrGe 13 (↑b2 * (u1 * u2 ^ 2) - ↑bp2 * (1668 * 672 ^ 2))
+but is expected to have type
+  ErrGe 13 (u2 ^ 2 - 672 ^ 2)
+in the application
+  errGe_approx_mul ?m.5163 ?m.5171 ?m.5179
+    (errGe_approx_mul b2_approx b2_errGe bp2_errGe
+      (errGe_approx_mul u1_approx_big u1_errGe ubig1_errGe
+        (errGe_mono ?m.5212 (errGe_approx_pow u2_approx_big u2_errGe ubig2_errGe ?m.5222 ?m.5223))
+        (errGe_pow_of_errGe u2_errGe 2) (errGe_pow_of_errGe ubig2_errGe 2) ?m.5232 ?m.5233)
+      (errGe_mul u1_errGe (errGe_pow_of_errGe u2_errGe 2)) (errGe_mul ubig1_errGe (errGe_pow_of_errGe ubig2_errGe 2))
+      ?m.5250 ?m.5251)
+/tmp/r1h2_wave/h2_c7_root_data.lean:2079:10: error: Application type mismatch: The argument
+  errGe_approx_mul b3_approx b3_errGe bp3_errGe (errGe_mono ?m.5334 u0_approx_big) u0_errGe ubig0_errGe ?m.5336 ?m.5337
+has type
+  ErrGe 11 (↑b3 * u0 - ↑bp3 * 3228)
+but is expected to have type
+  ErrGe 11 (u0 - 3228)
+in the application
+  errGe_approx_mul ?m.5299 ?m.5307 ?m.5315
+    (errGe_approx_mul b3_approx b3_errGe bp3_errGe (errGe_mono ?m.5334 u0_approx_big) u0_errGe ubig0_errGe ?m.5336
+      ?m.5337)
+/tmp/r1h2_wave/h2_c7_root_data.lean:2080:348: error: Application type mismatch: The argument
+  errGe_zero_intCast 1
+has type
+  ErrGe 0 ↑1
+but is expected to have type
+  ErrGe 0 (↑1 * ↑b3 * u1)
+in the application
+  errGe_approx_mul ?m.5369 (errGe_zero_intCast 1)
+/tmp/r1h2_wave/h2_c7_root_data.lean:2088:54: error: Application type mismatch: The argument
+  errGe_approx_mul b4_approx b4_errGe bp4_errGe (errGe_mono ?m.5491 u1_approx_big) u1_errGe ubig1_errGe ?m.5493 ?m.5494
+has type
+  ErrGe 8 (↑b4 * u1 - ↑bp4 * 1668)
+but is expected to have type
+  ErrGe 8 (u1 - 1668)
+in the application
+  errGe_approx_mul ?m.5456 ?m.5464 ?m.5472
+    (errGe_approx_mul b4_approx b4_errGe bp4_errGe (errGe_mono ?m.5491 u1_approx_big) u1_errGe ubig1_errGe ?m.5493
+      ?m.5494)
+/tmp/r1h2_wave/h2_c7_root_data.lean:1987:16: error: Type mismatch: After simplification, term
+  errGe_zero 100
+ has type
+  ErrGe 100 0
+but is expected to have type
+  ErrGe 100 (↑b0 - ↑bp0)
+/tmp/r1h2_wave/h2_c7_root_data.lean:1991:201: error: Type mismatch: After simplification, term
+  errGe_zero 100
+ has type
+  ErrGe 100 0
+but is expected to have type
+  ErrGe 100 (-(4 * ↑b0 * u0 * u1) + 4 * ↑bp0 * 3228 * 1668)
+/tmp/r1h2_wave/h2_c7_root_data.lean:1999:56: error: Type mismatch: After simplification, term
+  errGe_zero 100
+ has type
+  ErrGe 100 0
+but is expected to have type
+  ErrGe 100 (↑b0 * u0 - ↑bp0 * 3228)
+/tmp/r1h2_wave/h2_c7_root_data.lean:2008:29: error: Type mismatch: After simplification, term
+  errGe_zero 100
+ has type
+  ErrGe 100 0
+but is expected to have type
+  ErrGe 100 (-↑b0 + ↑bp0)
+/tmp/r1h2_wave/h2_c7_root_data.lean:2012:202: error: Type mismatch: After simplification, term
+  errGe_zero 100
+ has type
+  ErrGe 100 0
+but is expected to have type
+  ErrGe 100 (3 * ↑b0 * u1 ^ 2 - 3 * ↑bp0 * 1668 ^ 2)
+/tmp/r1h2_wave/h2_c7_root_data.lean:2023:56: error: Type mismatch: After simplification, term
+  errGe_zero 100
+ has type
+  ErrGe 100 0
+but is expected to have type
+  ErrGe 100 (-(↑b0 * u1) + ↑bp0 * 1668)
+/tmp/r1h2_wave/h2_c7_root_data.lean:2032:25: error: Type mismatch: After simplification, term
+  errGe_zero 100
+ has type
+  ErrGe 100 0
+but is expected to have type
+  ErrGe 100 (2 * ↑b1 * u0 - 2 * ↑bp1 * 3228)
+/tmp/r1h2_wave/h2_c7_root_data.lean:2037:114: error: Type mismatch: After simplification, term
+  errGe_zero 100
+ has type
+  ErrGe 100 0
+but is expected to have type
+  ErrGe 100 (-(↑b1 * u0) + ↑bp1 * 3228)
+/tmp/r1h2_wave/h2_c7_root_data.lean:2045:29: error: Type mismatch: After simplification, term
+  errGe_zero 100
+ has type
+  ErrGe 100 0
+but is expected to have type
+  ErrGe 100 (-(2 * ↑b1 * u1 ^ 2) + 2 * ↑bp1 * 1668 ^ 2)
+/tmp/r1h2_wave/h2_c7_root_data.lean:2054:170: error: Type mismatch: After simplification, term
+  errGe_zero 100
+ has type
+  ErrGe 100 0
+but is expected to have type
+  ErrGe 100 (↑b1 * u1 - ↑bp1 * 1668)
+/tmp/r1h2_wave/h2_c7_root_data.lean:2062:25: error: Type mismatch: After simplification, term
+  errGe_zero 100
+ has type
+  ErrGe 100 0
+but is expected to have type
+  ErrGe 100 (↑b2 * u0 - ↑bp2 * 3228)
+/tmp/r1h2_wave/h2_c7_root_data.lean:2067:113: error: Type mismatch: After simplification, term
+  errGe_zero 100
+ has type
+  ErrGe 100 0
+but is expected to have type
+  ErrGe 100 (↑b2 - ↑bp2)
+/tmp/r1h2_wave/h2_c7_root_data.lean:2070:191: error: Type mismatch: After simplification, term
+  errGe_zero 100
+ has type
+  ErrGe 100 0
+but is expected to have type
+  ErrGe 100 (-(↑b2 * u1) + ↑bp2 * 1668)
+/tmp/r1h2_wave/h2_c7_root_data.lean:2078:29: error: Type mismatch: After simplification, term
+  errGe_zero 100
+ has type
+  ErrGe 100 0
+but is expected to have type
+  ErrGe 100 (-↑b3 + ↑bp3)
+/tmp/r1h2_wave/h2_c7_root_data.lean:2080:320: error: Type mismatch: After simplification, term
+  errGe_zero 100
+ has type
+  ErrGe 100 0
+but is expected to have type
+  ErrGe 100 (↑b3 * u1 - ↑bp3 * 1668)
+/tmp/r1h2_wave/h2_c7_root_data.lean:2087:54: error: Type mismatch: After simplification, term
+  errGe_zero 100
+ has type
+  ErrGe 100 0
+but is expected to have type
+  ErrGe 100 (-↑b4 + ↑bp4)
+/tmp/r1h2_wave/h2_c7_root_data.lean:2088:31: error: Type mismatch
+  ?m.5471 - 1
+has type
+  ℕ
+of sort `Type` but is expected to have type
+  ErrGe 0 (↑(-1) * ↑bp4)
+of sort `Prop`
+/tmp/r1h2_wave/h2_c7_root_data.lean:2117:44: error: Application type mismatch: The argument
+  errGe_zero_intCast 2
+has type
+  ErrGe 0 ↑2
+but is expected to have type
+  ErrGe 0 (↑2 * ↑b0 * u0)
+in the application
+  errGe_approx_mul ?m.6924 (errGe_zero_intCast 2)
+/tmp/r1h2_wave/h2_c7_root_data.lean:2122:191: error: Application type mismatch: The argument
+  errGe_approx_mul b0_approx b0_errGe bp0_errGe
+    (errGe_approx_mul u0_approx_big u0_errGe ubig0_errGe
+      (errGe_mono ?m.7063 (errGe_approx_pow u2_approx_big u2_errGe ubig2_errGe ?m.7073 ?m.7074))
+      (errGe_pow_of_errGe u2_errGe 2) (errGe_pow_of_errGe ubig2_errGe 2) ?m.7083 ?m.7084)
+    (errGe_mul u0_errGe (errGe_pow_of_errGe u2_errGe 2)) (errGe_mul ubig0_errGe (errGe_pow_of_errGe ubig2_errGe 2))
+    ?m.7101 ?m.7102
+has type
+  ErrGe 16 (↑b0 * (u0 * u2 ^ 2) - ↑bp0 * (3228 * 672 ^ 2))
+but is expected to have type
+  ErrGe 16 (u2 ^ 2 - 672 ^ 2)
+in the application
+  errGe_approx_mul ?m.7014 ?m.7022 ?m.7030
+    (errGe_approx_mul b0_approx b0_errGe bp0_errGe
+      (errGe_approx_mul u0_approx_big u0_errGe ubig0_errGe
+        (errGe_mono ?m.7063 (errGe_approx_pow u2_approx_big u2_errGe ubig2_errGe ?m.7073 ?m.7074))
+        (errGe_pow_of_errGe u2_errGe 2) (errGe_pow_of_errGe ubig2_errGe 2) ?m.7083 ?m.7084)
+      (errGe_mul u0_errGe (errGe_pow_of_errGe u2_errGe 2)) (errGe_mul ubig0_errGe (errGe_pow_of_errGe ubig2_errGe 2))
+      ?m.7101 ?m.7102)
+/tmp/r1h2_wave/h2_c7_root_data.lean:2131:10: error: Application type mismatch: The argument
+  errGe_approx_mul b0_approx b0_errGe bp0_errGe
+    (errGe_approx_mul (errGe_approx_pow u1_approx_big u1_errGe ubig1_errGe ?m.7205 ?m.7206)
+      (errGe_pow_of_errGe u1_errGe 2) (errGe_pow_of_errGe ubig1_errGe 2) (errGe_mono ?m.7217 u2_approx_big) u2_errGe
+      ubig2_errGe ?m.7219 ?m.7220)
+    (errGe_mul (errGe_pow_of_errGe u1_errGe 2) u2_errGe) (errGe_mul (errGe_pow_of_errGe ubig1_errGe 2) ubig2_errGe)
+    ?m.7237 ?m.7238
+has type
+  ErrGe 13 (↑b0 * (u1 ^ 2 * u2) - ↑bp0 * (1668 ^ 2 * 672))
+but is expected to have type
+  ErrGe 13 (u2 - 672)
+in the application
+  errGe_approx_mul ?m.7150 ?m.7158 ?m.7166
+    (errGe_approx_mul b0_approx b0_errGe bp0_errGe
+      (errGe_approx_mul (errGe_approx_pow u1_approx_big u1_errGe ubig1_errGe ?m.7205 ?m.7206)
+        (errGe_pow_of_errGe u1_errGe 2) (errGe_pow_of_errGe ubig1_errGe 2) (errGe_mono ?m.7217 u2_approx_big) u2_errGe
+        ubig2_errGe ?m.7219 ?m.7220)
+      (errGe_mul (errGe_pow_of_errGe u1_errGe 2) u2_errGe) (errGe_mul (errGe_pow_of_errGe ubig1_errGe 2) ubig2_errGe)
+      ?m.7237 ?m.7238)
+/tmp/r1h2_wave/h2_c7_root_data.lean:2139:198: error: Application type mismatch: The argument
+  errGe_zero_intCast 4
+has type
+  ErrGe 0 ↑4
+but is expected to have type
+  ErrGe 0 (↑4 * ↑b0 * u1)
+in the application
+  errGe_approx_mul ?m.7286 (errGe_zero_intCast 4)
+/tmp/r1h2_wave/h2_c7_root_data.lean:2148:30: error: Application type mismatch: The argument
+  errGe_approx_mul b0_approx b0_errGe bp0_errGe
+    (errGe_mono ?m.7445 (errGe_approx_pow u2_approx_big u2_errGe ubig2_errGe ?m.7455 ?m.7456))
+    (errGe_pow_of_errGe u2_errGe 5) (errGe_pow_of_errGe ubig2_errGe 5) ?m.7465 ?m.7466
+has type
+  ErrGe 29 (↑b0 * u2 ^ 5 - ↑bp0 * 672 ^ 5)
+but is expected to have type
+  ErrGe 29 (u2 ^ 5 - 672 ^ 5)
+in the application
+  errGe_approx_mul ?m.7410 ?m.7418 ?m.7426
+    (errGe_approx_mul b0_approx b0_errGe bp0_errGe
+      (errGe_mono ?m.7445 (errGe_approx_pow u2_approx_big u2_errGe ubig2_errGe ?m.7455 ?m.7456))
+      (errGe_pow_of_errGe u2_errGe 5) (errGe_pow_of_errGe ubig2_errGe 5) ?m.7465 ?m.7466)
+/tmp/r1h2_wave/h2_c7_root_data.lean:2153:53: error: Application type mismatch: The argument
+  errGe_zero_intCast 2
+has type
+  ErrGe 0 ↑2
+but is expected to have type
+  ErrGe 0 (↑2 * ↑b1 * u0)
+in the application
+  errGe_approx_mul ?m.7506 (errGe_zero_intCast 2)
+/tmp/r1h2_wave/h2_c7_root_data.lean:2158:141: error: Application type mismatch: The argument
+  errGe_zero_intCast 1
+has type
+  ErrGe 0 ↑1
+but is expected to have type
+  ErrGe 0 (↑1 * ↑b1)
+in the application
+  errGe_approx_mul ?m.7596 (errGe_zero_intCast 1)
+/tmp/r1h2_wave/h2_c7_root_data.lean:2161:267: error: Application type mismatch: The argument
+  errGe_approx_mul b1_approx b1_errGe bp1_errGe
+    (errGe_approx_mul u1_approx_big u1_errGe ubig1_errGe
+      (errGe_mono ?m.7729 (errGe_approx_pow u2_approx_big u2_errGe ubig2_errGe ?m.7739 ?m.7740))
+      (errGe_pow_of_errGe u2_errGe 2) (errGe_pow_of_errGe ubig2_errGe 2) ?m.7749 ?m.7750)
+    (errGe_mul u1_errGe (errGe_pow_of_errGe u2_errGe 2)) (errGe_mul ubig1_errGe (errGe_pow_of_errGe ubig2_errGe 2))
+    ?m.7767 ?m.7768
+has type
+  ErrGe 14 (↑b1 * (u1 * u2 ^ 2) - ↑bp1 * (1668 * 672 ^ 2))
+but is expected to have type
+  ErrGe 14 (u2 ^ 2 - 672 ^ 2)
+in the application
+  errGe_approx_mul ?m.7680 ?m.7688 ?m.7696
+    (errGe_approx_mul b1_approx b1_errGe bp1_errGe
+      (errGe_approx_mul u1_approx_big u1_errGe ubig1_errGe
+        (errGe_mono ?m.7729 (errGe_approx_pow u2_approx_big u2_errGe ubig2_errGe ?m.7739 ?m.7740))
+        (errGe_pow_of_errGe u2_errGe 2) (errGe_pow_of_errGe ubig2_errGe 2) ?m.7749 ?m.7750)
+      (errGe_mul u1_errGe (errGe_pow_of_errGe u2_errGe 2)) (errGe_mul ubig1_errGe (errGe_pow_of_errGe ubig2_errGe 2))
+      ?m.7767 ?m.7768)
+/tmp/r1h2_wave/h2_c7_root_data.lean:2169:58: error: Application type mismatch: The argument
+  errGe_zero_intCast 1
+has type
+  ErrGe 0 ↑1
+but is expected to have type
+  ErrGe 0 (↑1 * ↑b1)
+in the application
+  errGe_approx_mul ?m.7816 (errGe_zero_intCast 1)
+/tmp/r1h2_wave/h2_c7_root_data.lean:2173:277: error: Application type mismatch: The argument
+  errGe_approx_mul b2_approx b2_errGe bp2_errGe (errGe_mono ?m.7937 u0_approx_big) u0_errGe ubig0_errGe ?m.7939 ?m.7940
+has type
+  ErrGe 8 (↑b2 * u0 - ↑bp2 * 3228)
+but is expected to have type
+  ErrGe 8 (u0 - 3228)
+in the application
+  errGe_approx_mul ?m.7902 ?m.7910 ?m.7918
+    (errGe_approx_mul b2_approx b2_errGe bp2_errGe (errGe_mono ?m.7937 u0_approx_big) u0_errGe ubig0_errGe ?m.7939
+      ?m.7940)
+/tmp/r1h2_wave/h2_c7_root_data.lean:2177:6: error: Application type mismatch: The argument
+  errGe_zero_intCast 2
+has type
+  ErrGe 0 ↑2
+but is expected to have type
+  ErrGe 0 (↑2 * ↑b2 * u1)
+in the application
+  errGe_approx_mul ?m.7972 (errGe_zero_intCast 2)
+/tmp/r1h2_wave/h2_c7_root_data.lean:2184:54: error: Application type mismatch: The argument
+  errGe_approx_mul b2_approx b2_errGe bp2_errGe
+    (errGe_mono ?m.8097 (errGe_approx_pow u2_approx_big u2_errGe ubig2_errGe ?m.8107 ?m.8108))
+    (errGe_pow_of_errGe u2_errGe 3) (errGe_pow_of_errGe ubig2_errGe 3) ?m.8117 ?m.8118
+has type
+  ErrGe 16 (↑b2 * u2 ^ 3 - ↑bp2 * 672 ^ 3)
+but is expected to have type
+  ErrGe 16 (u2 ^ 3 - 672 ^ 3)
+in the application
+  errGe_approx_mul ?m.8062 ?m.8070 ?m.8078
+    (errGe_approx_mul b2_approx b2_errGe bp2_errGe
+      (errGe_mono ?m.8097 (errGe_approx_pow u2_approx_big u2_errGe ubig2_errGe ?m.8107 ?m.8108))
+      (errGe_pow_of_errGe u2_errGe 3) (errGe_pow_of_errGe ubig2_errGe 3) ?m.8117 ?m.8118)
+/tmp/r1h2_wave/h2_c7_root_data.lean:2188:266: error: Application type mismatch: The argument
+  errGe_approx_mul b3_approx b3_errGe bp3_errGe (errGe_mono ?m.8193 u1_approx_big) u1_errGe ubig1_errGe ?m.8195 ?m.8196
+has type
+  ErrGe 9 (↑b3 * u1 - ↑bp3 * 1668)
+but is expected to have type
+  ErrGe 9 (u1 - 1668)
+in the application
+  errGe_approx_mul ?m.8158 ?m.8166 ?m.8174
+    (errGe_approx_mul b3_approx b3_errGe bp3_errGe (errGe_mono ?m.8193 u1_approx_big) u1_errGe ubig1_errGe ?m.8195
+      ?m.8196)
+/tmp/r1h2_wave/h2_c7_root_data.lean:2192:6: error: Application type mismatch: The argument
+  errGe_zero_intCast 1
+has type
+  ErrGe 0 ↑1
+but is expected to have type
+  ErrGe 0 (↑1 * ↑b3)
+in the application
+  errGe_approx_mul ?m.8228 (errGe_zero_intCast 1)
+/tmp/r1h2_wave/h2_c7_root_data.lean:2196:266: error: Application type mismatch: The argument
+  errGe_approx_mul b4_approx b4_errGe bp4_errGe (errGe_mono ?m.8347 u2_approx_big) u2_errGe ubig2_errGe ?m.8349 ?m.8350
+has type
+  ErrGe 8 (↑b4 * u2 - ↑bp4 * 672)
+but is expected to have type
+  ErrGe 8 (u2 - 672)
+in the application
+  errGe_approx_mul ?m.8312 ?m.8320 ?m.8328
+    (errGe_approx_mul b4_approx b4_errGe bp4_errGe (errGe_mono ?m.8347 u2_approx_big) u2_errGe ubig2_errGe ?m.8349
+      ?m.8350)
+/tmp/r1h2_wave/h2_c7_root_data.lean:2201:7: error: (deterministic) timeout at `«synthesize pending MVars»`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/tmp/r1h2_wave/h2_c7_root_data.lean:2237:34: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:2237:34: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:2307:32: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:2307:32: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:2344:34: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:2344:34: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:2386:34: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:2386:34: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:2416:34: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:2416:34: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:2537:119: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:2537:119: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:2606:140: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:2606:140: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:2676:140: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:2676:140: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:2750:0: warning: Definition `coreOfRootData` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+'GoormaghtighH2C7RootData.exists_root_errGe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7RootData.alpha1_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7RootData.alpha2_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7RootData.gamma_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7RootData.G_eq_D_mul_H' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7RootData.u0_approx_big' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7RootData.tLin_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7RootData.tCub_sub_A_coordGe' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GoormaghtighH2C7RootData.tau_decay' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GoormaghtighH2C7RootData.tau_1_approx' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GoormaghtighH2C7RootData.tau_13_approx' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GoormaghtighH2C7RootData.infCubData' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GoormaghtighH2C7RootData.coreOfRootData' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

@@ -1,0 +1,330 @@
+/tmp/r1h2_wave/h2_c7_root_data.lean:210:30: warning: Variable name `hxv` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hxv
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:213:5: warning: Variable name `hyv'` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hyv'
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:261:8: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b - d + e + f ≤ -1
+  b + c - d ≥ 0
+  a ≥ 1
+where
+ a := ↑n
+ b := K
+ c := (↑(n + 1) - 1) * v
+ d := B
+ e := (↑n - 1) * v
+ f := v
+/tmp/r1h2_wave/h2_c7_root_data.lean:265:8: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b - d + e ≤ -1
+  b + c - d ≥ 0
+  a ≥ 1
+where
+ a := ↑n
+ b := K
+ c := (↑(n + 1) - 1) * v
+ d := B
+ e := ↑n * v
+/tmp/r1h2_wave/h2_c7_root_data.lean:281:6: error: unsolved goals
+case inl
+x x' y' : ℚ_[2]
+Kx vx Ky B : ℤ
+hx : ErrGe Kx (x - x')
+hxv : ErrGe vx x'
+hB1 : B ≤ Kx - 0
+hB2 : B ≤ vx + Ky - 2 * 0
+hzero : 0 - y' = 0
+hy'0 : y' = 0
+hyv' : True
+⊢ Ky ≤ 0
+/tmp/r1h2_wave/h2_c7_root_data.lean:450:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/tmp/r1h2_wave/h2_c7_root_data.lean:482:8: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/tmp/r1h2_wave/h2_c7_root_data.lean:611:4: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:618:4: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/tmp/r1h2_wave/h2_c7_root_data.lean:783:30: error: unsolved goals
+⊢ ↑c0 + ↑c0 * alpha1 * ↑c1 * (↑c0)⁻¹ + ↑c0 * alpha1 ^ 2 * (↑c0)⁻¹ * ↑c2 + ↑c0 * alpha1 ^ 3 * (↑c0)⁻¹ * ↑c3 +
+          ↑c0 * alpha1 ^ 4 * (↑c0)⁻¹ * ↑c4 +
+        ↑c0 * alpha1 ^ 5 * (↑c0)⁻¹ * ↑c5 +
+      ↑c0 * alpha1 ^ 6 * (↑c0)⁻¹ * ↑c6 =
+    ↑c0 + alpha1 * ↑c1 + alpha1 ^ 2 * ↑c2 + alpha1 ^ 3 * ↑c3 + alpha1 ^ 4 * ↑c4 + alpha1 ^ 5 * ↑c5 + alpha1 ^ 6 * ↑c6
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/tmp/r1h2_wave/h2_c7_root_data.lean:795:30: error: unsolved goals
+⊢ ↑c0 + ↑c0 * alpha2 * ↑c1 * (↑c0)⁻¹ + ↑c0 * alpha2 ^ 2 * (↑c0)⁻¹ * ↑c2 + ↑c0 * alpha2 ^ 3 * (↑c0)⁻¹ * ↑c3 +
+          ↑c0 * alpha2 ^ 4 * (↑c0)⁻¹ * ↑c4 +
+        ↑c0 * alpha2 ^ 5 * (↑c0)⁻¹ * ↑c5 +
+      ↑c0 * alpha2 ^ 6 * (↑c0)⁻¹ * ↑c6 =
+    ↑c0 + alpha2 * ↑c1 + alpha2 ^ 2 * ↑c2 + alpha2 ^ 3 * ↑c3 + alpha2 ^ 4 * ↑c4 + alpha2 ^ 5 * ↑c5 + alpha2 ^ 6 * ↑c6
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/tmp/r1h2_wave/h2_c7_root_data.lean:807:32: error: unsolved goals
+⊢ ↑c0 * gamma * (↑c0)⁻¹ * ↑c5 + ↑c0 * gamma ^ 2 * (↑c0)⁻¹ * ↑c4 + ↑c0 * gamma ^ 3 * (↑c0)⁻¹ * ↑c3 +
+            ↑c0 * gamma ^ 4 * (↑c0)⁻¹ * ↑c2 +
+          ↑c0 * gamma ^ 5 * ↑c1 * (↑c0)⁻¹ +
+        ↑c0 * gamma ^ 6 +
+      ↑c0 * (↑c0)⁻¹ * ↑c6 =
+    ↑c0 * gamma ^ 6 + gamma * ↑c5 + gamma ^ 2 * ↑c4 + gamma ^ 3 * ↑c3 + gamma ^ 4 * ↑c2 + gamma ^ 5 * ↑c1 + ↑c6
+/tmp/r1h2_wave/h2_c7_root_data.lean:1097:4: error: Application type mismatch: The argument
+  gamma_approx
+has type
+  ErrGe 12 (gamma - 3476)
+but is expected to have type
+  ErrGe 10 (gamma - 3476)
+in the application
+  errGe_approx_add (errGe_approx_add r1_approx r2_approx ?m.70) gamma_approx
+/tmp/r1h2_wave/h2_c7_root_data.lean:1262:24: error: unsolved goals
+hnum : ErrGe 9 (s2 * u0 - g1 - ↑(s2' * 3228 - gp1))
+hcast : ↑((s2' * 3228 - gp1) / s3') = ↑(s2' * 3228 - gp1) / ↑s3'
+hcast2 : ↑(s2' * 3228 - gp1) = ↑s2' * 3228 - ↑gp1
+h3228 : ErrGe 2 3228
+hprod : ErrGe (-1) (↑s2' * 3228)
+⊢ False
+/tmp/r1h2_wave/h2_c7_root_data.lean:1386:32: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:1386:32: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:1419:27: error: Application type mismatch: The argument
+  h
+has type
+  ErrGe (0 + 0 + (s + t)) (U.x0 * U.x2 * (x.x2 * y.x2))
+but is expected to have type
+  ErrGe ?m.112 (U.x0 * U.x2 * x.x2 * y.x2)
+in the application
+  errGe_mono ?m.113 h
+/tmp/r1h2_wave/h2_c7_root_data.lean:1433:27: error: Application type mismatch: The argument
+  h
+has type
+  ErrGe (0 + (s + t)) ((U.x1 * U.x2 - U.x0) * (x.x2 * y.x2))
+but is expected to have type
+  ErrGe ?m.246 ((U.x1 * U.x2 - U.x0) * x.x2 * y.x2)
+in the application
+  errGe_mono ?m.247 h
+/tmp/r1h2_wave/h2_c7_root_data.lean:1449:27: error: Application type mismatch: The argument
+  h
+has type
+  ErrGe (0 + (s + t)) ((U.x2 ^ 2 - U.x1) * (x.x2 * y.x2))
+but is expected to have type
+  ErrGe ?m.410 ((U.x2 ^ 2 - U.x1) * x.x2 * y.x2)
+in the application
+  errGe_mono ?m.411 h
+/tmp/r1h2_wave/h2_c7_root_data.lean:1555:35: warning: Variable name `hxv` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hxv
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:1594:34: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:1594:34: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:1866:16: error: unexpected token; expected ')', ',' or ':'
+/tmp/r1h2_wave/h2_c7_root_data.lean:1865:95: error: Application type mismatch: The argument
+  errGe_approx_mul ?m.1119
+has type
+  ErrGe 0 ?m.1105 →
+    ErrGe 0 ?m.1106 →
+      ErrGe 13 (?m.1107 - ?m.1108) →
+        ErrGe 5 ?m.1107 → ErrGe 5 ?m.1108 → 7 ≤ 100 + 5 → 7 ≤ 0 + 13 → ErrGe 7 (?m.1105 * ?m.1107 - ?m.1106 * ?m.1108)
+but is expected to have type
+  ErrGe (6 + 1) (?m.1101 - ?m.1102)
+in the application
+  errGe_div_two_of_approx (errGe_approx_mul ?m.1119)
+/tmp/r1h2_wave/h2_c7_root_data.lean:1856:16: error: Type mismatch: After simplification, term
+  errGe_zero 100
+ has type
+  ErrGe 100 0
+but is expected to have type
+  ErrGe 100 (?m.968 - ?m.969)
+/tmp/r1h2_wave/h2_c7_root_data.lean:1865:169: error: Type mismatch: After simplification, term
+  errGe_zero
+ has type
+  ∀ (k : ℤ), ErrGe k 0
+but is expected to have type
+  ErrGe 100 (?m.1105 - ?m.1106)
+/tmp/r1h2_wave/h2_c7_root_data.lean:1834:62: error: unsolved goals
+case refine_2
+⊢ ErrGe 6 (subC tCub Abig).x1
+
+case refine_3
+⊢ ErrGe 6 (subC tCub Abig).x2
+/tmp/r1h2_wave/h2_c7_root_data.lean:2276:34: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:2276:34: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:2311:21: error: Application type mismatch: The argument
+  errGe_div_two_of_approx
+    (errGe_approx_mul b5_approx b5_errGe bp5_errGe
+      (errGe_mono ?m.398 (errGe_approx_pow gamma_approx gamma_errGe gamma'_errGe ?m.408 ?m.409))
+      (errGe_pow_of_errGe gamma_errGe 2) (errGe_pow_of_errGe gamma'_errGe 2) ?m.418 ?m.419)
+has type
+  ErrGe 4 (↑b5 * gamma ^ 2 / 2 - ↑bp5 * 3476 ^ 2 / 2)
+but is expected to have type
+  ErrGe 4
+    (↑b5 * gamma ^ 2 / 2 - ↑bp5 * 3476 ^ 2 / 2 + (↑b4 * gamma ^ 3 / 2 - ↑bp4 * 3476 ^ 3 / 2) +
+          (↑b3 * gamma ^ 4 / 2 - ↑bp3 * 3476 ^ 4 / 2) +
+        (↑b2 * gamma ^ 5 / 2 - ↑bp2 * 3476 ^ 5 / 2) +
+      (↑b1 * gamma ^ 6 / 2 - ↑bp1 * 3476 ^ 6 / 2))
+in the application
+  errGe_add
+    (errGe_div_two_of_approx
+      (errGe_approx_mul b5_approx b5_errGe bp5_errGe
+        (errGe_mono ?m.398 (errGe_approx_pow gamma_approx gamma_errGe gamma'_errGe ?m.408 ?m.409))
+        (errGe_pow_of_errGe gamma_errGe 2) (errGe_pow_of_errGe gamma'_errGe 2) ?m.418 ?m.419))
+/tmp/r1h2_wave/h2_c7_root_data.lean:2337:22: error: unsolved goals
+h1 : ErrGe 4 (tLin - tLin')
+heq : tLin' - 10 = ↑(64 * 16074956717707987655246971)
+⊢ 4 ≤ ?m.689
+/tmp/r1h2_wave/h2_c7_root_data.lean:2339:19: error: unsolved goals
+h1 : ErrGe 4 (tLin - tLin')
+heq : tLin' - 10 = ↑(64 * 16074956717707987655246971)
+⊢ ?m.689 ≤ 6
+/tmp/r1h2_wave/h2_c7_root_data.lean:2353:32: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:2353:32: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:2390:34: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:2390:34: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/tmp/r1h2_wave/h2_c7_root_data.lean:2430:51: error: unsolved goals
+case h0
+hBA : mulU upC B2elem Aelem = { x0 := 6930, x1 := 610, x2 := 7922 }
+h1 : CoordGe 4 (subC (mulU uC (powU uC tCub 2) tCub) (mulU upC B2elem Aelem))
+h2 : CoordGe 4 (subC (mulU upC B2elem Aelem) B3elem)
+⊢ (powU uC tCub 3).x0 = (mulU uC (powU uC tCub 2) tCub).x0
+
+case h1
+hBA : mulU upC B2elem Aelem = { x0 := 6930, x1 := 610, x2 := 7922 }
+h1 : CoordGe 4 (subC (mulU uC (powU uC tCub 2) tCub) (mulU upC B2elem Aelem))
+h2 : CoordGe 4 (subC (mulU upC B2elem Aelem) B3elem)
+⊢ (powU uC tCub 3).x1 = (mulU uC (powU uC tCub 2) tCub).x1
+
+case h2
+hBA : mulU upC B2elem Aelem = { x0 := 6930, x1 := 610, x2 := 7922 }
+h1 : CoordGe 4 (subC (mulU uC (powU uC tCub 2) tCub) (mulU upC B2elem Aelem))
+h2 : CoordGe 4 (subC (mulU upC B2elem Aelem) B3elem)
+⊢ (powU uC tCub 3).x2 = (mulU uC (powU uC tCub 2) tCub).x2
+/tmp/r1h2_wave/h2_c7_root_data.lean:2461:34: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:2461:34: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:2501:29: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≤ -1
+  a ≥ -1
+where
+ a := vz
+ b := ?m.234
+/tmp/r1h2_wave/h2_c7_root_data.lean:2502:34: error: unsolved goals
+Z Z' : CubAlg
+vz : ℤ
+hZ : CoordGe 4 (subC Z Z')
+hZ' : CoordGe vz Z'
+hvz : -1 ≤ vz
+hcoef : ErrGe 0 (uC.x2 ^ 2 - 2 * uC.x1)
+hsplit : traceU uC Z - traceU upC Z' = traceU uC Z - traceU uC Z' + (traceU uC Z' - traceU upC Z')
+heq :
+  traceU uC Z - traceU uC Z' = 3 * (Z.x0 - Z'.x0) - uC.x2 * (Z.x1 - Z'.x1) + (uC.x2 ^ 2 - 2 * uC.x1) * (Z.x2 - Z'.x2)
+⊢ sorry ≤ 5
+/tmp/r1h2_wave/h2_c7_root_data.lean:2582:119: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:2582:119: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:2651:140: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:2651:140: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:2721:140: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:2721:140: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/tmp/r1h2_wave/h2_c7_root_data.lean:2795:0: warning: Definition `coreOfRootData` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+'GoormaghtighH2C7RootData.exists_root_errGe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7RootData.alpha1_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7RootData.alpha2_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7RootData.gamma_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7RootData.G_eq_D_mul_H' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GoormaghtighH2C7RootData.u0_approx_big' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GoormaghtighH2C7RootData.tLin_approx' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GoormaghtighH2C7RootData.tCub_sub_A_coordGe' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GoormaghtighH2C7RootData.tau_decay' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GoormaghtighH2C7RootData.tau_1_approx' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GoormaghtighH2C7RootData.tau_13_approx' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GoormaghtighH2C7RootData.infCubData' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GoormaghtighH2C7RootData.coreOfRootData' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

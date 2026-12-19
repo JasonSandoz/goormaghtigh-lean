@@ -1,0 +1,226 @@
+== h2_c7_selmer_cert
+'GoormaghtighH2C7SelmerCert.finite_kernel_check' does not depend on any axioms
+'GoormaghtighH2C7SelmerCert.finite_kernel' depends on axioms: [propext]
+'GoormaghtighH2C7SelmerCert.stage_norm_one_units_check' does not depend on any axioms
+'GoormaghtighH2C7SelmerCert.stage_norm_one_units' depends on axioms: [propext]
+'GoormaghtighH2C7SelmerCert.stage_l2_kernel_check' does not depend on any axioms
+'GoormaghtighH2C7SelmerCert.stage_l2_kernel' depends on axioms: [propext]
+'GoormaghtighH2C7SelmerCert.fu3_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7SelmerCert.fu4_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7SelmerCert.fu5_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7SelmerCert.fu1_mul_fu5_mul_fu6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7SelmerCert.mumford_as_and_separable' depends on axioms: [propext]
+'GoormaghtighH2C7SelmerCert.combo_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7SelmerCert.selmer_two_elements' depends on axioms: [propext]
+'GoormaghtighH2C7SelmerCert.selmer_dim_eq_one_and_rank_eq_one' depends on axioms: [propext, Quot.sound]
+== h2_c7_selmer_finite_certs
+/tmp/r1h2_c7bridge/h2_c7_selmer_finite_certs.lean:142:56: warning: Variable name `hn` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hn
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/r1h2_c7bridge/h2_c7_selmer_finite_certs.lean:343:10: warning: Variable name `z` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _z
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/r1h2_c7bridge/h2_c7_selmer_finite_certs.lean:344:10: warning: Variable name `z` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _z
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/r1h2_c7bridge/h2_c7_selmer_finite_certs.lean:461:13: warning: Variable name `z` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _z
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/r1h2_c7bridge/h2_c7_selmer_finite_certs.lean:493:12: warning: Variable name `z` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _z
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/r1h2_c7bridge/h2_c7_selmer_finite_certs.lean:525:13: warning: Variable name `z` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _z
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/r1h2_c7bridge/h2_c7_selmer_finite_certs.lean:599:13: warning: Variable name `z` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _z
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/r1h2_c7bridge/h2_c7_selmer_finite_certs.lean:661:13: warning: Variable name `z` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _z
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/r1h2_c7bridge/h2_c7_selmer_finite_certs.lean:738:13: warning: Variable name `z` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _z
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/r1h2_c7bridge/h2_c7_selmer_finite_certs.lean:815:13: warning: Variable name `z` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _z
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/r1h2_c7bridge/h2_c7_selmer_finite_certs.lean:882:15: warning: Variable name `z` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _z
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/r1h2_c7bridge/h2_c7_selmer_finite_certs.lean:905:16: warning: Variable name `z` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _z
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/r1h2_c7bridge/h2_c7_selmer_finite_certs.lean:952:16: warning: Variable name `z` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _z
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/r1h2_c7bridge/h2_c7_selmer_finite_certs.lean:978:17: warning: Variable name `z` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _z
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/r1h2_c7bridge/h2_c7_selmer_finite_certs.lean:1042:15: warning: Variable name `z` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _z
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/r1h2_c7bridge/h2_c7_selmer_finite_certs.lean:1066:49: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+== h2_c7_bridge_discharge
+/tmp/r1h2_c7bridge/h2_c7_bridge_discharge.lean:249:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  powMod 60 2 ((30337082355658157 - 1) / 2) 30337082355658157
+in the target expression
+  powMod 60 2 ((P - 1) / 2) P ≠ 1
+
+case refine_2.inl
+⊢ powMod 60 2 ((P - 1) / 2) P ≠ 1
+/tmp/r1h2_c7bridge/h2_c7_bridge_discharge.lean:250:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  powMod 60 2 ((30337082355658157 - 1) / 2) 30337082355658157
+in the target expression
+  powMod 60 2 ((P - 1) / 2) P ≠ 1
+
+case refine_2.inr.inl
+⊢ powMod 60 2 ((P - 1) / 2) P ≠ 1
+/tmp/r1h2_c7bridge/h2_c7_bridge_discharge.lean:251:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  powMod 60 2 ((30337082355658157 - 1) / 13) 30337082355658157
+in the target expression
+  powMod 60 2 ((P - 1) / 13) P ≠ 1
+
+case refine_2.inr.inr.inl
+⊢ powMod 60 2 ((P - 1) / 13) P ≠ 1
+/tmp/r1h2_c7bridge/h2_c7_bridge_discharge.lean:252:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  powMod 60 2 ((30337082355658157 - 1) / 6663227) 30337082355658157
+in the target expression
+  powMod 60 2 ((P - 1) / 6663227) P ≠ 1
+
+case refine_2.inr.inr.inr.inl
+⊢ powMod 60 2 ((P - 1) / 6663227) P ≠ 1
+/tmp/r1h2_c7bridge/h2_c7_bridge_discharge.lean:253:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  powMod 60 2 ((30337082355658157 - 1) / 87555989) 30337082355658157
+in the target expression
+  powMod 60 2 ((P - 1) / 87555989) P ≠ 1
+
+case refine_2.inr.inr.inr.inr
+⊢ powMod 60 2 ((P - 1) / 87555989) P ≠ 1
+/tmp/r1h2_c7bridge/h2_c7_bridge_discharge.lean:367:12: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fact (Nat.Prime 17)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/tmp/r1h2_c7bridge/h2_c7_bridge_discharge.lean:368:11: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fact (Nat.Prime P)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/tmp/r1h2_c7bridge/h2_c7_bridge_discharge.lean:408:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/tmp/r1h2_c7bridge/h2_c7_bridge_discharge.lean:407:71: error: unsolved goals
+H : FiniteCertBridgeV2
+i : Fin 15
+this : CommGroup H.vec2_sq := H.vec2_sq_group
+w t s : ℤ[X]
+hid : H.vec2_gens i = H.vec2_basis_prod i * w ^ 2 * (1 + C (2 ^ 27) * t) + eisP * s
+⊢ H.vec2_toSq (H.vec2_basis_prod i) * H.vec2_toSq (1 + C 2 ^ 27 * t) = H.vec2_toSq (H.vec2_basis_prod i)
+/tmp/r1h2_c7bridge/h2_c7_bridge_discharge.lean:411:31: warning: This simp argument is unused:
+  H.vec2_one_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_mul, map_pow, mul_one, H.vec2_sq_exp_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/r1h2_c7bridge/h2_c7_bridge_discharge.lean:542:29: warning: Variable name `a` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _a
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/r1h2_c7bridge/h2_c7_bridge_discharge.lean:542:31: warning: Variable name `b` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _b
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/r1h2_c7bridge/h2_c7_bridge_discharge.lean:557:28: error: Application type mismatch: The argument
+  two_elements_of_v2 H
+has type
+  ∃ a b, a ≠ b ∧ ∀ (c : SelmerClass), c = a ∨ c = b
+but is expected to have type
+  ∃ x y, x ≠ y ∧ {x, y} = Set.univ
+in the application
+  Nat.card_eq_two_iff.mpr (two_elements_of_v2 H)
+/tmp/r1h2_c7bridge/h2_c7_bridge_discharge.lean:560:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Finite SelmerClass
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/tmp/r1h2_c7bridge/h2_c7_bridge_discharge.lean:566:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/tmp/r1h2_c7bridge/h2_c7_bridge_discharge.lean:579:25: warning: Variable name `a` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _a
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/r1h2_c7bridge/h2_c7_bridge_discharge.lean:579:27: warning: Variable name `b` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _b
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/r1h2_c7bridge/h2_c7_bridge_discharge.lean:601:30: error: Application type mismatch: The argument
+  two_elements_of_v2 H
+has type
+  ∃ a b, a ≠ b ∧ ∀ (c : SelmerClass), c = a ∨ c = b
+but is expected to have type
+  ∃ x y, x ≠ y ∧ {x, y} = Set.univ
+in the application
+  Nat.card_eq_two_iff.mpr (two_elements_of_v2 H)

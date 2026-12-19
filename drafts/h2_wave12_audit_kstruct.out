@@ -1,0 +1,77 @@
+== 1. disc(g_t) closed form vs PARI poldisc, t=2..30 ==
+formula exact for all t=2..30 (incl. sign (-1)^(t-1), denom (8t-3)^2)
+
+== 2. t=7,13,19: poldisc, disc_K, index [O_K:Z[z]], primality ==
+t=7: 8t-3=53 (isprime=1), v2(poldisc)=24, v2(disc_K)=12
+  poldisc = 2^24 * 17 * 30337082355658157
+  disc_K  = 2^12 * 17 * 30337082355658157
+  index   = 64 = 2^6
+  bracket/(8t-3)^2 = 17 * 30337082355658157
+  all disc_K/index prime factors PARI-isprime: True
+t=13: 8t-3=101 (isprime=1), v2(poldisc)=48, v2(disc_K)=24
+  poldisc = 2^48 * 269^2 * 538073 * 1167482317 * 3456875449 * 140841385373621
+  disc_K  = 2^24 * 538073 * 1167482317 * 3456875449 * 140841385373621
+  index   = 1101824 = 2^12 * 269
+  bracket/(8t-3)^2 = 269^2 * 538073 * 1167482317 * 3456875449 * 140841385373621
+  all disc_K/index prime factors PARI-isprime: True
+t=19: 8t-3=149 (isprime=1), v2(poldisc)=72, v2(disc_K)=36
+  poldisc = 2^72 * 433 * 467 * 22259 * 393611657377 * 362510470041896853815854444840444253302767198698173
+  disc_K  = 2^36 * 433 * 467 * 22259 * 393611657377 * 362510470041896853815854444840444253302767198698173
+  index   = 262144 = 2^18
+  bracket/(8t-3)^2 = 433 * 467 * 22259 * 393611657377 * 362510470041896853815854444840444253302767198698173
+  all disc_K/index prime factors PARI-isprime: True
+C13: 269^2 || poldisc, 269 NOT | disc_K, index=2^12*269
+C19: index=2^18 (no odd index prime); C7: index=2^6
+
+== 3. Splitting (e,f), ramified primes, genus parity ==
+t=13: signature [1, 12], irreducible factor count 1
+  p=2: RAMIFIED, (e,f)=[(25, 1)], has e-odd prime: True, has e=1 prime: False
+  p=538073: RAMIFIED, (e,f)=[(1, 1), (1, 1), (2, 1), (1, 1), (1, 5), (1, 15)], has e-odd prime: True, has e=1 prime: True
+  p=1167482317: RAMIFIED, (e,f)=[(1, 1), (2, 1), (1, 1), (1, 2), (1, 3), (1, 16)], has e-odd prime: True, has e=1 prime: True
+  p=3456875449: RAMIFIED, (e,f)=[(2, 1), (1, 2), (1, 4), (1, 17)], has e-odd prime: True, has e=1 prime: True
+  p=140841385373621: RAMIFIED, (e,f)=[(1, 1), (2, 1), (1, 1), (1, 3), (1, 6), (1, 12)], has e-odd prime: True, has e=1 prime: True
+  p=269: unramified (index prime), (e,f)=[(1, 2), (1, 23)], has e-odd prime: True, has e=1 prime: True
+  => every ramified p has an e-odd prime above it: rational-d genus candidates killed (kerpsi argument); this says nothing about general Cl_K[2].
+t=19: signature [1, 18], irreducible factor count 1
+  p=2: RAMIFIED, (e,f)=[(37, 1)], has e-odd prime: True, has e=1 prime: False
+  p=433: RAMIFIED, (e,f)=[(2, 1), (1, 1), (1, 2), (1, 2), (1, 3), (1, 8), (1, 19)], has e-odd prime: True, has e=1 prime: True
+  p=467: RAMIFIED, (e,f)=[(2, 1), (1, 3), (1, 4), (1, 11), (1, 17)], has e-odd prime: True, has e=1 prime: True
+  p=22259: RAMIFIED, (e,f)=[(1, 1), (2, 1), (1, 1), (1, 2), (1, 3), (1, 28)], has e-odd prime: True, has e=1 prime: True
+  p=393611657377: RAMIFIED, (e,f)=[(2, 1), (1, 1), (1, 2), (1, 2), (1, 13), (1, 17)], has e-odd prime: True, has e=1 prime: True
+  p=362510470041896853815854444840444253302767198698173: RAMIFIED, (e,f)=[(1, 1), (2, 1), (1, 2), (1, 4), (1, 28)], has e-odd prime: True, has e=1 prime: True
+  => every ramified p has an e-odd prime above it: rational-d genus candidates killed (kerpsi argument); this says nothing about general Cl_K[2].
+C13 nfsubfields degrees: [1, 25]
+
+== 4. Genus trivial does NOT imply Cl[2]=0: cubic counterexample ==
+h disc: -6571 = factor [-1, 1; 6571, 1] (one ramified prime, genus trivial)
+h clgp: [4, [2, 2], [[2, 0, 1; 0, 2, 1; 0, 0, 1], [3, 0, 2; 0, 3, 0; 0, 0, 1]]]  bnfcertify: 1 => Cl=[2,2], dim Cl[2]=2
+
+== 5. Palindromic / cyclotomic check ==
+t=7: g coeffs low->high [4]*13+[1], palindromic=False; f coeffs [1]+[4]*13, palindromic=False; f = reciprocal(g): True
+t=13: g coeffs low->high [4]*25+[1], palindromic=False; f coeffs [1]+[4]*25, palindromic=False; f = reciprocal(g): True
+t=19: g coeffs low->high [4]*37+[1], palindromic=False; f coeffs [1]+[4]*37, palindromic=False; f = reciprocal(g): True
+(z-1)*g_t(z) = z^(2t) + 3*z^(2t-1) - 4  (trinomial, not palindromic;
+ signature (1,t-1) is neither totally real nor CM, so K is not a
+ cyclotomic subfield; g_t irreducible, no cyclotomic factorisation.)
+
+== 6. q = 1 mod 6t: prime divisors of Phi_t(y), Phi_2t(y) ==
+Unconditional part: q|Phi_t(y) or Phi_2t(y), q != t  =>  q = 1 mod 2t.
+Mod-3 part needs the equation q | x^2+x+1 (q=3 or q=1 mod 3);
+3 does not divide Phi_t(y)/Phi_2t(y) for y=2 mod 3, t=1 mod 6,
+so under a solution every such q != t satisfies q = 1 mod 6t.
+t=7: checked y=20,56,92,128; first primes =1 mod 42: [43, 127, 211]
+t=13: checked y=20,56,92,128; first primes =1 mod 78: [79, 157, 313]
+t=19: checked y=20,56,92,128; first primes =1 mod 114: [229, 457, 571]
+
+== 7. Sieve p<=43 ==
+t=7: p<=43 with t | p-1 (can divide Phi_t/Phi_2t, q!=t): [29, 43]
+     curve local-sieve surviving density, 5<=p<=43: 2.838e-04 (0.028%), counts (p,#y)=[(5, 2), (7, 5), (11, 5), (13, 8), (17, 11), (19, 10), (23, 14), (29, 8), (31, 15), (37, 15), (41, 18), (43, 31)]
+     every count > 0 => CRT classes survive all p<=43: sieve thins but cannot close.
+t=13: p<=43 with t | p-1 (can divide Phi_t/Phi_2t, q!=t): []
+     curve local-sieve surviving density, 5<=p<=43: 7.898e-04 (0.079%), counts (p,#y)=[(5, 3), (7, 4), (11, 6), (13, 8), (17, 8), (19, 11), (23, 13), (29, 15), (31, 20), (37, 18), (41, 22), (43, 22)]
+     every count > 0 => CRT classes survive all p<=43: sieve thins but cannot close.
+t=19: p<=43 with t | p-1 (can divide Phi_t/Phi_2t, q!=t): []
+     curve local-sieve surviving density, 5<=p<=43: 1.903e-03 (0.190%), counts (p,#y)=[(5, 3), (7, 5), (11, 7), (13, 7), (17, 10), (19, 10), (23, 12), (29, 22), (31, 18), (37, 20), (41, 22), (43, 27)]
+     every count > 0 => CRT classes survive all p<=43: sieve thins but cannot close.
+
+ALL ASSERTIONS PASSED

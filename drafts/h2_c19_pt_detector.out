@@ -1,0 +1,58 @@
+transcription cross-check vs h2_vann_mod2_c19.out: PASS (6 Selmer rows, 18 L2 rows, 12 U rows)
+
+Phi(L2) rank = 18 (g=18)  -> Phi: L2 -> F2^18 iso
+Phi(F) rank = 6 (dim F=6) -> loc|_F injective, F cap strict = 0
+  Phi[fu1 fu2 fu3 fu6 fu7 fu9 fu10 fu11] = [0, 1, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0, 0, 1]
+  Phi[-1 fu1 fu2 fu3 fu4 fu6 fu7 fu9 fu12] = [0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1, 1, 1, 1, 0, 0, 0, 1]
+  Phi[fu1 fu2 fu3 fu7 fu9 fu10 fu14] = [1, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 0]
+  Phi[fu1 fu3 fu4 fu7 fu8 fu10 fu16] = [0, 1, 0, 0, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0]
+  Phi[fu1 fu2 fu3 fu6 fu7 fu9 fu10 fu13 fu15 fu17] = [0, 1, 0, 1, 0, 1, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 1, 0]
+  Phi[fu1 fu3 fu4 fu5 fu6 fu7 fu9 fu13 fu15 fu18] = [1, 0, 0, 0, 0, 1, 1, 1, 0, 0, 1, 0, 1, 0, 1, 1, 1, 0]
+known point Phi(D0) in Phi(F): True, coeffs (basis order) = [1, 0, 1, 0, 0, 0]
+
+dim U_F = Phi(F)^perp = 12
+U_F span equals .out U-basis span: PASS
+c* = [1, 0, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1] in U_F: True, coords (c0,c1,c17) = (1,0,1) good pattern
+
+pi(U_F) = [(0, 0, 0), (0, 0, 1), (0, 1, 0), (0, 1, 1), (1, 0, 0), (1, 0, 1), (1, 1, 0), (1, 1, 1)]  (rank 3)
+good-pattern affine space G in U_F: |G| = 512, dim = 9
+
+bad functionals (single extra class kills pattern iff Phi(xi) mod Phi(F)
+is one of these 4 cosets; reps e0, e0+e1, e17, e1+e17):
+  lam=(1, 0, 0) rep coords [0]
+  lam=(1, 1, 0) rep coords [0, 1]
+  lam=(0, 0, 1) rep coords [17]
+  lam=(0, 1, 1) rep coords [1, 17]
+quotient F2^18/Phi(F): 4096 classes, bad = 4, fraction 0.000977 = 1/1024
+exhaustive check over all 2^18 v: #v constant-1 on G = 256 = 4 cosets x |Phi(F)|=64: PASS
+c* survives extra xi iff dot(Phi(xi), c*) = 0 (1 linear condition; 131072 of 2^18 v)
+
+k = dim span Phi(extra) functionals on U_F (k <= dim ker psi,
+    k = dim ker psi - dim strict): #k-subspaces of (U_F)^* (dim 12)
+    containing no bad functional / total  [heuristic only, not a proof]
+  k= 0  avoid=           1  total=           1  frac=1.000000
+  k= 1  avoid=        4091  total=        4095  frac=0.999023
+  k= 2  avoid=     2785973  total=     2794155  frac=0.997072
+  k= 3  avoid=   405559822  total=   408345795  frac=0.993177
+  k= 4  avoid= 13708200172  total= 13910980083  frac=0.985423
+  k= 5  avoid=111001979672  total=114429029715  frac=0.970051
+  k= 6  avoid=216799145776  total=230674393235  frac=0.939849
+  k= 7  avoid=100879083104  total=114429029715  frac=0.881586
+  k= 8  avoid= 10758508736  total= 13910980083  frac=0.773383
+  k= 9  avoid=   240244096  total=   408345795  frac=0.588335
+  k=10  avoid=      917248  total=     2794155  frac=0.328274
+  k=11  avoid=         512  total=        4095  frac=0.125031
+  k=12  avoid=           0  total=           1  frac=0.000000
+
+PT bookkeeping (g=18, dim F=6, k=dim ker psi, r=dim im psi<=6,
+s=dim strict Selmer at 2, s<=k since F cap strict=0):
+  dim H1(Q2,J[2]) = 36 = dim norm-square classes in K2*/sq
+  dim L2 = 18 maximal isotropic; dim units_norm = 18 maximal isotropic
+  dim(L2+units_norm) = 30, dim(L2 cap units_norm) = 6 = dim F
+  dim Q_loc = 36-30 = 6;  (L2+units_norm)^perp = L2 cap units_norm = F
+  => Hilbert pairing F x Q_loc perfect; detector rank 6, kernel = ker psi
+  dim Sel = 6+k;  dim loc2(Sel) = 6+k-s <= 18  =>  k-s <= 12
+  Greenberg-Wiles: dim Sel_relaxed(2) - dim Sel_strict(2) = 18 (identity)
+  no bound on k, s, or Phi(extra) position follows
+
+ALL CHECKS PASS

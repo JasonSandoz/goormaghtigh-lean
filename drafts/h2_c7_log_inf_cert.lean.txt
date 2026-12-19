@@ -1,0 +1,1170 @@
+-- DRAFT, R1.H2.R1.H2 swarm wave3 task 5/8: C7 tsum next chunk,
+-- Lin/Cub INFINITY obligations.  Predecessor
+-- `h2_c7_log_tsum_cert` is EXIT 0 (affine discharged); this file
+-- imports it and discharges all six remaining fields
+-- `lin0/cub0/lin4/cub4/lin5/cub5` of `C7InfCertObligations`,
+-- for explicit exact-tsum definitions of `Lin/Cub`, modulo the
+-- sharply shrunk labelled data in `C7InfLinData`/`C7InfCubData`
+-- below (one mod-16 approximation for `t_lin`; trace decay plus
+-- seven finite trace data).  No `sorry`.  NO Lean run by author
+-- (task instruction; coordinator serializes the check).
+import h2_c7_log_tsum_cert
+
+/-!
+# Goormaghtigh H2, `t = 7`: tsum certificate, infinity chunk
+
+## The coefficient recursion, closed form (O2b, discharged)
+
+Infinity series (cert design): `ω_j = W_j(t) dt`,
+`t = X/(2y⁷)`, `W_j(t) = -u^(5-j)/(Q(u)+uQ'(u))`,
+`t² = uQ(u)`, `Q(u) = 1+u+…+u¹²+u¹³/4`.  `W_j` is even;
+write `z = t²`, `U(z)` for the inverse series of
+`F(u) = uQ(u)`, so `F'(u) = Q+uQ'` and the `z^m` coefficient
+`e_{j,m} = c_{j,2m}` of `W_j` is that of `-U^(5-j)/F'(U)`.
+Since `d/dz U^(6-j) = (6-j)U^(5-j)/F'(U)`, Lagrange inversion
+for `H(u) = u^(6-j)` gives the closed form used as the
+DEFINITION below (no recursion, no PowerSeries API):
+
+  `e_{j,m} = -[u^(m+j-5)] Q(u)^(-(m+1))`   (`0` if `m+j<5`),
+
+and `Q(u) = (1 - 3u¹³/4 - u¹⁴/4)/(1-u)`, i.e.
+`Q(u)^(-(m+1)) = (1-u)^(m+1) (1-u¹³(3+u)/4)^(-(m+1))`, so
+`ecoeff j m` is the explicit finite double sum over
+`k ≤ (m+j-5)/13`, `s ≤ k` in §1.  Verified against the direct
+series recursion (`U+U²+…+U¹³+U¹⁴/4 = z`, series division)
+in exact rational arithmetic to `m = 15` for `j = 0,4,5`
+(`W₅ = -1+2t²-3t⁴+…-13t²⁴+(7/2)t²⁶+…`,
+`W₄ = -t²+3t⁴-…-91t²⁶+(375/4)t²⁸+…`,
+`W₀ = -t¹⁰+7t¹²-28t¹⁴+…`), matching the PARI table in
+`h2_c7_log_vanishes_verify.out`.  Identifying this series
+with the Coleman tiny integral at infinity is, as with the
+affine roots, identification content inside `vanishes`.
+
+Consequences proved here, replacing the feared O2b majorant
+induction by a termwise inspection:
+
+* odd coefficients vanish, `e_{j,m} = 0` for `m+j<5`;
+* low coefficients (`m+j-5<13`, only `k=0` survives):
+  `e_{j,m} = -(-1)^(m+j-5) C(m+1, m+j-5)`, in particular
+  integral, with the explicit values in §1;
+* **majorant** `ErrGe (-2⌊(m+j-5)/13⌋) (e_{j,m})`: every
+  summand is an integer divided by `4^k`, `k ≤ (m+j-5)/13`.
+  In terms of `n=2m` this is slope `-n/13`, stronger than
+  the empirical `-n/6` of the cert design; the `u¹³/4` term
+  is the only source of denominators, and it costs `4^k`
+  only every 13 steps in `m`.
+
+## The six obligations (O2d/O2e, discharged modulo data)
+
+`Lin/Cub` are defined as exact tsums over `m` (odd terms are
+zero, denominators `2m+1` are odd units -- no valuation loss):
+
+  `tinfLinOf j t  = ∑' m, e_{j,m} t^(2m+1)/(2m+1)`
+  `tinfCubOf j τ  = ∑' m, e_{j,m}/(2m+1) · τ (2m+1)`,
+
+`τ e = Tr(t_cub^e)` abstractly.  Summability of both from
+the majorant + `ErrGe 1 t` / trace decay
+`ErrGe (⌊(2m+1)/3⌋-1) (τ (2m+1))` (the consumed form of
+`‖t_cub^(3a+r)‖_coord ≤ 2^(1-a)`), via an affine-shift
+variant of the predecessor's summability criterion.
+Tails: `Lin` terms have error valuation `≥4` for `m≥2`
+(`j=4,5`; all `m≥5` for `j=0`), `Cub` terms for `m≥7`
+(majorant + decay: `-2⌊m/13⌋+⌊(2m+1)/3⌋-1 ≥ 4`), NOT the
+`n≈60` finite sum feared in the design -- that estimate
+used slope `-n/6` and a denominator loss that does not
+occur.  The finite parts are `m<2` (`Lin`) and `m<7`
+(`Cub`), evaluated from the explicit low coefficients and:
+
+* `t_lin ≡ 10 (mod 16)` alone (computed `t_lin ≡ 202
+  (mod 512)`, `t_lin/2 ≡ 101 (mod 256)`; only mod 16 is
+  consumed, `lin4` via the factorisation
+  `t³-1000 = (t-10)(t²+10t+100)`, second factor `ErrGe 2`);
+* trace residues `τ₁≡2, τ₃≡6, τ₅≡8, τ₉≡8 (mod 16)` and
+  valuation bounds `ErrGe 3 (τ₇)`, `ErrGe 4 (τ₁₁)`,
+  `ErrGe 4 (τ₁₃)` (computed valuations `1,1,3,3,3,6,5`;
+  residues match `h2_c7_log_vanishes.md` §2).
+
+Finite residue arithmetic: `cub5`: `-τ₁ + 2τ₃/3 - 3τ₅/5
+- 5τ₉/9 ≡ 14+4+8+8 = 34 ≡ 2 (mod 16)` (the `m=3,5,6`
+terms are `ErrGe 4`); `cub4`: `-τ₃/3 + 3τ₅/5 ≡ 14+8 ≡ 6`;
+`lin5`: `-t_lin ≡ 6`; `lin4`: `-t_lin³/3 ≡ 8`;
+`lin0/cub0`: every term `ErrGe 4`.  This is the mod-16
+table `TinfLin (0,8,6)`, `TinfCub (0,6,2)` for `j=0,4,5`.
+
+## What remains (precisely; footer detail)
+
+`C7InfLinData` (produce `t_lin = b(β)/(2β⁷)` with
+`ErrGe 4 (t_lin-10)`: β-Hensel + finite evaluation),
+`C7InfCubData` (cubic algebra `K`, `τ = Tr(t_cub^·)`,
+decay + the seven finite trace data: O2c), affine root
+data (O2a, shrunk form in predecessor), and `vanishes`.
+`coreOfInfData` assembles all of it into the three-field
+core.  Nothing here proves those data or `vanishes`.
+-/
+
+namespace GoormaghtighH2C7LogInfCert
+
+open GoormaghtighH2C7LogTsumCert
+  (ErrGe errGe_zero errGe_mono errGe_add errGe_neg errGe_mul
+    errGe_div_of_valuation_eq errGe_tsum_sub_finite
+    norm_le_of_errGe valuation_natCast_odd valuation_two
+    valuation_ofNat_eq errGe_natCast_of_factor
+    C7AffineRootData C7InfCertObligations taffOf
+    coreOfAffineInf)
+open GoormaghtighH2C7LogVanishes (C7LogVanishesInputs lcertOf)
+open GoormaghtighH2C7DiskCoeffs (valuation_nonneg_intCast)
+
+/-! ## §0. Small `ErrGe` helpers -/
+
+theorem errGe_finset_sum {ι : Type*} {k : ℤ} {s : Finset ι}
+    {f : ι → ℚ_[2]} (h : ∀ i ∈ s, ErrGe k (f i)) :
+    ErrGe k (∑ i ∈ s, f i) := by
+  classical
+  induction s using Finset.induction with
+  | empty => simpa using errGe_zero k
+  | insert a s ha ih =>
+    rw [Finset.sum_insert ha]
+    exact errGe_add (h a (Finset.mem_insert_self a s))
+      (ih (fun i hi => h i (Finset.mem_insert_of_mem hi)))
+
+theorem errGe_pow_nat {a : ℤ} {x : ℚ_[2]} (hx : ErrGe a x) :
+    ∀ n : ℕ, ErrGe ((n : ℤ) * a) (x ^ n)
+  | 0 => by
+      simp only [Nat.cast_zero, zero_mul, pow_zero]
+      exact Or.inr (by simp [Padic.valuation_one])
+  | n + 1 => by
+      rw [pow_succ]
+      have hidx : ((n + 1 : ℕ) : ℤ) * a = (n : ℤ) * a + a := by
+        push_cast
+        ring
+      rw [hidx]
+      exact errGe_mul (errGe_pow_nat hx n) hx
+
+theorem valuation_ge_of_errGe_ne_zero {k : ℤ} {x : ℚ_[2]}
+    (hx : ErrGe k x) (h0 : x ≠ 0) : k ≤ x.valuation :=
+  hx.resolve_left h0
+
+/-- Summability from affine-linear valuation growth
+(predecessor's `summable_of_errGe_linear` with a constant
+shift `C`, which the cubic terms need at small `m`). -/
+theorem summable_of_errGe_affine {f : ℕ → ℚ_[2]} {C : ℕ}
+    (hf : ∀ m, f m = 0 ∨
+      (m : ℤ) + 1 ≤ 2 * (f m).valuation + (C : ℤ)) :
+    Summable f := by
+  apply NonarchimedeanAddGroup.summable_of_tendsto_cofinite_zero
+  rw [Nat.cofinite_eq_atTop, Metric.tendsto_atTop]
+  intro ε hε
+  obtain ⟨N, hN⟩ := exists_pow_lt_of_lt_one (y := (1 / 2 : ℝ))
+    hε (by norm_num)
+  refine ⟨2 * N + C, fun n hn => ?_⟩
+  rw [dist_eq_norm, sub_zero]
+  rcases hf n with h0 | hv
+  · rw [h0, norm_zero]; exact hε
+  · have hvN : (N : ℤ) ≤ (f n).valuation := by
+      have hn' : 2 * N + C ≤ n := hn
+      omega
+    have hnorm : ‖f n‖ ≤ (1 / 2 : ℝ) ^ N := by
+      have h1 : ‖f n‖ ≤ (2 : ℝ) ^ (-(N : ℤ)) :=
+        norm_le_of_errGe (Or.inr hvN)
+      have h2 : (2 : ℝ) ^ (-(N : ℤ)) = (1 / 2 : ℝ) ^ N := by
+        rw [zpow_neg, zpow_natCast, one_div, inv_pow]
+      rwa [h2] at h1
+    exact lt_of_le_of_lt hnorm hN
+
+/-- Finite part + tail, residue form (predecessor's
+`errGe_tsum_sub_finite` packaged for the six obligations). -/
+theorem errGe_tsum_of_finite_tail {f : ℕ → ℚ_[2]} {N : ℕ}
+    {R : ℚ_[2]} (hsum : Summable f)
+    (hfin : ErrGe 4 ((∑ i ∈ Finset.range N, f i) - R))
+    (htail : ∀ n, ErrGe 4 (f (n + N))) :
+    ErrGe 4 ((∑' n, f n) - R) := by
+  have heq : (∑' n, f n) - R
+      = ((∑' n, f n) - ∑ i ∈ Finset.range N, f i)
+        + ((∑ i ∈ Finset.range N, f i) - R) := by ring
+  rw [heq]
+  exact errGe_add (errGe_tsum_sub_finite hsum htail) hfin
+
+/-! ## §1. The infinity coefficients `ecoeff`/`ccoeff` -/
+
+/-- One summand of the Lagrange closed form:
+`(-1)^t C(m+k,m) C(k,s) 3^(k-s) C(m+1,t) / 4^k`,
+`t = (m+j-5) - 13k - s`, zero if `13k+s > m+j-5`.
+An integer divided by `4^k` -- the whole majorant. -/
+def ecoeffTerm (j m k s : ℕ) : ℚ :=
+  if 13 * k + s ≤ m + j - 5 then
+    (-1 : ℚ) ^ (m + j - 5 - (13 * k + s))
+      * ((Nat.choose (m + k) m * Nat.choose k s * 3 ^ (k - s)
+          * Nat.choose (m + 1) (m + j - 5 - (13 * k + s)) : ℕ) : ℚ)
+      / (4 : ℚ) ^ k
+  else 0
+
+/-- `e_{j,m} = c_{j,2m} = -[u^(m+j-5)] Q(u)^(-(m+1))`,
+`Q(u) = 1+u+…+u¹²+u¹³/4`, as the explicit finite sum from
+`Q(u)^(-(m+1)) = (1-u)^(m+1)(1-u¹³(3+u)/4)^(-(m+1))`.
+Zero for `m+j<5` (e.g. `W₀` starts at `t¹⁰`, `m=5`). -/
+def ecoeff (j m : ℕ) : ℚ :=
+  if m + j < 5 then 0
+  else -∑ k ∈ Finset.range ((m + j - 5) / 13 + 1),
+    ∑ s ∈ Finset.range (k + 1), ecoeffTerm j m k s
+
+/-- `c_{j,n}`, coefficient of `t^n` in `W_j(t)`: odd `n`
+vanish (`W_j` even), `c_{j,2m} = ecoeff j m`. -/
+def ccoeff (j n : ℕ) : ℚ :=
+  if n % 2 = 1 then 0 else ecoeff j (n / 2)
+
+theorem ccoeff_odd {j n : ℕ} (hn : n % 2 = 1) :
+    ccoeff j n = 0 := by
+  unfold ccoeff
+  rw [if_pos hn]
+
+theorem ccoeff_two_mul (j m : ℕ) :
+    ccoeff j (2 * m) = ecoeff j m := by
+  unfold ccoeff
+  rw [if_neg (by omega), Nat.mul_div_cancel_left m (by norm_num)]
+
+theorem ecoeff_eq_zero_of_lt {j m : ℕ} (h : m + j < 5) :
+    ecoeff j m = 0 := by
+  unfold ecoeff
+  rw [if_pos h]
+
+/-- Low coefficients are a single binomial term (`k=0` only
+when `m+j-5<13`): `e_{j,m} = -(-1)^(m+j-5) C(m+1,m+j-5)`,
+in particular integers.  Covers every finite-part
+coefficient below (`m<7`, `j≤5`). -/
+theorem ecoeff_low {j m : ℕ} (h5 : 5 ≤ m + j)
+    (hr : m + j - 5 < 13) :
+    ecoeff j m
+      = -((-1 : ℚ) ^ (m + j - 5)
+          * (Nat.choose (m + 1) (m + j - 5) : ℚ)) := by
+  have hdiv : (m + j - 5) / 13 + 1 = 1 := by omega
+  have hterm : ecoeffTerm j m 0 0
+      = (-1 : ℚ) ^ (m + j - 5)
+        * (Nat.choose (m + 1) (m + j - 5) : ℚ) := by
+    simp [ecoeffTerm]
+  unfold ecoeff
+  rw [if_neg (by omega), hdiv]
+  simp only [zero_add, Finset.sum_range_one]
+  rw [hterm]
+
+/-- Explicit low values, `j=5`: `-1,2,-3,4,-5,6,-7`
+(`W₅ = -1+2t²-3t⁴+4t⁶-5t⁸+6t¹⁰-7t¹²+…`). -/
+theorem ecoeff_five_zero : ecoeff 5 0 = -1 := by
+  rw [ecoeff_low (by norm_num) (by norm_num)]; norm_num
+theorem ecoeff_five_one : ecoeff 5 1 = 2 := by
+  rw [ecoeff_low (by norm_num) (by norm_num)]; norm_num
+theorem ecoeff_five_two : ecoeff 5 2 = -3 := by
+  rw [ecoeff_low (by norm_num) (by norm_num)]; norm_num
+theorem ecoeff_five_three : ecoeff 5 3 = 4 := by
+  rw [ecoeff_low (by norm_num) (by norm_num)]; norm_num
+theorem ecoeff_five_four : ecoeff 5 4 = -5 := by
+  rw [ecoeff_low (by norm_num) (by norm_num)]; norm_num
+theorem ecoeff_five_five : ecoeff 5 5 = 6 := by
+  rw [ecoeff_low (by norm_num) (by norm_num)]; norm_num
+theorem ecoeff_five_six : ecoeff 5 6 = -7 := by
+  rw [ecoeff_low (by norm_num) (by norm_num)]; norm_num
+
+/-- Explicit low values, `j=4`: `0,-1,3,-6,10,-15,21`
+(`W₄ = -t²+3t⁴-6t⁶+10t⁸-15t¹⁰+21t¹²+…`). -/
+theorem ecoeff_four_one : ecoeff 4 1 = -1 := by
+  rw [ecoeff_low (by norm_num) (by norm_num)]; norm_num
+theorem ecoeff_four_two : ecoeff 4 2 = 3 := by
+  rw [ecoeff_low (by norm_num) (by norm_num)]; norm_num
+theorem ecoeff_four_three : ecoeff 4 3 = -6 := by
+  rw [ecoeff_low (by norm_num) (by norm_num)]
+  simp only [show Nat.choose 4 2 = 6 from rfl]; norm_num
+theorem ecoeff_four_four : ecoeff 4 4 = 10 := by
+  rw [ecoeff_low (by norm_num) (by norm_num)]
+  simp only [show Nat.choose 5 3 = 10 from rfl]; norm_num
+theorem ecoeff_four_five : ecoeff 4 5 = -15 := by
+  rw [ecoeff_low (by norm_num) (by norm_num)]
+  simp only [show Nat.choose 6 4 = 15 from rfl]; norm_num
+theorem ecoeff_four_six : ecoeff 4 6 = 21 := by
+  rw [ecoeff_low (by norm_num) (by norm_num)]
+  simp only [show Nat.choose 7 5 = 21 from rfl]; norm_num
+
+/-- Explicit low values, `j=0`: `W₀ = -t¹⁰+7t¹²-…`. -/
+theorem ecoeff_zero_five : ecoeff 0 5 = -1 := by
+  rw [ecoeff_low (by norm_num) (by norm_num)]; norm_num
+theorem ecoeff_zero_six : ecoeff 0 6 = 7 := by
+  rw [ecoeff_low (by norm_num) (by norm_num)]; norm_num
+
+/-! ## §2. The majorant (O2b discharged) -/
+
+theorem errGe_zero_intCast (z : ℤ) : ErrGe 0 (z : ℚ_[2]) :=
+  Or.inr (valuation_nonneg_intCast z)
+
+theorem errGe_zero_natCast (n : ℕ) :
+    ErrGe 0 ((n : ℕ) : ℚ_[2]) := by
+  refine Or.inr ?_
+  rw [Padic.valuation_natCast]
+  exact_mod_cast Nat.zero_le _
+
+theorem errGe_two_one : ErrGe 1 (2 : ℚ_[2]) :=
+  Or.inr valuation_two.ge
+
+theorem errGe_sixteen_four : ErrGe 4 (16 : ℚ_[2]) := by
+  have h := errGe_natCast_of_factor (k := 4) (m := 1) (r := 16)
+    (s := 4) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num)
+  simpa using h
+
+theorem errGe_neg_sixteen_four : ErrGe 4 (-16 : ℚ_[2]) := by
+  have heq : (-16 : ℚ_[2]) = -(16 : ℚ_[2]) := by ring
+  rw [heq]
+  exact errGe_neg errGe_sixteen_four
+
+theorem errGe_zero_ecoeff_of_eq_int {j m : ℕ} {z : ℤ}
+    (h : ecoeff j m = (z : ℚ)) :
+    ErrGe 0 ((ecoeff j m : ℚ) : ℚ_[2]) := by
+  rw [h]
+  push_cast
+  exact errGe_zero_intCast z
+
+theorem errGe_one_ecoeff_of_eq_two_mul {j m : ℕ} {z : ℤ}
+    (h : ecoeff j m = 2 * (z : ℚ)) :
+    ErrGe 1 ((ecoeff j m : ℚ) : ℚ_[2]) := by
+  rw [h]
+  push_cast
+  simpa using errGe_mul errGe_two_one (errGe_zero_intCast z)
+
+/-- Integer over odd denominator is 2-integral
+(the finite-part factors `-3/5`, `2/3`, …). -/
+theorem errGe_zero_int_div_nat {z : ℤ} {d : ℕ}
+    (hd : ¬ 2 ∣ d) :
+    ErrGe 0 ((z : ℚ_[2]) / ((d : ℕ) : ℚ_[2])) := by
+  have h := errGe_div_of_valuation_eq (errGe_zero_intCast z)
+    (valuation_natCast_odd hd)
+  simpa using h
+
+/-- Integer divisible by 16 over odd denominator has
+error valuation `≥4` (the finite-part constants
+`-64/5`, `-112/9`, `-48/3`, …). -/
+theorem errGe_four_int_div_nat {z : ℤ} {d : ℕ}
+    (hd : ¬ 2 ∣ d) (hz : 16 ∣ z) :
+    ErrGe 4 ((z : ℚ_[2]) / ((d : ℕ) : ℚ_[2])) := by
+  obtain ⟨w, rfl⟩ := hz
+  have heq : ((16 * w : ℤ) : ℚ_[2]) / ((d : ℕ) : ℚ_[2])
+      = 16 * ((w : ℚ_[2]) / ((d : ℕ) : ℚ_[2])) := by
+    push_cast
+    ring
+  rw [heq]
+  simpa using errGe_mul errGe_sixteen_four
+    (errGe_zero_int_div_nat hd)
+
+theorem ecoeffTerm_errGe (j m k s : ℕ) :
+    ErrGe (-2 * (k : ℤ)) ((ecoeffTerm j m k s : ℚ) : ℚ_[2]) := by
+  unfold ecoeffTerm
+  split_ifs
+  · push_cast
+    have hnum : ErrGe 0
+        ((-1 : ℚ_[2]) ^ (m + j - 5 - (13 * k + s))
+          * ((Nat.choose (m + k) m * Nat.choose k s
+              * 3 ^ (k - s)
+              * Nat.choose (m + 1)
+                  (m + j - 5 - (13 * k + s)) : ℕ) : ℚ_[2])) := by
+      have hneg : ErrGe 0 (-1 : ℚ_[2]) :=
+        errGe_neg (Or.inr (by simp))
+      have hpow := errGe_pow_nat hneg (m + j - 5 - (13 * k + s))
+      simp only [mul_zero] at hpow
+      simpa using errGe_mul hpow (errGe_zero_natCast
+        (Nat.choose (m + k) m * Nat.choose k s * 3 ^ (k - s)
+          * Nat.choose (m + 1) (m + j - 5 - (13 * k + s))))
+    have hden : ((4 : ℚ_[2]) ^ k).valuation = 2 * (k : ℤ) := by
+      have h4 : (4 : ℚ_[2]).valuation = 2 := by
+        have h : ((4 : ℕ) : ℚ_[2]).valuation = 2 :=
+          valuation_ofNat_eq (k := 2) (m := 1)
+            (by norm_num) (by norm_num) (by norm_num)
+        exact_mod_cast h
+      rw [Padic.valuation_pow, h4]
+      push_cast
+      ring
+    have h := errGe_div_of_valuation_eq hnum hden
+    simpa using h
+  · simpa using errGe_zero (-2 * (k : ℤ))
+
+/-- **Majorant**: `v₂(e_{j,m}) ≥ -2⌊(m+j-5)/13⌋`
+(or `e_{j,m}=0`).  Slope `-n/13` in `n=2m`, stronger than
+the design's empirical `-n/6`; proof is termwise. -/
+theorem ecoeff_errGe (j m : ℕ) :
+    ErrGe (-2 * (((m + j - 5) / 13 : ℕ) : ℤ))
+      ((ecoeff j m : ℚ) : ℚ_[2]) := by
+  by_cases hlt : m + j < 5
+  · rw [ecoeff_eq_zero_of_lt hlt]
+    simpa using errGe_zero _
+  · unfold ecoeff
+    rw [if_neg hlt]
+    push_cast
+    apply errGe_neg
+    apply errGe_finset_sum
+    intro k hk
+    apply errGe_finset_sum
+    intro s _
+    have hkK : k ≤ (m + j - 5) / 13 := by
+      have := Finset.mem_range.mp hk
+      omega
+    refine errGe_mono ?_ (ecoeffTerm_errGe j m k s)
+    have hkKz : (k : ℤ) ≤ (((m + j - 5) / 13 : ℕ) : ℤ) := by
+      exact_mod_cast hkK
+    omega
+
+/-- `13⌊(m+j-5)/13⌋ ≤ m` for `j ≤ 5`: the arithmetic
+input to every tail/summability bound below. -/
+theorem thirteen_mul_div_le {j m : ℕ} (hj : j ≤ 5) :
+    13 * ((m + j - 5) / 13) ≤ m := by
+  have h := Nat.div_mul_le_self (m + j - 5) 13
+  omega
+
+/-! ## §3. Exact infinity tsums, term bounds, summability -/
+
+/-- Linear infinity term, `m`-indexed (odd `n` vanish):
+`e_{j,m} t^(2m+1)/(2m+1)`, `t = t_lin`. -/
+noncomputable def linTerm (j : ℕ) (t : ℚ_[2]) (m : ℕ) : ℚ_[2] :=
+  ((ecoeff j m : ℚ) : ℚ_[2]) * t ^ (2 * m + 1)
+    / (((2 * m + 1 : ℕ)) : ℚ_[2])
+
+/-- Cubic infinity term: `e_{j,m}/(2m+1) · τ (2m+1)`,
+`τ e = Tr(t_cub^e)` abstractly. -/
+noncomputable def cubTerm (j : ℕ) (τ : ℕ → ℚ_[2]) (m : ℕ) :
+    ℚ_[2] :=
+  ((ecoeff j m : ℚ) : ℚ_[2]) / (((2 * m + 1 : ℕ)) : ℚ_[2])
+    * τ (2 * m + 1)
+
+/-- `TinfLin_j`, exact tsum (not a truncation). -/
+noncomputable def tinfLinOf (j : ℕ) (t : ℚ_[2]) : ℚ_[2] :=
+  ∑' m, linTerm j t m
+
+/-- `TinfCub_j`, exact tsum via the trace sequence. -/
+noncomputable def tinfCubOf (j : ℕ) (τ : ℕ → ℚ_[2]) : ℚ_[2] :=
+  ∑' m, cubTerm j τ m
+
+theorem linTerm_eq_zero_of_lt {j m : ℕ} (h : m + j < 5)
+    (t : ℚ_[2]) : linTerm j t m = 0 := by
+  unfold linTerm
+  rw [ecoeff_eq_zero_of_lt h]
+  simp
+
+theorem cubTerm_eq_zero_of_lt {j m : ℕ} (h : m + j < 5)
+    (τ : ℕ → ℚ_[2]) : cubTerm j τ m = 0 := by
+  unfold cubTerm
+  rw [ecoeff_eq_zero_of_lt h]
+  simp
+
+theorem linTerm_errGe {j m : ℕ} {c : ℤ} {t : ℚ_[2]}
+    (hc : ErrGe c ((ecoeff j m : ℚ) : ℚ_[2]))
+    (ht : ErrGe 1 t) :
+    ErrGe (c + ((2 * m + 1 : ℕ) : ℤ)) (linTerm j t m) := by
+  unfold linTerm
+  have hpow := errGe_pow_nat ht (2 * m + 1)
+  simp only [mul_one] at hpow
+  have h := errGe_div_of_valuation_eq (errGe_mul hc hpow)
+    (valuation_natCast_odd (m := 2 * m + 1) (by omega))
+  refine errGe_mono ?_ h
+  push_cast
+  omega
+
+theorem cubTerm_errGe {j m : ℕ} {c d : ℤ} {τ : ℕ → ℚ_[2]}
+    (hc : ErrGe c ((ecoeff j m : ℚ) : ℚ_[2]))
+    (hτ : ErrGe d (τ (2 * m + 1))) :
+    ErrGe (c + d) (cubTerm j τ m) := by
+  unfold cubTerm
+  have hdiv := errGe_div_of_valuation_eq hc
+    (valuation_natCast_odd (m := 2 * m + 1) (by omega))
+  have h := errGe_mul hdiv hτ
+  simpa using h
+
+/-- Linear term bound from the majorant alone. -/
+theorem linTerm_errGe_majorant {j m : ℕ} {t : ℚ_[2]}
+    (ht : ErrGe 1 t) :
+    ErrGe (-2 * (((m + j - 5) / 13 : ℕ) : ℤ)
+        + ((2 * m + 1 : ℕ) : ℤ)) (linTerm j t m) :=
+  linTerm_errGe (ecoeff_errGe j m) ht
+
+/-- Cubic term bound from majorant + trace decay
+`ErrGe (⌊(2m+1)/3⌋-1) (τ (2m+1))`. -/
+theorem cubTerm_errGe_majorant {j m : ℕ} {τ : ℕ → ℚ_[2]}
+    (hτ : ErrGe ((((2 * m + 1) / 3 : ℕ) : ℤ) - 1)
+      (τ (2 * m + 1))) :
+    ErrGe (-2 * (((m + j - 5) / 13 : ℕ) : ℤ)
+        + ((((2 * m + 1) / 3 : ℕ) : ℤ) - 1))
+      (cubTerm j τ m) :=
+  cubTerm_errGe (ecoeff_errGe j m) hτ
+
+theorem tinfLinOf_summable {j : ℕ} (hj : j ≤ 5) {t : ℚ_[2]}
+    (ht : ErrGe 1 t) : Summable (linTerm j t) := by
+  apply summable_of_errGe_affine (C := 0)
+  intro m
+  by_cases h0 : linTerm j t m = 0
+  · exact Or.inl h0
+  · refine Or.inr ?_
+    have hv := valuation_ge_of_errGe_ne_zero
+      (linTerm_errGe_majorant ht) h0
+    have hK := thirteen_mul_div_le (j := j) (m := m) hj
+    have hKz : (13 : ℤ) * (((m + j - 5) / 13 : ℕ) : ℤ)
+        ≤ (m : ℤ) := by exact_mod_cast hK
+    push_cast at hv ⊢
+    omega
+
+theorem tinfCubOf_summable {j : ℕ} (hj : j ≤ 5)
+    {τ : ℕ → ℚ_[2]}
+    (hdecay : ∀ m, ErrGe ((((2 * m + 1) / 3 : ℕ) : ℤ) - 1)
+      (τ (2 * m + 1))) :
+    Summable (cubTerm j τ) := by
+  apply summable_of_errGe_affine (C := 4)
+  intro m
+  by_cases h0 : cubTerm j τ m = 0
+  · exact Or.inl h0
+  · refine Or.inr ?_
+    have hv := valuation_ge_of_errGe_ne_zero
+      (cubTerm_errGe_majorant (hdecay m)) h0
+    have hK := thirteen_mul_div_le (j := j) (m := m) hj
+    have hKz : (13 : ℤ) * (((m + j - 5) / 13 : ℕ) : ℤ)
+        ≤ (m : ℤ) := by exact_mod_cast hK
+    have hq : 2 * m ≤ 3 * ((2 * m + 1) / 3) + 1 := by omega
+    have hqz : (2 : ℤ) * (m : ℤ)
+        ≤ 3 * (((2 * m + 1) / 3 : ℕ) : ℤ) + 1 := by
+      exact_mod_cast hq
+    push_cast at hv ⊢
+    omega
+
+/-- Linear tail: every term `m ≥ 2` (any `j ≤ 5`) is
+`ErrGe 4`, from the majorant and `ErrGe 1 t` alone. -/
+theorem linTerm_tail_errGe {j m : ℕ} (hj : j ≤ 5)
+    (hm : 2 ≤ m) {t : ℚ_[2]} (ht : ErrGe 1 t) :
+    ErrGe 4 (linTerm j t m) := by
+  refine errGe_mono ?_ (linTerm_errGe_majorant ht)
+  have hK := thirteen_mul_div_le (j := j) (m := m) hj
+  have hKz : (13 : ℤ) * (((m + j - 5) / 13 : ℕ) : ℤ)
+      ≤ (m : ℤ) := by exact_mod_cast hK
+  have hmz : (2 : ℤ) ≤ (m : ℤ) := by exact_mod_cast hm
+  push_cast
+  omega
+
+/-- Cubic tail: every term `m ≥ 7` (any `j ≤ 5`) is
+`ErrGe 4`, from majorant + trace decay.  This is why the
+finite cubic certificate is only `m < 7`, not `n ≈ 60`. -/
+theorem cubTerm_tail_errGe {j m : ℕ} (hj : j ≤ 5)
+    (hm : 7 ≤ m) {τ : ℕ → ℚ_[2]}
+    (hdecay : ∀ m, ErrGe ((((2 * m + 1) / 3 : ℕ) : ℤ) - 1)
+      (τ (2 * m + 1))) :
+    ErrGe 4 (cubTerm j τ m) := by
+  refine errGe_mono ?_ (cubTerm_errGe_majorant (hdecay m))
+  have hK := thirteen_mul_div_le (j := j) (m := m) hj
+  have hKz : (13 : ℤ) * (((m + j - 5) / 13 : ℕ) : ℤ)
+      ≤ (m : ℤ) := by exact_mod_cast hK
+  have hq : 2 * m ≤ 3 * ((2 * m + 1) / 3) + 1 := by omega
+  have hqz : (2 : ℤ) * (m : ℤ)
+      ≤ 3 * (((2 * m + 1) / 3 : ℕ) : ℤ) + 1 := by
+    exact_mod_cast hq
+  have hmz : (7 : ℤ) ≤ (m : ℤ) := by exact_mod_cast hm
+  omega
+
+/-! ## §4. Shrunk labelled data actually consumed
+
+Everything else in this file is a theorem.  These two
+structures are the complete remaining infinity surface:
+`t_lin` mod 16 (β-Hensel + evaluation of `b(β)/(2β⁷)`)
+and the trace sequence with decay + seven finite data
+(cubic algebra `K`, O2c).  Computed values, for the
+discharge: `t_lin ≡ 202 (mod 512)`, `v₂(t_lin)=1`;
+`τ₁≡2, τ₃≡6, τ₅≡8, τ₇ (v₂=3), τ₉≡8 (mod 16),
+τ₁₁ (v₂=6), τ₁₃ (v₂=5)`; decay from
+`‖t_cub^(3a+r)‖_coord ≤ 2^(1-a)` + trace bound. -/
+
+structure C7InfLinData where
+  tLin : ℚ_[2]
+  tLin_approx : ErrGe 4 (tLin - 10)
+
+structure C7InfCubData where
+  τ : ℕ → ℚ_[2]
+  decay : ∀ m, ErrGe ((((2 * m + 1) / 3 : ℕ) : ℤ) - 1)
+    (τ (2 * m + 1))
+  τ1_approx : ErrGe 4 (τ 1 - 2)
+  τ3_approx : ErrGe 4 (τ 3 - 6)
+  τ5_approx : ErrGe 4 (τ 5 - 8)
+  τ7_errGe : ErrGe 3 (τ 7)
+  τ9_approx : ErrGe 4 (τ 9 - 8)
+  τ11_errGe : ErrGe 4 (τ 11)
+  τ13_errGe : ErrGe 4 (τ 13)
+
+/-- `ErrGe 1 t_lin` from the mod-16 approximation
+(`10 = 2·5`, error `ErrGe 4`). -/
+theorem C7InfLinData.tLin_errGe_one (D : C7InfLinData) :
+    ErrGe 1 D.tLin := by
+  have h10 : ErrGe 1 (10 : ℚ_[2]) := by
+    have h := errGe_natCast_of_factor (k := 1) (m := 5)
+      (r := 10) (s := 1) (by norm_num) (by norm_num)
+      (by norm_num) (by norm_num)
+    simpa using h
+  have heq : D.tLin = (D.tLin - 10) + 10 := by ring
+  rw [heq]
+  exact errGe_add (errGe_mono (by norm_num) D.tLin_approx) h10
+
+/-- `ErrGe 3 (τ 9)` from `τ₉ ≡ 8 (mod 16)` (used at
+`cub4, m=4`, where the residue itself is not needed). -/
+theorem C7InfCubData.τ9_errGe_three (C : C7InfCubData) :
+    ErrGe 3 (C.τ 9) := by
+  have h8 : ErrGe 3 (8 : ℚ_[2]) := by
+    have h := errGe_natCast_of_factor (k := 3) (m := 1)
+      (r := 8) (s := 3) (by norm_num) (by norm_num)
+      (by norm_num) (by norm_num)
+    simpa using h
+  have heq : C.τ 9 = (C.τ 9 - 8) + 8 := by ring
+  rw [heq]
+  exact errGe_add (errGe_mono (by norm_num) C.τ9_approx) h8
+
+/-! ## §5. Finite-part term lemmas -/
+
+/-- Generic cubic finite term: explicit coefficient factor
+`z/d` (`d` odd), trace residue `r`, constant
+`(z/d)·r - R = Z/d` with `16∣Z`. -/
+theorem cubTerm_residue_errGe {j m : ℕ} {τ : ℕ → ℚ_[2]}
+    {z Z : ℤ} {d : ℕ} {r R : ℚ_[2]}
+    (hterm : cubTerm j τ m
+      = ((z : ℚ_[2]) / ((d : ℕ) : ℚ_[2])) * τ (2 * m + 1))
+    (hd : ¬ 2 ∣ d)
+    (hτ : ErrGe 4 (τ (2 * m + 1) - r))
+    (hZ : 16 ∣ Z)
+    (heq : ((z : ℚ_[2]) / ((d : ℕ) : ℚ_[2])) * r - R
+      = (Z : ℚ_[2]) / ((d : ℕ) : ℚ_[2])) :
+    ErrGe 4 (cubTerm j τ m - R) := by
+  rw [hterm]
+  have hdecomp : ((z : ℚ_[2]) / ((d : ℕ) : ℚ_[2]))
+        * τ (2 * m + 1) - R
+      = ((z : ℚ_[2]) / ((d : ℕ) : ℚ_[2]))
+          * (τ (2 * m + 1) - r)
+        + (Z : ℚ_[2]) / ((d : ℕ) : ℚ_[2]) := by
+    rw [← heq]
+    ring
+  rw [hdecomp]
+  exact errGe_add
+    (errGe_mono (by norm_num)
+      (errGe_mul (errGe_zero_int_div_nat hd) hτ))
+    (errGe_four_int_div_nat hd hZ)
+
+/-- `cub5, m=0`: `-τ₁ ≡ 14 (mod 16)`. -/
+theorem cubTerm_five_zero (C : C7InfCubData) :
+    ErrGe 4 (cubTerm 5 C.τ 0 - 14) :=
+  cubTerm_residue_errGe (z := -1) (d := 1) (r := 2) (R := 14)
+    (Z := -16)
+    (by unfold cubTerm; rw [ecoeff_five_zero]; push_cast; ring)
+    (by norm_num) C.τ1_approx (by norm_num)
+    (by push_cast; ring)
+
+/-- `cub5, m=1`: `2τ₃/3 ≡ 4 (mod 16)` (constant `0`). -/
+theorem cubTerm_five_one (C : C7InfCubData) :
+    ErrGe 4 (cubTerm 5 C.τ 1 - 4) :=
+  cubTerm_residue_errGe (z := 2) (d := 3) (r := 6) (R := 4)
+    (Z := 0)
+    (by unfold cubTerm; rw [ecoeff_five_one]; push_cast; ring)
+    (by norm_num) C.τ3_approx (by norm_num)
+    (by push_cast; ring)
+
+/-- `cub5, m=2`: `-3τ₅/5 ≡ 8 (mod 16)`, const `-64/5`. -/
+theorem cubTerm_five_two (C : C7InfCubData) :
+    ErrGe 4 (cubTerm 5 C.τ 2 - 8) :=
+  cubTerm_residue_errGe (z := -3) (d := 5) (r := 8) (R := 8)
+    (Z := -64)
+    (by unfold cubTerm; rw [ecoeff_five_two]; push_cast; ring)
+    (by norm_num) C.τ5_approx (by norm_num)
+    (by push_cast; ring)
+
+/-- `cub5, m=4`: `-5τ₉/9 ≡ 8 (mod 16)`, const `-112/9`.
+This term (valuation exactly 3) is essential: without it
+the `cub5` residue would be `10`, not `2`. -/
+theorem cubTerm_five_four (C : C7InfCubData) :
+    ErrGe 4 (cubTerm 5 C.τ 4 - 8) :=
+  cubTerm_residue_errGe (z := -5) (d := 9) (r := 8) (R := 8)
+    (Z := -112)
+    (by unfold cubTerm; rw [ecoeff_five_four]; push_cast; ring)
+    (by norm_num) C.τ9_approx (by norm_num)
+    (by push_cast; ring)
+
+/-- `cub4, m=1`: `-τ₃/3 ≡ 14 (mod 16)`, const `-16`. -/
+theorem cubTerm_four_one (C : C7InfCubData) :
+    ErrGe 4 (cubTerm 4 C.τ 1 - 14) :=
+  cubTerm_residue_errGe (z := -1) (d := 3) (r := 6) (R := 14)
+    (Z := -48)
+    (by unfold cubTerm; rw [ecoeff_four_one]; push_cast; ring)
+    (by norm_num) C.τ3_approx (by norm_num)
+    (by push_cast; ring)
+
+/-- `cub4, m=2`: `3τ₅/5 ≡ 8 (mod 16)`, const `-16/5`. -/
+theorem cubTerm_four_two (C : C7InfCubData) :
+    ErrGe 4 (cubTerm 4 C.τ 2 - 8) :=
+  cubTerm_residue_errGe (z := 3) (d := 5) (r := 8) (R := 8)
+    (Z := -16)
+    (by unfold cubTerm; rw [ecoeff_four_two]; push_cast; ring)
+    (by norm_num) C.τ5_approx (by norm_num)
+    (by push_cast; ring)
+
+/-- `ErrGe 4` finite cubic terms from explicit coefficient
+parity/integrality + trace valuation bounds:
+`cub5 m=3` (`4τ₇/7`), `m=5` (`6τ₁₁/11`), `m=6` (`-7τ₁₃/13`);
+`cub4 m=3` (`-6τ₇/7`), `m=4` (`10τ₉/9`), `m=5`
+(`-15τ₁₁/11`), `m=6` (`21τ₁₃/13`); `cub0 m=5`
+(`-τ₁₁/11`), `m=6` (`7τ₁₃/13`). -/
+theorem cubTerm_five_three (C : C7InfCubData) :
+    ErrGe 4 (cubTerm 5 C.τ 3) := by
+  have h := cubTerm_errGe
+    (errGe_one_ecoeff_of_eq_two_mul (z := 2)
+      (by rw [ecoeff_five_three]; norm_num)) C.τ7_errGe
+  simpa using h
+
+theorem cubTerm_five_five (C : C7InfCubData) :
+    ErrGe 4 (cubTerm 5 C.τ 5) := by
+  have h := cubTerm_errGe
+    (errGe_one_ecoeff_of_eq_two_mul (z := 3)
+      (by rw [ecoeff_five_five]; norm_num)) C.τ11_errGe
+  exact errGe_mono (show (4 : ℤ) ≤ 5 by norm_num)
+    (by simpa using h)
+
+theorem cubTerm_five_six (C : C7InfCubData) :
+    ErrGe 4 (cubTerm 5 C.τ 6) := by
+  have h := cubTerm_errGe
+    (errGe_zero_ecoeff_of_eq_int (z := -7)
+      (by rw [ecoeff_five_six]; norm_num)) C.τ13_errGe
+  simpa using h
+
+theorem cubTerm_four_three (C : C7InfCubData) :
+    ErrGe 4 (cubTerm 4 C.τ 3) := by
+  have h := cubTerm_errGe
+    (errGe_one_ecoeff_of_eq_two_mul (z := -3)
+      (by rw [ecoeff_four_three]; norm_num)) C.τ7_errGe
+  simpa using h
+
+theorem cubTerm_four_four (C : C7InfCubData) :
+    ErrGe 4 (cubTerm 4 C.τ 4) := by
+  have h := cubTerm_errGe
+    (errGe_one_ecoeff_of_eq_two_mul (z := 5)
+      (by rw [ecoeff_four_four]; norm_num)) C.τ9_errGe_three
+  simpa using h
+
+theorem cubTerm_four_five (C : C7InfCubData) :
+    ErrGe 4 (cubTerm 4 C.τ 5) := by
+  have h := cubTerm_errGe
+    (errGe_zero_ecoeff_of_eq_int (z := -15)
+      (by rw [ecoeff_four_five]; norm_num)) C.τ11_errGe
+  simpa using h
+
+theorem cubTerm_four_six (C : C7InfCubData) :
+    ErrGe 4 (cubTerm 4 C.τ 6) := by
+  have h := cubTerm_errGe
+    (errGe_zero_ecoeff_of_eq_int (z := 21)
+      (by rw [ecoeff_four_six]; norm_num)) C.τ13_errGe
+  simpa using h
+
+theorem cubTerm_zero_five (C : C7InfCubData) :
+    ErrGe 4 (cubTerm 0 C.τ 5) := by
+  have h := cubTerm_errGe
+    (errGe_zero_ecoeff_of_eq_int (z := -1)
+      (by rw [ecoeff_zero_five]; norm_num)) C.τ11_errGe
+  simpa using h
+
+theorem cubTerm_zero_six (C : C7InfCubData) :
+    ErrGe 4 (cubTerm 0 C.τ 6) := by
+  have h := cubTerm_errGe
+    (errGe_zero_ecoeff_of_eq_int (z := 7)
+      (by rw [ecoeff_zero_six]; norm_num)) C.τ13_errGe
+  simpa using h
+
+/-- `lin5, m=0`: `-t_lin ≡ 6 (mod 16)`. -/
+theorem linTerm_five_zero (D : C7InfLinData) :
+    ErrGe 4 (linTerm 5 D.tLin 0 - 6) := by
+  have hterm : linTerm 5 D.tLin 0 = -D.tLin := by
+    unfold linTerm
+    rw [ecoeff_five_zero]
+    push_cast
+    ring
+  have heq : linTerm 5 D.tLin 0 - 6
+      = -(D.tLin - 10) + (-16) := by
+    rw [hterm]
+    ring
+  rw [heq]
+  exact errGe_add (errGe_neg D.tLin_approx)
+    errGe_neg_sixteen_four
+
+/-- `lin5, m=1`: `2t_lin³/3` is `ErrGe 4`
+(`e_{5,1}=2`, `v₂(t_lin)≥1`). -/
+theorem linTerm_five_one (D : C7InfLinData) :
+    ErrGe 4 (linTerm 5 D.tLin 1) := by
+  have h := linTerm_errGe
+    (errGe_one_ecoeff_of_eq_two_mul (z := 1)
+      (by rw [ecoeff_five_one]; norm_num)) D.tLin_errGe_one
+  refine errGe_mono ?_ h
+  norm_num
+
+/-- `lin4, m=1`: `-t_lin³/3 ≡ 8 (mod 16)`, via
+`t³-1000 = (t-10)(t²+10t+100)` with second factor
+`ErrGe 2` (each summand: `t²`, `10t`, `100`), and
+constant `-1000/3-8 = -1024/3`. -/
+theorem linTerm_four_one (D : C7InfLinData) :
+    ErrGe 4 (linTerm 4 D.tLin 1 - 8) := by
+  have ht := D.tLin_errGe_one
+  have hfactor : ErrGe 2
+      (D.tLin ^ 2 + 10 * D.tLin + 100) := by
+    have hsq : ErrGe 2 (D.tLin ^ 2) := by
+      have h := errGe_pow_nat ht 2
+      simpa using h
+    have h10t : ErrGe 2 (10 * D.tLin) := by
+      have h10 : ErrGe 1 (10 : ℚ_[2]) := by
+        have h := errGe_natCast_of_factor (k := 1) (m := 5)
+          (r := 10) (s := 1) (by norm_num) (by norm_num)
+          (by norm_num) (by norm_num)
+        simpa using h
+      simpa using errGe_mul h10 ht
+    have h100 : ErrGe 2 (100 : ℚ_[2]) := by
+      have h := errGe_natCast_of_factor (k := 2) (m := 25)
+        (r := 100) (s := 2) (by norm_num) (by norm_num)
+        (by norm_num) (by norm_num)
+      simpa using h
+    exact errGe_add (errGe_add hsq h10t) h100
+  have hprod : ErrGe 4
+      (-((D.tLin - 10) * (D.tLin ^ 2 + 10 * D.tLin + 100))
+        / ((3 : ℕ) : ℚ_[2])) := by
+    have h := errGe_mul D.tLin_approx hfactor
+    have hdiv := errGe_div_of_valuation_eq (errGe_neg h)
+      (valuation_natCast_odd (m := 3) (by norm_num))
+    exact errGe_mono (show (4 : ℤ) ≤ 6 by norm_num)
+      (by simpa using hdiv)
+  have hconst : ErrGe 4
+      (((-1024 : ℤ) : ℚ_[2]) / ((3 : ℕ) : ℚ_[2])) :=
+    errGe_four_int_div_nat (by norm_num) (by norm_num)
+  have heq : linTerm 4 D.tLin 1 - 8
+      = -((D.tLin - 10) * (D.tLin ^ 2 + 10 * D.tLin + 100))
+          / ((3 : ℕ) : ℚ_[2])
+        + ((-1024 : ℤ) : ℚ_[2]) / ((3 : ℕ) : ℚ_[2]) := by
+    unfold linTerm
+    rw [ecoeff_four_one]
+    push_cast
+    ring
+  rw [heq]
+  exact errGe_add hprod hconst
+
+/-! ## §6. The six infinity obligations, discharged -/
+
+/-- `lin0`: `TinfLin₀` is `ErrGe 4` (computed `v₂=11`).
+Finite part `m<5` vanishes (`W₀` starts at `t¹⁰`). -/
+theorem tinfLinOf_zero_errGe (D : C7InfLinData) :
+    ErrGe 4 (tinfLinOf 0 D.tLin) := by
+  have h := errGe_tsum_of_finite_tail
+    (f := linTerm 0 D.tLin) (N := 5) (R := 0)
+    (tinfLinOf_summable (by norm_num) D.tLin_errGe_one)
+    (by
+      have h0 : linTerm 0 D.tLin 0 = 0 :=
+        linTerm_eq_zero_of_lt (by norm_num) _
+      have h1 : linTerm 0 D.tLin 1 = 0 :=
+        linTerm_eq_zero_of_lt (by norm_num) _
+      have h2 : linTerm 0 D.tLin 2 = 0 :=
+        linTerm_eq_zero_of_lt (by norm_num) _
+      have h3 : linTerm 0 D.tLin 3 = 0 :=
+        linTerm_eq_zero_of_lt (by norm_num) _
+      have h4 : linTerm 0 D.tLin 4 = 0 :=
+        linTerm_eq_zero_of_lt (by norm_num) _
+      simp only [Finset.sum_range_succ, Finset.sum_range_zero,
+        h0, h1, h2, h3, h4]
+      simpa using errGe_zero 4)
+    (fun n => linTerm_tail_errGe (by norm_num) (by omega)
+      D.tLin_errGe_one)
+  simpa [tinfLinOf] using h
+
+/-- `lin4`: `TinfLin₄ ≡ 8 (mod 16)`. -/
+theorem tinfLinOf_four_errGe (D : C7InfLinData) :
+    ErrGe 4 (tinfLinOf 4 D.tLin - 8) := by
+  have h := errGe_tsum_of_finite_tail
+    (f := linTerm 4 D.tLin) (N := 2) (R := 8)
+    (tinfLinOf_summable (by norm_num) D.tLin_errGe_one)
+    (by
+      have h0 : linTerm 4 D.tLin 0 = 0 :=
+        linTerm_eq_zero_of_lt (by norm_num) _
+      have heq : (∑ i ∈ Finset.range 2, linTerm 4 D.tLin i) - 8
+          = (linTerm 4 D.tLin 1 - 8) := by
+        simp only [Finset.sum_range_succ, Finset.sum_range_zero,
+          h0]
+        ring
+      rw [heq]
+      exact linTerm_four_one D)
+    (fun n => linTerm_tail_errGe (by norm_num) (by omega)
+      D.tLin_errGe_one)
+  simpa [tinfLinOf] using h
+
+/-- `lin5`: `TinfLin₅ ≡ 6 (mod 16)`. -/
+theorem tinfLinOf_five_errGe (D : C7InfLinData) :
+    ErrGe 4 (tinfLinOf 5 D.tLin - 6) := by
+  have h := errGe_tsum_of_finite_tail
+    (f := linTerm 5 D.tLin) (N := 2) (R := 6)
+    (tinfLinOf_summable (by norm_num) D.tLin_errGe_one)
+    (by
+      have heq : (∑ i ∈ Finset.range 2, linTerm 5 D.tLin i) - 6
+          = (linTerm 5 D.tLin 0 - 6) + linTerm 5 D.tLin 1 := by
+        simp only [Finset.sum_range_succ, Finset.sum_range_zero]
+        ring
+      rw [heq]
+      exact errGe_add (linTerm_five_zero D) (linTerm_five_one D))
+    (fun n => linTerm_tail_errGe (by norm_num) (by omega)
+      D.tLin_errGe_one)
+  simpa [tinfLinOf] using h
+
+/-- `cub0`: `TinfCub₀` is `ErrGe 4` (computed `v₂=5`).
+Finite part `m<5` vanishes; `m=5,6` need
+`ErrGe 4 (τ₁₁)`, `ErrGe 4 (τ₁₃)` (decay alone gives
+only `2,3` there). -/
+theorem tinfCubOf_zero_errGe (C : C7InfCubData) :
+    ErrGe 4 (tinfCubOf 0 C.τ) := by
+  have h := errGe_tsum_of_finite_tail
+    (f := cubTerm 0 C.τ) (N := 7) (R := 0)
+    (tinfCubOf_summable (by norm_num) C.decay)
+    (by
+      have h0 : cubTerm 0 C.τ 0 = 0 :=
+        cubTerm_eq_zero_of_lt (by norm_num) _
+      have h1 : cubTerm 0 C.τ 1 = 0 :=
+        cubTerm_eq_zero_of_lt (by norm_num) _
+      have h2 : cubTerm 0 C.τ 2 = 0 :=
+        cubTerm_eq_zero_of_lt (by norm_num) _
+      have h3 : cubTerm 0 C.τ 3 = 0 :=
+        cubTerm_eq_zero_of_lt (by norm_num) _
+      have h4 : cubTerm 0 C.τ 4 = 0 :=
+        cubTerm_eq_zero_of_lt (by norm_num) _
+      have heq : (∑ i ∈ Finset.range 7, cubTerm 0 C.τ i) - 0
+          = cubTerm 0 C.τ 5 + cubTerm 0 C.τ 6 := by
+        simp only [Finset.sum_range_succ, Finset.sum_range_zero,
+          h0, h1, h2, h3, h4]
+        ring
+      rw [heq]
+      exact errGe_add (cubTerm_zero_five C) (cubTerm_zero_six C))
+    (fun n => cubTerm_tail_errGe (by norm_num) (by omega)
+      C.decay)
+  simpa [tinfCubOf] using h
+
+/-- `cub4`: `TinfCub₄ ≡ 6 (mod 16)`
+(`14+8`, remaining finite terms `ErrGe 4`). -/
+theorem tinfCubOf_four_errGe (C : C7InfCubData) :
+    ErrGe 4 (tinfCubOf 4 C.τ - 6) := by
+  have h := errGe_tsum_of_finite_tail
+    (f := cubTerm 4 C.τ) (N := 7) (R := 6)
+    (tinfCubOf_summable (by norm_num) C.decay)
+    (by
+      have h0 : cubTerm 4 C.τ 0 = 0 :=
+        cubTerm_eq_zero_of_lt (by norm_num) _
+      have heq : (∑ i ∈ Finset.range 7, cubTerm 4 C.τ i) - 6
+          = ((cubTerm 4 C.τ 1 - 14) + (cubTerm 4 C.τ 2 - 8)
+            + cubTerm 4 C.τ 3 + cubTerm 4 C.τ 4
+            + cubTerm 4 C.τ 5 + cubTerm 4 C.τ 6) + 16 := by
+        simp only [Finset.sum_range_succ, Finset.sum_range_zero,
+          h0]
+        ring
+      rw [heq]
+      exact errGe_add
+        (errGe_add
+          (errGe_add
+            (errGe_add
+              (errGe_add
+                (errGe_add (cubTerm_four_one C)
+                  (cubTerm_four_two C))
+                (cubTerm_four_three C))
+              (cubTerm_four_four C))
+            (cubTerm_four_five C))
+          (cubTerm_four_six C))
+        errGe_sixteen_four)
+    (fun n => cubTerm_tail_errGe (by norm_num) (by omega)
+      C.decay)
+  simpa [tinfCubOf] using h
+
+/-- `cub5`: `TinfCub₅ ≡ 2 (mod 16)`
+(`14+4+8+8 = 34`; with `lin5 ≡ 6` this is the
+cancellation `6+2 = 8`, `v₂(L₅)=3`). -/
+theorem tinfCubOf_five_errGe (C : C7InfCubData) :
+    ErrGe 4 (tinfCubOf 5 C.τ - 2) := by
+  have h := errGe_tsum_of_finite_tail
+    (f := cubTerm 5 C.τ) (N := 7) (R := 2)
+    (tinfCubOf_summable (by norm_num) C.decay)
+    (by
+      have h32 : ErrGe 4 (32 : ℚ_[2]) := by
+        have heq32 : (32 : ℚ_[2]) = 16 + 16 := by ring
+        rw [heq32]
+        exact errGe_add errGe_sixteen_four errGe_sixteen_four
+      have heq : (∑ i ∈ Finset.range 7, cubTerm 5 C.τ i) - 2
+          = ((cubTerm 5 C.τ 0 - 14) + (cubTerm 5 C.τ 1 - 4)
+            + (cubTerm 5 C.τ 2 - 8) + cubTerm 5 C.τ 3
+            + (cubTerm 5 C.τ 4 - 8) + cubTerm 5 C.τ 5
+            + cubTerm 5 C.τ 6) + 32 := by
+        simp only [Finset.sum_range_succ, Finset.sum_range_zero]
+        ring
+      rw [heq]
+      exact errGe_add
+        (errGe_add
+          (errGe_add
+            (errGe_add
+              (errGe_add
+                (errGe_add
+                  (errGe_add (cubTerm_five_zero C)
+                    (cubTerm_five_one C))
+                  (cubTerm_five_two C))
+                (cubTerm_five_three C))
+              (cubTerm_five_four C))
+            (cubTerm_five_five C))
+          (cubTerm_five_six C))
+        h32)
+    (fun n => cubTerm_tail_errGe (by norm_num) (by omega)
+      C.decay)
+  simpa [tinfCubOf] using h
+
+/-! ## §7. Assembly: infinity obligations + core -/
+
+/-- All six `C7InfCertObligations` fields, discharged at
+`Lin j = tinfLinOf j.val t_lin`, `Cub j = tinfCubOf j.val τ`
+from the shrunk data. -/
+def infObligationsOfData (D : C7InfLinData)
+    (C : C7InfCubData) :
+    C7InfCertObligations
+      (fun j => tinfLinOf j.val D.tLin)
+      (fun j => tinfCubOf j.val C.τ) where
+  lin0 := tinfLinOf_zero_errGe D
+  cub0 := tinfCubOf_zero_errGe C
+  lin4 := tinfLinOf_four_errGe D
+  cub4 := tinfCubOf_four_errGe C
+  lin5 := tinfLinOf_five_errGe D
+  cub5 := tinfCubOf_five_errGe C
+
+/-- End-state of the tsum certificate: affine root data
+(predecessor, from Hensel approximations) + infinity data
+(this file) + `vanishes` at the fully explicit
+`lcertOf (taffOf α₁ α₂) (tinfLinOf · t_lin) (tinfCubOf · τ)`
+give the three-field C7 core.  Log valuations are
+theorems; labelled content is exactly: affine root
+approximations, `t_lin` mod 16, trace decay + seven finite
+trace data, and `vanishes` (identification + annihilation). -/
+noncomputable def coreOfInfData (R : C7AffineRootData)
+    (D : C7InfLinData) (C : C7InfCubData)
+    (hvan : ∀ x y : ℤ,
+      x ^ 2 + x = GoormaghtighH2C7ColemanFormal.S y →
+      GoormaghtighH2C7IntegralDef.c7Integral
+        (lcertOf (taffOf R.α₁ R.α₂)
+          (fun j => tinfLinOf j.val D.tLin)
+          (fun j => tinfCubOf j.val C.τ)) x y = 0) :
+    C7LogVanishesInputs
+      (lcertOf (taffOf R.α₁ R.α₂)
+        (fun j => tinfLinOf j.val D.tLin)
+        (fun j => tinfCubOf j.val C.τ)) :=
+  coreOfAffineInf R (infObligationsOfData D C) hvan
+
+#print axioms ecoeff_errGe
+#print axioms tinfLinOf_summable
+#print axioms tinfCubOf_summable
+#print axioms tinfLinOf_zero_errGe
+#print axioms tinfLinOf_four_errGe
+#print axioms tinfLinOf_five_errGe
+#print axioms tinfCubOf_zero_errGe
+#print axioms tinfCubOf_four_errGe
+#print axioms tinfCubOf_five_errGe
+#print axioms infObligationsOfData
+#print axioms coreOfInfData
+
+end GoormaghtighH2C7LogInfCert
+
+/-! ## Remaining obligations, precisely
+
+1. `C7InfLinData`: produce `t_lin : ℚ_[2]` with
+   `ErrGe 4 (t_lin - 10)`.  Intended: `β` via `γ=1/β`
+   Hensel at the reciprocal polynomial (`γ ≡ 3476
+   (mod 4096)`, `v₂(Grec(3476))=14`, `v₂(Grec')=2`),
+   then `t_lin = b(β)/(2β⁷)` evaluated mod 16 with
+   Lipschitz losses from `v₂(b63) ≥ -4`, `v₂(β)=-2`
+   (computed `t_lin ≡ 202 (mod 512)`, so mod 16 has
+   five bits of margin).  No root equation is consumed
+   by the valuation certificate itself.
+2. `C7InfCubData` (O2c): cubic algebra `K` (reciprocal
+   cubic factor, coefficient valuations `(0,5,2,2)`
+   low→high in the `β`-basis of the verify script;
+   `(5,2,2)` for the `γ`-basis monic form), explicit
+   trace, `t_cub`, and: decay
+   `ErrGe (⌊(2m+1)/3⌋-1) (τ (2m+1))` for all `m`
+   (from `‖t_cub^(3a+r)‖_coord ≤ 2^(1-a)` + trace bound
+   `‖Tr x‖ ≤ ‖x‖_coord`), plus finite data
+   `τ₁≡2, τ₃≡6, τ₅≡8, τ₉≡8 (mod 16)`,
+   `ErrGe 3 (τ₇)`, `ErrGe 4 (τ₁₁)`, `ErrGe 4 (τ₁₃)`
+   (computed valuations `1,1,3,3,3,6,5`, residues
+   `2,6,8,8,8,0,0` mod 16; `τ` here is basis-independent
+   trace, verify script `ctrace` in `β`-coordinates).
+   Finite data ultimately from cubic-coefficient
+   approximations mod `2^k` (quotient of `Aint` by the
+   three linear factors, Lipschitz losses) + coordinate
+   arithmetic for `t_cub^e`, `e ≤ 13` only.
+3. Affine root data (O2a shrunk, predecessor):
+   `ErrGe 14 (α₁-2380)`, `ErrGe 12 (α₂-1474)`.
+4. `vanishes` at the explicit `lcertOf …` of
+   `coreOfInfData` (identification of the three exact
+   tsums -- affine `Φ`, `tinfLinOf`, `tinfCubOf` with
+   `ecoeff` = Lagrange closed form for `W_j` coefficients
+   -- with the Coleman integral, plus annihilation;
+   no Mathlib path).
+   Tier-1 audit item `c7_log_val4/c7_log_val_zero_add_five`
+   is discharged modulo 1+2+3+4.  Corrections to earlier
+   estimates recorded: majorant slope is `-n/13` (termwise,
+   §2), not `-n/6`; cubic finite part is `m<7`, not
+   `n≈60` (odd denominators are units, decay slope
+   `2/3` in `m`); `lin4` needs the `m=1` residue term,
+   `cub4` needs `m=1,2`, `cub5` needs `m=0,1,2,4`
+   (in particular `-5τ₉/9 ≡ 8`, valuation 3).
+
+## Check command needed (coordinator, serialized, one Lean)
+
+Stage after `h2_c7_coleman_formal`, `h2_c7_disk_coeffs`,
+`h2_c7_integral_def`, `h2_c7_log_vanishes`,
+`h2_c7_log_tsum_cert` (EXIT 0), then this file as
+`h2_c7_log_inf_cert.lean`; same LEAN_PATH recipe as the
+log-vanishes footer.  Expected: exit 0, `#print axioms`
+standard-3, no `sorry`.  Author ran NO Lean (task
+instruction).  Check risks, by site:
+(i) `ecoeff_low`: `simp [ecoeffTerm, …]` normal form for
+the single summand (Nat-cast product, `choose_self`,
+`3^(0-0)`, division by `4^0`); fallback
+`simp only [ecoeffTerm, if_pos …]` + `norm_num`/`ring_nf`
+with `Nat.choose_self`.  All fifteen value theorems
+depend on it (each then `norm_num` on a binomial numeral).
+(ii) `ecoeff_errGe`: `push_cast` through
+`Rat.cast_neg`/`Rat.cast_sum` for the double sum, and the
+`ErrGe` index after `errGe_neg`; fallback
+`rw [Rat.cast_neg, Rat.cast_sum]` + `Finset.sum_congr`.
+(iii) `ecoeffTerm_errGe`: `push_cast` normal form of the
+cast summand must match `hnum`'s stated numerator
+atom-for-atom; fallback `convert … using 2` / restate
+`hnum` after seeing the goal.  `Padic.valuation_pow`
+shape as in predecessor (passed there).
+(iv) `omega` with Nat-division atoms
+`((m+j-5)/13)`, `((2*m+1)/3)` and ℤ casts thereof
+(tail/summability bounds): explicit `hKz`/`hqz` linear
+hypotheses are fed in; fallback `zify` + `omega`, or
+`Nat.div_add_mod` case split.  `thirteen_mul_div_le`
+itself: `Nat.div_mul_le_self` name/shape + `omega` with
+Nat subtraction.
+(v) Finite-sum `heq`s: `simp only [Finset.sum_range_succ,
+Finset.sum_range_zero, h0, …]` association of the expanded
+sum, then `ring`; fallback `norm_num [Finset.sum_range_succ]`
+or `Finset.sum_range_succ` repeatedly by hand.  The
+`errGe_add` nesting matches the stated `heq` RHS
+association (left-nested), independent of the expansion.
+(vi) `cubTerm_residue_errGe` applications: `hτ` argument
+type `ErrGe 4 (C.τ (2*m+1) - r)` vs structure field
+`ErrGe 4 (C.τ 5 - 8)` etc. -- defeq by numeral reduction,
+expected to unify; `heq`/`hterm` by `push_cast; ring`
+(field identities with Nat/Int casts, as in predecessor's
+`ring_nf` sites which passed).  `16 ∣ (0:ℤ)` by `norm_num`.
+(vii) `simpa using h` index normalisations
+(`1+3=4`, `0+4=4`, `c+(2*1+1)` via `norm_num` in
+`linTerm_five_one`, `mul_zero`/`mul_one` in pow bounds);
+fallback `convert h using 2 <;> norm_num` / `errGe_mono`.
+(viii) `infObligationsOfData` field types: `(0:Fin 6).val`
+etc. must reduce to `0/4/5` for the six theorems to type
+against `C7InfCertObligations` fields (predecessor's
+Fin-`show` reductions passed); fallback `by exact …` /
+`by simpa using …` per field.
+(ix) `summable_of_errGe_affine`: copied from predecessor's
+checked `summable_of_errGe_linear` with threshold
+`2*N+C`; only new step is `omega` for `hvN` with the
+Nat hypothesis `2*N+C ≤ n` cast into ℤ.
+(x) `errGe_pow_nat` equation-compiler recursion on `n`
+with `hx` fixed; `simpa` at `n=0` (`ErrGe 0 1` via
+`valuation_one` simp).  `def` returning Prop warnings
+expected for `infObligationsOfData`/`coreOfInfData`
+(as in predecessor, warnings only).
+-/

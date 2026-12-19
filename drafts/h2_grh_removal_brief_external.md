@@ -1,0 +1,2 @@
+# External GRH-removal brief (Jason, 2026-12-19)
+Audit C19 PT GO first. If fails: analytic h_K R_K/R(U)<2 via Weil-Stark-Odlyzko explicit formula + certified low zeros + Siegel handling. Louboutin hR≤10^35.37 C13 / 10^57.78 C19 hopeless alone. Root disc 105.39/171.20 vs Odlyzko GRH floor 47.67/46.70 — tower not ruled out. Stark n! window useless non-Galois. Cassels-Tate: Phi(Sel)=Phi(F) alone does NOT block ker psi ∩ 2J(Q2). Zimmert R≥0.21/0.38 sanity only. Bach GRH 12log^2 vs Minkowski 10^16.8+.

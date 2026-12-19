@@ -1,0 +1,62 @@
+/tmp/r1h2_wave/h2_pt_detector_cert.lean:130:17: error(lean.unknownIdentifier): Unknown identifier `expOdd`
+
+Note: It is not possible to treat `expOdd` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+/tmp/r1h2_wave/h2_pt_detector_cert.lean:130:30: error(lean.unknownIdentifier): Unknown identifier `expInf`
+
+Note: It is not possible to treat `expInf` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+/tmp/r1h2_wave/h2_pt_detector_cert.lean:132:19: error(lean.unknownIdentifier): Unknown identifier `expOdd`
+
+Note: It is not possible to treat `expOdd` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+/tmp/r1h2_wave/h2_pt_detector_cert.lean:134:19: error(lean.unknownIdentifier): Unknown identifier `expInf`
+
+Note: It is not possible to treat `expInf` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+/tmp/r1h2_wave/h2_pt_detector_cert.lean:136:24: error: Type mismatch
+  (A *ᵥ loc α) j
+has type
+  ZMod 2
+but is expected to have type
+  Sel → Test → ZMod 2
+/tmp/r1h2_wave/h2_pt_detector_cert.lean:152:8: warning: declaration uses `sorry`
+/tmp/r1h2_wave/h2_pt_detector_cert.lean:155:2: warning: Unused tactic linter: `rw [I.odd_vanishes α _ (I.test_admissible j),
+  I.inf_vanishes α _ (I.test_admissible j)] at h` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/tmp/r1h2_wave/h2_pt_detector_cert.lean:157:2: warning: Unused tactic linter: `rw [← I.pairing_eq α j]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/tmp/r1h2_wave/h2_pt_detector_cert.lean:158:2: warning: Unused tactic linter: `simpa using h` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/tmp/r1h2_wave/h2_pt_detector_cert.lean:157:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/tmp/r1h2_wave/h2_pt_detector_cert.lean:158:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/tmp/r1h2_wave/h2_pt_detector_cert.lean:202:9: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (?M * ?N) *ᵥ ?v
+in the target expression
+  phiInv *ᵥ phiMat *ᵥ I.loc α = phiInv *ᵥ phiMat *ᵥ lam
+
+g m r : ℕ
+Sel Test : Type
+A : Matrix (Fin m) (Fin g) (ZMod 2)
+F S : Matrix (Fin r) (Fin g) (ZMod 2)
+T : Matrix (Fin g) (Fin m) (ZMod 2)
+phiMat phiInv : Matrix (Fin g) (Fin g) (ZMod 2)
+I : PTDetectorInputs Sel Test A F S T phiMat phiInv
+lam target : Fin g → ZMod 2
+j : Fin m
+hdet : (A *ᵥ lam) j = 1
+hphi : phiMat *ᵥ lam = target
+α : Sel
+hα : I.phiSel α = target
+h1 : phiMat *ᵥ I.loc α = phiMat *ᵥ lam
+h2 : phiInv *ᵥ phiMat *ᵥ I.loc α = phiInv *ᵥ phiMat *ᵥ lam
+⊢ I.loc α = lam
+/tmp/r1h2_wave/h2_pt_detector_cert.lean:361:47: error: unexpected token 'set_option'; expected 'lemma'
+/tmp/r1h2_wave/h2_pt_detector_cert.lean:366:56: error: unexpected token 'set_option'; expected 'lemma'
+/tmp/r1h2_wave/h2_pt_detector_cert.lean:386:12: error: unexpected token 'set_option'; expected 'lemma'
+/tmp/r1h2_wave/h2_pt_detector_cert.lean:606:32: error: unexpected token 'set_option'; expected 'lemma'
+/tmp/r1h2_wave/h2_pt_detector_cert.lean:638:12: error: unexpected token 'set_option'; expected 'lemma'
+/tmp/r1h2_wave/h2_pt_detector_cert.lean:642:52: error: unexpected token 'set_option'; expected 'lemma'

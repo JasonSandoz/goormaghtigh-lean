@@ -1,0 +1,92 @@
+[    0.0s] === 1. Phi(F), bad cosets (pt_detector inputs) ===
+[    0.0s] Phi(F) cross-check vs h2_vann_mod2_c19.out: PASS
+[    0.0s] rank Phi(F) = 6  dim U_F = 12
+[    0.0s] bad rep e0 not in Phi(F): True
+[    0.0s] bad rep e0+e1 not in Phi(F): True
+[    0.0s] bad rep e17 not in Phi(F): True
+[    0.0s] bad rep e1+e17 not in Phi(F): True
+[    0.0s] good-pattern affine space in U_F: |G| = 512
+[    0.0s] === 2. PARI nfinit: alpha(D0), alpha(D5), alpha(D7) in F ===
+PARI stack size set to 2000000000 bytes, maximum size set to 2000003072
+[    0.1s] PARI version [2, 17, 2]
+[    0.5s] D0: alpha=Mod(-z,g) norm=4 ideal (p,e,f,exp)=[(2, 37, 1, 2)]
+[    0.5s]    F-coords [1, 0, 1, 0, 0, 0]  u = fu6 fu11 fu14  N(u)=1
+[    0.5s]    Phi(D0) = [1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1]
+[    0.5s]    alpha/u is square in K: True
+[    0.5s]    sqrt beta verified: beta^2=alpha/u, N(beta)=2, max |integral-basis coeff|=21523365
+[    0.5s] D5: alpha=Mod(1+z+z^2+z^3+z^4,g) norm=121 ideal (p,e,f,exp)=[(11, 1, 1, 2)]
+[    0.5s]    F-coords [1, 1, 0, 0, 1, 1]  u = fu2 fu5 fu11 fu12 fu17 fu18 -1  N(u)=1
+[    0.5s]    Phi(D5) = [1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 1, 0, 1, 1, 0, 0]
+[    0.6s]    alpha/u is square in K: True
+[    0.7s]    sqrt beta verified: beta^2=alpha/u, N(beta)=11, max |integral-basis coeff|=4567199
+[    0.7s] D7: alpha=Mod(1+z+z^2+z^3+z^4+z^5+z^6,g) norm=1849 ideal (p,e,f,exp)=[(43, 1, 1, 2)]
+[    0.7s]    F-coords [0, 0, 0, 0, 1, 1]  u = fu2 fu4 fu5 fu10 fu17 fu18  N(u)=1
+[    0.7s]    Phi(D7) = [1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 1, 0, 0]
+[    0.8s]    alpha/u is square in K: True
+[    0.9s]    sqrt beta verified: beta^2=alpha/u, N(beta)=-43, max |integral-basis coeff|=934975
+[    0.9s] rank Phi(D0,D5,D7) = 3  F-coord rank = 3
+[    0.9s] rank Phi(known)+e0 = 4
+[    0.9s] rank Phi(known)+e0+e1 = 4
+[    0.9s] rank Phi(known)+e17 = 4
+[    0.9s] rank Phi(known)+e1+e17 = 4
+[    0.9s] === 3. Coleman logs ell(Di) mod 8 / ell/2 mod 4 ===
+[   18.2s] cap=320 frobenius done; L vals [1, 1, 2, 2, 3, 3, 2, 2, 2, 3, 3, 6, 2, 1, 1, 2, 2, 1]
+[   18.6s]  cap=320 trunc=220 ell(D0) mod 8 = [6, 6, 4, 4, 0, 0, 4, 4, 4, 0, 0, 0, 4, 6, 2, 4, 4, 6]
+[   18.6s]    ell(D0) mod 16 (NOT claimed stable) = [6, 6, 12, 12, 8, 8, 12, 4, 4, 8, 8, 0, 12, 6, 10, 12, 4, 14]
+[   18.6s]  cap=320 trunc=220 ell(D5) mod 8 = [6, 2, 6, 0, 0, 4, 4, 6, 4, 4, 2, 0, 6, 0, 2, 6, 4, 4]
+[   18.6s]    ell(D5) mod 16 (NOT claimed stable) = [14, 10, 6, 0, 8, 4, 12, 14, 12, 12, 10, 0, 6, 8, 2, 14, 4, 4]
+[   18.6s]  cap=320 trunc=220 ell(D7) mod 8 = [2, 6, 4, 2, 4, 4, 4, 4, 4, 4, 0, 6, 2, 4, 6, 6, 0, 0]
+[   18.6s]    ell(D7) mod 16 (NOT claimed stable) = [10, 6, 4, 10, 12, 12, 4, 4, 4, 4, 0, 6, 2, 12, 14, 6, 8, 8]
+[   19.2s]  cap=320 trunc=None ell(D0) mod 8 = [6, 6, 4, 4, 0, 0, 4, 4, 4, 0, 0, 0, 4, 6, 2, 4, 4, 6]
+[   19.2s]    ell(D0) mod 16 (NOT claimed stable) = [6, 6, 12, 12, 8, 8, 12, 4, 4, 8, 8, 0, 12, 6, 10, 12, 4, 14]
+[   19.2s]  cap=320 trunc=None ell(D5) mod 8 = [6, 2, 6, 0, 0, 4, 4, 6, 4, 4, 2, 0, 6, 0, 2, 6, 4, 4]
+[   19.2s]    ell(D5) mod 16 (NOT claimed stable) = [14, 10, 6, 0, 8, 4, 12, 14, 12, 12, 10, 0, 6, 8, 2, 14, 4, 4]
+[   19.2s]  cap=320 trunc=None ell(D7) mod 8 = [2, 6, 4, 2, 4, 4, 4, 4, 4, 4, 0, 6, 2, 4, 6, 6, 0, 0]
+[   19.2s]    ell(D7) mod 16 (NOT claimed stable) = [10, 6, 4, 10, 12, 12, 4, 4, 4, 4, 0, 6, 2, 12, 14, 6, 8, 8]
+[   52.2s] cap=480 frobenius done; L vals [1, 1, 2, 2, 3, 3, 2, 2, 2, 3, 3, 8, 2, 1, 1, 2, 2, 1]
+[   52.8s]  cap=480 trunc=320 ell(D0) mod 8 = [6, 6, 4, 4, 0, 0, 4, 4, 4, 0, 0, 0, 4, 6, 2, 4, 4, 6]
+[   52.8s]    ell(D0) mod 16 (NOT claimed stable) = [6, 6, 12, 12, 8, 8, 12, 4, 4, 8, 8, 0, 12, 6, 10, 12, 4, 14]
+[   52.8s]  cap=480 trunc=320 ell(D5) mod 8 = [6, 2, 6, 0, 0, 4, 4, 6, 4, 4, 2, 0, 6, 0, 2, 6, 4, 4]
+[   52.8s]    ell(D5) mod 16 (NOT claimed stable) = [14, 10, 6, 8, 0, 4, 12, 14, 12, 12, 2, 8, 6, 8, 2, 6, 4, 12]
+[   52.8s]  cap=480 trunc=320 ell(D7) mod 8 = [2, 6, 4, 2, 4, 4, 4, 4, 4, 4, 0, 6, 2, 4, 6, 6, 0, 0]
+[   52.8s]    ell(D7) mod 16 (NOT claimed stable) = [10, 6, 4, 10, 12, 12, 4, 4, 4, 4, 0, 14, 10, 12, 14, 14, 8, 8]
+[   52.8s] ell(Di) mod 8 stable across cap/trunc runs: PASS
+[   52.8s] ell(D0)/2 mod 4 = [3, 3, 2, 2, 0, 0, 2, 2, 2, 0, 0, 0, 2, 3, 1, 2, 2, 3]
+[   52.8s]    ell/2 mod 2 = [1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1] match Phi(D0): True
+[   52.8s] ell(D5)/2 mod 4 = [3, 1, 3, 0, 0, 2, 2, 3, 2, 2, 1, 0, 3, 0, 1, 3, 2, 2]
+[   52.8s]    ell/2 mod 2 = [1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 1, 0, 1, 1, 0, 0] match Phi(D5): True
+[   52.8s] ell(D7)/2 mod 4 = [1, 3, 2, 1, 2, 2, 2, 2, 2, 2, 0, 3, 1, 2, 3, 3, 0, 0]
+[   52.8s]    ell/2 mod 2 = [1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 1, 0, 0] match Phi(D7): True
+[   52.8s] combos n0D0+n5D5+n7D7 with ell in 4Z2^18 (n mod 2): [(0, 0, 0)]
+[   52.8s] combos with ell in 8Z2^18 (n mod 4): [(0, 0, 0)]
+[   52.8s] dim annihilator of Phi(known) mod 2 = 15  dim U_F = 12
+[   52.8s] c*.ell(Di)/2 mod 4 = [2, 2, 2]  lift equations d.Phi(Di) = [1, 1, 1]
+[   52.8s] example lift c mod 4 = [3, 0, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1]  c.ell(Di)/2 mod 4 = [0, 0, 0]
+[   52.8s] 2*(e0) in span_Z/4{ell(Di)/2, 2Phi(F)}: False
+[   52.9s] 2*(e0+e1) in span_Z/4{ell(Di)/2, 2Phi(F)}: False
+[   53.0s] 2*(e17) in span_Z/4{ell(Di)/2, 2Phi(F)}: False
+[   53.0s] 2*(e1+e17) in span_Z/4{ell(Di)/2, 2Phi(F)}: False
+[   53.0s] === 4. CT on F: alternating, known MW span in kernel ===
+[   53.3s] alternating 6x6 CT matrices on F with known span in kernel: 8, by rank {0: 1, 2: 7}
+[   53.3s] === 5. abstract consistency models (same CT|_F, diff. extra) ===
+[   53.3s] F quotient reps outside known span: [[1, 0, 0, 0, 0, 0], [0, 0, 0, 1, 0, 0], [0, 0, 0, 0, 1, 0]]
+[   53.3s] survive CT-rank2 (k=0): k=0 dimSel=6 rankMW=4 dimSha2=2 CT rank=2 CT|_F rank=2 dimWperp=4 e0 in Wperp: False c* in W: True
+[   53.3s] bad saturation ell/4=e0 (k=1): k=1 dimSel=7 rankMW=5 dimSha2=2 CT rank=2 CT|_F rank=2 dimWperp=5 e0 in Wperp: True c* in W: False
+[   53.3s] bad level2 Phi(extra)=e0 (k=1): k=1 dimSel=7 rankMW=5 dimSha2=2 CT rank=2 CT|_F rank=2 dimWperp=5 e0 in Wperp: True c* in W: False
+[   53.3s] CT|_F matrices identical in rank-2 triple: PASS
+[   53.3s] survive CT0 (k=0, MW=F): k=0 dimSel=6 rankMW=6 dimSha2=0 CT rank=0 CT|_F rank=0 dimWperp=6 e0 in Wperp: False c* in W: True
+[   53.3s] bad saturation CT0 (k=2): k=2 dimSel=8 rankMW=6 dimSha2=2 CT rank=2 CT|_F rank=0 dimWperp=6 e0 in Wperp: True c* in W: False
+[   53.3s] CT|_F matrices identical (zero) in rank-0 pair: PASS
+[   53.3s] === 6. K(i) cost (nfinit only) ===
+[   53.3s] K(i) defining poly degree 74
+[   68.5s] nfinit(K(i)) s 15.23 signature [0, 37] unit rank 0+37-1=36
+[   68.5s] log10|disc K(i)| = 176.7287  log|disc| = 406.93 (K: 190.30)
+[   68.5s] Minkowski bound K(i) = 10^61.44 = 2.770e+61 (K: 2.12e28)
+[   68.5s]  primes of K(i) above 2: 1  (e,f)=[(74, 1)]
+[   68.6s]  primes of K(i) above 433: 14  (e,f)=[(1, 1), (2, 1), (2, 1), (1, 1), (1, 2), (1, 2), (1, 2), (1, 2), (1, 3), (1, 3), (1, 8), (1, 8), (1, 19), (1, 19)]
+[   68.7s]  primes of K(i) above 467: 6  (e,f)=[(2, 2), (1, 4), (1, 4), (1, 6), (1, 22), (1, 34)]
+[   68.8s]  primes of K(i) above 22259: 8  (e,f)=[(1, 2), (2, 2), (1, 2), (1, 2), (1, 2), (1, 6), (1, 28), (1, 28)]
+[   68.9s]  primes of K(i) above 393611657377: 12  (e,f)=[(1, 1), (2, 1), (1, 1), (2, 1), (1, 2), (1, 2), (1, 2), (1, 2), (1, 13), (1, 13), (1, 17), (1, 17)]
+[   69.2s]  primes of K(i) above 362510470041896853815854444840444253302767198698173: 10  (e,f)=[(2, 1), (1, 1), (2, 1), (1, 1), (1, 2), (1, 2), (1, 4), (1, 4), (1, 28), (1, 28)]
+[   69.2s] total primes above S in K(i): 51; fake S-unit ambient dim approx 36+1+51 = 88 before norm/local conditions
+[   69.2s] DONE. Verdict in .md: NO-GO for deciding Phi(extra)/V_ann by known-point saturation / CT on F / level-2 data; level-4 detector = dual 4-Selmer object, at least K(i)-scale class/unit problem, plus level tower.

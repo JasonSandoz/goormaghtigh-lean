@@ -1,0 +1,248 @@
+== h2_spectral_hg_full 13:17:15
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+'GoormaghtighH2Spectral.adapter_inputs_of_sol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2Spectral.spectral_ineq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2Spectral.t_le_22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2Spectral.t_le_21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2Spectral.spectral_ineq_of_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2Spectral.t_le_22_of_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2Spectral.t_le_21_of_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2Spectral.log_y_of_sol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2Spectral.gain_finite_of_sol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2Spectral.envelope_of_sol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2Spectral.arch_of_sol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2Spectral.jexact_sigma_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2Spectral.active_y_of_sol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2Spectral.jexact_sigma_a1_b1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2Spectral.three_X_of_sol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2Spectral.other_of_sol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2Spectral.inactive_N_of_sol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2Spectral.light_D_of_sol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2Spectral.primeSum_lower_of_sol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2Spectral.adapter_inputs_of_sol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2Spectral.t_le_22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2Spectral.t_le_21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'hg_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'t_le_22_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'t_le_21_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT:0 h2_spectral_hg_full
+== h2_branchB_finite 13:20:16
+EXIT:0 h2_branchB_finite
+== h2_closed_small_52_v2 13:20:23
+/tmp/r1h2_asm_v3/h2_closed_small_52_v2.lean:225:12: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/tmp/r1h2_asm_v3/h2_closed_small_52_v2.lean:225:24: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/tmp/r1h2_asm_v3/h2_closed_small_52_v2.lean:234:12: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/tmp/r1h2_asm_v3/h2_closed_small_52_v2.lean:234:24: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+EXIT:0 h2_closed_small_52_v2
+== h2_c7_coleman_formal 13:21:21
+'GoormaghtighH2C7ColemanFormal.c7_mod2_exact_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7ColemanFormal.annA4_valuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7ColemanFormal.diskIntegral_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7ColemanFormal.integral_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7ColemanFormal.rational_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7ColemanFormal.no_repunit_fourteen_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT:0 h2_c7_coleman_formal
+== h2_c7_selmer_cert 13:21:29
+'GoormaghtighH2C7SelmerCert.finite_kernel_check' does not depend on any axioms
+'GoormaghtighH2C7SelmerCert.finite_kernel' depends on axioms: [propext]
+'GoormaghtighH2C7SelmerCert.stage_norm_one_units_check' does not depend on any axioms
+'GoormaghtighH2C7SelmerCert.stage_norm_one_units' depends on axioms: [propext]
+'GoormaghtighH2C7SelmerCert.stage_l2_kernel_check' does not depend on any axioms
+'GoormaghtighH2C7SelmerCert.stage_l2_kernel' depends on axioms: [propext]
+'GoormaghtighH2C7SelmerCert.fu3_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7SelmerCert.fu4_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7SelmerCert.fu5_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7SelmerCert.fu1_mul_fu5_mul_fu6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7SelmerCert.mumford_as_and_separable' depends on axioms: [propext]
+'GoormaghtighH2C7SelmerCert.combo_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7SelmerCert.selmer_two_elements' depends on axioms: [propext]
+'GoormaghtighH2C7SelmerCert.selmer_dim_eq_one_and_rank_eq_one' depends on axioms: [propext, Quot.sound]
+EXIT:0 h2_c7_selmer_cert
+== h2_c13_exact3 13:21:50
+'GoormaghtighH2C13Exact3.c13_mod2_exact_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C13Exact3.padic2_tail_strict_deg1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C13Exact3.no_repunit_twentysix_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT:0 h2_c13_exact3
+== h2_c19_exact3 13:21:54
+'GoormaghtighH2C19Exact3.c19_mod2_exact_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C19Exact3.padic2_tail_strict_deg1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C19Exact3.no_repunit_thirtyeight_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT:0 h2_c19_exact3
+== h2_y_mod4_eq2_kill 13:21:57
+/tmp/r1h2_asm_v3/h2_y_mod4_eq2_kill.lean:130:47: error: unsolved goals
+q : ℕ
+hq : Nat.Prime q
+hq3 : q ≠ 3
+z : ZMod q
+this : Fact (Nat.Prime q)
+hz : 1 ^ 2 + 1 + 1 = 0
+h1 : z = 1
+h3 : q ∣ 3
+⊢ Nat.Prime 3
+/tmp/r1h2_asm_v3/h2_y_mod4_eq2_kill.lean:368:39: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/tmp/r1h2_asm_v3/h2_y_mod4_eq2_kill.lean:368:39: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/tmp/r1h2_asm_v3/h2_y_mod4_eq2_kill.lean:477:48: warning: Unused tactic linter: `push_cast at hnormα` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/tmp/r1h2_asm_v3/h2_y_mod4_eq2_kill.lean:512:83: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/tmp/r1h2_asm_v3/h2_y_mod4_eq2_kill.lean:512:83: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/tmp/r1h2_asm_v3/h2_y_mod4_eq2_kill.lean:617:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/r1h2_asm_v3/h2_y_mod4_eq2_kill.lean:622:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/r1h2_asm_v3/h2_y_mod4_eq2_kill.lean:626:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/r1h2_asm_v3/h2_y_mod4_eq2_kill.lean:630:18: warning: Variable name `hsol` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hsol
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/r1h2_asm_v3/h2_y_mod4_eq2_kill.lean:872:50: warning: This simp argument is unused:
+  h256z
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ZMod.natCast_mod, Nat.cast_mul, Nat.cast_add, Nat.cast_sub hsub5, Nat.cast_sub hsub1,
+    Nat.cast_sub hsub2, Nat.cast_sub hsub3, Nat.cast_sub hsub4, Nat.cast_ofNat, Nat.cast_one, h16z, h15z, hyt1sq_z]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/r1h2_asm_v3/h2_y_mod4_eq2_kill.lean:883:50: warning: This simp argument is unused:
+  h256z
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ZMod.natCast_mod, Nat.cast_mul, Nat.cast_add, Nat.cast_sub hsub6, Nat.cast_sub hsub1,
+    Nat.cast_sub hsub2, Nat.cast_sub hsub3, Nat.cast_sub hsub4, Nat.cast_ofNat, Nat.cast_one, h16z, h15z, hyt1sq_z]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/r1h2_asm_v3/h2_y_mod4_eq2_kill.lean:974:62: warning: Variable name `hx` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hx
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/r1h2_asm_v3/h2_y_mod4_eq2_kill.lean:974:75: warning: Variable name `hy` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hy
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/r1h2_asm_v3/h2_y_mod4_eq2_kill.lean:1531:25: warning: This simp argument is unused:
+  Eisen.conj_ω
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Eisen.ω, Eisen.ofInt, sq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/r1h2_asm_v3/h2_y_mod4_eq2_kill.lean:1538:25: warning: This simp argument is unused:
+  Eisen.conj_ω
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Eisen.ω, Eisen.ofInt, sq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/r1h2_asm_v3/h2_y_mod4_eq2_kill.lean:1511:41: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'GoormaghtighH2YMod4Eq2.h2_y_mod4_eq2_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT:1 h2_y_mod4_eq2_kill
+== h2_y_mod4_eq2_kill retry
+/tmp/r1h2_asm_v3/h2_y_mod4_eq2_kill.lean:369:39: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/tmp/r1h2_asm_v3/h2_y_mod4_eq2_kill.lean:369:39: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/tmp/r1h2_asm_v3/h2_y_mod4_eq2_kill.lean:478:48: warning: Unused tactic linter: `push_cast at hnormα` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/tmp/r1h2_asm_v3/h2_y_mod4_eq2_kill.lean:513:83: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/tmp/r1h2_asm_v3/h2_y_mod4_eq2_kill.lean:513:83: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/tmp/r1h2_asm_v3/h2_y_mod4_eq2_kill.lean:618:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/r1h2_asm_v3/h2_y_mod4_eq2_kill.lean:623:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/r1h2_asm_v3/h2_y_mod4_eq2_kill.lean:627:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/r1h2_asm_v3/h2_y_mod4_eq2_kill.lean:631:18: warning: Variable name `hsol` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hsol
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/r1h2_asm_v3/h2_y_mod4_eq2_kill.lean:873:50: warning: This simp argument is unused:
+  h256z
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ZMod.natCast_mod, Nat.cast_mul, Nat.cast_add, Nat.cast_sub hsub5, Nat.cast_sub hsub1,
+    Nat.cast_sub hsub2, Nat.cast_sub hsub3, Nat.cast_sub hsub4, Nat.cast_ofNat, Nat.cast_one, h16z, h15z, hyt1sq_z]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/r1h2_asm_v3/h2_y_mod4_eq2_kill.lean:884:50: warning: This simp argument is unused:
+  h256z
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ZMod.natCast_mod, Nat.cast_mul, Nat.cast_add, Nat.cast_sub hsub6, Nat.cast_sub hsub1,
+    Nat.cast_sub hsub2, Nat.cast_sub hsub3, Nat.cast_sub hsub4, Nat.cast_ofNat, Nat.cast_one, h16z, h15z, hyt1sq_z]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/r1h2_asm_v3/h2_y_mod4_eq2_kill.lean:975:62: warning: Variable name `hx` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hx
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/r1h2_asm_v3/h2_y_mod4_eq2_kill.lean:975:75: warning: Variable name `hy` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hy
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/r1h2_asm_v3/h2_y_mod4_eq2_kill.lean:1532:25: warning: This simp argument is unused:
+  Eisen.conj_ω
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Eisen.ω, Eisen.ofInt, sq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/r1h2_asm_v3/h2_y_mod4_eq2_kill.lean:1539:25: warning: This simp argument is unused:
+  Eisen.conj_ω
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Eisen.ω, Eisen.ofInt, sq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/r1h2_asm_v3/h2_y_mod4_eq2_kill.lean:1512:41: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'GoormaghtighH2YMod4Eq2.h2_y_mod4_eq2_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT:0 h2_y_mod4_eq2_kill
+== h2_r1h2_assembly_v3 retry
+'GoormaghtighH2R1H2AssemblyV3.log_3641_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2R1H2AssemblyV3.heq_of_repunit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2R1H2AssemblyV3.RemainingInputs.c7_o1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2R1H2AssemblyV3.RemainingInputs.c7_coleman' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2R1H2AssemblyV3.h2_of_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT:0 h2_r1h2_assembly_v3
