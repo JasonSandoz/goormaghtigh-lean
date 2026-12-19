@@ -1,0 +1,85 @@
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_neg_norm_nagell_check.lean:87:58: warning: Unused tactic linter: `push_cast` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_neg_norm_nagell_check.lean:187:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_neg_norm_nagell_check.lean:532:61: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_neg_norm_nagell_check.lean:537:25: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_neg_norm_nagell_check.lean:539:27: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_neg_norm_nagell_check.lean:495:18: warning: Variable name `heven` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _heven
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_neg_norm_nagell_check.lean:967:47: warning: This simp argument is unused:
+  ite_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Bool.not_false, ite_true] at hcong ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_neg_norm_nagell_check.lean:977:46: warning: This simp argument is unused:
+  ite_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Bool.not_true, ite_true] at hcong ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_neg_norm_nagell_check.lean:1028:38: error: Type mismatch: After simplification, term
+  hpell
+ has type
+  (2 * ↑y ^ t) ^ 2 - (↑y - 1) * (2 * ↑x + 1) ^ 2 = 3 * ↑y + 1
+but is expected to have type
+  T1 ^ 2 - D * ?m.332 ^ 2 = N
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_neg_norm_nagell_check.lean:1028:61: error: Type mismatch: After simplification, term
+  Or.inl hcong
+ has type
+  D ∣ 2 * ↑y ^ t - 2 ∨ ?m.360
+but is expected to have type
+  D ∣ T1 - 2 ∨ D ∣ T1 + 2
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_neg_norm_nagell_check.lean:1047:4: error: `simp` made no progress
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_neg_norm_nagell_check.lean:1122:10: error: `simp` made no progress
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_neg_norm_nagell_check.lean:1207:47: warning: This simp argument is unused:
+  ite_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Bool.not_false, ite_true] at hcong ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_neg_norm_nagell_check.lean:1225:46: warning: This simp argument is unused:
+  ite_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Bool.not_true, ite_true] at hcong ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_neg_norm_nagell_check.lean:1291:38: error: Type mismatch: After simplification, term
+  hnorm4
+ has type
+  (4 * ↑y ^ t) ^ 2 - D * (2 * (2 * ↑x + 1)) ^ 2 = 4 * N
+but is expected to have type
+  T1 ^ 2 - D * ?m.466 ^ 2 = 4 * N
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_neg_norm_nagell_check.lean:1291:62: error: Type mismatch: After simplification, term
+  Or.inl hcong
+ has type
+  D ∣ 4 * ↑y ^ t - 4 ∨ ?m.500
+but is expected to have type
+  D ∣ T1 - 4 ∨ D ∣ T1 + 4
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_neg_norm_nagell_check.lean:1310:4: error: `simp` made no progress
+'GoormaghtighH2NegNorm.neg_norm_nagell_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2NegNorm.h2_neg_norm_small_unit_impossible' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'GoormaghtighH2NegNorm.ok_neg_norm_nagell_descent' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GoormaghtighH2NegNorm.h2_ok_sextic_neg_norm_impossible' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

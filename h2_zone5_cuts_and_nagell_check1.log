@@ -1,0 +1,233 @@
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_zone5_cuts_and_nagell_check.lean:87:58: warning: Unused tactic linter: `push_cast` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_zone5_cuts_and_nagell_check.lean:187:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_zone5_cuts_and_nagell_check.lean:532:61: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_zone5_cuts_and_nagell_check.lean:537:25: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_zone5_cuts_and_nagell_check.lean:539:27: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_zone5_cuts_and_nagell_check.lean:495:18: warning: Variable name `heven` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _heven
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_zone5_cuts_and_nagell_check.lean:943:51: warning: Variable name `hy` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hy
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_zone5_cuts_and_nagell_check.lean:988:86: warning: Variable name `ht` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ht
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_zone5_cuts_and_nagell_check.lean:1077:59: warning: Variable name `hodd` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hodd
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_zone5_cuts_and_nagell_check.lean:1077:74: warning: Variable name `ht` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ht
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_zone5_cuts_and_nagell_check.lean:1146:59: warning: Variable name `heven` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _heven
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_zone5_cuts_and_nagell_check.lean:1146:76: warning: Variable name `ht` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ht
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_zone5_cuts_and_nagell_check.lean:1157:49: warning: Unused tactic linter: `push_cast` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_zone5_cuts_and_nagell_check.lean:1158:53: warning: Unused tactic linter: `push_cast` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_zone5_cuts_and_nagell_check.lean:1214:61: warning: Variable name `hodd` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hodd
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_zone5_cuts_and_nagell_check.lean:1214:76: warning: Variable name `ht` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ht
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_zone5_cuts_and_nagell_check.lean:1225:49: warning: Unused tactic linter: `push_cast` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_zone5_cuts_and_nagell_check.lean:1226:53: warning: Unused tactic linter: `push_cast` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_zone5_cuts_and_nagell_check.lean:1303:67: warning: Variable name `ht` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ht
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_zone5_cuts_and_nagell_check.lean:1562:46: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_zone5_cuts_and_nagell_check.lean:1627:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_zone5_cuts_and_nagell_check.lean:1828:68: warning: Variable name `hs` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hs
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_zone5_cuts_and_nagell_check.lean:2375:6: warning: this constant has no effect on the linear combination; it can be dropped from the term
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_zone5_cuts_and_nagell_check.lean:2374:4: error: ring failed, ring expressions not equal
+x y t q : ℕ
+hy : 2 ≤ y
+hq : Nat.Prime q
+hq3 : 3 < q
+hmod : q % 3 = 2
+hdvd : q ∣ 3 * y + 1
+hsol : x ^ 2 + x + 1 = repunit y (2 * t)
+this : Fact (Nat.Prime q)
+hpell : (2 * ↑y ^ t) ^ 2 - (↑y - 1) * (2 * ↑x + 1) ^ 2 = 3 * ↑y + 1
+hq_z : ↑q ∣ 3 * ↑y + 1
+h3y1 : 3 * ↑y + 1 = 0
+hcast : (2 * ↑y ^ t) ^ 2 - (↑y - 1) * (2 * ↑x + 1) ^ 2 = 0
+h2ne : 2 ≠ 0
+hy_ne : ↑y ≠ 0
+hyt_ne : ↑y ^ t ≠ 0
+h4eq : 2 * 2 * ((2 * ↑x + 1) ^ 2 + 3 * (↑y ^ t) ^ 2) = 0
+hmain : (2 * ↑x + 1) ^ 2 + 3 * (↑y ^ t) ^ 2 = 0
+a : ZMod q := ⋯
+hinv : ↑y ^ t * (↑y ^ t)⁻¹ = 1
+⊢ 6 - ↑y ^ (t * 2) * (↑y)⁻¹ ^ (t * 2) * 6 = 0
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_zone5_cuts_and_nagell_check.lean:2448:57: warning: Variable name `hy` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hy
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_zone5_cuts_and_nagell_check.lean:2469:64: error: `dsimp` made no progress
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_zone5_cuts_and_nagell_check.lean:2484:50: error: `dsimp` made no progress
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_zone5_cuts_and_nagell_check.lean:2486:52: error: `dsimp` made no progress
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_zone5_cuts_and_nagell_check.lean:2498:63: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  i ≥ 1
+  f ≥ 1
+  2*f - i ≥ 0
+  12*f + 2*g - h ≤ -14
+  e ≥ 0
+  d ≥ 0
+  d - e ≤ -1
+  c ≥ 2
+  b ≥ 2
+  b - 2*f ≤ 0
+  a ≥ 1
+where
+ a := ↑t
+ b := T
+ c := W
+ d := ↑x
+ e := ↑(repunit y (2 * t))
+ f := D / 2
+ g := D * v₀ ^ 2
+ h := (3 * ↑y + 1) * (T + 1)
+ i := m
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_zone5_cuts_and_nagell_check.lean:2501:50: error: `dsimp` made no progress
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_zone5_cuts_and_nagell_check.lean:2503:53: error: `dsimp` made no progress
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_zone5_cuts_and_nagell_check.lean:2530:27: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(Int.natAbs ?a) ^ 2
+in the target expression
+  v ^ 2 = |v| ^ 2
+
+v : ℤ
+hnn : 0 ≤ v ^ 2
+⊢ v ^ 2 = |v| ^ 2
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_zone5_cuts_and_nagell_check.lean:2525:66: error: unsolved goals
+v : ℤ
+hnn : 0 ≤ v ^ 2
+hnat : (v ^ 2).toNat = v.natAbs * v.natAbs
+hmul : ↑v.natAbs * ↑v.natAbs = v ^ 2
+⊢ v * v = v ^ 2
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_zone5_cuts_and_nagell_check.lean:2534:8: warning: This simp argument is unused:
+  hmul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_zone5_cuts_and_nagell_check.lean:2570:18: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  !decide (isIntSq ((u * u - N) / D) = false)
+in the target expression
+  (false || false || false || !isIntSq ((u * u - N) / D)) = false
+
+D N u v : ℤ
+evenW : Bool
+hD : 1 ≤ D
+heven : evenW = true → Even u
+hnorm : u ^ 2 - D * v ^ 2 = N
+h1 : (evenW && decide (u % 2 ≠ 0)) = false
+h2 : decide (u * u < N) = false
+hdiff : u * u - N = D * v ^ 2
+h3 : decide ((u * u - N) % D ≠ 0) = false
+h4 : (!decide (isIntSq ((u * u - N) / D) = false)) = true
+⊢ (false || false || false || !isIntSq ((u * u - N) / D)) = false
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_zone5_cuts_and_nagell_check.lean:2630:23: error: ring failed, ring expressions not equal
+x y t Q_max : ℕ
+T W : ℤ
+evenW : Bool
+hy : 4 ≤ y
+ht : 1 ≤ t
+hT : 2 ≤ T
+hW : 1 ≤ W
+hevenW : evenW = true → Even W
+hsol : x ^ 2 + x + 1 = repunit y (2 * t)
+D : ℤ := ⋯
+hunit : T ^ 2 - D * W ^ 2 = 1
+N : ℤ := ⋯
+hQ : N * (T + 1) < 2 * (↑Q_max * D) ^ 2
+hD3 : 3 ≤ D
+hN1 : 1 ≤ N
+hpell : (2 * ↑y ^ t) ^ 2 - (↑y - 1) * (2 * ↑x + 1) ^ 2 = 3 * ↑y + 1
+hcong : D ∣ 2 * ↑y ^ t - 2
+u₀ v₀ : ℤ
+hu₀_pos : 0 < u₀
+hu₀_even : evenW = true → Even u₀
+hnorm₀ : u₀ ^ 2 - D * v₀ ^ 2 = N
+hnag : 2 * u₀ ^ 2 ≤ N * (T + 1)
+hu₀_lt : u₀ < ↑Q_max * D
+hbad : nagellCandBad D N evenW u₀ = false
+q : ℤ
+hq : u₀ - 2 * T = D * q
+r0 : ℤ := ⋯
+hcert : ∀ x ∈ List.range Q_max, (nagellCandBad D N evenW (2 + ↑x * D) && nagellCandBad D N evenW (r0 + ↑x * D)) = true
+hr0_nn : 0 ≤ r0
+hr0_lt : r0 < D
+heu : D * (2 * T / D) + 2 * T % D = 2 * T
+⊢ -(2 * T % D * 2) - ↑y * (2 * T / D) * 2 + T * 4 + 2 * T / D * 2 = 0
+'GoormaghtighH2Frontier.not_sq_neg_three_of_mod_three_eq_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2Frontier.h2_kill_y_add_one_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2Frontier.h2_kill_y_add_one_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2Frontier.h2_kill_three_y_add_one_prime' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'GoormaghtighH2Frontier.nagell_dual_number_descent_even_u' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2Frontier.h2_small_unit_odd_T_impossible' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'GoormaghtighH2Frontier.h2_nagell_box_cert_kill' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

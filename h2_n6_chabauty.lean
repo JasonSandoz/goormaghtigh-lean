@@ -1,4 +1,14 @@
-import Mathlib
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.NormNum.Prime
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Data.Nat.Prime.Basic
+import Mathlib.Data.Nat.GCD.Basic
+import Mathlib.Algebra.Polynomial.Degree.Defs
+import Mathlib.Algebra.QuadraticDiscriminant
+import Mathlib.Data.ZMod.Basic
 
 /-!
 # Goormaghtigh H2, Path 1A: the `n = 6` (`t = 3`) Chabauty curve

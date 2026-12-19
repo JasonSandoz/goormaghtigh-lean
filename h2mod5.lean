@@ -1,4 +1,8 @@
-import Mathlib
+import Mathlib.Algebra.BigOperators.Group.Finset.Interval
+import Mathlib.Data.ZMod.Basic
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 
 /- H2 exclusions + repunit API (Round 7).
    Mod-5 exclusion (Pure Mathematician): R_3(x) = x^2+x+1 is never 0 mod 5,

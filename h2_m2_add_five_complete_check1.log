@@ -1,0 +1,524 @@
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_m2_add_five_complete_check.lean:87:58: warning: Unused tactic linter: `push_cast` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_m2_add_five_complete_check.lean:187:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_m2_add_five_complete_check.lean:532:61: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_m2_add_five_complete_check.lean:537:25: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_m2_add_five_complete_check.lean:539:27: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_m2_add_five_complete_check.lean:495:18: warning: Variable name `heven` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _heven
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_m2_add_five_complete_check.lean:969:53: warning: Variable name `hy` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hy
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_m2_add_five_complete_check.lean:1003:5: warning: Variable name `ht` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ht
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_m2_add_five_complete_check.lean:1233:39: warning: Variable name `hodd` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hodd
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_m2_add_five_complete_check.lean:1312:40: warning: Unused tactic linter: `push_cast` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_m2_add_five_complete_check.lean:1321:51: warning: Unused tactic linter: `push_cast` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_m2_add_five_complete_check.lean:1870:30: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  n ≥ 1
+  0 ≤ l ≤ 7
+  0 ≤ j ≤ 5
+  0 ≤ i ≤ 5
+  0 ≤ g ≤ 5
+  f ≥ 26
+  e ≥ 49
+  d ≥ 49
+  c ≥ 0
+  b ≥ 0
+  b - c ≤ -1
+  a ≥ 2
+where
+ a := ↑t
+ b := ↑x
+ c := ↑(repunit y (2 * t))
+ d := ↑(m ^ 2)
+ e := W2 ^ 2
+ f := D / 2
+ g := ↑↑⟨(↑k + 1) % 12, ⋯⟩ / 2
+ i := ↑↑k / 2
+ j := ↑↑⋯.choose / 2
+ l := ↑↑mr / 8
+ n := ↑m / 8
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_m2_add_five_complete_check.lean:1870:60: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  n ≥ 1
+  0 ≤ l ≤ 7
+  0 ≤ j ≤ 5
+  0 ≤ i ≤ 5
+  0 ≤ g ≤ 5
+  f ≥ 26
+  e ≥ 49
+  d ≥ 49
+  c ≥ 0
+  b ≥ 0
+  b - c ≤ -1
+  a ≥ 2
+where
+ a := ↑t
+ b := ↑x
+ c := ↑(repunit y (2 * t))
+ d := ↑(m ^ 2)
+ e := W2 ^ 2
+ f := D / 2
+ g := ↑↑⟨(↑k + 1) % 12, ⋯⟩ / 2
+ i := ↑↑k / 2
+ j := ↑↑⋯.choose / 2
+ l := ↑↑mr / 8
+ n := ↑m / 8
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_m2_add_five_complete_check.lean:1888:30: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  n ≥ 1
+  0 ≤ l ≤ 7
+  0 ≤ j ≤ 5
+  0 ≤ i ≤ 5
+  0 ≤ g ≤ 5
+  f ≥ 26
+  e ≥ 49
+  d ≥ 49
+  c ≥ 0
+  b ≥ 0
+  b - c ≤ -1
+  a ≥ 2
+where
+ a := ↑t
+ b := ↑x
+ c := ↑(repunit y (2 * t))
+ d := ↑(m ^ 2)
+ e := W2 ^ 2
+ f := D / 2
+ g := ↑↑⟨(↑k + 11) % 12, ⋯⟩ / 2
+ i := ↑↑k / 2
+ j := ↑↑⋯.choose / 2
+ l := ↑↑mr / 8
+ n := ↑m / 8
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_m2_add_five_complete_check.lean:1888:60: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  n ≥ 1
+  0 ≤ l ≤ 7
+  0 ≤ j ≤ 5
+  0 ≤ i ≤ 5
+  0 ≤ g ≤ 5
+  f ≥ 26
+  e ≥ 49
+  d ≥ 49
+  c ≥ 0
+  b ≥ 0
+  b - c ≤ -1
+  a ≥ 2
+where
+ a := ↑t
+ b := ↑x
+ c := ↑(repunit y (2 * t))
+ d := ↑(m ^ 2)
+ e := W2 ^ 2
+ f := D / 2
+ g := ↑↑⟨(↑k + 11) % 12, ⋯⟩ / 2
+ i := ↑↑k / 2
+ j := ↑↑⋯.choose / 2
+ l := ↑↑mr / 8
+ n := ↑m / 8
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_m2_add_five_complete_check.lean:2038:6: error: ring failed, ring expressions not equal
+n : ℕ
+ih1 : lucasZ (2 * n) = lucasZ n ^ 2 - 2 * (-1) ^ n
+ih2 : lucasZ (2 * n + 1) = lucasZ n * lucasZ (n + 1) - (-1) ^ n
+ih3 : lucasZ (n + 1) ^ 2 - lucasZ n * lucasZ (n + 2) = 5 * (-1) ^ (n + 1)
+h2n2 : lucasZ (2 * (n + 1)) = lucasZ (2 * n + 1) + lucasZ (2 * n)
+hL2 : lucasZ (n + 2) = lucasZ (n + 1) + lucasZ n
+⊢ lucasZ n * lucasZ (n + 1) * 2 - lucasZ n * lucasZ (n + 2) * 2 + lucasZ n ^ 2 * 2 = 0
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_m2_add_five_complete_check.lean:2049:6: error: ring failed, ring expressions not equal
+n : ℕ
+ih1 : lucasZ (2 * n) = lucasZ n ^ 2 - 2 * (-1) ^ n
+ih2 : lucasZ (2 * n + 1) = lucasZ n * lucasZ (n + 1) - (-1) ^ n
+ih3 : lucasZ (n + 1) ^ 2 - lucasZ n * lucasZ (n + 2) = 5 * (-1) ^ (n + 1)
+hstep1 : lucasZ (2 * (n + 1)) = lucasZ (n + 1) ^ 2 - 2 * (-1) ^ (n + 1)
+hstep2 : lucasZ (2 * (n + 1) + 1) = lucasZ (n + 1) * lucasZ (n + 2) - (-1) ^ (n + 1)
+hL2 : lucasZ (n + 2) = lucasZ (n + 1) + lucasZ n
+hL3 : lucasZ (n + 3) = lucasZ (n + 2) + lucasZ (n + 1)
+⊢ lucasZ (n + 2) * lucasZ (n + 1) + lucasZ (n + 2) * lucasZ n - lucasZ (n + 1) * lucasZ n * 2 - lucasZ (n + 1) ^ 2 -
+      lucasZ n ^ 2 =
+    0
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_m2_add_five_complete_check.lean:2071:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  uSeqRec T2 U0 U1 (n + 1 + 1)
+in the target expression
+  T2 * (T2 * uSeqRec T2 U0 U1 (n + 1) - uSeqRec T2 U0 U1 n) - uSeqRec T2 U0 U1 (n + 1) =
+    T2 * uSeqRec T2 U1 (T2 * U1 - U0) (n + 1) - uSeqRec T2 U1 (T2 * U1 - U0) n
+
+T2 U0 U1 : ℤ
+n : ℕ
+⊢ T2 * (T2 * uSeqRec T2 U0 U1 (n + 1) - uSeqRec T2 U0 U1 n) - uSeqRec T2 U0 U1 (n + 1) =
+    T2 * uSeqRec T2 U1 (T2 * U1 - U0) (n + 1) - uSeqRec T2 U1 (T2 * U1 - U0) n
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_m2_add_five_complete_check.lean:2090:6: error: unsolved goals
+case zero.left
+m : ℤ
+y : ℤ := m ^ 2 + 5
+⊢ 14 + m ^ 2 * 7 + m ^ 4 = 10 + m ^ 2 * 7 + m ^ 4
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_m2_add_five_complete_check.lean:2092:6: error: unsolved goals
+case zero.right
+m : ℤ
+y : ℤ := m ^ 2 + 5
+⊢ 13 + m ^ 2 * 25 + m ^ 4 * 9 + m ^ 6 = 15 + m ^ 2 * 23 + m ^ 4 * 9 + m ^ 6
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_m2_add_five_complete_check.lean:2115:26: error: unsolved goals
+m : ℤ
+y : ℤ := m ^ 2 + 5
+hmain :
+  ∀ (j : ℕ),
+    y ∣ uSeqRec (m ^ 2 + 2) (m ^ 2 + 8) (m ^ 4 + 7 * m ^ 2 + 12) (j + 1) - (-1) ^ (j + 1) * lucasZ (2 * j) ∧
+      y ∣ uSeqRec (m ^ 2 + 2) (m ^ 2 + 8) (m ^ 4 + 7 * m ^ 2 + 12) (j + 2) - (-1) ^ (j + 2) * lucasZ (2 * (j + 1))
+⊢ m ^ 2 + 8 - 3 = m ^ 2 + 5
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_m2_add_five_complete_check.lean:2091:36: warning: This simp argument is unused:
+  pow_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [uSeqRec, lucasZ, mul_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_m2_add_five_complete_check.lean:2091:45: warning: This simp argument is unused:
+  mul_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [uSeqRec, lucasZ, pow_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_m2_add_five_complete_check.lean:2135:18: error: unsolved goals
+m : ℤ
+y : ℤ := m ^ 2 + 5
+⊢ m ^ 2 + 8 - 3 = m ^ 2 + 5
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_m2_add_five_complete_check.lean:2137:36: warning: This simp argument is unused:
+  pow_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [uSeqRec, lucasZ]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_m2_add_five_complete_check.lean:2178:28: error: Function expected at
+  hb_nea
+but this term has type
+  b < a
+
+Note: Expected a function because this term is being applied to the argument
+  hc.symm
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_m2_add_five_complete_check.lean:2187:34: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  g ≥ 0
+  f ≥ 1
+  f - 4*g ≤ 2
+  e ≥ 0
+  d ≥ 2
+  d - 8*g ≤ 4
+where
+ d := ↑c
+ e := ↑(b % 2 * (c % 2)) / 2
+ f := ↑b / 2
+ g := ↑a / 8
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_m2_add_five_complete_check.lean:2195:43: error(lean.unknownIdentifier): Unknown identifier `h1`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_m2_add_five_complete_check.lean:2201:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_m2_add_five_complete_check.lean:2219:48: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?f (?x * ?y)
+in the target expression
+  legendreSym p (-1 * 2) = legendreSym p (-1) * legendreSym p 2
+
+p : ℕ
+hp : Nat.Prime p
+hp8 : p % 8 = 5 ∨ p % 8 = 7
+L : ℤ
+hdvd : ↑p ∣ L ^ 2 + 2
+this : Fact (Nat.Prime p)
+hp_ne2 : p ≠ 2
+hsq : IsSquare (-2)
+hleg1 : legendreSym p (-2) = 1
+⊢ legendreSym p (-1 * 2) = legendreSym p (-1) * legendreSym p 2
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_m2_add_five_complete_check.lean:2363:40: error: Function expected at
+  ⋯.elim ?m.2536
+but this term has type
+  ?m.2534
+
+Note: Expected a function because this term is being applied to the argument
+  (by intro h'; exact h')
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_m2_add_five_complete_check.lean:2364:26: error: Application type mismatch: The argument
+  Nat.odd_add_one.mp h
+has type
+  ¬Odd k
+but is expected to have type
+  Even k
+in the application
+  hflip_od (Nat.odd_add_one.mp h)
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_m2_add_five_complete_check.lean:2363:69: error: Application type mismatch: The argument
+  id
+has type
+  ?m.2535 → ?m.2535
+but is expected to have type
+  Even k
+in the application
+  ⋯.elim id
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_m2_add_five_complete_check.lean:2373:59: error: Application type mismatch: The argument
+  h
+has type
+  Even k'
+but is expected to have type
+  ¬Odd k'
+in the application
+  Nat.odd_add_one.mpr h
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_m2_add_five_complete_check.lean:2374:50: error: Application type mismatch: The argument
+  h
+has type
+  Odd k'
+but is expected to have type
+  ¬Even k'
+in the application
+  Nat.even_add_one.mpr h
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_m2_add_five_complete_check.lean:2444:52: error: unsolved goals
+x m t : ℕ
+hm : 7 ≤ m
+hm8 : m % 8 = 3 ∨ m % 8 = 5
+ht : 2 ≤ t
+hodd : Odd m
+y : ℕ := m ^ 2 + 5
+hsol : x ^ 2 + x + 1 = repunit y (2 * t)
+hm2 : 49 ≤ m ^ 2
+D : ℤ := ↑m ^ 2 + 4
+N : ℤ := 3 * ↑m ^ 2 + 16
+T2 : ℤ := ↑m ^ 2 + 2
+W2 : ℤ := ↑m
+hm2_z : 49 ≤ W2 ^ 2
+hD53 : 53 ≤ D
+hN1 : 1 ≤ N
+hT2_3 : 3 ≤ T2
+hD_odd : D % 2 = 1
+hcopD2 : IsCoprime D 2
+hunit : T2 ^ 2 - D * W2 ^ 2 = 4
+hpell : (2 * ↑y ^ t) ^ 2 - (↑y - 1) * (2 * ↑x + 1) ^ 2 = 3 * ↑y + 1
+hy_z : ↑y = ↑m ^ 2 + 5
+hnorm4 : (4 * ↑y ^ t) ^ 2 - D * (2 * (2 * ↑x + 1)) ^ 2 = 4 * N
+hcong : D ∣ 4 * ↑y ^ t - 4
+P : ℤ → ℤ → Prop :=
+  fun U V =>
+    2 ∣ U - V ∧
+      ∃ k,
+        (Even k → D ∣ U - 4) ∧
+          (Odd k → D ∣ U + 4) ∧
+            (↑y ∣ uSeqRec T2 U ((T2 * U + D * W2 * V) / 2) k ∨ ↑y ∣ uSeqRec T2 U ((T2 * U - D * W2 * V) / 2) k)
+hP_init : P (4 * ↑y ^ t) (2 * (2 * ↑x + 1))
+hP_step : ∀ (U V U' V' : ℤ), 2 * U' = T2 * U - D * W2 * |V| → 2 * V' = T2 * |V| - W2 * U → P U V → P U' V'
+U₀ V₀ : ℤ
+hU₀_pos : 0 < U₀
+hnorm₀ : U₀ ^ 2 - D * V₀ ^ 2 = 4 * N
+hnag : U₀ ^ 2 ≤ N * (T2 + 2)
+left✝¹ : D ∣ U₀ - 4 ∨ D ∣ U₀ - 2 * T2
+left✝ : 2 ∣ U₀ - V₀
+k : ℕ
+hk_ev : Even k → D ∣ U₀ - 4
+hk_od : Odd k → D ∣ U₀ + 4
+hk : ↑y ∣ uSeqRec T2 U₀ ((T2 * U₀ + D * W2 * V₀) / 2) k ∨ ↑y ∣ uSeqRec T2 U₀ ((T2 * U₀ - D * W2 * V₀) / 2) k
+hU₀_lt : U₀ < 2 * D - 4
+hk_even : Even k
+q : ℤ
+hq : U₀ - 4 = D * q
+hq01 : q = 0 ∨ q = 1
+hU₀_eq : U₀ = ↑m ^ 2 + 8
+hV₀_eq : V₀ = ↑m ∨ V₀ = -↑m
+⊢ 16 + ↑m ^ 2 * 14 + ↑m ^ 4 * 2 = 24 + ↑m ^ 2 * 14 + ↑m ^ 4 * 2
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_m2_add_five_complete_check.lean:2502:71: error: unsolved goals
+x m t : ℕ
+hm : 7 ≤ m
+hm8 : m % 8 = 3 ∨ m % 8 = 5
+ht : 2 ≤ t
+hodd : Odd m
+y : ℕ := m ^ 2 + 5
+hsol : x ^ 2 + x + 1 = repunit y (2 * t)
+hm2 : 49 ≤ m ^ 2
+D : ℤ := ↑m ^ 2 + 4
+N : ℤ := 3 * ↑m ^ 2 + 16
+T2 : ℤ := ↑m ^ 2 + 2
+W2 : ℤ := ↑m
+hm2_z : 49 ≤ W2 ^ 2
+hD53 : 53 ≤ D
+hN1 : 1 ≤ N
+hT2_3 : 3 ≤ T2
+hD_odd : D % 2 = 1
+hcopD2 : IsCoprime D 2
+hunit : T2 ^ 2 - D * W2 ^ 2 = 4
+hpell : (2 * ↑y ^ t) ^ 2 - (↑y - 1) * (2 * ↑x + 1) ^ 2 = 3 * ↑y + 1
+hy_z : ↑y = ↑m ^ 2 + 5
+hnorm4 : (4 * ↑y ^ t) ^ 2 - D * (2 * (2 * ↑x + 1)) ^ 2 = 4 * N
+hcong : D ∣ 4 * ↑y ^ t - 4
+P : ℤ → ℤ → Prop :=
+  fun U V =>
+    2 ∣ U - V ∧
+      ∃ k,
+        (Even k → D ∣ U - 4) ∧
+          (Odd k → D ∣ U + 4) ∧
+            (↑y ∣ uSeqRec T2 U ((T2 * U + D * W2 * V) / 2) k ∨ ↑y ∣ uSeqRec T2 U ((T2 * U - D * W2 * V) / 2) k)
+hP_init : P (4 * ↑y ^ t) (2 * (2 * ↑x + 1))
+hP_step : ∀ (U V U' V' : ℤ), 2 * U' = T2 * U - D * W2 * |V| → 2 * V' = T2 * |V| - W2 * U → P U V → P U' V'
+U₀ V₀ : ℤ
+hU₀_pos : 0 < U₀
+hnorm₀ : U₀ ^ 2 - D * V₀ ^ 2 = 4 * N
+hnag : U₀ ^ 2 ≤ N * (T2 + 2)
+left✝¹ : D ∣ U₀ - 4 ∨ D ∣ U₀ - 2 * T2
+left✝ : 2 ∣ U₀ - V₀
+k : ℕ
+hk_ev : Even k → D ∣ U₀ - 4
+hk_od : Odd k → D ∣ U₀ + 4
+hk : ↑y ∣ uSeqRec T2 U₀ ((T2 * U₀ + D * W2 * V₀) / 2) k ∨ ↑y ∣ uSeqRec T2 U₀ ((T2 * U₀ - D * W2 * V₀) / 2) k
+hU₀_lt : U₀ < 2 * D - 4
+hk_even : Even k
+q : ℤ
+hq✝ : U₀ - 4 = D * q
+hq01 : q = 0 ∨ q = 1
+hU₀_eq : U₀ = ↑m ^ 2 + 8
+hV₀_eq : V₀ = ↑m ∨ V₀ = -↑m
+hdiv_pos : (T2 * (↑m ^ 2 + 8) + D * W2 * ↑m) / 2 = ↑m ^ 4 + 7 * ↑m ^ 2 + 12
+hdiv_neg : (T2 * (↑m ^ 2 + 8) - D * W2 * ↑m) / 2 = 3 * ↑m ^ 2 + 8
+hk_m :
+  ↑y ∣ uSeqRec (↑m ^ 2 + 2) (↑m ^ 2 + 8) (↑m ^ 4 + 7 * ↑m ^ 2 + 12) k ∨
+    ↑y ∣ uSeqRec (↑m ^ 2 + 2) (↑m ^ 2 + 8) (3 * ↑m ^ 2 + 8) k
+n : ℕ
+hn_odd : Odd n
+hn_dvd : ↑y ∣ lucasZ n ^ 2 + 2
+y0 : ℕ := y / 2
+hy_eq_2y0 : y = 2 * y0
+h3 : m % 8 = 3
+hq : m = 8 * (m / 8) + 3
+⊢ 9 + m / 8 * 48 + (m / 8) ^ 2 * 64 = 9 + (3 + m / 8 * 8) / 8 * 48 + ((3 + m / 8 * 8) / 8) ^ 2 * 64
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_m2_add_five_complete_check.lean:2505:75: error: unsolved goals
+x m t : ℕ
+hm : 7 ≤ m
+hm8 : m % 8 = 3 ∨ m % 8 = 5
+ht : 2 ≤ t
+hodd : Odd m
+y : ℕ := m ^ 2 + 5
+hsol : x ^ 2 + x + 1 = repunit y (2 * t)
+hm2 : 49 ≤ m ^ 2
+D : ℤ := ↑m ^ 2 + 4
+N : ℤ := 3 * ↑m ^ 2 + 16
+T2 : ℤ := ↑m ^ 2 + 2
+W2 : ℤ := ↑m
+hm2_z : 49 ≤ W2 ^ 2
+hD53 : 53 ≤ D
+hN1 : 1 ≤ N
+hT2_3 : 3 ≤ T2
+hD_odd : D % 2 = 1
+hcopD2 : IsCoprime D 2
+hunit : T2 ^ 2 - D * W2 ^ 2 = 4
+hpell : (2 * ↑y ^ t) ^ 2 - (↑y - 1) * (2 * ↑x + 1) ^ 2 = 3 * ↑y + 1
+hy_z : ↑y = ↑m ^ 2 + 5
+hnorm4 : (4 * ↑y ^ t) ^ 2 - D * (2 * (2 * ↑x + 1)) ^ 2 = 4 * N
+hcong : D ∣ 4 * ↑y ^ t - 4
+P : ℤ → ℤ → Prop :=
+  fun U V =>
+    2 ∣ U - V ∧
+      ∃ k,
+        (Even k → D ∣ U - 4) ∧
+          (Odd k → D ∣ U + 4) ∧
+            (↑y ∣ uSeqRec T2 U ((T2 * U + D * W2 * V) / 2) k ∨ ↑y ∣ uSeqRec T2 U ((T2 * U - D * W2 * V) / 2) k)
+hP_init : P (4 * ↑y ^ t) (2 * (2 * ↑x + 1))
+hP_step : ∀ (U V U' V' : ℤ), 2 * U' = T2 * U - D * W2 * |V| → 2 * V' = T2 * |V| - W2 * U → P U V → P U' V'
+U₀ V₀ : ℤ
+hU₀_pos : 0 < U₀
+hnorm₀ : U₀ ^ 2 - D * V₀ ^ 2 = 4 * N
+hnag : U₀ ^ 2 ≤ N * (T2 + 2)
+left✝¹ : D ∣ U₀ - 4 ∨ D ∣ U₀ - 2 * T2
+left✝ : 2 ∣ U₀ - V₀
+k : ℕ
+hk_ev : Even k → D ∣ U₀ - 4
+hk_od : Odd k → D ∣ U₀ + 4
+hk : ↑y ∣ uSeqRec T2 U₀ ((T2 * U₀ + D * W2 * V₀) / 2) k ∨ ↑y ∣ uSeqRec T2 U₀ ((T2 * U₀ - D * W2 * V₀) / 2) k
+hU₀_lt : U₀ < 2 * D - 4
+hk_even : Even k
+q : ℤ
+hq✝ : U₀ - 4 = D * q
+hq01 : q = 0 ∨ q = 1
+hU₀_eq : U₀ = ↑m ^ 2 + 8
+hV₀_eq : V₀ = ↑m ∨ V₀ = -↑m
+hdiv_pos : (T2 * (↑m ^ 2 + 8) + D * W2 * ↑m) / 2 = ↑m ^ 4 + 7 * ↑m ^ 2 + 12
+hdiv_neg : (T2 * (↑m ^ 2 + 8) - D * W2 * ↑m) / 2 = 3 * ↑m ^ 2 + 8
+hk_m :
+  ↑y ∣ uSeqRec (↑m ^ 2 + 2) (↑m ^ 2 + 8) (↑m ^ 4 + 7 * ↑m ^ 2 + 12) k ∨
+    ↑y ∣ uSeqRec (↑m ^ 2 + 2) (↑m ^ 2 + 8) (3 * ↑m ^ 2 + 8) k
+n : ℕ
+hn_odd : Odd n
+hn_dvd : ↑y ∣ lucasZ n ^ 2 + 2
+y0 : ℕ := y / 2
+hy_eq_2y0 : y = 2 * y0
+h5 : m % 8 = 5
+hq : m = 8 * (m / 8) + 5
+⊢ 25 + m / 8 * 80 + (m / 8) ^ 2 * 64 = 25 + (5 + m / 8 * 8) / 8 * 80 + ((5 + m / 8 * 8) / 8) ^ 2 * 64
+'GoormaghtighH2M2AddFiveComplete.lucasZ_two_mul_odd' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GoormaghtighH2M2AddFiveComplete.h2_m2_add_five_mod8_17_impossible' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'GoormaghtighH2M2AddFiveComplete.h2_m2_add_five_mod8_35_impossible' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'GoormaghtighH2M2AddFiveComplete.h2_m2_add_five_complete' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

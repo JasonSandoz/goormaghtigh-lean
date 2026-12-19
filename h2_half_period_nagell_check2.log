@@ -1,0 +1,135 @@
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_half_period_nagell_check.lean:87:58: warning: Unused tactic linter: `push_cast` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_half_period_nagell_check.lean:187:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_half_period_nagell_check.lean:532:61: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_half_period_nagell_check.lean:537:25: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_half_period_nagell_check.lean:539:27: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_half_period_nagell_check.lean:495:18: warning: Variable name `heven` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _heven
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_half_period_nagell_check.lean:865:57: warning: Variable name `hy` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hy
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_half_period_nagell_check.lean:973:14: error: ring failed, ring expressions not equal
+r D' t_h W_h ε₂ N p_c q_c : ℤ
+hr : 1 ≤ r
+hD' : 3 ≤ D'
+hr_odd : r % 2 = 1
+hD'_odd : D' % 2 = 1
+hε₂ : ε₂ = 1 ∨ ε₂ = 2
+ht_h : 1 ≤ t_h
+hW_h : 1 ≤ W_h
+hN : 1 ≤ N
+hp_c : 1 ≤ p_c
+hq_c : 1 ≤ q_c
+u_init v_init : ℤ
+hu_init : 0 < u_init
+hcong_init : D' ∣ u_init - 2 ∨ D' ∣ u_init + 2
+D : ℤ := ⋯
+hN_mod : N = 3 * (r * D') + 4
+hnorm_init : u_init ^ 2 - D * v_init ^ 2 = N
+T_h : ℤ := ⋯
+hTh_gt : p_c < q_c * T_h
+R : ℤ := ⋯
+hstep : p_c ^ 2 < R * q_c ^ 2
+hTh_pos : R * q_c ^ 2 < 2 * p_c * q_c * T_h
+hε₂_pos : 0 < ε₂
+E : ℕ
+u v : ℤ
+hE : (ε₂ * u ^ 2).toNat = E
+hu : 0 < u
+hnorm : u ^ 2 - D * v ^ 2 = N
+hcong : D' ∣ u - 2 ∨ D' ∣ u + 2
+va : ℤ := ⋯
+hva_nn : 0 ≤ va
+hnorm_va : u ^ 2 - D * va ^ 2 = N
+ut_raw : ℤ := ⋯
+V : ℤ := ⋯
+hcong1_raw : D' ∣ ut_raw - 2 * t_h ∨ D' ∣ ut_raw + 2 * t_h
+h0 : ut_raw = 0
+hhalf : r * t_h ^ 2 - D' * W_h ^ 2 = -1 * ε₂
+hσ2 : (-1) ^ 2 = 1
+hTh_norm : T_h ^ 2 - D * W_h ^ 2 = -1 * R
+hDW2 : D * W_h ^ 2 = T_h ^ 2 - -1 * R
+hDW2_pos : 0 < T_h ^ 2 - -1 * R
+ih :
+  ∀ m < E,
+    (∀ (u v : ℤ),
+        (ε₂ * u ^ 2).toNat = m →
+          0 < u →
+            u ^ 2 - D * v ^ 2 = N →
+              D' ∣ u - 2 ∨ D' ∣ u + 2 →
+                (∃ u₀ v₀,
+                    0 < u₀ ∧
+                      u₀ ^ 2 - D * v₀ ^ 2 = N ∧
+                        (2 * p_c * q_c * T_h - p_c ^ 2 - -1 * R * q_c ^ 2) * u₀ ^ 2 ≤ q_c ^ 2 * (T_h ^ 2 - -1 * R) * N ∧
+                          (D' ∣ u₀ - 2 ∨ D' ∣ u₀ + 2)) ∨
+                  ∃ ut₀ V₀,
+                    0 < ut₀ ∧
+                      r * ut₀ ^ 2 - D' * V₀ ^ 2 = -1 * ε₂ * N ∧
+                        r * (2 * p_c * q_c * T_h - -1 * p_c ^ 2 - R * q_c ^ 2) * ut₀ ^ 2 ≤
+                            q_c ^ 2 * (T_h ^ 2 - -1 * R) * ε₂ * N ∧
+                          (D' ∣ ut₀ - 2 * t_h ∨ D' ∣ ut₀ + 2 * t_h)) ∧
+      ∀ (ut V : ℤ),
+        (r * ut ^ 2).toNat = m →
+          0 < ut →
+            r * ut ^ 2 - D' * V ^ 2 = -1 * ε₂ * N →
+              D' ∣ ut - 2 * t_h ∨ D' ∣ ut + 2 * t_h →
+                (∃ u₀ v₀,
+                    0 < u₀ ∧
+                      u₀ ^ 2 - D * v₀ ^ 2 = N ∧
+                        (2 * p_c * q_c * T_h - p_c ^ 2 - -1 * R * q_c ^ 2) * u₀ ^ 2 ≤ q_c ^ 2 * (T_h ^ 2 - -1 * R) * N ∧
+                          (D' ∣ u₀ - 2 ∨ D' ∣ u₀ + 2)) ∨
+                  ∃ ut₀ V₀,
+                    0 < ut₀ ∧
+                      r * ut₀ ^ 2 - D' * V₀ ^ 2 = -1 * ε₂ * N ∧
+                        r * (2 * p_c * q_c * T_h - -1 * p_c ^ 2 - R * q_c ^ 2) * ut₀ ^ 2 ≤
+                            q_c ^ 2 * (T_h ^ 2 - -1 * R) * ε₂ * N ∧
+                          (D' ∣ ut₀ - 2 * t_h ∨ D' ∣ ut₀ + 2 * t_h)
+hterm : ¬(2 * p_c * q_c * T_h - p_c ^ 2 - -1 * R * q_c ^ 2) * u ^ 2 ≤ q_c ^ 2 * (T_h ^ 2 - -1 * R) * N
+hnorm1 : -(D' * V ^ 2) = -1 * ε₂ * N
+⊢ ε₂ * 8 - ε₂ * N * 2 + ε₂ * r * D' * 6 = 0
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_half_period_nagell_check.lean:1291:18: warning: Variable name `ht` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ht
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'GoormaghtighH2HalfPeriod.half_period_two_state_descent' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'GoormaghtighH2HalfPeriod.h2_half_period_general_impossible' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'GoormaghtighH2HalfPeriod.h2_half_period_norm_pos2_impossible' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'GoormaghtighH2HalfPeriod.h2_half_period_norm_neg2_impossible' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'GoormaghtighH2HalfPeriod.h2_family_9k2_plus_10k_add_4_impossible' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'GoormaghtighH2HalfPeriod.h2_family_49k2_plus_20k_add_3_impossible' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

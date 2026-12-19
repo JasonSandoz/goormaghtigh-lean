@@ -1,4 +1,8 @@
-import Mathlib
+import Mathlib.Data.Int.Basic
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Positivity
 import h2_real_quad_theory1
 
 /-!

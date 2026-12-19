@@ -1,0 +1,169 @@
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_eisenstein_split_and_ternary_check.lean:348:39: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_eisenstein_split_and_ternary_check.lean:348:39: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_eisenstein_split_and_ternary_check.lean:457:48: warning: Unused tactic linter: `push_cast at hnormα` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_eisenstein_split_and_ternary_check.lean:492:83: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_eisenstein_split_and_ternary_check.lean:492:83: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_eisenstein_split_and_ternary_check.lean:597:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_eisenstein_split_and_ternary_check.lean:602:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_eisenstein_split_and_ternary_check.lean:606:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_eisenstein_split_and_ternary_check.lean:610:18: warning: Variable name `hsol` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hsol
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_eisenstein_split_and_ternary_check.lean:852:50: warning: This simp argument is unused:
+  h256z
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ZMod.natCast_mod, Nat.cast_mul, Nat.cast_add, Nat.cast_sub hsub5, Nat.cast_sub hsub1,
+    Nat.cast_sub hsub2, Nat.cast_sub hsub3, Nat.cast_sub hsub4, Nat.cast_ofNat, Nat.cast_one, h16z, h15z, hyt1sq_z]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_eisenstein_split_and_ternary_check.lean:863:50: warning: This simp argument is unused:
+  h256z
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ZMod.natCast_mod, Nat.cast_mul, Nat.cast_add, Nat.cast_sub hsub6, Nat.cast_sub hsub1,
+    Nat.cast_sub hsub2, Nat.cast_sub hsub3, Nat.cast_sub hsub4, Nat.cast_ofNat, Nat.cast_one, h16z, h15z, hyt1sq_z]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_eisenstein_split_and_ternary_check.lean:954:62: warning: Variable name `hx` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hx
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_eisenstein_split_and_ternary_check.lean:954:75: warning: Variable name `hy` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hy
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_eisenstein_split_and_ternary_check.lean:1511:25: warning: This simp argument is unused:
+  Eisen.conj_ω
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Eisen.ω, Eisen.ofInt, sq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_eisenstein_split_and_ternary_check.lean:1518:25: warning: This simp argument is unused:
+  Eisen.conj_ω
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Eisen.ω, Eisen.ofInt, sq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_eisenstein_split_and_ternary_check.lean:1491:41: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_eisenstein_split_and_ternary_check.lean:2100:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_eisenstein_split_and_ternary_check.lean:2101:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_eisenstein_split_and_ternary_check.lean:2111:22: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_eisenstein_split_and_ternary_check.lean:2123:47: warning: Variable name `hy` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hy
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_eisenstein_split_and_ternary_check.lean:2188:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_eisenstein_split_and_ternary_check.lean:2180:5: warning: Variable name `hy` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hy
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_eisenstein_split_and_ternary_check.lean:2329:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (a * b).u
+in the target expression
+  ↑(a.u * b.u - a.v * b.v) + ↑(a.u * b.v + a.v * b.u - a.v * b.v) * ωp = (↑a.u + ↑a.v * ωp) * (↑b.u + ↑b.v * ωp)
+
+p : ℕ
+ωp : ZMod p
+hω : ωp ^ 2 + ωp + 1 = 0
+a b : Eisen
+⊢ ↑(a.u * b.u - a.v * b.v) + ↑(a.u * b.v + a.v * b.u - a.v * b.v) * ωp = (↑a.u + ↑a.v * ωp) * (↑b.u + ↑b.v * ωp)
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_eisenstein_split_and_ternary_check.lean:2391:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_eisenstein_split_and_ternary_check.lean:2473:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_eisenstein_split_and_ternary_check.lean:2474:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_eisenstein_split_and_ternary_check.lean:2491:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_eisenstein_split_and_ternary_check.lean:2543:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_eisenstein_split_and_ternary_check.lean:2580:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_eisenstein_split_and_ternary_check.lean:2607:41: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_eisenstein_split_and_ternary_check.lean:2691:49: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_eisenstein_split_and_ternary_check.lean:2691:49: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'GoormaghtighH2SplitTernary.h2_eisenstein_split_lock_y_sub_one' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'GoormaghtighH2SplitTernary.h2_eisenstein_split_lock_y' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'GoormaghtighH2SplitTernary.jacobi_C_eq_one_at_prime_dvd_y' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'GoormaghtighH2SplitTernary.h2_eisenstein_ternary_and_legendre' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

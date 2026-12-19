@@ -1,0 +1,6 @@
+'GoormaghtighCtPadic2Exact3.ct_mod2_exact_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighCtPadic2Exact3.central_binom_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighCtPadic2Exact3.padic2_tail_strict_deg1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighCtPadic2Exact3.padic2_tail_strict_deg2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighCtPadic2Exact3.padic2_tail_strict_deg3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighCtPadic2Exact3.padic2_tail_strict_deg4' depends on axioms: [propext, Classical.choice, Quot.sound]

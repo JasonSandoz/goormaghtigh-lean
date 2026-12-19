@@ -1,4 +1,13 @@
-import Mathlib
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.FinCases
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Data.Nat.Prime.Basic
+import Mathlib.Data.Nat.GCD.Basic
+import Mathlib.Data.ZMod.Basic
+import Mathlib.Data.Nat.Choose.Basic
 
 /-!
 # Goormaghtigh H2 (`n = 2t ≥ 4`) — All-`t` Exact-3 `p = 2` Multi-Differential Chabauty Core

@@ -1,0 +1,4 @@
+'GoormaghtighP2Trap.neg_three_sub_mul_geom_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighP2Trap.slot_count' depends on axioms: [propext, Quot.sound]
+'GoormaghtighP2Trap.three_pow_odd_mod_four' depends on axioms: [propext, Quot.sound]
+'GoormaghtighP2Trap.five_pow_odd_mod_eight' depends on axioms: [propext, Quot.sound]

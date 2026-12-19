@@ -1,0 +1,93 @@
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:150:25: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:151:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:176:18: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:181:18: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:186:23: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:192:23: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:198:23: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:204:23: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:210:24: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:217:24: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:225:55: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:227:55: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:237:19: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:240:19: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:266:46: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:285:46: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:308:13: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:311:13: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:467:13: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:472:13: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:670:49: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:711:25: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:712:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:807:55: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:811:55: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:2893:86: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:2893:86: warning: Unused tactic linter: `norm_num` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:2918:86: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:2918:86: warning: Unused tactic linter: `norm_num` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:2942:86: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:2942:86: warning: Unused tactic linter: `norm_num` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:3223:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:3231:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:3238:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:3337:35: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:3338:24: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:3599:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:3952:4: warning: Unused tactic linter: `push_cast at hq` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:3958:4: warning: Unused tactic linter: `push_cast` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:3960:4: warning: Unused tactic linter: `push_cast` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:4377:11: warning: This simp argument is unused:
+  Nat.choose_eq_zero_of_lt (Nat.lt_succ_self q)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:4842:31: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:5298:55: warning: Variable name `hk` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hk
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'GoormaghtighH2PronicCompleteBHV.pronicSeq_eq_neg_one_pow_mul_lehmerOdd' depends on axioms: [propext, Quot.sound]
+'GoormaghtighH2PronicCompleteBHV.pronic_lehmer_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2PronicCompleteBHV.pronic_lehmer_disc_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2PronicCompleteBHV.pronic_lehmer_nondeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2PronicCompleteBHV.pronicSeq_mod_y_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2PronicCompleteBHV.h2_pronic_le_14_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GoormaghtighH2PronicCompleteBHV.h2_pronic_complete_all_k' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2PronicCompleteBHV.h2_pronic_quadElt_complete_all_k' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

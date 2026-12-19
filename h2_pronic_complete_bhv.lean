@@ -1,4 +1,10 @@
-import Mathlib
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Algebra.Ring.Parity
+import Mathlib.Data.Int.Lemmas
+import Mathlib.Data.List.Basic
+import Mathlib.RingTheory.Coprime.Basic
 import h2_pronic_universal
 
 /-!

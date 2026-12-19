@@ -1,0 +1,11 @@
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_zone_carve.lean:101:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+'GoormaghtighH2Zones.zone_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2Zones.zone5_not_zone1234' depends on axioms: [propext, Quot.sound]
+'GoormaghtighH2Zones.no_solution_of_zone_kills' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2Zones.solution_mem_zone5' depends on axioms: [propext, Classical.choice, Quot.sound]

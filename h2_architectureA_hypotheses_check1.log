@@ -1,0 +1,2 @@
+'GoormaghtighArchA.no_solution_of_hypotheses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighArchA.tau_nine' depends on axioms: [propext, Classical.choice, Quot.sound]

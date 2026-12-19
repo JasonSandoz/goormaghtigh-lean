@@ -1,0 +1,207 @@
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:150:25: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:151:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:176:18: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:181:18: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:186:23: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:192:23: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:198:23: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:204:23: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:210:24: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:217:24: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:225:55: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:227:55: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:237:19: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:240:19: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:266:46: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:285:46: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:308:13: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:311:13: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:467:13: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:472:13: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:670:49: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:711:25: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:712:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:807:55: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:811:55: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:2613:5: error: unknown namespace `GoormaghtighSmallBases`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:2685:4: error: Function expected at
+  seqC
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  a
+
+Hint: The identifier `seqC` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:2687:9: error(lean.unknownIdentifier): Unknown identifier `eq_seqC`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:2688:2: error: No goals to be solved
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:2713:4: error: Function expected at
+  seqC
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  a
+
+Hint: The identifier `seqC` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:2714:83: error: unsolved goals
+x✝ : Sort u_1
+seqC : x✝
+a : ℤ
+m : ℕ
+⊢ Sort ?u.57
+
+x✝ : Sort u_1
+seqC : x✝
+a : ℤ
+m : ℕ
+⊢ ?m.66
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:2850:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:2858:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:2865:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:2879:4: error: Function expected at
+  seqC
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  (a : ℤ)
+
+Hint: The identifier `seqC` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:2881:30: error: Function expected at
+  seqC
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  (a : ℤ)
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:2881:52: error: unsolved goals
+case n
+x✝ : Sort u_1
+seqC : x✝
+a : ℕ
+ha : 4 ≤ a
+k : ℕ
+hm1 : sorry = -1
+⊢ ℕ
+
+x✝ : Sort u_1
+seqC : x✝
+a : ℕ
+ha : 4 ≤ a
+k : ℕ
+hm1 : sorry = -1
+⊢ Sort ?u.30
+
+x✝ : Sort u_1
+seqC : x✝
+a : ℕ
+ha : 4 ≤ a
+k : ℕ
+hm1 : sorry = -1
+⊢ ?m.36
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:2902:4: error: Function expected at
+  seqC
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  (a : ℤ)
+
+Hint: The identifier `seqC` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:3097:4: error: Function expected at
+  seqC
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  (a : ℤ)
+
+Hint: The identifier `seqC` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:3097:25: error: Function expected at
+  seqC
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  (a : ℤ)
+
+Hint: The identifier `seqC` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:3099:20: error(lean.unknownIdentifier): Unknown identifier `seqC_three_ne_pm_one`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:3101:20: error(lean.unknownIdentifier): Unknown identifier `seqC_four_ne_pm_one`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:3103:20: error(lean.unknownIdentifier): Unknown identifier `seqC_seven_ne_pm_one`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:3097:48: error: unsolved goals
+case neg
+x✝ : Sort u_1
+seqC : x✝
+a k : ℕ
+ha : 3 ≤ a
+hk : 2 ≤ k
+h3 : ¬a = 3
+h4 : ¬a = 4
+h7 : ¬a = 7
+ha4 : 4 ≤ a
+⊢ sorry ≠ 1 ∧ sorry ≠ -1
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:3125:26: error(lean.unknownIdentifier): Unknown identifier `seqC`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:3126:4: error(lean.unknownIdentifier): Unknown identifier `eq_seqC`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:3123:13: error: unsolved goals
+a b k : ℕ
+ha : 3 ≤ a
+hk : 2 ≤ k
+haligned :
+  ∃ ζ,
+    QuadElt.norm (rOf a) (sOf a) ζ = 1 ∧
+      (gammaElt a b =
+          QuadElt.mul (rOf a) (sOf a) ζ
+            (QuadElt.mul (rOf a) (sOf a) (gamma1 a) (powElt (rOf a) (sOf a) (alphaBar a) k)) ∨
+        QuadElt.conj (rOf a) (gammaElt a b) =
+          QuadElt.mul (rOf a) (sOf a) ζ
+            (QuadElt.mul (rOf a) (sOf a) (gamma1 a) (powElt (rOf a) (sOf a) (alphaBar a) k)))
+hy : yCoeff a k = 1 ∨ yCoeff a k = -1
+heq : yCoeff a k = sorry
+⊢ False
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:3226:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:3579:4: warning: Unused tactic linter: `push_cast at hq` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:3585:4: warning: Unused tactic linter: `push_cast` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:3587:4: warning: Unused tactic linter: `push_cast` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:4004:11: warning: This simp argument is unused:
+  Nat.choose_eq_zero_of_lt (Nat.lt_succ_self q)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:4469:31: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/h2_pronic_complete_bhv_check.lean:4925:55: warning: Variable name `hk` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hk
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'GoormaghtighH2PronicCompleteBHV.pronicSeq_eq_neg_one_pow_mul_lehmerOdd' depends on axioms: [propext, Quot.sound]
+'GoormaghtighH2PronicCompleteBHV.pronic_lehmer_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2PronicCompleteBHV.pronic_lehmer_disc_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2PronicCompleteBHV.pronic_lehmer_nondeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2PronicCompleteBHV.pronicSeq_mod_y_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2PronicCompleteBHV.h2_pronic_le_14_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GoormaghtighH2PronicCompleteBHV.h2_pronic_complete_all_k' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2PronicCompleteBHV.h2_pronic_quadElt_complete_all_k' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

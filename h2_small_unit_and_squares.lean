@@ -13,7 +13,15 @@
 -- (5) Level-2 squeezes assume Even z; h2_square_base_nonprincipal_elim
 -- concludes only the existence of the principal representative u0 = 2z.
 -- Credit: Gemini (Google) Neon High — theorem guidance.
-import Mathlib
+import Mathlib.Algebra.BigOperators.Intervals
+import Mathlib.Data.Nat.Choose.Basic
+import Mathlib.Data.Nat.Factorization.Basic
+import Mathlib.Data.Nat.Prime.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Zify
 import h2_real_quad_theory1
 
 /-! # Goormaghtigh H2 (`n = 2t ≥ 4`) — Small-Unit Annihilation, Richaud–Degert Families & Square-Base Squeeze

@@ -1,4 +1,9 @@
-import Mathlib
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Group.Even
+import Mathlib.Data.ZMod.Basic
+import Mathlib.Tactic.Ext
+import Mathlib.Tactic.Ring
 import h2_y_mod4_eq2_kill
 import h2_eisenstein_inert_locks
 
