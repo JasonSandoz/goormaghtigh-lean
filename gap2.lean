@@ -1,4 +1,15 @@
-import Mathlib
+import Mathlib.Algebra.Order.GroupWithZero.Basic
+import Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import Mathlib.Algebra.Ring.GeomSum
+import Mathlib.Data.Int.Basic
+import Mathlib.Data.Nat.GCD.Basic
+import Mathlib.Data.Nat.Prime.Basic
+import Mathlib.Tactic.Convert
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Push
+import Mathlib.Tactic.Ring
 
 /- Gap-two even-even exclusion (Round 8).
    For odd smaller base y = 2t+1 (t >= 1), larger base x = y+2 = 2t+3,
