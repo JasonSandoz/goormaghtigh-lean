@@ -1,0 +1,71 @@
+/home/hatch/workspace/goormaghtigh/h2_free_aligned_check.lean:668:49: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/home/hatch/workspace/goormaghtigh/h2_free_aligned_check.lean:2713:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/home/hatch/workspace/goormaghtigh/h2_free_aligned_check.lean:2766:8: error: `simp` made no progress
+/home/hatch/workspace/goormaghtigh/h2_free_aligned_check.lean:2851:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/home/hatch/workspace/goormaghtigh/h2_free_aligned_check.lean:2902:46: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 3
+where
+ b := ↑a
+/home/hatch/workspace/goormaghtigh/h2_free_aligned_check.lean:2913:80: error: No goals to be solved
+/home/hatch/workspace/goormaghtigh/h2_free_aligned_check.lean:2913:30: error: unsolved goals
+a t : ℕ
+ha : 3 ≤ a
+γ : QuadElt
+C : ℤ
+hN : QuadElt.norm (rOf a) (sOf a) γ = (↑a - 1) * ↑a ^ (2 * t)
+hpoly : ↑a ^ (2 * t) ∣ polyA a C
+hcongr : ↑a ∣ C - root0 a
+hphi : ↑a ^ (2 * t) ∣ phi C γ
+P : QuadElt := QuadElt.mul (rOf a) (sOf a) γ (powElt (rOf a) (sOf a) (alphaElt a) t)
+hP : P = QuadElt.mul (rOf a) (sOf a) γ (powElt (rOf a) (sOf a) (alphaElt a) t)
+hP_pos : ↑a ^ (2 * t) ∣ phi C P
+hP_neg : ↑a ^ (2 * t) ∣ phi (conjRoot a C) P
+η : QuadElt
+hη : P = QuadElt.smul (↑a ^ (2 * t)) η
+h1 : (↑a - 1) * ↑a ^ (2 * t) * (↑a ^ 2) ^ t = (↑a ^ (2 * t)) ^ 2 * QuadElt.norm (rOf a) (sOf a) η
+h3 : 3 ≤ ↑a
+⊢ ↑a ≠ 0
+/home/hatch/workspace/goormaghtigh/h2_free_aligned_check.lean:2919:34: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?a ^ ?m * ?a ^ ?n
+in the target expression
+  ↑a ^ (2 * t * 2) * (↑a - 1) = (↑a - 1) * ↑a ^ (2 * t) * ↑a ^ (2 * t)
+
+a t : ℕ
+ha : 3 ≤ a
+γ : QuadElt
+C : ℤ
+hN : QuadElt.norm (rOf a) (sOf a) γ = (↑a - 1) * ↑a ^ (2 * t)
+hpoly : ↑a ^ (2 * t) ∣ polyA a C
+hcongr : ↑a ∣ C - root0 a
+hphi : ↑a ^ (2 * t) ∣ phi C γ
+P : QuadElt := QuadElt.mul (rOf a) (sOf a) γ (powElt (rOf a) (sOf a) (alphaElt a) t)
+hP : P = QuadElt.mul (rOf a) (sOf a) γ (powElt (rOf a) (sOf a) (alphaElt a) t)
+hP_pos : ↑a ^ (2 * t) ∣ phi C P
+hP_neg : ↑a ^ (2 * t) ∣ phi (conjRoot a C) P
+η : QuadElt
+hη : P = QuadElt.smul (↑a ^ (2 * t)) η
+h1 : (↑a - 1) * ↑a ^ (2 * t) * (↑a ^ 2) ^ t = (↑a ^ (2 * t)) ^ 2 * QuadElt.norm (rOf a) (sOf a) η
+ha0 : ↑a ≠ 0
+⊢ ↑a ^ (2 * t * 2) * (↑a - 1) = (↑a - 1) * ↑a ^ (2 * t) * ↑a ^ (2 * t)
+'GoormaghtighH2.not_odd_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2.not_a_mod_three_eq_one' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GoormaghtighH2.odd_t_of_a_mod_three_eq_two' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GoormaghtighH2.not_a_mod_nine_eq_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2.not_square_a_sub_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2.prime_power_impossible_h2' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

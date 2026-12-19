@@ -1,4 +1,5 @@
-import Mathlib
+import Mathlib.NumberTheory.Divisors
+import Mathlib.Tactic.Linarith
 
 /-!
 # Architecture A / C_5 — labelled hypotheses and elementary consequences

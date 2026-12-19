@@ -1,4 +1,14 @@
-import Mathlib
+import Mathlib.Algebra.BigOperators.Group.Finset.Interval
+import Mathlib.Data.Int.Order.Basic
+import Mathlib.Data.Nat.Choose.Basic
+import Mathlib.Data.Nat.Factorization.Basic
+import Mathlib.Data.ZMod.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Zify
 -- === DEP: /home/antigravity/JasonSandoz/goormaghtigh-lean/h2_real_quad_theory1.lean ===
 
 /-!

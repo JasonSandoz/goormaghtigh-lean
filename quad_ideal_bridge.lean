@@ -1,4 +1,7 @@
-import Mathlib
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Algebra.Ring.Parity
 
 /-!
 # Quadratic-order bridge for H1 finite bases (5/6 core lemmas proved)

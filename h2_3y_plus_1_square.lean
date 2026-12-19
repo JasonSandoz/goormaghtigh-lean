@@ -1,4 +1,12 @@
-import Mathlib
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring.Basic
+import Mathlib.Tactic.Zify
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.ByContra
+import Mathlib.RingTheory.Coprime.Basic
+import Mathlib.Data.Nat.Prime.Basic
+import Mathlib.Data.Nat.GCD.Basic
+import Mathlib.Algebra.Ring.Parity
 import h2_real_quad_theory1
 
 /-!

@@ -1,0 +1,30 @@
+/home/hatch/workspace/goormaghtigh/h2_free_aligned_check.lean:668:49: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/home/hatch/workspace/goormaghtigh/h2_free_aligned_check.lean:2713:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/home/hatch/workspace/goormaghtigh/h2_free_aligned_check.lean:2766:8: error: `simp` made no progress
+/home/hatch/workspace/goormaghtigh/h2_free_aligned_check.lean:2851:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/home/hatch/workspace/goormaghtigh/h2_free_aligned_check.lean:2902:46: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 3
+where
+ b := ↑a
+'GoormaghtighH2.not_odd_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2.not_a_mod_three_eq_one' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GoormaghtighH2.odd_t_of_a_mod_three_eq_two' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GoormaghtighH2.not_a_mod_nine_eq_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2.not_square_a_sub_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2.prime_power_impossible_h2' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
