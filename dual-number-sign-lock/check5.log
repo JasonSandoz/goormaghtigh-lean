@@ -1,8 +1,0 @@
-'GoormaghtighH2DualSignLock.positivity_lock_embeddings' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GoormaghtighH2DualSignLock.dual_number_first_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GoormaghtighH2DualSignLock.sign_lock_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GoormaghtighH2DualSignLock.sign_lock_zmod' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GoormaghtighH2DualSignLock.nagell_bound_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GoormaghtighH2DualSignLock.t15_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GoormaghtighH2DualSignLock.t15_parity_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GoormaghtighH2DualSignLock.t15_nonprincipal_kill' depends on axioms: [propext, Classical.choice, Quot.sound]
