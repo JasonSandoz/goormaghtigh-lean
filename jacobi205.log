@@ -1,2 +1,0 @@
-'GoormaghtighJacobi205.jacobi_205' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GoormaghtighJacobi205.jacobi_3277' depends on axioms: [propext, Classical.choice, Quot.sound]
