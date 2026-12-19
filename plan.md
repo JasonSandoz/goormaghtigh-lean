@@ -74,3 +74,23 @@ divisor of `t` ≡ 1 (mod 6), `y ≥ 20`, `y-1` nonsquare → no solution of
 Copy this file and fill in: leaf statement summary, Done / In
 progress / Next checklists, risks. Keep README (problem, exact Lean,
 theory, formulas) written before plan updates.
+
+## Living log
+
+- 2026-12-18 (overnight): Consult `dead_end.md` before retrying any
+  route. C7 field deg 13: class number 1, `bnfcertify=1`
+  unconditional (PARI cypari2, `~/workspace/tools/pari/c7_field.out`),
+  unit rank 6; exact-3 needs dim Sel^(2) ≤ 4 — computation in
+  progress. Bridge-B draft (`drafts/h2_branchB_bridge.md` in main
+  workspace): y≡20 mod36 dispatch, t∈{7,13,19}; finite range
+  2000<y≤3640 has 45 candidates, preloads leave {2756,3080}, all
+  pairs mod-p killed p≤29 (Python, Lean formalization owed).
+  Correction: "all y≤2000 closed" above is piecewise/unassembled —
+  52-base gap, branch-B narrowed to y≡20(36), y≤2000, t≥31; BHV
+  hypothesis as formalized false (Q=0), repair drafted. Do not claim
+  closed_small until assembled + checked.
+- Submission/push rule (Jason, 2026-12-18): push to git when a branch
+  is proved/disproved with valid Lean checks; detailed commit
+  messages; README + plan.md living; dead_end.md dated entries.
+  Left-to-Solve submission only on exact kernel-checked statement,
+  standard axioms, `#print axioms` verified.

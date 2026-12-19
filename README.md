@@ -160,3 +160,12 @@ residue constraints). See `plan.md`.
 
 Rules: minimal Mathlib imports only (never wholesale `import Mathlib`);
 Lean checks serialized, one at a time (orchestrator-run).
+
+## Status log
+
+- 2026-12-18: OPEN. Spectral adapter complete conditional only on
+  `hg` (798-module closure build in progress, ~438/798 at last
+  check); branch B reduces to C7/C13/C19 plus finite y≤3640 sieve
+  (Python-killed, Lean owed) once hg lands. C7 field class number 1
+  certified unconditionally (PARI bnfcertify). See `plan.md` (living)
+  and `dead_end.md` (consult before retrying routes).
