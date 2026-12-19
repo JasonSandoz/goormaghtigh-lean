@@ -1,6 +1,0 @@
-'GoormaghtighCtPhi2.o2Mul_assoc' depends on axioms: [propext]
-'GoormaghtighCtPhi2.o2Mul_sq_snd_zero' does not depend on any axioms
-'GoormaghtighCtPhi2.phi2_mul' depends on axioms: [propext]
-'GoormaghtighCtPhi2.star_self' does not depend on any axioms
-'GoormaghtighCtPhi2.phi2_vt_eq_one' does not depend on any axioms
-'GoormaghtighCtPhi2.phi2_deg1_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
