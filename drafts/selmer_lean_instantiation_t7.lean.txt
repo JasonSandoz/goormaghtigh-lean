@@ -1,0 +1,355 @@
+-- DRAFT, UNCHECKED, UNINSTANTIATED. Main agent checks serially.
+-- Intended name on integration: h2_selmer_t7_instance.lean
+-- Focus: closing H2, Wall 1 finite layer at t = 7 only.
+-- Nothing here closes C7, Branch B, or R1.H2. The PARI export
+-- drafts/c7_selmer_export.json does not exist yet (exporter
+-- drafts/c7_selmer_export.gp written, not run; CAS queue owned
+-- by bnfcertify C13). This file is the instantiation template:
+-- T7SelmerExport mirrors the export JSON schema field by field,
+-- and every theorem below is proved from those fields, so when
+-- the JSON lands, instantiation is mechanical transcription of
+-- one structure instance (table below), not new proof work.
+-- No placeholder proofs, no double-quote character in this file.
+--
+-- Transcription table (JSON path -> Lean field):
+--   t/fakeDim/kerPsiDim/selmerDim/rank/ambientDim/localRows
+--     = 7/1/0/1/1/18/18, pinned in types, not fields.
+--   descentPrimes [2,3,17,30337082355658157] -> descentPrimes7.
+--   ambientGeneratorCoeffs 18x13 [num,den] string pairs
+--     -> ambientGeneratorCoeffs, entry (num / den : Q).
+--     Row order pinned a0..a17: a0 = -1, a1..a6 fundamental
+--     units, a7 = z^7/2, a8 = -1-z, a9..a17 principal
+--     S-prime generators (pipeline sec. 2).
+--   kernelCert.localMatrix 18x18 -> localMatrix, matrix
+--     notation rows separated by semicolons. Row order pinned
+--     by rowLabels7 below: 5 norm rows, then local rows
+--     6 at 2, 2 at 3, 2 at 17, 3 at P (betaSpanDims).
+--   kernelCert.kernelBasis 18x1 -> kernelBasis (column = d0).
+--   kernelCert.basisLeftInv 1x18 -> basisLeftInv (unit vector
+--     at first 1-coordinate of d0, exporter construction).
+--   kernelCert.projComplement 18x18 -> projComplement.
+--   Three identities -> basis_in_kernel / leftInv_basis /
+--     proj_identity, each filled by decide +kernel on concrete
+--     data (18x18 over ZMod 2; toy instance in
+--     h2_selmer_kernel_cert.lean proves the shape).
+--   d0 -> d0 as Fin 18 -> ZMod 2. leftKernel -> leftKernel.
+--   localWitnesses 13 objects {v, y0 [num,den], fY0 string,
+--     squareCertificate string} -> localWitnesses; fY0 string
+--     num/den transcribed as (num / den : Q); squareCertificate
+--     string NOT transcribed (see schema gaps).
+--   betaSpanDims {2:6, 3:2, 17:2, P:3} -> witness prime
+--     sequence field witnesses_v; isotropyChecks all true is
+--     exporter-asserted, no Lean field (see schema gaps).
+--   stollSigma -> sigma field (SigmaExport7 below).
+--   minimalS {rank 14, kerDim 1, d0Restricted} -> minimalS
+--     fields; rank/kerDim are bare numbers in JSON with no
+--     matrix exported, so Lean cannot recheck them (gap).
+--   provenance {tool, script, sha256, date, flags} and
+--     normalisation string -> header comment of the generated
+--     instance file, verbatim; not Lean data (no strings here).
+--     Flags to preserve: field/units/class CERTIFIED
+--     (bnfcertify = 1); pairing rows THEORY-BRIDGE-B2a;
+--     selmer_dim_eq THEORY-BRIDGE-B2b, kerPsiDim = 0 from
+--     Cl_S[2] = 0; rank_le_selmer THEORY-BRIDGE-B3.
+--     Normalisation: odd-degree model X^2 = f(y), S-unit
+--     ambient, S_fin = [2,3,17,P], D0 counted, torsion not
+--     subtracted. A bare dim without this is not importable.
+--
+-- Schema gaps found while writing this template (fix before
+-- or at export run; none blocks the finite layer below):
+--   1. SelmerBridgeCert.localWitnesses_length demands
+--      localRows = 18 witnesses; export has 13 (local rows
+--      only, norm rows have none). Skeleton
+--      branchB_instantiation_skeleton.lean.txt fudged this
+--      with a length-18 field. Here localWitnesses18 is an
+--      explicit extra field: generator pads 5 norm-row
+--      quadruples before the 13 beta quadruples, encoding
+--      below. Cleaner fix: restate SelmerBridgeCert witness
+--      length as localRows - 5 at t = 7, or export norm
+--      witnesses. Do not silently pad in the exporter.
+--   2. Quadruple encoding (N x N x N x N) is lossy for beta
+--      witnesses: y0 and fY0 are rationals with signs. Encoding
+--      used here: (v, y0.num.natAbs, y0.den, fY0.den) drops
+--      signs and fY0 numerator. It is bookkeeping only; the
+--      real witness data is localWitnesses. Canonical fix is
+--      cert_shape_mapping.md SEL quadruple redefinition.
+--   3. squareCertificate / isotropyChecks are strings/bools
+--      asserted by exporter, recomputed by
+--      c7_selmer_export_verifier.py, not Lean-checkable as
+--      exported. Finite Lean form would be: fY0 = f7 y0
+--      (field witnesses_fY0 below, decide/norm_num per entry)
+--      plus valuation 0 and unit-square condition per v.
+--      Only the first is included; square condition stays
+--      verifier-side until B2a bridge shape is pinned.
+--   4. minimalS exports no matrix: rank 14 / kerDim 1 cannot
+--      be rechecked in Lean or by verifier beyond d0Restricted
+--      shape. Export Mmin 15x15 if this cross-check is to
+--      carry weight.
+--   5. SelmerCert (h2_branchB_certs.lean) is NOT instantiated
+--      here: its localConditionMatricesMod2 / kernelBasisMod2
+--      / localKillWitnesses would be generator-derived copies
+--      of localMatrix / d0 / witnesses with no Lean-checked
+--      consistency to the export, i.e. drift risk.
+--      cert_shape_mapping.md makes SelmerBridgeCert canonical
+--      for Cert 3; SelmerCert internals are superseded.
+-- Bridges B1 (ambient exhausts K(S,2)) and B2a (rows are
+-- exactly the local conditions) have no field here, matching
+-- h2_selmer_kernel_cert.lean: OBLIGATIONS rows, not
+-- placeholders. selmer_dim_eq / rank_le_selmer inside
+-- SelmerBridgeCert are the numerics 1 = 1 + 0 and 1 <= 1;
+-- their theory content (B2b/B3) is labelled above, never
+-- absorbed into an unconditional claim by this file.
+-- Credit: Gemini (Google) Neon High, theorem guidance.
+
+import Mathlib.LinearAlgebra.Matrix.Notation
+import Mathlib.Tactic.NormNum
+import h2_selmer_kernel_cert
+
+open scoped Matrix
+open GoormaghtighH2SelmerKernel
+
+namespace GoormaghtighH2SelmerT7Instance
+
+/-- The large ramified prime P for t = 7. Primality is an
+export field (prime_P7), not proved here: norm_num on a
+17-digit prime is not assumed feasible. -/
+def P7 : ℕ := 30337082355658157
+
+/-- Descent primes S_fin, export order. -/
+def descentPrimes7 : List ℕ := [2, 3, 17, P7]
+
+/-- Row labels of the stacked 18x18 matrix, export order.
+Inductive instead of strings: no double-quote character,
+and length/nodup are decide checks. -/
+inductive RowLabel7 where
+  | normSign | norm2 | norm3 | norm17 | normP
+  | loc2_1 | loc2_2 | loc2_3 | loc2_4 | loc2_5 | loc2_6
+  | loc3_1 | loc3_2 | loc17_1 | loc17_2
+  | locP_1 | locP_2 | locP_3
+deriving DecidableEq
+
+def rowLabels7 : List RowLabel7 :=
+  [.normSign, .norm2, .norm3, .norm17, .normP,
+   .loc2_1, .loc2_2, .loc2_3, .loc2_4, .loc2_5, .loc2_6,
+   .loc3_1, .loc3_2, .loc17_1, .loc17_2,
+   .locP_1, .locP_2, .locP_3]
+
+theorem rowLabels7_length : rowLabels7.length = 18 := by decide
+
+theorem rowLabels7_nodup : rowLabels7.Nodup := by decide
+
+/-- Curve polynomial f(y) = 1 + 4 * (y + ... + y^13), so
+X^2 = f(y) is the odd-degree model; fcurve in the exporter.
+Explicit sum, no Finset, so witness checks are norm_num. -/
+def f7 (y : ℚ) : ℚ :=
+  1 + 4 * (y + y ^ 2 + y ^ 3 + y ^ 4 + y ^ 5 + y ^ 6 + y ^ 7
+    + y ^ 8 + y ^ 9 + y ^ 10 + y ^ 11 + y ^ 12 + y ^ 13)
+
+/-- One beta witness: place v, rational point parameter y0
+with f(y0) a Q_v square of valuation 0, beta = y0 - 1/z.
+Square certificate itself is verifier-side (header gap 3). -/
+structure LocalWitness7 where
+  v : ℕ
+  y0 : ℚ
+  fY0 : ℚ
+
+/-- Stoll sigma export block (stollSigma JSON). Data only:
+cond1 is a finite F2 statement recomputed by the verifier;
+its Stoll S1a theory content is a labelled bridge, absent
+here. Lengths are fields because selected test-row count
+is data-dependent (greedy selection, sigma_export_patch). -/
+structure SigmaExport7 where
+  localDim : ℕ
+  complete : Bool
+  rankAug : ℕ
+  ambientCandidateRank : ℕ
+  sigmaMatrix : List (List ℕ)
+  sigmaD0 : List ℕ
+  kerSigmaDim : ℕ
+  cond1 : Option Bool
+  localDim_eq : localDim = 15
+  sigmaD0_length : sigmaD0.length = sigmaMatrix.length
+  sigmaMatrix_rows :
+    ∀ row ∈ sigmaMatrix, row.length = 1
+
+/-- Exact mirror of drafts/c7_selmer_export.json finite data.
+Every proof field is a finite check the generator fills by
+decide / decide +kernel / norm_num on concrete export; no
+field is a theory bridge. Instantiating this structure IS
+the Wall 1 finite-layer import at t = 7. -/
+structure T7SelmerExport where
+  prime_P7 : P7.Prime
+  -- ambientGeneratorCoeffs: 18 rows a0..a17, 13 coeffs each
+  -- in power basis 1, z, ..., z^12. a0 = -1 pinned.
+  ambientGeneratorCoeffs : List (List ℚ)
+  ambient_length : ambientGeneratorCoeffs.length = 18
+  ambient_rows : ∀ row ∈ ambientGeneratorCoeffs,
+    row.length = 13
+  ambient_a0 : ambientGeneratorCoeffs.head? =
+    some [-1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  -- kernelCert matrices and the three projection identities
+  localMatrix : Matrix (Fin 18) (Fin 18) (ZMod 2)
+  kernelBasis : Matrix (Fin 18) (Fin 1) (ZMod 2)
+  basisLeftInv : Matrix (Fin 1) (Fin 18) (ZMod 2)
+  projComplement : Matrix (Fin 18) (Fin 18) (ZMod 2)
+  basis_in_kernel : localMatrix * kernelBasis = 0
+  leftInv_basis : basisLeftInv * kernelBasis = 1
+  proj_identity :
+    kernelBasis * basisLeftInv + projComplement * localMatrix = 1
+  -- d0: D0 anchor coordinates; S-generator exponents a7..a17
+  -- vanish mod 2 (pipeline sec. 3, verifier-checked).
+  d0 : Fin 18 → ZMod 2
+  kernelBasis_eq_d0 : ∀ i, kernelBasis i 0 = d0 i
+  d0_ne_zero : d0 ≠ 0
+  d0_tail_zero : ∀ i : Fin 18, 7 ≤ i.val → d0 i = 0
+  -- leftKernel: reciprocity dependency among the 18 rows.
+  leftKernel : Fin 18 → ZMod 2
+  leftKernel_ne_zero : leftKernel ≠ 0
+  leftKernel_mul : localMatrixᵀ *ᵥ leftKernel = 0
+  -- localWitnesses: 13 beta witnesses, prime sequence pins
+  -- betaSpanDims 6/2/2/3 and row order loc2/loc3/loc17/locP.
+  localWitnesses : List LocalWitness7
+  witnesses_length : localWitnesses.length = 13
+  witnesses_v : localWitnesses.map LocalWitness7.v =
+    [2, 2, 2, 2, 2, 2, 3, 3, 17, 17, P7, P7, P7]
+  witnesses_fY0 : ∀ w ∈ localWitnesses, w.fY0 = f7 w.y0
+  -- Padded quadruple witnesses for SelmerBridgeCert shape
+  -- (header gaps 1-2): 5 norm rows then 13 beta rows,
+  -- encoding (v, y0.num.natAbs, y0.den, fY0.den); norm rows
+  -- (v, 0, 0, 0) with v = 0 for sign row. Bookkeeping only.
+  localWitnesses18 : List (ℕ × ℕ × ℕ × ℕ)
+  localWitnesses18_length : localWitnesses18.length = 18
+  -- minimalS cross-check numbers (header gap 4).
+  minimalS_rank : ℕ
+  minimalS_kerDim : ℕ
+  minimalS_d0Restricted : List ℕ
+  minimalS_rank_eq : minimalS_rank = 14
+  minimalS_kerDim_eq : minimalS_kerDim = 1
+  minimalS_d0_length : minimalS_d0Restricted.length = 15
+  minimalS_d0_entries :
+    ∀ x ∈ minimalS_d0Restricted, x ≤ 1
+  -- Stoll sigma block, data only.
+  sigma : SigmaExport7
+
+/-- F2 kernel certificate at t = 7 from export data.
+Identities are the export proof fields, decide +kernel on
+concrete matrices. -/
+def kernelCert7 (exp : T7SelmerExport) :
+    F2KernelCert 18 18 1 where
+  localMatrix := exp.localMatrix
+  kernelBasis := exp.kernelBasis
+  basisLeftInv := exp.basisLeftInv
+  projComplement := exp.projComplement
+  basis_in_kernel := exp.basis_in_kernel
+  leftInv_basis := exp.leftInv_basis
+  proj_identity := exp.proj_identity
+
+/-- Finite consequence: stacked matrix kernel finrank is
+exactly 1, i.e. fakeDim = 1 at the matrix level. This is
+not yet dim Sel = 1: B1/B2a/B2b identification is labelled
+in the header and OBLIGATIONS, not proved here. -/
+theorem kernel_finrank7 (exp : T7SelmerExport) :
+    Module.finrank (ZMod 2)
+      (LinearMap.ker exp.localMatrix.mulVecLin) = 1 :=
+  (kernelCert7 exp).finrank_ker_eq_kernelDim
+
+/-- d0 lies in the kernel: M *ᵥ d0 = 0, from kernelBasis
+column = d0 and basis_in_kernel. Generator-side this is
+the exporter assert d0 in ker M; here it is a theorem. -/
+theorem localMatrix_mulVec_d0 (exp : T7SelmerExport) :
+    exp.localMatrix *ᵥ exp.d0 = 0 := by
+  have hcol : exp.d0 = fun i => exp.kernelBasis i 0 :=
+    funext fun i => (exp.kernelBasis_eq_d0 i).symm
+  rw [hcol]
+  funext i
+  have h := congrFun (congrFun exp.basis_in_kernel i) 0
+  simp [Matrix.mulVec, Matrix.mul_apply] at h ⊢
+  exact h
+
+/-- SelmerBridgeCert shape at t = 7: fakeDim = 1,
+kerPsiDim = 0, selmerDim = 1, rank = 1, ambientDim = 18,
+localRows = 18. Primality of 2, 3, 17 by norm_num; P7 from
+export field. selmer_dim_eq and rank_le_selmer are B2b/B3
+numerics; theory content labelled in header. -/
+def selmerBridgeCert7 (exp : T7SelmerExport) :
+    SelmerBridgeCert 7 1 0 1 1 18 18 where
+  descentPrimes := descentPrimes7
+  descentPrimes_prime := by
+    intro p hp
+    simp only [descentPrimes7, List.mem_cons,
+      List.mem_singleton] at hp
+    rcases hp with rfl | rfl | rfl | rfl
+    · norm_num
+    · norm_num
+    · norm_num
+    · exact exp.prime_P7
+  ambientGeneratorCoeffs := exp.ambientGeneratorCoeffs
+  ambient_length := exp.ambient_length
+  ambient_rows := exp.ambient_rows
+  kernelCert := kernelCert7 exp
+  localWitnesses := exp.localWitnesses18
+  localWitnesses_length := exp.localWitnesses18_length
+  selmer_dim_eq := rfl
+  rank_le_selmer := le_refl 1
+
+/-- Exact-3 arithmetic at t = 7: selmerDim = 1 <= 4 and
+rank = 1 <= 4, via the generic assembly theorem. Slack is
+3: kerPsiDim = 0 is not needed for the threshold, only for
+the exact dim identification. -/
+theorem selmer_rank_le_four7 (exp : T7SelmerExport) :
+    (1 : ℕ) ≤ 7 - 3 ∧ (1 : ℕ) ≤ 7 - 3 :=
+  selmer_dim_le_of_cert (selmerBridgeCert7 exp) (by norm_num)
+
+end GoormaghtighH2SelmerT7Instance
+
+-- Generator spec (when drafts/c7_selmer_export.json lands):
+--   1. Verify first: python3 drafts/c7_selmer_export_verifier.py
+--      must pass clean; do not transcribe unverified JSON.
+--   2. Emit h2_selmer_t7_instance.lean: this file with
+--      T7SelmerExport instance exp7 filled per transcription
+--      table; proof fields by decide / decide +kernel /
+--      norm_num [f7] as applicable; provenance + normalisation
+--      verbatim in header comment.
+--   3. Rational entries: [num, den] strings -> (num / den : Q)
+--      with explicit parentheses; negative num as (-num / den).
+--      Ambient coeffs can be large: never norm_num the whole
+--      18x13 table, only length/rows/a0 decide checks.
+--   4. Matrices: !![r0; r1; ...] with 0/1 entries; kernelBasis
+--      18 rows of 1 entry, basisLeftInv 1 row of 18 entries.
+--      Transpose errors are caught by the three identities.
+-- Check (main agent, serialized, one Lean check at a time):
+--   cd ~/workspace/goormaghtigh-lean
+--   cp drafts/selmer_lean_instantiation_t7.lean.txt \
+--     h2_selmer_t7_instance.lean
+--   ./h2_check.sh h2_selmer_kernel_cert.lean \
+--     drafts/check_20261219_h2_selmer_kernel_cert.log
+--   ./h2_check.sh h2_selmer_t7_instance.lean \
+--     drafts/check_20261219_h2_selmer_t7_instance.log
+--   Axioms via separate scratch concatenation + print axioms
+--   for kernel_finrank7 / selmer_rank_le_four7 (agents.md);
+--   expect propext, Classical.choice, Quot.sound only.
+-- Likely failure points:
+--   1. Local import h2_selmer_kernel_cert needs olean on
+--      LEAN_PATH; h2_check.sh may not build local deps.
+--      Concatenate in that case (kernel cert file first).
+--   2. simp [Matrix.mulVec, Matrix.mul_apply] normal form in
+--      localMatrix_mulVec_d0: sum over Fin 18 vs Fin 1 index
+--      mismatch; fallback Matrix.mulVec_eq_sum / ext + Finset
+--      sum congr with kernelBasis_eq_d0 pointwise.
+--   3. decide on rowLabels7_nodup / ambient_a0 head? shape.
+--   4. norm_num primality of 17 and selmer_dim_le_of_cert
+--      side goal 1 + 0 <= 7 - 3 reduction.
+--   5. SigmaExport7 sigmaMatrix_rows length 1 assumes
+--      kerDim = 1 columns; if export sigmaMatrix is sel x 1
+--      as designed this holds, else restate before filling.
+-- Friction footer:
+--   Slowed: export JSON does not exist, so instantiation is a
+--   schema-mirror template, not transcription; three schema
+--   mismatches (18 vs 13 witnesses, lossy quadruple encoding,
+--   minimalS without matrix) only surfaced by writing the
+--   Lean consumer. Guessed: sigmaMatrix column count and
+--   simp normal forms, both flagged above. Rule that would
+--   help: every export schema ships with its Lean consumer
+--   template written before the exporter runs, so shape
+--   mismatches are fixed in the exporter, not padded around
+--   in Lean after an expensive CAS run.

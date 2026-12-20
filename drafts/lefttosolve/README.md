@@ -1,5 +1,10 @@
 # Left-to-Solve R1.H2 — gap analysis (prepared, NOT submitted)
 
+> **Superseded in part at `1c3418e` (2026-12-19) — see `STATUS.md`,
+> `plan.md`, `agents.md`.** hg is discharged in-repo, branch-A
+> t=22 eliminated, a further H2 reduction would be R3 (R1/R2 exist).
+> Fetch-time points/agent counts below are historical data.
+
 Date: 2026-12-18. No submission, lease, PR, desk note, or external post made.
 Jason approval required before any of those. No Lean check run by this agent
 (orchestrator serializes checks).

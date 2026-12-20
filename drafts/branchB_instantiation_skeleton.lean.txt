@@ -1,0 +1,340 @@
+-- DRAFT, UNCHECKED, SKELETON. Main agent checks serially.
+-- Intended name on integration: h2_branchB_t7_instance.lean
+-- Focus: closing H2, Branch B t = 7 instantiation only.
+-- Nothing here closes C7, Branch B, or R1.H2: Selmer matrix,
+-- ambient generators, fundamental units, and Coleman data are
+-- NOT yet computed/exported, so they enter below as explicit
+-- parameters of T7ExternalData with labelled bridge fields.
+-- Exact data filled from PARI logs (see provenance). No placeholder proofs,
+-- no kernel-bypass decide, no double-quote character in this file.
+--
+-- Provenance (exact, from logs):
+--   drafts/pari_20261219_c7_nfinit.log: field disc
+--     2112431718589188788224 = 2^12 * 17 * 30337082355658157,
+--     index 64, sign [1, 6], zk integral basis (PARI form).
+--   drafts/pari_20261219_c7_bnfinit.log: clgp [1, [], []],
+--     reg 530620.53066070430336133206218048830295, tu [2, -1],
+--     fu_count 6.
+--   drafts/pari_20261219_c7_bnfcertify.log: bnfcertify = 1,
+--     bnfcertify_quotient = 1. Hence h_K = 1 CERTIFIED
+--     unconditional, classTwoRank = 0, units generate.
+--   STATUS.md walls section: poly disc(g14) =
+--     2^24 * 17 * 30337082355658157 = 8652520319341317276565504,
+--     integral basis 1..z^6, z^7/2..z^12/2, ramified {2,17,P}.
+--   drafts/wall1_c7_selmer_pipeline.md: S_fin = [2,3,17,P],
+--     dim U_S = 18, stacked matrix 18x18 expected rank 17,
+--     ker dim 1 spanned by D0, fake = selmer = 1, kerPsi = 0,
+--     rank = 1 expected. Matrix itself NOT computed yet.
+-- Normalisation: odd-degree model, S-unit ambient,
+-- S_fin = [2, 3, 17, P], D0 counted, torsion not subtracted.
+-- Credit: Gemini (Google) Neon High, theorem guidance.
+
+import h2_branchB_certs
+import h2_selmer_kernel_cert
+
+open GoormaghtighH2BranchBCerts
+open GoormaghtighH2SelmerKernel
+
+namespace GoormaghtighH2BranchBT7Instance
+
+/-- The large ramified prime P for t = 7. -/
+def P7 : ℕ := 30337082355658157
+
+/-- Polynomial discriminant of g14, exact: 2^24 * 17 * P7.
+Field discriminant is this divided by index^2 = 64^2:
+2112431718589188788224 = 2^12 * 17 * P7 (nfinit log). -/
+def polyDiscr7 : ℤ := 8652520319341317276565504
+
+theorem polyDiscr7_factorisation :
+    polyDiscr7 = 2 ^ 24 * 17 * (P7 : ℤ) := by
+  norm_num [polyDiscr7, P7]
+
+theorem fieldDiscr7_factorisation :
+    (2112431718589188788224 : ℤ) = 2 ^ 12 * 17 * (P7 : ℤ) := by
+  norm_num [P7]
+
+theorem polyDiscr7_eq_index_sq_mul_fieldDiscr :
+    polyDiscr7 = 64 ^ 2 * 2112431718589188788224 := by
+  norm_num [polyDiscr7]
+
+/-- Integral basis rows in power basis 1, z, ..., z^12:
+1, z, ..., z^6, z^7/2, ..., z^12/2 (sympy form, STATUS.md).
+PARI zk basis in nfinit log is a different basis of the same
+order; maximality is external (bnfcertify = 1), not a field. -/
+def integralBasis7 : List (List ℚ) :=
+  [
+    [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, (1/2 : ℚ), 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, (1/2 : ℚ), 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0, (1/2 : ℚ), 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, (1/2 : ℚ), 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, (1/2 : ℚ), 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, (1/2 : ℚ)]
+  ]
+
+theorem integralBasis7_length : integralBasis7.length = 13 := by
+  decide
+
+theorem integralBasis7_rows :
+    ∀ row ∈ integralBasis7, row.length = 13 := by
+  decide
+
+/-- External data and labelled bridges still owed for t = 7.
+Every field is either (a) data not yet exported from PARI /
+Coleman computation, with finite shape hypotheses, or
+(b) a labelled theory bridge. No field is proved here.
+Instantiating this structure with real export data plus
+discharging bridges is the remaining Wall 1 + Wall 2 work. -/
+structure T7ExternalData where
+  -- Cert 1 bridges (field theory; discr/irreducibility exact
+  -- in principle, P primality from factorisation export)
+  discr_eq : Polynomial.discr (gPolyInt 7) = polyDiscr7
+  badPrimes_eq : ∀ p : ℕ, p.Prime → p ≠ 2 →
+    (p ∣ polyDiscr7.natAbs ↔ p ∈ [17, P7])
+  irreducible_bridge : ∀ f : Polynomial ℚ, f ≠ 0 →
+    f ∣ gPolyRat 7 → f.natDegree = 0 ∨ f.natDegree = 13
+  prime_P7 : P7.Prime
+  -- Cert 2 data: 6 fundamental units (bnf.fu, certified to
+  -- generate by bnfcertify = 1; coefficients not in log, owed
+  -- from export), inverses, quotients, norms, relations,
+  -- principal generators of S-primes.
+  fundamentalUnitCoeffs : List (List ℚ)
+  fundamentalUnit_length : fundamentalUnitCoeffs.length = 6
+  fundamentalUnit_rows :
+    ∀ row ∈ fundamentalUnitCoeffs, row.length = 13
+  unitInverseCoeffs : List (List ℚ)
+  unitInverse_length :
+    unitInverseCoeffs.length = fundamentalUnitCoeffs.length
+  unitQuotientCoeffs : List (List ℚ)
+  unitQuotient_length :
+    unitQuotientCoeffs.length = fundamentalUnitCoeffs.length
+  unitNorms : List ℤ
+  unitNorms_length : unitNorms.length = fundamentalUnitCoeffs.length
+  relationMatrixMod2 : List (List ℕ)
+  principalGeneratorCoeffs : List (List ℚ)
+  principalGenerator_rows :
+    ∀ row ∈ principalGeneratorCoeffs, row.length = 13
+  -- Cert 3 / SelmerBridge data: ambient 18 generators
+  -- (a0 = -1, a1..a6 units, a7 = z^7/2, a8 = -1-z,
+  -- a9..a17 principal S-prime generators, pipeline sec. 2),
+  -- local matrices per descent prime, kernel basis [d0],
+  -- witnesses. Matrix export owed; shapes pinned here.
+  ambientGeneratorCoeffs : List (List ℚ)
+  ambient_length : ambientGeneratorCoeffs.length = 18
+  ambient_rows :
+    ∀ row ∈ ambientGeneratorCoeffs, row.length = 13
+  localConditionMatricesMod2 : List (List (List ℕ))
+  localMatrices_length : localConditionMatricesMod2.length = 4
+  kernelBasisMod2 : List (List ℕ)
+  kernelBasis_length : kernelBasisMod2.length = 1
+  kernelBasis_rows :
+    ∀ row ∈ kernelBasisMod2, row.length = 18
+  localKillWitnesses : List (ℕ × ℕ × ℕ)
+  -- F2 kernel cert: 18x18 stacked matrix, kernelBasis d0,
+  -- left inverse, projection complement. Identities inside
+  -- F2KernelCert are decide +kernel on concrete export.
+  kernelCert : F2KernelCert 18 18 1
+  localWitnesses : List (ℕ × ℕ × ℕ × ℕ)
+  localWitnesses_length : localWitnesses.length = 18
+  -- Bridges B1/B2a/B2b/B3 identification, labelled: ambient
+  -- exhausts K(S,2), matrix rows are exactly local
+  -- conditions, fake = true = 1 with kerPsi = 0 from
+  -- Cl_S[2] = 0 (h_K = 1 certified), rank = 1 identification.
+  -- Stated as the numerical identifications they justify;
+  -- theory content is in OBLIGATIONS rows, not hidden here.
+  selmer_identification :
+    (1 : ℕ) = 1 + 0 ∧ (1 : ℕ) ≤ 7 - 3
+  rank_identification : (1 : ℕ) ≤ 1
+  -- Cert 5 Coleman data: annihilator rows (genus - rank = 5
+  -- rows expected), integral data, chabauty bridge C1-C3
+  -- packaged in ColemanExact3Cert shape. Data owed (p = 3
+  -- redesign / Sage route); bridge labelled, not proved.
+  annihilatorMatrix : List (List ℚ)
+  annihilator_rows : 5 ≤ annihilatorMatrix.length
+  colemanIntegralData : List (ℤ × ℕ)
+  chabauty_bridge : (1 : ℕ) ≤ 7 - 3 → CurveSol 7 → False
+
+/-- Cert 1 at t = 7: exact data, bridges from external. -/
+def fieldCert7 (ext : T7ExternalData) : FieldDataCert 7 where
+  discrValue := polyDiscr7
+  discrFactorisation := [(2, 24), (17, 1), (P7, 1)]
+  badPrimes := [17, P7]
+  integralBasisCoeffs := integralBasis7
+  integralBasisDenominators := [1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2]
+  indexValue := 64
+  signatureR1 := 1
+  signatureR2 := 6
+  unitRank := 6
+  discr_eq := ext.discr_eq
+  badPrimes_eq := ext.badPrimes_eq
+  irreducible_bridge := by
+    intro f hf hdiv
+    have h := ext.irreducible_bridge f hf hdiv
+    omega
+  integralBasis_length := integralBasis7_length
+  integralBasis_rows := integralBasis7_rows
+  integralBasisDenominators_length := by decide
+  signature_eq := by norm_num
+  unitRank_eq := by norm_num
+  index_pos := by norm_num
+
+/-- Cert 2 at t = 7: classNumber = 1, classTwoRank = 0,
+CERTIFIED by bnfcertify = 1 (log above). Unit coefficients
+owed from export; generation certified externally. -/
+def classCert7 (ext : T7ExternalData) : ClassUnitCert 7 1 0 where
+  fundamentalUnitCoeffs := ext.fundamentalUnitCoeffs
+  unitInverseCoeffs := ext.unitInverseCoeffs
+  unitQuotientCoeffs := ext.unitQuotientCoeffs
+  unitNorms := ext.unitNorms
+  relationMatrixMod2 := ext.relationMatrixMod2
+  principalGeneratorCoeffs := ext.principalGeneratorCoeffs
+  fundamentalUnit_rows := ext.fundamentalUnit_rows
+  principalGenerator_rows := ext.principalGenerator_rows
+  unitInverse_length := ext.unitInverse_length
+  unitQuotient_length := ext.unitQuotient_length
+  unitNorms_length := ext.unitNorms_length
+  classNumber_pos := by norm_num
+
+
+/-- Cert 3 at t = 7: selmerDim = fakeSelmerDim = 1,
+kerPsiDim = 0. Numerical bridges are rfl/norm_num; the
+identification of these numbers with the true Selmer group
+is ext.selmer_identification plus B1/B2a obligations. -/
+def selmerCert7 (ext : T7ExternalData) : SelmerCert 7 1 1 0 where
+  descentPrimes := [2, 3, 17, P7]
+  ambientGeneratorCoeffs := ext.ambientGeneratorCoeffs
+  localConditionMatricesMod2 := ext.localConditionMatricesMod2
+  kernelBasisMod2 := ext.kernelBasisMod2
+  localKillWitnesses := ext.localKillWitnesses
+  selmer_dim_eq_fake_add_ker := rfl
+  fake_add_ker_le_threshold := by norm_num
+  localMatrices_length := ext.localMatrices_length
+  ambientGenerator_rows := ext.ambient_rows
+  kernelBasis_length := ext.kernelBasis_length
+  kernelBasis_rows := by
+    intro row hrow
+    rw [ext.kernelBasis_rows row hrow, ext.ambient_length]
+
+/-- Cert 4 at t = 7: rank = 1, selmerDim = 1. Jacobian order
+data empty in skeleton (counts #C(Fp) are not Jacobian
+orders; do not pad). Torsion bound 1 is vacuous here;
+J(Q)[2] = 0 / rank identification are external obligations
+recorded in ext.rank_identification, not proved by 1 ≤ 1. -/
+def rankCert7 (ext : T7ExternalData) : RankCert 7 1 1 where
+  jacOrderData := []
+  torsionBound := 1
+  rank_le_selmer := ext.rank_identification
+  torsion_dvd_bridge := by
+    intro pair hpair
+    simp at hpair
+  jacOrder_primes := by
+    intro pair hpair
+    simp at hpair
+
+/-- Cert 5 at t = 7: rank = 1, diskCount = 3, annihilator
+rows at least genus - rank = 5. Coleman data and the
+chabauty bridge are external (Wall 2), labelled in ext. -/
+def colemanCert7 (ext : T7ExternalData) :
+    ColemanExact3Cert 7 1 where
+  annihilatorMatrix := ext.annihilatorMatrix
+  colemanIntegralData := ext.colemanIntegralData
+  diskCount := 3
+  diskCount_eq := rfl
+  annihilator_rows := by
+    intro _
+    have h := ext.annihilator_rows
+    norm_num at h ⊢
+    omega
+  chabauty_bridge := ext.chabauty_bridge
+
+/-- SelmerBridgeCert shape at t = 7: fakeDim = 1,
+kerPsiDim = 0, selmerDim = 1, rank = 1, ambientDim = 18,
+localRows = 18 (pipeline sec. 6/8). Primality of 2, 3, 17
+by norm_num; P7 primality is ext.prime_P7 (export check). -/
+def selmerBridgeCert7 (ext : T7ExternalData) :
+    SelmerBridgeCert 7 1 0 1 1 18 18 where
+  descentPrimes := [2, 3, 17, P7]
+  descentPrimes_prime := by
+    intro p hp
+    simp only [List.mem_cons, List.mem_singleton] at hp
+    rcases hp with rfl | rfl | rfl | rfl
+    · norm_num
+    · norm_num
+    · norm_num
+    · exact ext.prime_P7
+  ambientGeneratorCoeffs := ext.ambientGeneratorCoeffs
+  ambient_length := ext.ambient_length
+  ambient_rows := ext.ambient_rows
+  kernelCert := ext.kernelCert
+  localWitnesses := ext.localWitnesses
+  localWitnesses_length := ext.localWitnesses_length
+  selmer_dim_eq := rfl
+  rank_le_selmer := ext.rank_identification
+
+/-- Finite kernel consequence once export lands: stacked
+matrix kernel finrank is exactly 1. This is the F2 cert
+theorem applied to ext.kernelCert; matrix identities are
+decide +kernel checks inside that cert on concrete data. -/
+theorem kernel_finrank7 (ext : T7ExternalData) :
+    Module.finrank (ZMod 2)
+      (LinearMap.ker ext.kernelCert.localMatrix.mulVecLin)
+      = 1 :=
+  ext.kernelCert.finrank_ker_eq_kernelDim
+
+/-- Assembly skeleton: external data + labelled bridges
+close the t = 7 Branch B leaf. This does NOT close C7
+until T7ExternalData is instantiated with real Selmer /
+Coleman export and bridges discharged. -/
+theorem no_curve_sol_t7_of_external
+    (ext : T7ExternalData) (s : CurveSol 7) : False :=
+  no_curve_sol_t7_of_certs
+    (fieldCert7 ext) (classCert7 ext) (selmerCert7 ext)
+    (rankCert7 ext) (colemanCert7 ext) s
+
+/-- Selmer arithmetic skeleton: selmerDim = 1 ≤ 4 and
+rank = 1 ≤ 4 from the bridge cert shape. -/
+theorem selmer_rank_le_four7 (ext : T7ExternalData) :
+    (1 : ℕ) ≤ 7 - 3 ∧ (1 : ℕ) ≤ 7 - 3 :=
+  selmer_dim_le_of_cert (selmerBridgeCert7 ext) (by norm_num)
+
+
+end GoormaghtighH2BranchBT7Instance
+
+-- Check (main agent, serialized, one Lean check at a time):
+--   cd ~/workspace/goormaghtigh-lean
+--   cp drafts/branchB_instantiation_skeleton.lean.txt \
+--     h2_branchB_t7_instance.lean
+--   Build local deps first if oleans absent, serially:
+--     ./h2_check.sh h2_branchB_certs.lean \
+--       drafts/check_20261219_h2_branchB_certs.log
+--     ./h2_check.sh h2_selmer_kernel_cert.lean \
+--       drafts/check_20261219_h2_selmer_kernel_cert.log
+--   then:
+--     ./h2_check.sh h2_branchB_t7_instance.lean \
+--       drafts/check_20261219_h2_branchB_t7_instance.log
+--   Axioms via separate scratch concatenation + print axioms
+--   for no_curve_sol_t7_of_external (agents.md).
+-- Likely failure points:
+--   1. Local imports h2_branchB_certs / h2_selmer_kernel_cert
+--      need oleans on LEAN_PATH; h2_check.sh may not build
+--      local deps (hensel audit). Concatenate in that case.
+--   2. decide on integralBasis7 rows (13x13 rationals) may be
+--      slow; fallback rfl / norm_num [integralBasis7].
+--   3. omega after irreducible_bridge: 2*7-1 reduction.
+--   4. norm_num [P7] on 17-digit factorisation equalities.
+--   5. simp at hpair for empty jacOrderData fields.
+-- Friction footer:
+--   Slowed: fundamental unit / ambient / matrix coefficients
+--   are not in any log (only counts), so exact instantiation
+--   is impossible today; skeleton parameterises them with
+--   pinned shapes instead of inventing data. Guessed: local
+--   import olean availability and decide cost on basis rows.
+--   Rule that would help: PARI export logs should dump fu /
+--   zk coefficients in Lean-ready rows at computation time,
+--   not counts only, so instantiation is transcription.

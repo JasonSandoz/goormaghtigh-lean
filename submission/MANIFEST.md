@@ -1,5 +1,13 @@
 # Reduction submission package — Goormaghtigh (Round 9, prepared, NOT submitted)
 
+> **Scope/currency note (2026-12-19, head 1c3418e):** this package
+> targets R1.H3 and R1.H1.R2.H2, not R1.H2. It is NOT submitted.
+> R-numbers below must be re-verified against the live reduction
+> tree before reuse (R1.H3.R2 already exists). Referenced .lean
+> files and check logs are not in this repo. Submission pin
+> Lean v4.33.1; repo H2 work is v4.34.1. See `agents.md`,
+> `drafts/md_consistency.md`, `drafts/lts_lint_audit.md`.
+
 Jay chose Option 3 (reduction submission, not Le acquisition, not Jacobi
 341/5461). Answer to Jay's check: the k=2 fencepost
 `R_n(y) ≠ R_{2n-1}(x)` (n ≥ 4) was formalized by the lab in Round 7

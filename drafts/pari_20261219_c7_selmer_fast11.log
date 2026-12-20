@@ -1,0 +1,459 @@
+  ***   Warning: new stack size = 4000000000 (3814.697 Mbytes).
+  ***   sorry, embedded braces (in parser) is not yet implemented.
+... skipping file 'drafts/c7_selmer_export.gp'
+  ***   at top-level: ..."DEBUG v3 rowFast y0=0 ",rowFast(2,beta0))
+  ***                                             ^-----------------
+  ***   in function rowFast: my(c=coordFast(vi,beta),d=fastDim[vi],CG=fastC
+  ***                             ^-----------------------------------------
+  ***   in function coordFast: ...)));my(c=[]);for(k=1,#dec
+  ***   [vi],c=concat(c,coord
+  ***   ^---------------------
+  ***   incorrect type in _[_] OCcompo1 [not a vector] (t_POL).
+  ***   at top-level: ...t y0=0 ",rowfor(beta0,dec[2]))
+  ***                                             ^-----
+  ***   incorrect type in _[_] OCcompo1 [not a vector] (t_POL).
+  ***   at top-level: ..."DEBUG v2 rowFast y0=0 ",rowFast(1,beta0))
+  ***                                             ^-----------------
+  ***   in function rowFast: my(c=coordFast(vi,beta),d=fastDim[vi],CG=fastC
+  ***                             ^-----------------------------------------
+  ***   in function coordFast: if(vi==1,return(coord2(a)));my(c=[]);for(k=1,#
+  ***                                          ^------------------------------
+  ***   in function coord2: my(v=idealval(nf,a,P2fast),u=Mod(a,g)/pi2elt^v
+  ***                            ^-----------------------------------------
+  *** idealval: incorrect type in checknf [please apply nfinit()] (t_POL).
+  ***   at top-level: ...Gens ranks ",vector(4,vi,matrank(Mod(fastCoord
+  ***                                             ^---------------------
+  *** matrank: incorrect type in rank (t_INTMOD).
+  ***   unexpected closing brace.
+  ***   syntax error, unexpected end of file, expecting )-> or ',' or ')': 
+  ***   for(vi=1,4,
+  ***             ^-
+  ***   syntax error, unexpected end of file, expecting )-> or ',' or ')': 
+  ***   ...[],betas=[],betacoords=[],
+  ***                               ^-
+  ***   syntax error, unexpected ',', expecting end of file: wits=[]
+  ***   ,spotted=0);
+  ***   ^------------
+  ***   syntax error, unexpected end of file, expecting )-> or ',' or ')': 
+  ***   for(ci=1,#cands,
+  ***                  ^-
+  ***   at top-level: if(#rows>=targets[vi],break)
+  ***                                   ^----------
+  ***   incorrect type in gtos [integer expected] (t_POL).
+  ***   at top-level: my(y0=cands[ci],fy=fcurve(y0))
+  ***                             ^------------------
+  ***   incorrect type in gtos [integer expected] (t_POL).
+  ***   at top-level: if(!issquareQp(fy,p),next)
+  ***                     ^----------------------
+  ***   in function issquareQp: ...(u),8)^-1))%8==1),return(
+  ***   kronecker(numerator(u
+  ***   ^---------------------
+  *** kronecker: incorrect type in kronecker (t_POL).
+RESULT c7_selmer FAIL norm(beta) != f(y0)/4
+  ***   at top-level: assert(norm(beta)==fy/4,"norm(beta) != f(y0)/4
+  ***                 ^----------------------------------------------
+  ***   in function assert: if(!c,fail(msg))
+  ***                             ^----------
+  ***   in function fail: ...LT c7_selmer FAIL ",msg);error(msg)
+  ***                                                 ^----------
+  ***   user error: norm(beta) != f(y0)/4
+  ***   syntax error, unexpected end of file, expecting )-> or ',' or ')': 
+  ***   if(FAST,
+  ***          ^-
+  ***   at top-level: cbeta=coordFast(vi,beta)
+  ***                       ^------------------
+  ***   in function coordFast: ...));my(c=[]);for(k=1,#dec[
+  ***   vi],c=concat(c,coordO
+  ***   ^---------------------
+  ***   incorrect type in gtos [integer expected] (t_POL).
+  ***   at top-level: row=rowFast(vi,beta)
+  ***                     ^----------------
+  ***   in function rowFast: my(c=coordFast(vi,beta),d=fastDim[vi],CG=fastC
+  ***                             ^-----------------------------------------
+  ***   in function coordFast: ...));my(c=[]);for(k=1,#dec[
+  ***   vi],c=concat(c,coordO
+  ***   ^---------------------
+  ***   incorrect type in gtos [integer expected] (t_POL).
+  ***   syntax error, unexpected ',', expecting end of file: ,
+  ***                                                        ^-
+  ***   at top-level: row=rowfor(beta,prs)
+  ***                     ^----------------
+  ***   in function rowfor: ...ctor(18,j,(1-pairing(gens[j],beta,prs))/2)
+  ***                                                   ^-----------------
+  ***   incorrect type in _[_] OCcompo1 [not a vector] (t_POL).
+  ***   syntax error, unexpected ')', expecting end of file: );
+  ***                                                        ^--
+  ***   syntax error, unexpected end of file, expecting )-> or ',' or ')': 
+  ***   ...ws,[row]))>rankrows(rows),
+  ***                               ^-
+  ***   syntax error, unexpected end of file, expecting )-> or ',' or ')': 
+  ***   if(FAST,
+  ***          ^-
+  ***   syntax error, unexpected end of file, expecting )-> or ',' or ')': 
+  ***   ...rCoord(vi,cbeta,cbeta)==0,
+  ***                               ^-
+  ***   syntax error, unexpected ')', expecting end of file: ...Gram/coord or 
+  ***   beta wrong");
+  ***              ^--
+  ***   syntax error, unexpected end of file, expecting )-> or ',' or ')': 
+  ***   for(k=1,#betas,
+  ***                 ^-
+  ***   syntax error, unexpected end of file, expecting )-> or ',' or ')': 
+  ***   ...i,cbeta,betacoords[k])==0,
+  ***                               ^-
+  ***   syntax error, unexpected ')', expecting end of file: ... not in Im or 
+  ***   Gram wrong"));
+  ***              ^---
+  ***   syntax error, unexpected end of file, expecting )-> or ',' or ')': 
+  ***   if(FAST_SPOT&&!spotted,
+  ***                         ^-
+  ***   syntax error, unexpected end of file, expecting )-> or ',' or ')': 
+  ***   for(j=1,3,
+  ***            ^-
+  ***   syntax error, unexpected end of file, expecting )-> or ',' or ')': 
+  ***   my(sym=prod(k=1,#prs,
+  ***                       ^-
+  ***   syntax error, unexpected ')', expecting end of file: 
+  ***   ...t(nf,gens[j],beta,prs[k])));
+  ***                               ^---
+  ***   syntax error, unexpected end of file, expecting )-> or ',' or ')': 
+  ***   assert(row[j]==(1-sym)/2,
+  ***                           ^-
+  ***   syntax error, unexpected ')', expecting end of file: ...w mismatch 
+  ***   v=",p," j=",j)));
+  ***                 ^---
+fast spot-check v=p OK calls=2
+  ***   syntax error, unexpected ')', expecting end of file: );
+  ***                                                        ^--
+  ***   syntax error, unexpected ',', expecting end of file: ,
+  ***                                                        ^-
+  ***   at top-level: assert(pairing(beta,beta,prs)==1,"beta self-pa
+  ***                        ^---------------------------------------
+  ***   in function pairing: ...hilbert(nf,alpha,beta,prs[i]))
+  ***                                                    ^-----
+  ***   incorrect type in _[_] OCcompo1 [not a vector] (t_POL).
+  ***   at top-level: ...assert(pairing(beta,betas[k],prs)==1,"beta iso
+  ***                                             ^---------------------
+  ***   incorrect type in _[_] OCcompo1 [not a vector] (t_POL).
+  ***   syntax error, unexpected ')', expecting end of file: );
+  ***                                                        ^--
+  ***   at top-level: ...span=",#rows,"/",targets[vi])
+  ***                                             ^----
+  ***   incorrect type in gtos [integer expected] (t_POL).
+  ***   syntax error, unexpected ')', expecting end of file: );
+  ***                                                        ^--
+  ***   syntax error, unexpected ')', expecting end of file: );
+  ***                                                        ^--
+  ***   syntax error, unexpected end of file, expecting )-> or ',' or ')': 
+  ***   ...f(FAST&&#rows<targets[vi],
+  ***                               ^-
+  ***   syntax error, unexpected end of file, expecting )-> or ',' or ')': 
+  ***   ...ilies v=",p," ",#rows,"/",
+  ***                               ^-
+  ***   syntax error, unexpected ',', expecting end of file: targets[vi]
+  ***   ,", iso-completing");
+  ***   ^---------------------
+  ***   at top-level: ...,rows,betacoords,targets[vi]))
+  ***                                             ^-----
+  ***   incorrect type in gtos [integer expected] (t_POL).
+  ***   syntax error, unexpected end of file, expecting )-> or ',' or ')': 
+  ***   for(t=#rows+1,targets[vi],
+  ***                            ^-
+  ***   syntax error, unexpected end of file, expecting )-> or ',' or ')': 
+  ***   wits=concat(wits,
+  ***                   ^-
+  ***   syntax error, unexpected ')', expecting end of file: 
+  ***   ...rows],isoLabelsByVi[vi]]]));
+  ***                               ^---
+  ***   at top-level: isoUsed+=targets[vi]-#rows
+  ***                                  ^---------
+  ***   incorrect type in gtos [integer expected] (t_POL).
+  ***   at top-level: rows=iso[1];betacoords=iso[2]
+  ***                         ^---------------------
+  ***   incorrect type in _[_] OCcompo1 [not a vector] (t_POL).
+  ***   syntax error, unexpected end of file, expecting )-> or ',' or ')': 
+  ***   ...pleted v=",p," to ",#rows,
+  ***                               ^-
+  ***   syntax error, unexpected ',', expecting end of file: ", isoUsed="
+  ***   ,isoUsed));
+  ***   ^-----------
+  ***   at top-level: ...span=",#rows,"/",targets[vi])
+  ***                                             ^----
+  ***   incorrect type in gtos [integer expected] (t_POL).
+  ***   syntax error, unexpected end of file, expecting )-> or ',' or ')': 
+  ***   assert(#rows==targets[vi],
+  ***                            ^-
+  ***   syntax error, unexpected ')', expecting end of file: ...nd candidate 
+  ***   search (N6)");
+  ***               ^--
+  ***   at top-level: spandims[vi]=#rows
+  ***                          ^---------
+  ***   incorrect type in gtos [integer expected] (t_POL).
+  ***   at top-level: if(FAST,fastBetaCoords[vi]=matrix(fastDim[vi],
+  ***                                        ^-----------------------
+  ***   incorrect type in gtos [integer expected] (t_POL).
+stage local v=p ms=-TSTAGE + 1840 total_ms=-T0 + 1840
+  ***   syntax error, unexpected ')', expecting end of file: );
+  ***                                                        ^--
+RESULT c7_selmer FAIL local rows != 13
+  ***   at top-level: assert(#allrows==13,"local rows != 13")
+  ***                 ^---------------------------------------
+  ***   in function assert: if(!c,fail(msg))
+  ***                             ^----------
+  ***   in function fail: ...LT c7_selmer FAIL ",msg);error(msg)
+  ***                                                 ^----------
+  ***   user error: local rows != 13
+  ***   at top-level: ...or(j=1,18,M[i,j]=normrows[i,j]))
+  ***                                             ^-------
+  ***   incorrect type in _[_,_] OCcompo2 [not a matrix] (t_POL).
+  ***   at top-level: ...=1,18,M[5+i,j]=allrows[i][j]))
+  ***                                             ^-----
+  ***   incorrect type in _[_] OCcompo1 [not a vector] (t_POL).
+M rank=0
+cumrank 1 0
+cumrank 2 0
+cumrank 3 0
+cumrank 4 0
+cumrank 5 0
+cumrank 6 0
+cumrank 7 0
+cumrank 8 0
+cumrank 9 0
+cumrank 10 0
+cumrank 11 0
+cumrank 12 0
+cumrank 13 0
+cumrank 14 0
+cumrank 15 0
+cumrank 16 0
+cumrank 17 0
+cumrank 18 0
+M=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+RESULT c7_selmer FAIL rank M != 17 (<=16: beta span short / missing rows)
+  ***   at top-level: assert(rk==17,"rank M != 17 (<=16: beta span s
+  ***                 ^----------------------------------------------
+  ***   in function assert: if(!c,fail(msg))
+  ***                             ^----------
+  ***   in function fail: ...LT c7_selmer FAIL ",msg);error(msg)
+  ***                                                 ^----------
+  ***   user error: rank M != 17 (<=16: beta span short / missing rows)
+  ***   at top-level: ...18,i,sum(j=1,18,M[i,j]*d0[j])%2)
+  ***                                             ^-------
+  ***   incorrect type in _[_] OCcompo1 [not a vector] (t_POL).
+RESULT c7_selmer FAIL d0 not in ker M: pairing/basis/generator bug, stop
+  ***   at top-level: assert(vecmax(Md0)==0,"d0 not in ker M: pairin
+  ***                 ^----------------------------------------------
+  ***   in function assert: if(!c,fail(msg))
+  ***                             ^----------
+  ***   in function fail: ...LT c7_selmer FAIL ",msg);error(msg)
+  ***                                                 ^----------
+  ***   user error: d0 not in ker M: pairing/basis/generator bug, stop
+ker dim=18
+RESULT c7_selmer FAIL ker dim != 1
+  ***   at top-level: assert(matsize(ker)[2]==1,"ker dim != 1")
+  ***                 ^-----------------------------------------
+  ***   in function assert: if(!c,fail(msg))
+  ***                             ^----------
+  ***   in function fail: ...LT c7_selmer FAIL ",msg);error(msg)
+  ***                                                 ^----------
+  ***   user error: ker dim != 1
+RESULT c7_selmer FAIL left ker dim != 1
+  ***   at top-level: assert(matsize(leftker)[2]==1,"left ker dim !=
+  ***                 ^----------------------------------------------
+  ***   in function assert: if(!c,fail(msg))
+  ***                             ^----------
+  ***   in function fail: ...LT c7_selmer FAIL ",msg);error(msg)
+  ***                                                 ^----------
+  ***   user error: left ker dim != 1
+leftKernel=[1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+stage stacked matrix ms=-1838 total_ms=-T0 + 2
+minimal-S rank=0
+RESULT c7_selmer FAIL minimal-S rank != 14
+  ***   at top-level: assert(rkmin==14,"minimal-S rank != 14")
+  ***                 ^----------------------------------------
+  ***   in function assert: if(!c,fail(msg))
+  ***                             ^----------
+  ***   in function fail: ...LT c7_selmer FAIL ",msg);error(msg)
+  ***                                                 ^----------
+  ***   user error: minimal-S rank != 14
+  ***   at top-level: d0min=vector(15,i,d0[keepc[i]])
+  ***                                     ^-----------
+  ***   incorrect type in _[_] OCcompo1 [not a vector] (t_POL).
+  ***   at top-level: ...um(j=1,15,Mmin[i,j]*d0min[j])%2))==0,"minimal-
+  ***                                             ^---------------------
+  ***   incorrect type in _[_] OCcompo1 [not a vector] (t_POL).
+stage minimal-S ms=-2 total_ms=-T0
+  ***   at top-level: ...or(j=1,18,if(coord==0&&d0[j]==1,coord=j))
+  ***                                             ^----------------
+  ***   incorrect type in _[_] OCcompo1 [not a vector] (t_POL).
+  ***   at top-level: L=vector(18);L[coord]=1
+  ***                               ^---------
+  ***   nonexistent component: index < 1
+  ***   syntax error, unexpected end of file, expecting )-> or ',' or ')': 
+  ***   for(i=1,18,
+  ***             ^-
+  ***   at top-level: ...or(18,j,(if(i==j,1,0)+d0[i]*L[j])%2))
+  ***                                             ^------------
+  ***   incorrect type in gtos [integer expected] (t_POL).
+  ***   at top-level: my(z=f2solve(M~,rhs))
+  ***                      ^----------------
+  ***   in function f2solve: ...+1,i,j,if(j<=n,A[i,j]%2,b[i]%2)),piv=vector(n)
+  ***                                                    ^---------------------
+  ***   incorrect type in _[_] OCcompo1 [not a vector] (t_POL).
+RESULT c7_selmer FAIL projComplement row solve failed
+  ***   at top-level: assert(#z==18,"projComplement row solve failed
+  ***                 ^----------------------------------------------
+  ***   in function assert: if(!c,fail(msg))
+  ***                             ^----------
+  ***   in function fail: ...LT c7_selmer FAIL ",msg);error(msg)
+  ***                                                 ^----------
+  ***   user error: projComplement row solve failed
+  ***   at top-level: for(j=1,18,C[i,j]=z[j])
+  ***                              ^----------
+  ***   incorrect type in gtos [integer expected] (t_POL).
+  ***   syntax error, unexpected ')', expecting end of file: );
+  ***                                                        ^--
+  ***   at top-level: ...sert(sum(j=1,18,M[i,j]*d0[j])%2==0,"identity1 
+  ***                                             ^---------------------
+  ***   incorrect type in _[_] OCcompo1 [not a vector] (t_POL).
+  ***   at top-level: assert(sum(j=1,18,L[j]*d0[j])%2==1,"identity2 
+  ***                                    ^---------------------------
+  ***   incorrect type in _[_] OCcompo1 [not a vector] (t_POL).
+  ***   syntax error, unexpected end of file, expecting )-> or ',' or ')': 
+  ***   for(i=1,18,for(k=1,18,
+  ***                        ^-
+  ***   syntax error, unexpected ')', expecting end of file: 
+  ***   ...k,1,0),"identity3 fails")));
+  ***                               ^---
+stage projComplement ms=3 total_ms=-T0 + 3
+  ***   syntax error, unexpected end of file, expecting )-> or ',' or ')': 
+  ***   sig=if(FAST,
+  ***              ^-
+  ***   syntax error, unexpected ',', expecting end of file: 
+  ***   ...x(18,1,i,j,d0[i]),d0,[1]),
+  ***                               ^-
+  ***   syntax error, unexpected ')', expecting end of file: 
+  ***   ...x(18,1,i,j,d0[i]),d0,[1]));
+  ***                               ^--
+stage sigma pairing ms=-2 total_ms=-T0 + 1
+  ***   syntax error, unexpected end of file, expecting ',': 
+  ***   ...orm_3","norm_17","norm_P",
+  ***                               ^-
+  ***   syntax error, unexpected ',', expecting end of file: "loc2_1"
+  ***   ,"loc2_2","loc2_3","loc2_4","loc2_5","
+  ***   ^--------------------------------------
+  ***   syntax error, unexpected ',', expecting end of file: "loc3_1"
+  ***   ,"loc3_2","loc17_1","loc17_2","locP_1"
+  ***   ^--------------------------------------
+  ***   syntax error, unexpected end of file, expecting )-> or ',' or ')': 
+  ***   ...oncat(vector(#witnesses,i,
+  ***                               ^-
+  ***   at top-level: my(w=witnesses[i])
+  ***                                ^---
+  ***   incorrect type in gtos [integer expected] (t_POL).
+  ***   syntax error, unexpected end of file, expecting )-> or ',' or ')': 
+  ***   if(w[2]=="iso",
+  ***                 ^-
+  ***   syntax error, unexpected end of file, expecting )-> or ',' or ')': 
+  ***   ...>1,",",""),"{\"v\":",w[1],
+  ***                               ^-
+  ***   syntax error, unexpected ',', expecting end of file: 
+  ***   ",\"family\":\"iso\"",
+  ***                        ^-
+  ***   syntax error, unexpected ',', expecting end of file: 
+  ***   ",\"poolExponents\":",jvec(w[3]),
+  ***                        ^------------
+  ***   syntax error, unexpected ',', expecting end of file: ",\"poolLabels\":"
+  ***   ,sigJstrvec(w[4]),"}"),
+  ***   ^-----------------------
+  ***   syntax error, unexpected end of file, expecting )-> or ',' or ')': 
+  ***   ...>1,",",""),"{\"v\":",w[1],
+  ***                               ^-
+  ***   syntax error, unexpected ',', expecting end of file: ",\"y0\":["
+  ***   ,numerator(w[2]),",",denominator(w[
+  ***   ^-----------------------------------
+  ***   syntax error, unexpected ',', expecting end of file: ",\"fY0\":\""
+  ***   ,numerator(w[3]),"/",denominator(
+  ***   ^---------------------------------
+  ***   syntax error, unexpected ')', expecting end of file: ...re class 
+  ***   (issquareQp)\"}")))),"]");
+  ***                   ^----------
+  ***   syntax error, unexpected end of file, expecting )-> or ',' or ')': 
+  ***   json=Str(
+  ***           ^-
+  ***   syntax error, unexpected ',', expecting end of file: ...ool\":\"PARI/gp 
+  ***   2.15.4\"",
+  ***            ^-
+  ***   syntax error, unexpected ',', expecting end of file: 
+  ***   ...xport.gp\",\"sha256\":\"",sha,"\"",
+  ***                               ^----------
+  ***   syntax error, unexpected ',', expecting end of file: ",\"date\":\""
+  ***   ,date,"\"",
+  ***   ^-----------
+  ***   syntax error, unexpected ',', expecting end of file: ...nstruction; 
+  ***   norm EXACT; ",betaWitFlag,"; pairi
+  ***                ^---------------------
+  ***   syntax error, unexpected ',', expecting end of file: ...torsion not 
+  ***   subtracted\"",
+  ***                ^-
+  ***   syntax error, unexpected ',', expecting end of file: 
+  ***   ...im\":18,\"localRows\":18",
+  ***                               ^-
+  ***   syntax error, unexpected ',', expecting end of file: 
+  ***   ...descentPrimes\":[2,3,17,",P,"]",
+  ***                               ^-------
+  ***   syntax error, unexpected ',', expecting end of file: 
+  ***   ...bientGeneratorCoeffs\":[",concat(vector(18,i,S
+  ***                               ^---------------------
+  ***   syntax error, unexpected ',', expecting end of file: 
+  ***   ...Cert\":{\"localMatrix\":",jmat(M),
+  ***                               ^---------
+  ***   syntax error, unexpected ',', expecting end of file: 
+  ***   ",\"kernelBasis\":",jmat(matrix(18,1,i,j,d0[i]
+  ***                      ^---------------------------
+  ***   syntax error, unexpected ',', expecting end of file: 
+  ***   ",\"basisLeftInv\":",jmat(matrix(1,18,i,j,L[j]
+  ***                       ^--------------------------
+  ***   syntax error, unexpected ',', expecting end of file: 
+  ***   ",\"projComplement\":",jmat(C),
+  ***                         ^---------
+  ***   syntax error, unexpected ',', expecting end of file: ",\"rowLabels\":["
+  ***   ,concat(vector(18,i,Str(if(i
+  ***   ^----------------------------
+  ***   syntax error, unexpected ',', expecting end of file: ",\"d0\":"
+  ***   ,jvec(d0),
+  ***   ^----------
+  ***   syntax error, unexpected ',', expecting end of file: ",\"leftKernel\":"
+  ***   ,jvec(dep),
+  ***   ^-----------
+  ***   syntax error, unexpected ',', expecting end of file: 
+  ***   ",\"localWitnesses\":",witjson,
+  ***                         ^---------
+  ***   syntax error, unexpected ',', expecting end of file: 
+  ***   ...\":6,\"3\":2,\"17\":2,\"",P,"\":3}",
+  ***                               ^-----------
+  ***   syntax error, unexpected ',', expecting end of file: 
+  ***   ..."3\":true,\"17\":true,\"",P,"\":true}",
+  ***                               ^--------------
+  ***   syntax error, unexpected ',', expecting end of file: ",\"stollSigma\":"
+  ***   ,sigJson(sig),
+  ***   ^--------------
+  ***   syntax error, unexpected ',', expecting end of file: 
+  ***   ",\"localRowsFast\":",if(FAST,fastJson(),"{\"m
+  ***                        ^-------------------------
+  ***   syntax error, unexpected ',', expecting end of file: 
+  ***   ...trvec(isoPoolLabels)),""),
+  ***                               ^-
+  ***   syntax error, unexpected ',', expecting end of file: 
+  ***   ...im\":1,\"d0Restricted\":",jvec(d0min),"}",
+  ***                               ^-----------------
+  ***   syntax error, unexpected ')', expecting end of file: "}");
+  ***                                                           ^--
+stage export ms=2 total_ms=-T0 + 3
+  ***   at top-level: ...0=",d0," sigma_rank=",sig[3],"/15 cond1=",sig[
+  ***                                             ^---------------------
+  ***   incorrect type in _[_] OCcompo1 [not a vector] (t_POL).
+  ***   unexpected closing brace.
+  ***   at top-level: main()
+  ***                 ^------
+  ***   not a function in function call

@@ -1,0 +1,555 @@
+-- DRAFT, UNCHECKED. Intended final file: h2_pronic_bridge.lean
+-- (general-k pronic bridge, design: drafts/pronic_bridge_design.md S1/S3).
+-- Credit: Gemini (Google) Neon High, theorem guidance.
+--
+-- PREREQUISITE before serialized check: module rename
+-- hensel_split_full.lean -> hensel_split.lean (h2_trackB_ruleB imports
+-- hensel_split; see drafts/hensel_split_fix_patch.md). Checking before
+-- the rename fails at import, not in this file.
+-- Check (main agent, serialized, after rename):
+--   cp drafts/pronic_general_k_bridge.lean.txt h2_pronic_bridge.lean
+--   ./h2_check.sh h2_pronic_bridge.lean drafts/check_20261219_pronic_bridge.log
+-- Axiom print in scratch only, never in this file.
+--
+-- Scope, honestly: this file proves the general-k closed-form data
+-- (Psi, Phi, eta0, psi0 for y = k(k+1), m = 1) and every algebraic
+-- identity the collapse core and the non-Wieferich kill consume, in
+-- their exact shapes. It does NOT prove orientation dispatch: the
+-- Hensel-root, phi-divisibility, gamma norm/R, and orientation inputs
+-- of h2_ruleB_collapse_core are explicit fields of
+-- PronicCollapseInputs below (labelled, per-field), to be discharged
+-- by hensel_lift + norm_eq_phi_mul coprimality + pattern dispatch
+-- (design S1-S2). Nothing here closes pronic_large_t by itself.
+-- Pos-side pinning is proved: phi (root0 y) eta0 = k^2 and
+-- phi (root0 y) psi0 = k^2 (k^2 - k - 1), so the k^4 / k^8
+-- divisibility at Hensel lifts is on the pos side (conjugate side
+-- values are units mod k: phi (-y/2) eta0 = k^3 + k^2 - 1).
+import Mathlib.Tactic.Ring
+import Mathlib.Algebra.Ring.Parity
+import h2_pronic_universal
+
+namespace GoormaghtighH2PronicBridge
+
+open GoormaghtighQuadBridge
+open GoormaghtighHensel
+open GoormaghtighH2RuleB
+open GoormaghtighH2PronicUniversal
+
+/-! ## 1. Closed forms, parity-case definitions
+
+Numerators in design S1 are even for all k; house style is parity
+cases (cf. gammaElt_even/odd) so identities close by ring after
+subst, with no ediv in the definitions. -/
+
+/-- Psi for pronic y = k(k+1): x = (2k^3 + 3k^2 - k - 2)/2, y-coord 1. -/
+def pronicPsi (k : ℕ) : QuadElt :=
+  if Even k then
+    ⟨8 * ((k / 2 : ℕ) : ℤ) ^ 3 + 6 * ((k / 2 : ℕ) : ℤ) ^ 2
+      - ((k / 2 : ℕ) : ℤ) - 1, 1⟩
+  else
+    ⟨8 * (((k - 1) / 2 : ℕ) : ℤ) ^ 3 + 18 * (((k - 1) / 2 : ℕ) : ℤ) ^ 2
+      + 11 * (((k - 1) / 2 : ℕ) : ℤ) + 1, 1⟩
+
+/-- Phi: x = -(k+1)(2k^3 + 2k^2 - 3k - 2)/2, y-coord -(2k+1). -/
+def pronicPhi (k : ℕ) : QuadElt :=
+  if Even k then
+    ⟨-16 * ((k / 2 : ℕ) : ℤ) ^ 4 - 16 * ((k / 2 : ℕ) : ℤ) ^ 3
+      + 2 * ((k / 2 : ℕ) : ℤ) ^ 2 + 5 * ((k / 2 : ℕ) : ℤ) + 1,
+     -(2 * (k : ℤ) + 1)⟩
+  else
+    ⟨-16 * (((k - 1) / 2 : ℕ) : ℤ) ^ 4 - 48 * (((k - 1) / 2 : ℕ) : ℤ) ^ 3
+      - 46 * (((k - 1) / 2 : ℕ) : ℤ) ^ 2 - 13 * (((k - 1) / 2 : ℕ) : ℤ) + 1,
+     -(2 * (k : ℤ) + 1)⟩
+
+/-- eta0: x = (k^3 + 2k^2 + k - 2)/2, y-coord 1 - k. N = (y-1) k^4. -/
+def pronicEta0 (k : ℕ) : QuadElt :=
+  if Even k then
+    ⟨4 * ((k / 2 : ℕ) : ℤ) ^ 3 + 4 * ((k / 2 : ℕ) : ℤ) ^ 2
+      + ((k / 2 : ℕ) : ℤ) - 1, 1 - (k : ℤ)⟩
+  else
+    ⟨4 * (((k - 1) / 2 : ℕ) : ℤ) ^ 3 + 10 * (((k - 1) / 2 : ℕ) : ℤ) ^ 2
+      + 8 * (((k - 1) / 2 : ℕ) : ℤ) + 1, 1 - (k : ℤ)⟩
+
+/-- psi0: x = (k^4 - 3k^3 - 3k^2 + k + 2)/2, y-coord k^2 - 1. N = k^8. -/
+def pronicPsi0 (k : ℕ) : QuadElt :=
+  if Even k then
+    ⟨8 * ((k / 2 : ℕ) : ℤ) ^ 4 - 12 * ((k / 2 : ℕ) : ℤ) ^ 3
+      - 6 * ((k / 2 : ℕ) : ℤ) ^ 2 + ((k / 2 : ℕ) : ℤ) + 1,
+     (k : ℤ) ^ 2 - 1⟩
+  else
+    ⟨8 * (((k - 1) / 2 : ℕ) : ℤ) ^ 4 + 4 * (((k - 1) / 2 : ℕ) : ℤ) ^ 3
+      - 12 * (((k - 1) / 2 : ℕ) : ℤ) ^ 2 - 10 * (((k - 1) / 2 : ℕ) : ℤ) - 1,
+     (k : ℤ) ^ 2 - 1⟩
+
+/-! ## 2. Parity unfolding lemmas -/
+
+theorem pronicPsi_even (m : ℕ) :
+    pronicPsi (2 * m) =
+      ⟨8 * (m : ℤ) ^ 3 + 6 * (m : ℤ) ^ 2 - (m : ℤ) - 1, 1⟩ := by
+  simp [pronicPsi, show Even (2 * m) from ⟨m, by ring⟩]
+
+theorem pronicPsi_odd (m : ℕ) :
+    pronicPsi (2 * m + 1) =
+      ⟨8 * (m : ℤ) ^ 3 + 18 * (m : ℤ) ^ 2 + 11 * (m : ℤ) + 1, 1⟩ := by
+  simp [pronicPsi, Nat.not_even_iff_odd.mpr ⟨m, rfl⟩]
+
+theorem pronicPhi_even (m : ℕ) :
+    pronicPhi (2 * m) =
+      ⟨-16 * (m : ℤ) ^ 4 - 16 * (m : ℤ) ^ 3 + 2 * (m : ℤ) ^ 2
+        + 5 * (m : ℤ) + 1, -(2 * (2 * (m : ℤ)) + 1)⟩ := by
+  simp [pronicPhi, show Even (2 * m) from ⟨m, by ring⟩]
+  push_cast
+  ring_nf
+
+theorem pronicPhi_odd (m : ℕ) :
+    pronicPhi (2 * m + 1) =
+      ⟨-16 * (m : ℤ) ^ 4 - 48 * (m : ℤ) ^ 3 - 46 * (m : ℤ) ^ 2
+        - 13 * (m : ℤ) + 1, -(2 * (2 * (m : ℤ) + 1) + 1)⟩ := by
+  simp [pronicPhi, Nat.not_even_iff_odd.mpr ⟨m, rfl⟩]
+  push_cast
+  ring_nf
+
+theorem pronicEta0_even (m : ℕ) :
+    pronicEta0 (2 * m) =
+      ⟨4 * (m : ℤ) ^ 3 + 4 * (m : ℤ) ^ 2 + (m : ℤ) - 1,
+       1 - 2 * (m : ℤ)⟩ := by
+  simp [pronicEta0, show Even (2 * m) from ⟨m, by ring⟩]
+  push_cast
+  ring_nf
+
+theorem pronicEta0_odd (m : ℕ) :
+    pronicEta0 (2 * m + 1) =
+      ⟨4 * (m : ℤ) ^ 3 + 10 * (m : ℤ) ^ 2 + 8 * (m : ℤ) + 1,
+       1 - (2 * (m : ℤ) + 1)⟩ := by
+  simp [pronicEta0, Nat.not_even_iff_odd.mpr ⟨m, rfl⟩]
+  push_cast
+  ring_nf
+
+theorem pronicPsi0_even (m : ℕ) :
+    pronicPsi0 (2 * m) =
+      ⟨8 * (m : ℤ) ^ 4 - 12 * (m : ℤ) ^ 3 - 6 * (m : ℤ) ^ 2
+        + (m : ℤ) + 1, (2 * (m : ℤ)) ^ 2 - 1⟩ := by
+  simp [pronicPsi0, show Even (2 * m) from ⟨m, by ring⟩]
+  push_cast
+  ring_nf
+
+theorem pronicPsi0_odd (m : ℕ) :
+    pronicPsi0 (2 * m + 1) =
+      ⟨8 * (m : ℤ) ^ 4 + 4 * (m : ℤ) ^ 3 - 12 * (m : ℤ) ^ 2
+        - 10 * (m : ℤ) - 1, (2 * (m : ℤ) + 1) ^ 2 - 1⟩ := by
+  simp [pronicPsi0, Nat.not_even_iff_odd.mpr ⟨m, rfl⟩]
+  push_cast
+  ring_nf
+
+/-! ## 3. Order data at pronic y = k(k+1) (y even, r = 1) -/
+
+theorem even_pronic (k : ℕ) : Even (k * (k + 1)) := by
+  rcases Nat.even_or_odd k with hk | hk
+  · exact hk.mul_right _
+  · obtain ⟨m, rfl⟩ := hk
+    exact ⟨(2 * m + 1) * (m + 1), by ring⟩
+
+theorem rOf_pronic (k : ℕ) : rOf (k * (k + 1)) = 1 := by
+  rw [rOf, if_pos (even_pronic k)]
+
+theorem sOf_pronic_even (m : ℕ) :
+    sOf (2 * m * (2 * m + 1)) =
+      12 * (m : ℤ) ^ 4 + 12 * (m : ℤ) ^ 3 + (m : ℤ) ^ 2 - (m : ℤ) := by
+  have he : Even (2 * m * (2 * m + 1)) := even_pronic (2 * m)
+  rw [sOf, if_pos he]
+  have h4 : ((2 * m * (2 * m + 1) : ℕ) : ℤ)
+        * (3 * ((2 * m * (2 * m + 1) : ℕ) : ℤ) - 2)
+      = 4 * (12 * (m : ℤ) ^ 4 + 12 * (m : ℤ) ^ 3 + (m : ℤ) ^ 2 - (m : ℤ)) := by
+    push_cast
+    ring
+  rw [h4, Int.mul_ediv_cancel_left _ (by norm_num)]
+
+theorem sOf_pronic_odd (m : ℕ) :
+    sOf ((2 * m + 1) * (2 * m + 1 + 1)) =
+      12 * (m : ℤ) ^ 4 + 36 * (m : ℤ) ^ 3 + 37 * (m : ℤ) ^ 2
+        + 15 * (m : ℤ) + 2 := by
+  have he : Even ((2 * m + 1) * (2 * m + 1 + 1)) := even_pronic (2 * m + 1)
+  rw [sOf, if_pos he]
+  have h4 : (((2 * m + 1) * (2 * m + 1 + 1) : ℕ) : ℤ)
+        * (3 * (((2 * m + 1) * (2 * m + 1 + 1) : ℕ) : ℤ) - 2)
+      = 4 * (12 * (m : ℤ) ^ 4 + 36 * (m : ℤ) ^ 3 + 37 * (m : ℤ) ^ 2
+          + 15 * (m : ℤ) + 2) := by
+    push_cast
+    ring
+  rw [h4, Int.mul_ediv_cancel_left _ (by norm_num)]
+
+/-- alphaElt at even a is ⟨a/2, 1⟩; at pronic a, parity-explicit. -/
+theorem alphaElt_pronic_even (m : ℕ) :
+    alphaElt (2 * m * (2 * m + 1)) = ⟨2 * (m : ℤ) ^ 2 + (m : ℤ), 1⟩ := by
+  have he : Even (2 * m * (2 * m + 1)) := even_pronic (2 * m)
+  rw [alphaElt, alphaBar, if_pos he, rOf, if_pos he]
+  dsimp [QuadElt.conj]
+  have hhalf : (((2 * m * (2 * m + 1) : ℕ) : ℤ) + 2) / 2
+      = 2 * (m : ℤ) ^ 2 + (m : ℤ) + 1 := by
+    have h4 : ((2 * m * (2 * m + 1) : ℕ) : ℤ) + 2
+        = 2 * (2 * (m : ℤ) ^ 2 + (m : ℤ) + 1) := by
+      push_cast
+      ring
+    rw [h4, Int.mul_ediv_cancel_left _ (by norm_num)]
+  rw [hhalf]
+  ext <;> dsimp <;> ring
+
+theorem alphaElt_pronic_odd (m : ℕ) :
+    alphaElt ((2 * m + 1) * (2 * m + 1 + 1)) =
+      ⟨2 * (m : ℤ) ^ 2 + 3 * (m : ℤ) + 1, 1⟩ := by
+  have he : Even ((2 * m + 1) * (2 * m + 1 + 1)) := even_pronic (2 * m + 1)
+  rw [alphaElt, alphaBar, if_pos he, rOf, if_pos he]
+  dsimp [QuadElt.conj]
+  have hhalf : ((((2 * m + 1) * (2 * m + 1 + 1) : ℕ) : ℤ) + 2) / 2
+      = 2 * (m : ℤ) ^ 2 + 3 * (m : ℤ) + 2 := by
+    have h4 : (((2 * m + 1) * (2 * m + 1 + 1) : ℕ) : ℤ) + 2
+        = 2 * (2 * (m : ℤ) ^ 2 + 3 * (m : ℤ) + 2) := by
+      push_cast
+      ring
+    rw [h4, Int.mul_ediv_cancel_left _ (by norm_num)]
+  rw [hhalf]
+  ext <;> dsimp <;> ring
+
+theorem root0_pronic_even (m : ℕ) :
+    root0 (2 * m * (2 * m + 1)) = 2 * (m : ℤ) ^ 2 + (m : ℤ) + 1 := by
+  have he : Even (2 * m * (2 * m + 1)) := even_pronic (2 * m)
+  rw [root0, alphaBar, if_pos he]
+  dsimp
+  have h4 : ((2 * m * (2 * m + 1) : ℕ) : ℤ) + 2
+      = 2 * (2 * (m : ℤ) ^ 2 + (m : ℤ) + 1) := by
+    push_cast
+    ring
+  rw [h4, Int.mul_ediv_cancel_left _ (by norm_num)]
+
+theorem root0_pronic_odd (m : ℕ) :
+    root0 ((2 * m + 1) * (2 * m + 1 + 1)) =
+      2 * (m : ℤ) ^ 2 + 3 * (m : ℤ) + 2 := by
+  have he : Even ((2 * m + 1) * (2 * m + 1 + 1)) := even_pronic (2 * m + 1)
+  rw [root0, alphaBar, if_pos he]
+  dsimp
+  have h4 : (((2 * m + 1) * (2 * m + 1 + 1) : ℕ) : ℤ) + 2
+      = 2 * (2 * (m : ℤ) ^ 2 + 3 * (m : ℤ) + 2) := by
+    push_cast
+    ring
+  rw [h4, Int.mul_ediv_cancel_left _ (by norm_num)]
+
+theorem half_pronic_even (m : ℕ) :
+    ((2 * m * (2 * m + 1) / 2 : ℕ) : ℤ) = 2 * (m : ℤ) ^ 2 + (m : ℤ) := by
+  have h : 2 * m * (2 * m + 1) / 2 = m * (2 * m + 1) := by
+    rw [show 2 * m * (2 * m + 1) = 2 * (m * (2 * m + 1)) by ring,
+      Nat.mul_div_cancel_left _ (by norm_num)]
+  rw [h]
+  push_cast
+  ring
+
+theorem half_pronic_odd (m : ℕ) :
+    (((2 * m + 1) * (2 * m + 1 + 1) / 2 : ℕ) : ℤ) =
+      2 * (m : ℤ) ^ 2 + 3 * (m : ℤ) + 1 := by
+  have h : (2 * m + 1) * (2 * m + 1 + 1) / 2 = (2 * m + 1) * (m + 1) := by
+    rw [show (2 * m + 1) * (2 * m + 1 + 1) = 2 * ((2 * m + 1) * (m + 1)) by ring,
+      Nat.mul_div_cancel_left _ (by norm_num)]
+  rw [h]
+  push_cast
+  ring
+
+/-! ## 4. Algebraic identities, consumer shapes verbatim
+
+Every proof: parity split on k, unfold via S2/S3 lemmas, ring.
+Symbolic source: design S1, re-verified with sympy 2026-12-19. -/
+
+theorem pronicPsi_y (k : ℕ) : (pronicPsi k).y = 1 := by
+  rcases Nat.even_or_odd' k with ⟨m, rfl | rfl⟩
+  · rw [pronicPsi_even]
+  · rw [pronicPsi_odd]
+
+theorem pronicPhi_y (k : ℕ) : (pronicPhi k).y = -(2 * (k : ℤ) + 1) := by
+  rcases Nat.even_or_odd' k with ⟨m, rfl | rfl⟩
+  · rw [pronicPhi_even]
+    dsimp
+    push_cast
+    ring
+  · rw [pronicPhi_odd]
+    dsimp
+    push_cast
+    ring
+
+/-- hPsi0/hPsi1/hTr/hN inputs of h2_pronic_quadElt_non_wieferich,
+for every k, no per-base certificates. -/
+theorem pronicPhi_trace {k : ℕ} :
+    2 * (pronicPhi k).x + (pronicPhi k).y =
+      2 * ((k : ℤ) * ((k : ℤ) + 1)) ^ 2
+        - (2 * (k : ℤ) + 1) ^ 2 * ((k : ℤ) * ((k : ℤ) + 1) - 1) := by
+  rcases Nat.even_or_odd' k with ⟨m, rfl | rfl⟩
+  · rw [pronicPhi_even]
+    dsimp
+    push_cast
+    ring
+  · rw [pronicPhi_odd]
+    dsimp
+    push_cast
+    ring
+
+theorem pronicPhi_norm {k : ℕ} :
+    (pronicPhi k).x ^ 2 + (pronicPhi k).x * (pronicPhi k).y
+        + sOf (k * (k + 1)) * (pronicPhi k).y ^ 2
+      = ((k : ℤ) * ((k : ℤ) + 1)) ^ 4 := by
+  rcases Nat.even_or_odd' k with ⟨m, rfl | rfl⟩
+  · rw [pronicPhi_even, sOf_pronic_even]
+    dsimp
+    push_cast
+    ring
+  · rw [pronicPhi_odd, sOf_pronic_odd]
+    dsimp
+    push_cast
+    ring
+
+theorem pronicPsi_mul_phi_y {k : ℕ} :
+    (QuadElt.mul 1 (sOf (k * (k + 1))) (pronicPsi k) (pronicPhi k)).y =
+      ((k : ℤ) * ((k : ℤ) + 1)) ^ 2
+        - (2 * (k : ℤ) + 1) ^ 2 * ((k : ℤ) * ((k : ℤ) + 1) - 1) := by
+  rcases Nat.even_or_odd' k with ⟨m, rfl | rfl⟩
+  · rw [pronicPsi_even, pronicPhi_even, sOf_pronic_even]
+    dsimp [QuadElt.mul]
+    push_cast
+    ring
+  · rw [pronicPsi_odd, pronicPhi_odd, sOf_pronic_odd]
+    dsimp [QuadElt.mul]
+    push_cast
+    ring
+
+theorem pronicPsi_norm {k : ℕ} :
+    QuadElt.norm 1 (sOf (k * (k + 1))) (pronicPsi k) =
+      ((k : ℤ) * ((k : ℤ) + 1) - 1) * ((k : ℤ) * ((k : ℤ) + 1)) ^ 2 := by
+  rcases Nat.even_or_odd' k with ⟨m, rfl | rfl⟩
+  · rw [pronicPsi_even, sOf_pronic_even]
+    dsimp [QuadElt.norm]
+    push_cast
+    ring
+  · rw [pronicPsi_odd, sOf_pronic_odd]
+    dsimp [QuadElt.norm]
+    push_cast
+    ring
+
+/-- Collapse h-eta0-norm at A = k, m = 1. -/
+theorem pronicEta0_norm {k : ℕ} :
+    QuadElt.norm (rOf (k * (k + 1))) (sOf (k * (k + 1))) (pronicEta0 k) =
+      (((k * (k + 1) : ℕ) : ℤ) - 1) * (k : ℤ) ^ (4 * 1) := by
+  rw [rOf_pronic]
+  rcases Nat.even_or_odd' k with ⟨m, rfl | rfl⟩
+  · rw [pronicEta0_even, sOf_pronic_even]
+    dsimp [QuadElt.norm]
+    push_cast
+    ring
+  · rw [pronicEta0_odd, sOf_pronic_odd]
+    dsimp [QuadElt.norm]
+    push_cast
+    ring
+
+/-- Collapse h-psi0-norm at A = k, m = 1. -/
+theorem pronicPsi0_norm {k : ℕ} :
+    QuadElt.norm (rOf (k * (k + 1))) (sOf (k * (k + 1))) (pronicPsi0 k) =
+      (k : ℤ) ^ (8 * 1) := by
+  rw [rOf_pronic]
+  rcases Nat.even_or_odd' k with ⟨m, rfl | rfl⟩
+  · rw [pronicPsi0_even, sOf_pronic_even]
+    dsimp [QuadElt.norm]
+    push_cast
+    ring
+  · rw [pronicPsi0_odd, sOf_pronic_odd]
+    dsimp [QuadElt.norm]
+    push_cast
+    ring
+
+/-- Collapse hPsi-eq at A = k, m = 1:
+k^2 Psi = eta0 * alphaElt y. -/
+theorem pronicEta0_mul_alpha {k : ℕ} :
+    QuadElt.smul ((k : ℤ) ^ (2 * 1)) (pronicPsi k) =
+      QuadElt.mul (rOf (k * (k + 1))) (sOf (k * (k + 1))) (pronicEta0 k)
+        (powElt (rOf (k * (k + 1))) (sOf (k * (k + 1)))
+          (alphaElt (k * (k + 1))) 1) := by
+  rw [rOf_pronic]
+  rcases Nat.even_or_odd' k with ⟨m, rfl | rfl⟩
+  · rw [pronicPsi_even, pronicEta0_even, sOf_pronic_even,
+      alphaElt_pronic_even]
+    ext <;> dsimp [powElt, QuadElt.mul, QuadElt.smul] <;> push_cast <;> ring
+  · rw [pronicPsi_odd, pronicEta0_odd, sOf_pronic_odd,
+      alphaElt_pronic_odd]
+    ext <;> dsimp [powElt, QuadElt.mul, QuadElt.smul] <;> push_cast <;> ring
+
+/-- Collapse hPhi-eq at A = k, m = 1:
+k^4 Phi = psi0 * (alphaElt y)^2. -/
+theorem pronicPsi0_mul_alpha_sq {k : ℕ} :
+    QuadElt.smul ((k : ℤ) ^ (4 * 1)) (pronicPhi k) =
+      QuadElt.mul (rOf (k * (k + 1))) (sOf (k * (k + 1))) (pronicPsi0 k)
+        (powElt (rOf (k * (k + 1))) (sOf (k * (k + 1)))
+          (alphaElt (k * (k + 1))) (2 * 1)) := by
+  rw [rOf_pronic]
+  rcases Nat.even_or_odd' k with ⟨m, rfl | rfl⟩
+  · rw [pronicPhi_even, pronicPsi0_even, sOf_pronic_even,
+      alphaElt_pronic_even]
+    ext <;> dsimp [powElt, QuadElt.mul, QuadElt.smul] <;> push_cast <;> ring
+  · rw [pronicPhi_odd, pronicPsi0_odd, sOf_pronic_odd,
+      alphaElt_pronic_odd]
+    ext <;> dsimp [powElt, QuadElt.mul, QuadElt.smul] <;> push_cast <;> ring
+
+/-- Collapse h-eta0-R, in fact an equality:
+phi (y/2) eta0 = y - 1. -/
+theorem phi_half_pronicEta0 {k : ℕ} :
+    phi ((k * (k + 1) / 2 : ℕ) : ℤ) (pronicEta0 k) =
+      ((k * (k + 1) : ℕ) : ℤ) - 1 := by
+  rcases Nat.even_or_odd' k with ⟨m, rfl | rfl⟩
+  · rw [pronicEta0_even, half_pronic_even]
+    dsimp [phi]
+    push_cast
+    ring
+  · rw [pronicEta0_odd, half_pronic_odd]
+    dsimp [phi]
+    push_cast
+    ring
+
+theorem pronicEta0_R {k : ℕ} :
+    (((k * (k + 1) : ℕ) : ℤ) - 1) ∣
+      phi ((k * (k + 1) / 2 : ℕ) : ℤ) (pronicEta0 k) := by
+  rw [phi_half_pronicEta0]
+
+/-- Pos-side pinning for eta0: phi (root0 y) eta0 = k^2 exactly.
+Hensel lift C4m = root0 mod k then has k^4 | phi C4m eta0 by
+norm_eq_phi_mul + conjugate-side unit (design S1); that step is a
+labelled input field below, not proved here. -/
+theorem phi_root0_pronicEta0 {k : ℕ} :
+    phi (root0 (k * (k + 1))) (pronicEta0 k) = (k : ℤ) ^ 2 := by
+  rcases Nat.even_or_odd' k with ⟨m, rfl | rfl⟩
+  · rw [pronicEta0_even, root0_pronic_even]
+    dsimp [phi]
+    push_cast
+    ring
+  · rw [pronicEta0_odd, root0_pronic_odd]
+    dsimp [phi]
+    push_cast
+    ring
+
+/-- Pos-side pinning for psi0:
+phi (root0 y) psi0 = k^2 (k^2 - k - 1). -/
+theorem phi_root0_pronicPsi0 {k : ℕ} :
+    phi (root0 (k * (k + 1))) (pronicPsi0 k) =
+      (k : ℤ) ^ 2 * ((k : ℤ) ^ 2 - (k : ℤ) - 1) := by
+  rcases Nat.even_or_odd' k with ⟨m, rfl | rfl⟩
+  · rw [pronicPsi0_even, root0_pronic_even]
+    dsimp [phi]
+    push_cast
+    ring
+  · rw [pronicPsi0_odd, root0_pronic_odd]
+    dsimp [phi]
+    push_cast
+    ring
+
+/-! ## 5. Orientation-conditioned bridge
+
+Remaining collapse inputs, one field per obligation. Discharge
+routes (design S1-S2): hN/hR from norm_gammaElt_h2 +
+dvd_phi_half_gammaElt (export or reprove); Hensel fields from
+hensel_lift (k | y, k+1 | y); h-eta0-A/h-psi0-A from
+norm_eq_phi_mul + coprimality + S4 pos-side pinning;
+hA-mem/hB-mem are the orientation dispatch itself (pattern
+certificates; conjugate pattern via gamma |-> conj gamma). -/
+
+structure PronicCollapseInputs (k ℓ x : ℕ) where
+  CA0 : ℤ
+  CB0 : ℤ
+  C4m : ℤ
+  C8m : ℤ
+  hN : QuadElt.norm (rOf (k * (k + 1))) (sOf (k * (k + 1)))
+        (gammaElt (k * (k + 1)) x)
+      = (((k * (k + 1) : ℕ) : ℤ) - 1)
+        * ((k * (k + 1) : ℕ) : ℤ) ^ (2 * (2 * ℓ + 1))
+  hR : (((k * (k + 1) : ℕ) : ℤ) - 1) ∣
+        phi ((k * (k + 1) / 2 : ℕ) : ℤ) (gammaElt (k * (k + 1)) x)
+  hCA0_poly : (k : ℤ) ^ (2 * (2 * ℓ + 1)) ∣ polyA (k * (k + 1)) CA0
+  hCA0_congr : (k : ℤ) ∣ CA0 - root0 (k * (k + 1))
+  hCB0_poly : ((k + 1 : ℕ) : ℤ) ^ (2 * (2 * ℓ + 1)) ∣
+        polyA (k * (k + 1)) CB0
+  hCB0_congr : ((k + 1 : ℕ) : ℤ) ∣ CB0 - root0 (k * (k + 1))
+  hA_mem : (k : ℤ) ^ (2 * (2 * ℓ + 1)) ∣
+        phi CA0 (gammaElt (k * (k + 1)) x)
+  hB_mem : ((k + 1 : ℕ) : ℤ) ^ (2 * (2 * ℓ + 1)) ∣
+        phi (conjRoot (k * (k + 1)) CB0) (gammaElt (k * (k + 1)) x)
+  hC4m_poly : (k : ℤ) ^ (4 * 1) ∣ polyA (k * (k + 1)) C4m
+  hC4m_congr : (k : ℤ) ∣ C4m - root0 (k * (k + 1))
+  hEta0_A : (k : ℤ) ^ (4 * 1) ∣ phi C4m (pronicEta0 k)
+  hC8m_poly : (k : ℤ) ^ (8 * 1) ∣ polyA (k * (k + 1)) C8m
+  hC8m_congr : (k : ℤ) ∣ C8m - root0 (k * (k + 1))
+  hPsi0_A : (k : ℤ) ^ (8 * 1) ∣ phi C8m (pronicPsi0 k)
+
+/-- Bridge: given the labelled collapse inputs (in particular the
+k-split orientation hA-mem/hB-mem) at t = 2ℓ+1, the solution
+element gammaElt y x collapses to +- Psi Phi^ℓ, and gamma.y = 1
+forces (Psi Phi^ℓ).y = +-1. -/
+theorem pronic_bridge_of_orientation {k ℓ x : ℕ} (hk : 2 ≤ k)
+    (inp : PronicCollapseInputs k ℓ x) :
+    (QuadElt.mul 1 (sOf (k * (k + 1))) (pronicPsi k)
+      (powElt 1 (sOf (k * (k + 1))) (pronicPhi k) ℓ)).y = 1 ∨
+    (QuadElt.mul 1 (sOf (k * (k + 1))) (pronicPsi k)
+      (powElt 1 (sOf (k * (k + 1))) (pronicPhi k) ℓ)).y = -1 := by
+  have hy : 3 ≤ k * (k + 1) := by
+    have h1 : 2 * 3 ≤ k * (k + 1) :=
+      Nat.mul_le_mul hk (by omega)
+    omega
+  have hcop : Nat.Coprime k (k + 1) :=
+    Nat.coprime_self_add_right.mpr (Nat.coprime_one_right k)
+  obtain ⟨ζ, hζN, hγ⟩ := h2_ruleB_collapse_core
+    (y := k * (k + 1)) (t := 2 * ℓ + 1) (A := k) (B := k + 1)
+    (m := 1) (ℓ := ℓ)
+    hy (even_pronic k) rfl hcop (by norm_num) (by ring)
+    inp.hN inp.hR inp.hCA0_poly inp.hCA0_congr
+    inp.hCB0_poly inp.hCB0_congr inp.hA_mem inp.hB_mem
+    inp.hC4m_poly inp.hC4m_congr pronicEta0_norm pronicEta0_R
+    inp.hEta0_A inp.hC8m_poly inp.hC8m_congr pronicPsi0_norm
+    inp.hPsi0_A pronicEta0_mul_alpha pronicPsi0_mul_alpha_sq
+  rw [rOf_pronic] at hγ
+  have hγy : (gammaElt (k * (k + 1)) x).y = 1 := gammaElt_y _ _
+  have hy_eq := congrArg QuadElt.y hγ
+  rw [hγy] at hy_eq
+  rcases units hy ζ hζN with rfl | rfl
+  · left
+    dsimp [QuadElt.mul] at hy_eq
+    linarith
+  · right
+    dsimp [QuadElt.mul] at hy_eq
+    linarith
+
+/-- Unconditional-in-k kill modulo the labelled inputs: any
+non-Wieferich prime p | 2k+1 contradicts the bridge conclusion
+for ℓ ≥ 1. No BHV. Consumer: pronic_large_t discharge after
+orientation dispatch supplies PronicCollapseInputs per base
+(design S4); even-t pronic is not covered here. -/
+theorem pronic_no_sol_of_orientation {k ℓ x p : ℕ} (hk : 2 ≤ k)
+    (hp : Nat.Prime p) (hp_dvd : p ∣ 2 * k + 1)
+    (hnw : ¬ p ^ 2 ∣ 2 ^ (p - 1) - 1) (hℓ : 1 ≤ ℓ)
+    (inp : PronicCollapseInputs k ℓ x) : False := by
+  have hkill := h2_pronic_quadElt_non_wieferich hk hp hp_dvd hnw hℓ
+    (s := sOf (k * (k + 1))) (Ψ := pronicPsi k) (Φ := pronicPhi k)
+    (pronicPsi_y k) pronicPsi_mul_phi_y pronicPhi_trace pronicPhi_norm
+  rcases pronic_bridge_of_orientation hk inp with h | h
+  · exact hkill.1 h
+  · exact hkill.2 h
+
+end GoormaghtighH2PronicBridge
+
+-- Friction footer:
+-- Slowed by: hensel_split module missing (ruleB imports it, file is
+-- hensel_split_full.lean) so no import in this draft can be checked
+-- until the rename lands; sOf/alphaElt/root0 at pronic y all hide
+-- ediv-by-4 / ediv-by-2, forcing parity-explicit unfolding lemmas
+-- (S3) before any ring identity. Verified in Mathlib source:
+-- Nat.even_or_odd' (Algebra/Ring/Parity.lean:275, shape as used),
+-- Nat.coprime_self_add_right iff direction (Data/Nat/GCD/Basic.lean:118).
+-- Guessed: simp closing
+-- (2m)/2 and ((2m+1)-1)/2 in S2, dsimp [phi] unfolding (phi is a
+-- plain def in GoormaghtighHensel), linarith finishing hy_eq after
+-- dsimp [QuadElt.mul] (atoms: powElt y-coord), ext/dsimp goal shape
+-- for alphaElt lemmas. Likely first-check failures in that order.
+-- Rule that would help: bridge briefs name the exact consumer
+-- theorem signatures to copy (collapse core + QuadElt kill here)
+-- and state which inputs stay labelled fields vs proved in-file;
+-- also state prerequisite module renames in the brief, since an
+-- import failure masquerades as a draft failure.

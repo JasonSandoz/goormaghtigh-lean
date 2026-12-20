@@ -212,6 +212,12 @@ def radLossUB : ℝ := 34032 / 10000
 plus ε-losses; see audit §3). -/
 def constUB : ℝ := 235 / 100
 
+/-- Branch A (`y % 12 = 0`, so `3 ∣ y`) assembled constant.
+Exact requirement from the `primeSum_lower_of_sol` proof inputs
+(`overhead ≤ 113/100`, d9 log bounds) is `≈ 2.01965`; see
+`drafts/spectral_branchA_p3_audit.md` §4. Margin `≈ 0.00035`. -/
+def constA : ℝ := 202 / 100
+
 /-- `hex.delta = ½log 3`. -/
 theorem delta_hex : Shape.hex.delta = 1 / 2 * Real.log 3 := by
   have h : (4 : ℝ) - ((Shape.hex.e : ℕ) : ℝ) ^ 2 = 3 := by
@@ -291,9 +297,57 @@ private theorem cutoff_22 {t : ℕ} {L : ℝ} (ht : 22 ≤ t)
   have := le_trans hLHS (le_trans h hRHS)
   linarith
 
-/-! ## 5. Labelled adapter obligations
 
-Every field is a hypothesis to be discharged in later files,
+/-- Pure-arithmetic cutoff at `t = 19`: the master inequality
+forces `L < 36`. Exact coefficients: LHS `397423/300000`,
+RHS `174637/138750`, difference `733691/11100000`, so
+`L ≤ 26085000/733691 = 35.5531... < 36`. -/
+private theorem cutoff_19 {L : ℝ}
+    (h : (slopeLB - 2 / 3) * (19 : ℝ) * L
+      ≤ (7 / 6 + radLossUB / (2 * (19 : ℝ) - 1)) * L + constUB) :
+    L < 36 := by
+  have h' : (733691 / 11100000 : ℝ) * L ≤ 235 / 100 := by
+    have heq : (slopeLB - 2 / 3) * (19 : ℝ) * L
+        - ((7 / 6 + radLossUB / (2 * (19 : ℝ) - 1)) * L + constUB)
+        = (733691 / 11100000 : ℝ) * L - 235 / 100 := by
+      unfold slopeLB radLossUB constUB
+      ring
+    linarith
+  linarith
+
+/-! ## 5. Labelled adapter obligations -/
+
+/-- Pure-arithmetic cutoff at `t = 20` on Branch A: difference
+`1827/13000`, so `L ≤ 26260/1827 = 14.37328…`. -/
+private theorem cutoff_20_branchA {L : ℝ}
+    (h : (slopeLB - 2 / 3) * (20 : ℝ) * L
+      ≤ (7 / 6 + radLossUB / (2 * (20 : ℝ) - 1)) * L + constA) :
+    L ≤ 26260 / 1827 := by
+  have h' : (1827 / 13000 : ℝ) * L ≤ 202 / 100 := by
+    have heq : (slopeLB - 2 / 3) * (20 : ℝ) * L
+        - ((7 / 6 + radLossUB / (2 * (20 : ℝ) - 1)) * L + constA)
+        = (1827 / 13000 : ℝ) * L - 202 / 100 := by
+      unfold slopeLB radLossUB constA
+      ring
+    linarith
+  linarith
+
+/-- Pure-arithmetic cutoff at `t = 21` on Branch A: difference
+`2638577/12300000`, so `L ≤ 24846000/2638577 = 9.41643…`. -/
+private theorem cutoff_21_branchA {L : ℝ}
+    (h : (slopeLB - 2 / 3) * (21 : ℝ) * L
+      ≤ (7 / 6 + radLossUB / (2 * (21 : ℝ) - 1)) * L + constA) :
+    L ≤ 24846000 / 2638577 := by
+  have h' : (2638577 / 12300000 : ℝ) * L ≤ 202 / 100 := by
+    have heq : (slopeLB - 2 / 3) * (21 : ℝ) * L
+        - ((7 / 6 + radLossUB / (2 * (21 : ℝ) - 1)) * L + constA)
+        = (2638577 / 12300000 : ℝ) * L - 202 / 100 := by
+      unfold slopeLB radLossUB constA
+      ring
+    linarith
+  linarith
+
+/-! Every field is a hypothesis to be discharged in later files,
 never an axiom. The five local fields are split by prime class
 so each can be proved independently; each must also give
 `padMin = 0` (i.e. `min (padVal (σ a₁)) (padVal (σ b₁)) = 0`,
@@ -405,11 +459,15 @@ theorem local_of_inputs (s : Sol) (H : AdapterInputs s)
 `hg : Global Shape.Local` and the labelled adapter inputs.
 Instantiation: `s = hex`, `ι = Unit`, `a = a₁`, `b = b₁`,
 `q = 7/4`, `cap = 0`, `R = {z₁, z₁⁻¹}`. -/
-theorem spectral_ineq_of_global (hg : Global Shape.Local)
-    (s : Sol) (H : AdapterInputs s) :
+theorem spectral_ineq_of_primeSum_lower (hg : Global Shape.Local)
+    (s : Sol) (H : AdapterInputs s) {C : ℝ}
+    (hlower : slopeLB * (s.t : ℝ) * Real.log s.y
+        - (7 / 6 + radLossUB / (2 * (s.t : ℝ) - 1)) * Real.log s.y
+        - (C - 2 / 3 * Real.log 4 - 1 / 1000 - overhead)
+      ≤ primeSum (gain s)) :
     (slopeLB - 2 / 3) * (s.t : ℝ) * Real.log s.y
       ≤ (7 / 6 + radLossUB / (2 * (s.t : ℝ) - 1)) * Real.log s.y
-        + constUB := by
+        + C := by
   obtain ⟨u, hu⟩ := IsAlgClosed.exists_pow_nat_eq
     (-3 : Qbar) (by norm_num : 0 < 2)
   set w : Qbar := (u - 1) / 2 with hw_def
@@ -455,10 +513,19 @@ theorem spectral_ineq_of_global (hg : Global Shape.Local)
   have hn : Shape.hex.n = 3 := rfl
   rw [hn] at h
   norm_num at h
-  have hlower := H.primeSum_lower
   unfold Aarch at h
   unfold overhead at hlower
   linarith
+
+/-- The spectral inequality for one solution, conditional on
+`hg : Global Shape.Local` and the labelled adapter inputs.
+Statement unchanged from before the Branch A refactor. -/
+theorem spectral_ineq_of_global (hg : Global Shape.Local)
+    (s : Sol) (H : AdapterInputs s) :
+    (slopeLB - 2 / 3) * (s.t : ℝ) * Real.log s.y
+      ≤ (7 / 6 + radLossUB / (2 * (s.t : ℝ) - 1)) * Real.log s.y
+        + constUB :=
+  spectral_ineq_of_primeSum_lower hg s H H.primeSum_lower
 
 /-- Tail bound on the whole open remainder: `t ≤ 22`. -/
 theorem t_le_22_of_global (hg : Global Shape.Local)
@@ -2638,6 +2705,71 @@ theorem primeSum_lower_of_sol (s : Sol) :
   · rw [ite_eq_right h3, ite_eq_right h3] at hmain
     linarith [hmain, hlogN, hlogD, hover, h2lo, h2hi, h3hi, hlog4]
 
+/-- Branch A sharpening of `primeSum_lower_of_sol`: on
+`s.y % 12 = 0` the `3 ∣ y` branch is forced, and its constant
+accounting closes at `constA = 202/100` (required `≈ 2.01965`,
+margin `≈ 0.00035`; audit `drafts/spectral_branchA_p3_audit.md`
+§4). Proof copied from `primeSum_lower_of_sol` with the
+`3 ∤ y` branch deleted. -/
+theorem primeSum_lower_branchA (s : Sol) (hA : s.y % 12 = 0) :
+    slopeLB * (s.t : ℝ) * Real.log s.y
+        - (7 / 6 + radLossUB / (2 * (s.t : ℝ) - 1)) * Real.log s.y
+        - (constA - 2 / 3 * Real.log 4 - 1 / 1000 - overhead)
+      ≤ primeSum (gain s) := by
+  have hyR : (2000 : ℝ) ≤ s.y := by
+    have := s.hy
+    exact_mod_cast this.le
+  have hypos : (0 : ℝ) < s.y := by linarith
+  have hlogN : Real.log (N s)
+      ≤ Real.log s.y + Real.log 3 + 1 / 3000 := by
+    have hN_eq : (N s : ℝ) = s.y * (3 + 1 / s.y) := by
+      unfold N
+      push_cast
+      field_simp
+    rw [hN_eq, Real.log_mul hypos.ne' (by positivity)]
+    have h1 : Real.log (3 + 1 / (s.y : ℝ))
+        ≤ Real.log 3 + 1 / 3000 := by
+      have h2 : (3 : ℝ) + 1 / s.y ≤ 3 * (1 + 1 / 3000) := by
+        have h3 : (1 : ℝ) / s.y ≤ 1 / 2000 := by
+          apply one_div_le_one_div_of_le (by norm_num) hyR
+        linarith
+      calc Real.log (3 + 1 / (s.y : ℝ))
+          ≤ Real.log (3 * (1 + 1 / 3000 : ℝ)) :=
+            Real.log_le_log (by positivity) h2
+        _ = Real.log 3 + Real.log (1 + 1 / 3000 : ℝ) := by
+            rw [Real.log_mul (by norm_num) (by norm_num)]
+        _ ≤ Real.log 3 + 1 / 3000 := by
+            have h := Real.log_le_sub_one_of_pos
+              (show (0 : ℝ) < 1 + 1 / 3000 by norm_num)
+            linarith
+    linarith
+  have hlogD : Real.log (D s) ≤ Real.log s.y := by
+    apply Real.log_le_log
+    · have hy := s.hy
+      unfold D
+      exact_mod_cast (by omega : 0 < s.y - 1)
+    · unfold D
+      exact_mod_cast Nat.sub_le s.y 1
+  have hover := overhead_le
+  have h2lo := Real.log_two_gt_d9
+  have h2hi := Real.log_two_lt_d9
+  have h3hi := Real.log_three_lt_d9
+  have hlog4 : Real.log (4 : ℝ) = 2 * Real.log 2 := by
+    rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.log_pow]
+    norm_num
+  have hmain := primeSum_gain_ge_of_active s (sum_gain_y_ge s)
+  have hexpand :
+      (7 / 6 + radLossUB / (2 * (s.t : ℝ) - 1)) * Real.log s.y
+        = 7 / 6 * Real.log s.y
+          + radLossUB / (2 * (s.t : ℝ) - 1) * Real.log s.y := by
+    ring
+  rw [hexpand]
+  unfold slopeLB at hmain ⊢
+  unfold constA
+  have h3 : 3 ∣ s.y := Nat.dvd_of_mod_eq_zero (by omega)
+  rw [ite_eq_left h3, ite_eq_left h3] at hmain
+  linarith [hmain, hlogN, hlogD, hover, h2lo, h2hi, h3hi, hlog4]
+
 -- Suggested additions to the `#print axioms` block:
 -- #print axioms overhead_le
 -- #print axioms sum_gain_y_ge
@@ -2701,6 +2833,15 @@ theorem spectral_ineq (hg : Global Shape.Local) (s : Sol) :
         + constUB :=
   spectral_ineq_of_global hg s (adapter_inputs_of_sol s)
 
+/-- Spectral inequality on Branch A with the sharper constant. -/
+theorem spectral_ineq_branchA (hg : Global Shape.Local) (s : Sol)
+    (hA : s.y % 12 = 0) :
+    (slopeLB - 2 / 3) * (s.t : ℝ) * Real.log s.y
+      ≤ (7 / 6 + radLossUB / (2 * (s.t : ℝ) - 1)) * Real.log s.y
+        + constA :=
+  spectral_ineq_of_primeSum_lower hg s (adapter_inputs_of_sol s)
+    (primeSum_lower_branchA s hA)
+
 /-- Tail bound on the whole open remainder, conditional only
 on `hg : Global Shape.Local`: `t ≤ 22`. -/
 theorem t_le_22 (hg : Global Shape.Local) (s : Sol) :
@@ -2715,10 +2856,83 @@ theorem t_le_21 (hg : Global Shape.Local) (s : Sol)
     (hlog : 82 / 10 ≤ Real.log s.y) : s.t ≤ 21 :=
   t_le_21_of_global hg s (adapter_inputs_of_sol s) hlog
 
+/-- Height bound on curve C19, conditional only on
+`hg : Global Shape.Local`: a `Sol` with `t = 19` has
+`log y < 36` (in fact `log y ≤ 26085000/733691`). -/
+theorem log_y_lt_36_of_t_eq_19 (hg : Global Shape.Local) (s : Sol)
+    (ht : s.t = 19) : Real.log s.y < 36 := by
+  have h := spectral_ineq hg s
+  have htR : (s.t : ℝ) = 19 := by
+    rw [ht]
+    norm_num
+  rw [htR] at h
+  exact cutoff_19 h
+
+/-- Weaker form matching the brief target: `t = 19` forces
+`log y < 42`, conditional only on `hg : Global Shape.Local`.
+Equivalently, no `Sol` with `t = 19` has `42 ≤ log y`. -/
+theorem log_y_lt_42_of_t_eq_19 (hg : Global Shape.Local) (s : Sol)
+    (ht : s.t = 19) : Real.log s.y < 42 := by
+  have h36 := log_y_lt_36_of_t_eq_19 hg s ht
+  linarith
+
+/-- Branch A height bound at `t = 20`: `y < 1800000`.
+`log y ≤ 26260/1827 = 14.37328…` and
+`log 1800000 = 6 log 2 + 2 log 3 + 5 log 5 > 14.403` by d9. -/
+theorem y_lt_1800000_of_t_eq_20_branchA (hg : Global Shape.Local)
+    (s : Sol) (hA : s.y % 12 = 0) (ht : s.t = 20) :
+    s.y < 1800000 := by
+  have h := spectral_ineq_branchA hg s hA
+  have htR : (s.t : ℝ) = 20 := by rw [ht]; norm_num
+  rw [htR] at h
+  have hL := cutoff_20_branchA h
+  by_contra hcon
+  push Not at hcon
+  have hlog : Real.log 1800000 ≤ Real.log s.y :=
+    Real.log_le_log (by norm_num) (by exact_mod_cast hcon)
+  have hfact : Real.log (1800000 : ℝ)
+      = 6 * Real.log 2 + 2 * Real.log 3 + 5 * Real.log 5 := by
+    rw [show (1800000 : ℝ) = 2 ^ 6 * 3 ^ 2 * 5 ^ 5 by norm_num,
+      Real.log_mul (by norm_num) (by norm_num),
+      Real.log_mul (by norm_num) (by norm_num),
+      Real.log_pow, Real.log_pow, Real.log_pow]
+    norm_num
+  have h2 := Real.log_two_gt_d9
+  have h3 := Real.log_three_gt_d9
+  have h5 := Real.log_five_gt_d9
+  linarith
+
+/-- Branch A height bound at `t = 21`: `y < 12800`.
+`log y ≤ 24846000/2638577 = 9.41643…` and
+`log 12800 = 9 log 2 + 2 log 5 > 9.457` by d9. -/
+theorem y_lt_12800_of_t_eq_21_branchA (hg : Global Shape.Local)
+    (s : Sol) (hA : s.y % 12 = 0) (ht : s.t = 21) :
+    s.y < 12800 := by
+  have h := spectral_ineq_branchA hg s hA
+  have htR : (s.t : ℝ) = 21 := by rw [ht]; norm_num
+  rw [htR] at h
+  have hL := cutoff_21_branchA h
+  by_contra hcon
+  push Not at hcon
+  have hlog : Real.log 12800 ≤ Real.log s.y :=
+    Real.log_le_log (by norm_num) (by exact_mod_cast hcon)
+  have hfact : Real.log (12800 : ℝ)
+      = 9 * Real.log 2 + 2 * Real.log 5 := by
+    rw [show (12800 : ℝ) = 2 ^ 9 * 5 ^ 2 by norm_num,
+      Real.log_mul (by norm_num) (by norm_num),
+      Real.log_pow, Real.log_pow]
+    norm_num
+  have h2 := Real.log_two_gt_d9
+  have h5 := Real.log_five_gt_d9
+  linarith
+
 #print axioms adapter_inputs_of_sol
 #print axioms spectral_ineq
 #print axioms t_le_22
 #print axioms t_le_21
+#print axioms spectral_ineq_branchA
+#print axioms y_lt_1800000_of_t_eq_20_branchA
+#print axioms y_lt_12800_of_t_eq_21_branchA
 
 #print axioms spectral_ineq_of_global
 #print axioms t_le_22_of_global

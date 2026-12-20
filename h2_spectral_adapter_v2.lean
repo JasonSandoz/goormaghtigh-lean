@@ -296,6 +296,24 @@ private theorem cutoff_22 {t : ℕ} {L : ℝ} (ht : 22 ≤ t)
   have := le_trans hLHS (le_trans h hRHS)
   linarith
 
+
+/-- Pure-arithmetic cutoff at `t = 19`: the master inequality
+forces `L < 36`. Exact coefficients: LHS `397423/300000`,
+RHS `174637/138750`, difference `733691/11100000`, so
+`L ≤ 26085000/733691 = 35.5531... < 36`. -/
+private theorem cutoff_19 {L : ℝ}
+    (h : (slopeLB - 2 / 3) * (19 : ℝ) * L
+      ≤ (7 / 6 + radLossUB / (2 * (19 : ℝ) - 1)) * L + constUB) :
+    L < 36 := by
+  have h' : (733691 / 11100000 : ℝ) * L ≤ 235 / 100 := by
+    have heq : (slopeLB - 2 / 3) * (19 : ℝ) * L
+        - ((7 / 6 + radLossUB / (2 * (19 : ℝ) - 1)) * L + constUB)
+        = (733691 / 11100000 : ℝ) * L - 235 / 100 := by
+      unfold slopeLB radLossUB constUB
+      ring
+    linarith
+  linarith
+
 /-! ## 5. Labelled adapter obligations
 
 Every field is a hypothesis to be discharged in later files,
@@ -2746,6 +2764,26 @@ every prime factor of `t` is `≡ 1 (mod 6)` (leaf H2). -/
 theorem t_le_21 (hg : Global Shape.Local) (s : Sol)
     (hlog : 82 / 10 ≤ Real.log s.y) : s.t ≤ 21 :=
   t_le_21_of_global hg s (adapter_inputs_of_sol s) hlog
+
+/-- Height bound on curve C19, conditional only on
+`hg : Global Shape.Local`: a `Sol` with `t = 19` has
+`log y < 36` (in fact `log y ≤ 26085000/733691`). -/
+theorem log_y_lt_36_of_t_eq_19 (hg : Global Shape.Local) (s : Sol)
+    (ht : s.t = 19) : Real.log s.y < 36 := by
+  have h := spectral_ineq hg s
+  have htR : (s.t : ℝ) = 19 := by
+    rw [ht]
+    norm_num
+  rw [htR] at h
+  exact cutoff_19 h
+
+/-- Weaker form matching the brief target: `t = 19` forces
+`log y < 42`, conditional only on `hg : Global Shape.Local`.
+Equivalently, no `Sol` with `t = 19` has `42 ≤ log y`. -/
+theorem log_y_lt_42_of_t_eq_19 (hg : Global Shape.Local) (s : Sol)
+    (ht : s.t = 19) : Real.log s.y < 42 := by
+  have h36 := log_y_lt_36_of_t_eq_19 hg s ht
+  linarith
 
 #print axioms adapter_inputs_of_sol
 #print axioms spectral_ineq

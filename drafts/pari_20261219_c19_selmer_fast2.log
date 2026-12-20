@@ -1,0 +1,102 @@
+  ***   Warning: new stack size = 4000000000 (3814.697 Mbytes).
+fast idealstar structure_ms=205 cyc=[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+disc=44134557526850067085772155893365344863673826893970734616210386191930332078348959744 index=262144 sign=[1, 18]
+disc ok
+index=262144
+clgp=[1, [], []] fu_count=18 tu=[2, -1]
+GRH-conditional, certify skipped
+stage field+certify ms=207776 total_ms=207776
+dec 2 types=[[37, 1]]
+dec 3 types=[[1, 1], [1, 18], [1, 18]]
+dec 433 types=[[2, 1], [1, 1], [1, 2], [1, 2], [1, 3], [1, 8], [1, 19]]
+dec 467 types=[[2, 1], [1, 3], [1, 4], [1, 11], [1, 17]]
+dec 22259 types=[[1, 1], [2, 1], [1, 1], [1, 2], [1, 3], [1, 28]]
+dec 393611657377 types=[[2, 1], [1, 1], [1, 2], [1, 2], [1, 13], [1, 17]]
+dec 362510470041896853815854444840444253302767198698173 types=[[1, 1], [2, 1], [1, 2], [1, 4], [1, 28]]
+bnfsunit res5 S-classgroup=[1, [], []]
+stage S primes ms=-112489 total_ms=95287
+principal gen a20 prime p=3 e=1 f=1 eexp=[]~
+principal gen a21 prime p=3 e=1 f=18 eexp=[]~
+principal gen a22 prime p=3 e=1 f=18 eexp=[]~
+principal gen a23 prime p=433 e=2 f=1 eexp=[]~
+principal gen a24 prime p=433 e=1 f=1 eexp=[]~
+principal gen a25 prime p=433 e=1 f=2 eexp=[]~
+principal gen a26 prime p=433 e=1 f=2 eexp=[]~
+principal gen a27 prime p=433 e=1 f=3 eexp=[]~
+principal gen a28 prime p=433 e=1 f=8 eexp=[]~
+principal gen a29 prime p=433 e=1 f=19 eexp=[]~
+principal gen a30 prime p=467 e=2 f=1 eexp=[]~
+principal gen a31 prime p=467 e=1 f=3 eexp=[]~
+principal gen a32 prime p=467 e=1 f=4 eexp=[]~
+principal gen a33 prime p=467 e=1 f=11 eexp=[]~
+principal gen a34 prime p=467 e=1 f=17 eexp=[]~
+principal gen a35 prime p=22259 e=1 f=1 eexp=[]~
+principal gen a36 prime p=22259 e=2 f=1 eexp=[]~
+principal gen a37 prime p=22259 e=1 f=1 eexp=[]~
+principal gen a38 prime p=22259 e=1 f=2 eexp=[]~
+principal gen a39 prime p=22259 e=1 f=3 eexp=[]~
+principal gen a40 prime p=22259 e=1 f=28 eexp=[]~
+principal gen a41 prime p=393611657377 e=2 f=1 eexp=[]~
+principal gen a42 prime p=393611657377 e=1 f=1 eexp=[]~
+principal gen a43 prime p=393611657377 e=1 f=2 eexp=[]~
+principal gen a44 prime p=393611657377 e=1 f=2 eexp=[]~
+principal gen a45 prime p=393611657377 e=1 f=13 eexp=[]~
+principal gen a46 prime p=393611657377 e=1 f=17 eexp=[]~
+principal gen a47 prime p=362510470041896853815854444840444253302767198698173 e=1 f=1 eexp=[]~
+principal gen a48 prime p=362510470041896853815854444840444253302767198698173 e=2 f=1 eexp=[]~
+principal gen a49 prime p=362510470041896853815854444840444253302767198698173 e=1 f=2 eexp=[]~
+principal gen a50 prime p=362510470041896853815854444840444253302767198698173 e=1 f=4 eexp=[]~
+principal gen a51 prime p=362510470041896853815854444840444253302767198698173 e=1 f=28 eexp=[]~
+stage ambient basis ms=1794 total_ms=97081
+gram2 b idx=1 ng=76 ms=1912
+gram2 b idx=2 ng=116 ms=3233
+gram2 b idx=3 ng=76 ms=1883
+gram2 b idx=4 ng=76 ms=1889
+gram2 b idx=5 ng=76 ms=1939
+gram2 b idx=6 ng=76 ms=1956
+gram2 b idx=7 ng=76 ms=1977
+gram2 b idx=8 ng=76 ms=1933
+gram2 b idx=9 ng=76 ms=1967
+gram2 b idx=10 ng=76 ms=1924
+gram2 b idx=11 ng=76 ms=2060
+gram2 b idx=12 ng=76 ms=1989
+gram2 b idx=13 ng=76 ms=2004
+gram2 b idx=14 ng=76 ms=1930
+gram2 b idx=15 ng=76 ms=2021
+gram2 b idx=16 ng=76 ms=2066
+gram2 b idx=17 ng=76 ms=2050
+gram2 b idx=18 ng=76 ms=2070
+gram2 b idx=19 ng=76 ms=2108
+gram2 b idx=20 ng=76 ms=2079
+gram2 b idx=21 ng=76 ms=2196
+gram2 b idx=22 ng=76 ms=2176
+gram2 b idx=23 ng=76 ms=2261
+gram2 b idx=24 ng=76 ms=2272
+gram2 b idx=25 ng=76 ms=2214
+gram2 b idx=26 ng=76 ms=2236
+gram2 b idx=27 ng=76 ms=2337
+gram2 b idx=28 ng=76 ms=2307
+gram2 b idx=29 ng=76 ms=2407
+gram2 b idx=30 ng=76 ms=2376
+gram2 b idx=31 ng=76 ms=2326
+gram2 b idx=32 ng=76 ms=2578
+gram2 b idx=33 ng=76 ms=2589
+gram2 b idx=34 ng=76 ms=2873
+gram2 b idx=35 ng=76 ms=2932
+gram2 b idx=36 ng=76 ms=3254
+gram2 b idx=37 ng=76 ms=3185
+gram2 b idx=38 ng=76 ms=3534
+gram2 b idx=39 ng=76 ms=3987
+fast place v=2 dim=39 setup_ms=103303 nfhilbert_calls=0
+  ***   at top-level: main()
+  ***                 ^------
+  ***   in function main: ..."ambient basis");if(FAST,setupFastPlaces();sta
+  ***                                                 ^---------------------
+  ***   in function setupFastPlaces: ...i]);for(k=1,#dec[vi],blk=
+  ***   oddPrimeSetup(dec[vi]
+  ***   ^---------------------
+  ***   in function oddPrimeSetup: ...g);break(2)))));if(ns==0,
+  ***   error(Str("fast: no n
+  ***   ^---------------------
+  ***   user error: fast: no nonsquare unit found, p=3
+... skipping file 'drafts/c19_selmer_fast.gp'

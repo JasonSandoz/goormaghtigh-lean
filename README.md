@@ -96,49 +96,78 @@ jet loss, $p \mid D$ Light, $p \mid X$ and generic $p$ Inactive).
 
 ### What is closed, what is open
 
-Closed in this repo (LEAN-GREEN per repo logs, Lean v4.34.1, standard
-axioms; base commit `792abeb`):
+Current state: `STATUS.md` (single source of truth); working rules:
+`agents.md`; labelled hypotheses: `OBLIGATIONS.md`. Head `1c3418e`,
+Lean v4.34.1, Mathlib `d13f23b7`, openai/math `d8a83e95f278`,
+standard axioms only where a check log is named.
+
+Closed/checked in this repo (per named logs in STATUS.md):
 
 - **All $y \equiv 2 \pmod 4$, all $t$** (`h2_y_mod4_eq2_kill.lean`).
-- **All $y \le 2000$** (`h2_frontier_62_to_2000_rq.lean` + Track B /
-  pronic / square remainder).
+- $y \le 2000$ frontier pieces (`h2_frontier_62_to_2000_rq.lean` +
+  Track B/pronic/square files; assembly coverage verified
+  970/970, wiring patch designed not applied — the old
+  `closed_small` bridge field cannot discharge as stated and is
+  to be replaced by `closed_small_assembly` + labelled
+  `pronic_large_t`).
+- Spectral tail $t\le22$, $t\le21$ once $\log y\ge8.2$, unconditional
+  on $4\mid y$, $y>2000$, $y\bmod12\in\{0,8\}$, $t\ge6$
+  (`h2_spectral_hg_full.lean`, `hg_proved`, `h2_spectral_hg_check.log`).
+- Branch-A $t=22$ finite range, now checked to $y\le4096$
+  (`h2_t22_finite.lean`, `h2_t22_y4096_ext.lean`; not yet wired
+  into bridge dispatch).
+- `closed_small_52`: 33 bases killed, 19 pronic bases reduced to
+  $t\equiv1\pmod{2520}$, not yet closed against $t\le22$.
 - Odd $y$, $y \equiv 4 \pmod 6$, prime powers, square $y$,
   Richaud–Degert and small-unit families, most of $3y+1 = m^2$.
-- Pronic $y = k(k+1)$ all $k$, **conditional on BHV** for $\ell \ge 15$
-  (labelled hypothesis, published but unformalized).
+- Coleman/Selmer certificate bridges checked EXIT:0 ($p=2,3,5$
+  + Branch A two-disk $p=3$; labelled C1–C3 fields, **no Coleman
+  or Selmer data instantiated yet**). C7 $h_K=1$ certified
+  unconditional; C13 full certify timed out (3600s,
+  GRH-conditional), C19 GRH-conditional. C7 Selmer export
+  attempted, failed on beta span / nfhilbert cost; fast
+  idealstar-coordinate design ready. No matrix yet.
+- Branch A $t=20,21$: height bounds checked (constant 202/100,
+  $y<1800000$ / $y<12800$) + finite sweep certificate EXIT:0
+  (`h2_t20_t21_finite.lean`); closed modulo assembly wiring.
+  Valuation-kill ($x\equiv4\pmod9$ filter) EXIT:0.
+- Pronic $y = k(k+1)$: the BHV hypothesis as quantified is
+  **false** ($Q=0$ counterexample) and is not relied on;
+  pronic19 has an unconditional non-Wieferich sequence-level
+  kill, with the orientation bridge to the assembly still open.
 
-Open remainder: $4 \mid y$, $y > 2000$, $t \ge 6$, surviving only
-$y \equiv 0, 8 \pmod{12}$ ($y \equiv 4 \pmod{12}$ is dead since
-$y \equiv 1 \pmod 3$). **R1.H2 is not closed.**
+Open remainder: branch A $y\equiv0\pmod{12}$, $t\in\{6,\dots,19\}$
+($t=20,21$ height+sweep checked, wiring owed; zero-slack
+Selmer ker main risk, $t=18$ worst); branch B
+$y\equiv20\pmod{36}$, $t\in\{7,13,19\}$ (C7 Coleman S-centred
+gate $A(2)\not\equiv0\pmod3$ conditional on Selmer s=1;
+C13/C19 per-t row empirical); small-$t$ $t\in\{3,4,5\}$;
+pronic orientation bridge; assembly wiring. Uncommitted until
+both walls finished. **R1.H2 is not closed.**
 
-### Spectral tail (in progress, uncommitted at time of writing)
+### Spectral tail (hg discharged at 1c3418e)
 
-`h2_spectral_adapter.lean` (2,743 lines, **not yet in this branch's
-commits** — it lives in the working tree of the main clone) adapts the
-equation to OpenAI's formalized cyclic spectral inequality. It is
-compile-checked clean (zero warnings, axiom-clean, minimal imports)
-with all ten adapter obligations discharged, proving
+`h2_spectral_adapter.lean` (plus copies `h2_spectral_adapter_v2.lean`,
+`h2_spectral_bridge_full.lean`, `h2_spectral_hg_full.lean` — four
+near-copies, drift risk) adapts the equation to OpenAI formalized
+cyclic spectral inequality at $q=7/4$, all ten `AdapterInputs`
+discharged. `hg : Global Shape.Local` is proved in
+`h2_spectral_hg_full.lean` (`hg_proved`, 798-module openai/math
+closure @ `d8a83e95f278`), giving unconditional $t\le22$ on the slice
+above and $t\le21$ once $\log y\ge8.2$ (log
+`h2_spectral_hg_check.log`, standard axioms; one unused-`ring`
+linter warning in adapter logs). At $t=19$ the same constants give
+$\log y<36$ (corollary checked EXIT:0 in adapter/v2/bridge_full
+2026-12-19; hg_full copy unchecked; see STATUS.md). The tail still cannot be embedded
+in a single-file Left-to-Solve submission as-is (submission pin
+Lean v4.33.1 vs v4.34.1 here, plus the 798-module closure), and
+`h2_check.sh` runs serialized single-file checks.
 
-$$t \le 22 \quad (4 \mid y,\ y > 2000,\ y \bmod 12 \in \{0,8\}), \qquad
-  t \le 21 \ \text{once } \log y \ge 8.2,$$
-
-conditional **only** on `hg : Global Shape.Local`, discharged upstream
-by `global_of_spectral @Spectral.inequality localBridge`. The
-798-module upstream closure build (791 modules to compile, 3-wide by
-dependency level) is in progress; until it lands, the tail bound is
-conditional. It cannot be embedded in a single-file Left-to-Solve
-submission as-is (submission pin Lean v4.33.1 vs 4.34.1 here, plus the
-798-module closure).
-
-After the tail, the remaining finite landscape is: branch A
-$y \equiv 0 \pmod{12}$, $t \in \{6,\dots,22\}$ ($t=22$ only
-$y \lesssim 3010$; new prime curves $t \in \{7,11,13,17,19\}$);
-branch B $y \equiv 8 \pmod{12}$, $t \in \{7,13,19\}$; plus Zone 3
-$t \in \{3,4,5\}$ Chabauty–Coleman conditional on labelled
-Selmer/Coleman hypotheses. Composite $t$ does **not** pull back to
-lower curves ($d \mid t$ gives only $R_{2d}(y) \mid x^2+x+1$); each
-curve $C_t : x^2+x+1 = R_{2t}(y)$ (genus $t-1$) needs its own argument.
-See `plan.md`.
+Remaining finite landscape: branch A $t\in\{6,\dots,21\}$ ($t=22$
+eliminated standalone to $y\le4096$, not yet wired into bridge
+dispatch); branch B $t\in\{7,13,19\}$; small-$t$ $t\in\{3,4,5\}$.
+Composite $t$ does not pull back to lower curves. See
+`plan.md`, `STATUS.md`.
 
 ## Layout of this branch
 
@@ -151,15 +180,23 @@ See `plan.md`.
   `ct_*.lean`, `quad_ideal_bridge*.lean`, `hensel_split_full.lean`,
   `qadic_aligned*.lean`, `jacobi*.lean`, `c{3,4,5}_mod*_sieve.lean`,
   `composite_*.lean`, `runge*.lean`, `pell1.lean`, `abc*.lean`, …
-- `submission/MANIFEST.md`, `submission/build_package.py`: submission
-  packaging (no H2 leaf file yet).
-- `h2_plan.md` is **stale** (pre-`792abeb`); `plan.md` is current.
+- `STATUS.md`, `plan.md`, `agents.md`, `OBLIGATIONS.md`, `REFERENCES.md`,
+  `dead_end.md`:
+  state, plan, working rules, labelled hypotheses, dead ends.
+- `drafts/`: swarm drafts and audits (unchecked unless STATUS says
+  otherwise), incl. `drafts/check_logs_overnight/`.
+- `submission/MANIFEST.md`, `submission/build_package.py`: Round-9
+  H1/H3 submission packaging, not submitted, no H2 leaf file yet;
+  see scope banner in the manifest.
+- `h2_plan.md` is **stale** (pre-spectral-tail, banner in file);
+  `plan.md` is current.
 
 ## Conventions
 
 - Lean files import only the libraries they need — never
   `import Mathlib` wholesale when specific modules suffice.
-- Lean checks are serialized: never two checks at the same time
-  (upstream closure modules may build 3-wide by dependency level).
+- Lean checks are strictly serialized: one at a time, main agent
+  only; swarm agents run no Lean. Swarm coding/research uses
+  10 agents with disjoint scopes. See `agents.md`.
 - Conditional results are labelled hypotheses in structures, never
   `sorry`/`axiom`/`native_decide`.

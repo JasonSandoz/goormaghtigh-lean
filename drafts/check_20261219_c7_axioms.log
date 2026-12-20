@@ -1,0 +1,2 @@
+'GoormaghtighH2C7Certs.no_curve_sol7_of_certs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2C7Certs.count_fp_two' depends on axioms: [propext]

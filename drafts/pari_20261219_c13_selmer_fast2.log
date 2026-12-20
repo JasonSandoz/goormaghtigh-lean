@@ -1,0 +1,96 @@
+  ***   Warning: new stack size = 4000000000 (3814.697 Mbytes).
+fast idealstar structure_ms=245 cyc=[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+disc=5131276625031220962583755683685140497929601024 index=1101824 sign=[1, 12]
+disc ok
+index=1101824
+clgp=[1, [], []] fu_count=12 tu=[2, -1]
+GRH-conditional, certify skipped
+stage field+certify ms=1792 total_ms=1792
+dec 2 types=[[25, 1]]
+dec 3 types=[[1, 1], [1, 3], [1, 3], [1, 3], [1, 3], [1, 3], [1, 3], [1, 3], [1, 3]]
+dec 538073 types=[[1, 1], [1, 1], [2, 1], [1, 1], [1, 5], [1, 15]]
+dec 1167482317 types=[[1, 1], [2, 1], [1, 1], [1, 2], [1, 3], [1, 16]]
+dec 3456875449 types=[[2, 1], [1, 2], [1, 4], [1, 17]]
+dec 140841385373621 types=[[1, 1], [2, 1], [1, 1], [1, 3], [1, 6], [1, 12]]
+bnfsunit res5 S-classgroup=[1, [], []]
+stage S primes ms=-1231 total_ms=561
+principal gen a14 prime p=3 e=1 f=1 eexp=[]~
+principal gen a15 prime p=3 e=1 f=3 eexp=[]~
+principal gen a16 prime p=3 e=1 f=3 eexp=[]~
+principal gen a17 prime p=3 e=1 f=3 eexp=[]~
+principal gen a18 prime p=3 e=1 f=3 eexp=[]~
+principal gen a19 prime p=3 e=1 f=3 eexp=[]~
+principal gen a20 prime p=3 e=1 f=3 eexp=[]~
+principal gen a21 prime p=3 e=1 f=3 eexp=[]~
+principal gen a22 prime p=3 e=1 f=3 eexp=[]~
+principal gen a23 prime p=538073 e=1 f=1 eexp=[]~
+principal gen a24 prime p=538073 e=1 f=1 eexp=[]~
+principal gen a25 prime p=538073 e=2 f=1 eexp=[]~
+principal gen a26 prime p=538073 e=1 f=1 eexp=[]~
+principal gen a27 prime p=538073 e=1 f=5 eexp=[]~
+principal gen a28 prime p=538073 e=1 f=15 eexp=[]~
+principal gen a29 prime p=1167482317 e=1 f=1 eexp=[]~
+principal gen a30 prime p=1167482317 e=2 f=1 eexp=[]~
+principal gen a31 prime p=1167482317 e=1 f=1 eexp=[]~
+principal gen a32 prime p=1167482317 e=1 f=2 eexp=[]~
+principal gen a33 prime p=1167482317 e=1 f=3 eexp=[]~
+principal gen a34 prime p=1167482317 e=1 f=16 eexp=[]~
+principal gen a35 prime p=3456875449 e=2 f=1 eexp=[]~
+principal gen a36 prime p=3456875449 e=1 f=2 eexp=[]~
+principal gen a37 prime p=3456875449 e=1 f=4 eexp=[]~
+principal gen a38 prime p=3456875449 e=1 f=17 eexp=[]~
+principal gen a39 prime p=140841385373621 e=1 f=1 eexp=[]~
+principal gen a40 prime p=140841385373621 e=2 f=1 eexp=[]~
+principal gen a41 prime p=140841385373621 e=1 f=1 eexp=[]~
+principal gen a42 prime p=140841385373621 e=1 f=3 eexp=[]~
+principal gen a43 prime p=140841385373621 e=1 f=6 eexp=[]~
+principal gen a44 prime p=140841385373621 e=1 f=12 eexp=[]~
+stage ambient basis ms=-55 total_ms=506
+gram2 b idx=1 ng=52 ms=766
+gram2 b idx=2 ng=80 ms=1726
+gram2 b idx=3 ng=52 ms=771
+gram2 b idx=4 ng=52 ms=780
+gram2 b idx=5 ng=52 ms=755
+gram2 b idx=6 ng=52 ms=780
+gram2 b idx=7 ng=52 ms=781
+gram2 b idx=8 ng=52 ms=744
+gram2 b idx=9 ng=52 ms=762
+gram2 b idx=10 ng=52 ms=848
+gram2 b idx=11 ng=52 ms=785
+gram2 b idx=12 ng=52 ms=764
+gram2 b idx=13 ng=52 ms=808
+gram2 b idx=14 ng=52 ms=749
+gram2 b idx=15 ng=52 ms=794
+gram2 b idx=16 ng=52 ms=877
+gram2 b idx=17 ng=52 ms=889
+gram2 b idx=18 ng=52 ms=942
+gram2 b idx=19 ng=52 ms=930
+gram2 b idx=20 ng=52 ms=1003
+gram2 b idx=21 ng=52 ms=1044
+gram2 b idx=22 ng=52 ms=1103
+gram2 b idx=23 ng=52 ms=1178
+gram2 b idx=24 ng=52 ms=1293
+gram2 b idx=25 ng=52 ms=1467
+gram2 b idx=26 ng=52 ms=1377
+gram2 b idx=27 ng=52 ms=1544
+fast place v=2 dim=27 setup_ms=31202 nfhilbert_calls=0
+fast place v=3 dim=18 setup_ms=9136 nfhilbert_calls=27
+fast place v=538073 dim=12 setup_ms=5435 nfhilbert_calls=45
+fast place v=1167482317 dim=12 setup_ms=5485 nfhilbert_calls=63
+fast place v=3456875449 dim=8 setup_ms=3262 nfhilbert_calls=75
+fast place v=140841385373621 dim=12 setup_ms=9008 nfhilbert_calls=93
+stage fast places ms=62772 total_ms=63278
+uD0 check Mod(-x, x^25 + 4*x^24 + 4*x^23 + 4*x^22 + 4*x^21 + 4*x^20 + 4*x^19 + 4*x^18 + 4*x^17 + 4*x^16 + 4*x^15 + 4*x^14 + 4*x^13 + 4*x^12 + 4*x^11 + 4*x^10 + 4*x^9 + 4*x^8 + 4*x^7 + 4*x^6 + 4*x^5 + 4*x^4 + 4*x^3 + 4*x^2 + 4*x + 4)
+bnfisunit(uD0)=[-2, 3, 0, -2, 0, 1, 0, 2, -2, -1, 1, 0, 1]~
+d0=[1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+stage D0 ms=-63303 total_ms=-25
+norm matrix rank=7
+norm rank expected 7
+stage norm matrix ms=14 total_ms=-11
+DEBUG v3 rowFast y0=0 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+DEBUG v3 rowDirect y0=0 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+DEBUG v2 rowFast y0=0 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 1, 0, 1, 1, 1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 1, 0, 1]
+DEBUG coordGens ranks [27, 18, 12, 12, 8, 12]
+v=2 beta y0=0 span=1/12
+v=2 beta y0=2 span=2/12
+v=2 beta y0=5/4 span=3/12

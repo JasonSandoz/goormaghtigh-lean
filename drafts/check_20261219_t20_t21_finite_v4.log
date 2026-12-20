@@ -1,0 +1,15 @@
+file: h2_t20_t21_finite.lean
+date: 2026-12-19T12:55:59-08:00
+head: 1c3418ec0160ae6626fa6072ba47ee0b8515a63f
+?? h2_t20_t21_finite.lean
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+mathlib: d13f23b723b8a846827a245b89c10fc7d3f11612
+LEAN_PATH: /home/hatch/workspace/goormaghtigh-lean:/home/hatch/workspace/oai-lean:/home/hatch/workspace/mathlib4/.lake/build/lib/lean:/home/hatch/workspace/mathlib4/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/hatch/workspace/mathlib4/.lake/packages/Qq/.lake/build/lib/lean:/home/hatch/workspace/mathlib4/.lake/packages/aesop/.lake/build/lib/lean:/home/hatch/workspace/mathlib4/.lake/packages/batteries/.lake/build/lib/lean:/home/hatch/workspace/mathlib4/.lake/packages/importGraph/.lake/build/lib/lean:/home/hatch/workspace/mathlib4/.lake/packages/plausible/.lake/build/lib/lean:/home/hatch/workspace/mathlib4/.lake/packages/proofwidgets/.lake/build/lib/lean
+               total        used        free      shared  buff/cache   available
+Mem:           7.8Gi       5.7Gi       464Mi        42Mi       1.9Gi       2.1Gi
+h2_t20_t21_finite.lean:325:19: error: Tactic `rcases` failed: `[85, 140, 154, 242, 253, 327, 338, 374, 426, 429, 536, 605, 613, 616, 627, 646, 690,
+  715]` is not a free variable
+h2_t20_t21_finite.lean:718:19: error: Tactic `rcases` failed: `[88, 181, 223, 233, 284, 394, 402, 465, 487, 587, 629, 689, 716, 750, 754, 893, 895, 924, 958,
+  980, 986, 1032, 1066]` is not a free variable
+elapsed_seconds: 96
+EXIT:1

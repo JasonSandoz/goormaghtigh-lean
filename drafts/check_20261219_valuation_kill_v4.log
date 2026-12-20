@@ -1,0 +1,24 @@
+file: h2_valuation_kill.lean
+date: 2026-12-19T11:39:34-08:00
+head: 1c3418ec0160ae6626fa6072ba47ee0b8515a63f
+?? h2_valuation_kill.lean
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+mathlib: d13f23b723b8a846827a245b89c10fc7d3f11612
+LEAN_PATH: /home/hatch/workspace/goormaghtigh-lean:/home/hatch/workspace/oai-lean:/home/hatch/workspace/mathlib4/.lake/build/lib/lean:/home/hatch/workspace/mathlib4/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/hatch/workspace/mathlib4/.lake/packages/Qq/.lake/build/lib/lean:/home/hatch/workspace/mathlib4/.lake/packages/aesop/.lake/build/lib/lean:/home/hatch/workspace/mathlib4/.lake/packages/batteries/.lake/build/lib/lean:/home/hatch/workspace/mathlib4/.lake/packages/importGraph/.lake/build/lib/lean:/home/hatch/workspace/mathlib4/.lake/packages/plausible/.lake/build/lib/lean:/home/hatch/workspace/mathlib4/.lake/packages/proofwidgets/.lake/build/lib/lean
+               total        used        free      shared  buff/cache   available
+Mem:           7.8Gi       4.7Gi       706Mi       313Mi       3.0Gi       3.1Gi
+h2_valuation_kill.lean:166:29: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+h2_valuation_kill.lean:166:29: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+h2_valuation_kill.lean:186:29: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+h2_valuation_kill.lean:186:29: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+h2_valuation_kill.lean:218:6: error: `simp` made no progress
+elapsed_seconds: 6
+EXIT:1

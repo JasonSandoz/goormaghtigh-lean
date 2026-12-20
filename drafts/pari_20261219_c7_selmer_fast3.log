@@ -1,0 +1,47 @@
+  ***   Warning: new stack size = 4000000000 (3814.697 Mbytes).
+fast idealstar structure_ms=11 cyc=[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+disc=2112431718589188788224 index=64 sign=[1, 6]
+clgp=[1, [], []] fu_count=6 tu=[2, -1]
+bnfcertify=1
+stage field+certify ms=5579 total_ms=5579
+dec 2 types=[[13, 1]]
+dec 3 types=[[1, 1], [1, 6], [1, 6]]
+dec 17 types=[[1, 1], [2, 1], [1, 10]]
+dec 30337082355658157 types=[[2, 1], [1, 2], [1, 4], [1, 5]]
+bnfsunit res5 S-classgroup=[1, [], []]
+stage S primes ms=-5588 total_ms=-9
+principal gen a9 prime p=3 e=1 f=6
+principal gen a10 prime p=3 e=1 f=6
+principal gen a11 prime p=17 e=1 f=1
+principal gen a12 prime p=17 e=2 f=1
+principal gen a13 prime p=17 e=1 f=10
+principal gen a14 prime p=30337082355658157 e=2 f=1
+principal gen a15 prime p=30337082355658157 e=1 f=2
+principal gen a16 prime p=30337082355658157 e=1 f=4
+principal gen a17 prime p=30337082355658157 e=1 f=5
+stage ambient basis ms=-1 total_ms=-10
+fast place v=2 dim=15 setup_ms=9576 nfhilbert_calls=121
+fast place v=3 dim=6 setup_ms=51 nfhilbert_calls=130
+fast place v=17 dim=6 setup_ms=69 nfhilbert_calls=139
+fast place v=30337082355658157 dim=8 setup_ms=276 nfhilbert_calls=151
+stage fast places ms=9836 total_ms=9826
+bnfisunit(uD0)=[-1, 0, 2, 0, 1, -1, 0]~
+d0=[0, 1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+stage D0 ms=-9858 total_ms=-32
+norm matrix rank=5
+stage norm matrix ms=0 total_ms=-32
+fast spot-check v=2 OK calls=154
+v=2 beta y0=0 span=1/6
+v=2 beta y0=2 span=2/6
+v=2 beta y0=5/4 span=3/6
+RESULT c7_selmer FAIL beta span short at a place: extend candidate search (N6)
+  ***   at top-level: main()
+  ***                 ^------
+  ***   in function main: ...ows,"/",targets[vi]);););assert(#rows==targets
+  ***                                                 ^---------------------
+  ***   in function assert: if(!c,fail(msg))
+  ***                             ^----------
+  ***   in function fail: ...LT c7_selmer FAIL ",msg);error(msg)
+  ***                                                 ^----------
+  ***   user error: beta span short at a place: extend candidate search (N6)
+... skipping file 'drafts/c7_selmer_export.gp'

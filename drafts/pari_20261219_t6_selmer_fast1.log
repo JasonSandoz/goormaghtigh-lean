@@ -1,0 +1,31 @@
+  ***   Warning: new stack size = 4000000000 (3814.697 Mbytes).
+fast idealstar structure_ms=8 cyc=[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+disc=-8521364694518784 index=96 sign=[1, 5]
+disc ok
+index=96
+sign=[1, 5]
+clgp=[1, [], []] fu_count=5 tu=[2, -1]
+fu=5 clgp=[1, [], []]
+GRH-conditional, certify skipped
+stage field+certify ms=28 total_ms=28
+dec 2 types=[[11, 1]]
+dec 3 types=[[3, 1], [1, 2], [3, 2]]
+dec 47 types=[[1, 1], [2, 1], [1, 8]]
+dec 8995391 types=[[2, 1], [1, 2], [1, 7]]
+|SK|=10
+bnfsunit res5 S-classgroup=[1, [], []]
+stage S primes ms=-42 total_ms=-14
+rest=9
+principal gen 7 p=3 e=3 f=1 eexp=[]~
+principal gen 8 p=3 e=1 f=2 eexp=[]~
+principal gen 9 p=3 e=3 f=2 eexp=[]~
+principal gen 10 p=47 e=1 f=1 eexp=[]~
+principal gen 11 p=47 e=2 f=1 eexp=[]~
+principal gen 12 p=47 e=1 f=8 eexp=[]~
+principal gen 13 p=8995391 e=2 f=1 eexp=[]~
+  ***   at top-level: main()
+  ***                 ^------
+  ***   in function main: ...ncipal(bnf,rest[k]));gens[7+k]=nfbasistoalg(nf
+  ***                                                 ^---------------------
+  ***   nonexistent component: index > 14
+... skipping file 'drafts/t6_selmer_fast.gp'

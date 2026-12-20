@@ -1,0 +1,406 @@
+\\ c7_selmer_export.gp -- Wall 1 C7 Selmer computation + JSON export.
+\\ Spec: drafts/wall1_c7_selmer_pipeline.md sections 1-9.
+\\ Run (main agent, serialized, one heavy CAS job at a time):
+\\   timeout 1800 gp -q drafts/c7_selmer_export.gp > drafts/pari_20261219_c7_selmer.log 2>&1
+\\ Exports drafts/c7_selmer_export.json; verify with
+\\   python3 drafts/c7_selmer_export_verifier.py
+\\ Normalisation: odd-degree model X^2=f(y), S-unit ambient,
+\\ S_fin=[2,3,17,P], D0 counted, torsion not subtracted.
+\\ Expected: M 18x18 rank 17, ker=<d0>, beta spans 6/2/2/3.
+\\ nfhilbert sign toy-validated 2026-12-19 on Q(sqrt5):
+\\ (a,-a)=(a,1-a)=1 per component product, and
+\\ prod_{P|p}(x,2)_P = (N(x),2)_p for p=2..13.
+\\
+\\ Friction footer:
+\\ - Slowed: PARI shape traps (bnfisprincipal generator is
+\\   integral-basis coords, needs nfbasistoalg; norm(nf,x) is
+\\   not a function, norm(polmod) is; bnfisunit order is
+\\   [units..., torsion]; multiline forprime needs braces).
+\\ - Guessed: beta candidate search ranges suffice for span
+\\   targets (assertions fail loudly if not); bnfsunit res[5]
+\\   shape printed, not parsed, to avoid shape guessing.
+\\ - Rule that would help: pipeline briefs pin PARI return
+\\   shapes from toy runs, as done here for nfhilbert.
+\\ - Sigma patch 2026-12-19: sigStage block + stollSigma JSON +
+\\   RESULT tokens per drafts/sigma_export_patch.md sec.3 C7;
+\\   top-level body wrapped in main(), helper defs hoisted,
+\\   multi-line single-expression defs joined to one line
+\\   (GP top-level multi-line parse trap, patch sec.5).
+\\   Syntax check: main() call stripped, defs load clean,
+\\   DEFS_OK, no CAS run.
+
+default(parisize, 4000000000);
+stage(name) = { my(t=gettime()); print("stage ", name, " ms=", t-TSTAGE, " total_ms=", t-T0); TSTAGE=t; };
+fail(msg) = { print("RESULT c7_selmer FAIL ", msg); error(msg); };
+assert(c, msg) = if(!c, fail(msg));
+fcurve(y) = 1 + 4*sum(i=1,13,y^i);
+issquareQp(r,p) = {
+  if(r==0, return(0));
+  my(v=valuation(r,p));
+  if(v%2!=0, return(0));
+  my(u=r/p^v);
+  if(p==2, return(u%8==1), return(legendre(u,p)==1));
+};
+pairing(alpha,beta,prs) = prod(i=1,#prs, nfhilbert(nf,alpha,beta,prs[i]));
+rowfor(beta,prs) = vector(18, j, (1-pairing(gens[j],beta,prs))/2);
+rankrows(rows) = if(#rows==0, 0, matrank(Mod(matrix(#rows,18,i,j,rows[i][j]),2)));
+candidates(p) = {
+  my(c=[]);
+  if(p==2,
+    for(k=0,200, c=concat(c,[2*k]); if(k>0, c=concat(c,[-2*k]))),
+    for(k=0,2000, c=concat(c,[k]); if(k>0, c=concat(c,[-k])))
+  );
+  for(k=1,60, c=concat(c,[k/p,-k/p,k/p^2,-k/p^2]));
+  c;
+};
+f2solve(A,b) = {
+  \\ solve A*z=b over F2, A n x n; return z or []
+  my(n=#b, aug=matrix(n,n+1,i,j, if(j<=n, A[i,j]%2, b[i]%2)), piv=vector(n), r=1);
+  for(c=1,n,
+    my(sel=0);
+    for(i=r,n, if(sel==0 && aug[i,c]==1, sel=i));
+    if(sel==0, next);
+    if(sel!=r, for(j=1,n+1, my(t=aug[r,j]); aug[r,j]=aug[sel,j]; aug[sel,j]=t));
+    for(i=1,n, if(i!=r && aug[i,c]==1, for(j=c,n+1, aug[i,j]=(aug[i,j]+aug[r,j])%2)));
+    piv[c]=r; r++;
+  );
+  for(i=1,n,
+    my(allzero=1);
+    for(c=1,n, if(aug[i,c]==1, allzero=0));
+    if(allzero && aug[i,n+1]==1, return([]));
+  );
+  my(z=vector(n));
+  for(c=1,n, if(piv[c]>0, z[c]=aug[piv[c],n+1]));
+  z;
+};
+jvec(v) = Str("[", concat(vector(#v,i,Str(if(i>1,",",""),v[i]))), "]");
+jmat(Mm) = Str("[", concat(vector(matsize(Mm)[1],i, Str(if(i>1,",",""), jvec(vector(matsize(Mm)[2],j,Mm[i,j]))))), "]");
+coeffrow(gen) = {
+  my(poly=lift(gen));
+  Str("[", concat(vector(13,i,
+    my(q=polcoeff(poly,i-1));
+    Str(if(i>1,",",""), "[\"", numerator(q), "\",\"", denominator(q), "\"]"))), "]");
+};
+\\ ---- Stoll sigma pairing at P2 (drafts/sigma_export_patch.md) ----
+\\ sigStage(gens, amb, t, P2, piIdx, Bmat, d0vec, d0coords):
+\\   gens[piIdx] = uniformizer at P2; Bmat = kernelBasis (amb x s);
+\\   d0vec ambient coords, d0coords coords in Bmat basis.
+\\ Returns bundle, indices:
+\\   1 localDim 2t+1        2 complete 0/1     3 rankAug
+\\   4 ambientCandidateRank 5 testLabels       6 testElts
+\\   7 pairMatAmb (sel x amb)                  8 pairMatAug (sel x ncols)
+\\   9 candLabels           10 sigmaMatrix (sel x s)
+\\   11 sigmaD0             12 pairVecMinusZ   13 pairVec4MinusTheta
+\\   14 g0ok 0/1            15 kerSigmaDim     16 kerSigmaBasis (s x k)
+\\   17 cond1 (-1 null/0/1) 18 d0coords        19 nCandCols
+sigStage(gens, amb, t, P2, piIdx, Bmat, d0vec, d0coords) = {
+  local(sigDim, s, extra, extraLab, cand, candLab, rows, sel,
+        rnk, ambRank, ci, j, k, row, sym, newrank, pairAmb, pairAug,
+        sigMat, sigmaD0, pvMinusZ, pvG0, g0ok, ker, kerDim,
+        kerBasis, cond1, complete);
+  sigDim = 2*t + 1;
+  s = matsize(Bmat)[2];
+  if(idealval(nf, gens[piIdx], P2) != 1,
+     error("sigma: gens[piIdx] is not a uniformizer at P2"));
+  for(j=1,amb,
+    if(sum(k=1,s, Bmat[j,k]*d0coords[k]) % 2 != d0vec[j],
+       error("sigma: Bmat*d0coords != d0vec")));
+  extra = [Mod(-1,g), Mod(x,g), Mod(2,g)];
+  extraLab = ["minus1", "z", "two"];
+  for(k=1,4*t,
+    extra = concat(extra, [1 + gens[piIdx]^k]);
+    extraLab = concat(extraLab, [Str("one_plus_pi2_pow_", k)]));
+  for(k=1,2*t,
+    extra = concat(extra, [1 + Mod(x,g)^k]);
+    extraLab = concat(extraLab, [Str("one_plus_z_pow_", k)]));
+  cand = vector(amb + #extra, i,
+    Mod(if(i <= amb, gens[i], extra[i-amb]), g));
+  candLab = concat(vector(amb, i, Str("ambient_a", i-1)), extraLab);
+  rows = []; sel = []; rnk = 0; ambRank = 0;
+  for(ci=1,#cand,
+    if(rnk >= sigDim && ci > amb, break);
+    row = vector(#cand);
+    for(j=1,#cand,
+      sym = nfhilbert(nf, cand[ci], cand[j], P2);
+      if(sym != 1 && sym != -1, error("sigma: hilbert symbol not +-1"));
+      row[j] = (1 - sym)/2);
+    newrank = matrank(Mod(matrix(#rows+1, #cand, i, j,
+      if(i <= #rows, rows[i][j], row[j])), 2));
+    if(newrank > rnk,
+      rows = concat(rows, [row]);
+      sel = concat(sel, [ci]);
+      rnk = newrank);
+    if(ci == amb, ambRank = rnk));
+  if(ambRank == 0, ambRank = rnk);
+  complete = if(rnk == sigDim, 1, 0);
+  pairAmb = matrix(#sel, amb, i, j, rows[i][j]);
+  pairAug = matrix(#sel, #cand, i, j, rows[i][j]);
+  sigMat = matrix(#sel, s, i, j,
+    sum(k=1,amb, pairAmb[i,k]*Bmat[k,j]) % 2);
+  sigmaD0 = vector(#sel, i,
+    sum(k=1,amb, pairAmb[i,k]*d0vec[k]) % 2);
+  pvMinusZ = vector(#sel, i,
+    (1 - nfhilbert(nf, cand[sel[i]], Mod(-x,g), P2))/2);
+  if(pvMinusZ != sigmaD0,
+     error("sigma: sigmaD0 != pairvec(-z): d0 construction bug"));
+  pvG0 = vector(#sel, i,
+    (1 - nfhilbert(nf, cand[sel[i]], 4 - 1/Mod(x,g), P2))/2);
+  g0ok = if(pvG0 == pvMinusZ, 1, 0);
+  ker = matker(Mod(sigMat, 2));
+  kerDim = matsize(ker)[2];
+  kerBasis = matrix(s, kerDim, i, j, lift(ker[i,j]));
+  cond1 = -1;
+  if(complete,
+    cond1 = if(kerDim == 0, 1,
+      if(kerDim == 1 &&
+         vector(s, i, kerBasis[i,1]) == d0coords, 1, 0)));
+  print("sigma rankAug=", rnk, "/", sigDim, " ambientCandRank=",
+        ambRank, " sel=", #sel, " kerSigmaDim=", kerDim,
+        " cond1=", cond1, " g0ok=", g0ok);
+  [sigDim, complete, rnk, ambRank,
+   vector(#sel, i, candLab[sel[i]]),
+   vector(#sel, i, cand[sel[i]]),
+   pairAmb, pairAug, candLab, sigMat, sigmaD0, pvMinusZ, pvG0,
+   g0ok, kerDim, kerBasis, cond1, d0coords, #cand];
+};
+sigJvec(v) = Str("[", concat(vector(#v, i, Str(if(i>1,",",""), v[i]))), "]");
+sigJmat(Mm) = Str("[", concat(vector(matsize(Mm)[1], i, Str(if(i>1,",",""), sigJvec(vector(matsize(Mm)[2], j, Mm[i,j]))))), "]");
+sigJstrvec(v) = Str("[", concat(vector(#v, i, Str(if(i>1,",",""), "\"", v[i], "\""))), "]");
+sigBool(b) = if(b, "true", "false");
+sigCoeffJson(elt) = {
+  local(p, deg);
+  p = lift(elt); deg = poldegree(g);
+  Str("[", concat(vector(deg, i,
+    Str(if(i>1,",",""), "[\"", numerator(polcoeff(p,i-1)),
+        "\",\"", denominator(polcoeff(p,i-1)), "\"]"))), "]");
+};
+sigJson(sig) = Str( "{\"prime\":2,\"localDim\":", sig[1], ",\"complete\":", sigBool(sig[2]), ",\"rankAug\":", sig[3], ",\"ambientCandidateRank\":", sig[4], ",\"testLabels\":", sigJstrvec(sig[5]), ",\"testCoeffs\":[", concat(vector(#sig[6], i, Str(if(i>1,",",""), sigCoeffJson(sig[6][i])))), "]", ",\"sigmaPairingMatrix\":", sigJmat(sig[7]), ",\"sigmaPairingMatrixAug\":", sigJmat(sig[8]), ",\"candLabels\":", sigJstrvec(sig[9]), ",\"sigmaMatrix\":", sigJmat(sig[10]), ",\"sigmaD0\":", sigJvec(sig[11]), ",\"pairVecMinusZ\":", sigJvec(sig[12]), ",\"pairVec4MinusTheta\":", sigJvec(sig[13]), ",\"g0PairVecEqual\":", sigBool(sig[14]), ",\"kerSigmaDim\":", sig[15], ",\"kerSigmaBasis\":", sigJmat(sig[16]), ",\"cond1\":", if(sig[17] < 0, "null", sigBool(sig[17])), ",\"d0Coords\":", sigJvec(sig[18]), ",\"nCandCols\":", sig[19], ",\"flags\":\"pairing THEORY-BRIDGE-B2a/Stoll-S1a; cond1 finite F2, verifier-recomputed; fake-Selmer robust (stoll sec.3)\"}");
+
+main() = {
+T0 = gettime(); TSTAGE = T0;
+
+
+
+
+P = 30337082355658157;
+g = x^13 + 4*sum(i=0,12,x^i);
+nf = nfinit(g);
+print("disc=", nf.disc, " index=", nf.index, " sign=", nf.sign);
+assert(nf.disc == 2^12*17*P, "disc mismatch");
+assert(nf.index == 64, "index mismatch");
+assert(nf.sign == [1,6], "sign mismatch");
+bnf = bnfinit(g);
+print("clgp=", bnf.clgp, " fu_count=", #bnf.fu, " tu=", bnf.tu);
+assert(bnf.clgp[1] == 1, "class group not trivial");
+assert(#bnf.fu == 6, "fundamental unit count != 6");
+cert = bnfcertify(bnf);
+print("bnfcertify=", cert);
+assert(cert == 1, "bnfcertify != 1: h_K/units not certified, stop");
+stage("field+certify");
+
+Sfin = [2,3,17,P];
+dec = vector(4, i, idealprimedec(nf, Sfin[i]));
+for(i=1,4, print("dec ", Sfin[i], " types=", [[pr.e,pr.f] | pr <- dec[i]]));
+assert(#dec[1]==1 && #dec[2]==3 && #dec[3]==3 && #dec[4]==4, "S_K count mismatch");
+SK = concat(concat(dec[1],dec[2]),concat(dec[3],dec[4]));
+assert(#SK == 11, "|S_K| != 11");
+\\ bnfsunit cross-check: S-class group must be trivial (printed;
+\\ res[5] shape not parsed, see friction footer).
+su = bnfsunit(bnf, SK);
+print("bnfsunit res5 S-classgroup=", su[5]);
+stage("S primes");
+
+\\ ---- ambient basis, pinned order a0..a17 (gens[1]..gens[18]) ----
+gens = vector(18);
+gens[1] = Mod(-1, g);
+for(i=1,6, gens[1+i] = bnf.fu[i]);
+gens[8] = Mod(x^7/2, g);          \\ a7 = pi_{P2}
+gens[9] = Mod(-1-x, g);           \\ a8 = pi_{3,1}
+\\ remaining S-primes in pinned order: 3-primes except a8's, then 17, then P
+rest = [];
+for(i=1,#dec[2], if(idealval(nf, gens[9], dec[2][i]) == 0, rest = concat(rest,[dec[2][i]])));
+assert(#rest == 2, "expected 2 remaining primes above 3");
+rest = concat(rest, dec[3]); rest = concat(rest, dec[4]);
+assert(#rest == 9, "expected 9 principal generators to compute");
+for(k=1,9,
+  my(bp = bnfisprincipal(bnf, rest[k]));
+  assert(#bp[1]==0 || vecmax(abs(bp[1]))==0, "bnfisprincipal e != 0: contradicts h_K=1 or prime matching wrong");
+  gens[9+k] = nfbasistoalg(nf, bp[2]);
+  print("principal gen a", 8+k, " prime p=", rest[k].p, " e=", rest[k].e, " f=", rest[k].f);
+);
+\\ valuation triangularity + norm = p^f proves (a_{7+j}) = its S-prime
+sprimes = concat([dec[1][1], dec[2][1]], rest); \\ placeholder, fixed below
+\\ a8's prime is the dec[2] prime with valuation 1:
+a8pr = 0;
+for(i=1,#dec[2], if(idealval(nf, gens[9], dec[2][i])==1, a8pr = dec[2][i]));
+assert(a8pr != 0, "a8 prime not found");
+sprimes = concat([dec[1][1], a8pr], rest);
+assert(#sprimes == 11, "S prime list != 11");
+for(j=1,11,
+  my(gen = gens[7+j], pr = sprimes[j]);
+  assert(idealval(nf, gen, pr) == 1, "S-generator valuation at own prime != 1");
+  for(k=1,11, if(k!=j, assert(idealval(nf, gen, sprimes[k]) == 0, "S-generator valuation at other S-prime != 0")));
+  assert(abs(norm(gen)) == pr.p^pr.f, "S-generator |norm| != p^f");
+);
+stage("ambient basis");
+
+\\ ---- D0 coordinates ----
+uD0 = Mod(1/(1+x+x^2+x^3+x^4+x^5+x^6+x^7+x^8+x^9+x^10+x^11+x^12), g);
+assert(uD0 * gens[8]^2 == Mod(-x, g), "-z != uD0 * a7^2");
+exps = bnfisunit(bnf, uD0);
+print("bnfisunit(uD0)=", exps);
+assert(#exps == 7, "bnfisunit(uD0) length != 7 (6 units + torsion)");
+recon = Mod((-1)^exps[7], g);
+for(i=1,6, recon *= bnf.fu[i]^exps[i]);
+assert(recon == uD0, "unit decomposition does not reconstruct uD0");
+d0 = vector(18);
+d0[1] = exps[7] % 2;
+for(i=1,6, d0[1+i] = exps[i] % 2);
+print("d0=", d0);
+assert(vecmax(d0) == 1, "d0 = 0: D0 anchor / unit decomposition wrong (N1/N2)");
+stage("D0");
+
+\\ ---- norm matrix 5x18 ----
+normrows = matrix(5,18);
+for(j=1,18,
+  my(n = norm(gens[j]));
+  normrows[1,j] = if(n < 0, 1, 0);
+  for(i=1,4, normrows[1+i,j] = valuation(n, Sfin[i]) % 2);
+);
+print("norm matrix rank=", matrank(Mod(normrows,2)));
+assert(matrank(Mod(normrows,2)) == 5, "norm matrix rank != 5");
+stage("norm matrix");
+
+\\ ---- local conditions via Cassels pairing functionals ----
+
+
+
+
+
+
+
+
+targets = [6,2,2,3];
+allrows = []; witnesses = []; spandims = vector(4);
+for(vi=1,4,
+  my(p=Sfin[vi], prs=dec[vi], rows=[], betas=[], wits=[]);
+  my(cands=candidates(p));
+  for(ci=1,#cands,
+    if(#rows >= targets[vi], break);
+    my(y0=cands[ci], fy=fcurve(y0));
+    if(valuation(fy,p)!=0, next);
+    if(!issquareQp(fy,p), next);
+    my(beta = Mod(y0,g) - Mod(1,g)/Mod(x,g));
+    assert(norm(beta) == fy/4, "norm(beta) != f(y0)/4");
+    my(row=rowfor(beta,prs));
+    if(rankrows(concat(rows,[row])) > rankrows(rows),
+      assert(pairing(beta,beta,prs)==1, "beta self-pairing != 1: pairing formula or beta wrong");
+      for(k=1,#betas, assert(pairing(beta,betas[k],prs)==1, "beta isotropy fails: beta not in Im or pairing wrong"));
+      rows=concat(rows,[row]); betas=concat(betas,[beta]);
+      wits=concat(wits,[[p,y0,fy]]);
+      print("v=",p," beta y0=",y0," span=",#rows,"/",targets[vi]);
+    );
+  );
+  assert(#rows == targets[vi], "beta span short at a place: extend candidate search (N6)");
+  spandims[vi] = #rows;
+  allrows = concat(allrows, rows);
+  witnesses = concat(witnesses, wits);
+  stage(Str("local v=",p));
+);
+assert(#allrows == 13, "local rows != 13");
+
+\\ ---- stacked matrix M 18x18 ----
+M = matrix(18,18);
+for(i=1,5, for(j=1,18, M[i,j]=normrows[i,j]));
+for(i=1,13, for(j=1,18, M[5+i,j]=allrows[i][j]));
+rk = matrank(Mod(M,2));
+print("M rank=", rk);
+assert(rk == 17, "rank M != 17 (<=16: beta span short / missing rows)");
+Md0 = vector(18, i, sum(j=1,18, M[i,j]*d0[j]) % 2);
+assert(vecmax(Md0)==0, "d0 not in ker M: pairing/basis/generator bug, stop");
+ker = matker(Mod(M,2));
+print("ker dim=", matsize(ker)[2]);
+assert(matsize(ker)[2]==1, "ker dim != 1");
+leftker = matker(Mod(M~,2));
+assert(matsize(leftker)[2]==1, "left ker dim != 1");
+dep = vector(18, i, lift(leftker[i,1]));
+print("leftKernel=", dep);
+stage("stacked matrix");
+
+\\ ---- minimal-S cross-check: drop a8,a9,a10 cols, norm_3 + loc3 rows ----
+keepc = [1,2,3,4,5,6,7,8,12,13,14,15,16,17,18];
+keepr = [1,2,4,5,6,7,8,9,10,11,14,15,16,17,18];
+Mmin = matrix(15,15,i,j, M[keepr[i],keepc[j]]);
+rkmin = matrank(Mod(Mmin,2));
+print("minimal-S rank=", rkmin);
+assert(rkmin==14, "minimal-S rank != 14");
+d0min = vector(15, i, d0[keepc[i]]);
+assert(vecmax(vector(15,i,sum(j=1,15,Mmin[i,j]*d0min[j])%2))==0, "minimal-S d0 not in ker");
+stage("minimal-S");
+
+\\ ---- projComplement: solve C*M = I + B*L over F2, row by row ----
+coord = 0;
+for(j=1,18, if(coord==0 && d0[j]==1, coord=j));
+L = vector(18); L[coord]=1;
+
+C = matrix(18,18);
+for(i=1,18,
+  my(rhs=vector(18,j, (if(i==j,1,0) + d0[i]*L[j])%2));
+  my(z=f2solve(M~, rhs));
+  assert(#z==18, "projComplement row solve failed");
+  for(j=1,18, C[i,j]=z[j]);
+);
+\\ verify three identities in GP before export
+for(i=1,18, assert(sum(j=1,18,M[i,j]*d0[j])%2==0, "identity1 M*B=0 fails"));
+assert(sum(j=1,18,L[j]*d0[j])%2==1, "identity2 L*B=1 fails");
+for(i=1,18, for(k=1,18,
+  assert((d0[i]*L[k] + sum(j=1,18,C[i,j]*M[j,k]))%2 == if(i==k,1,0), "identity3 fails")));
+stage("projComplement");
+sig = sigStage(gens, 18, 7, dec[1][1], 8, matrix(18,1,i,j,d0[i]), d0, [1]);
+stage("sigma pairing");
+
+\\ ---- JSON export ----
+
+
+
+labels = ["norm_sign","norm_2","norm_3","norm_17","norm_P",
+  "loc2_1","loc2_2","loc2_3","loc2_4","loc2_5","loc2_6",
+  "loc3_1","loc3_2","loc17_1","loc17_2","locP_1","locP_2","locP_3"];
+sha = externstr("sha256sum drafts/c7_selmer_export.gp")[1];
+date = externstr("date -Is")[1];
+witjson = Str("[", concat(vector(#witnesses,i,
+  my(w=witnesses[i]);
+  Str(if(i>1,",",""), "{\"v\":", w[1],
+      ",\"y0\":[", numerator(w[2]), ",", denominator(w[2]), "]",
+      ",\"fY0\":\"", numerator(w[3]), "/", denominator(w[3]), "\"",
+      ",\"squareCertificate\":\"valuation 0 and ",
+      if(w[1]==2, "unit 1 mod 8", "Legendre symbol 1"), "\"}"))), "]");
+json = Str(
+  "{\"provenance\":{\"tool\":\"PARI/gp 2.15.4\"",
+  ",\"script\":\"drafts/c7_selmer_export.gp\",\"sha256\":\"", sha, "\"",
+  ",\"date\":\"", date, "\"",
+  ",\"flags\":\"field/units/class CERTIFIED (bnfcertify=1); ambient CERTIFIED-by-construction; norm EXACT; beta witnesses EXACT; pairing rows THEORY-BRIDGE-B2a; selmer_dim_eq THEORY-BRIDGE-B2b kerPsiDim=0 from Cl_S[2]=0; rank_le_selmer THEORY-BRIDGE-B3; sigmaPairing THEORY-BRIDGE-B2a/Stoll-S1a; cond1 verifier-recomputed\"}",
+  ",\"normalisation\":\"odd-degree model X^2=f(y); S-unit ambient; S_fin=[2,3,17,30337082355658157]; D0 counted; torsion not subtracted\"",
+  ",\"t\":7,\"fakeDim\":1,\"kerPsiDim\":0,\"selmerDim\":1,\"rank\":1,\"ambientDim\":18,\"localRows\":18",
+  ",\"descentPrimes\":[2,3,17,", P, "]",
+  ",\"ambientGeneratorCoeffs\":[", concat(vector(18,i,Str(if(i>1,",",""),coeffrow(gens[i])))), "]",
+  ",\"kernelCert\":{\"localMatrix\":", jmat(M),
+  ",\"kernelBasis\":", jmat(matrix(18,1,i,j,d0[i])),
+  ",\"basisLeftInv\":", jmat(matrix(1,18,i,j,L[j])),
+  ",\"projComplement\":", jmat(C),
+  ",\"rowLabels\":[", concat(vector(18,i,Str(if(i>1,",",""),"\"",labels[i],"\""))), "]}",
+  ",\"d0\":", jvec(d0),
+  ",\"leftKernel\":", jvec(dep),
+  ",\"localWitnesses\":", witjson,
+  ",\"betaSpanDims\":{\"2\":6,\"3\":2,\"17\":2,\"", P, "\":3}",
+  ",\"isotropyChecks\":{\"2\":true,\"3\":true,\"17\":true,\"", P, "\":true}",
+  ",\"stollSigma\":", sigJson(sig),
+  ",\"minimalS\":{\"rank\":14,\"kerDim\":1,\"d0Restricted\":", jvec(d0min), "}",
+  "}");
+write("drafts/c7_selmer_export.json", json);
+stage("export");
+print("RESULT c7_selmer PASS rank=17 kerDim=1 d0=", d0, " sigma_rank=", sig[3], "/15 cond1=", sig[17], " g0ok=", sig[14], " total_ms=", gettime()-T0);
+
+};
+main();
+quit;

@@ -1,5 +1,11 @@
 # H2 Plan — R1.H2 (even length vs 3-digit)
 
+> **STALE — historical plan, superseded by `plan.md` + `STATUS.md`
+> at head `1c3418e` (2026-12-19).** Do not follow queue order,
+> zone carve, or status claims below without checking STATUS.
+> Spectral tail t≤22/21 is unconditional (hg proved), branch-A
+> t=22 eliminated, frontier/closed_small_52 pieces checked.
+
 Notation: $R_{2t}(a)=b^2+b+1$, $a$ small base, $2t\ge4$. Desk letters flipped.
 
 ## Done (Lean green)
