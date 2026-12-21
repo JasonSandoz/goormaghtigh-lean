@@ -13,9 +13,12 @@ Known pair (0,+-1): gate alpha_0 a 5-adic unit (c1=+-alpha_0).
 Non-known pair (2,+-2): gate c0=F_alpha(P*) a 5-adic unit at
 Hensel centres P*=(2,sqrt(g_5(2))) in Q_5, sqrt chosen
 ==2 resp. 3 mod 5 (g_5(2)=4089). One named row must pass all
-three functionals (alpha_0, c0+, c0-) simultaneously -- an
-F_5 intersection search over kernel-basis combos, never a
-per-disk row, never a j0 pattern.
+disks simultaneously -- an F_5 search over kernel-basis
+combos, never a per-disk row, never a j0 pattern. Gate is
+c0-unit OR Newton polygon v5(c0)=1 + A(2)=0 mod 5 (F_alpha
+exact valuation 1 on both y=2 disks); GHA 50855153856 showed
+c0 functionals vanish mod 5 identically, so polygon is the
+live shape, unit impossible for integral combos.
 
 Architecture follows coleman_t10_export.py / t8 fix:
 --internal-guard (working digits) vs --guard-prec (full rerun,
@@ -54,7 +57,7 @@ PROVENANCE = ("unconditional (bnfcertify=1); kerDim=2 thr=2 "
               "slack=0 cond1=1 cond2=1 s=2 second-vector "
               "UNIDENTIFIED Stage-1 not true-Ann")
 DEFAULT_OUT = "drafts/coleman_t5_p5_logD0_export.json"
-C0_KEYS = ["y2_W2", "y2_W3"]
+C0_KEYS = ["unknown_y2_W2", "unknown_y2_W3"]
 
 
 def g_coeffs(t=T):
@@ -100,33 +103,75 @@ def functionals(kernel_full, c0_by_key):
             for i, row in enumerate(kernel_full)]
 
 
+def vp5(n):
+    n = abs(int(n)); v = 0
+    if n == 0:
+        return None
+    while n % P == 0:
+        n //= P; v += 1
+    return v
+
+
+def _combo_row(kernel_full, c0_by_key, combo, prec):
+    n = len(kernel_full); mod = P ** prec
+    full = [sum(combo[i] * kernel_full[i][j]
+                for i in range(n)) % mod
+            for j in range(2 * G)]
+    c0 = {k: sum(combo[i] * c0_by_key[k][i]
+                 for i in range(n)) % mod
+          for k in C0_KEYS}
+    return full, c0
+
+
 def select_gate_row(kernel_full, c0_by_key, prec):
-    """Combo (coeffs mod 5) with all 3 functionals units,
-    normalised alpha_0=1 mod 5. None if any functional is
-    identically 0 on the kernel (then no combo passes)."""
+    """Combo (coeffs mod 5), normalised alpha_0=1 mod 5, passing
+    all disks by (a) c0 units, or (b) Newton polygon: v5(c0)=1
+    on both y=2 disks and A(2)=0 mod 5, where A=sum alpha_j y^j.
+    In (b) c1=A(2)/W* has v5>=1 and higher terms v5>=e>=2 on
+    the disk (u=y-2 in 5Z5, integral series), so F_alpha has
+    exact valuation 1 everywhere on both disks: no zero.
+    GHA 50855153856: c0 functionals vanish mod 5 identically
+    (per-row v5(c0)>=1), so (a) is impossible; (b) is the gate.
+    None only if neither shape exists."""
     funcs = functionals(kernel_full, c0_by_key)
     n = len(kernel_full)
-    if any(all(funcs[i][j] == 0 for i in range(n))
-           for j in range(3)):
-        return None
     mod = P ** prec
+    if not any(all(funcs[i][j] == 0 for i in range(n))
+               for j in range(3)):
+        for combo in itertools.product(range(P), repeat=n):
+            vals = [sum(combo[i] * funcs[i][j]
+                        for i in range(n)) % P
+                    for j in range(3)]
+            if all(vals):
+                inv = pow(vals[0], -1, P)
+                combo = [(inv * c) % P for c in combo]
+                full, c0 = _combo_row(kernel_full, c0_by_key,
+                                      combo, prec)
+                assert full[0] % P == 1
+                assert all(v % P for v in c0.values())
+                return {"combo_coeffs": combo,
+                        "alpha_full": full,
+                        "alpha_hol": full[:G], "c0": c0,
+                        "gate_kind": "c0-unit"}
+    # Polygon fallback. alpha_0 functional must be nonzero.
+    if all(funcs[i][0] == 0 for i in range(n)):
+        return None
     for combo in itertools.product(range(P), repeat=n):
-        vals = [sum(combo[i] * funcs[i][j] for i in range(n)) % P
-                for j in range(3)]
-        if all(vals):
-            inv = pow(vals[0], -1, P)
-            combo = [(inv * c) % P for c in combo]
-            full = [sum(combo[i] * kernel_full[i][j]
-                        for i in range(n)) % mod
-                    for j in range(2 * G)]
-            c0 = {k: sum(combo[i] * c0_by_key[k][i]
-                         for i in range(n)) % mod
-                  for k in C0_KEYS}
-            assert full[0] % P == 1
-            assert all(v % P for v in c0.values())
-            return {"combo_coeffs": combo, "alpha_full": full,
-                    "alpha_hol": full[:G], "c0": c0}
-    return None  # unreachable if all functionals nonzero (q=5>3)
+        a0 = sum(combo[i] * funcs[i][0] for i in range(n)) % P
+        if a0 != 1:
+            continue
+        full, c0 = _combo_row(kernel_full, c0_by_key,
+                              list(combo), prec)
+        if full[0] % P != 1:
+            continue
+        if sum(full[j] * 2 ** j for j in range(G)) % P != 0:
+            continue
+        if all(vp5(c0[k] % mod) == 1 for k in C0_KEYS):
+            return {"combo_coeffs": list(combo),
+                    "alpha_full": full,
+                    "alpha_hol": full[:G], "c0": c0,
+                    "gate_kind": "c0-polygon-v1"}
+    return None
 
 
 def match_guard(kernel_guard, c0_guard, kernel_full, prec):
@@ -176,9 +221,9 @@ def build_export(prec, guard_prec, internal_guard, sage_version,
                    for r in kernel_full)
     if sel is None:
         named, stable = None, False
-        gate_status = ("NOT_CERTIFIED_FUNCTIONAL_ZERO: one of "
-                       "alpha_0/c0+/c0- vanishes on D0 kernel "
-                       "mod 5; no all-disks row exists")
+        gate_status = ("NOT_CERTIFIED_NO_GATE_ROW: neither "
+                       "c0-unit nor c0-polygon-v1 (v5(c0)=1, "
+                       "A(2)=0 mod 5) combo on D0 kernel")
     else:
         matched = match_guard(guard["kernel_full_mod"],
                               guard["c0_mod"], kernel_full, prec)
@@ -205,8 +250,12 @@ def build_export(prec, guard_prec, internal_guard, sage_version,
                  "c0_guard": (gc0_named if stable else None),
                  "mode": "mod", "K": prec,
                  "combo_coeffs": sel["combo_coeffs"],
+                 "gate_kind": sel["gate_kind"],
                  "normalisation": "alpha_0 = 1 mod 5"}
-        gate_status = ("PASS_ALPHA0_C0_UNIT" if stable else
+        gate_status = (("PASS_ALPHA0_C0_UNIT"
+                        if sel["gate_kind"] == "c0-unit"
+                        else "PASS_ALPHA0_C0_POLYGON_V1")
+                       if stable else
                        "UNCERTIFIED_GUARD_DRIFT: guard kernel "
                        "rows do not match primary up to units "
                        "mod 5^prec; STOP")
@@ -220,12 +269,12 @@ def build_export(prec, guard_prec, internal_guard, sage_version,
         "known_points_yW": [[0, 1], [0, -1], "inf"],
         "disks": disks(),
         "gate_disks": ["known_y0_W1", "known_y0_W-1",
-                       "y2_W2", "y2_W3"],
+                       "unknown_y2_W2", "unknown_y2_W3"],
         "gate_disks_reason": "slice gives no mod-5 restriction; "
                              "all 4 affine disks gated, one row",
         "c0_centres": {k: "P*=(2,sqrt(g_5(2))) in Q_5, "
                           "sqrt==%d mod 5, g_5(2)=4089"
-                       % (2 if k == "y2_W2" else 3)
+                       % (2 if k == "unknown_y2_W2" else 3)
                        for k in C0_KEYS},
         "prec": prec, "guard_prec": guard_prec,
         "internal_guard": internal_guard,
@@ -248,7 +297,7 @@ def build_export(prec, guard_prec, internal_guard, sage_version,
         "c0_pass_rows": {k: sum(c0[k][i] % P != 0
                                 for i in range(len(kernel_full)))
                          for k in C0_KEYS},
-        "gate": "alpha0-unit+c0-unit",
+        "gate": "alpha0-unit+c0-unit-or-polygon-v1",
         "ortho_mod_ok": ortho_ok,
         "named_gate_row": named,
         "gate_status": gate_status,
@@ -314,7 +363,7 @@ def compute_at_prec(H, Qp, prec, internal_guard):
         root = -root
     assert int(root.lift()) % P == 2
     c0 = {}
-    for key, W in (("y2_W2", root), ("y2_W3", -root)):
+    for key, W in (("unknown_y2_W2", root), ("unknown_y2_W3", -root)):
         Pstar = HK(K(2) / 4, W / K(4) ** T)
         I = apply_factors(list(HK.coleman_integrals_on_basis(
             desk_point(0, 0), Pstar)))[:G]
@@ -380,9 +429,10 @@ def main(argv=None):
     ok = export_ok(exp)
     named = exp["named_gate_row"]
     print(f"RESULT exit={0 if ok else 1} schema=coleman_d0/v2 "
-          f"t=5 p=5 gate=alpha0-unit+c0-unit "
-          f"alpha0_mod5={named['alpha_hol'][0] % P if named else -1} "
-          f"c0_mod5={','.join(str(named['c0'][k] % P) for k in C0_KEYS) if named else '-1,-1'} "
+          f"t=5 p=5 gate=alpha0-unit+c0-unit-or-polygon "
+          f"status={exp['gate_status'].split(':')[0]} "
+          f"alpha0_mod5={named['alpha_hol'][0] % P if named else 'none'} "
+          f"c0_v5={','.join(str(vp5(named['c0'][k])) for k in C0_KEYS) if named else 'none'} "
           f"GRH=0 kernel_dim={exp['kernel_dim']} "
           f"alpha0_pass_rows={exp['alpha0_hol_pass_rows']} "
           f"prec={args.prec} guard_prec={args.guard_prec} "
@@ -424,19 +474,31 @@ def self_test():
     e0 = [1] + [0] * 7
     e1 = [0, 1] + [0] * 6
     kernel = [trap, e0, e1]
-    c0 = {"y2_W2": [0, 1, 0], "y2_W3": [0, 0, 2]}
+    c0 = {"unknown_y2_W2": [0, 1, 0], "unknown_y2_W3": [0, 0, 2]}
     sel = select_gate_row(kernel, c0, 2)
     assert sel["alpha_full"][0] % P == 1
     assert all(v % P for v in sel["c0"].values())
     assert sel["combo_coeffs"][0] == 0  # trap never needed
     # Functional identically zero -> None.
     assert select_gate_row(kernel,
-                           {"y2_W2": [0, 0, 0],
-                            "y2_W3": [0, 0, 2]}, 2) is None
+                           {"unknown_y2_W2": [0, 0, 0],
+                            "unknown_y2_W3": [0, 0, 2]}, 2) is None
+    # Polygon shape (real GHA 50855153856 pattern): c0 mod 5
+    # identically zero, v5(c0)=1, A(2)=0 mod 5 combo exists.
+    pkernel = [[1] + [0] * 7, [0, 0, 0, 1] + [0] * 4]
+    pc0 = {"unknown_y2_W2": [5, 5], "unknown_y2_W3": [5, 10]}
+    psel = select_gate_row(pkernel, pc0, 3)
+    assert psel["gate_kind"] == "c0-polygon-v1"
+    assert psel["combo_coeffs"] == [1, 3]
+    assert all(vp5(v) == 1 for v in psel["c0"].values())
+    # Mutation: c0 valuation >=2 everywhere -> no polygon row.
+    assert select_gate_row(pkernel,
+                           {"unknown_y2_W2": [25, 0],
+                            "unknown_y2_W3": [25, 0]}, 3) is None
     # Guard match up to unit + drift rejection.
     guard_kernel = [[(2 * c) % 125 for c in trap],
                     e0, [(3 * c) % 125 for c in e1]]
-    guard_c0 = {"y2_W2": [0, 1, 0], "y2_W3": [0, 0, 6]}
+    guard_c0 = {"unknown_y2_W2": [0, 1, 0], "unknown_y2_W3": [0, 0, 6]}
     matched = match_guard(guard_kernel, guard_c0, kernel, 2)
     assert matched is not None
     assert match_guard([[1] + [0] * 7] * 3, guard_c0,

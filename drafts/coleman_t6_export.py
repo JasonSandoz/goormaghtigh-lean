@@ -4,7 +4,8 @@
 Tuple: t=6, p=5 (3|t so p=3 bad), genus g=5, kerDim=3=thr
 zero slack, unconditional (bnfcertify=1), cond2=1 s=3.
 Gate disks all 3 affine #C6(F5)=3: known (0,+-1), ramified (1,0).
-One row: alpha0 unit AND c0 unit (clean intersection), never j0.
+One row: alpha0 unit AND (c0 unit OR polygon v5(c0)=1+A(1)=0 mod5;
+GHA 50855159344 c0 functional vanishes mod5, polygon is live), never j0.
 Stage-1 necessary-not-sufficient; closes nothing.
 Consumer drafts/coleman_t6_validator.py --strict (v1 scalar c0).
 
@@ -17,7 +18,7 @@ Usage:
     --prec 10 --guard-prec 15 --internal-guard 8 \
     --out drafts/coleman_t6_p5_logD0_export.json
 """
-import argparse, json, os, sys, time
+import argparse, itertools, json, os, sys, time
 from fractions import Fraction
 T,P,G=6,5,5
 KERDIM,THR=3,3
@@ -80,19 +81,50 @@ def intersection_search(basis_rows,c0_mod5):
     assert sum(coeffs[i]*c0_mod5[i] for i in range(d))%P==1
     return {"found":True,"coeffs_mod5":coeffs}
 
+def vp5(n):
+    n=abs(int(n)); v=0
+    if n==0: return None
+    while n%P==0: n//=P; v+=1
+    return v
+
+def polygon_search(basis_rows,c0_mod,prec):
+    """Ramified-disk Newton polygon fallback: combo mod 5,
+    alpha_0=1 mod 5, A(1)=0 mod 5 (A=sum alpha_j y^j, centre
+    r=1 mod 5), v5(c0)=1. Then d1=2A(r)/g'(r) has v5>=1,
+    higher odd terms v5>=e>=3 on disk (u=W in 5Z5), so
+    F_alpha exact valuation 1 on ramified disk: no zero.
+    GHA 50855159344: c0 functional vanishes mod 5 identically
+    (per-row v5(c0)>=1), c0-unit impossible; polygon is gate."""
+    d=len(basis_rows); mod=P**prec
+    for combo in itertools.product(range(P),repeat=d):
+        alpha=[sum(combo[i]*basis_rows[i][j] for i in range(d))%mod
+               for j in range(G)]
+        if alpha[0]%P!=1: continue
+        if sum(alpha)%P!=0: continue
+        c0=sum(combo[i]*c0_mod[i] for i in range(d))%mod
+        if vp5(c0)==1:
+            return {"found":True,"coeffs_mod5":list(combo),
+                    "gate_kind":"c0-polygon-v1"}
+    return {"found":False,"gate_kind":"c0-polygon-v1"}
+
 def match_guard(primary_full,primary_c0,guard_full,guard_c0,coeffs,prec,guard_prec):
     """Match each primary basis row to unused guard row scaled by unit
-    congruent mod 5^prec (full row); scale c0 same. Return guard combo
+    congruent mod 5^prec (full row); scale c0 same. Unit is a full
+    5-adic unit determined from a unit entry, NOT just F_5 rep
+    (guard rows may differ by 1+5k). Return guard combo
     (alpha_full_guard reps mod 5^guard_prec, c0_guard) or None."""
     mod=P**prec; gmod=P**guard_prec; used=set(); matched=[]
     for i,row in enumerate(primary_full):
         found=None
         for j,grow in enumerate(guard_full):
             if j in used: continue
-            for u in (1,2,3,4):
-                scale=pow(u,-1,gmod)  # guard = u*primary => rescale by u^-1 mod 5^guard
-                if all((scale*grow[k]-row[k])%mod==0 for k in range(2*G)):
-                    found=(j,scale); break
+            for k in range(2*G):
+                if row[k]%P and grow[k]%P:
+                    scale=row[k]*pow(grow[k]%mod,-1,mod)%mod
+                    # lift scale to mod 5^guard_prec rep (same int)
+                    if all((scale*grow[m]-row[m])%mod==0 for m in range(2*G)):
+                        found=(j,scale)
+                    break
             if found: break
         if not found: return None
         used.add(found[0]); matched.append(found)
@@ -114,6 +146,10 @@ def build_export(prec,guard_prec,internal_guard,sage_version,primary,guard):
     ortho=all(sum(r[j]*primary["log_row_mod"][j] for j in range(2*G))%mod==0
               for r in kernel)
     inter=intersection_search(hol,[c%P for c in c0s])
+    gate_kind="c0-unit"
+    if not inter["found"]:
+        inter=polygon_search(kernel,c0s,prec)
+        gate_kind="c0-polygon-v1"
     if not inter["found"]:
         named=None; stable=False
         status="NOT_CERTIFIED_INTERSECTION_EMPTY"
@@ -130,9 +166,14 @@ def build_export(prec,guard_prec,internal_guard,sage_version,primary,guard):
                "alpha_full_guard":(m[0] if stable else None),
                "c0":c0,"c0_guard":(m[1] if stable else None),
                "mode":"mod","K":prec,"combo_coeffs":coeffs,
-               "normalisation":"alpha_0 = c0 = 1 mod 5",
+               "gate_kind":gate_kind,
+               "normalisation":("alpha_0 = c0 = 1 mod 5"
+                                if gate_kind=="c0-unit" else
+                                "alpha_0 = 1 mod 5, A(1)=0 mod 5, v5(c0)=1"),
                "guard_match":(m[2] if stable else None)}
-        status="PASS_ALPHA0_UNIT_C0_UNIT" if stable else "UNCERTIFIED_GUARD_DRIFT"
+        status=(("PASS_ALPHA0_UNIT_C0_UNIT" if gate_kind=="c0-unit"
+                 else "PASS_ALPHA0_C0_POLYGON_V1")
+                if stable else "UNCERTIFIED_GUARD_DRIFT")
     return {
       "schema":"coleman_branchA_t6_p5/v1",
       "schema_note":"validator-native v1 scalar c0 + additive v2 metadata; contract v2 dict-c0 deviation logged",
@@ -143,7 +184,7 @@ def build_export(prec,guard_prec,internal_guard,sage_version,primary,guard):
       "known_points_yW":[[0,1],[0,-1],"inf"],
       "disks":disks(),
       "gate_disks":["known_y0_W1","known_y0_W-1","ramified_y1_W0"],
-      "gate":"alpha0-unit+c0-unit",
+      "gate":"alpha0-unit+c0-unit-or-polygon-v1",
       "basepoint":"D0 desk (0,0) = (y,W)=(0,1); P*=(r,0), r=1 mod 5 Hensel root g_6(r)=0",
       "prec":prec,"guard_prec":guard_prec,"internal_guard":internal_guard,
       "sage_version":sage_version,
@@ -287,6 +328,14 @@ def self_test():
     primary3=dict(primary,kernel_basis_c0_mod=[0,0])
     exp3=build_export(prec,3,8,"synthetic",primary3,guard)
     assert exp3["named_gate_row"] is None
+    # polygon shape (real GHA 50855159344 pattern)
+    pbasis=[[1]+[0]*9,[0,0,0,1]+[0]*6]
+    psel=polygon_search(pbasis,[5,10],3)
+    assert psel["found"] and psel["coeffs_mod5"]==[1,4]
+    assert not polygon_search(pbasis,[25,0],3)["found"]
+    # guard unit 1+5k (not an F_5 rep) must match
+    gm=match_guard([[1]+[0]*9],[5],[[6]+[0]*9],[30],[1],2,3)
+    assert gm is not None and gm[0][0]%25==1 and gm[1]%25==5
     print("self-test disks/monic/factors/Hensel/intersection/guard-match-unit/drift/empty OK")
     print("RESULT exit=0 self_test=1"); return 0
 if __name__=="__main__": sys.exit(main())
