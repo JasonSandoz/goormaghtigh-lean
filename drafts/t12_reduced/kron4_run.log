@@ -1,0 +1,20 @@
+SELFTEST t12_reduced_convert p3_sign=1 p3_alphap_ok=1 mutations_rejected=4 (sign_flip,alpha_x2,wrong_r,alphap_x2)
+SELFTEST swarm102 den2 p3_sign=1 AB=4signp_ok=1 mutations_rejected=3 (A_x2,B_sign_flip,forgot_factor4)
+SHARD 0 records=11635 scored=11635 sign_plus=5888 pack_fail_B_scored=0 kron_fail_den2_scored=0 elapsed_sec=64.8
+SHARD 1 records=10198 scored=10198 sign_plus=4977 pack_fail_B_scored=3 kron_fail_den2_scored=0 elapsed_sec=71.9
+SHARD 2 records=9942 scored=9942 sign_plus=4981 pack_fail_B_scored=4 kron_fail_den2_scored=0 elapsed_sec=56.3
+SHARD 3 records=9628 scored=9628 sign_plus=4855 pack_fail_B_scored=7 kron_fail_den2_scored=0 elapsed_sec=69.8
+SHARD 4 records=9562 scored=9562 sign_plus=4719 pack_fail_B_scored=3 kron_fail_den2_scored=0 elapsed_sec=78.6
+SHARD 5 records=9364 scored=9364 sign_plus=4689 pack_fail_B_scored=8 kron_fail_den2_scored=0 elapsed_sec=60.1
+SHARD 6 records=9082 scored=9082 sign_plus=4571 pack_fail_B_scored=4 kron_fail_den2_scored=0 elapsed_sec=82.0
+SHARD 7 records=9077 scored=9077 sign_plus=4502 pack_fail_B_scored=3 kron_fail_den2_scored=0 elapsed_sec=52.7
+SHARD 8 records=8863 scored=8863 sign_plus=4409 pack_fail_B_scored=6 kron_fail_den2_scored=0 elapsed_sec=41.1
+SHARD 9 records=8826 scored=8826 sign_plus=4367 pack_fail_B_scored=6 kron_fail_den2_scored=0 elapsed_sec=51.1
+SHARD 10 records=8853 scored=8853 sign_plus=4497 pack_fail_B_scored=7 kron_fail_den2_scored=0 elapsed_sec=55.7
+SHARD 11 records=8902 scored=8902 sign_plus=4464 pack_fail_B_scored=7 kron_fail_den2_scored=0 elapsed_sec=60.7
+SHARD 12 records=8860 scored=8860 sign_plus=4464 pack_fail_B_scored=8 kron_fail_den2_scored=0 elapsed_sec=50.6
+SHARD 13 records=8665 scored=8664 sign_plus=4303 pack_fail_B_scored=7 kron_fail_den2_scored=0 elapsed_sec=19.5
+SHARD 14 records=8784 scored=8784 sign_plus=4353 pack_fail_B_scored=7 kron_fail_den2_scored=0 elapsed_sec=29.6
+SHARD 15 records=8751 scored=8751 sign_plus=4340 pack_fail_B_scored=12 kron_fail_den2_scored=0 elapsed_sec=22.9
+RESULT t12_kron4 records=148992 scored=148991 s_dropped=1 sign_plus=74379 sign_minus=74613 sign_plus_scored=74379 sign_minus_scored=74612 pack_fail_A_scored=0 pack_fail_B=92 pack_fail_B_scored=92 kron_fail_den2=0 kron_fail_den2_scored=0 kron_fail_orig=0 parse_fail=0 norm_fail=0 dupes=0 elapsed_sec=867.4 delta_paid=0 grh=1
+EXIT:0
