@@ -129,9 +129,12 @@ grep -n '^import' "$F" | sort -t' ' -k2 | uniq -d -f1
 grep -nwE 'sorry|admit|axiom' "$F"        # empty
 grep -nE 'native_decide|#print|set_option' "$F"  # empty
 grep -n '"' "$F"                  # only §3C inventory lines, in comments
-grep -nP '[“”‘’]' "$F"            # empty (no smart quotes)
+LC_ALL=C.UTF-8 grep -nP '“|”|‘|’' "$F"  # empty (no smart quotes;
+                                  # alternation, not a [..] class —
+                                  # the class false-positives on
+                                  # multibyte math symbols ℤ/≤/∣)
 grep -n '^namespace\|^end ' "$F"  # one matched pair, §1 names
-grep -n 'STATEMENT ONLY' "$F"     # ≥1 hit in header
+grep -ni 'statement only' "$F"    # ≥1 hit in header (B1/B2 title-case)
 grep -n 'Friction footer' "$F"    # 1 hit (B1: add before dispatch)
 wc -l "$F"                        # B1=93 B2=233 C1=154 post-fix C2=265
                                   # (± only the intended diff)

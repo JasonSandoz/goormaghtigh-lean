@@ -54,6 +54,19 @@ extrap=1.  Density-only B0 was 6-300x optimistic at t9/t12; the
 extrapolation here is anchored to the actual sum at CAP, but t17-19
 B0* remain estimates until a slot sums there.
 
+MEASURED (cap=200000 actual, 2026-12-21): B0*(margin>=2) t10=1597,
+t11=13451, C13=1999 measured; t12=1.69e6, t14=2.17e6, t15=7.65e5,
+t16=4.39e6 extrapolated-anchored; t17=1.11e8, t18=3.23e9, C19=7.56e8
+extrapolated (BDDF breaks / Lean-CI infeasible).  External table was
+optimistic at t12/t14/t17/t18 (density calibration + W_S=5 assumed;
+actual W_S t17=3.89, C19=4.07) and pessimistic at t10/C13.  Its
+t12 T=24 rescore claim (margin ~+5 at B0=2e6) FAILS actual sum:
+margin_cap200k=-9.03, extrapolated margin at 2e6=-6.85, and W
+saturates as B0->e^T (never reaches ceil+2); T_opt=52.25 gives
+extrapolated margin +2.48 at 2e6.  Decoupling is real but T_opt
+scales ~d^(1/3) and exceeds external T for d>=64 (t15 T=172,
+t16 T=244, C19 T>=322 grid edge).
+
 Friction: external table's B0/margins are density-calibrated; rule --
 every threshold row carries measured margin at CAP + extrap flag +
 W_S, never bare B0*.  rd in the brief was |D_K|^(1/n) (not
