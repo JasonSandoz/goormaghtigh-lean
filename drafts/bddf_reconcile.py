@@ -24,10 +24,12 @@ independent choices, and the B0 gap is fully accounted for by them:
    too low, i.e. its margin is 1 too high / B0 slightly too small.
    Shift in L ~ 1/slope ~ 0.3-0.4.
 4. PRIME SUM.  t9_exact sums actual a_p=#{roots g mod p} (deg-1
-   ideals, all assumed split/certified); bddf_exact uses density
-   (a_p avg 1, Mertens correction corr~-1.7, k>=2 tau terms).
-   Difference is O(1) in W, factor <~1.5 in B0; exact a_p is the
-   one to trust at fixed (S,shape,constant), density only prices.
+   ideals only, deg>1 bonus reported separately); bddf_exact uses
+   density (a_p avg 1, Mertens correction, k>=2 tau_{<=n} terms
+   including expected deg>1 ideals).  The deg>1 bonus alone is
+   ~1.45 in W at L~12.3 (attr_deggt1_bonus_dL below); exact-a_p vs
+   density at fixed deg-1 set is a further O(1) W shift.  Exact
+   a_p is the one to trust at fixed (S,shape,constant).
 
 This script recomputes all variants in ONE framework (density prime
 sum, a_p=1, from bddf_exact's sieve/correction/H-integral) so each
@@ -37,7 +39,9 @@ the density analogue of t9_exact's B0_star; residual vs its exact
 a_p value is effect 4 only.
 
 Verdict: no contradiction.  Headline for planning = support-optimised
-pricing (B0~2.7e3 density, exact-a_p recompute owed at S=sqrt(d)L);
+pricing (B0~2.7e3 density; exact-a_p recompute owed at S=sqrt(d)L,
+including truncating bx's k>=2 bonus to certified Q<=B0, which
+bx's correction does not do -- B0_opt is thus somewhat optimistic);
 t9_exact B0_star is the S=L-restricted price, useful as an upper
 bound on needed cutoff if support decoupling were disallowed -- it
 is not.  Neither certifies splitting; delta_paid=0.
@@ -104,6 +108,21 @@ def opt_g_margin(L, D0, w, u_cache):
             M[i, i + k] += c[k] / 2; M[i + k, i] += c[k] / 2
     return const + float(np.linalg.eigvalsh(M)[-1])
 
+def tent_density_margin(L, D0, w):
+    """Tent f, S=L, same density w as opt-g (no deg>1 bonus)."""
+    Nn = int(round(L / H_BIN))
+    f = np.array([max(0.0, 1 - k * H_BIN / L) for k in range(Nn + 1)])
+    W = float(w[:Nn + 1] @ f)
+    return W - (D0 + bx.h_integral(N, L) + 2 * L / D)
+
+def solve_bisect(fn, lo=6.0, hi=16.0):
+    assert fn(lo) < 0 < fn(hi)
+    for _ in range(32):
+        mid = (lo + hi) / 2
+        if fn(mid) < 0: lo = mid
+        else: hi = mid
+    return (lo + hi) / 2
+
 def solve_opt_g(D0, w):
     cache = {}
     lo, hi = 6.0, 14.0
@@ -126,14 +145,16 @@ def main():
     L_opt, S_opt, *_ = bx.solve_L(N, D, D0_m1, "opt")
     L_tent, *_ = bx.solve_L(N, D, D0_m1, "tent")
     L_tent_m2, *_ = bx.solve_L(N, D, D0_m2, "tent")
-    w = density_w(14.0)
+    w = density_w(16.0)
     L_g_m2 = solve_opt_g(D0_m2, w)
     L_g_m1 = solve_opt_g(D0_m1, w)
+    L_tentdens_m2 = solve_bisect(lambda L: tent_density_margin(L, D0_m2, w))
 
     rows = [
         ("exact_opt_support_tent_m1", L_opt),
         ("exact_tent_SL_m1", L_tent),
-        ("exact_tent_SL_m2", L_tent_m2),
+        ("exact_tent_SL_m2_with_deggt1_bonus", L_tent_m2),
+        ("tent_SL_m2_density_no_bonus", L_tentdens_m2),
         ("t9form_optg_SL_m2_density", L_g_m2),
         ("t9form_optg_SL_m1_density", L_g_m1),
     ]
@@ -141,11 +162,13 @@ def main():
         print(f"variant {name} L={L:.3f} B0={math.exp(L):.4g}")
     # attribution in log-B0 (i.e. L) units
     support = L_tent - L_opt          # S=L restriction, tent, -1
-    shape = L_tent_m2 - L_g_m2        # tent -> optimised g, S=L, -2
+    shape = L_tentdens_m2 - L_g_m2    # tent -> optimised g, same w, S=L, -2
+    bonus = L_tentdens_m2 - L_tent_m2  # deg>1 tau bonus in bx correction
     const = L_g_m1 - L_g_m2           # -2 -> -r1=-1 correction
     total = L_g_m1 - L_opt            # t9-form (corrected) vs headline
     assert support > 3, support       # dominant effect
     assert 0 < shape < support, shape
+    assert 0 < bonus < 1, bonus
     assert 0.1 < const < 0.8, const
     print(f"RESULT bddf_reconcile t=9 n=17 d=8 rd={rd:.2f} "
           f"B0_opt={math.exp(L_opt):.4g} L_opt={L_opt:.3f} S_opt={S_opt:.1f} "
@@ -153,9 +176,10 @@ def main():
           f"B0_optg_SL_m2_density={math.exp(L_g_m2):.4g} "
           f"B0_optg_SL_m1_density={math.exp(L_g_m1):.4g} "
           f"attr_support_dL={support:.3f} attr_shape_dL={shape:.3f} "
+          f"attr_deggt1_bonus_dL={bonus:.3f} "
           f"attr_minus2_dL={const:.3f} total_dL={total:.3f} "
           f"support_decoupling_legit=1 headline=opt_support "
-          f"exact_ap_recompute_at_Sopt_owed=1 delta_paid=0")
+          f"exact_ap_recompute_at_Sopt_owed=1 bonus_truncation_at_B0_owed=1 delta_paid=0")
     return 0
 
 if __name__ == "__main__":

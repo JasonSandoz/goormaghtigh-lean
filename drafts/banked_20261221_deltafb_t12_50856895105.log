@@ -1,0 +1,45 @@
+kind: python
+target: drafts/delta_factorbase_double.py
+args: --run-slot --t 12
+head: 2501fa6345e08d2d330754d507eb4c289dbea3bd
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       1.4Gi        11Gi        46Mi       2.7Gi        14Gi
+env: DELTA_FB_AUTHORIZED=1
+START delta_fb t=12 c=0.0 gp=[2, 17, 3]
+RESULT delta_fb_rung t=12 c=0.0 clgp=1 cyc=[] fu=11 reg=88947716976483.406725767866184523584086 hR=88947716976483.406725767866184523584086 ms=875
+[0;31m  ***   Warning: new stack size = 2000000000 (1907.349 Mbytes).[0m
+START delta_fb t=12 c=0.6 gp=[2, 17, 3]
+RESULT delta_fb_rung t=12 c=0.6 clgp=1 cyc=[] fu=11 reg=88947716976483.406725767866184523584086 hR=88947716976483.406725767866184523584086 ms=3740
+[0;31m  ***   Warning: new stack size = 2000000000 (1907.349 Mbytes).[0m
+START delta_fb t=12 c=1.2 gp=[2, 17, 3]
+RESULT delta_fb_rung t=12 c=1.2 clgp=1 cyc=[] fu=11 reg=88947716976483.406725767866184523584086 hR=88947716976483.406725767866184523584086 ms=10479
+[0;31m  ***   Warning: new stack size = 2000000000 (1907.349 Mbytes).[0m
+START delta_fb t=12 c=2.4 gp=[2, 17, 3]
+RESULT delta_fb_rung t=12 c=2.4 clgp=1 cyc=[] fu=11 reg=88947716976483.406725767866184523584086 hR=88947716976483.406725767866184523584086 ms=30299
+[0;31m  ***   Warning: new stack size = 2000000000 (1907.349 Mbytes).[0m
+RESULT delta_factorbase_double t=12 B=2 verdict=STABLE clgp_seq=1,1,1,1 hR_ratio_max=0 rungs=4 delta_paid=0 grh=1 evidence_only=1
+	Command being timed: "timeout 3900 python3 -u drafts/delta_factorbase_double.py --run-slot --t 12"
+	User time (seconds): 75.48
+	System time (seconds): 2.03
+	Percent of CPU this job got: 169%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:45.76
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1882720
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 6
+	Minor (reclaiming a frame) page faults: 1184365
+	Voluntary context switches: 19557
+	Involuntary context switches: 6313
+	Swaps: 0
+	File system inputs: 400
+	File system outputs: 16
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+elapsed_seconds: 46
+EXIT:0

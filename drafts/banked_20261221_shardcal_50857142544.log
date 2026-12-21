@@ -1,0 +1,34 @@
+kind: gp
+target: drafts/delta_shard_t9_cal.gp
+args: 
+head: bdb2b27eb77a504692682b94a0363093e622dd4a
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       1.5Gi        11Gi        43Mi       2.7Gi        14Gi
+START delta_shard_t9 shard=0 lo=2 hi=200000 gp=[2, 17, 3]
+stage spot_ok=1 e0=[0]~
+RESULT delta_shard_t9 shard=0 lo=2 hi=200000 primes=17984 tested=18472 skip=43314 e0=9206 e1=9266 bad=0 spot_ok=1 clgp=2 fu=8 elapsed_ms=17302
+	Command being timed: "timeout 300 gp -q drafts/delta_shard_t9_cal.gp"
+	User time (seconds): 17.31
+	System time (seconds): 0.02
+	Percent of CPU this job got: 100%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:17.32
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 21660
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 6
+	Minor (reclaiming a frame) page faults: 4161
+	Voluntary context switches: 540
+	Involuntary context switches: 172
+	Swaps: 0
+	File system inputs: 400
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+elapsed_seconds: 18
+EXIT:0

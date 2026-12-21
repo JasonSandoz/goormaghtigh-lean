@@ -1,0 +1,7 @@
+\\ BDDF t12 production shard 2: primes (250000,375000], B0=2000000.
+\\ Principal-only sufficient reduction; SKIPs skip-safe.
+\\ Labels: GRH-conditional ambient, delta_class<=2 OPEN, delta_paid=0.
+default(parisize,2000000000);
+testone(bnf,g,p,r)={my(prs=idealprimedec(bnf,p),pr=0);for(k=1,#prs,if(prs[k].f==1&&idealval(bnf,Mod(x-r,g),prs[k])>0,pr=prs[k]));if(pr==0,return(0));my(res=iferr(bnfisprincipal(bnf,pr,1),E,0));if(res==0||#res<2||res[2]==0,return(0));print("REDUCED p=",p," r=",r%p," alpha=",nfbasistoalg(bnf.nf,res[2]));return(1)};
+main()={my(g=x^23+4*sum(i=0,22,x^i),t0=getwalltime(),bnf=bnfinit(g,1),cand=0,red=0,skip=0,np=0);print("START bddf_t12_production_gp shard=2 lo=250000 hi=375000 gp=",version()," bnfinit_ms=",getwalltime()-t0," clgp=",bnf.clgp[1]," fu=",#bnf.fu);if(bnf.clgp[1]!=1||#bnf.fu!=11,print("RESULT bddf_t12_production_gp shard=2 ABORT clgp=",bnf.clgp[1]," fu=",#bnf.fu);return);forprime(p=250001,375000,if(p==2||p==3||p==131||p==1093,next);np++;if(np%2000==0,print("HEARTBEAT shard=2 p=",p," cand=",cand," red=",red," skip=",skip," elapsed_ms=",getwalltime()-t0));my(f=factor(Mod(g,p)));for(j=1,#f[,1],my(lf=lift(f[j,1]));if(poldegree(lf)==1,cand++;my(v=testone(bnf,g,p,-polcoeff(lf,0)));if(v,red++,skip++;print("SKIP p=",p," r=",(-polcoeff(lf,0))%p," why=not_principal_or_no_prime")))));print("RESULT bddf_t12_production_gp shard=2 lo=250000 hi=375000 primes=",np," candidates=",cand," reduced=",red," skipped=",skip," elapsed_ms=",getwalltime()-t0," delta_paid=0 grh=1")};
+main();quit;

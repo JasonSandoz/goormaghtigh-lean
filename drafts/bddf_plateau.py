@@ -127,7 +127,7 @@ def h_integral(n, A, B):
     total = 0.0
     for a, b in [(0.0, 1.0), (1.0, 2.0), (2.0, 4.0), (4.0, 8.0),
                  (8.0, 16.0), (16.0, 32.0), (32.0, 64.0)]:
-        N = 200; h = (b - a) / N
+        N = 60; h = (b - a) / N
         s = g(a) + g(b)
         for i in range(1, N):
             s += (4 if i % 2 else 2) * g(a + i * h)
@@ -161,17 +161,27 @@ def ceiling(D0, n, d, A, B):
     return D0 + h_integral(n, A, B) + 4.0 * int_f_inf(A, B) / d
 
 def solve_L(n, d, D0, A, B, corr):
-    """Smallest L with 4 int_0^L f + 4C_M + corr >= ceiling(A,B)."""
+    """Smallest L with 4 int_0^L f + 4C_M + corr >= ceiling(A,B).
+    Cumulative Simpson grid over [0,A+2B] once; margin monotone in L."""
     ceil_ = ceiling(D0, n, d, A, B)
+    S = A + 2 * B
+    N = 200; h = S / N
+    cum = [0.0] * (N + 1)
+    fv = [f_plateau(i * h, A, B) for i in range(N + 1)]
+    for i in range(0, N, 2):
+        cum[i + 2] = cum[i] + h / 3.0 * (fv[i] + 4 * fv[i + 1] + fv[i + 2])
+        cum[i + 1] = cum[i] + h / 2.0 * (fv[i] + fv[i + 1])
     def margin(L):
-        return 4.0 * int_f(L, A, B) + 4.0 * C_M + corr - ceil_
-    if margin(A + 2 * B) < 0:
-        return float("inf"), ceil_, margin(A + 2 * B)  # support too small
-    lo, hi = 0.5, 4.0
-    while margin(hi) < 0:
-        lo, hi = hi, hi * 1.5
-        assert hi < 500, (n, A, B)
-    for _ in range(50):
+        if L >= S:
+            integ = cum[N]
+        else:
+            i = int(L / h); frac = (L - i * h) / h
+            integ = cum[i] + (cum[i + 1] - cum[i]) * frac
+        return 4.0 * integ + 4.0 * C_M + corr - ceil_
+    if margin(S) < 0:
+        return float("inf"), ceil_, margin(S)  # support too small
+    lo, hi = 0.0, S
+    for _ in range(60):
         mid = 0.5 * (lo + hi)
         if margin(mid) < 0:
             lo = mid
@@ -191,8 +201,9 @@ def optimise(n, d, D0):
                 L, _, _ = solve_L(n, d, D0, A, B, proxy)
                 if best is None or L < best[0]:
                     best = (L, A, B)
-    scan([2.0 * i for i in range(21)],
-         [0.5] + [2.0 * i for i in range(1, 21)])
+    scan([2.0 * i for i in range(16)],
+         [0.5, 1.0, 2.0, 3.0, 4.0, 6.0, 8.0, 10.0, 13.0, 16.0, 20.0,
+          25.0, 30.0])
     for step in (0.5, 0.125):
         _, A0, B0 = best
         scan([max(0.0, A0 + step * i) for i in range(-4, 5)],
