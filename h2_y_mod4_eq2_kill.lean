@@ -127,7 +127,7 @@ private theorem prime_mod_three_eq_one_of_quad_root {q : ℕ} (hq : Nat.Prime q)
     intro h1
     rw [h1] at hz
     have h3 : q ∣ 3 := (ZMod.natCast_eq_zero_iff 3 q).mp (by push_cast; linear_combination hz)
-    exact hq3 ((Nat.prime_dvd_prime_iff_eq hq (by norm_num)).mp h3)
+    exact hq3 ((Nat.prime_dvd_prime_iff_eq hq Nat.prime_three).mp h3)
   have hz3 : z ^ 3 = 1 := by
     have h : z ^ 3 - 1 = (z - 1) * (z ^ 2 + z + 1) := by ring
     rw [hz, mul_zero] at h

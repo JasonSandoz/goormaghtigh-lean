@@ -45,8 +45,8 @@ Why the variant's A is acceptable as-is:
   Sage path exists but is not executable (variant picks it, swarm80
   falls through to PATH) and no gp anywhere (variant `GP="gp"`,
   swarm80 the Sage path) — preflight refuses either way
-  (`gp-not-executable`, wrapper :146–147). Cost is cosmetic only:
-  duplicate `import os` (:52 and :66), mid-file import, one long line.
+  (`gp-not-executable`, wrapper :147–148). Cost is cosmetic only:
+  duplicate `import os` (:50 and :66), mid-file import, one long line.
   Record the deviation from swarm79/80 text in the fold-in either way.
 
 Why (i) accept-variant-alone is the weaker option:
