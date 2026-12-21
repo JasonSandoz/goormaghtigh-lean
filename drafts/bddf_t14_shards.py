@@ -132,7 +132,7 @@ if(bnf.clgp[1]!=1||bnf.clgp[2]!=[]||#bnf.fu!=13,print("RESULT bddf_t14_pairing_g
 forprime(p={lo + 1},{hi},if({skip},next);np++;
  if(np%2000==0,print("heartbeat shard={k} p=",p," cand=",cand," paired=",paired," skip=",skip," elapsed_ms=",getwalltime()-t0));
  my(f=factor(Mod(g,p)));
- for(j=1,#f[,1],my(lf=lift(f[j,1]));if(poldegree(lf)==1,cand++;my(v=testone(bnf,g,p,-polcoeff(lf,0)));if(v==1,paired++,skip++;if(v==0,print("SKIP p=",p," r=",(-polcoeff(lf,0))%p," why=not_principal_or_no_prime")))))));
+ for(j=1,#f[,1],my(lf=lift(f[j,1]));if(poldegree(lf)==1,cand++;my(v=testone(bnf,g,p,-polcoeff(lf,0)));if(v==1,paired++,skip++;if(v==0,print("SKIP p=",p," r=",(-polcoeff(lf,0))%p," why=not_principal_or_no_prime"))))));
 print("RESULT bddf_t14_pairing_gp shard={k} lo={lo} hi={hi} primes=",np," candidates=",cand," paired=",paired," skipped=",skip," B0={b0} elapsed_ms=",getwalltime()-t0," delta_paid=0 grh=1")}};
 main();quit;
 """
@@ -220,7 +220,7 @@ def self_test():
         logs, total_paired = [], 0
         for k, p in enumerate(paths):
             out = subprocess.run([find_gp(), "-q", str(p)],
-                                 capture_output=True, text=True, timeout=600)
+                                 capture_output=True, text=True, timeout=600, stdin=subprocess.DEVNULL)
             assert out.returncode == 0, out.stderr[:500]
             assert "clgp=1" in out.stdout and "fu=13" in out.stdout, \
                 out.stdout[-1000:]
