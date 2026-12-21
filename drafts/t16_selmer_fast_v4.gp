@@ -151,16 +151,18 @@ exactSquareCert(P,R,p) = {
   exactMs+=gettime()-t0;
   out;
 };
-if(getenv("T16V4_TOY")=="1",
-  my(ok=1);
-  ok*=exactSquareCert(y^2-2,2,2)==1;
-  ok*=exactSquareCert(y^2-2,y,2)==0;
-  ok*=exactSquareCert(y^2-y,1,2)==1;
-  ok*=exactSquareCert(y^2-y,2*y+1,2)==0;
-  ok*=exactSquareCert(y^2-y,y,2)==1;
-  ok*=exactSquareCert(y^2-8*y,1,2)==1;
-  print("RESULT t16_v4_toy pass=",ok," tests=6 prec=40 issquareQp0=",issquareQp(0,2)," exactTests=",exactTests);
-  quit);
+t16v4toy() = {
+  my(ok=1, r=[]);
+  r=concat(r,[exactSquareCert(y^2-2,2,2)]);
+  r=concat(r,[exactSquareCert(y^2-2,y,2)]);
+  r=concat(r,[exactSquareCert(y^2-y,1,2)]);
+  r=concat(r,[exactSquareCert(y^2-y,2*y+1,2)]);
+  r=concat(r,[exactSquareCert(y^2-y,y,2)]);
+  r=concat(r,[exactSquareCert(y^2-8*y,1,2)]);
+  ok=(r==[1,0,1,0,1,1]);
+  print("RESULT t16_v4_toy pass=",ok," r=",r," tests=6 prec=40 issquareQp0=",issquareQp(0,2)," exactTests=",exactTests);
+};
+if(getenv("T16V4_TOY")=="1", t16v4toy(); quit);
 \\ classify a candidate beta: [row,cbeta,code]
 \\ code 0 = within-place dependent (incl. zero row),
 \\ 1 = accept (global rank increases), 2 = reserve

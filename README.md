@@ -15,6 +15,29 @@ material additionally credits **OpenAI** (formalized cyclic spectral
 inequality, `openai/math` @ `d8a83e95f278`) and **Tariolle**
 (arXiv:2612.26449).
 
+## Status delta 2026-12-21 ~09:05 PST
+
+H2 remains **OPEN**; estimate ~81% unconditional / ~55% LTS-submittable
+(judgement, unchanged). Order: R1.H2.R1.H1 (Branch A, $y\equiv0\pmod6$)
+first, then Branch B, R2, R3 held last. Nothing solved/uploadable to
+Left to Solve yet; a leaf uploads only when checked EXIT:0, standard
+axioms only, LTS lint clean, zero labelled debt.
+
+Landed since 2026-12-20 fold: assembly $y\%4=2$ kill CHECKED EXIT:0
+(GHA 50852376977, `Nat.prime_three` fix; wiring fields 6→7→4 + axioms
+scratch owed); t9 paircheck PASS (cond1=0 genuine, enlarged-$\Gamma$
+live); t15 cond2 diag EXIT:4 at authorised $N=6200$ ceiling (loss 6306
+censored, export DISCARD, no rerun/higher $N$ authorised — structural
+loss vs ceiling vs defer is Jason's decision); $\delta$ Slot V
+identifications C7/C13/C19/t16/t15/t10 (pay nothing toward
+$\delta_{\mathrm{class}}\le$ slack, tightest $B=2$ at t9/t12);
+Sage kind + parallel per-target heavy slots on GitHub Actions (local VM
+memory balloon); agents.md Heavy-slot rule; pronic BHV $Q\ne0$ repair +
+`hensel_split.lean` rename applied, topo check owed. Remaining debts:
+Coleman true-annihilator (Stage-1 exports 4, promotions 0), cond2
+t15/t16-iso/t17/t18 + t9 enlarged-$\Gamma$, $\delta_{\mathrm{class}}$,
+assembly/pronic/small-$t$ wiring, LTS packaging. See `STATUS.md`.
+
 ## The problem
 
 A Goormaghtigh number is an integer that is a repunit (all digits 1) in
@@ -2482,7 +2505,7 @@ to lower curves. See `plan.md`, `STATUS.md`.
 - `lab/tree/R1.lean`, `lab/tree/R1.H2.R1.lean`, `lab/tree/R1.H2.R2.lean`,
   `lab/tree/proofs-R1.H2.R2.H1.lean`: reduction statements/leaves.
 - Shared infrastructure used by H2: `assemble_check.py`, `bgk*.lean`,
-  `ct_*.lean`, `quad_ideal_bridge*.lean`, `hensel_split_full.lean`,
+  `ct_*.lean`, `quad_ideal_bridge*.lean`, `hensel_split.lean`,
   `qadic_aligned*.lean`, `jacobi*.lean`, `c{3,4,5}_mod*_sieve.lean`,
   `composite_*.lean`, `runge*.lean`, `pell1.lean`, `abc*.lean`, …
 - `STATUS.md`, `plan.md`, `agents.md`, `OBLIGATIONS.md`, `REFERENCES.md`,
