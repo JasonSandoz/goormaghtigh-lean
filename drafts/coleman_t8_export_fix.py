@@ -80,9 +80,9 @@ Usage (CAS slot is the parent's, one heavy job at a time):
   ~/miniforge3/envs/sage/bin/python \
       drafts/coleman_t8_export_fix.py \
       --prec 10 --guard-prec 15 --internal-guard 8 \
-      --out drafts/coleman_t8_p3_logD0_export_v2.json
+      --out drafts/coleman_t8_p3_logD0_export_v2_gha.json
   python3 drafts/coleman_t8_p3_validator.py --strict \
-      drafts/coleman_t8_p3_logD0_export_v2.json
+      drafts/coleman_t8_p3_logD0_export_v2_gha.json
 """
 import argparse
 import json
@@ -94,7 +94,9 @@ from fractions import Fraction
 T, P, G = 8, 3, 7
 KERDIM, THR = 3, 5
 PROVENANCE = "unconditional (bnfcertify=1); kerDim=3 < thr=5"
-DEFAULT_OUT = "drafts/coleman_t8_p3_logD0_export_v2.json"
+# GHA smoke re-export must not collide with the landed export in-tree
+# (refuse-overwrite is load-bearing); artefact copy picks up drafts/*.json.
+DEFAULT_OUT = "drafts/coleman_t8_p3_logD0_export_v2_gha.json"
 
 
 # ------------------------------------------------------------ pure pins

@@ -878,7 +878,7 @@ trueRowSearch(vi,p,rows0,betas0,betacoords0,wits0,target,globalRows0) = {
           if(rc[3]==0, next);
           my(certTag="Hensel");
           if(!henselSquareCert(P,R,p),
-            if(p==2 && exactSquareCert(P,R,p),
+            if(p==2 && exactTests<120 && exactSquareCert(P,R,p),
               certTag="exact"; exactCertAccepted++,
               uncert++; next));
           assertTrueBeta(vi,rc[2],betacoords);
