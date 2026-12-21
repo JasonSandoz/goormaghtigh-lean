@@ -1,0 +1,143 @@
+{
+  "basis": "omega_j = y^j dy/W, j=0..13 full, holomorphic = first 7",
+  "basis_factor_applied": "already folded into D0_log_row_mod; not reapplied",
+  "basis_matrix_mod": [
+    [
+      1,
+      0,
+      4254,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      4293,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1248,
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1593,
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      4020,
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      1695,
+      0,
+      0,
+      0,
+      1
+    ]
+  ],
+  "basis_matrix_note": "rows b_j = e_j - (ell_j/ell_2) e_2 for j in basis_order; column 2 entries are -ell_j/ell_2 reps mod 3^8 (shadow, coeff_prec 8 = 10 - v_3(ell_2)); all other entries 0/1 exact. Basis integral: v_3(ell_j) >= 3 > 2 = v_3(ell_2) for j != 2. Residual b_j . ell_exported = 0 mod 3^10 per row (asserted by generator).",
+  "basis_order": [
+    0,
+    1,
+    3,
+    4,
+    5,
+    6
+  ],
+  "ceiling": "true_ann=0, delta_paid=0",
+  "coeff_prec": 8,
+  "definition": "Ratified by main via parent brief swarm99 (recorded here per swarm97 section 6 item 1): V_known = { a in H^0(C_8, Omega^1) tensor Q_3 ~= Q_3^7 : a . ell = 0 }, where ell in Q_3^7 is the holomorphic (first-7) part of the formal-log row of the known class D0 = [(0,0) - infinity], in the pinned basis omega_j = y^j dy/W (j = 0..6), basis_factor already folded into the exported row exactly once, a_0-normalisation as in swarm96 section 1.",
+  "ell_hol_mod": [
+    40554,
+    34263,
+    33471,
+    34884,
+    1944,
+    19251,
+    12744
+  ],
+  "ell_valuations": [
+    3,
+    6,
+    2,
+    3,
+    5,
+    3,
+    3
+  ],
+  "genus": 7,
+  "jetRank": 1,
+  "jet_definition": "Ratified by main via parent brief swarm99 (recorded here per swarm97 section 6 item 1): jet functional = coefficient c_1 of y^1 in the Coleman integral series at the disk centre, pinned normalisation; for a = sum a_j omega_j, omega_j = y^j dy/W, local parameter y at (0, +/-1), W(centre) = +/-1, so c_1 = a_0/W(centre) = +/-a_0 (sign = centre's W sign). Convention chosen: c_1 = +/-a_0 (not the bare a_0-coordinate); jet rows emitted from the formula +/-a_0, never from a typed table. Length-e jet with e = 1, exact mod p = 3.",
+  "jet_rows": {
+    "known_y0_W-1": [
+      -1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "known_y0_W1": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "labels": [
+    "Stage-1 D0-only until cond2/Route-B promotion",
+    "V_known = H^0 annihilator of known class D0 only (not of J(Q); true annihilator is a labelled-theory codimension-<=2 subspace, not computed here)",
+    "vKnownDim = 6 = g - rKnown under the swarm97 section 1 definition and section 2 identification label",
+    "coeff_prec 8, residual mod 3^10, source prec 10/guard 15 not borrowed",
+    "basis integral, pivot j* = 2",
+    "jetRank = 1 per disk, c_1 = +/-a_0 convention as header states",
+    "named gate row not in V_known holomorphically (dot 40554), alpha0 gate is C2, not this artefact",
+    "slice y = 0 mod 12, disks known_y0_W+/-1 only",
+    "unconditional ambient (certify = 1) lends nothing",
+    "true_ann = 0, delta_paid = 0"
+  ],
+  "p": 3,
+  "pivot": 2,
+  "rank_certificate": {
+    "completeness": "a . ell = 0 and ell_2 != 0 determine a_2 from (a_j)_{j != 2}, so V_known = span{b_j} exactly; deleted-column minor is the 6x6 identity, rank 6 over Q_3 and mod 3.",
+    "deleted_column": 2,
+    "minor": "I_6"
+  },
+  "scaling_note": "exported ell = 3^1 * true row (D0_log_scaling_exponent = 1); common scalar 3 cancels in a . ell = 0, so V_known is unaffected. Exported ell is a mod-3^10 shadow of the exact p-adic log row; identifying shadow with exact row is the owed formal-log identification (swarm96 LogKernel/KnownPointC0), labelled, not proved here.",
+  "schema": "coleman_vknown/v1",
+  "side_conditions": {
+    "hjet": "1<=1",
+    "hvKnown": "6<=7",
+    "promotion": "1+2<6"
+  },
+  "slice": "y = 0 mod 12",
+  "source_export": "drafts/coleman_t8_p3_logD0_export_v2.json",
+  "source_prec": 10,
+  "source_sha256": "3beb4c5723506620f5c45840b6d942197e48315f4bdc5e45d6969cb882a2c768",
+  "t": 8,
+  "vKnownDim": 6
+}
