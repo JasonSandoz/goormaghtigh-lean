@@ -16,6 +16,14 @@ on:
         description: "Extra args (python/gp modes)"
         required: false
         default: ""
+      env:
+        description: "Space-separated KEY=VAL pairs"
+        required: false
+        default: ""
+      inner_timeout_seconds:
+        description: "Inner timeout for the slot command (0 = none)"
+        required: false
+        default: "0"
       timeout_minutes:
         description: "Job timeout (max 350)"
         required: false
@@ -59,6 +67,10 @@ jobs:
             echo "head: $(git rev-parse HEAD)"
             free -h | head -2
           } | tee "$LOG"
+          for kv in ${{ inputs.env }}; do export "$kv"; echo "env: $kv" | tee -a "$LOG"; done
+          export GP_BIN="$(command -v gp || true)"
+          TO=""
+          if [ "${{ inputs.inner_timeout_seconds }}" != "0" ]; then TO="timeout ${{ inputs.inner_timeout_seconds }}"; fi
           start=$(date +%s)
           case "${{ inputs.kind }}" in
             lean)
@@ -66,15 +78,15 @@ jobs:
               DEPS=$(ls -d "$HOME"/mathlib4/.lake/packages/*/.lake/build/lib/lean 2>/dev/null | paste -sd: -)
               export LEAN_PATH="$GITHUB_WORKSPACE:$HOME/mathlib4/.lake/build/lib/lean${DEPS:+:$DEPS}"
               echo "LEAN_PATH: $LEAN_PATH" | tee -a "$LOG"
-              /usr/bin/time -v lean -j1 -s65536 "${{ inputs.target }}" >>"$LOG" 2>&1
+              /usr/bin/time -v $TO lean -j1 -s65536 "${{ inputs.target }}" >>"$LOG" 2>&1
               ec=$?
               ;;
             gp)
-              /usr/bin/time -v gp -q "${{ inputs.target }}" ${{ inputs.args }} >>"$LOG" 2>&1
+              /usr/bin/time -v $TO gp -q "${{ inputs.target }}" ${{ inputs.args }} >>"$LOG" 2>&1
               ec=$?
               ;;
             python)
-              /usr/bin/time -v python3 -u "${{ inputs.target }}" ${{ inputs.args }} >>"$LOG" 2>&1
+              /usr/bin/time -v $TO python3 -u "${{ inputs.target }}" ${{ inputs.args }} >>"$LOG" 2>&1
               ec=$?
               ;;
             *)
@@ -83,6 +95,8 @@ jobs:
           esac
           echo "elapsed_seconds: $(( $(date +%s) - start ))" | tee -a "$LOG"
           echo "EXIT:$ec" | tee -a "$LOG"
+          cp drafts/*.log slot-out/ 2>/dev/null || true
+          cp drafts/*DISCARD*.json slot-out/ 2>/dev/null || true
           tail -50 "$LOG"
           exit "$ec"
       - name: Upload log
