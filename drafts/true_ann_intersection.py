@@ -125,8 +125,14 @@ def analyse(t, coleman, stoll):
     assert n == 2 * c["genus"], (n, c["genus"])
     # Stage-1 verification: kernel rows orthogonal to log D0 mod p^prec,
     # independent mod p, count matches exported kernel_dim.
-    ortho = all(sum(a * b for a, b in zip(r, c["log_row"])) % mod == 0
-                for r in c["kernel"])
+    dots = [sum(a * b for a, b in zip(r, c["log_row"])) % mod
+            for r in c["kernel"]]
+    ortho = all(v == 0 for v in dots)
+    def vp(x):
+        v = 0
+        while x and x % p == 0: x //= p; v += 1
+        return prec if x == 0 else v
+    ortho_vp = min((vp(v) for v in dots), default=prec)
     krank = rank_f2([[x % 2 for x in r] for r in c["kernel"]])  # sanity only
     # rank over F_p via kernel of transpose trick: use Gauss on rows mod p
     krank_p = n - len(kernel_fp(c["kernel"], p, n))
@@ -145,7 +151,7 @@ def analyse(t, coleman, stoll):
     promoted = bool(ortho and gate != 0 and cond1 and cond2 and pi2_ok
                     and claimed is True)
     return dict(t=t, p=p, genus=c["genus"], kernel_dim=c["kernel_dim"],
-                kernel_rows=len(c["kernel"]), ortho_mod=ortho,
+                kernel_rows=len(c["kernel"]), ortho_mod=ortho, ortho_vp=ortho_vp,
                 kernel_rank_fp=krank_p, gate_kind=c["gate_kind"],
                 gate_value=gate, gate_pass_rows=gate_pass_rows,
                 s=sig["s"], kerSigmaDim=sig["kerSigmaDim"],
@@ -210,7 +216,7 @@ def main():
                   "reason=no_paired_stage1_cond2_artefacts" % t); continue
         r = analyse(t, *load(t))
         print("RESULT true_ann_intersection t=%(t)d p=%(p)d genus=%(genus)d "
-              "kernel_dim=%(kernel_dim)d ortho=%(ortho_mod)d "
+              "kernel_dim=%(kernel_dim)d ortho=%(ortho_mod)d ortho_vp=%(ortho_vp)d "
               "gate=%(gate_kind)s:%(gate_value)d gate_pass_rows=%(gate_pass_rows)d "
               "s=%(s)d kerSigmaDim=%(kerSigmaDim)d cond1=%(cond1)d "
               "cond2=%(cond2_recomputed)d pi2=%(pi2_ok)d "

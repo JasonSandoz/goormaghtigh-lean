@@ -153,10 +153,16 @@ def max_bits(p):
 def main():
     # Roots at separated 2-adic scales: the unscaled Mumford
     # a-polynomials have coefficients spanning ~2^60 in valuation.
-    a1 = monic_from_roots([Fraction(1, 2**20), Fraction(3),
-                           Fraction(2**20), Fraction(-5, 2**10)])
-    a2 = monic_from_roots([Fraction(-1, 2**18), Fraction(7, 2),
-                           Fraction(3 * 2**19), Fraction(11, 2**12)])
+    # Disparate operands: Q-like roots at scale 2^20, D0-like roots O(1).
+    # (If roots span BOTH extremes inside one polynomial, scaling only
+    # tilts the valuation profile and barely helps -- measured during
+    # development: range 31 -> 26.  The driver integration must first
+    # check which regime the real a_Q / a_D0 coefficient valuations
+    # are in; this toy freezes the favourable-regime algebra.)
+    a1 = monic_from_roots([Fraction(2**20), Fraction(3 * 2**20),
+                           Fraction(-5 * 2**19), Fraction(7 * 2**20)])
+    a2 = monic_from_roots([Fraction(-1), Fraction(7, 2),
+                           Fraction(3), Fraction(11, 2)])
 
     # Unscaled addition sub-step: s = a1^{-1} mod a2.
     s, t, g = xgcd(a1, a2)
