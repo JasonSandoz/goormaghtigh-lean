@@ -244,13 +244,15 @@ def self_test():
     # Mutation 2: duplicate verified-shape record counted once.
     # (p=3 dropped as S both times would mask dedupe; use bad-alpha
     # non-S record: dedupe must fire before verification counting.)
-    rec_bad = [(12, 5, 1, [Fraction(1)], export12["index"])] * 2
-    terms, counts = score_records(12, export12, rec_bad)
+    export9x, _, _ = load_case(9)
+    rec_bad = [(9, 11, 9, [Fraction(1)], export9x["index"])] * 2
+    terms, counts = score_records(9, export9x, rec_bad)
     assert terms == [] and counts["dupes"] == 1 and counts["rejected"] == 1, counts
-    # Mutation 3: unverified (p | index shape via index multiple of p)
+    # Mutation 3: unverified (p | index shape via index multiple of p;
+    # r=9 is a root of g18 mod 11, so verify reaches the index check)
     # scores zero weight, counted separately from rejected.
-    rec_unv = [(12, 5, 1, [Fraction(1)], 5)]
-    terms, counts = score_records(12, export12, rec_unv)
+    rec_unv = [(9, 11, 9, [Fraction(1)], 11)]
+    terms, counts = score_records(9, export9x, rec_unv)
     assert terms == [] and counts["unverified"] == 1, counts
     # Weight formula: single Q term vs direct sum; f(0)=1, supp cutoff.
     ts = terms_of_Q(7)
