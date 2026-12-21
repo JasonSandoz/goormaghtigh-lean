@@ -1,6 +1,7 @@
 import OAI.NumberTheory.Beal.Cyclic.Global
 import OAI.NumberTheory.Beal.Cyclic.Local
 import Mathlib.Data.Nat.Factorization.Basic
+import Mathlib.Data.Nat.Factorization.Induction
 import Mathlib.Data.ZMod.Basic
 import Mathlib.FieldTheory.Finite.Basic
 import Mathlib.Tactic.NormNum.Prime
@@ -3070,6 +3071,27 @@ private lemma prime_dvd_x2x1 (x p : ℕ) (hp : p.Prime)
 theorem prime_factor_of_rawSol (s : RawSol) (p : ℕ) (hp : p.Prime)
     (h : p ∣ s.x ^ 2 + s.x + 1) : p = 3 ∨ p % 3 = 1 :=
   prime_dvd_x2x1 s.x p hp h
+
+theorem exists_prime_two_mod_three (n : ℕ) (hn : 1 < n)
+    (h3 : n % 3 = 2) :
+    ∃ p : ℕ, p.Prime ∧ p ∣ n ∧ p % 3 = 2 := by
+  induction n using Nat.recOnMul with
+  | zero => omega
+  | one => omega
+  | prime p hp =>
+    exact ⟨p, hp, dvd_refl p, h3⟩
+  | mul a b iha ihb =>
+    have hab : (a % 3) * (b % 3) % 3 = 2 := by
+      rw [← Nat.mul_mod]
+      exact h3
+    have ha3 : a % 3 = 0 ∨ a % 3 = 1 ∨ a % 3 = 2 := by omega
+    have hb3 : b % 3 = 0 ∨ b % 3 = 1 ∨ b % 3 = 2 := by omega
+    rcases ha3 with ha | ha | ha <;> rcases hb3 with hb | hb | hb <;>
+      simp [ha, hb] at hab
+    · obtain ⟨p, hp, hpd, hp3⟩ := ihb (by omega) hb
+      exact ⟨p, hp, Dvd.dvd.trans hpd (dvd_mul_left b a), hp3⟩
+    · obtain ⟨p, hp, hpd, hp3⟩ := iha (by omega) ha
+      exact ⟨p, hp, Dvd.dvd.trans hpd (dvd_mul_right a b), hp3⟩
 /-! ## 1. Labelled inputs: exactly what is assumed
 
 Each field names the repo result that should discharge it.
@@ -3107,11 +3129,6 @@ structure BridgeInputs where
   conditionality enters — do not discharge it silently. -/
   closed_small_t : ∀ s : RawSol, 2000 < s.y → 4 ∣ s.y →
     s.t ≤ 5 → False
-  /-- A number ≡ 2 (mod 3), > 1, has a prime factor ≡ 2 (mod 3)
-  (product of residues: 0 impossible, 1s multiply to 1).
-  Elementary; prove at integration or import from repo. -/
-  exists_prime_two_mod_three : ∀ n : ℕ, 1 < n → n % 3 = 2 →
-    ∃ p : ℕ, p.Prime ∧ p ∣ n ∧ p % 3 = 2
   /-- Branch A finite curves: y ≡ 0 (mod 12), t ∈ {6,…,19}.
   OPEN — per-curve Selmer/cond2/Coleman assembly (composite t
   does NOT pull back to C_d). t=20/21 discharged in dispatch
@@ -3186,11 +3203,11 @@ theorem dvd_N_of_heq (s : RawSol) : s.y + 1 ∣ s.x ^ 2 + s.x + 1 := by
     exact ⟨k, by omega⟩
   exact hcop.dvd_of_dvd_mul_left hdvdN
 
-theorem not_mod12_four (H : BridgeInputs) (s : RawSol) :
+theorem not_mod12_four (s : RawSol) :
     s.y % 12 ≠ 4 := by
   intro h4
   obtain ⟨p, hp, hpdvd, hp3⟩ :=
-    H.exists_prime_two_mod_three (s.y + 1) (by omega) (by omega)
+    exists_prime_two_mod_three (s.y + 1) (by omega) (by omega)
   have hpN : p ∣ s.x ^ 2 + s.x + 1 :=
     dvd_trans hpdvd (dvd_N_of_heq s)
   rcases prime_factor_of_rawSol s p hp hpN with h | h <;> omega
@@ -3361,7 +3378,7 @@ theorem no_rawSol (H : BridgeInputs) (s : RawSol)
   by_cases ht5 : s.t ≤ 5
   · exact H.closed_small_t s hsmall h4 ht5
   push Not at ht5
-  have hne4 : s.y % 12 ≠ 4 := not_mod12_four H s
+  have hne4 : s.y % 12 ≠ 4 := not_mod12_four s
   have hmod : s.y % 12 = 0 ∨ s.y % 12 = 8 := by
     obtain ⟨m, hm⟩ := h4; omega
   have ht22 : s.t ≤ 22 :=
