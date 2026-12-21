@@ -212,7 +212,7 @@ def analyse(t, X):
     d, reg = load_case(t)
     n = 2 * t - 1
     r1, r2, w = 1, t - 1, 2
-    disc = abs(d["fieldDisc"])
+    disc = abs(int(d["fieldDisc"]))  # exported as string (big integer)
     g = [4] * n + [1]  # z^n + 4(z^{n-1}+...+1)
     log_res_est, upper = residue_estimate(g, X)
     # implied h_K R_K from Euler residue, class number formula inverted

@@ -86,11 +86,14 @@ def opt_g_margin(L, D0, w, u_cache):
             hat = 1 - np.abs(xs - k * H_BIN) / H_BIN
             Hv = np.array([N / math.sinh(x) + R1 / (1 + math.cosh(x))
                            if x > 0 else 0.0 for x in xs])
-            u[k] = np.trapezoid(hat * Hv, xs)
+            prod = hat * Hv
+            if a == 0.0:
+                prod[0] = N / H_BIN  # lim hat_1(x) H(x) = (x/h)(n/x)
+            u[k] = np.trapz(prod, xs)
         # tail int_L^inf H dx, numeric
         xs = np.linspace(L, L + 60, 2001)
         Hv = N / np.sinh(xs) + R1 / (1 + np.cosh(xs))
-        u_cache[Nn] = (u, float(np.trapezoid(Hv, xs)))
+        u_cache[Nn] = (u, float(np.trapz(Hv, xs)))
     u, tail = u_cache[Nn]
     c = w[:Nn] + u[:Nn]; c[0] = w[0]
     const = -D0 - tail - u[1:Nn].sum()
