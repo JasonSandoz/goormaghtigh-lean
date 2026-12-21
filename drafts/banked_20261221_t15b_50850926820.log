@@ -1,0 +1,131 @@
+kind: python
+target: drafts/t15_b_gha_wrapper.py
+args: 
+head: cabb6b7ec360a5edcad04c4a0f61c72a7b12637a
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       1.5Gi        11Gi        43Mi       2.6Gi        14Gi
+PREFLIGHT t15b wrapper 2026-12-21T16:52:21Z GHA-only GRH-conditional
+head=cabb6b7ec360a5edcad04c4a0f61c72a7b12637a
+memAvailable=14428Mi swapFree=3071Mi
+sha256 5aacec3dc7600403d1a9bea6e8dc61b61d883af1568629fea246033e3f21a7f9  drafts/stoll_halving_v7.py
+sha256 a5143aeb506c4886165052a47919d44dd38332fb78fd14fa449747c9c4e6da07  drafts/stoll_halving_hilbert_fast.gp
+sha256 ab73496125d116a0eee7b9d2da5c62e952fbc0bd84cc0cb8538ac112fcbbd2c3  drafts/t15_selmer_fast_v3.json
+GATE OK cond1=true s=kerDim=5 kerSigmaDim=0 isoUsed=0 slack=7 GRH-conditional
+normAudit=OBLIGATIONS.md:730-row48-norm-audit-star-discharged-corrected-normTest-t15_selmer_fast_v3.gp:706-isoUsed=0
+gp_link=/home/runner/miniforge3/envs/sage/bin/gp -> /usr/bin/gp
+gp_version=                  GP/PARI CALCULATOR Version 2.17.3 (released)
+memGateB=SUBSTITUTED-GHA avail=14428Mi swapFree=3071Mi req>=1024/512
+START t15 subsetdiag toy v7 N190 cap600 gp-timeout300 2026-12-21T16:52:21Z IN-RUN memGateB-substituted-GHA gp=apt queue=drafts/swarm79_t15b_fix.md GRH-conditional cond1=true s=kerDim=5 isoUsed=0 normAudit=OBLIGATIONS.md:730-row48-norm-audit-star-discharged-corrected-normTest-t15_selmer_fast_v3.gp:706-isoUsed=0 subset-diag-not-prod export-discarded
+CMD timeout 600 python3 -u drafts/stoll_halving_v7.py --toy-batch --t 15 --selmer-json drafts/t15_selmer_fast_v3.json --N 190 --gp-helper drafts/stoll_halving_hilbert_fast.gp --gp-timeout 300 --d0-a 0,1 --d0-b 1
+stoll_q preflight t=15 s=5 kerDim=5 kerSigmaDim=0 rankSigma=5 sigmaD0_nonzero=1 mode=toy_batch cond2_tag=q_computed N=190 floor=68 reps=[]
+stoll_q trust_floor T=68 N=190 loss_budget=122 (repricing: C7 priced N=90/100, C13 per SS2.2 formula)
+RESULT stoll_q_toy t=15 s=5 mu1_zero=1 mu_minus_z_sigmaD0=1 newton_e=29 newton_f=1 nprimes=1 pass=1 runtime_seconds=23.527
+EXIT:0
+START t15 subsetdiag calib v7 N190 cap600 gp-timeout300 2026-12-21T16:52:45Z IN-RUN disk y==0 mod4 reps=16,32 calib-y0=16 branch A memGateB-substituted-GHA gp=apt queue=drafts/swarm79_t15b_fix.md GRH-conditional cond1=true s=kerDim=5 isoUsed=0 normAudit=OBLIGATIONS.md:730-row48-norm-audit-star-discharged-corrected-normTest-t15_selmer_fast_v3.gp:706-isoUsed=0 subset-diag-not-prod export-discarded
+CMD timeout 600 python3 -u drafts/stoll_halving_v7.py --calibration-only --t 15 --selmer-json drafts/t15_selmer_fast_v3.json --disk-mod 4 --disk-residue 0 --disk-reps 16,32 --N 190 --guard 10 --branch A --sqrt-sign 1 --d0-a 0,1 --d0-b 1 --gp-helper drafts/stoll_halving_hilbert_fast.gp --gp-timeout 300
+stoll_q preflight t=15 s=5 kerDim=5 kerSigmaDim=0 rankSigma=5 sigmaD0_nonzero=1 mode=calibration_only cond2_tag=q_computed N=190 floor=68 reps=[16, 32]
+stoll_q trust_floor T=68 N=190 loss_budget=122 (repricing: C7 priced N=90/100, C13 per SS2.2 formula)
+NODE stage=pairing rep=16 depth=0 path=calibration deg_a=1 min_abs_prec=190 loss_from_N=0 coset=i(P_y0)
+NODE stage=pairing rep=16 depth=0 path=calibration deg_a=1 min_abs_prec=222 loss_from_N=0 coset=D0
+NODE stage=pairing rep=16 depth=0 path=calibration deg_a=2 min_abs_prec=189 loss_from_N=1 coset=i(P_y0)+D0
+RESULT stoll_q_calibration t=15 s=5 y0=16 calib=1 N=190 newton_e=29 newton_f=1 nprimes=1 runtime_seconds=23.479
+EXIT:0
+memGateB=SUBSTITUTED-GHA avail=14681Mi swapFree=3071Mi req>=1024/512
+START t15 SUBSET-DIAG reps16,32 v7 N6200-ceiling cap1800-frozen gp-timeout600 2026-12-21T16:53:08Z IN-RUN memGateB-substituted-GHA gp=apt queue=drafts/swarm79_t15b_fix.md GRH-conditional cond1=true s=kerDim=5 isoUsed=0 normAudit=OBLIGATIONS.md:730-row48-norm-audit-star-discharged-corrected-normTest-t15_selmer_fast_v3.gp:706-isoUsed=0 subset-diag-not-prod export-discarded auth=defaults-B+C+Nceiling6200 no-cond2-claim no-constancy-claim export-DISCARDED export_DISCARD=slot-out/stoll_q_t15_subsetdiag16_32_v7_n6200_export_DISCARD.json no-verifier kerDimUpper=5 slack=7 Stage1-not-trueAnn
+DISK branch A y==0 mod4 FULL reps=4,8,12,16,20,24,28,32 RUN reps=16,32 ONLY (v2=4,5 worst classes; rep32 binding path)
+PRICE N6200 budget=6132 hidden>=4024 analogue-Lmax=5040..5829 slope-scaled-Lmax~7000..7500 headroom-over-analogue-top=303 cap1800-held-no-extension
+CMD timeout 1800 python3 -u drafts/stoll_halving_v7.py --t 15 --selmer-json drafts/t15_selmer_fast_v3.json --disk-mod 4 --disk-residue 0 --disk-reps 16,32 --N 6200 --guard 10 --depth-cap 40 --branch A --sqrt-sign 1 --d0-a 0,1 --d0-b 1 --gp-helper drafts/stoll_halving_hilbert_fast.gp --gp-timeout 600 --output slot-out/stoll_q_t15_subsetdiag16_32_v7_n6200_export_DISCARD.json
+stoll_q preflight t=15 s=5 kerDim=5 kerSigmaDim=0 rankSigma=5 sigmaD0_nonzero=1 mode=tree cond2_tag=q_computed N=6200 floor=68 reps=[16, 32]
+stoll_q trust_floor T=68 N=6200 loss_budget=6132 (repricing: C7 priced N=90/100, C13 per SS2.2 formula)
+NODE stage=pairing rep=16 depth=0 path=calibration deg_a=1 min_abs_prec=6200 loss_from_N=0 coset=i(P_y0)
+NODE stage=pairing rep=16 depth=0 path=calibration deg_a=1 min_abs_prec=6232 loss_from_N=0 coset=D0
+NODE stage=pairing rep=16 depth=0 path=calibration deg_a=2 min_abs_prec=6199 loss_from_N=1 coset=i(P_y0)+D0
+NODE stage=pairing rep=16 depth=0 path=root deg_a=1 min_abs_prec=6200 loss_from_N=0 coset=0
+NODE stage=pairing rep=16 depth=0 path=root deg_a=2 min_abs_prec=6199 loss_from_N=1 coset=D0
+NODE stage=pairing rep=32 depth=0 path=root deg_a=1 min_abs_prec=6200 loss_from_N=0 coset=0
+NODE stage=pairing rep=32 depth=0 path=root deg_a=2 min_abs_prec=6199 loss_from_N=1 coset=D0
+NODE stage=pairing_result rep=16 depth=0 path=root deg_a=1 min_abs_prec=6200 loss_from_N=0 coset=0 vec=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 1, 0, 1, 0, 1, 0, 0, 1]
+NODE stage=pairing_result rep=16 depth=0 path=root deg_a=2 min_abs_prec=6199 loss_from_N=1 coset=D0 vec=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+NODE stage=halve rep=16 depth=0 path=root deg_a=2 min_abs_prec=6199 loss_from_N=1 coset=D0 role=input
+HEARTBEAT 2026-12-21T16:54:08Z 10 NODEs
+NODE stage=halve rep=16 depth=0 path=root deg_a=14 min_abs_prec=5955 loss_from_N=245 coset=D0 role=half
+NODE stage=verify rep=16 depth=0 path=root deg_a=14 min_abs_prec=5955 loss_from_N=245 coset=D0 role=half_cert deg_w=14 residual_min_val=5057 residual_min_abs_prec=5057 method=stoll51-cert-v1 witness_min_abs_prec=6010
+NODE stage=pairing_result rep=32 depth=0 path=root deg_a=1 min_abs_prec=6200 loss_from_N=0 coset=0 vec=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 1, 0, 1, 0, 1, 0, 0, 1]
+NODE stage=pairing_result rep=32 depth=0 path=root deg_a=2 min_abs_prec=6199 loss_from_N=1 coset=D0 vec=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+NODE stage=halve rep=32 depth=0 path=root deg_a=2 min_abs_prec=6199 loss_from_N=1 coset=D0 role=input
+HEARTBEAT 2026-12-21T16:55:08Z 15 NODEs
+NODE stage=halve rep=32 depth=0 path=root deg_a=14 min_abs_prec=5844 loss_from_N=356 coset=D0 role=half
+NODE stage=verify rep=32 depth=0 path=root deg_a=14 min_abs_prec=5844 loss_from_N=356 coset=D0 role=half_cert deg_w=14 residual_min_val=4512 residual_min_abs_prec=4512 method=stoll51-cert-v1 witness_min_abs_prec=5926
+NODE stage=pairing rep=16 depth=1 path=root/D0 deg_a=14 min_abs_prec=5955 loss_from_N=245 coset=0
+NODE stage=pairing rep=16 depth=1 path=root/D0 deg_a=14 min_abs_prec=4362 loss_from_N=1838 coset=D0
+NODE stage=pairing rep=32 depth=1 path=root/D0 deg_a=14 min_abs_prec=5844 loss_from_N=356 coset=0
+NODE stage=pairing rep=32 depth=1 path=root/D0 deg_a=14 min_abs_prec=3482 loss_from_N=2718 coset=D0
+NODE stage=pairing_result rep=16 depth=1 path=root/D0 deg_a=14 min_abs_prec=5955 loss_from_N=245 coset=0 vec=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 1, 0, 1, 0, 1, 0, 0, 1]
+NODE stage=pairing_result rep=16 depth=1 path=root/D0 deg_a=14 min_abs_prec=4362 loss_from_N=1838 coset=D0 vec=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+NODE stage=halve rep=16 depth=1 path=root/D0 deg_a=14 min_abs_prec=4362 loss_from_N=1838 coset=D0 role=input
+HEARTBEAT 2026-12-21T16:56:08Z 24 NODEs
+NODE stage=halve rep=16 depth=1 path=root/D0 deg_a=14 min_abs_prec=3674 loss_from_N=2526 coset=D0 role=half
+NODE stage=verify rep=16 depth=1 path=root/D0 deg_a=14 min_abs_prec=3674 loss_from_N=2526 coset=D0 role=half_cert deg_w=14 residual_min_val=3210 residual_min_abs_prec=3210 method=stoll51-cert-v1 witness_min_abs_prec=4294
+NODE stage=pairing_result rep=32 depth=1 path=root/D0 deg_a=14 min_abs_prec=5844 loss_from_N=356 coset=0 vec=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 1, 0, 1, 0, 1, 0, 0, 1]
+NODE stage=pairing_result rep=32 depth=1 path=root/D0 deg_a=14 min_abs_prec=3482 loss_from_N=2718 coset=D0 vec=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+NODE stage=halve rep=32 depth=1 path=root/D0 deg_a=14 min_abs_prec=3482 loss_from_N=2718 coset=D0 role=input
+NODE stage=halve rep=32 depth=1 path=root/D0 deg_a=14 min_abs_prec=2173 loss_from_N=4027 coset=D0 role=half
+NODE stage=verify rep=32 depth=1 path=root/D0 deg_a=14 min_abs_prec=2173 loss_from_N=4027 coset=D0 role=half_cert deg_w=14 residual_min_val=1275 residual_min_abs_prec=1275 method=stoll51-cert-v1 witness_min_abs_prec=3344
+NODE stage=pairing rep=16 depth=2 path=root/D0/D0 deg_a=14 min_abs_prec=3674 loss_from_N=2526 coset=0
+NODE stage=pairing rep=16 depth=2 path=root/D0/D0 deg_a=14 min_abs_prec=2850 loss_from_N=3350 coset=D0
+NODE stage=pairing rep=32 depth=2 path=root/D0/D0 deg_a=14 min_abs_prec=2173 loss_from_N=4027 coset=0
+NODE stage=pairing rep=32 depth=2 path=root/D0/D0 deg_a=14 min_abs_prec=580 loss_from_N=5620 coset=D0
+NODE stage=pairing_result rep=16 depth=2 path=root/D0/D0 deg_a=14 min_abs_prec=3674 loss_from_N=2526 coset=0 vec=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 1, 0, 1, 0, 1, 0, 0, 1]
+NODE stage=pairing_result rep=16 depth=2 path=root/D0/D0 deg_a=14 min_abs_prec=2850 loss_from_N=3350 coset=D0 vec=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+NODE stage=halve rep=16 depth=2 path=root/D0/D0 deg_a=14 min_abs_prec=2850 loss_from_N=3350 coset=D0 role=input
+HEARTBEAT 2026-12-21T16:57:08Z 38 NODEs
+NODE stage=halve rep=16 depth=2 path=root/D0/D0 deg_a=14 min_abs_prec=2776 loss_from_N=3424 coset=D0 role=half
+NODE stage=verify rep=16 depth=2 path=root/D0/D0 deg_a=14 min_abs_prec=2776 loss_from_N=3424 coset=D0 role=half_cert deg_w=14 residual_min_val=2746 residual_min_abs_prec=2746 method=stoll51-cert-v1 witness_min_abs_prec=2852
+NODE stage=pairing_result rep=32 depth=2 path=root/D0/D0 deg_a=14 min_abs_prec=2173 loss_from_N=4027 coset=0 vec=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 1, 0, 1, 0, 1, 0, 0, 1]
+NODE stage=pairing_result rep=32 depth=2 path=root/D0/D0 deg_a=14 min_abs_prec=580 loss_from_N=5620 coset=D0 vec=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+NODE stage=halve rep=32 depth=2 path=root/D0/D0 deg_a=14 min_abs_prec=580 loss_from_N=5620 coset=D0 role=input
+FAIL: FAIL stage=halve rep=32 depth=2 path=root/D0/D0 deg_a=14 min_abs_prec=580 loss_from_N=5620 :: halve: no minimal monic w in deg 0..14 produced a certificate-verified half (deg a=14, N=6200, T=68); diagnostics: deg_w=0: inconsistent row 7: residual rhs val=24 abs_prec=608 (T=68); deg_w=1: inconsistent row 8: residual rhs val=25 abs_prec=605 (T=68); deg_w=2: inconsistent row 9: residual rhs val=24 abs_prec=604 (T=68); deg_w=3: inconsistent row 10: residual rhs val=25 abs_prec=604 (T=68); deg_w=4: inconsistent row 11: residual rhs val=23 abs_prec=606 (T=68); deg_w=5: inconsistent row 12: residual rhs val=29 abs_prec=607 (T=68); deg_w=6: inconsistent row 13: residual rhs val=27 abs_prec=605 (T=68); deg_w=7: inconsistent row 14: residual rhs val=33 abs_prec=606 (T=68); deg_w=8: inconsistent row 15: residual rhs val=41 abs_prec=606 (T=68); deg_w=9: inconsistent row 16: residual rhs val=40 abs_prec=604 (T=68); deg_w=10: inconsistent row 17: residual rhs val=49 abs_prec=606 (T=68); deg_w=11: inconsistent row 18: residual rhs val=41 abs_prec=605 (T=68); deg_w=12: inconsistent row 19: residual rhs val=41 abs_prec=605 (T=68); deg_w=13: PrecisionExhaustedError: Mumford invariant cannot be verified at guard precision: remainder vals=[35, 33, 30, 32, 32, 32, 31, 30, 29, 36, 27, 26, 25], abs_precs=[528, 526, 524, 524, 522, 522, 520, 520, 518, 518, 516, 516, 514]; deg_a=13 a_vals=[14, 12, 14, 13, 11, 9, 11, 9, 6, 4, 7, 4, 2, 0] a_abs_precs=[578, 576, 575, 573, 573, 573, 573, 571, 570, 568, 567, 565, 565, 6232] b_vals=[0, 1, -2, 0, -3, -1, -4, -3, -8, -7, -10, -7, -12] b_abs_precs=[529, 527, 525, 524, 522, 523, 521, 520, 518, 519, 517, 516, 514] min_abs_prec=514 loss_from_N=5686; Cantor arithmetic lost precision (ill-conditioned Mumford coordinates, e.g. near degree drop) -- rerun at higher N, do not widen tolerance (null_dim=0); deg_w=14: PrecisionExhaustedError: trust floor violated (half candidate deg_w=14): min_abs_prec=-106 < T=2e+10=68 (t=15, N=6200, loss_from_N=6306); refusing before pairing consumption -- abort and rerun the whole tree at higher N (repricing ladder N += 40, max 2 reruns), do not widen tolerance and do not resume across N (null_dim=0).  If the class is divisible (pairing vector 0) this is precision exhaustion -- rerun at higher N; an unverified half is never returned.
+EXIT:4
+NODE max loss by rep/stage (both stability trees):
+5620 rep=32 stage=pairing depth=2
+5620 rep=32 stage=pairing_result depth=2
+5620 rep=32 stage=halve depth=2
+4027 rep=32 stage=verify depth=1
+3424 rep=16 stage=halve depth=2
+3424 rep=16 stage=verify depth=2
+3350 rep=16 stage=pairing depth=2
+3350 rep=16 stage=pairing_result depth=2
+deepest depth per rep:
+rep=16 depth=2
+rep=32 depth=2
+top3 loss_from_N=[5620, 5620, 5620]
+FAIL: FAIL stage=halve rep=32 depth=2 path=root/D0/D0 deg_a=14 min_abs_prec=580 loss_from_N=5620 :: halve: no minimal monic w in deg 0..14 produced a certificate-verified half (deg a=14, N=6200, T=68); diagnostics: deg_w=0: inconsistent row 7: residual rhs val=24 abs_prec=608 (T=68); deg_w=1: inconsistent row 8: residual rhs val=25 abs_prec=605 (T=68); deg_w=2: inconsistent row 9: residual rhs val=24 abs_prec=604 (T=68); deg_w=3: inconsistent row 10: residual rhs val=25 abs_prec=604 (T=68); deg_w=4: inconsistent row 11: residual rhs val=23 abs_prec=606 (T=68); deg_w=5: inconsistent row 12: residual rhs val=29 abs_prec=607 (T=68); deg_w=6: inconsistent row 13: residual rhs val=27 abs_prec=605 (T=68); deg_w=7: inconsistent row 14: residual rhs val=33 abs_prec=606 (T=68); deg_w=8: inconsistent row 15: residual rhs val=41 abs_prec=606 (T=68); deg_w=9: inconsistent row 16: residual rhs val=40 abs_prec=604 (T=68); deg_w=10: inconsistent row 17: residual rhs val=49 abs_prec=606 (T=68); deg_w=11: inconsistent row 18: residual rhs val=41 abs_prec=605 (T=68); deg_w=12: inconsistent row 19: residual rhs val=41 abs_prec=605 (T=68); deg_w=13: PrecisionExhaustedError: Mumford invariant cannot be verified at guard precision: remainder vals=[35, 33, 30, 32, 32, 32, 31, 30, 29, 36, 27, 26, 25], abs_precs=[528, 526, 524, 524, 522, 522, 520, 520, 518, 518, 516, 516, 514]; deg_a=13 a_vals=[14, 12, 14, 13, 11, 9, 11, 9, 6, 4, 7, 4, 2, 0] a_abs_precs=[578, 576, 575, 573, 573, 573, 573, 571, 570, 568, 567, 565, 565, 6232] b_vals=[0, 1, -2, 0, -3, -1, -4, -3, -8, -7, -10, -7, -12] b_abs_precs=[529, 527, 525, 524, 522, 523, 521, 520, 518, 519, 517, 516, 514] min_abs_prec=514 loss_from_N=5686; Cantor arithmetic lost precision (ill-conditioned Mumford coordinates, e.g. near degree drop) -- rerun at higher N, do not widen tolerance (null_dim=0); deg_w=14: PrecisionExhaustedError: trust floor violated (half candidate deg_w=14): min_abs_prec=-106 < T=2e+10=68 (t=15, N=6200, loss_from_N=6306); refusing before pairing consumption -- abort and rerun the whole tree at higher N (repricing ladder N += 40, max 2 reruns), do not widen tolerance and do not resume across N (null_dim=0).  If the class is divisible (pairing vector 0) this is precision exhaustion -- rerun at higher N; an unverified half is never returned.
+EXIT:4
+export_DISCARD=absent
+CHAIN DONE 2026-12-21T16:57:24Z treeEXIT:4 export_DISCARD=slot-out/stoll_q_t15_subsetdiag16_32_v7_n6200_export_DISCARD.json subset-diag reps16,32 export-discarded GRH-conditional s=kerDim=5 isoUsed=0 no-cond2-claim
+Command exited with non-zero status 4
+	Command being timed: "python3 -u drafts/t15_b_gha_wrapper.py"
+	User time (seconds): 302.00
+	System time (seconds): 0.27
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 5:02.28
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 42908
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 6
+	Minor (reclaiming a frame) page faults: 59795
+	Voluntary context switches: 2987
+	Involuntary context switches: 3665
+	Swaps: 0
+	File system inputs: 400
+	File system outputs: 528
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 4
+elapsed_seconds: 303
+EXIT:4
