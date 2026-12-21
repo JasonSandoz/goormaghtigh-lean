@@ -63,7 +63,8 @@ SCRIPT = REPO / "drafts/t16_sgen_valuations.gp"
 SCRIPT_SHA = "ac991143332021ec9f9724f4e47bfeec78d80bf73314149e423fbc972e2abb30"
 EXPORT = REPO / "drafts/t16_selmer_fast_v3.json"
 EXPORT_SHA = "dc65c5c4fe9f9ca309f719a1c59afaf7f5806b2c76dac3cd864b2ff0e28bbe3a"
-GP = Path.home() / "miniforge3/envs/sage/bin/gp"
+import os, shutil
+GP = Path(os.environ.get("GP_BIN") or (Path.home() / "miniforge3/envs/sage/bin/gp" if (Path.home() / "miniforge3/envs/sage/bin/gp").exists() else shutil.which("gp") or "gp"))
 CAP_S = 300
 EXPECTED_RESULT = ("RESULT t16_valuations rankV=40 kerVdim=16 "
                    "permBlock=1 unitValsZero=1 decPinned=1")
