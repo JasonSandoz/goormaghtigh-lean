@@ -1,6 +1,9 @@
 import OAI.NumberTheory.Beal.Cyclic.Global
 import OAI.NumberTheory.Beal.Cyclic.Local
 import Mathlib.Data.Nat.Factorization.Basic
+import Mathlib.Data.ZMod.Basic
+import Mathlib.FieldTheory.Finite.Basic
+import Mathlib.Tactic.NormNum.Prime
 import Mathlib.FieldTheory.IsAlgClosed.Basic
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
@@ -3026,6 +3029,47 @@ is imported instead. -/
 def pronic19 : List ℕ :=
   [72, 132, 156, 240, 272, 380, 420, 552, 600, 756, 812, 992,
    1056, 1260, 1332, 1560, 1640, 1892, 1980]
+
+private lemma prime_dvd_x2x1 (x p : ℕ) (hp : p.Prime)
+    (h : p ∣ x ^ 2 + x + 1) : p = 3 ∨ p % 3 = 1 := by
+  have := Fact.mk hp
+  by_contra hcon
+  rw [not_or] at hcon
+  obtain ⟨h3, h1⟩ := hcon
+  have h2 : p % 3 = 2 := by
+    have hlt := Nat.mod_lt p (show 3 > 0 by norm_num)
+    interval_cases hr : p % 3
+    · exfalso
+      have h3p : 3 ∣ p := Nat.dvd_of_mod_eq_zero hr
+      exact h3 ((Nat.prime_dvd_prime_iff_eq (by norm_num) hp).mp h3p).symm
+    · exact absurd rfl h1
+    · rfl
+  have hx : (x : ZMod p) ^ 2 + x + 1 = 0 := by
+    have := (ZMod.natCast_eq_zero_iff (x ^ 2 + x + 1) p).mpr h
+    push_cast at this
+    exact this
+  have hx3 : (x : ZMod p) ^ 3 = 1 := by
+    have e : (x : ZMod p) ^ 3 - 1 =
+        ((x : ZMod p) - 1) * ((x : ZMod p) ^ 2 + x + 1) := by ring
+    rw [hx, mul_zero] at e
+    exact sub_eq_zero.mp e
+  have hx0 : (x : ZMod p) ≠ 0 := by
+    intro h0
+    rw [h0] at hx
+    simp at hx
+  have hferm := ZMod.pow_card_sub_one_eq_one hx0
+  obtain ⟨k, hk⟩ : ∃ k, p - 1 = 3 * k + 1 := ⟨p / 3, by omega⟩
+  rw [hk, pow_succ, pow_mul, hx3, one_pow, one_mul] at hferm
+  rw [hferm] at hx
+  have h3z : ((3 : ℕ) : ZMod p) = 0 := by
+    rw [← hx]
+    norm_num
+  rw [ZMod.natCast_eq_zero_iff] at h3z
+  exact h3 ((Nat.prime_dvd_prime_iff_eq hp (by norm_num)).mp h3z)
+
+theorem prime_factor_of_rawSol (s : RawSol) (p : ℕ) (hp : p.Prime)
+    (h : p ∣ s.x ^ 2 + s.x + 1) : p = 3 ∨ p % 3 = 1 :=
+  prime_dvd_x2x1 s.x p hp h
 /-! ## 1. Labelled inputs: exactly what is assumed
 
 Each field names the repo result that should discharge it.
@@ -3063,12 +3107,6 @@ structure BridgeInputs where
   conditionality enters — do not discharge it silently. -/
   closed_small_t : ∀ s : RawSol, 2000 < s.y → 4 ∣ s.y →
     s.t ≤ 5 → False
-  /-- Prime-factor condition on N = x^2+x+1: every prime divisor
-  is 3 or ≡ 1 (mod 3). Proved in lab/tree/R1.H2.R1.lean
-  reduction (x^3 ≡ 1 mod p, Fermat); restated here in RawSol
-  form. Used only for the y % 12 = 4 exclusion. -/
-  prime_factor : ∀ s : RawSol, ∀ p : ℕ, p.Prime →
-    p ∣ s.x ^ 2 + s.x + 1 → p = 3 ∨ p % 3 = 1
   /-- A number ≡ 2 (mod 3), > 1, has a prime factor ≡ 2 (mod 3)
   (product of residues: 0 impossible, 1s multiply to 1).
   Elementary; prove at integration or import from repo. -/
@@ -3155,7 +3193,7 @@ theorem not_mod12_four (H : BridgeInputs) (s : RawSol) :
     H.exists_prime_two_mod_three (s.y + 1) (by omega) (by omega)
   have hpN : p ∣ s.x ^ 2 + s.x + 1 :=
     dvd_trans hpdvd (dvd_N_of_heq s)
-  rcases H.prime_factor s p hp hpN with h | h <;> omega
+  rcases prime_factor_of_rawSol s p hp hpN with h | h <;> omega
 
 /-! ## 3. Slice membership
 

@@ -499,6 +499,7 @@ theorem dotF_succ_double (n u e : Nat) :
   have h1 : (2 * u) % 2 = 0 := by omega
   have h2 : (2 * u) / 2 = u := by omega
   rw [h1, h2]
+  simp
 
 /-- L6: vanishing against all unit masks, below the
 bound, forces zero.  The bound is sharp: dotF reads

@@ -91,6 +91,11 @@ Trigger: spawning any swarm agent. Brief must state, in order:
    to s=4 cond1=0, seven curves still s=1-only). A RESULT
    line lacking `s=` does not self-certify cond1 even
    when its verifier log asserts it — quote both together.
+   Preprint ids are venue-tagged (`arXiv:<id>`, journal,
+   etc.), never a bare number (swarm108/109). Fold briefs
+   pin the current % unconditional / % LTS and every span
+   fraction (`x/y` per curve) verbatim as-of spawn, so a
+   fold never re-derives or carries a stale headline.
 4. Certificate strength assembly consumes (exact gate:
    Branch B A(2) mod 3; Branch A alpha0-unit or c_e Newton
    polygon, j0 sets insufficient; one row gates all unknown
@@ -126,7 +131,10 @@ Trigger: spawning any swarm agent. Brief must state, in order:
    `FileNotFoundError: 'gap'` EXIT:1 without it
    (swarm18 below); a sheet naming the env python
    without the PATH prepend is incomplete, not copy-paste
-   ready.
+   ready. Logged/long python is always `python3 -u`
+   (unbuffered: START/heartbeat/RESULT flush live);
+   bare `python3` in a queue sheet is a brief defect
+   (swarm108/109).
 6. Budget: call counts x measured per-call price, cap,
    RESULT/EXIT line, log path, and verifier log path named
    up front; every brief names the exact log file(s) it
@@ -137,6 +145,21 @@ Trigger: spawning any swarm agent. Brief must state, in order:
    failure regardless of EXIT:0
    (wrapper greps RESULT, not exit code). A verifier PASS
    with no saved log file is unverified (swarm7 below).
+   Script docstrings carry the exact RESULT template
+   including `u=`, `v=`, `coords=` where those are the
+   payload — integration greps the docstring, never
+   reverse-engineers fields from a log (swarm108/109).
+   Cheap screens precede expensive slots: a logged
+   small-prime screen runs before any full search/CAS
+   it can filter or kill (unrun/failed = no slot, unless
+   the brief states why inapplicable), and enlarged-Γ
+   work first passes an arithmetic pre-screen (index,
+   generator/coordinate parity, span arithmetic from
+   exported data) — infeasible or forced outcome stops
+   the slot before staffing. A staging script prints
+   its exact copy-paste `--check` command in its
+   output/log header; staging without the printed
+   check command is incomplete, not staged.
    Star landing-discharge (swarm44 below): every star
    (norm-audit/iso/…) discharge is ONE line in the export
    verify log — `LANDING-DISCHARGE star=<name> curve=<t>
