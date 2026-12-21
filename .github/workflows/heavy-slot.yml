@@ -156,7 +156,7 @@ jobs:
               ;;
             sage)
               micromamba run -n sage-env sage --version | tee -a "$LOG"
-              /usr/bin/time -v $TO micromamba run -n sage-env sage -python "${{ inputs.target }}" ${{ inputs.args }} >>"$LOG" 2>&1
+              /usr/bin/time -v $TO micromamba run -n sage-env python3 -u "${{ inputs.target }}" ${{ inputs.args }} >>"$LOG" 2>&1
               ec=$?
               ;;
             *)
