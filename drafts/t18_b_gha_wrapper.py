@@ -23,6 +23,10 @@ precision exhaustion, EXIT:124 = inner-timeout wall; neither
 is a cond2 failure. Diag EXIT:0 prices prod Np only, authorises
 no prod launch. Caps frozen toy600/calib600/tree1800, gp-timeout600 tree.
 
+DISPATCH: --ref Goormaghtigh.goormaghtigh_conjecture.R1.H2 REQUIRED.
+Run 50853111127 dispatched on default R1.H1 (head 9ac88bc) where this
+file does not exist: EXIT:2 No such file, zero wrapper code ran.
+
 Exit contract: tree rc verbatim; preflight/gate 2; toy/calib rc
 propagates; shape mismatches 4. No arguments accepted.
 """
@@ -67,6 +71,7 @@ def utc():
 
 def fail(code, msg):
     print(f"GATE FAIL: {msg}", flush=True)
+    print(f"RESULT t18_b_wrapper pass=0 gate_fail=1 exit={code}", flush=True)
     raise SystemExit(code)
 
 
@@ -108,6 +113,10 @@ def preflight():
     except Exception:
         head = "unknown"
     print(f"head={head}", flush=True)
+    ref = os.environ.get("GITHUB_REF_NAME", "")
+    print(f"github_ref={ref or 'unset'}", flush=True)
+    if ref and ref != "Goormaghtigh.goormaghtigh_conjecture.R1.H2":
+        fail(2, f"wrong dispatch ref {ref}; redispatch --ref R1.H2")
     avail, swap = meminfo_mib()
     print(f"memAvailable={avail}Mi swapFree={swap}Mi", flush=True)
 
