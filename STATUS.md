@@ -5,6 +5,84 @@ link here and never contradict it. Working rules: `agents.md`.
 Labelled hypotheses: `OBLIGATIONS.md`. External references:
 `REFERENCES.md`.
 
+**As of 2026-12-21 ~12:15 PST (swarm109 headline fold of
+`drafts/swarm108_status_fold_draft.md`, updated with the
+swarm108 result sheets; supersedes the 09:11 headline
+below and the draft's ~83%/~57% where they conflict, all
+labels/ceilings otherwise stand). H2 OPEN ~84%
+unconditional / ~58% LTS-submittable (judgement,
+main-chat 12:15; 09:11 ~81%/~55% and draft ~83%/~57%
+are stale). Nothing solved, nothing uploadable. Landed
+since 09:11, ceilings whole: (1) t9 delta PAID STRONG,
+correction: bnfcertify cert=1, run 50854840015, EXIT:0,
+`RESULT t9_certify mode=diag cert=1 clgp=2 fu=8`,
+delta_class(t9)=0<=B=2, grh=0; t9 joins t4/t5/C7/t6/t8
+unconditional and its cond2 row de-conditions (STRONG
+only; WEAK <=B never does). STATUS 09:11/swarm103
+"t9 unpaid, delta_paid=0, D1 owed" is superseded, never
+quote it; swarm104 Louboutin/Odlyzko kills at t9 are
+moot as live work (cited_kill, excess >=71 bits).
+(2) BDDF numeric closes, delta_paid=0, grh=1, Poitou
+gate owed: t10 W=32.860>ceil 23.315 (50874508993
+EXIT:0), t11 33.708>29.931 (50862580735 EXIT:0), t12
+W_cert_lb=44.605>42.422 (148992 records bad=0;
+bnfcertify infeasible, diag cap600 EXIT:124), C13
+35.558>26.910 (50863239138 EXIT:0); paired scorer
+reproduced 3/3 (t10/t11/C13, swarm106). Open delta:
+t14,t15,t16,t17,t18,C19 (6 fields, grh=1); delta_unit=0
+and Slot V pay nothing toward delta_class. Shafarevich
+C13 killed (verdict=kill, shortfall=1). Poitou c0/pole
+pinned as transcribed (swarm106 RESULT, EXIT:0);
+swarm108 primary-fetch sheet: BDF08 citation verified,
+Miller identified (Acta Arith. 164), Hughes 2612.01388
+is not arXiv/peer-reviewed, equations still owed,
+primary_text_read=landing_page_only, poitou_owed=1,
+delta_paid=0 — the four numeric closes stay blocked on
+that one gate. (3) Enlarged-Gamma cond2 vacuous at
+C13+t15 only (orbit_cond2 EXIT:0, cond1_enlarged=1,1
+cond2_vacuous=1,1, mutations_rejected=14, q_computed=0,
+GRH=1,1; C13 [269] debt stands): t15 cond2 halving fork
+retired for cond2, C13 q-row stays primary; quotable
+only as tag=im_eq_pi2Gamma_enlarged, GRH=1, Stage-1.
+Independent verifier EXIT:0, mutations 46/46
+(swarm105); generator extension + staging bridge
+emitted (swarm107, 1748 lines, sha256 de60d0e1…,
+existing rows byte-unchanged), swarm108 preflight
+hashes + generator --check PASS EXIT:0 (77 theorems vs
+landed 69), Lean-UNCHECKED, main promotes serialized.
+(4) crack spans gap 1 on all hard slices, GRH-ambient,
+delta_paid=0, closes=0: t17 3/5->4/5 and t18 9/11->10/11
+via crack21 (dense ternary deg13-16, header Result
+EXIT:0), C19 4/6->5/6 via crack20 (sparse
+u=y^7-y^6-1, header Result EXIT:0); crack17-19/
+mumford_gap have no RESULT log in repo, outcomes
+unbanked. Swarm108 feasibility: enlarged-Gamma
+vacuity NO at t17/t18/C19 (span s-1, pi2 index-2 in
+im sigma, exactly one independent generator short;
+t17 also iso-gated) and NO structurally at t16
+(span_enlarged=1<kerDim=3, pi2_eq_im_sigma=0; t16 stays
+iso-then-halving lane). Span is not saturation, cond2,
+Coleman, or delta. (5) Coleman promotions still 0:
+swarm108 t8 audit — closest row, Stage-1 D0 + cond2
+finite layer banked, true_ann=0, lean_fused_ready=0,
+labels_missing=11 blocks fused promotion first, then
+m/rKnown pins, emission, serialized Lean, axiom gate,
+mutations. Phi t10: swarm108 per-row split spec only;
+prior shape EXIT:-9 OOM, do not retry same shape,
+Lean-unchecked. Assembly, pronic, LTS B1/B2/C1/C2,
+R3-held-last all stand. Next: main promotes enlarged
+bridge + serialized Lean/axioms; Poitou primary fetch
+then discharge the one named lemma (unlocks
+t10/t11/t12/C13 together); one more independent
+generator at each of t17/t18/C19; BDDF numeric
+t14-t18/C19; Coleman true-Ann; assembly 6->7->4.
+Jason decisions owed: R6 still deferred (only if
+Poitou dies), t10 quotient cap900 recommend drop,
+any cap raise for crack/BDDF slots (caps frozen,
+none extended by this fold), R3 held last. Status
+every 5 min per Jason 09:01. No git/Lean/heavy/GHA/CAS
+run for this fold.**
+
 **As of 2026-12-21 ~09:11 PST (execution fold,
 `drafts/status_0911_fold.py`; head `78f404a` pushed on
 R1.H2; supersedes the 09:09 headline where it

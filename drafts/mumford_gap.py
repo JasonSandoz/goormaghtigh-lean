@@ -25,13 +25,14 @@ three exact spaces at the eight gap slices:
    coefficients in [-1,1] and linears with coefficients in [-3,3].
    Calibration: sum of D_u over all factors (with multiplicity) is
    div(X - v) = 0 in J(Q), checked in local coordinates per v.
-2. Degree-2 Mumford box |a|,|b| <= 120 (crack4 was 50, and never ran
+2. Degree-2 Mumford box |a|,|b| <= 200 (crack4 was 50, and never ran
    at t10..t16): u = y^2+a*y+b separable, exact norm/trace square
    test for v = c*y+d (crack4.solve_v), every hit verified by
    polynomial division.  Remainder f_t mod u via binary powering in
    the quadratic algebra + geometric-sum solve (u(1)=0 line falls
    back to the O(t) recurrence).
-3. Degree-3 box |coeffs| <= 8 and degree-4 box |coeffs| <= 5 for
+3. Degree-3 box |coeffs| <= 16, degree-4 box |coeffs| <= 8 and
+   degree-5 box |coeffs| <= 3 for
    monic u: w = f_t mod u must be a square in Q[y]/(u), so Norm(w)
    (exact determinant of multiplication-by-w) must be a nonnegative
    rational square -- a strong exact filter.  Candidates passing it
@@ -77,9 +78,10 @@ from sympy import Poly, symbols, factor_list  # noqa: E402
 
 Y = symbols('y')
 GAP_SLICES = [10, 11, 12, 14, 16, 17, 18, 19]
-BOX2 = 120
-BOX3 = 8
-BOX4 = 5
+BOX2 = 200
+BOX3 = 16
+BOX4 = 8
+BOX5 = 3
 
 
 def f_coeffs(t):
@@ -114,6 +116,7 @@ class Slice:
         self.local_dim = 2 * t + 1
         self.aamb = [[amb_coords[j][i] for j in range(self.amb_dim)]
                      for i in range(self.local_dim)]
+        self._beta_cache = {}
         # orbit span (recomputed, not trusted from summary)
         self.orbit_local = []
         self.orbit_kernel = []
@@ -133,15 +136,19 @@ class Slice:
 
     def coords_of_beta(self, beta):
         """(local coords, kernel coords or None) for delta = beta(z)."""
+        key = tuple(beta)
+        if key in self._beta_cache:
+            return self._beta_cache[key]
         local = self.ring.coords_of_poly(beta)
         sol = oc.f2_solve(self.aamb, local)
         if sol is None:
-            return local, None          # outside exported ambient span
-        pairing = oc.mat_vec(self.pair_mat, sol[0])
-        sol_c = oc.f2_solve(self.sigma_mat, pairing)
-        if sol_c is None:
-            return local, None          # outside exported kernel span
-        return local, sol_c[0]
+            out = (local, None)         # outside exported ambient span
+        else:
+            pairing = oc.mat_vec(self.pair_mat, sol[0])
+            sol_c = oc.f2_solve(self.sigma_mat, pairing)
+            out = (local, None if sol_c is None else sol_c[0])
+        self._beta_cache[key] = out
+        return out
 
     def beta_of_u(self, u_coeffs):
         """delta mod squares for monic u (coeffs low->high, Fractions)."""
@@ -264,7 +271,7 @@ def search_deg2(sl):
                 assert verify_divides(t, a, b, c, d), (t, a, b, c, d)
                 u = [Fraction(b), Fraction(a), Fraction(1)]
                 local, kernel, new_local, new_kernel = sl.score_u(u)
-                hits.append((a, b, c, d, new_local, new_kernel))
+                hits.append((a, b, c, d, new_local, new_kernel, kernel))
     return tested, hits
 
 
@@ -340,8 +347,85 @@ def norm_in_algebra(w, u):
     return det_int(mat)
 
 
+def reconstruct_v_numeric(t, u, w):
+    """Numeric sqrt in Q[y]/(u) + rational recognition; exact verify.
+    Returns list of v coeff lists, or None if recognition fails."""
+    import cmath
+    import itertools as _it
+    m = len(u) - 1
+    # roots of u via numpy if available, else sympy nroots
+    try:
+        import numpy as np
+        roots = [complex(r) for r in np.roots([float(c) for c in u[::-1]])]
+    except Exception:
+        from sympy import Poly as _P, nroots as _nr
+        roots = [complex(r) for r in _nr(_P(sum(c * Y ** i for i, c in enumerate(u)), Y))]
+    if len(roots) != m:
+        return None
+    # distinct roots?
+    for i in range(m):
+        for j in range(i + 1, m):
+            if abs(roots[i] - roots[j]) < 1e-6:
+                return None
+    wvals = [sum(w[i] * r ** i for i in range(m)) for r in roots]
+    sq = [cmath.sqrt(x) for x in wvals]
+    out = []
+    # Vandermonde inverse via numpy / manual Gaussian elimination
+    for signs in _it.product([1, -1], repeat=m):
+        vals = [s * x for s, x in zip(signs, sq)]
+        # solve sum_i v_i r^i = vals (complex linear system, m<=4)
+        A = [[r ** i for i in range(m)] + [vals[k]]
+             for k, r in enumerate(roots)]
+        ok = True
+        for col in range(m):
+            piv = max(range(col, m), key=lambda rr: abs(A[rr][col]))
+            if abs(A[piv][col]) < 1e-9:
+                ok = False
+                break
+            A[col], A[piv] = A[piv], A[col]
+            for rr in range(m):
+                if rr != col:
+                    factor = A[rr][col] / A[col][col]
+                    for cc in range(col, m + 1):
+                        A[rr][cc] -= factor * A[col][cc]
+        if not ok:
+            continue
+        coeffs = []
+        for i in range(m):
+            val = A[i][m] / A[i][i]
+            if abs(val.imag) > 1e-6:
+                ok = False
+                break
+            coeffs.append(Fraction(val.real).limit_denominator(1000))
+        if not ok:
+            continue
+        if mul_mod_monic(coeffs, coeffs, u) == [Fraction(x) for x in w]:
+            if coeffs not in out:
+                out.append(coeffs)
+    return out
+
+
 def reconstruct_v(t, u, w):
-    """Solve v^2 = w in Q[y]/(u) exactly via sympy; list of v coeffs."""
+    """Solve v^2 = w in Q[y]/(u); numeric+recognition, sympy fallback."""
+    numeric = reconstruct_v_numeric(t, u, w)
+    if numeric:
+        # exact division verification, same as sympy path below
+        m = len(u) - 1
+        for coeffs in numeric:
+            num = [Fraction(-c) for c in f_coeffs(t)]
+            for i, xi in enumerate(coeffs):
+                for j, xj in enumerate(coeffs):
+                    if i + j >= len(num):
+                        num += [Fraction(0)] * (i + j - len(num) + 1)
+                    num[i + j] += xi * xj
+            rem = num[:]
+            for k in range(len(rem) - 1, m - 1, -1):
+                c = rem[k]
+                if c:
+                    for j in range(m + 1):
+                        rem[k - m + j] -= c * u[j]
+            assert all(x == 0 for x in rem[:m]), (t, u, coeffs)
+        return numeric
     from sympy import symbols as syms, solve as sym_solve, Rational
     m = len(u) - 1
     xs = syms('x0:%d' % m)
@@ -384,20 +468,28 @@ def search_deg_m(sl, m, box):
     tested = norm_pass = 0
     hits = []
     for coeffs in itertools.product(range(-box, box + 1), repeat=m):
+        if coeffs[0] == 0:
+            continue    # y factor: components already searched / D0 multiples
         u = list(coeffs) + [1]
         tested += 1
         w = remainder_mod_monic(t, u)
         if all(x == 0 for x in w):
-            hits.append((u, 'ramified_w0', None, None))
+            hits.append((u, 'ramified_w0', None, None, None))
             continue
         nrm = norm_in_algebra(w, u)
         if is_square_int(nrm) is None:
             continue
         norm_pass += 1
+        # reducible / nonseparable u: components are lower-degree
+        # divisors (searched in smaller boxes) or D0 multiples; only
+        # irreducible u can give a genuinely new degree-m class here.
+        fl = factor_list(Poly(sum(c * Y ** i for i, c in enumerate(u)), Y))
+        if len(fl[1]) != 1 or fl[1][0][1] != 1:
+            continue
         for v in reconstruct_v(t, u, w):
             uf = [Fraction(c) for c in u]
             local, kernel, new_local, new_kernel = sl.score_u(uf)
-            hits.append((u, v, new_local, new_kernel))
+            hits.append((u, v, new_local, new_kernel, kernel))
     return tested, norm_pass, hits
 
 
@@ -417,8 +509,9 @@ def main():
         assert norm_in_algebra(yv, u) == (-1) ** m * u[0], u
     print('self_test fast_remainder=1 norm_y=1 slices=%s' % GAP_SLICES)
 
+    slices = [int(x) for x in sys.argv[1:]] or GAP_SLICES
     summary = {}
-    for t in GAP_SLICES:
+    for t in slices:
         sl = Slice(t)
         print(f't={t} kerDim={sl.ker_dim} isoUsed={sl.export.get("isoUsed")} '
               f'orbit_span={sl.span_kernel} gap={sl.gap}')
@@ -433,9 +526,9 @@ def main():
         raising2 = [h for h in hits2 if h[4] > sl.span_local]
         print(f'  deg2 box={BOX2} tested={tested2} hits={len(hits2)} '
               f'span_raising={len(raising2)}')
-        for a, b, c, d, nl, nk in hits2:
+        for a, b, c, d, nl, nk, kc in hits2:
             print(f'    deg2 t={t} u=y^2+({a})y+({b}) v=({c})y+({d}) '
-                  f'new_local_span={nl} new_kernel_span={nk}')
+                  f'new_local_span={nl} new_kernel_span={nk} coords={kc}')
         tested3, np3, hits3 = search_deg_m(sl, 3, BOX3)
         raising3 = [h for h in hits3 if h[2] is not None and h[2] > sl.span_local]
         print(f'  deg3 box={BOX3} tested={tested3} norm_pass={np3} '
@@ -448,19 +541,27 @@ def main():
               f'hits={len(hits4)} span_raising={len(raising4)}')
         for h in hits4:
             print(f'    deg4 t={t} {h}')
+        tested5, np5, hits5 = search_deg_m(sl, 5, BOX5)
+        raising5 = [h for h in hits5 if h[2] is not None and h[2] > sl.span_local]
+        print(f'  deg5 box={BOX5} tested={tested5} norm_pass={np5} '
+              f'hits={len(hits5)} span_raising={len(raising5)}')
+        for h in hits5:
+            print(f'    deg5 t={t} {h}')
         summary[t] = dict(gap=sl.gap, span=sl.span_kernel, ker=sl.ker_dim,
                           vf_hits=len(vf['hits']), deg2_hits=len(hits2),
                           deg2_raising=len(raising2),
                           deg3_hits=len(hits3), deg3_raising=len(raising3),
-                          deg4_hits=len(hits4), deg4_raising=len(raising4))
+                          deg4_hits=len(hits4), deg4_raising=len(raising4),
+                          deg5_hits=len(hits5), deg5_raising=len(raising5))
         print(f'  elapsed={time.time() - t_start:.1f}s')
 
     total_raising = sum(s['vf_hits'] + s['deg2_raising'] + s['deg3_raising']
-                        + s['deg4_raising'] for s in summary.values())
+                        + s['deg4_raising'] + s['deg5_raising']
+                        for s in summary.values())
     print('RESULT mumford_gap '
           + ' '.join(f"t{t}:span{summary[t]['span']}/ker{summary[t]['ker']}"
-                     f"/gap{summary[t]['gap']}" for t in GAP_SLICES)
-          + f' box2={BOX2} box3={BOX3} box4={BOX4}'
+                     f"/gap{summary[t]['gap']}" for t in slices)
+          + f' box2={BOX2} box3={BOX3} box4={BOX4} box5={BOX5}'
           + f' span_raising_hits={total_raising}'
           + ' delta_paid=0 closes=0 grh_labels_whole=1')
     print('Friction footer: gap slices were quoted from orbit span vs '

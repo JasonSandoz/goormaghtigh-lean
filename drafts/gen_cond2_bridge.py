@@ -51,6 +51,20 @@ re-running from the same inputs is byte-identical and --check proves it.
 The C7/C13 data/theorem sections reproduce the pre-extension file
 byte-identically; only the header (which now names this generator) and
 any new t6/t8 sections differ (design section 1).
+
+Enlarged-Gamma extension (drafts/swarm105_orbit_cond2_lean_bridge_spec.md,
+tag im_eq_pi2Gamma_enlarged, C13 basis D0,D5 and t15 basis
+D0,D3,D6,D9,D15 only): pass BOTH --c13-enlarged-selmer +
+--c13-enlarged-orbit and/or --t15-enlarged-selmer + --t15-enlarged-orbit
+(orbit artefact = drafts/swarm105_orbit_cond2_verify.json, the
+independent verifier output; Selmer files sha256-pinned in ENLARGED
+below and passed in, never transcribed pins) alongside the canonical
+q curves.  q is not computed for this route: a supplied
+--*-enlarged-q, or a qSet/Y/q_computed field in either enlarged
+input, is a labelled refusal (S1b not applicable).  Without the
+enlarged flags the output is byte-identical to the pre-extension
+bridge; with them only the header and the enlarged sections differ
+(C13 reuses sigmaCols13/sigmaD0_13/zero27, zero duplicated defs).
 """
 
 import argparse
@@ -207,6 +221,53 @@ CURVES = {
 }
 ORDER = ["c7", "c13", "t6", "t8", "t5", "c19", "t12", "t14", "t10", "t11", "t4"]
 CERTIFY_BACKED = {"t5", "t6", "t8"}
+
+# Enlarged-Gamma specs (swarm105 spec sections 0-2).  Exactly two
+# slices; no silent generalisation to t16/t17/t18.  basis_coords pins
+# every basis vector except t15 D0, which is read from the Selmer
+# export d0Coords and pinned in the header at emit (spec section 1).
+ENLARGED = {
+    "c13": dict(
+        key="c13", display="C13", suffix="13", infix="c13", t=13,
+        branch="B", local_dim=27, expected_ker_dim=2,
+        tag="im_eq_pi2Gamma_enlarged",
+        expected_selmer_sha256=(
+            "b7140d9146aeb5c4212e2a4f5d2faf2af98e95d38ef09ae69006192"
+            "fafd5967e"),
+        expected_omitted=[269], expected_iso_used=0,
+        expected_ker_dim_upper=2,
+        expected_certify_mode=0, expected_certify_result=0,
+        basis=["D0", "D5"],
+        basis_coords={"D0": [1, 1], "D5": [1, 0]},
+        nonbasis_coords={"D23": [1, 1], "D25": [0, 1]},
+        orbit_meta={"5": (["A"], 4), "23": (["B"], 22),
+                    "25": (["A"], 20)},
+        reuse_sigma=True,
+    ),
+    "t15": dict(
+        key="t15", display="t15", suffix="15", infix="t15", t=15,
+        branch="A", local_dim=31, expected_ker_dim=5,
+        tag="im_eq_pi2Gamma_enlarged",
+        expected_selmer_sha256=(
+            "ab73496125d116a0eee7b9d2da5c62e952fbc0bd84cc0cb8538ac11"
+            "2fcbbd2c3"),
+        expected_omitted=[], expected_iso_used=0,
+        expected_ker_dim_upper=5,
+        expected_certify_mode=0, expected_certify_result=0,
+        basis=["D0", "D3", "D6", "D9", "D15"],
+        basis_coords={"D3": [0, 1, 1, 1, 0], "D6": [1, 0, 0, 0, 0],
+                      "D9": [0, 0, 0, 1, 1], "D15": [0, 0, 1, 0, 0]},
+        nonbasis_coords={"D27": [0, 0, 0, 1, 0],
+                         "D29": [0, 1, 1, 1, 1],
+                         "D30": [1, 1, 0, 0, 0]},
+        orbit_meta={"3": (["B", "C"], 2), "6": (["C"], 2),
+                    "9": (["B"], 6), "15": (["C"], 8),
+                    "27": (["B"], 18), "29": (["A"], 28),
+                    "30": (["C"], 8)},
+        reuse_sigma=False,
+    ),
+}
+ENLARGED_ORDER = ["c13", "t15"]
 
 
 # --------------------------------------------------------------------------
@@ -385,6 +446,8 @@ def validate_selmer(spec, path, warnings):
         certify_log=prov.get("certifyLog"),
         ker_dim_upper=data.get("kerDimUpper"),
         ker_dim_no_iso=data.get("kerDimNoIsoRows"),
+        omitted_model_bad_primes=data.get("omittedModelBadPrimes"),
+        ker_sigma_dim=sigma.get("kerSigmaDim"),
     )
 
 
@@ -705,6 +768,218 @@ def build_selmer_only_curve(spec, selmer, warnings):
     return curve
 
 
+
+# --------------------------------------------------------------------------
+# Enlarged-Gamma validation + simulation (swarm105 spec sections 1, 2, 4)
+# --------------------------------------------------------------------------
+
+def _refuse_q_fields(obj, what, path=""):
+    """Spec section 2: enlarged rows refuse a present q-set, anywhere."""
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            if k in ("qSet", "Y"):
+                raise Refuse(
+                    f"E2 {what}: qSet/Y field present at {path}{k} -- "
+                    "enlarged route computes no q; S1b must stay "
+                    "not-applicable, refusing")
+            if k == "cond2_tag" and v == "q_computed":
+                raise Refuse(
+                    f"E2 {what}: cond2_tag=q_computed at {path}{k} -- "
+                    "not an enlarged input, refusing")
+            _refuse_q_fields(v, what, f"{path}{k}.")
+    elif isinstance(obj, list):
+        for i, v in enumerate(obj):
+            _refuse_q_fields(v, what, f"{path}[{i}].")
+
+
+def validate_enlarged(key, selmer_path, orbit_path, warnings):
+    """Build one enlarged slice from its two pinned inputs, or refuse.
+
+    The orbit artefact (independent verifier output) is cross-checked
+    field by field and never trusted for span/pi2/im-sigma: those are
+    re-derived here from the Selmer export + pinned basis coords.
+    """
+    if key not in ENLARGED:
+        raise Refuse(f"E2 enlarged: slice {key!r} not in spec table "
+                     f"{ENLARGED_ORDER}; no silent generalisation")
+    spec = ENLARGED[key]
+    name, s, d = spec["display"], spec["expected_ker_dim"], \
+        spec["local_dim"]
+    selmer = validate_selmer(spec, selmer_path, warnings)
+    _refuse_q_fields(load_json(selmer_path, f"{name} Selmer", []),
+                     f"{name}-enlarged Selmer {selmer_path}")
+    if selmer["sha256"] != spec["expected_selmer_sha256"]:
+        raise Refuse(f"E1 {name}-enlarged: Selmer sha256="
+                     f"{selmer['sha256']} != spec pin "
+                     f"{spec['expected_selmer_sha256']} ({selmer_path})")
+    if selmer["ker_dim_upper"] != s or selmer["ker_sigma_dim"] != 0:
+        raise Refuse(f"E2 {name}-enlarged: kerDimUpper="
+                     f"{selmer['ker_dim_upper']!r} kerSigmaDim="
+                     f"{selmer['ker_sigma_dim']!r} != {s}/0 (label "
+                     "flip; emit refused until main re-prices)")
+    if selmer["omitted_model_bad_primes"] != spec["expected_omitted"]:
+        raise Refuse(f"E2 {name}-enlarged: omittedModelBadPrimes="
+                     f"{selmer['omitted_model_bad_primes']!r} != "
+                     f"{spec['expected_omitted']!r} (label flip)")
+    if len(selmer["labels"]) != d or \
+            len(set(selmer["labels"])) != d:
+        raise Refuse(f"E1 {name}-enlarged: testLabels not {d} "
+                     "distinct strings")
+
+    orbit = load_json(orbit_path, f"{name} orbit artefact", warnings)
+    _refuse_q_fields(orbit, f"{name}-enlarged orbit {orbit_path}")
+    if orbit.get("schema") != "swarm105_orbit_cond2_verify/v1" or \
+            orbit.get("imports_orbit_coords_or_cond2") != 0 or \
+            not (type(orbit.get("mutations_rejected")) is int
+                 and orbit["mutations_rejected"] >= 1):
+        raise Refuse(f"E1 {name}-enlarged: orbit artefact schema/"
+                     "independence/mutations header not the discharged "
+                     f"verifier shape: schema={orbit.get('schema')!r} "
+                     "imports="
+                     f"{orbit.get('imports_orbit_coords_or_cond2')!r} "
+                     f"mutations={orbit.get('mutations_rejected')!r}")
+    sl = (orbit.get("slices") or {}).get(str(spec["t"]))
+    if not isinstance(sl, dict):
+        raise Refuse(f"E1 {name}-enlarged: orbit artefact has no "
+                     f"slices[{spec['t']}]")
+    labels = sl.get("labels") or {}
+    want_labels = {"GRH": 1, "certifyResult": 0, "isoUsed": 0,
+                   "omittedModelBadPrimes": spec["expected_omitted"],
+                   "q_computed": 0, "tag": spec["tag"]}
+    if labels != want_labels:
+        raise Refuse(f"E2 {name}-enlarged: orbit labels {labels!r} != "
+                     f"{want_labels!r} (tag/q/GRH/certify/iso/omitted "
+                     "label flip)")
+    if sl.get("t") != spec["t"] or sl.get("branch") != spec["branch"] \
+            or sl.get("kerDim") != s or sl.get("local_dim") != d \
+            or sl.get("export_sha256") != selmer["sha256"] \
+            or sl.get("d0_coords") != selmer["d0_coords"] \
+            or sl.get("sigmaD0") != selmer["sigma_d0"]:
+        raise Refuse(f"E1 {name}-enlarged: orbit slice t/branch/"
+                     "kerDim/local_dim/export_sha256/d0_coords/"
+                     "sigmaD0 disagrees with Selmer export")
+    if sl.get("basis") != spec["basis"]:
+        raise Refuse(f"E2 {name}-enlarged: basis {sl.get('basis')!r} "
+                     f"!= spec basis {spec['basis']!r} (name/order; "
+                     "non-basis orbit divisors are never promoted)")
+    gamma = []
+    for bname in spec["basis"]:
+        want = selmer["d0_coords"] if bname == "D0" and \
+            "D0" not in spec["basis_coords"] else \
+            spec["basis_coords"][bname]
+        got = (sl.get("basis_coords") or {}).get(bname)
+        if got != want or (sl.get("coords") or {}).get(bname) != want:
+            raise Refuse(f"E2 {name}-enlarged: basis coords {bname}="
+                         f"{got!r} != pinned {want!r}")
+        gamma.append(list(want))
+    for bname, want in spec["nonbasis_coords"].items():
+        if (sl.get("coords") or {}).get(bname) != want:
+            raise Refuse(f"E2 {name}-enlarged: non-basis check coords "
+                         f"{bname}={(sl.get('coords') or {}).get(bname)!r}"
+                         f" != pinned {want!r} (relation/calibration)")
+    orbit_meta = sl.get("orbit") or {}
+    if set(orbit_meta) != set(spec["orbit_meta"]):
+        raise Refuse(f"E1 {name}-enlarged: orbit divisor set "
+                     f"{sorted(orbit_meta)} != {sorted(spec['orbit_meta'])}")
+    for dstr, (fams, phi) in spec["orbit_meta"].items():
+        entry = orbit_meta[dstr]
+        cname = f"D{dstr}"
+        want_coords = (spec["basis_coords"].get(cname)
+                       or spec["nonbasis_coords"].get(cname))
+        if entry.get("d") != int(dstr) or \
+                entry.get("families") != fams or \
+                entry.get("phi") != phi or \
+                entry.get("coords") != want_coords or \
+                entry.get("pairing") != combo(selmer["cols"],
+                                              want_coords):
+            raise Refuse(f"E1 {name}-enlarged: orbit {cname} "
+                         "d/families/phi/coords/pairing disagrees "
+                         "with spec table / sigma*coords "
+                         f"({fams}, phi={phi}, {want_coords})")
+    # Relations A/B in coords: sum over each family = d0Coords.
+    for fam in ("A", "B"):
+        acc = [0] * s
+        for dstr, (fams, _phi) in spec["orbit_meta"].items():
+            if fam in fams:
+                c = (sl["coords"])[f"D{dstr}"]
+                acc = [a ^ b for a, b in zip(acc, c)]
+        if acc != selmer["d0_coords"]:
+            raise Refuse(f"E4 {name}-enlarged: relation {fam} coords "
+                         f"sum {acc} != d0Coords "
+                         f"{selmer['d0_coords']} (D0 calibration)")
+    cols, zero = selmer["cols"], [0] * d
+    if combo(cols, selmer["d0_coords"]) != selmer["sigma_d0"]:
+        raise Refuse(f"E4 {name}-enlarged: D0 calibration combo"
+                     "(sigmaCols, d0Coords) != sigmaD0")
+    if gf2_rank(gamma) != s:
+        raise Refuse(f"E4 {name}-enlarged: basis coords rank "
+                     f"{gf2_rank(gamma)} != s={s} (non-spanning basis)")
+    coeffs = all_coeffs(s)
+    span = sorted({tuple(combo(gamma, c)) for c in coeffs})
+    if span != sorted({tuple(c) for c in coeffs}):
+        raise Refuse(f"E4 {name}-enlarged: span(gammaCoords) != F2^{s}")
+    pi2 = sorted({tuple(combo(cols, combo(gamma, c)))
+                  for c in coeffs})
+    im = sorted({tuple(combo(cols, c)) for c in coeffs})
+    if pi2 != im or len(pi2) != 2 ** s:
+        raise Refuse(f"E4 {name}-enlarged: pi2(Gamma_enlarged) != "
+                     f"im(sigma) as sets ({len(pi2)} vs {len(im)}, "
+                     f"want {2 ** s}; old pi2(<D0>) has 2)")
+    for field, mine in (("pi2_enlarged", pi2), ("im_sigma", im)):
+        theirs = sl.get(field)
+        if not isinstance(theirs, list) or \
+                sorted(tuple(v) for v in theirs) != mine or \
+                len(theirs) != len(mine):
+            raise Refuse(f"E4 {name}-enlarged: artefact {field} "
+                         "enumeration (drop/duplicate/old-pi2 "
+                         "substitution) != recomputed enumeration")
+    if sl.get("span_enlarged") != s or \
+            sl.get("pi2_eq_im_sigma") != 1 or \
+            sl.get("cond1_enlarged") != 1 or \
+            sl.get("cond2_vacuous_enlarged") != 1:
+        raise Refuse(f"E1 {name}-enlarged: artefact span/pi2_eq/"
+                     "cond1/cond2 verdict fields not all discharged")
+    row = dict(spec=spec, selmer=selmer, orbit_path=orbit_path,
+               orbit_sha256=sha256_file(orbit_path),
+               mutations_rejected=orbit["mutations_rejected"],
+               s=s, cols=cols, sigma_d0=selmer["sigma_d0"], zero=zero,
+               gamma=gamma, pi2=[list(v) for v in pi2],
+               im=[list(v) for v in im],
+               d0_coords=list(selmer["d0_coords"]))
+    simulate_enlarged(row)
+    return row
+
+
+def simulate_enlarged(row):
+    """Spec section 4: simulate every emitted enlarged theorem."""
+    spec, s, d = row["spec"], row["s"], row["spec"]["local_dim"]
+    name = spec["display"]
+    coeffs = all_coeffs(s)
+    span = [combo(row["gamma"], c) for c in coeffs]
+
+    def need(cond, what):
+        if not cond:
+            raise Refuse(f"E5 {name}-enlarged: simulation of {what} "
+                         "is FALSE; refusing to emit")
+
+    need(all(len(c) == d for c in row["cols"]) and len(row["cols"]) == s
+         and all(len(v) == s for v in row["gamma"])
+         and len(row["gamma"]) == s
+         and all(len(v) == d for v in row["pi2"])
+         and len(row["pi2"]) == 2 ** s
+         and len({tuple(v) for v in row["pi2"]}) == 2 ** s
+         and all(len(v) == d for v in row["im"])
+         and len(row["im"]) == 2 ** s
+         and len({tuple(v) for v in row["im"]}) == 2 ** s,
+         f"shape_{spec['infix']}_enlarged")
+    need(all(c in span for c in coeffs),
+         f"span_gamma_{spec['infix']}_enlarged_eq_univ")
+    need(all(combo(row["cols"], c) != row["zero"] or c in span
+             for c in coeffs), f"cond1_{spec['infix']}_enlarged")
+    need(row["im"] == row["pi2"],
+         f"cond2_{spec['infix']}_im_eq_pi2Gamma_enlarged")
+
+
 # --------------------------------------------------------------------------
 # Lean emission.  Templates reproduce the C7/C13 sections byte-identically
 # and instantiate the design section 2 shape for t6/t8.
@@ -969,6 +1244,97 @@ def cond2_theorems(curve):
     return out
 
 
+def enlarged_section(row):
+    """Data defs + four theorems for one enlarged slice (spec 3/5).
+
+    C13 reuses sigmaCols13/sigmaD0_13/zero27 from the q_computed row
+    (render asserts byte-equality of what would be emitted); t15
+    emits sigmaCols15/sigmaD0_15 fresh.  No enlarged q-set def and
+    no testLabels analogue: absence is the point (spec section 3).
+    """
+    spec, sfx, s, d = row["spec"], row["spec"]["suffix"], row["s"], \
+        row["spec"]["local_dim"]
+    infix = spec["infix"]
+    fams = ", ".join(
+        b if b == "D0" else
+        f"{b} ({'/'.join(spec['orbit_meta'][b[1:]][0])}, "
+        f"phi={spec['orbit_meta'][b[1:]][1]})"
+        for b in spec["basis"])
+    out = [f"/-! ## Enlarged Gamma: {spec['display']} "
+           f"(localDim {d}, s = {s}, kerSigmaDim = 0)\n"
+           "    tag = im_eq_pi2Gamma_enlarged, q_computed = 0; "
+           "GRH-ambient,\n"
+           "    Stage-1 not true-annihilator (see header ceilings). "
+           "Basis-only\n"
+           f"    Gamma_enlarged = <{', '.join(spec['basis'])}>; "
+           "non-basis orbit\n"
+           "    divisors are relation/calibration checks, not "
+           "generators. -/"]
+    if not spec["reuse_sigma"]:
+        out += ["", f"/-- Columns of \u03c3 at {spec['display']} "
+                "(enlarged row; no q export). -/",
+                vec_list_def(f"sigmaCols{sfx}", "List (List Bool)",
+                             row["cols"]),
+                "", f"/-- \u03c3(D0) at {spec['display']}, "
+                f"d0Coords = {row['d0_coords']}. -/",
+                f"def sigmaD0_{sfx} : List Bool :=",
+                f"  {bools(row['sigma_d0'])}"]
+    out += ["",
+            f"/-- Basis coords of Gamma_enlarged at {spec['display']}: "
+            f"{fams};\n    basis-only Gamma_enlarged, S1c wording in "
+            "header. -/",
+            vec_list_def(f"gammaCoords{sfx}Enlarged",
+                         "List (List Bool)", row["gamma"]),
+            "",
+            f"/-- pi2(Gamma_enlarged) at {spec['display']}: sorted "
+            f"enumeration,\n    {2 ** s} vectors of length {d}. -/",
+            vec_list_def(f"pi2Gamma{sfx}Enlarged", "List (List Bool)",
+                         row["pi2"]),
+            "",
+            f"/-- im(sigma) at {spec['display']}: sorted enumeration, "
+            f"{2 ** s} vectors\n    of length {d}. -/",
+            vec_list_def(f"imSigma{sfx}", "List (List Bool)",
+                         row["im"]),
+            "",
+            f"theorem shape_{infix}_enlarged :\n"
+            f"    (\u2200 col \u2208 sigmaCols{sfx}, col.length = {d}) "
+            "\u2227\n"
+            f"    sigmaCols{sfx}.length = {s} \u2227\n"
+            f"    (\u2200 v \u2208 gammaCoords{sfx}Enlarged, "
+            f"v.length = {s}) \u2227\n"
+            f"    gammaCoords{sfx}Enlarged.length = {s} \u2227\n"
+            f"    (\u2200 v \u2208 pi2Gamma{sfx}Enlarged, "
+            f"v.length = {d}) \u2227\n"
+            f"    pi2Gamma{sfx}Enlarged.length = {2 ** s} \u2227 "
+            f"pi2Gamma{sfx}Enlarged.Nodup \u2227\n"
+            f"    (\u2200 v \u2208 imSigma{sfx}, v.length = {d}) "
+            "\u2227\n"
+            f"    imSigma{sfx}.length = {2 ** s} \u2227 "
+            f"imSigma{sfx}.Nodup := by\n"
+            "  decide +kernel",
+            "",
+            f"theorem span_gamma_{infix}_enlarged_eq_univ :\n"
+            f"    \u2200 c \u2208 allCoeffs {s},\n"
+            f"      c \u2208 (allCoeffs {s}).map "
+            f"(combo gammaCoords{sfx}Enlarged) := by\n"
+            "  decide +kernel",
+            "",
+            f"theorem cond1_{infix}_enlarged :\n"
+            f"    \u2200 c \u2208 allCoeffs {s}, combo sigmaCols{sfx} "
+            f"c = zero{d} \u2192\n"
+            f"      c \u2208 (allCoeffs {s}).map "
+            f"(combo gammaCoords{sfx}Enlarged) := by\n"
+            "  decide +kernel",
+            "",
+            f"/-- Headline at {spec['display']}: pi2(Gamma_enlarged) "
+            "= im(sigma) as\n    sorted lists; cond2 for every q-set "
+            "follows at the S1c layer,\n    not in this file. -/",
+            f"theorem cond2_{infix}_im_eq_pi2Gamma_enlarged :\n"
+            f"    imSigma{sfx} = pi2Gamma{sfx}Enlarged := by\n"
+            "  decide +kernel"]
+    return "\n".join(out)
+
+
 DEFS_TEMPLATE = """namespace GoormaghtighH2StollCond2
 
 /-- Coordinatewise xor of two F\u2082 vectors (zipWith; lengths are
@@ -1082,10 +1448,13 @@ LEGACY_FOOTERS = '''/-
 '''
 
 
-def header_text(curves, warnings):
+def header_text(curves, warnings, enlarged=()):
     names = ", ".join(c["spec"]["display"] for c in curves)
     lines = []
-    lines.append(f"  H2 Stoll cond1/cond2 finite layer, curves {names}.")
+    lines.append(f"  H2 Stoll cond1/cond2 finite layer, curves {names}"
+                 + (" + enlarged-Gamma rows "
+                    + ", ".join(r["spec"]["display"] for r in enlarged)
+                    if enlarged else "") + ".")
     lines.append("  Stage I of drafts/lean_cond2_wiring_plan.md "
                  "(\u00a73, \u00a75 step 1), extended per")
     lines.append("  drafts/cond2_bridge_t6t8_design.md: standalone "
@@ -1131,6 +1500,11 @@ def header_text(curves, warnings):
         if c["selmer"]:
             lines.append(f"    {spec['display']} Selmer:   "
                          f"{c['selmer']['path']}")
+    for r in enlarged:
+        lines.append(f"  - {r['spec']['display']}-enlarged Selmer: "
+                     f"{r['selmer']['path']}")
+        lines.append(f"    {r['spec']['display']}-enlarged orbit "
+                     f"verifier artefact: {r['orbit_path']}")
     lines.append("  sigmaCols = transpose of sigma.sigmaMatrix "
                  "(row-major localDim \u00d7 s")
     lines.append("  in JSON, columns here so colspace enumeration is a "
@@ -1193,6 +1567,48 @@ def header_text(curves, warnings):
         if spec["key"] == "c19" and sel:
             lines.append(f"    kerDimUpper = {sel['ker_dim_upper']}, "
                          f"kerDimNoIsoRows = {sel['ker_dim_no_iso']}")
+    for r in enlarged:
+        spec, sel = r["spec"], r["selmer"]
+        lines.append(f"  - {spec['display']}-enlarged selmer_json_"
+                     f"sha256 = {sel['sha256']} (passed in, pin "
+                     "checked),")
+        lines.append(f"    orbit verifier artefact sha256 = "
+                     f"{r['orbit_sha256']} ({r['orbit_path']}; "
+                     "independent verifier")
+        lines.append(f"    drafts/swarm105_orbit_cond2_verify.py, "
+                     f"mutations_rejected = {r['mutations_rejected']}),")
+        lines.append("    tag = im_eq_pi2Gamma_enlarged, q_computed "
+                     "= 0 (no q export,")
+        lines.append("    no qSet def; generator refuses a supplied "
+                     "qSet \u2014 S1b not")
+        lines.append("    applicable), GRH = true, isoUsed = 0, "
+                     "certifyResult = 0,")
+        lines.append(f"    kerDim = kerDimUpper = {r['s']}, "
+                     "kerSigmaDim = 0, Stage-1 not")
+        lines.append("    true-annihilator, S1a/S1c labelled "
+                     "obligations outside this file.")
+        lines.append(f"    Nothing here closes {spec['display']}. "
+                     f"basis = {spec['basis']},")
+        lines.append(f"    basis coords = {r['gamma']}, "
+                     f"d0Coords = {r['d0_coords']},")
+        lines.append(f"    omittedModelBadPrimes = "
+                     f"{spec['expected_omitted']}, branch = "
+                     f"{spec['branch']}, localDim = {spec['local_dim']}.")
+        if spec["key"] == "c13":
+            lines.append("    omittedModelBadPrimes = [269] \u2014 "
+                         "completeness")
+            lines.append("    debt stands; if discharge finds dim "
+                         "Sel = 3 this row is void until")
+            lines.append("    recomputed. Second cond2 route beside "
+                         "landed q_computed row")
+            lines.append("    cond2_c13 (primary until main decides "
+                         "otherwise); this row deletes")
+            lines.append("    nothing already landed. Reuses "
+                         "sigmaCols13/sigmaD0_13/zero27.")
+        if spec["key"] == "t15":
+            lines.append("    cond2 halving fork retired for cond2 "
+                         "(swarm103); do not quote the subset-diag")
+            lines.append("    EXIT:4 as cond2 evidence either way.")
     if warnings:
         lines.append("")
         lines.append("  GENERATOR WARNINGS (flagged, not silently "
@@ -1309,6 +1725,31 @@ def header_text(curves, warnings):
                      "Coleman labelled;")
         lines.append("     closes nothing.")
         gate += 1
+    if enlarged:
+        _en = "/".join(r["spec"]["display"] for r in enlarged)
+        lines.append(f"  {gate}. Enlarged {_en}: independent "
+                     "verifier discharged")
+        lines.append("     (drafts/swarm105_orbit_cond2_verify.py, "
+                     "mutations 46/46 on record;")
+        lines.append("     this generator cross-checks its artefact "
+                     "and re-derives span/pi2/im-sigma).")
+        lines.append("     Quotable form only: tag="
+                     "im_eq_pi2Gamma_enlarged, GRH=1, Stage-1")
+        lines.append("     (+ [269] at C13). S1c Gamma_enlarged "
+                     "restatement (basis-only:")
+        lines.append("     C13 <D0, D5>, t15 <D0, D3, D6, D9, D15>; "
+                     "non-basis orbit divisors")
+        lines.append("     are relation/calibration checks, not "
+                     "generators) and S1a remain")
+        lines.append("     labelled obligations; Coleman logs of new "
+                     "basis generators,")
+        lines.append("     delta_class/GRH removal and the C13 [269] "
+                     "discharge are separate")
+        lines.append("     owed lanes. Main decides the C13 primary "
+                     "row after the serialized")
+        lines.append("     Lean check + axioms gate on the enlarged "
+                     "theorems.")
+        gate += 1
     lines.append("  Until the gates clear, this file is a checked-shape "
                  "finite layer")
     lines.append("  awaiting its inputs' adjudication: \"cond1+cond2 "
@@ -1356,6 +1797,16 @@ def header_text(curves, warnings):
                          + ("; GRH + isoUsed = 1 (kerDimUpper = 7) "
                             "too." if spec["key"] == "c19"
                             else "; GRH too." if spec["grh"] else "."))
+    for r in enlarged:
+        spec = r["spec"]
+        lines.append(f"  {spec['display']}-enlarged evidence shape: "
+                     f"cond2_{spec['infix']}_im_eq_pi2Gamma_enlarged")
+        lines.append("  (imSigma = pi2GammaEnlarged sorted-list "
+                     "equality; pi2(Gamma_enlarged)")
+        lines.append("  = im(sigma), so cond2 holds for every q-set "
+                     "at the S1c layer;")
+        lines.append("  S1b not applicable, GRH + Stage-1 ceilings "
+                     "above).")
     lines.append("  No generic StollCert with a mandatory qSet field: "
                  "the curves'")
     lines.append("  cond2 evidence genuinely differs in shape.")
@@ -1381,9 +1832,27 @@ def header_text(curves, warnings):
     return "/-\n" + "\n".join(lines) + "\n-/"
 
 
-def render(curves, warnings):
-    max_s = max(c["s"] for c in curves)
-    parts = [header_text(curves, warnings), ""]
+def render(curves, warnings, enlarged=()):
+    # C13-enlarged reuse gate: enlarged sigma data must be byte-
+    # identical to the landed q_computed row it reuses.
+    for r in enlarged:
+        if r["spec"]["reuse_sigma"]:
+            base = next((c for c in curves
+                         if c["spec"]["key"] == r["spec"]["key"]), None)
+            if base is None:
+                raise Refuse(f"E3 {r['spec']['display']}-enlarged: reuse of "
+                             f"sigmaCols{r['spec']['suffix']} requires the "
+                             "q_computed row in the same emit")
+            if vec_list_def(f"sigmaCols{r['spec']['suffix']}",
+                            "List (List Bool)", r["cols"]) != \
+                    vec_list_def(f"sigmaCols{r['spec']['suffix']}",
+                                 "List (List Bool)", base["cols"]) or \
+                    r["sigma_d0"] != base["sigma_d0"]:
+                raise Refuse(f"E3 {r['spec']['display']}-enlarged: sigmaCols/"
+                             "sigmaD0 not byte-identical to landed row")
+    max_s = max([c["s"] for c in curves]
+                + [r["s"] for r in enlarged])
+    parts = [header_text(curves, warnings, enlarged), ""]
     doc = (ALLCOEFFS_DOC_GENERIC if max_s > 6 else
            ALLCOEFFS_DOC_S6 if max_s > 3 else
            ALLCOEFFS_DOC_EXTENDED if max_s == 3 else
@@ -1391,10 +1860,12 @@ def render(curves, warnings):
     parts.append(DEFS_TEMPLATE.format(allcoeffs_doc=doc).rstrip("\n"))
     parts.append("")
     zero_defs = []
-    for c in curves:
+    for c in list(curves) + list(enlarged):
         d = c["spec"]["local_dim"]
-        zero_defs.append(f"def zero{d} : List Bool := "
-                         f"List.replicate {d} false")
+        zdef = (f"def zero{d} : List Bool := "
+                f"List.replicate {d} false")
+        if zdef not in zero_defs:
+            zero_defs.append(zdef)
     parts.append("\n\n".join(zero_defs))
     for c in curves:
         parts.append("")
@@ -1522,6 +1993,9 @@ def render(curves, warnings):
         for thm in cond2_theorems(c):
             parts.append("")
             parts.append(thm)
+    for r in enlarged:
+        parts.append("")
+        parts.append(enlarged_section(r))
     parts.append("")
     parts.append("end GoormaghtighH2StollCond2")
     text = "\n".join(parts) + "\n"
@@ -1544,6 +2018,16 @@ def main(argv=None):
         ap.add_argument(f"--{key}-selmer", metavar="SELMER_JSON",
                         help=f"{CURVES[key]['display']} Selmer export "
                              "(alone: validate Selmer gates, emit nothing)")
+    for key in ENLARGED_ORDER:
+        ap.add_argument(f"--{key}-enlarged-selmer",
+                        metavar="SELMER_JSON",
+                        help=f"{ENLARGED[key]['display']}-enlarged "
+                             "Selmer export (sha256-pinned)")
+        ap.add_argument(f"--{key}-enlarged-orbit", metavar="ORBIT_JSON",
+                        help=f"{ENLARGED[key]['display']}-enlarged "
+                             "orbit verifier artefact")
+        ap.add_argument(f"--{key}-enlarged-q", metavar="Q_JSON",
+                        help="REFUSED: enlarged route computes no q")
     ap.add_argument("--out", default="drafts/h2_stoll_cond2_bridge.lean",
                     help="output .lean path (default %(default)s)")
     ap.add_argument("--check", action="store_true",
@@ -1564,7 +2048,21 @@ def main(argv=None):
                 "A1 t4: selmer-only (vacuous im_eq_pi2Gamma, no q "
                 "export); bridge section awaits selmer-only vacuity "
                 "emit design -- refusing")
-        selmers, curves = {}, []
+        for key in ENLARGED_ORDER:
+            if getattr(args, f"{key}_enlarged_q"):
+                raise Refuse(
+                    f"E2 {ENLARGED[key]['display']}-enlarged: qSet "
+                    "supplied via --"
+                    f"{key}-enlarged-q; enlarged route computes no "
+                    "q, S1b not applicable, refusing")
+            _es = getattr(args, f"{key}_enlarged_selmer")
+            _eo = getattr(args, f"{key}_enlarged_orbit")
+            if bool(_es) != bool(_eo):
+                raise Refuse(
+                    f"E1 {ENLARGED[key]['display']}-enlarged: pass "
+                    f"both --{key}-enlarged-selmer and "
+                    f"--{key}-enlarged-orbit or neither")
+        selmers, curves, enlarged = {}, [], []
         for key in ORDER:
             selmer_path = getattr(args, f"{key}_selmer")
             if selmer_path:
@@ -1586,6 +2084,16 @@ def main(argv=None):
         # multi-curve emit: passed alone they stay validate-only
         # below, so the default --out can never be silently replaced
         # by a 1-theorem file.  ORDER has t4 last, so append = ORDER.
+        for key in ENLARGED_ORDER:
+            if getattr(args, f"{key}_enlarged_selmer"):
+                enlarged.append(validate_enlarged(
+                    key, getattr(args, f"{key}_enlarged_selmer"),
+                    getattr(args, f"{key}_enlarged_orbit"), warnings))
+        if enlarged and not curves:
+            raise Refuse(
+                "E3 enlarged rows join only a multi-curve emit "
+                "(header + enlarged sections diff vs the landed "
+                "bridge); refusing an enlarged-only replacement")
         if curves:
             for key in ORDER:
                 if CURVES[key].get("selmer_only") and key in selmers:
@@ -1610,7 +2118,7 @@ def main(argv=None):
                 print(f"warning: {w}", file=sys.stderr)
             return 0
 
-        text = render(curves, warnings)
+        text = render(curves, warnings, enlarged)
         for w in warnings:
             print(f"warning: {w}", file=sys.stderr)
         summary = " ".join(
@@ -1619,6 +2127,12 @@ def main(argv=None):
             if c["spec"].get("selmer_only") else
             f"{c['spec']['display']}(s={c['s']},|Y|={len(c['Y'])},"
             f"d0Coords={c['d0_coords']})" for c in curves)
+        if enlarged:
+            summary += " " + " ".join(
+                f"{r['spec']['display']}-enlarged(s={r['s']},"
+                f"basis={','.join(r['spec']['basis'])},"
+                f"|pi2|=|im|={len(r['pi2'])},q_computed=0)"
+                for r in enlarged)
         if args.check:
             try:
                 with open(args.out, "r", encoding="utf-8") as fh:
