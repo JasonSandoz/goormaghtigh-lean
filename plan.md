@@ -1,5 +1,151 @@
 # Plan — R1.H2 (even length)
 
+Status: **open, main effort** (2026-12-21, swarm73 3/10 plan
+queue update; supersedes swarm72 fold-in below where they
+differ). Head `14cc796` plus uncommitted post-head work;
+nothing committed/pushed/submitted without Jason approval.
+Estimate unchanged here: **rejudge30 ~81% unconditional
+(72–87) / ~55% LTS-submittable (46–60)**, judgement
+(`drafts/estimate_rejudge30_20261220.md`) — this queue update
+claims no % move; rejudge owed only on its pre-registered
+triggers. H2 OPEN. delta_class unbounded at all eleven
+GRH-conditional curves, delta_unit^hi=0, rank close exactly
+delta_class^hi≤B (B=2 at t9/t12), σ de-conditioning exactly
+delta_class=0; any GS bound conditional on unproved 2-tower
+finiteness, same sentence; GRH labels unmoved. Route A, R1,
+R3 immunity, R5 dead — do not re-staff; surviving delta
+routes exactly **R2/R4/R6**. This update authorises no
+run/install/cap/gate change; Lean checks serialized
+main-only, one heavy CAS/Lean at a time, Jason owns every
+cap/fork/gate decision. Authorities:
+`drafts/lean_slot_queue.md`, `drafts/jason_decisions_brief.md`.
+
+**Done since swarm72 (banked, not re-queued):**
+- **bridge69**: 69-theorem cond2 bridge checked EXIT:0
+  (`drafts/check_20261220_cond2_bridge_t4gate.log`), axioms
+  EXIT:0 (`drafts/axioms_20261220_cond2_bridge69.log`),
+  t4 mutations rejected EXIT:1
+  (`drafts/mutation_20261220_bridge69_t4_cols4.log`,
+  `drafts/mutation_20261220_bridge69_t4_d0.log`). Ceiling
+  unchanged: t4 cond2 vacuous Lean-transcribed,
+  unconditional, S1b n/a, S1a/S1c + Coleman labelled,
+  zone3 slice only — t4 not closed, `closed_small_t`
+  untouched, promotions/true-Ann/Coleman-closed = 0.
+- **t8 finite layer**: checked EXIT:0
+  (`drafts/check_20261220_t8_finite.log`,
+  `drafts/h2_coleman_t8_finite.lean`). Finite data only —
+  never "t8 closed"; promotion/true-Ann still owed (below).
+
+**Next-step queue — serialized slots, main-held, one at a
+time; order by memory window needed, perishable window
+jumps queue (lean_slot_queue §2):**
+1. **phi t10 split — emitted, UNCHECKED; first claim on
+   any ≥2 GiB window.** Per-row split emitted
+   (`drafts/gen_phi_t10_split_20261220.log`,
+   `drafts/h2_phi_t10_bridge.lean` sha `e98d6cac...`);
+   `drafts/check_20261220_phi_t10_split.log` shows START
+   at MemAvailable 2,087,820 kB and **no EXIT line —
+   missing EXIT = not a pass**, do not quote as checked.
+   Gate **MemAvailable ≥2 GiB at launch minute** until
+   peak <1 GiB measured (monolith peaked ~5.7 GiB,
+   EXIT:-9 under 300Mi PASS; 300Mi gate void for phi),
+   cap600 unchanged, fresh log name (`test ! -e`, never
+   overwrite), peak RSS + per-row localisation recorded.
+   Then axioms + M1–M6 binding-labelled. OOM localised
+   to `row_ok_4` ⇒ redesign 3A/3C, not retry/re-monolith/
+   cap raise. Ceiling: t10 finite layer only, delta_class
+   open (slack 5), never delta=0/GRH-removed/t10-closed.
+2. **W1 assembly Checks A–D — gate call owed.** Not
+   landed, closes no curve, +0, fields 10→8. Blocker is
+   the recorded main/Jason gate call, before any edit:
+   (a) pinned 300Mi + bare-PASS-defer rider (quiesce,
+   launch-minute re-read, comfortable margin, never
+   301 MiB under load), or (b) approve Class-M
+   `reqFree=1024Mi` + SwapFree ≥512 MiB + deflation
+   window (split not approved). Record choice in Check A
+   header; never silently reinterpret/lower. Then
+   `drafts/w1_assembly_prep2.md` §3 verbatim, Checks
+   A→B→C→D never combined, `timeout 900` each, cap
+   expiry = record + reprice. If ≥2 GiB window opens
+   first, phi (slot 1) jumps W1; W1 never burns phi's
+   window, phi never runs below gate to keep order.
+3. **t8 promotion — labels owed, not Lean-ready.** Finite
+   layer done (above); full promotion blocked on main
+   label sitting (L1/L3/S1a/S1b/S1c + shape pins,
+   B1 (a)/(b) × B2 (i)/(ii) pairing; no swarm agent fills
+   a label or pre-picks), then step-4 generation +
+   `--check` byte-identical, then fused Check B →
+   axioms → mutations 1–6 binding-labelled
+   (`drafts/t8_promotion_next_exec.md` §4). P0 gate =
+   α0-unit / c_e Newton polygon (discharged at t8 on
+   α0-unit disjunct), j0 insufficient, gate
+   necessary-not-sufficient. Promotions/true-Ann/
+   Coleman-closed stay 0 until fused check + axioms land.
+4. **R2 Slot V t16 — gated heavy CAS.** Coord-0
+   contingency, expected s=0 (expected outcome, not
+   failure; only paying surprise ker V ⊋ span{a0..a15}),
+   queue t16 → t15 → t10 (`drafts/slotv_t16_launch_card.md`).
+   Main-held foreground, one heavy CAS, no concurrent
+   Lean, every §0 precondition re-read at launch minute;
+   script/log guards as carded, caps/gates never
+   silently extended. Any GS bound conditional on
+   unproved 2-tower finiteness, same sentence.
+5. **t9 paircheck — ≥2 GiB gate.** cond1 defect
+   (kerSigmaDim=1) blocks t9 halving; paircheck is
+   memory-blocked and runs only at MemAvailable ≥2 GiB
+   at launch, serialized, fresh log, missing EXIT =
+   failure. No cond1/cond2/halving claim moves until it
+   lands; t9 stays GRH-conditional, slack B=2.
+6. **cond2 t15 fork — Jason decision.** Default B+C
+   (worst-reps diag reps 16,32, N=6200, cap1800, export
+   discarded, no claim + structural desk audit), hold
+   cap1800, defer A; alternatives A / A′ (full N≥5900 +
+   cap raise 2700–3600s) / D park, plus N ceiling owed
+   (`drafts/jason_decisions_brief.md` §3). No t15 cond2
+   claim until picked + run; subset export never wears
+   mod-4 constancy label. t16–t18 cond2 repriced after.
+7. **delta_class R2/R4/R6 — Jason-gated.** R2 = Slot V
+   lane (slot 4, then GS behind mem-gate decision:
+   default variant B ≥1024 MiB + SwapFree ≥512 MiB,
+   brief §4; 2.5 GiB gate never observed). R4 certify
+   spend: default approve R4b only (t9 diag cap600,
+   only if stage-print/heartbeat discipline differs from
+   prior expired run, stated in launch card), hold R4d
+   (t10 quotient cap900, needs waiver of t9-diag-first
+   rule); R4a do-nothing is standing default until
+   picked. R6 GRH-conditional fallback: default defer
+   pick to just before any R3 spend, hold R3 until then.
+   Timeout = record, field stays GRH-labelled, never
+   auto-escalate cap. Reply surface: brief reply box
+   (`1:R4b 2:defer 3:B+C 4:B+D` defaults).
+
+Acceptance unchanged: RESULT cited never filename, route
++ hypotheses + field/strength + budget-vs-honest-B in
+claim sentence (GS: 2-tower caveat; delta=0 vs delta≤B
+never conflated), labels field-by-field/curve-by-curve.
+Not moves: emit/`--check` alone, START-without-EXIT logs,
+docs fold-in, queued-but-unlaunched slots 1–7.
+
+Friction (swarm73 3/10): slowed by queue state split
+across lean_slot_queue (pre-bridge69/t8-finite landing,
+still lists both as owed) vs on-disk logs (bridge69 +
+t8 finite EXIT:0, phi split START-no-EXIT) — joining
+logs to queue, not either alone, gives true order; a
+START log at ≥2 GiB avail reads as "phi ran" until EXIT
+absence is checked. Guessed: nothing measured here;
+phi peak, W1 gate pick, t15/delta picks, window timing
+are main/Jason/VM; slot order beyond window-jump rule
+is main's serial call. Rule that would help: refresh
+lean_slot_queue rows in same fold as any landing
+(bridge69/t8-finite/phi-emit) with EXIT line cited per
+row, so plan fold-in copies queue instead of
+re-deriving from logs; measure = plan heads quoting a
+done slot as owed, or START-no-EXIT as checked, = 0.
+
+---
+
+Prior fold-in (swarm72, history below):
+
 Status: **open, main effort** (2026-12-20 ~09:20 PST, swarm72
 6/10 plan fold-in; supersedes swarm71 fold-in below where they
 differ — the t4 bridge emit has LANDED since swarm71 queued

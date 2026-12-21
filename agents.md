@@ -492,7 +492,28 @@ Trigger: spawning any swarm agent. Brief must state, in order:
    prep slot opened with live-sheet count + gate
    existence + superseded sentence, and no
    refusal/conversion was recorded in a slot list
-   (swarm72 below). Canonical
+   (swarm72 below). Swarm72 measured swarm73:
+   prep:gate 4:0 in swarm slots (non-gate:gate
+   10:0), regressing swarm71's 3:1 — main-slot
+   gate landings after the swarm do not cure the
+   swarm allocation ratio. Opening/record clauses
+   FAIL a second consecutive swarm, so enforcement
+   moves to spawn time: a prep brief whose slot
+   text lacks the opening triple (gate existence +
+   live-sheet count + superseded sentence) or a
+   citable slot-list line is not spawned — it is
+   converted to the gate artefact / launch-gate
+   check at brief-writing, and the conversion is
+   recorded then, not reconstructed at integration
+   (swarm73 below). Gap-resume (swarm73 below):
+   after a usage-limit/session gap, before any new
+   prep the main agent inventories START-without-
+   EXIT/RESULT logs, head/push state, and STATUS
+   as-of vs newest log; a START-only check log is
+   an interrupted slot (no verdict, never PASS by
+   silence), its emitted bytes partial and
+   sha-audited, and the check re-queues serialized
+   ahead of new prep on that artefact. Canonical
    instance: swarm69 staffed five prep sheets
    (Coleman ≥5 sheets deep, t9 sixth sheet over zero
    gate artefacts, LTS refresh diffing five stale
@@ -4288,6 +4309,88 @@ Trouble log:
   with path (Brief item 7); expected effect
   ratio is counted at integration in minutes,
   and the best news is never the stalest line.
+
+- 2026-12-21 (swarm73 6/10, swarm72 measure +
+  Dec20–21 gap): artefact ratio regressed,
+  gap left an interrupted check. Swarm72 slots:
+  prep 4 — t8 generator re-pin skeleton 1/10
+  (`drafts/gen_t8_promotion.py` head, author did
+  not run it; skeleton=prep per swarm72 rule),
+  C1 design 2/10 (`drafts/c1_field_design.md:3`,
+  "design sheet only"), C2 design 3/10
+  (`drafts/c2_field_design.md:3`, same), Lean
+  slot queue 9/10 (`drafts/lean_slot_queue.md:1`,
+  queues, authorises nothing); folds/bookkeeping
+  6 (STATUS 4/10, status sheet, plan 6/10,
+  OBLIGATIONS 7/10, README 8/10, agents 10/10);
+  gate artefacts from swarm slots 0. Prep:gate
+  4:0, non-gate:gate 10:0 — worse than swarm71
+  3:1 / 9:1 and back at the swarm70 baseline
+  shape. Opening clause FAIL again (none of the
+  four prep slots opens with gate existence +
+  live-sheet count + superseded sentence) and
+  record clause FAIL again (no citable slot list
+  of refusals/conversions; slot identities again
+  reconstructed from file heads/mtimes). The
+  gate work happened in the main slot after the
+  swarm, 2026-12-20 ~09:26–09:30 PST: bridge69
+  Lean check EXIT:0
+  (`drafts/check_20261220_cond2_bridge_t4gate.log`),
+  axioms EXIT:0
+  (`drafts/axioms_20261220_cond2_bridge69.log`),
+  t8 finite EXIT:0
+  (`drafts/check_20261220_t8_finite.log`), both
+  t4 mutations EXIT:1 binding
+  (`drafts/mutation_20261220_bridge69_t4_cols4.log`,
+  `drafts/mutation_20261220_bridge69_t4_d0.log`),
+  phi t10 split emit CHECK OK byte-identical
+  sha e98d6cac… (`drafts/gen_phi_t10_split_20261220.log`)
+  — real gate artefacts, but main-held, so they
+  do not retroactively fix swarm72 allocation.
+  Dec20–21 gap: usage limit stopped scheduled
+  work after Dec20; Jason's instructed push
+  landed as d273821 (head on resume, superseding
+  the "push pending / head 14cc796" state);
+  STATUS as-of still 2026-12-20 ~09:20 PST
+  (swarm72 4/10), i.e. stale against the
+  09:26–09:30 main-slot logs above — fold owed
+  before quoting STATUS. Interrupted-slot
+  detection applied to the phi check:
+  `drafts/check_20261220_phi_t10_split.log` is
+  START 2026-12-20T17:30:41Z + sha e98d6cac… +
+  MemAvailable only, no EXIT/RESULT — scored
+  interrupted, no Lean verdict (never PASS by
+  silence, never partial credit for the check);
+  the emitted phi bytes are the partial artefact,
+  sha-audited via the gen log, and the serialized
+  phi Lean check re-queues ahead of new phi prep.
+  Rule (Brief item 7, tightened): enforcement at
+  spawn, not integration — prep brief lacking the
+  opening triple or slot-list line is not spawned,
+  converted at brief-writing with the conversion
+  recorded then; plus gap-resume inventory
+  (START-without-EXIT logs, head/push, STATUS
+  as-of vs newest log) before new prep after any
+  usage-limit/session gap. Measure next
+  (swarm73): prep:gate vs 4:0 with both ratios,
+  every prep opening present at spawn or slot
+  converted-and-recorded, STATUS fold of the
+  09:26–09:30 logs + d273821, phi serialized
+  check EXIT landed or still interrupted-labelled.
+  Friction footer: trouble — the artefact rule
+  has now been measured FAIL on its record
+  clauses twice while ratio regressed, i.e. a
+  rule scored only at integration changes no
+  allocation; and the gap froze STATUS mid-fold
+  with a START-only log as the newest evidence;
+  guess — briefs are written faster than the
+  opening triple can be composed, so without a
+  spawn-time refusal the triple will keep being
+  skipped; rule — spawn-time enforcement +
+  gap-resume inventory (Brief item 7); expected
+  effect conversions are counted when decided,
+  and no resumed session staffs prep on stale
+  STATUS or a silent log.
 
 ## Superseded / do not use (prune list, 2026-12-19)
 

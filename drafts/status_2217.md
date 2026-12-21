@@ -1,4 +1,6 @@
-# Status 2026-12-20 09:21 PST (swarm72) — H2 open; t4 bridge emit LANDED emitted-not-Lean-checked (68→69 theorems exactly +1 cond2_t4_im_eq_pi2Gamma, bridge 1497 lines/70686B sha256 0bc6d5d3…, generator --check PASS byte-identical drafts/gen_cond2_t4_check_20261220.log incl t4(s=1,vacuous,d0Coords=[1]); --check PASS = regeneration identity only, NO Lean EXIT/axiom result on the 69-thm bytes and the prior 68-thm check does not transfer as a claim; selmer-only vacuity, no q export/halving, unconditional certify2/1 isoUsed=depUsed=0 with quadpair warning carried, S1b n/a, S1a/S1c+Coleman+B2a-rows labelled/owed, t4/zone3 not closed, closed_small_t untouched); MemAvailable 277,868 kB (~271MiB) at 09:21 fold re-read (222–271MiB across fold reads) — nominal 300Mi Lean gate FAIL, serialized Lean check DEFERRED not launched, heavy gates fail too, gate not lowered, re-read at launch minute; δ_class unbounded everywhere, σ needs δ_class=0 outright, rank needs δ_class^hi≤B, any GS bound conditional on unproved 2-tower finiteness in the same sentence, GRH labels unchanged; estimate unchanged rejudge30 ~81%/~55% judgement (emit/check fold, not rescored); Jason decisions still no pick/nothing authorised
+# Status 2026-12-20 (swarm73) — H2 OPEN; bridge69 Lean-checked EXIT:0 + axioms EXIT:0 (recount from drafts/axioms_20261220_cond2_bridge69.log: 51 none / 18 propext / 0 other = 69, incl cond2_t4_im_eq_pi2Gamma none; bridge sha256 0bc6d5d3…, t4 row selmer-only vacuous s=1 d0Coords=[1], quadpair warning + S1a/S1c/Coleman/B2a-rows labels carried, t4/zone3 not closed); t4 mutations EXIT:1 binding (cols4 + d0, both mutation logs); t8 Coleman finite layer Lean EXIT:0 (finite layer only, full promotion/true-annihilator not started, P₀ α₀-unit/c_e gate stands); φ t10 per-row split EMITTED sha256 e98d6cac… generator check OK byte-identical, Lean UNCHECKED (drafts/check_20261220_phi_t10_split.log START/no EXIT, serialized Lean gate ≥2GiB, re-read at launch, emitted≠checked, no φ/t10/δ/GRH claim moves); HEAD d273821; δ_class unbounded everywhere, σ needs δ_class=0 outright, rank needs δ_class^hi≤B, any GS bound conditional on unproved 2-tower finiteness in the same sentence, GRH labels unchanged; estimate unchanged ~81%/~55% judgement (rejudge30, not rescored); Jason decisions still no pick/nothing authorised, nothing committed/pushed/submitted
+
+Superseded title (swarm72, 09:21 PST): H2 open; t4 bridge emit LANDED emitted-not-Lean-checked (68→69 theorems exactly +1 cond2_t4_im_eq_pi2Gamma, bridge 1497 lines/70686B sha256 0bc6d5d3…, generator --check PASS byte-identical drafts/gen_cond2_t4_check_20261220.log incl t4(s=1,vacuous,d0Coords=[1]); --check PASS = regeneration identity only, NO Lean EXIT/axiom result on the 69-thm bytes and the prior 68-thm check does not transfer as a claim; selmer-only vacuity, no q export/halving, unconditional certify2/1 isoUsed=depUsed=0 with quadpair warning carried, S1b n/a, S1a/S1c+Coleman+B2a-rows labelled/owed, t4/zone3 not closed, closed_small_t untouched); MemAvailable 277,868 kB (~271MiB) at 09:21 fold re-read (222–271MiB across fold reads) — nominal 300Mi Lean gate FAIL, serialized Lean check DEFERRED not launched, heavy gates fail too, gate not lowered, re-read at launch minute; δ_class unbounded everywhere, σ needs δ_class=0 outright, rank needs δ_class^hi≤B, any GS bound conditional on unproved 2-tower finiteness in the same sentence, GRH labels unchanged; estimate unchanged rejudge30 ~81%/~55% judgement (emit/check fold, not rescored); Jason decisions still no pick/nothing authorised
 
 Superseded title (swarm71, 09:13 PST): H2 open; swarm70 1–5/10 sheets landed, no new RESULT: LTS theory-field designs now B1+B2a+B2b/B3 on paper, none instantiated/discharged (B2a ker vs rows strengths with sound/complete/omitted sub-debts separate, transcription/calibration ≠ discharge, iso kerDimUpper + C13 [269] debts stay visible; B2b-upper vs B2b-exact split, kerPsiDim=δ_class under 4a so B1-weak+B2b-upper share ONE δ_class budget — never double-count, honest budget vs kerDimUpper; B3 rank+torsionDim≤selmerDim labelled field, C7 1≤1 decide ≠ descent, C7 calibration cannot distinguish ψ behaviours since its ψ domain is zero; C1/C2 designs still owed, immunity field = δ_class=0-strength never a middle state); immunity 4b sheet bannered SUPERSEDED in place (canonical: immunity ⟺ δ_class=0 modulo B1/B2a, 4a/4b dead, ψ=0 — dim P=s forced/no-information, h slot and consumer rollout do not staff); t4 bridge emit designed exactly 68→69 theorems (+1 cond2_t4_im_eq_pi2Gamma, not +5 quintet; design only, generator/bridge untouched, bridge still 68 thm f9bfe6b5…, t4/zone3 not closed, S1a/S1c+Coleman labelled); t8 promotion audit-prep re-pin no drift, P₀ gate field specified on α₀-unit disjunct (unique pass row, c_e Newton polygon not computed/not needed, j0 not used/insufficient alone, gate necessary-not-sufficient; Stage-1=4, promotions/true-Ann/Coleman-closed=0, steps 3–5 not started); δ_class unbounded everywhere, σ needs δ_class=0 outright, rank needs δ_class^hi≤B, any GS bound conditional on unproved 2-tower finiteness in the same sentence, GRH labels unchanged; estimate unchanged rejudge30 ~81%/~55% judgement (design/prep sheets, not rescored); Jason decisions still no pick/nothing authorised; MemAvailable 383MiB snapshot, re-read ~296MiB at fold — ALL gates FAIL at re-read incl nominal 300Mi Lean, heavy 2.5GiB GS / 2GiB φ-prototype / 2GiB t9-paircheck, snapshot bare-clearance is no launch licence, re-read at launch, gate not lowered
 
@@ -61,8 +63,68 @@ another sheet on it. Docs fold-in (exec1+exec2) has been applied
 to STATUS.md/plan.md/OBLIGATIONS.md/agents.md (below), so those
 now carry this state too — keep both in step on material changes.
 H2 is still **open**. Nothing in this sheet is a closure claim.
-Updated in place 09:21 PST 2026-12-20 (swarm72); filename kept.
-STATUS/plan/OBLIGATIONS/agents docs fold-in for swarm13–72 still owed.
+Updated in place 2026-12-20 (swarm73); filename kept. HEAD d273821.
+STATUS/plan/OBLIGATIONS/agents docs fold-in for swarm13–73 still owed.
+
+## Landed / in flight since 09:21 (bridge69 check/axioms/mutations, t8 finite, φ split emit; folded swarm73)
+
+- **Bridge69 Lean-checked — EXIT:0, no closure
+  claim** (drafts/h2_stoll_cond2_bridge.lean
+  69 theorems, sha256 0bc6d5d3…;
+  drafts/check_20261220_cond2_bridge_t4gate.log
+  EXIT:0). This discharges the swarm72
+  emitted-not-Lean-checked caveat for these
+  exact bytes only; any byte change re-owes
+  the serialized check.
+- **Axioms EXIT:0, recount verified**
+  (drafts/axioms_20261220_cond2_bridge69.log):
+  51 depend on no axioms / 18 depend on
+  [propext] only / 0 other = 69 total.
+  New t4 row cond2_t4_im_eq_pi2Gamma: no
+  axioms. No sorryAx/Classical.choice/
+  Quot.sound in the log.
+- **t4 mutations binding, EXIT:1 both**
+  (drafts/mutation_20261220_bridge69_t4_cols4.log,
+  drafts/mutation_20261220_bridge69_t4_d0.log).
+  Quote t4 still only at carried strength:
+  selmer-only, s=1 vacuous, d0Coords=[1],
+  unconditional certify2/1, quadpair warning
+  carried, S1b n/a, S1a/S1c + Coleman +
+  B2a-rows labelled/owed; t4/zone3 NOT closed,
+  closed_small_t untouched.
+- **t8 Coleman finite layer Lean EXIT:0**
+  (drafts/check_20261220_t8_finite.log;
+  drafts/h2_coleman_t8_finite.lean sha256
+  ba005bcd…). Finite layer only: full
+  promotion / true-annihilator assembly not
+  started, Stage-1/promotion counts and the
+  P₀ α₀-unit/c_e Newton-polygon gate (j0
+  insufficient alone) unchanged; t8 not
+  Coleman-closed.
+- **φ t10 per-row split EMITTED, Lean
+  UNCHECKED** (drafts/h2_phi_t10_bridge.lean
+  644 lines / 22781B, sha256 e98d6cac…;
+  drafts/gen_phi_t10_split_20261220.log
+  EMITTED + CHECK OK byte-identical — that
+  is generator regeneration identity only).
+  drafts/check_20261220_phi_t10_split.log
+  has START and no EXIT: no Lean result on
+  these bytes, earlier monolith OOM shape
+  not retried, serialized Lean slot gated
+  ≥2GiB MemAvailable re-read at launch, gate
+  not lowered. Emitted≠checked; no
+  φ/t10/δ_class/GRH claim moves.
+- **Unchanged:** H2 OPEN; HEAD d273821;
+  δ_class unbounded everywhere, σ needs
+  δ_class=0 outright, rank needs
+  δ_class^hi≤B, any GS bound conditional on
+  unproved 2-tower finiteness in the same
+  sentence, GRH labels unchanged; estimate
+  unchanged ~81%/~55% judgement (rejudge30
+  scored 81.25/55.0, not rescored — checks/
+  emit fold only); Jason decisions still no
+  pick/nothing authorised; nothing
+  committed/pushed/submitted.
 
 ## Landed / in flight since 09:13 (t4 emit/check, folded swarm72)
 
@@ -5239,3 +5301,31 @@ PASSes quoted past their GRH/cond1 labels.
   Lean check ≠ closure), labels travel at
   point of quote, and sub-gate memory defers
   rather than bends the Lean slot.
+
+- Trouble (swarm73): bridge69 Lean+axioms
+  EXIT:0 and t4 mutations EXIT:1 invite
+  quoting t4/zone3 closed or dropping
+  vacuity/quadpair/S1a/S1c/Coleman/B2a-rows
+  labels; t8 finite EXIT:0 invites
+  Coleman-closed/promoted; φ split emitted
+  e98d6cac… + generator CHECK OK invites
+  Lean-checked, and its check log START/no
+  EXIT invites reading a result into silence.
+- Rule (swarm73): quote bridge69 only as
+  69 thm sha256 0bc6d5d3… Lean EXIT:0,
+  axioms 51 none/18 propext/0 other EXIT:0,
+  t4 mutations cols4+d0 EXIT:1 binding, t4
+  selmer-only vacuous not closed, labels
+  travel; t8 only as finite-layer EXIT:0,
+  promotion/true-Ann not started; φ only as
+  emitted e98d6cac… generator-check-OK
+  Lean-unchecked (log no EXIT, gate ≥2GiB
+  re-read at launch); HEAD d273821, H2 OPEN,
+  δ_class unbounded, GS finiteness-
+  conditional same sentence, GRH unchanged,
+  estimate ~81%/~55% judgement not rescored.
+- Expected effect: checked bytes credited
+  exactly, finite/emitted layers mint no
+  closure or promotion, and a no-EXIT log
+  stays no result until the gated serialized
+  Lean slot returns one.

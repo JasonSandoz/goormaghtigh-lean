@@ -2064,6 +2064,102 @@ byte-identical, bridge 69 theorems
 — never the design §5 claim-ceiling sentence
 with EXIT:0/axioms filled in. No row closed
 wholesale.
+Dated delta 2026-12-20 ~09:33 PST (swarm73):
+bridge69 Lean/axioms/mutations DISCHARGED,
+t8 finite layer CHECKED, phi t10 per-row split
+EMITTED but Lean-UNCHECKED (no EXIT) —
+superseding the swarm72 "Lean/axioms/mutations
+OWED / quotable ceiling below EXIT:0" lines
+above. (i) Lean: `drafts/h2_stoll_cond2_bridge.lean`
+sha256 `0bc6d5d3…279a`, 69 theorems, check
+EXIT:0 real 42.991s
+(`drafts/check_20261220_cond2_bridge_t4gate.log`,
+sha in log). (ii) Axioms EXIT:0
+(`drafts/axioms_20261220_cond2_bridge69.log`):
+51 none / 18 propext / 0 other over all 69 —
+correcting the swarm72 labelled expectation
+50/19: new `cond2_t4_im_eq_pi2Gamma` is
+axiom-free, not propext; never round
+propext-only rows to "no axioms", no
+`sorryAx`/`Lean.ofReduceBool`/`Classical.choice`/
+`Quot.sound` on record. (iii) Mutations both
+fail as pre-registered, quoted per-mutation:
+flip `sigmaCols4` (cols4) EXIT:1, `decide`
+proves `List.map (combo sigmaCols4)
+(allCoeffs 1) = [zero9, sigmaD0_4] ∧
+sigmaD0_4 ≠ zero9` false
+(`drafts/mutation_20261220_bridge69_t4_cols4.log`);
+`sigmaD0_4 → zero9` (d0) EXIT:1, `… ∧
+zero9 ≠ zero9` false
+(`drafts/mutation_20261220_bridge69_t4_d0.log`).
+Generator `--check` PASS byte-identical stands
+(`drafts/gen_cond2_t4_check_20261220.log`,
+`t4(s=1,vacuous,d0Coords=[1])`). Ceilings
+unchanged: t4 vacuity route, S1b n/a, zone3/
+`closed_small_t` slice only, unconditional at
+finite layer via certify 2/1, quadpair
+exporter-asserted warning carried; bridge69
+finite layer only — closes no curve/slice/
+Branch/H2, not wired, `closed_small_t` field
+untouched. Design §5.2 regression / §5.4
+refusal logs still not on record in `drafts/`
+at this fold — owed or main to point to log,
+do not quote as run; they do not block the
+(i)–(iii) discharge above. t8 Coleman finite
+layer CHECKED: `drafts/h2_coleman_t8_finite.lean`
+sha256 `ba005bcd…3a78`, check EXIT:0 real
+2.727s (`drafts/check_20261220_t8_finite.log`).
+Finite data only (alphaFull8 length-14,
+alphaHol8 prefix, ortho mod 3^10 shadow
+c=19980 raw-dot, pivot/alpha0-unit, P0 gate
+via alpha0-unit disjunct; c_e Newton polygon
+not computed/not needed on this disjunct, j0
+not used/insufficient alone): not promotion,
+not true-Ann, not "t8 closed", promotions
+still 0. Fused labelled field + assembly
+corollary NOT in this emission — main-supplied
+L1/L3/S1a/S1b/S1c + shape pins (L2 cited from
+basis audit) and B1/B2 disposition still OWED.
+Phi t10 per-row split EMITTED, Lean UNCHECKED:
+generator EMITTED + CHECK OK byte-identical
+`drafts/h2_phi_t10_bridge.lean` bytes=22781
+lines=644 sha256 `e98d6cac…a053`
+(`drafts/gen_phi_t10_split_20261220.log`;
+per-row `row_ok_*` split replacing earlier
+monolithic shape), but Lean log
+`drafts/check_20261220_phi_t10_split.log`
+records only START 2026-12-20T17:30:41Z +
+sha + MemAvailable — NO EXIT, no elapsed:
+unchecked, no Lean/axiom claim quotable for
+the split bytes. Earlier phi shape sha256
+`9d857cb2…7c4` EXIT:-9 (OOM, peak_rss
+6014260kB, `drafts/check_20261220_phi_t10_bridge.log`)
+stands — do not retry that same shape; split
+check is a serialized-main slot owed, and
+even EXIT:0 would be finite-layer only
+(delta_unit=0 conditional on labelled fields
+absent from file; unit-identification/Dedekind/
+symbol-is-Legendre/delta_unit-bound fields
+owed, delta_class open slack 5, GRH unmoved,
+sigma/cond2 not de-conditioned). REMAINING
+obligations (none closed by this delta):
+S1a/S1c identification (transcribed sigma/qSet
+= Stoll pairing/cond2 content; S1b residual
+recompute likewise where carried), Coleman
+true-Ann assembly/promotion (incl. t8 fused
+labels above; Stage-1/halving necessary-not-
+sufficient everywhere), delta_class^hi <=
+honest slack at every GRH curve (delta_unit^hi=0
+landed, delta_class unbounded everywhere,
+GRH labels stand; Route A/immunity dead,
+R2/R4/R6 only per prior deltas), t9 cond1=0
+defect (kerSigmaDim=1, Gamma=<D0> blocked,
+enlarged-Gamma/generator/true-Ann owed,
+pair-check memory-blocked), t15-t18 cond2
+(t15 diag EXIT:4 hidden loss 4024 fork owed,
+no prod price; t16/t17 isoUsed=2 Gate A +
+order gates; t18 cond2 not run; none has
+prod/Q-verifier PASS). No row closed wholesale.
 Rows 87–160 remain drafted in
 `drafts/obligations_wall_rows.md`, unmerged; annex P-ids are
 provisional to avoid number collision — do not renumber until
@@ -3686,3 +3782,32 @@ numbered row wholesale; sub-gates are annotated in place.
   split 50/19 carried as labelled expectation
   only. No Lean, git, or CAS run; no other file
   touched.
+
+## Friction footer (swarm73 4/10, OBLIGATIONS.md only)
+
+- Trouble: three different evidence strengths
+  landed within minutes (bridge69 full
+  Lean+axioms+mutations, t8 finite check,
+  phi split generator-check with a Lean log
+  that has START/sha but no EXIT) and the
+  phi log's presence invites quoting it as
+  checked, while the swarm72 axiom
+  expectation 50/19 was wrong in the safe
+  direction (actual 51/18, t4 axiom-free).
+  Rule applied: fold each at its own ceiling
+  in one dated delta — EXIT/sha/counts quoted
+  per log, phi explicitly no-EXIT/unchecked
+  with the prior EXIT:-9 shape not to retry,
+  expectation corrected not silently replaced,
+  and remaining S1a/S1c, Coleman true-Ann,
+  delta_class, t9 cond1, t15-t18 cond2 listed
+  as still owed so no finite-layer PASS reads
+  as closure. Expected effect: main's next
+  serialized Lean slot is phi split only;
+  bridge69/t8 need no re-check at these shas.
+- Guessed: nothing numerical — shas, EXITs,
+  timings, axiom counts (51/18 counted from
+  log lines), mutation propositions, phi
+  bytes/lines re-read from `drafts/*20261220*`
+  logs and file headers at write time.
+  No Lean, git, or CAS run; no other file touched.

@@ -5,7 +5,218 @@ link here and never contradict it. Working rules: `agents.md`.
 Labelled hypotheses: `OBLIGATIONS.md`. External references:
 `REFERENCES.md`.
 
-**As of 2026-12-20 ~09:20 PST** (top fold, swarm72 4/10;
+**As of 2026-12-21 (defaults fold, swarm76 9/10;
+records Jason 2026-12-21 08:15 PST "Defaults go,
+remember your rules tho", adopting the default line
+`1:R4b 2:defer 3:B+C 4:B+D 5:hold-R3` from
+`drafts/finish_decisions.md` as launched in
+`drafts/defaults_launch.md`; supersedes the 08:14
+fold's next-step clause "Jason four picks (09:07
+fold, still no pick recorded here)" and its
+"cond2 t15 fork (Jason)" next-step clause — picks
+are now recorded below; supersedes nothing else in
+the 08:14 fold: bridge69/t8-finite checked results,
+φ t10 split Lean-UNCHECKED (no EXIT line), and
+δ_class unbounded everywhere with GRH labels
+unchanged all stand as there stated. No Lean, git,
+or heavy CAS was run for this fold; HEAD/tree state
+not re-measured here and the 08:14 fold's HEAD
+d273821 is not re-quoted as current. "Defaults go"
+is not approval to commit, push, or submit:
+nothing is committed/pushed/submitted without
+Jason's fresh approval for that specific action.)
+H2 OPEN, estimate unchanged ~81% unconditional /
+~55% LTS-submittable (judgement, not measurement) —
+the five picks authorize work and pay no field,
+curve, or label by themselves.**
+The five picks, as launched: (1) **R4b** — t9
+`MODE=diag`, cap600s, stage prints/heartbeat,
+main-held, memory-gated under pick 4; diagnostic
+only, buys stage evidence pricing longer certify
+runs, changes no GRH label by itself; launch card
+must state how its discipline differs from the
+earlier t9 diag expiry @600s or the slot is not
+spent; R4d (t10 quotient) held until R4b reports,
+R4c/e (longer t9 / C13 rerun) not authorized;
+timeout recorded as a timeout, field stays
+GRH-labelled, cap never auto-escalates or extends
+in-slot. (2) **R6 defer** — GRH-conditional
+fallback timing not decided now; revisit when
+δ routes are exhausted or an R3 spend is proposed,
+whichever first; until then no
+conditional-statement reduction is prepared as if
+chosen and no H2/H3 leaf is described as discharged
+by a GRH-conditional proof. (3) **t15 B+C,
+cap1800 held** — B: worst-reps diag (reps 16,32;
+N=6200; cap1800; export discarded — a subset
+export must not wear the mod-4 constancy label and
+yields no cond2 row); C: structural C1 dedup audit
+in parallel in the swarm lane, no heavy CAS, no
+driver patch until the audit proves C1 sound;
+A / A′ full-tree runs and any cap above 1800 not
+authorized. Still owed, not set by "defaults go":
+the **N ceiling** above which t15 halving is
+abandoned for a backup route — main must get
+Jason's ceiling (or record his explicit waiver)
+before B returns; it must not be invented in-slot
+or set after seeing B's Lmax. (4) **Memory gate
+B+D** — B: heavy CAS launches only at
+MemAvailable ≥1024 MiB **and** SwapFree ≥512 MiB
+measured at the launch minute and logged, with
+heartbeat/trap/peak-RSS recorded, existing caps
+unchanged (R4b cap600, t15 cap1800); the old
+2.5 GiB heavy-CAS gate is retired by this pick, not
+silently bypassed — every launch log names gate B
+and the two readings; a launch-minute reading below
+either threshold means do not launch, record, and
+wait for a deflation window; thresholds are never
+lowered in-slot to make a launch fit. D: platform
+RAM/balloon ask pursued in parallel outside the
+repo; it does not block B-gated work and B-gated
+work does not wait for it. Peak-RSS from the first
+B-gated runs reprices the gate for later slots —
+reported, not self-applied. Gate B governs heavy
+CAS launches; it does not by itself retire the
+08:14 fold's ≥2GiB gate on the φ t10 serialized
+Lean check, which stands until main supersedes it
+in writing. (5) **Hold R3** — last reduction slot
+unspent, leaves H1–H4 kept as stated; LTS packaging
+prep (imports, header/credits, pin check prep,
+lint) may continue; no submission and no finish
+pass presuming the spend; override requires Jason's
+explicit `5:spend-R3`, plus the item-2 pick if
+GRH-conditional disclosure is intended.
+Launch order, one heavy CAS job at a time,
+main-held: R4b t9 diag (cap600) first; then t15 B
+worst-reps diag (cap1800), after the N-ceiling
+question is put to Jason, with the C1 audit in the
+swarm lane alongside either slot; whatever R4b / B
+/ C1 price next is re-queued explicitly — no
+successor slot beyond picks 1–5 is pre-authorized.
+Rules in force per Jason's "remember your rules
+tho": swarm 10 agents, disjoint scopes, for
+everything besides Lean checks; Lean checks
+serialized, one at a time, main agent only; one
+heavy CAS job at a time; update all relevant .md
+files (STATUS/plan/README/OBLIGATIONS/agents.md)
+on material changes; agents.md self-improving loop
+with a friction footer in every swarm report; Lean
+imports only what is needed from Mathlib, never
+wholesale; caps/gates recorded pre-launch, never
+extended or lowered in-slot, no auto-rerun; labels
+ride every number; acceptance is RESULT +
+JSON/export + verifier PASS in the same slot, never
+a RESULT line alone; no Magma-dependent routes (no
+licence); focus all efforts on closing H2.
+**Next:** R4b launch card (incl. discipline-vs-
+earlier-expiry statement) then B-gated cap600 run;
+N-ceiling question to Jason before t15 B returns;
+C1 dedup audit (swarm lane); φ t10 split serialized
+Lean check at first ≥2GiB minute (gate above);
+remaining 08:14 next steps not superseded above
+(t9 paircheck gate, t4 B1×B2 disposition + S1 label
+sitting, t8 promotion, R2 Slot V t16, C1/C2 field
+designs, cond2 through t18) stand as there stated,
+re-sequenced on the record if a RESULT reprices
+them. Do not re-staff R1/R3-immunity/R5/4a/4b/4c/CT.
+**H2 remains OPEN.**
+Friction (swarm76): "defaults go" adopts five
+picks but leaves the t15 N ceiling — a sub-decision
+the source sheet explicitly owed — unset; it is
+recorded above as still-owed rather than invented
+or allowed to block the launch. Also, STATUS said
+"four picks" while the adopted line has five (item
+5, hold-R3, is the fifth); the fold names all five
+so the count cannot drift. Rule: a defaults line
+should carry every owed sub-decision (ceilings,
+thresholds, order) or name it still-owed in the
+reply token, so "defaults go" never needs
+interpretation at launch time. Guessed: nothing
+in the picks or figures, all quoted from
+`drafts/defaults_launch.md`; launch order R4b
+before t15 B is that sheet's sequencing (cheapest
+information first), main may re-sequence on the
+record.
+**As of 2026-12-21 ~08:14 PST** (top fold, swarm73 1/10;
+folds the 2026-12-20 afternoon serialized results the
+09:20 fold below still calls owed; supersedes that fold
+where restated, incl. "serialized Lean OWED", "expected
+axioms 50 none / 19 propext", and its next-step lines
+for bridge/φ/t8-finite). HEAD d273821, tracked tree
+clean at this fold (untracked swarm drafts may coexist;
+nothing committed/pushed by this fold).
+**Bridge69 CHECKED: Lean EXIT:0, axioms EXIT:0
+51 none / 18 propext, t4 mutations binding; t8 finite
+layer EXIT:0; φ t10 split emitted + --check OK but
+Lean UNCHECKED (log has no EXIT); δ_class still
+unbounded everywhere, GRH labels unchanged, estimate
+unchanged ~81% unconditional / ~55% LTS-submittable
+(judgement), H2 OPEN.**
+Bridge69: `drafts/h2_stoll_cond2_bridge.lean` sha256
+0bc6d5d3…279a (re-measured this fold, matches log pin);
+serialized check `drafts/check_20261220_cond2_bridge_t4gate.log`
+EXIT:0, real 42.991s (~43s). Axioms
+`drafts/axioms_20261220_cond2_bridge69.log` EXIT:0,
+real 31.135s; author recount this fold: 51
+"does not depend on any axioms" + 18
+"depends on axioms: [propext]" = 69 theorem lines —
+correcting the 09:20 fold's 50/19 expectation (t4's
+`cond2_t4_im_eq_pi2Gamma` is axiom-free); no
+sorryAx/Classical.choice/Quot.sound lines in the log.
+t4 mutations both binding EXIT:1 as required:
+`drafts/mutation_20261220_bridge69_t4_cols4.log`
+(cols4 mutated, `decide` proves statement false,
+29.550s) and `drafts/mutation_20261220_bridge69_t4_d0.log`
+(d0 mutated to zero9≠zero9, 29.464s). Claim ceiling:
+the 69-theorem finite transcription is now
+Lean-checked with binding t4 mutations; this closes
+no curve — S1a/S1c + Coleman remain labelled/owed,
+t4 disposition (B1×B2) still main's pick, δ_class
+unbounded, no GRH label moves.
+t8 finite: `drafts/h2_coleman_t8_finite.lean` sha256
+ba005bcd…3a78, `drafts/check_20261220_t8_finite.log`
+EXIT:0, real 2.727s — finite layer checked only;
+promotion/true-annihilator assembly still owed,
+Coleman-closed still 0, skeleton-refusal ceiling in
+the fold below unchanged.
+φ t10 split: emitted `drafts/h2_phi_t10_bridge.lean`
+sha256 e98d6cac…a053, generator log
+`drafts/gen_phi_t10_split_20261220.log` EMITTED +
+CHECK OK byte-identical — generator self-consistency
+only. Serialized Lean log
+`drafts/check_20261220_phi_t10_split.log` contains
+START + sha pin + MemAvailable and **no EXIT line**:
+unchecked/interrupted, zero checked φ bytes, the
+earlier monolith EXIT:-9 (OOM) shape still not to be
+retried; φ up-clause still unpaid. Retry only
+serialized main-only at MemAvailable ≥2GiB (gate not
+lowered); MemAvailable 655,392 kB at this fold — gate
+FAILS, no launch licence from this fold.
+**Next:** φ split serialized Lean check at first
+≥2GiB minute; t9 paircheck likewise ≥2GiB-gated; main
+t4 B1×B2 disposition + S1 label sitting; t8 promotion
+label text → step 4; Jason four picks (09:07 fold,
+still no pick recorded here); R2 Slot V t16 gated run;
+C1/C2 field designs; cond2 t15 fork (Jason) → t18.
+Do not re-staff R1/R3-immunity/R5/4a/4b/4c/CT, and do
+not re-run bridge69 check/axioms/t4 mutations or the
+t8 finite check — done above, instantiate or supersede
+in writing.
+**H2 remains OPEN.**
+Friction (swarm73): the 09:20 fold's "Lean OWED whole"
+and 50/19 axiom expectation stayed quotable for ~23h
+after the 17:26–17:30Z logs landed, and the φ split
+log's missing EXIT invites reading START+sha as a
+check; also brief said "HEAD clean" while untracked
+swarm drafts coexist. Rules: a fold quoting owed/
+expected re-greps drafts/ for newer EXIT lines before
+writing; a Lean log without EXIT is quoted only as
+unchecked/interrupted in the same sentence as its sha;
+"clean" is always qualified tracked-vs-untracked.
+Guessed: nothing; counts/shas/MemAvailable
+author-measured this fold, all results quoted from
+the named logs.
+**As of 2026-12-20 ~09:20 PST** (prior fold, swarm72 4/10;
 folds t4 emit + swarm71 artefacts landed since the
 09:13 fold — t4 disposition prep 8/10, t8 promotion
 generator skeleton 2/10, φ generator swarm71

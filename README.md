@@ -441,8 +441,22 @@ nothing authorised, mem gate FAIL ~284MiB at STATUS
 fold; $\delta_{\mathrm{class}}$ still unbounded
 everywhere, any GS bound conditional on unproved
 2-tower finiteness, GRH unmoved, closes no curve/H2
-— dated delta below)
-noted below; STATUS top folded through swarm70 7/10); working
+— dated delta below) and
+post-09:20 PST (swarm73 fold: bridge69
+Lean+axioms+mutations **PASS** — 69-theorem
+cond2 finite layer now Lean-checked, finite
+layer only, not wired, identification/Coleman
+still owed, closes no curve; $t8$ finite layer
+**PASS**, promotion/true-Ann still owed, not
+$t8$ closure; $\varphi$ split emitted,
+**unchecked** — emitted $\ne$ Lean-checked,
+zero submittable bytes until serialized
+Lean+axioms acceptance, $\delta_{\mathrm{class}}$
+open, GRH unmoved; estimate ~81%/~55%
+judgement unchanged, H2 OPEN — dated delta
+below)
+noted below; STATUS top folded through swarm70 7/10,
+swarm73 items above postdate that fold); working
 rules: `agents.md`;
 labelled hypotheses: `OBLIGATIONS.md`. Head `14cc796`
 (committed+pushed 2026-12-19 21:51 PST on Jason's instruction
@@ -2230,6 +2244,28 @@ Closed/checked in this repo (per named logs in STATUS.md):
   finite layer only, identification/wiring owed).
   $\delta_{\mathrm{class}}$ unbounded, GRH unmoved.
   Closes no curve/H2.
+  **Dated delta 2026-12-20 post-09:20 PST**
+  (swarm73 fold, superseding "emitted, not
+  Lean-checked" above): cond2 bridge69
+  Lean+axioms+mutations **PASS** — the
+  69-theorem bytes (incl. $t4$ vacuity row) are
+  now Lean-checked at finite-layer strength
+  only: not wired into assembly, S1a/S1c +
+  Coleman identification still labelled/owed,
+  GRH-conditional rows stay GRH-conditional,
+  closes no curve/H2. $t8$ finite layer
+  **PASS** — finite layer only, promotion to
+  true-Ann still owed, not $t8$ closure.
+  $\varphi$ split emitted, **unchecked** —
+  per-row split emission only, no serialized
+  Lean/axioms acceptance yet, zero submittable
+  bytes, $\sigma$/cond2 not de-conditioned.
+  $\delta_{\mathrm{class}}$ still unbounded
+  everywhere, any GS bound conditional on
+  unproved 2-tower finiteness, GRH labels
+  unmoved. Estimate ~81% unconditional / ~55%
+  LTS-submittable, judgement unchanged.
+  **H2 OPEN.** Closes no curve/H2.
 - Branch A $t=20,21$: height bounds (constant 202/100,
   $y<1.8\times10^6$ / $y<12800$) + finite sweep certificate
   EXIT:0 (`h2_t20_t21_finite.lean`) + bridge wiring checked
@@ -2353,11 +2389,13 @@ $\delta_{\mathrm{class}}$ bound yet, any
 eventual GS bound conditional on unproved
 2-tower finiteness, GRH unmoved — dated
 delta above, no auto-rerun/cap extension;
-φ $t10$ emit/check landed ~07:58 PST but
+φ $t10$ monolith emit/check landed ~07:58 PST but
 Lean check **EXIT:-9 OOM** (~08:03 PST,
-peak RSS ~6.0GB) — finite layer only, not
-Lean-checked/accepted, zero submittable
-bytes until M6/Lean+axioms;
+peak RSS ~6.0GB); φ split has since been
+emitted (swarm73 fold) but is **unchecked** —
+finite layer only, not Lean-checked/accepted,
+zero submittable bytes until serialized
+Lean+axioms acceptance;
 $\delta_{\mathrm{class}}$ open, GRH unmoved,
 σ/cond2 not de-conditioned), C19 Slot V
 retry1 landed EXIT:0 rankV=33 kerVdim=19
@@ -2392,13 +2430,20 @@ promotion owed, not true-Ann); swarm70
 design/audit only, no new RESULT (B2a + B2b/B3
 field designs, $t4$ emit 68→69 since emitted
 ~09:18 PST, generator check PASS sha
-`0bc6d5d3…279a`, **not Lean-checked**,
+`0bc6d5d3…279a`, bridge69 since
+Lean+axioms+mutations PASS (swarm73 fold),
 $t8$ promotion pins no drift / steps 3–5 not
 started, Jason decisions no pick, mem gate FAIL
 ~284MiB, estimate ~81%/~55% judgement unchanged,
 $\delta_{\mathrm{class}}$ unbounded, GS bound
 conditional on unproved 2-tower finiteness, GRH
-unmoved — dated delta above); LTS
+unmoved — dated delta above); swarm73 fold:
+bridge69 Lean+axioms+mutations PASS (finite
+layer only, not wired, closes no curve),
+$t8$ finite layer PASS (promotion/true-Ann
+still owed), φ split emitted unchecked (zero
+submittable bytes), estimate ~81%/~55%
+judgement, H2 OPEN — dated delta above; LTS
 packaging (theory fields B1/B2/C1/C2; R3 keep H1–H4). Nothing
 committed/pushed/submitted without Jason approval.
 **R1.H2 is not closed.**
@@ -2471,6 +2516,22 @@ to lower curves. See `plan.md`, `STATUS.md`.
   $s=\mathrm{kerDim}$ (full kerBasis); an $s=1$ $\langle d_0\rangle$-only
   σ is never cond1, however green its RESULT/verifier lines look.
 
+<!-- Friction footer (swarm73 5/10, 2026-12-20):
+- Trouble: bridge69 PASS + t8 finite PASS +
+  phi split emitted in one brief invite
+  collapsing three different verbs into
+  "checked/closed", and stale emitted-not-
+  Lean-checked / phi-OOM ceilings survive
+  in remainder if only the delta is folded.
+- Rule: quote each with its own ceiling
+  same sentence (bridge69 finite-layer/not-
+  wired, t8 finite/promotion-owed, phi
+  emitted/unchecked/zero-bytes); fold chain,
+  delta, and remainder same edit; estimate
+  labelled judgement, H2 OPEN stated.
+- Expected effect: no PASS drifts into a
+  curve/H2 closure; no stale ceiling survives.
+-->
 <!-- Friction footer (swarm72 8/10, 2026-12-20):
 - Trouble: t4 generator "check PASS byte-identical"
   invites "bridge69 Lean-checked/accepted", and the
