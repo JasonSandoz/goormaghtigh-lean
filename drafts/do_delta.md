@@ -1,0 +1,70 @@
+# Do δ — next artefact is a gate log, not a sheet (R1.H2.R1.H1 Branch A first)
+
+Date: 2026-12-21. Scope: this file only. No Lean/git/heavy CAS run by
+author. Main executes. Executes `drafts/run_delta_t12_build.md` +
+`drafts/gate_delta_next_exec.md`; supersedes neither.
+
+## State, quotable whole
+
+- GRH removal turns on **δ_class ≤ slack alone**: δ_unit sweep done,
+  dunit_hi=0 for C13/C19/t9–t18. Tightest slacks **t9/t12 B=2**.
+- Dead, do not revive: Route A (reciprocity shave=0 every t),
+  immunity R3 (iff δ_class=0), R1 literature, all six R5 routes,
+  GS rerun (undecided ≠ live; Route A dead). Live: R2 Slot V
+  identification, R4b t9 diag (in flight, cap600), R6 deferred.
+- Slot V landings pay **nothing** toward δ_class (s=0 S-unit
+  identification): C7 rankV=11/kerVdim=7, C13 32/13, C19 33/19
+  (RESULT lines in `drafts/pari_20261220_*_sgen_valuations*.log`,
+  re-grepped at writing), t16 40/16, t15, t10 (GHA cap300).
+  Every Slot V RESULT is quoted paired with
+  "δ_class still unbounded, B=<slack>".
+- t12: kerDim=kerDimUpper=7, threshold 9, B=2, cond1=cond2=1,
+  isoUsed=0, GRH-conditional, Stage-1 not true-Ann; export
+  `drafts/t12_selmer_fast_v3.json` sha256 `b5efe3fd…fb01`,
+  ambientDim 39, fuCount 11,
+  S=[2,3,131,1093,1677323,30156950740058633].
+  Full certify EXIT:124 @900s — no rerun, no cap escalation.
+
+## Do, in order (main only)
+
+1. **Fold landed δ artefacts verbatim** (t15/t10 Slot V RESULTs from
+   GHA artefact `slot.log`, R4b when it lands) into
+   STATUS/status_2217/plan/OBLIGATIONS same turn; stale-phrase grep.
+   Missing RESULT = failure, never green-by-conclusion.
+2. **Build `drafts/t12_sgen_valuations.gp`** — verified absent at
+   writing (`ls` 2026-12-21). Mirror `t15_sgen_valuations.gp`:
+   nf-only (`nfinit`/`idealprimedec`/`idealval`), no `nfhilbert`,
+   coefficients round-trip-checked from export (never hand-copied),
+   export sha pin in-script, per-row GP assignments, `quit;`,
+   definitions-load toy RESULT before dispatch.
+   Pre-registered expected shape: rankV=27/kerVdim=12, s=0.
+3. **Dispatch t12 Slot V on GHA** heavy-slot, kind=gp, inner
+   timeout **300 frozen**, job timeout headroom only, parallel-safe
+   per-target. Acceptance conjunctive: EXIT:0 + exact RESULT +
+   head sha in artefact `slot.log`. Surprise shape = stop and
+   re-derive; EXIT:124 = censored finding, no in-slot raise.
+4. **Queue after t12**: Slot V t11/t18 → t14 → t17, cap300 each,
+   artefact-existence re-grep before each build/dispatch.
+   Phase 2 (Branch B C13→C19) only after Branch A leaf order;
+   R6 fallback at δ-exhaustion/pre-R3, Jason decision.
+5. **R4b fold branches** (t9, B=2): cert=1 pays t9 δ_class, GRH
+   shrinks t9 only; EXIT:124 prices R4d, does not authorise it —
+   longer certify caps are a Jason decision, never silent.
+
+## Ceiling
+
+Slot V completion closes no curve and no leaf; δ_class ≤ B remains
+the debt at every GRH-conditional t. H2 open, nothing solved,
+nothing uploadable to Left to Solve from δ work alone.
+
+## Friction footer
+
+- Prep:gate failure in δ lane: many design/queue sheets, gate logs
+  only via GHA landings. Rule: next δ artefact must be a built
+  script sha + toy RESULT, then a dispatch `slot.log`; a further
+  prep sheet without one is returned unstaffed. Measure next swarm.
+- Artefact-existence claims go stale within a day (t12 script
+  "queued" in older sheets, absent on disk): re-grep existence in
+  the same turn as any build/dispatch claim.
+- Expected-kill/identification results (s=0) must never be quoted
+  as δ progress; pair every RESULT with the unbounded-δ_class line.
