@@ -202,7 +202,7 @@ theorem ramified_precision :
 /-- Mod 3^2 linearisation applies on the ramified disk:
     exponent_ge_two at p = 3, k = v_3(2) = 0, m = 2. -/
 theorem ramified_exponent_ge_two : 2 ≤ 2 - 0 :=
-  exponent_ge_two (by decide) (by decide) (by decide)
+  @exponent_ge_two 3 0 2 (by decide) (by decide) (by decide)
 
 structure ExtensionByMultiple
     (p m : Nat)
