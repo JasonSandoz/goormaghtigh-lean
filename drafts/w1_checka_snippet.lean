@@ -162,6 +162,13 @@ private theorem eq_repunit_of_rawSol (s : RawSol) :
     s.x ^ 2 + s.x + 1 = repunit s.y (2 * s.t) :=
   eq_repunit_of_mul s.hy s.heq
 
+private theorem repunit16_eq_of_rawSol_t8 (s : RawSol)
+    (ht : s.t = 8) :
+    s.x ^ 2 + s.x + 1 = repunit s.y 16 := by
+  have h := eq_repunit_of_rawSol s
+  rw [ht] at h
+  exact h
+
 /-! ## Prime divisors of x^2+x+1 (R3:150-208, verbatim)
 
 Discharges BridgeInputs.prime_factor, bridge_full:2864-2865. -/
