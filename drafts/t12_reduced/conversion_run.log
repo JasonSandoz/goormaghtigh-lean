@@ -1,0 +1,2 @@
+SELFTEST t12_reduced_convert p3_sign=1 p3_alphap_ok=1 mutations_rejected=4 (sign_flip,alpha_x2,wrong_r,alphap_x2)
+BENCHMARK t12_conversion records=512 ms_per_record=1.734 projected_total_sec=258.3 kernel=python gp_available=0
