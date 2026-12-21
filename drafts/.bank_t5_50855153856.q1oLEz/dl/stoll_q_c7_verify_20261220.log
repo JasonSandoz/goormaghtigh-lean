@@ -1,6 +1,0 @@
-START c7_verify 2026-12-20T15:17:44Z
-b8e14a1b2bda2cc58ced16288846b0c02fc3fd9bad7fb0cd7623e00752e656f3  drafts/stoll_q_c7_export.json
-8f82d4382b4fd134f16378d46fcfe49f03be11dbf7b811dc24f8b131f1b0303e  drafts/c7_selmer_export.json
-0f864e91596c1e99991647815ce8f467d81431b734a0db10f331dc8a031e97ee  drafts/stoll_q_verifier.py
-RESULT stoll_q_verifier t=7 s=1 rankSigma=1 cond2=1 claimed=1 excluded=0 consistent=1 ok=1
-VERIFY_EXIT:0

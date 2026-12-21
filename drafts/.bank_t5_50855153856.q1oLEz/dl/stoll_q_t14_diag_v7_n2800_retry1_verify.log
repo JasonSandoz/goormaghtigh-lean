@@ -1,6 +1,0 @@
-START t14 diag retry1 Q-verifier 2026-12-20T13:52:11Z
-5860c6363411fdf0fca7f69bf2877208f0a39b63f8b26d2fcda51b5bc9891c98  drafts/stoll_q_t14_diag_v7_n2800_retry1_export.json
-0f864e91596c1e99991647815ce8f467d81431b734a0db10f331dc8a031e97ee  drafts/stoll_q_verifier.py
-c98391f18d8e17e0efadddb762c130e90aa94416f91835960955a7a854dc022a  drafts/t14_selmer_fast_v3.json
-RESULT stoll_q_verifier t=14 s=6 rankSigma=6 cond2=1 claimed=1 excluded=0 consistent=1 ok=1
-VERIFY_EXIT:0

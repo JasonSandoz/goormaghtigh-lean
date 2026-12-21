@@ -1,9 +1,0 @@
-START mutation d0 2026-12-20T17:29:59Z
-/tmp/bridge69_mut_d0.lean:1438:2: error: Tactic `decide` proved that the proposition
-  List.map (combo sigmaCols4) (allCoeffs 1) = [zero9, sigmaD0_4] ∧ zero9 ≠ zero9
-is false
-
-real	0m29.464s
-user	0m25.243s
-sys	0m3.444s
-EXIT:1

@@ -1,9 +1,0 @@
-file: drafts/h2_stoll_cond2_bridge.lean
-2026-12-20T14:36:08Z
-bfa2782d386a9eb171c285093629e5e46380a6987595397ef5d6460ea8a42f13  drafts/h2_stoll_cond2_bridge.lean
-Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
-               total        used        free      shared  buff/cache   available
-Mem:           7.8Gi       7.3Gi       148Mi       107Mi       703Mi       483Mi
-Swap:          1.0Gi       138Mi       885Mi
-EXIT:0
-elapsed_seconds: 23

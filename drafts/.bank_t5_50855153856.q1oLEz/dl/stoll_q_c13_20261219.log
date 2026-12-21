@@ -1,5 +1,0 @@
-START C13 halving real N=130 gp-timeout600 cap1800 2026-12-20T07:14:31+00:00
-FAIL: trust floor violated (tree Q+D0 rep y=28 depth=1): min_abs_prec=57 < T=2e+10=60 (t=13, N=130, loss_from_N=73); refusing before pairing consumption -- abort and rerun the whole tree at higher N (repricing ladder N += 40, max 2 reruns), do not widen tolerance and do not resume across N
-stoll_q preflight t=13 s=2 kerSigmaDim=0 rankSigma=2 sigmaD0_nonzero=1 mode=tree cond2_tag=q_computed N=130 floor=60 reps=[4, 12, 20, 28]
-stoll_q trust_floor T=60 N=130 loss_budget=70 (repricing: C7 priced N=90/100, C13 per SS2.2 formula)
-EXIT:4

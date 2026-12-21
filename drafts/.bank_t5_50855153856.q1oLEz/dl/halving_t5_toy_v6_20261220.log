@@ -1,7 +1,0 @@
-START t5 toy v6 pid=221758 2026-12-20T09:28:44Z DISK-PIN t5 y==0 mod4 reps4,8,12,16,20,24,28,32 branch zone3 closed_small_t consumer
-82e9b5ec2851432616694f10a9c9dd0a21fc7c1c411751a17dca303e3390e7bd  drafts/stoll_halving.py
-61e4235805c28d1de01e2512356f32f813f8b04a0e02e02e9b6ff637712c154b  drafts/t5_selmer_fast_v3.json
-stoll_q preflight t=5 s=2 kerDim=2 kerSigmaDim=0 rankSigma=2 sigmaD0_nonzero=1 mode=toy_batch cond2_tag=q_computed N=100 floor=28 reps=[]
-stoll_q trust_floor T=28 N=100 loss_budget=72 (repricing: C7 priced N=90/100, C13 per SS2.2 formula)
-RESULT stoll_q_toy t=5 s=2 mu1_zero=1 mu_minus_z_sigmaD0=1 newton_e=9 newton_f=1 nprimes=1 pass=1 runtime_seconds=0.282
-EXIT:0

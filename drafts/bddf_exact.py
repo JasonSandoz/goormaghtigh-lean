@@ -62,7 +62,7 @@ t16/t17, and support=log-cutoff tent; all three distort B0 by orders of
 magnitude.  Rule: honest B and exact fieldDisc from exports, -r1 not -2,
 and always price support-optimised f alongside literal tent.
 """
-import json, math, sys
+import bisect, json, math, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -79,6 +79,23 @@ def sieve(n):
 
 PRIMES = sieve(PMAX)
 LOGP = [math.log(p) for p in PRIMES]
+
+def _prefix(vals):
+    out = [0.0]
+    for v in vals: out.append(out[-1] + v)
+    return out
+
+# Correction prefix sums: sum_{lp<S} a_p (1-lp/S) via PA, PB.
+_A = [lp/(p*(p+1)) for p, lp in zip(PRIMES, LOGP)]
+PA, PB = _prefix(_A), _prefix([a*lp for a, lp in zip(_A, LOGP)])
+# Per k>=2: (k*lp list, prefix of c=4lp/(p^k+1), prefix of c*k*lp).
+KCORR = {}
+for _k in range(2, 41):
+    xs, cs = [], []
+    for p, lp in zip(PRIMES, LOGP):
+        if p > 100000 and _k >= 3: break
+        xs.append(_k*lp); cs.append(4*lp/(p**_k + 1))
+    KCORR[_k] = (xs, _prefix(cs), _prefix([c*x for c, x in zip(cs, xs)]))
 
 def f_tent(x, S):
     return max(0.0, 1.0 - x / S) if x >= 0 else f_tent(-x, S)
@@ -116,26 +133,13 @@ def h_integral(n, S):
 def correction(n, S):
     """O(1) density correction to W main term (see docstring)."""
     corr = 4 * C_M
-    # degree-1, m=1: logp/(p+1) = logp/p - logp/(p(p+1))
-    s = 0.0
-    for p, lp in zip(PRIMES, LOGP):
-        if lp >= S: break
-        s += lp / (p * (p + 1)) * (1 - lp / S)
-    corr -= 4 * s
-    # k>=2: tau_{<=n}(k) * sum_p 4 logp/(p^k+1) f(k logp)
-    k = 2
-    while True:
+    i = bisect.bisect_left(LOGP, S)
+    corr -= 4 * (PA[i] - PB[i] / S)
+    for k in range(2, 41):
         tau = sum(1 for f in range(1, min(n, k) + 1) if k % f == 0)
-        s = 0.0
-        for p, lp in zip(PRIMES, LOGP):
-            x = k * lp
-            if x >= S and p > 1000: break
-            if x < S:
-                s += 4 * lp / (p ** k + 1) * (1 - x / S)
-        corr += tau * s
-        if k > 40 or (2.0 ** k > 1e12 and k > 12):
-            break
-        k += 1
+        xs, pc, pcx = KCORR[k]
+        j = bisect.bisect_left(xs, S)
+        corr += tau * (pc[j] - pcx[j] / S)
     return corr
 
 def ceiling(D0, n, d, S):
@@ -153,7 +157,7 @@ def solve_L(n, d, D0, mode):
     while F(hi) < 0:
         lo, hi = hi, hi * 1.5
         assert hi < 500, (n, d, mode)
-    for _ in range(60):
+    for _ in range(45):
         mid = (lo + hi) / 2
         if F(mid) < 0: lo = mid
         else: hi = mid

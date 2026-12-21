@@ -1,4 +1,0 @@
-6140a713cced10b6ceac49dd2896114f272c8361eaf1a32f39a81c93a9e33965  drafts/stoll_q_t6_v7_regression_export.json
-CMD python3 drafts/stoll_q_verifier.py drafts/stoll_q_t6_v7_regression_export.json drafts/t6_selmer_fast_v3.json
-RESULT stoll_q_verifier t=6 s=3 rankSigma=3 cond2=1 claimed=1 excluded=0 consistent=1 ok=1
-VERIFY_EXIT:0

@@ -1,9 +1,0 @@
-START t8 toy+calib v3 N120 cap600 2026-12-20T08:28:46Z
-stoll_q preflight t=8 s=3 kerSigmaDim=0 rankSigma=3 sigmaD0_nonzero=1 mode=toy_batch cond2_tag=q_computed N=120 floor=40 reps=[]
-stoll_q trust_floor T=40 N=120 loss_budget=80 (repricing: C7 priced N=90/100, C13 per SS2.2 formula)
-RESULT stoll_q_toy t=8 s=3 mu1_zero=1 mu_minus_z_sigmaD0=1 newton_e=15 newton_f=1 nprimes=1 pass=1 runtime_seconds=4.244
-TOY_EXIT:0
-stoll_q preflight t=8 s=3 kerSigmaDim=0 rankSigma=3 sigmaD0_nonzero=1 mode=calibration_only cond2_tag=q_computed N=120 floor=40 reps=[4, 8, 12, 16, 20, 24, 28, 32]
-stoll_q trust_floor T=40 N=120 loss_budget=80 (repricing: C7 priced N=90/100, C13 per SS2.2 formula)
-RESULT stoll_q_calibration t=8 s=3 y0=4 calib=1 N=120 newton_e=15 newton_f=1 nprimes=1 runtime_seconds=8.296
-CALIB_EXIT:0

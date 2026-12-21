@@ -1,5 +1,0 @@
-t=19 genus=18 p=3 root_mod_3_12=467336 gprime_mod9=4 prec=10
-sage_version: 10.10
-log D0 valuations: [1, 1, 1, 1, 2, 0, 3, 2, 2, 1, 0, 1, 1, 1, 1, 1, 2, 0, -1, -2, -2, -2, -3, -3, -3, -3, -3, -3, -2, -2, -2, -4, -4, -4, -4, -4]
-wrote drafts/coleman_t19_p3_logD0_export.json
-RESULT exit=0 t=19 p=3 log_only=1 kernel_dim=35 A_full_pass_rows=34 A_hol_pass_rows=18 gate_row=0 prec=10 elapsed=409.04

@@ -1,9 +1,0 @@
-  ***   Warning: new stack size = 2000000000 (1907.349 Mbytes).
-START certify t=3 mode=full gp=[2, 17, 4]
-stage poly_start deg=5 elapsed_ms=0
-stage poly_done deg=5 elapsed_ms=0
-stage bnfinit_start flag=1 elapsed_ms=0
-stage bnfinit_done bnfinit_ms=22 clgp=1 fu=2 reg=7.9072928149173912686867252976569625265
-stage asserts_pass exp_clgp=0 exp_fu=2 elapsed_ms=22
-stage certify_start mode=full elapsed_ms=22
-RESULT t3_certify mode=full cert=1 clgp=1 fu=2 total_ms=24

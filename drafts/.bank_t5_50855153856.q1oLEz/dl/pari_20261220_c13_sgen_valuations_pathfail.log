@@ -1,4 +1,0 @@
-START c13_slot_v 2026-12-20T15:11:43Z cap300 gp=/home/hatch/miniforge3/envs/sage/bin/gp
-MemAvailable:    1884148 kB
-timeout: failed to run command 'gp': No such file or directory
-EXIT:127

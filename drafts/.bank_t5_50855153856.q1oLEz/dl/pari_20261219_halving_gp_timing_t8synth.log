@@ -1,8 +1,0 @@
-START halving GP timing synthetic t8 basis gamma 2026-12-20T07:07:22+00:00
-  ***   Warning: new stack size = 4000000000 (3814.697 Mbytes).
-START stoll_halving_hilbert t=8 nmu=2 ntest=17 deg=15
-NEWTON stoll_halving_hilbert t=8 prime=2 nprimes=1 e=15 f=1
-PAIRVEC idx=1 vec=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
-PAIRVEC idx=2 vec=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
-RESULT stoll_halving_hilbert t=8 nmu=2 ntest=17 e=15 f=1 nprimes=1 ok=1 elapsed_ms=36663
-EXIT:0

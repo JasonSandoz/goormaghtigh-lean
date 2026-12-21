@@ -1,5 +1,0 @@
-self-test: disks (#C8(F3)=5, gated=2 known), monic model, basis-factor units, scaling s=max(0,-mv), A_hol-only selection (tail-primitive trap skipped, alpha_0 normalised), guard match/drift, v2 export shape, functional-zero rejection all OK
-RESULT exit=0 self_test=1
-EXIT:0
-SELF-TEST PASS: series, disk checksum (#C8(F3)=5, gated=2 known), alpha0-unit, polygon, j0 counterexamples rejected, truncation soundness, combo search, export shape, tail bound, both-disk sign, brute Newton m=1..12, lift stability, GATE_ONLY vs FULL_STAGE1 completeness, combo/guard/D0-orthogonality/provenance rejection
-EXIT:0

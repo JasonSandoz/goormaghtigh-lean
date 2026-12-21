@@ -1,7 +1,0 @@
-START t11 toy v6 2026-12-20T10:22:53Z GRH-conditional cond1=1 s=4
-82e9b5ec2851432616694f10a9c9dd0a21fc7c1c411751a17dca303e3390e7bd  drafts/stoll_halving.py
-dc21cc7ac8979ef301b30c9f324f7c2441ebd6c2517b4b7ba121d596dc66bc28  drafts/t11_selmer_fast_v3.json
-stoll_q preflight t=11 s=4 kerDim=4 kerSigmaDim=0 rankSigma=4 sigmaD0_nonzero=1 mode=toy_batch cond2_tag=q_computed N=150 floor=52 reps=[]
-stoll_q trust_floor T=52 N=150 loss_budget=98 (repricing: C7 priced N=90/100, C13 per SS2.2 formula)
-RESULT stoll_q_toy t=11 s=4 mu1_zero=1 mu_minus_z_sigmaD0=1 newton_e=21 newton_f=1 nprimes=1 pass=1 runtime_seconds=4.581
-EXIT:0

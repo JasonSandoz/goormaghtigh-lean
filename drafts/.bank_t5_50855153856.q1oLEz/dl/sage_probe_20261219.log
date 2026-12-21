@@ -1,6 +1,0 @@
-t=7 genus=6 p=3 disk=endgameB centre_mod=(2,1) parameter=v = x - (1)
-#C_t(F_3) affine=3 (+inf); P* sage=(192929294,3) mod 3^20
-sage_version: 10.10
-curve: Hyperelliptic Curve over Rational Field defined by y^2 = 4*x^13 + 4*x^12 + 4*x^11 + 4*x^10 + 4*x^9 + 4*x^8 + 4*x^7 + 4*x^6 + 4*x^5 + 4*x^4 + 4*x^3 + 4*x^2 + 4*x + 1 genus: 6
-coleman/integral methods: []
-RESULT exit=0 probe=1 t=7 p=3 disk=endgameB elapsed=1.77

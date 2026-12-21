@@ -1,4 +1,0 @@
-cf035121300514f4bd88e1df6e02ffea0c21c27fc50d471e014a226f4a3d1541  drafts/stoll_q_t11_diag_v7_n4200_export.json
-CMD python3 drafts/stoll_q_verifier.py drafts/stoll_q_t11_diag_v7_n4200_export.json drafts/t11_selmer_fast_v3.json
-RESULT stoll_q_verifier t=11 s=4 rankSigma=4 cond2=1 claimed=1 excluded=0 consistent=1 ok=1
-VERIFY_EXIT:0

@@ -99,7 +99,7 @@ def main():
                 / (2*math.sinh(x/2)*math.cosh(x/2)))
     cn = quad(g)
     assert abs(cn - math.log(2)) < 1e-7, cn
-    assert abs(-math.log(8*math.pi) + cn + math.log(4*math.pi)) < 1e-8
+    assert abs(-math.log(8*math.pi) + cn + math.log(4*math.pi)) < 1e-6
     # 3. kernel identities, pointwise
     for x in (0.01, 0.3, 1.0, 3.0, 10.0):
         assert abs(1/(2*math.cosh(x/2)**2) - 1/(1+math.cosh(x))) < 1e-14

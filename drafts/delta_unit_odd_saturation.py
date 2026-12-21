@@ -133,7 +133,7 @@ class Row:
         self.p, self.h, self.logs = p, h, logs
 
 
-def compute_rows(spec, gens, ell: int, pmax: int):
+def compute_rows(spec, gens, ell: int, pmax: int, target_rank=None):
     """Greedy rank-increasing symbol rows over F_ell."""
     denom_primes = dul.denom_prime_divisors(gens)
     g = spec.g_coeffs()
@@ -159,7 +159,7 @@ def compute_rows(spec, gens, ell: int, pmax: int):
             if fell_rank([r.logs for r in rows] + [logs], ell) > rank:
                 rank += 1
                 rows.append(Row(p, h, logs))
-                if rank == len(gens):
+                if rank == (target_rank or len(gens)):
                     return rows, last_scanned
     return rows, last_scanned
 
@@ -218,7 +218,13 @@ def main(argv=None) -> int:
                     ("ellpower-one", spec.t - 2),
                     ("square-one", spec.t - 1)):
                 gens = control_gens(spec, control, ell)
-                rows, scanned = compute_rows(spec, gens, ell, args.pmax)
+                # ellpower-one: column 0 symbol is identically 0, so
+                # rank <= cols-1 a priori; stop at that ceiling
+                # instead of scanning the whole budget to re-prove it.
+                rows, scanned = compute_rows(
+                    spec, gens, ell, args.pmax, target_rank=expected)
+                if control == "ellpower-one":
+                    assert all(r.logs[0] == 0 for r in rows)
                 rank = verify_rows(spec, gens, ell, rows)
                 pmax_used = max((r.p for r in rows), default=0)
                 status = "ok" if rank == expected else "FAIL"

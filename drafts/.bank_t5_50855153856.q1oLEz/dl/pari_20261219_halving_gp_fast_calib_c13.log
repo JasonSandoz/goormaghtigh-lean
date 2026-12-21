@@ -1,8 +1,0 @@
-START halving GP FAST calibration C13 mu=1,-z cap300 2026-12-20T07:11:44+00:00
-  ***   Warning: new stack size = 4000000000 (3814.697 Mbytes).
-START stoll_halving_hilbert t=13 nmu=2 ntest=27 deg=25
-NEWTON stoll_halving_hilbert t=13 prime=2 nprimes=1 e=25 f=1
-PAIRVEC idx=1 vec=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
-PAIRVEC idx=2 vec=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,0]
-RESULT stoll_halving_hilbert t=13 nmu=2 ntest=27 e=25 f=1 nprimes=1 ok=1 elapsed_ms=38103
-EXIT:0

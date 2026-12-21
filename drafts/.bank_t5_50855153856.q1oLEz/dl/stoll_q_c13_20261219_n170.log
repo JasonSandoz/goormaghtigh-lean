@@ -1,5 +1,0 @@
-START C13 halving rerun1 N=170 (ladder +40, loss73@130) gp-timeout600 cap1800 2026-12-20T07:16:00+00:00
-stoll_q preflight t=13 s=2 kerSigmaDim=0 rankSigma=2 sigmaD0_nonzero=1 mode=tree cond2_tag=q_computed N=170 floor=60 reps=[4, 12, 20, 28]
-stoll_q trust_floor T=60 N=170 loss_budget=110 (repricing: C7 priced N=90/100, C13 per SS2.2 formula)
-RESULT stoll_q t=13 s=2 cond2=1 tag=q_computed depth=1 |Y|=4 N=170/180 stable=1 constancy=mod8 calib=1 GRH=1 isoUsed=0
-EXIT:0

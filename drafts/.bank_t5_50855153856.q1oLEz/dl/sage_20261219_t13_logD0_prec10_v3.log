@@ -1,5 +1,0 @@
-t=13 genus=12 p=3 root_mod_3_12=448697 gprime_mod9=7 prec=10
-sage_version: 10.10
-log D0 valuations: [2, 2, 2, 1, 1, 2, 1, 1, 4, 2, 2, 1, 0, -1, -1, -1, -2, -2, -2, -2, -2, -2, 0, 0]
-wrote drafts/coleman_t13_p3_logD0_export.json
-RESULT exit=0 t=13 p=3 log_only=1 kernel_dim=23 A_full_pass_rows=21 A_hol_pass_rows=12 gate_row=0 prec=10 elapsed=82.74
