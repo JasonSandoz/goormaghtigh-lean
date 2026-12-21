@@ -408,50 +408,56 @@ def self_test():
     off = {"0": (0, 0), "D0": (1, 0), "D1": (0, 0), "D0+D1": (1, 0)}
     rep_vals = [("0", 0), ("D0", 1), ("D1", 8), ("D0+D1", 9)]
 
+    # Classes are (value, level): vec base is (0,0) at level 0
+    # (divisible pair {0,D1}) and (0,1) at level>=1 (terminal:
+    # neither 0 nor sigmaD0=(1,0)). Coset adds 0/1/8/9 shift vec
+    # by offsets (1,0)/(0,0)/(1,0) via value parity.
     def synth_vec(classes):
-        # vec depends only on Q mod 2 via offset structure: base
-        # vec(Q)= (Q%2, 0); coset adds are handled by construction
-        # below through add values 0/1/8/9 (8 even -> same vec).
-        return [((c % 2), 0) for c in classes]
+        return [((c[0] % 2), 1 if c[1] >= 1 else 0) for c in classes]
 
     def synth_halve(P):
-        assert P % 2 == 0
-        return P // 2, ("cert", P)
+        assert P[0] % 2 == 0
+        return (P[0] // 2, P[1] + 1), ("cert", P)
 
     def synth_verify(P, half, cert):
-        if cert != ("cert", P) or 2 * half != P:
+        if cert != ("cert", P) or 2 * half[0] != P[0]:
             raise Refuse("synth_cert_fail")
 
-    tree = run_tree4_core([4], lambda y: y, rep_vals, off,
-                          lambda Q, r: Q + r, synth_vec, synth_halve,
+    def synth_add(Q, r):
+        return (Q[0] + r, Q[1])
+
+    tree = run_tree4_core([4], lambda y: (y, 0), rep_vals, off,
+                          synth_add, synth_vec, synth_halve,
                           synth_verify, depth_cap=10)
     check("synth_branch_levels_ge1", tree["branch_levels"] >= 1)
-    check("synth_Y", tree["Y"] == [(0, 0), (1, 0)])
+    check("synth_Y", tree["Y"] == [(0, 0), (0, 1), (1, 0), (1, 1)])
     check("synth_nodes_4_per_level",
           len(tree["nodes"]) % 4 == 0 and len(tree["nodes"]) >= 12)
     check("synth_terminal", any(n["terminal"] for n in tree["nodes"]))
     # Homomorphism mutation: D1 offset lied about -> refusal.
     bad_off = dict(off, D1=(0, 1), **{"D0+D1": (1, 1)})
     try:
-        run_tree4_core([4], lambda y: y, rep_vals, bad_off,
-                       lambda Q, r: Q + r, synth_vec, synth_halve,
+        run_tree4_core([4], lambda y: (y, 0), rep_vals, bad_off,
+                       synth_add, synth_vec, synth_halve,
                        synth_verify, depth_cap=10)
         check("homomorphism_mutation_refused", False)
     except Refuse:
         check("homomorphism_mutation_refused", True)
     # Depth cap: Q=0 always divisible -> cap refusal, no truncation.
     try:
-        run_tree4_core([0], lambda y: y, rep_vals, off,
-                       lambda Q, r: Q + r, synth_vec, synth_halve,
+        run_tree4_core([0], lambda y: (y, 0), rep_vals, off,
+                       synth_add, synth_vec,
+                       lambda P: ((P[0] // 2, 0), ("cert", P)),
                        synth_verify, depth_cap=2)
         check("depth_cap_refused", False)
     except Refuse:
         check("depth_cap_refused", True)
     # Uncertified half refusal.
     try:
-        run_tree4_core([4], lambda y: y, rep_vals, off,
-                       lambda Q, r: Q + r, synth_vec,
-                       lambda P: (P // 2, ("bad", P)), synth_verify,
+        run_tree4_core([4], lambda y: (y, 0), rep_vals, off,
+                       synth_add, synth_vec,
+                       lambda P: ((P[0] // 2, 1), ("bad", P)),
+                       synth_verify,
                        depth_cap=10)
         check("uncertified_half_refused", False)
     except Refuse:
@@ -581,7 +587,7 @@ def main(argv=None):
                 return production(args)
             return check_only()
         return production(args)
-    except Refuse as exc:
+    except (Refuse, gate.Refuse) as exc:
         print(f"RESULT t9_cond2_4coset_driver pass=0 refuse={exc} "
               f"s=4 GRH=1 cond2_claim=none")
         return 2
