@@ -1,4 +1,5 @@
 import Mathlib.Algebra.Module.LinearMap.Defs
+import Mathlib.Algebra.Module.Pi
 import Mathlib.Data.ZMod.Basic
 
 /-!

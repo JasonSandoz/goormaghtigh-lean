@@ -228,7 +228,6 @@ theorem value_decomposition
   obtain ⟨K', hK'⟩ := c2.tail_bound s hs
   refine ⟨K, K', ?_⟩
   rw [c2.value_id s hs, hK, hK']
-  ring
 
 /-- C3 consumption: on the slice, the pinned parameter is
     divisible by `p`.  Together with `value_decomposition`
