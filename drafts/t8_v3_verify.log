@@ -1,0 +1,9 @@
+992504469420bff8356a8e6daf0f8d166691c9418a5a4ed62bf9d366f558a708  drafts/t8_selmer_fast_v3.gp
+24c656263ccf59b92d39ab6b445c33f369e1548bf5567e4ad72a99f17de5f781  drafts/t8_selmer_fast_v3.json
+note: certify flag: CERTIFIED (mode=2, result=1)
+note: t=8 ambientDim=28 rank(M)=25 kerDim=3 threshold=5
+note: witness families: point=16, quadpair=6
+warning: fieldDisc has a large cofactor not resolved against S by trial division; check ramified support in the CAS log
+warning: 6 quadpair + 0 divpoly witness(es): square-in-extension certificate exporter-asserted (ideallog/Hensel); verifier recomputed shape + norm-square necessary condition (+ bounded Hensel re-search) only, beta in Im delta_v not independently rechecked
+drafts/t8_selmer_fast_v3.json: PASS (0 errors, 2 warnings)
+VERIFY_EXIT:0

@@ -1,0 +1,24 @@
+START c7_gs_control_retry2 2026-12-20T15:23:59Z cap600 note=retry1 Matrix constructor defect, rows2mat fix
+a9318c664165ce706f7cfa403632811443ba2b1f292207a5dc3eefb3f147a23f  drafts/c13_slot_gs.gp
+  ***   Warning: new stack size = 2000000000 (1907.349 Mbytes).
+START c13_slot_gs gp_version=[2, 17, 4] mode=control
+date=2026-12-20T15:23:59+00:00
+command=GS_MODE=control timeout 600 gp -q drafts/c13_slot_gs.gp
+spec mode=control deg=13 t=7 coordDim=15 ambientDim=18 |S_K|=11
+export_sha256=8f82d4382b4fd134f16378d46fcfe49f03be11dbf7b811dc24f8b131f1b0303e
+slotv_sha256=b52d5727c566e48728c36d316d19b9c09323cb87473f3f01ad9d4aecd122d0ce
+stage provenance_pins ms=-21 total_ms=-21
+Gminus1 iP2=1 decPinned=1 rankV=11
+stage Gminus1_slotv ms=14 total_ms=-7
+G0 clgpOrder=1 fu=6
+stage G0_provenance ms=71 total_ms=64
+G1a calib_calls=24 gram_hilbert_ok=1
+stage G1a_gram_calibration ms=1714 total_ms=1778
+u0_coords=000000000000001
+phi_v=100000000000000
+G1b alpha0=-3 three_property_ok=1
+stage G1b_u0 ms=-1550 total_ms=228
+G2 rankA=7 rankAug=8 solvable=0
+RESULT c7_gs_shaving_control shave=0 reason=u0-not-in-span dclass_hi=na finiteness=open
+stage G2_membership ms=-253 total_ms=-25
+EXIT:0

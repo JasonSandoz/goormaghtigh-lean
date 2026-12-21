@@ -1,0 +1,3 @@
+0142848fb3848df2236d679c23e74fe1b30762607603d2dcbde818a77e344329  drafts/stoll_q_t10_v7_regression_export.json
+RESULT stoll_q_verifier t=10 s=2 rankSigma=2 cond2=1 claimed=1 excluded=0 consistent=1 ok=1
+VERIFY_EXIT:0

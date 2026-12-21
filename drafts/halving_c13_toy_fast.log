@@ -1,0 +1,5 @@
+START driver toy-batch C13 fast helper N=90 PATH-fix 2026-12-20T07:13:26+00:00
+stoll_q preflight t=13 s=2 kerSigmaDim=0 rankSigma=2 sigmaD0_nonzero=1 mode=toy_batch cond2_tag=q_computed N=90 floor=60 reps=[]
+stoll_q trust_floor T=60 N=90 loss_budget=30 (repricing: C7 priced N=90/100, C13 per SS2.2 formula)
+RESULT stoll_q_toy t=13 s=2 mu1_zero=1 mu_minus_z_sigmaD0=1 newton_e=25 newton_f=1 nprimes=1 pass=1 runtime_seconds=37.221
+EXIT:0

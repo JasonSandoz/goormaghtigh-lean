@@ -1,0 +1,54 @@
+START t17 v3 GRH export cap1800 2026-12-20T11:02:37Z cond1 unmeasured s=5 iso-star pid=599891
+               total        used        free      shared  buff/cache   available
+Mem:           7.8Gi       6.9Gi       876Mi        56Mi       352Mi       919Mi
+Swap:          1.0Gi       395Mi       628Mi
+2dfc778febb925c09a2ca8f4bcf812ab042e3a88acfb3570ef343c9ea335503e  drafts/t17_selmer_fast_v3.gp
+  ***   Warning: new stack size = 4000000000 (3814.697 Mbytes).
+fast idealstar structure_ms=138 cyc=[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+disc=522804426171686496410312700728379592700970956723329740339655048035303424 index=65536 sign=[1, 16]
+disc ok
+index=65536
+sign=[1, 16]
+clgp=[1, [], []] fu_count=16 tu=[2, -1]
+fu=16 clgp=[1, [], []]
+certifyMode=0: GRH-CONDITIONAL, certify skipped
+stage field+certify ms=94754 total_ms=94754
+dec 2 types=[[33, 1]]
+dec 3 types=[[1, 1], [1, 16], [1, 16]]
+dec 3405562174779838581949267 types=[[1, 1], [1, 1], [2, 1], [1, 9], [1, 9], [1, 11]]
+dec 35742965420537345919218091786679028107 types=[[2, 1], [1, 6], [1, 8], [1, 17]]
+|SK|=14
+bnfsunit res5 S-classgroup=[1, [], []]
+stage S primes ms=-78004 total_ms=16750
+rest=13
+principal gen 18 p=3 e=1 f=1 eexp=[]~
+principal gen 19 p=3 e=1 f=16 eexp=[]~
+principal gen 20 p=3 e=1 f=16 eexp=[]~
+principal gen 21 p=3405562174779838581949267 e=1 f=1 eexp=[]~
+principal gen 22 p=3405562174779838581949267 e=1 f=1 eexp=[]~
+principal gen 23 p=3405562174779838581949267 e=2 f=1 eexp=[]~
+principal gen 24 p=3405562174779838581949267 e=1 f=9 eexp=[]~
+principal gen 25 p=3405562174779838581949267 e=1 f=9 eexp=[]~
+principal gen 26 p=3405562174779838581949267 e=1 f=11 eexp=[]~
+principal gen 27 p=35742965420537345919218091786679028107 e=2 f=1 eexp=[]~
+principal gen 28 p=35742965420537345919218091786679028107 e=1 f=6 eexp=[]~
+principal gen 29 p=35742965420537345919218091786679028107 e=1 f=8 eexp=[]~
+principal gen 30 p=35742965420537345919218091786679028107 e=1 f=17 eexp=[]~
+stage ambient basis ms=142 total_ms=16892
+gram2 b idx=1 ng=68 ms=1150
+gram2 b idx=2 ng=104 ms=1978
+gram2 b idx=3 ng=68 ms=1215
+gram2 b idx=4 ng=68 ms=1151
+gram2 b idx=5 ng=68 ms=1175
+gram2 b idx=6 ng=68 ms=1155
+gram2 b idx=7 ng=68 ms=1143
+gram2 b idx=8 ng=68 ms=1165
+gram2 b idx=9 ng=68 ms=1164
+gram2 b idx=10 ng=68 ms=1193
+gram2 b idx=11 ng=68 ms=1176
+gram2 b idx=12 ng=68 ms=1173
+gram2 b idx=13 ng=68 ms=1170
+gram2 b idx=14 ng=68 ms=1151
+gram2 b idx=15 ng=68 ms=1242
+gram2 b idx=16 ng=68 ms=1125
+gram2 b idx=17 ng=68 ms=1286

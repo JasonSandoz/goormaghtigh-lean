@@ -1,0 +1,10 @@
+START t14 toy v7 N180 2026-12-20T13:08:53Z IN-RUN main-held avail=458Mi memGate=PASS queue=drafts/t14_diag_queue_exact.md GRH-conditional cond1=true s=kerDim=6 isoUsed=0 diag-not-prod
+               total        used        free      shared  buff/cache   available
+Mem:           7.8Gi       7.4Gi       346Mi       107Mi       483Mi       457Mi
+Swap:          1.0Gi       159Mi       864Mi
+5aacec3dc7600403d1a9bea6e8dc61b61d883af1568629fea246033e3f21a7f9  drafts/stoll_halving_v7.py
+c98391f18d8e17e0efadddb762c130e90aa94416f91835960955a7a854dc022a  drafts/t14_selmer_fast_v3.json
+stoll_q preflight t=14 s=6 kerDim=6 kerSigmaDim=0 rankSigma=6 sigmaD0_nonzero=1 mode=toy_batch cond2_tag=q_computed N=180 floor=64 reps=[]
+stoll_q trust_floor T=64 N=180 loss_budget=116 (repricing: C7 priced N=90/100, C13 per SS2.2 formula)
+RESULT stoll_q_toy t=14 s=6 mu1_zero=1 mu_minus_z_sigmaD0=1 newton_e=27 newton_f=1 nprimes=1 pass=1 runtime_seconds=16.909
+EXIT:0

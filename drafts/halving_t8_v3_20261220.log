@@ -1,0 +1,15 @@
+START t8 halving v3 N120 cap900 2026-12-20T08:29:11Z 8reps t6-constancy-unsettled
+FAIL: Mumford invariant cannot be verified at guard precision: remainder vals=[-95, -96, -98, -98, -100, -101, -103], abs_precs=[-75, -76, -78, -78, -80, -81, -83]; Cantor arithmetic lost precision (ill-conditioned Mumford coordinates, e.g. near degree drop) -- rerun at higher N, do not widen tolerance
+stoll_q preflight t=8 s=3 kerSigmaDim=0 rankSigma=3 sigmaD0_nonzero=1 mode=tree cond2_tag=q_computed N=120 floor=40 reps=[4, 8, 12, 16, 20, 24, 28, 32]
+stoll_q trust_floor T=40 N=120 loss_budget=80 (repricing: C7 priced N=90/100, C13 per SS2.2 formula)
+EXIT:4
+RETRY t8 halving v3 N160 ladder cap900 2026-12-20T08:30:21Z
+FAIL: Mumford invariant cannot be verified at guard precision: remainder vals=[-48, -49, -51, -51, -53, -54, -56], abs_precs=[80, -38, -39, -41, -41, -43, -44]; Cantor arithmetic lost precision (ill-conditioned Mumford coordinates, e.g. near degree drop) -- rerun at higher N, do not widen tolerance
+stoll_q preflight t=8 s=3 kerSigmaDim=0 rankSigma=3 sigmaD0_nonzero=1 mode=tree cond2_tag=q_computed N=160 floor=40 reps=[4, 8, 12, 16, 20, 24, 28, 32]
+stoll_q trust_floor T=40 N=160 loss_budget=120 (repricing: C7 priced N=90/100, C13 per SS2.2 formula)
+EXIT:4
+RETRY t8 halving v3 N200 ladder cap900 2026-12-20T08:31:09Z
+FAIL: Mumford invariant cannot be verified at guard precision: remainder vals=[-108, -110, -113, -114, -117, -119, -122], abs_precs=[-98, -100, -103, -104, -107, -109, -112]; Cantor arithmetic lost precision (ill-conditioned Mumford coordinates, e.g. near degree drop) -- rerun at higher N, do not widen tolerance
+stoll_q preflight t=8 s=3 kerSigmaDim=0 rankSigma=3 sigmaD0_nonzero=1 mode=tree cond2_tag=q_computed N=200 floor=40 reps=[4, 8, 12, 16, 20, 24, 28, 32]
+stoll_q trust_floor T=40 N=200 loss_budget=160 (repricing: C7 priced N=90/100, C13 per SS2.2 formula)
+EXIT:4

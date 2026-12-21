@@ -1,0 +1,601 @@
+{
+  "meta": {
+    "artifact": "LTS t4/t5 instance skeletons",
+    "date": "2026-12-19",
+    "specSources": [
+      "drafts/lts_c7_calibration.md",
+      "drafts/lts_c7_instance.json"
+    ],
+    "scope": "t4/t5 only; values only from selmer+certify logs (and t4 json named in its RESULT line); nulls for unverified",
+    "status": "skeleton only: not closed/submitted/committed"
+  },
+  "t4": {
+    "meta": {
+      "curve": "t4",
+      "t": 4,
+      "genus": 3,
+      "genusStatus": "log-verified in drafts/t4_selmer_fast.json",
+      "degree": 7,
+      "leafSlice": "R3 H4 slice t<=5 per drafts/lts_c7_calibration.md section 1 (guard 2<=t); not a leaf discharge",
+      "parentStep": "Goormaghtigh.goormaghtigh_conjecture.R1.H2",
+      "schemaVersionTarget": 2,
+      "onDiskExport": {
+        "path": "drafts/t4_selmer_fast.json",
+        "schemaVersion": "t4-fast-v1 (pre-v2)",
+        "transcriptionRule": "generator only"
+      },
+      "nullConvention": "every owed/unverified field is null with sibling status; no null reads as zero/proved/discharged",
+      "status": "skeleton only: not closed, not submitted, nothing committed or pushed"
+    },
+    "selmer": {
+      "t": 4,
+      "ambientDim": 14,
+      "localRows": 14,
+      "localRowsNote": "square M as printed in selmer log",
+      "descentPrimes": [
+        2,
+        3,
+        23,
+        282809
+      ],
+      "descentPrimesPrime": null,
+      "descentPrimesPrimeStatus": "dropped in schema v2 per calibration sec 3.3; values are data only, primality not asserted to Lean",
+      "disc": -416294848,
+      "index": 8,
+      "clgp": [
+        1,
+        [],
+        []
+      ],
+      "fuCount": 3,
+      "matrixRank": 13,
+      "kerDim": 1,
+      "kerDimUpper": 1,
+      "kerDimUpperNote": "equals kerDim as isoUsed=0 in RESULT line; v2 emits both",
+      "threshold": 1,
+      "thresholdFormula": "t-3",
+      "slack": 0,
+      "isoUsed": 0,
+      "depUsed": 0,
+      "fakeDim": null,
+      "fakeDimStatus": "not stated in selmer log; not inferred from kerDim",
+      "kerPsiDim": null,
+      "kerPsiDimStatus": "owed theory bridge B2b; not in log",
+      "selmerDim": null,
+      "selmerDimStatus": "conditional on B1/B2a/B2b; finite layer proves only dim ker M",
+      "rank": null,
+      "rankStatus": "curve rank not in log (matrixRank above is rank of M); rank<=Selmer is B3",
+      "normalisation": "odd-degree model X^2=f(y); S-unit ambient; S_fin=[2,3,23,282809]; D0 counted; torsion not subtracted (from t4 json)",
+      "kernelCert": {
+        "type": "F2KernelCert 14 14 1",
+        "localMatrix": null,
+        "localMatrixShape": [
+          14,
+          14
+        ],
+        "kernelBasis": null,
+        "kernelBasisShape": [
+          14,
+          1
+        ],
+        "basisLeftInv": null,
+        "basisLeftInvShape": [
+          1,
+          14
+        ],
+        "projComplement": null,
+        "projComplementShape": [
+          14,
+          14
+        ],
+        "rowLabels": [
+          "norm_sign",
+          "norm_2",
+          "norm_3",
+          "norm_23",
+          "norm_282809",
+          "loc2_1",
+          "loc2_2",
+          "loc2_3",
+          "loc3_1",
+          "loc3_2",
+          "loc3_3",
+          "loc23_1",
+          "loc23_2",
+          "loc282809_1"
+        ],
+        "rowLabelsStatus": "from drafts/t4_selmer_fast.json",
+        "rowProvenanceFlags": null,
+        "rowProvenanceFlagsStatus": "owed v2 per-row flags; isoUsed=0 but flags not assumed",
+        "d0": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "leftKernel": null,
+        "leftKernelStatus": "not in log/export fields read; owed cross-check",
+        "matricesStatus": "owed generator transcription from schema-v2 export; not hand-copied; 3 decide+kernel identities owed in Lean"
+      },
+      "deliberatelyNotTranscribed": {
+        "ambientGeneratorCoeffs": null,
+        "localWitnesses": null,
+        "isotropyChecks": null,
+        "localRowsFast": null,
+        "minimalS": null,
+        "reason": "per calibration sec 2: not consumed / exporter-asserted / internals; header names export instead"
+      },
+      "provenance": {
+        "selmerLog": "drafts/pari_20261219_t4_selmer_fast1.log",
+        "selmerStart": "2026-12-20T06:28:11+00:00",
+        "resultLine": "RESULT t4_selmer rank=13 kerDim=1 threshold=1 slack=0 kerDimUpper=1 gate=PASS_threshold1_ker_eq_d0 Md0ok=1 kerEqD0=1 certOk=1 sigma_rank=9/9 cond1=1 g0ok=1 isoUsed=0 depUsed=0 GRH=1 clgp=[1, [], []] json=drafts/t4_selmer_fast.json",
+        "exit": 0,
+        "script": "drafts/t4_selmer_fast.gp",
+        "sha256": "8e7a2c41a3b3a1d70365772ac19e034a224f945f1d0893136fb40320b1bc59c4  drafts/t4_selmer_fast.gp",
+        "tool": null,
+        "toolStatus": "PARI/gp version not printed in selmer log; certify log gp components recorded under grh.certify",
+        "flags": "GRH-CONDITIONAL in-script (t4 json provenance); pairing THEORY-BRIDGE-B2a; selmer_dim_eq B2b; rank_le_selmer B3; sigma THEORY-BRIDGE-B2a/Stoll-S1a; cond1 verifier-recomputed; verifier schema-v2 adapter owed"
+      }
+    },
+    "grh": {
+      "selmerRunGRH": 1,
+      "selmerRunStatus": "GRH-conditional, certify skipped in selmer run (log verbatim)",
+      "bnfcertify": null,
+      "bnfcertifyStatus": "see certify RESULT cert=1 below; not merged into selmer export, so no unconditional claim recorded here",
+      "grhStatus": "conditional-pending-merge: separate certify RESULT cert=1 exists but merge/exit verification owed before unconditional label (calibration sec 3.5)",
+      "certify": {
+        "log": "drafts/pari_20261219_t4_certify2.log",
+        "mode": "full",
+        "cert": 1,
+        "clgp": 1,
+        "fu": 3,
+        "totalMs": 41,
+        "gpVersionComponents": [
+          2,
+          17,
+          4
+        ],
+        "exit": null,
+        "exitStatus": "no EXIT line in certify2 log; separate drafts/pari_20261219_t4_certify.log has EXIT:0 but no RESULT line, so the two are not merged here"
+      }
+    },
+    "stollSigma": {
+      "prime": 2,
+      "localDim": 9,
+      "complete": true,
+      "rankAug": 9,
+      "ambientCandidateRank": 9,
+      "sigmaRank": "9/9",
+      "cond1": 1,
+      "g0ok": 1,
+      "kerSigmaDim": 0,
+      "sigmaMatrix": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "sigmaMatrixShape": [
+        9,
+        1
+      ],
+      "sigmaD0": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "d0Coords": [
+        1
+      ],
+      "testLabels": [
+        "ambient_a0",
+        "ambient_a1",
+        "ambient_a2",
+        "ambient_a3",
+        "ambient_a4",
+        "ambient_a5",
+        "ambient_a6",
+        "ambient_a7",
+        "ambient_a8"
+      ],
+      "testCoeffs": null,
+      "testCoeffsStatus": "owed verbatim from v2 exporter; not hand-copied",
+      "cond2": null,
+      "cond2Status": "not stated in log; vacuity not derived here despite sigmaD0 nonzero as data"
+    },
+    "gateCert3": {
+      "t": 4,
+      "g": 3,
+      "row": null,
+      "gateValue": null,
+      "shape": null,
+      "vanishes": null,
+      "status": "owed/null: no GateCert3 t4/t5 values in selmer/certify logs; shape/vanishes are labelled theory, never filled by transcription"
+    },
+    "theoryObligations": {
+      "B1": null,
+      "B2a": null,
+      "B2b": null,
+      "B3": null,
+      "S1a": null,
+      "status": "owed theory (ambient exhausts K(S,2); rows=local conditions; fake-to-true ker psi; rank<=Selmer; sigma label); honest form: proved in-file or explicit hypotheses"
+    },
+    "imports": {
+      "candidateUnion": null,
+      "status": "owed per calibration sec 4; specific Mathlib only, never wholesale; candidate list is not a green claim"
+    },
+    "measurement": {
+      "totalLines": null,
+      "totalBytes": null,
+      "decideCountByKind": null,
+      "checkWallTimeRepoPin": null,
+      "peakMemoryRepoPin": null,
+      "status": "owed; estimates are not measurements (calibration sec 6.5)"
+    },
+    "extraLogFacts": {
+      "gate": "PASS_threshold1_ker_eq_d0",
+      "Md0ok": 1,
+      "kerEqD0": 1,
+      "certOk": 1,
+      "targets": [
+        3,
+        3,
+        2,
+        1
+      ],
+      "betaSpanDims": [
+        3,
+        3,
+        2,
+        1
+      ],
+      "sign": [
+        1,
+        3
+      ],
+      "tu": [
+        2,
+        -1
+      ]
+    }
+  },
+  "t5": {
+    "meta": {
+      "curve": "t5",
+      "t": 5,
+      "genus": null,
+      "genusStatus": "not stated in log (degree 9 stated); not derived here",
+      "degree": 9,
+      "leafSlice": "R3 H4 slice t<=5 per drafts/lts_c7_calibration.md section 1 (guard 2<=t); not a leaf discharge",
+      "parentStep": "Goormaghtigh.goormaghtigh_conjecture.R1.H2",
+      "schemaVersionTarget": 2,
+      "onDiskExport": {
+        "path": null,
+        "schemaVersion": "t5-selmer-fast-v1 (pre-v2), JSON line inside selmer log only; no drafts/t5_selmer_fast.json file on disk",
+        "transcriptionRule": "generator only; log-embedded JSON is not a v2 export"
+      },
+      "nullConvention": "every owed/unverified field is null with sibling status; no null reads as zero/proved/discharged",
+      "status": "skeleton only: not closed, not submitted, nothing committed or pushed"
+    },
+    "selmer": {
+      "t": 5,
+      "ambientDim": 15,
+      "localRows": 15,
+      "localRowsNote": "square M as printed in selmer log",
+      "descentPrimes": [
+        2,
+        3,
+        16739804569
+      ],
+      "descentPrimesPrime": null,
+      "descentPrimesPrimeStatus": "dropped in schema v2 per calibration sec 3.3; values are data only, primality not asserted to Lean",
+      "disc": "4285389969664",
+      "index": 16,
+      "clgp": [
+        1,
+        [],
+        []
+      ],
+      "fuCount": 4,
+      "matrixRank": 13,
+      "kerDim": 2,
+      "kerDimUpper": 2,
+      "kerDimUpperNote": "equals kerDim as isoUsed=0 in RESULT line; v2 emits both",
+      "threshold": 2,
+      "thresholdFormula": "t-3",
+      "slack": 0,
+      "isoUsed": 0,
+      "depUsed": 0,
+      "fakeDim": null,
+      "fakeDimStatus": "not stated in selmer log; not inferred from kerDim",
+      "kerPsiDim": null,
+      "kerPsiDimStatus": "owed theory bridge B2b; not in log",
+      "selmerDim": null,
+      "selmerDimStatus": "conditional on B1/B2a/B2b; finite layer proves only dim ker M",
+      "rank": null,
+      "rankStatus": "curve rank not in log (matrixRank above is rank of M); rank<=Selmer is B3",
+      "normalisation": null,
+      "kernelCert": {
+        "type": "F2KernelCert 15 15 2",
+        "localMatrix": null,
+        "localMatrixShape": [
+          15,
+          15
+        ],
+        "kernelBasis": null,
+        "kernelBasisShape": [
+          15,
+          2
+        ],
+        "basisLeftInv": null,
+        "basisLeftInvShape": [
+          2,
+          15
+        ],
+        "projComplement": null,
+        "projComplementShape": [
+          15,
+          15
+        ],
+        "rowLabels": null,
+        "rowLabelsStatus": "owed: log JSON gives localRowPlaces only, no rowLabels",
+        "rowProvenanceFlags": null,
+        "rowProvenanceFlagsStatus": "owed v2 per-row flags; isoUsed=0 but flags not assumed",
+        "d0": [
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "leftKernel": null,
+        "leftKernelStatus": "not in log/export fields read; owed cross-check",
+        "matricesStatus": "owed generator transcription from schema-v2 export; not hand-copied; 3 decide+kernel identities owed in Lean"
+      },
+      "deliberatelyNotTranscribed": {
+        "ambientGeneratorCoeffs": null,
+        "localWitnesses": null,
+        "isotropyChecks": null,
+        "localRowsFast": null,
+        "minimalS": null,
+        "reason": "per calibration sec 2: not consumed / exporter-asserted / internals; header names export instead"
+      },
+      "provenance": {
+        "selmerLog": "drafts/pari_20261219_t5_selmer_fast1.log",
+        "selmerStart": "2026-12-20T06:33:23+00:00",
+        "resultLine": "RESULT t5_selmer rank=13 kerDim=2 threshold=2 slack=0 kerDimUpper=2 ker2=PASS sigma_rank=11/11 cond1=1 g0ok=1 isoUsed=0 depUsed=0 GRH=1 clgp=[1, [], []]",
+        "exit": 0,
+        "script": "drafts/t5_selmer_fast.gp",
+        "sha256": null,
+        "tool": null,
+        "toolStatus": "PARI/gp version not printed in selmer log; certify log gp components recorded under grh.certify",
+        "flags": "second kernel vector UNIDENTIFIED, never label d3 without D3 descent coords; pairing THEORY-BRIDGE-B2a; not schema-v2, verifier owed; certify skipped-separate-capped-step (log JSON)"
+      },
+      "normalisationStatus": "not stated in t5 log JSON; owed verbatim from v2 exporter, not copied from t4/C7 pattern"
+    },
+    "grh": {
+      "selmerRunGRH": 1,
+      "selmerRunStatus": "GRH-conditional, certify skipped in selmer run (log verbatim)",
+      "bnfcertify": null,
+      "bnfcertifyStatus": "see certify RESULT cert=1 below; not merged into selmer export, so no unconditional claim recorded here",
+      "grhStatus": "conditional-pending-merge: separate certify RESULT cert=1 exists but merge/exit verification owed before unconditional label (calibration sec 3.5)",
+      "certify": {
+        "log": "drafts/pari_20261219_t5_certify.log",
+        "mode": "full",
+        "cert": 1,
+        "clgp": 1,
+        "fu": 4,
+        "totalMs": 151,
+        "gpVersionComponents": [
+          2,
+          17,
+          4
+        ],
+        "exit": null,
+        "exitStatus": "no EXIT line in certify log; exit verification owed before unconditional label"
+      }
+    },
+    "stollSigma": {
+      "prime": 2,
+      "localDim": 11,
+      "complete": true,
+      "rankAug": 11,
+      "ambientCandidateRank": 11,
+      "sigmaRank": "11/11",
+      "cond1": 1,
+      "g0ok": 1,
+      "kerSigmaDim": 0,
+      "sigmaMatrix": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          0
+        ]
+      ],
+      "sigmaMatrixShape": [
+        11,
+        1
+      ],
+      "sigmaD0": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "d0Coords": [
+        1
+      ],
+      "testLabels": [
+        "ambient_a0",
+        "ambient_a1",
+        "ambient_a2",
+        "ambient_a3",
+        "ambient_a4",
+        "ambient_a5",
+        "ambient_a6",
+        "ambient_a7",
+        "ambient_a9",
+        "ambient_a10",
+        "ambient_a11"
+      ],
+      "testCoeffs": null,
+      "testCoeffsStatus": "owed verbatim from v2 exporter; not hand-copied",
+      "cond2": null,
+      "cond2Status": "not stated in log; not derived (kerDim=2, second kernel vector unidentified)"
+    },
+    "gateCert3": {
+      "t": 5,
+      "g": null,
+      "row": null,
+      "gateValue": null,
+      "shape": null,
+      "vanishes": null,
+      "status": "owed/null: no GateCert3 t4/t5 values in selmer/certify logs; shape/vanishes are labelled theory, never filled by transcription"
+    },
+    "theoryObligations": {
+      "B1": null,
+      "B2a": null,
+      "B2b": null,
+      "B3": null,
+      "S1a": null,
+      "status": "owed theory (ambient exhausts K(S,2); rows=local conditions; fake-to-true ker psi; rank<=Selmer; sigma label); honest form: proved in-file or explicit hypotheses"
+    },
+    "imports": {
+      "candidateUnion": null,
+      "status": "owed per calibration sec 4; specific Mathlib only, never wholesale; candidate list is not a green claim"
+    },
+    "measurement": {
+      "totalLines": null,
+      "totalBytes": null,
+      "decideCountByKind": null,
+      "checkWallTimeRepoPin": null,
+      "peakMemoryRepoPin": null,
+      "status": "owed; estimates are not measurements (calibration sec 6.5)"
+    },
+    "extraLogFacts": {
+      "gate": "PASS",
+      "ker2": "PASS",
+      "targets": [
+        4,
+        2,
+        5
+      ],
+      "betaSpanDims": [
+        4,
+        2,
+        5
+      ],
+      "sign": [
+        1,
+        4
+      ],
+      "tu": [
+        2,
+        -1
+      ],
+      "localRowPlaces": [
+        2,
+        2,
+        2,
+        2,
+        3,
+        3,
+        16739804569,
+        16739804569,
+        16739804569,
+        16739804569,
+        16739804569
+      ],
+      "secondKernelVector": "UNIDENTIFIED per log flags"
+    }
+  },
+  "frictionFooter": {
+    "trouble": "Certify evidence is split awkwardly: t4 certify2/t5 certify logs have RESULT cert=1 but no EXIT line, while t4_certify.log has EXIT:0 with no RESULT; t5 has no JSON file, only a JSON line embedded in its selmer log, and no rowLabels/normalisation/sha. Selmer runs themselves say GRH=1 certify skipped, so cert=1 cannot be silently merged into an unconditional label.",
+    "rule": "Instance skeletons record selmer-run GRH status and separate certify RESULT as distinct fields with exit-line presence explicit; unconditional label only after verified merge. Log-embedded JSON is provenance, not a schema-v2 export; absent fields stay null, never copied from a sibling curve pattern.",
+    "expectedEffect": "t4/t5 LTS packaging starts from honest conditional-pending-merge skeletons; no agent upgrades GRH status, invents t5 rowLabels, or labels the unidentified second t5 kernel vector."
+  }
+}

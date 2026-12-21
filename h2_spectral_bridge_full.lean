@@ -9,6 +9,8 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Analysis.Complex.ExponentialBounds
 import OAI.NumberTheory.Beal.Jets.Cast
 import Mathlib.Tactic.IntervalCases
+import h2_t20_t21_finite
+import h2_t22_y4096_ext
 
 /-!
 # H2 spectral tail — adapter conditional on `hg : Global Shape.Local`
@@ -2956,16 +2958,23 @@ theorem y_lt_12800_of_t_eq_21_branchA (hg : Global Shape.Local)
 end
 
 end GoormaghtighH2Spectral
--- DRAFT v2 (UNCHECKED — no Lean run; hg closure build running,
--- serialized-check rule). Intended home: repo root
--- h2_spectral_bridge.lean, checked after adapter + hg land.
+-- Bridge (second namespace): conditional on the labelled
+-- `BridgeInputs` fields below — no `sorry` anywhere; every
+-- unproved input is a field naming its discharge route, and
+-- a discharged field is deleted with the theorem supplied
+-- at the use site. Wiring landing 2026-12-19: t=20/21
+-- Branch A discharged in dispatch (height modulo `hg` +
+-- `h2_t20_t21_finite.lean` certificate), t=22 discharged
+-- (finite y ≤ 4096 + log split modulo `hg`), small base
+-- split into `closed_small_assembly` + `pronic_large_t`,
+-- `curve_A` shrunk to t ≤ 19, `curve_B_small` to t ≤ 21.
+-- Status of this text is whatever
+-- `drafts/check_20261219_bridge_wiring.log` records — cite
+-- that log, not this header, for checked/EXIT:0 claims.
 --
 -- Bridge: repunit equation x^2+x+1 = R_{2t}(y) (desk letters:
 -- y small base, x large base) → adapter Sol slice or a closed
--- region → finite-curve dispatch. Everything not proved in this
--- file is a labelled field of `BridgeInputs` below; there is no
--- `sorry` anywhere. When a field is discharged by a repo theorem,
--- delete the field and supply the theorem at the use site.
+-- region → finite-curve dispatch.
 --
 -- Credit: Gemini (Google) Neon High — theorem guidance.
 -- Spectral input: OpenAI openai/math d8a83e95f278;
@@ -2974,7 +2983,9 @@ end GoormaghtighH2Spectral
 
 -- Minimal imports: adapter brings Real.log, Global/Shape, tactics
 -- Linarith/NormNum/LinearCombination transitively. This file adds
--- only IntervalCases (dispatch lists) — omega/ring are core.
+-- IntervalCases (dispatch lists) and the two finite-certificate
+-- files `h2_t20_t21_finite` + `h2_t22_y4096_ext` (oleans prebuilt
+-- per the wiring sheet §1) — omega/ring are core.
 
 namespace GoormaghtighH2Spectral
 
@@ -3008,6 +3019,13 @@ structure RawSol where
   hy_even : Even y
   heq : (y - 1) * (x ^ 2 + x + 1) = y ^ (2 * t) - 1
 
+/-- The 19 pronic bases surviving the small-base assembly
+(verbatim list, `h2_assembly_restatement.lean:33-35`). Canonical
+copy lives here until `h2_closed_small_assembly.lean` checks and
+is imported instead. -/
+def pronic19 : List ℕ :=
+  [72, 132, 156, 240, 272, 380, 420, 552, 600, 756, 812, 992,
+   1056, 1260, 1332, 1560, 1640, 1892, 1980]
 /-! ## 1. Labelled inputs: exactly what is assumed
 
 Each field names the repo result that should discharge it.
@@ -3021,10 +3039,22 @@ structure BridgeInputs where
   `global_of_spectral @Spectral.inequality localBridge`
   (openai/math d8a83e95f278) once the closure build lands. -/
   hg : Global Shape.Local
-  /-- Closed region: small base. Repo: all y ≤ 2000 closed
-  (frontier files h2_frontier_62_to_2000_rq*.lean + small-base
-  certificates). Statement to match at integration. -/
-  closed_small : ∀ s : RawSol, s.y ≤ 2000 → False
+  /-- Small base, assembly half: `y ≤ 2000` forces a pronic
+  survivor at `t % 2520 = 1`. Conclusion is NOT `False`.
+  Discharge: `h2_closed_small_assembly.lean` (absent; coverage
+  970/970 script-verified only) — delete field and supply the
+  theorem at the use site once it checks. -/
+  closed_small_assembly : ∀ s : RawSol, s.y ≤ 2000 →
+    s.t % 2520 = 1 ∧ s.y ∈ pronic19
+  /-- LABELLED: pronic base at `t ≥ 2521` impossible. Discharge
+  route: m=1 pronic bridge (solution → `pronicSeq = ±1`, owed)
+  + checked unconditional non-Wieferich sequence kill
+  (`h2_pronic_universal.lean`). NOT BHV: `BHVOddLehmerHyp` is
+  false as quantified (Q=0 counterexample); never wire it
+  unrepaired, never write "closed modulo BHV". OBLIGATIONS row
+  required; never absorb silently. -/
+  pronic_large_t : ∀ s : RawSol, s.y ∈ pronic19 →
+    2521 ≤ s.t → False
   /-- Closed region: y ≡ 2 (mod 4), all t. Repo:
   h2_y_mod4_eq2_kill.lean. -/
   closed_mod4 : ∀ s : RawSol, s.y % 4 = 2 → False
@@ -3044,11 +3074,14 @@ structure BridgeInputs where
   Elementary; prove at integration or import from repo. -/
   exists_prime_two_mod_three : ∀ n : ℕ, 1 < n → n % 3 = 2 →
     ∃ p : ℕ, p.Prime ∧ p ∣ n ∧ p % 3 = 2
-  /-- Branch A finite curves: y ≡ 0 (mod 12), t ∈ {6,…,22}.
-  OPEN — per-curve work (t=22 finite range first, t=6 Selmer,
-  prime t ∈ {7,11,13,17,19}, composites via Eisenstein/
-  cyclotomic cuts; composite t does NOT pull back to C_d). -/
-  curve_A : ∀ s : RawSol, s.y % 12 = 0 → 6 ≤ s.t → s.t ≤ 22 →
+  /-- Branch A finite curves: y ≡ 0 (mod 12), t ∈ {6,…,19}.
+  OPEN — per-curve Selmer/cond2/Coleman assembly (composite t
+  does NOT pull back to C_d). t=20/21 discharged in dispatch
+  (height constA=202/100 + `h2_t20_t21_finite.lean`, both
+  EXIT:0 2026-12-19); t=22 discharged in dispatch (finite
+  y ≤ 4096 + log split). Never restate to ≤21: proved slices
+  must not re-enter the hypothesis. -/
+  curve_A : ∀ s : RawSol, s.y % 12 = 0 → 6 ≤ s.t → s.t ≤ 19 →
     False
   /-- Branch B finite curves, large y: y ≡ 8 (mod 12),
   log y ≥ 8.2, t ∈ {7,13,19}. OPEN — rank/Selmer recon first. -/
@@ -3056,11 +3089,11 @@ structure BridgeInputs where
     82 / 10 ≤ Real.log s.y →
     (s.t = 7 ∨ s.t = 13 ∨ s.t = 19) → False
   /-- Branch B, bounded y: y ≡ 8 (mod 12), log y < 8.2
-  (so y ≲ 3641), 7 ≤ t ≤ 22, t ≡ 1 (mod 6) from leaf H2.
+  (so y ≲ 3641), 7 ≤ t ≤ 21, t ≡ 1 (mod 6) from leaf H2.
   Finite base range; discharge by frontier-style computation
   extended to ~3641 or by curve_B with a sharper tail. -/
   curve_B_small : ∀ s : RawSol, s.y % 12 = 8 →
-    Real.log s.y < 82 / 10 → 7 ≤ s.t → s.t ≤ 22 →
+    Real.log s.y < 82 / 10 → 7 ≤ s.t → s.t ≤ 21 →
     s.t % 6 = 1 → False
 
 /-! ## 2. y % 12 = 4 exclusion (proved here, modulo inputs)
@@ -3133,6 +3166,101 @@ def solOfRaw (s : RawSol) (hy : 2000 < s.y) (h4 : 4 ∣ s.y)
     (hmod : s.y % 12 = 0 ∨ s.y % 12 = 8) (ht : 6 ≤ s.t) : Sol :=
   ⟨s.x, s.y, s.t, hy, h4, hmod, ht, s.heq⟩
 
+/-! ## 3.5 Wiring glue: t = 20/21/22 Branch A slices, discharged
+
+Height theorems consume adapter `Sol`; dispatch has `RawSol` +
+`hsmall : 2000 < s.y` + `h4` + `h0`, i.e. exactly
+`solOfRaw s hsmall h4 (Or.inl h0) (by omega)`, and
+`(solOfRaw …).y` is definitionally `s.y`. Finite theorems consume
+repunit form; `RawSol.heq` is multiplied form — converted once
+below. `12 ≤ s.y` from `h0` + `s.hy` by omega. -/
+
+/-- Multiplied form → sum (repunit) form at length `n = 2 * s.t`.
+Geometric identity in ℤ via `geom_sum_mul`, cancel `y - 1 > 0`.
+The conclusion is defeq to both
+`GoormaghtighH2T20T21Finite.repunit s.y n` and
+`GoormaghtighH2T22Ext.repunit s.y n` (identical sum bodies). -/
+theorem repunit_sum_eq_of_rawSol (s : RawSol) (n : ℕ)
+    (hn : n = 2 * s.t) :
+    s.x ^ 2 + s.x + 1 = ∑ i ∈ Finset.range n, s.y ^ i := by
+  have hy1 : (1 : ℤ) < s.y := by
+    have := s.hy; exact_mod_cast (by omega : 1 < s.y)
+  have hgeom : ((s.y : ℤ) - 1)
+        * ((∑ i ∈ Finset.range n, s.y ^ i : ℕ) : ℤ)
+      = (s.y : ℤ) ^ n - 1 := by
+    rw [Nat.cast_sum]
+    simp only [Nat.cast_pow]
+    have h := geom_sum_mul (s.y : ℤ) n
+    linear_combination h
+  have heqZ : ((s.y : ℤ) - 1) * (s.x ^ 2 + s.x + 1)
+      = (s.y : ℤ) ^ n - 1 := by
+    rw [hn]
+    have h := s.heq
+    have hcast : ((s.y - 1 : ℕ) : ℤ) = (s.y : ℤ) - 1 := by
+      rw [Nat.cast_sub (by have := s.hy; omega : 1 ≤ s.y)]; norm_num
+    have hcast2 : ((s.y ^ (2 * s.t) - 1 : ℕ) : ℤ)
+        = (s.y : ℤ) ^ (2 * s.t) - 1 := by
+      rw [Nat.cast_sub
+        (Nat.one_le_pow (2 * s.t) s.y (by have := s.hy; omega))]
+      push_cast; ring
+    have := congrArg (fun m : ℕ => (m : ℤ)) h
+    push_cast [hcast] at this
+    rw [hcast2] at this
+    convert this using 1 <;> ring
+  have hcancel : ((s.y : ℤ) - 1) * (s.x ^ 2 + s.x + 1)
+      = ((s.y : ℤ) - 1)
+        * ((∑ i ∈ Finset.range n, s.y ^ i : ℕ) : ℤ) := by
+    rw [heqZ, hgeom]
+  have hZ : (s.x : ℤ) ^ 2 + s.x + 1
+      = ((∑ i ∈ Finset.range n, s.y ^ i : ℕ) : ℤ) :=
+    mul_left_cancel₀ (ne_of_gt (by linarith [hy1] : (0 : ℤ) < (s.y : ℤ) - 1)) hcancel
+  exact_mod_cast hZ
+
+/-- Log split for the t=22 dispatch: `y > 4096 = 2^12` gives
+`log y > 12 log 2 > 8.2`. Pattern: `log_y_of_sol`. -/
+theorem log_ge_of_gt_4096 (s : RawSol) (hy : 4096 < s.y) :
+    82 / 10 ≤ Real.log s.y := by
+  have h1 : Real.log 4096 = 12 * Real.log 2 := by
+    rw [show (4096 : ℝ) = 2 ^ 12 by norm_num, Real.log_pow]
+    norm_num
+  have h2 := Real.log_two_gt_d9
+  have h3 : Real.log 4096 ≤ Real.log s.y :=
+    Real.log_le_log (by norm_num) (by exact_mod_cast hy.le)
+  linarith
+
+/-- t=20 Branch A, discharged in dispatch: height (`hg`,
+constA=202/100, `y < 1800000`) + finite certificate. No field. -/
+theorem no_t20_of_rawSol (H : BridgeInputs) (s : RawSol)
+    (hsmall : 2000 < s.y) (h4 : 4 ∣ s.y)
+    (h0 : s.y % 12 = 0) (ht : s.t = 20) : False := by
+  have hbound : s.y < 1800000 :=
+    y_lt_1800000_of_t_eq_20_branchA H.hg
+      (solOfRaw s hsmall h4 (Or.inl h0) (by omega)) h0 ht
+  exact GoormaghtighH2T20T21Finite.no_t20_branchA
+    (by have := s.hy; omega) hbound h0
+    (repunit_sum_eq_of_rawSol s 40 (by omega))
+
+/-- t=21 Branch A, discharged in dispatch: height (`y < 12800`)
++ finite certificate. No field. -/
+theorem no_t21_of_rawSol (H : BridgeInputs) (s : RawSol)
+    (hsmall : 2000 < s.y) (h4 : 4 ∣ s.y)
+    (h0 : s.y % 12 = 0) (ht : s.t = 21) : False := by
+  have hbound : s.y < 12800 :=
+    y_lt_12800_of_t_eq_21_branchA H.hg
+      (solOfRaw s hsmall h4 (Or.inl h0) (by omega)) h0 ht
+  exact GoormaghtighH2T20T21Finite.no_t21_branchA
+    (by have := s.hy; omega) hbound h0
+    (repunit_sum_eq_of_rawSol s 42 (by omega))
+
+/-- t=22 Branch A, bounded range `2000 < y ≤ 4096`: finite
+certificate. The `y > 4096` half is the log split in dispatch
+(`log_ge_of_gt_4096` + `t_le_21`), not a field. -/
+theorem no_t22_of_rawSol (s : RawSol) (hy1 : 2000 < s.y)
+    (hy2 : s.y ≤ 4096) (h0 : s.y % 12 = 0) (ht : s.t = 22) :
+    False :=
+  GoormaghtighH2T22Ext.no_t22_branchA_y4096 hy1 hy2 h0
+    (repunit_sum_eq_of_rawSol s 44 (by omega))
+
 /-! ## 4. Leaf-facing corollaries
 
 Leaf H1 (y % 6 = 0) ∩ slice: y % 12 = 0, t ≤ 22 (branch A).
@@ -3163,21 +3291,28 @@ theorem branchB_t_mem (H : BridgeInputs) (s : RawSol)
 /-! ## 5. Full dispatch
 
 Every RawSol is impossible, given BridgeInputs. Case tree:
-y ≤ 2000 → closed_small. y > 2000: y even ⇒ y % 4 ∈ {0,2};
-= 2 → closed_mod4; = 0 ⇒ 4 ∣ y. t ≤ 5 → closed_small_t;
-t ≥ 6: y % 12 ∈ {0,4,8}; 4 excluded (§2); 0 → tail t ≤ 22
-→ curve_A; 8 → tail t ≤ 22, then log split: ≥ 8.2 needs
-t % 6 = 1 to list {7,13,19} — that congruence comes from
-leaf H2, NOT from RawSol alone. So dispatch takes ht6 as an
-extra hypothesis on the y % 12 = 8 side (equivalently: run
-dispatch inside leaf H2, where ht6 is preloaded). Without
-ht6, branch B large-y list is t ∈ {6,…,21} — curve_B would
-need strengthening; flagged in notes. -/
+y ≤ 2000 → closed_small_assembly + pronic_large_t
+(t % 2520 = 1 ∧ t ≥ 3 ⇒ t ≥ 2521). y > 2000: y even ⇒
+y % 4 ∈ {0,2}; = 2 → closed_mod4; = 0 ⇒ 4 ∣ y. t ≤ 5 →
+closed_small_t; t ≥ 6: y % 12 ∈ {0,4,8}; 4 excluded (§2);
+0 → tail t ≤ 22, then t ≤ 19 → curve_A; 20/21 →
+height+finite glue; 22 → finite y ≤ 4096 + log split;
+8 → tail t ≤ 22, then log split: ≥ 8.2 needs t % 6 = 1 to
+list {7,13,19} — that congruence comes from leaf H2, NOT
+from RawSol alone, so dispatch takes ht6 as an extra
+hypothesis on the y % 12 = 8 side (equivalently: run
+dispatch inside leaf H2, where ht6 is preloaded); log < 8.2
+→ curve_B_small (t ≤ 21). Without ht6, branch B large-y
+list is t ∈ {6,…,21} — curve_B would need strengthening;
+flagged in notes. -/
 
 theorem no_rawSol (H : BridgeInputs) (s : RawSol)
     (ht6 : s.y % 12 = 8 → s.t % 6 = 1) : False := by
   by_cases hsmall : s.y ≤ 2000
-  · exact H.closed_small s hsmall
+  · obtain ⟨hmod, hpronic⟩ := H.closed_small_assembly s hsmall
+    have ht3 := s.ht
+    exact H.pronic_large_t s hpronic (by omega)
+    -- t % 2520 = 1 ∧ t ≥ 3 ⇒ t ≥ 2521
   push Not at hsmall
   obtain ⟨k, hk⟩ := s.hy_even
   by_cases hmod4 : s.y % 4 = 2
@@ -3194,7 +3329,21 @@ theorem no_rawSol (H : BridgeInputs) (s : RawSol)
   have ht22 : s.t ≤ 22 :=
     t_le_22 H.hg (solOfRaw s hsmall h4 hmod (by omega))
   rcases hmod with h0 | h8
-  · exact H.curve_A s h0 (by omega) ht22
+  · by_cases ht19 : s.t ≤ 19
+    · exact H.curve_A s h0 (by omega) ht19
+    by_cases ht20 : s.t = 20
+    · exact no_t20_of_rawSol H s hsmall h4 h0 ht20
+    by_cases ht21 : s.t = 21
+    · exact no_t21_of_rawSol H s hsmall h4 h0 ht21
+    have ht_eq : s.t = 22 := by omega
+    by_cases hy4096 : s.y ≤ 4096
+    · exact no_t22_of_rawSol s hsmall hy4096 h0 ht_eq
+    · have hlog : 82 / 10 ≤ Real.log s.y :=
+        log_ge_of_gt_4096 s (Nat.lt_of_not_ge hy4096)
+      have h21 : s.t ≤ 21 :=
+        t_le_21 H.hg (solOfRaw s hsmall h4 (Or.inl h0)
+          (by omega)) hlog
+      omega
   · by_cases hlog : 82 / 10 ≤ Real.log s.y
     · have h21 : s.t ≤ 21 :=
         t_le_21 H.hg (solOfRaw s hsmall h4 (Or.inr h8)
@@ -3203,7 +3352,8 @@ theorem no_rawSol (H : BridgeInputs) (s : RawSol)
       -- t ≥ 6, t ≤ 21, t % 6 = 1 ⇒ t ∈ {7,13,19} (t=1 excluded)
       exact H.curve_B s h8 hlog (by omega)
     · push Not at hlog
-      exact H.curve_B_small s h8 hlog (by omega) ht22 (ht6 h8)
+      exact H.curve_B_small s h8 hlog (by omega) (by omega)
+        (ht6 h8)
 
 /-! ## 6. 31 / 8191 identification
 

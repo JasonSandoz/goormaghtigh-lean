@@ -1,0 +1,96 @@
+START t6 DIAGNOSTIC v6 pp_trim-fix N260 cap900 2026-12-20T08:58:32Z same-control no-PASS-claim
+               total        used        free      shared  buff/cache   available
+Mem:           7.8Gi       7.5Gi       260Mi       111Mi       480Mi       368Mi
+b9975b8639c1be4ce968cb37b1d9c50de99abd98f5a9d50781fbc118bfe63c81  drafts/stoll_halving.py
+b1567fed29fb2a190903ba299c8d5ad651b07043438e6aaaace05777a3f8f4b6  drafts/t6_selmer_fast_v3.json
+stoll_q preflight t=6 s=3 kerDim=3 kerSigmaDim=0 rankSigma=3 sigmaD0_nonzero=1 mode=tree cond2_tag=q_computed N=260 floor=32 reps=[4, 8, 12, 16, 20, 24, 28, 32]
+stoll_q trust_floor T=32 N=260 loss_budget=228 (repricing: C7 priced N=90/100, C13 per SS2.2 formula)
+NODE stage=pairing rep=4 depth=0 path=calibration deg_a=1 min_abs_prec=260 loss_from_N=0 coset=i(P_y0)
+NODE stage=pairing rep=4 depth=0 path=calibration deg_a=1 min_abs_prec=292 loss_from_N=0 coset=D0
+NODE stage=pairing rep=4 depth=0 path=calibration deg_a=2 min_abs_prec=259 loss_from_N=1 coset=i(P_y0)+D0
+NODE stage=pairing rep=4 depth=0 path=root deg_a=1 min_abs_prec=260 loss_from_N=0 coset=0
+NODE stage=pairing rep=4 depth=0 path=root deg_a=2 min_abs_prec=259 loss_from_N=1 coset=D0
+NODE stage=pairing rep=8 depth=0 path=root deg_a=1 min_abs_prec=260 loss_from_N=0 coset=0
+NODE stage=pairing rep=8 depth=0 path=root deg_a=2 min_abs_prec=259 loss_from_N=1 coset=D0
+NODE stage=pairing rep=12 depth=0 path=root deg_a=1 min_abs_prec=260 loss_from_N=0 coset=0
+NODE stage=pairing rep=12 depth=0 path=root deg_a=2 min_abs_prec=259 loss_from_N=1 coset=D0
+NODE stage=pairing rep=16 depth=0 path=root deg_a=1 min_abs_prec=260 loss_from_N=0 coset=0
+NODE stage=pairing rep=16 depth=0 path=root deg_a=2 min_abs_prec=259 loss_from_N=1 coset=D0
+NODE stage=pairing rep=20 depth=0 path=root deg_a=1 min_abs_prec=260 loss_from_N=0 coset=0
+NODE stage=pairing rep=20 depth=0 path=root deg_a=2 min_abs_prec=259 loss_from_N=1 coset=D0
+NODE stage=pairing rep=24 depth=0 path=root deg_a=1 min_abs_prec=260 loss_from_N=0 coset=0
+NODE stage=pairing rep=24 depth=0 path=root deg_a=2 min_abs_prec=259 loss_from_N=1 coset=D0
+NODE stage=pairing rep=28 depth=0 path=root deg_a=1 min_abs_prec=260 loss_from_N=0 coset=0
+NODE stage=pairing rep=28 depth=0 path=root deg_a=2 min_abs_prec=259 loss_from_N=1 coset=D0
+NODE stage=pairing rep=32 depth=0 path=root deg_a=1 min_abs_prec=260 loss_from_N=0 coset=0
+NODE stage=pairing rep=32 depth=0 path=root deg_a=2 min_abs_prec=259 loss_from_N=1 coset=D0
+NODE stage=pairing_result rep=4 depth=0 path=root deg_a=1 min_abs_prec=260 loss_from_N=0 coset=0 vec=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0]
+NODE stage=pairing_result rep=4 depth=0 path=root deg_a=2 min_abs_prec=259 loss_from_N=1 coset=D0 vec=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+NODE stage=halve rep=4 depth=0 path=root deg_a=2 min_abs_prec=259 loss_from_N=1 coset=D0 role=input
+NODE stage=halve rep=4 depth=0 path=root deg_a=5 min_abs_prec=245 loss_from_N=15 coset=D0 role=half
+NODE stage=double rep=4 depth=0 path=root deg_a=2 min_abs_prec=243 loss_from_N=17 coset=D0 role=double_half
+NODE stage=pairing_result rep=8 depth=0 path=root deg_a=1 min_abs_prec=260 loss_from_N=0 coset=0 vec=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0]
+NODE stage=pairing_result rep=8 depth=0 path=root deg_a=2 min_abs_prec=259 loss_from_N=1 coset=D0 vec=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+NODE stage=halve rep=8 depth=0 path=root deg_a=2 min_abs_prec=259 loss_from_N=1 coset=D0 role=input
+NODE stage=halve rep=8 depth=0 path=root deg_a=5 min_abs_prec=231 loss_from_N=29 coset=D0 role=half
+NODE stage=double rep=8 depth=0 path=root deg_a=2 min_abs_prec=223 loss_from_N=37 coset=D0 role=double_half
+NODE stage=pairing_result rep=12 depth=0 path=root deg_a=1 min_abs_prec=260 loss_from_N=0 coset=0 vec=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0]
+NODE stage=pairing_result rep=12 depth=0 path=root deg_a=2 min_abs_prec=259 loss_from_N=1 coset=D0 vec=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+NODE stage=halve rep=12 depth=0 path=root deg_a=2 min_abs_prec=259 loss_from_N=1 coset=D0 role=input
+NODE stage=halve rep=12 depth=0 path=root deg_a=5 min_abs_prec=245 loss_from_N=15 coset=D0 role=half
+NODE stage=double rep=12 depth=0 path=root deg_a=2 min_abs_prec=243 loss_from_N=17 coset=D0 role=double_half
+NODE stage=pairing_result rep=16 depth=0 path=root deg_a=1 min_abs_prec=260 loss_from_N=0 coset=0 vec=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0]
+NODE stage=pairing_result rep=16 depth=0 path=root deg_a=2 min_abs_prec=259 loss_from_N=1 coset=D0 vec=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+NODE stage=halve rep=16 depth=0 path=root deg_a=2 min_abs_prec=259 loss_from_N=1 coset=D0 role=input
+NODE stage=halve rep=16 depth=0 path=root deg_a=5 min_abs_prec=217 loss_from_N=43 coset=D0 role=half
+NODE stage=double rep=16 depth=0 path=root deg_a=2 min_abs_prec=201 loss_from_N=59 coset=D0 role=double_half
+NODE stage=pairing_result rep=20 depth=0 path=root deg_a=1 min_abs_prec=260 loss_from_N=0 coset=0 vec=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0]
+NODE stage=pairing_result rep=20 depth=0 path=root deg_a=2 min_abs_prec=259 loss_from_N=1 coset=D0 vec=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+NODE stage=halve rep=20 depth=0 path=root deg_a=2 min_abs_prec=259 loss_from_N=1 coset=D0 role=input
+NODE stage=halve rep=20 depth=0 path=root deg_a=5 min_abs_prec=245 loss_from_N=15 coset=D0 role=half
+NODE stage=double rep=20 depth=0 path=root deg_a=2 min_abs_prec=243 loss_from_N=17 coset=D0 role=double_half
+NODE stage=pairing_result rep=24 depth=0 path=root deg_a=1 min_abs_prec=260 loss_from_N=0 coset=0 vec=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0]
+NODE stage=pairing_result rep=24 depth=0 path=root deg_a=2 min_abs_prec=259 loss_from_N=1 coset=D0 vec=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+NODE stage=halve rep=24 depth=0 path=root deg_a=2 min_abs_prec=259 loss_from_N=1 coset=D0 role=input
+NODE stage=halve rep=24 depth=0 path=root deg_a=5 min_abs_prec=231 loss_from_N=29 coset=D0 role=half
+NODE stage=double rep=24 depth=0 path=root deg_a=2 min_abs_prec=223 loss_from_N=37 coset=D0 role=double_half
+NODE stage=pairing_result rep=28 depth=0 path=root deg_a=1 min_abs_prec=260 loss_from_N=0 coset=0 vec=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0]
+NODE stage=pairing_result rep=28 depth=0 path=root deg_a=2 min_abs_prec=259 loss_from_N=1 coset=D0 vec=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+NODE stage=halve rep=28 depth=0 path=root deg_a=2 min_abs_prec=259 loss_from_N=1 coset=D0 role=input
+NODE stage=halve rep=28 depth=0 path=root deg_a=5 min_abs_prec=245 loss_from_N=15 coset=D0 role=half
+NODE stage=double rep=28 depth=0 path=root deg_a=2 min_abs_prec=243 loss_from_N=17 coset=D0 role=double_half
+NODE stage=pairing_result rep=32 depth=0 path=root deg_a=1 min_abs_prec=260 loss_from_N=0 coset=0 vec=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0]
+NODE stage=pairing_result rep=32 depth=0 path=root deg_a=2 min_abs_prec=259 loss_from_N=1 coset=D0 vec=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+NODE stage=halve rep=32 depth=0 path=root deg_a=2 min_abs_prec=259 loss_from_N=1 coset=D0 role=input
+NODE stage=halve rep=32 depth=0 path=root deg_a=5 min_abs_prec=203 loss_from_N=57 coset=D0 role=half
+NODE stage=double rep=32 depth=0 path=root deg_a=2 min_abs_prec=179 loss_from_N=81 coset=D0 role=double_half
+NODE stage=pairing rep=4 depth=1 path=root/D0 deg_a=5 min_abs_prec=245 loss_from_N=15 coset=0
+NODE stage=pairing rep=4 depth=1 path=root/D0 deg_a=5 min_abs_prec=240 loss_from_N=20 coset=D0
+NODE stage=pairing rep=8 depth=1 path=root/D0 deg_a=5 min_abs_prec=231 loss_from_N=29 coset=0
+NODE stage=pairing rep=8 depth=1 path=root/D0 deg_a=5 min_abs_prec=213 loss_from_N=47 coset=D0
+NODE stage=pairing rep=12 depth=1 path=root/D0 deg_a=5 min_abs_prec=245 loss_from_N=15 coset=0
+NODE stage=pairing rep=12 depth=1 path=root/D0 deg_a=5 min_abs_prec=240 loss_from_N=20 coset=D0
+NODE stage=pairing rep=16 depth=1 path=root/D0 deg_a=5 min_abs_prec=217 loss_from_N=43 coset=0
+NODE stage=pairing rep=16 depth=1 path=root/D0 deg_a=5 min_abs_prec=183 loss_from_N=77 coset=D0
+NODE stage=pairing rep=20 depth=1 path=root/D0 deg_a=5 min_abs_prec=245 loss_from_N=15 coset=0
+NODE stage=pairing rep=20 depth=1 path=root/D0 deg_a=5 min_abs_prec=240 loss_from_N=20 coset=D0
+NODE stage=pairing rep=24 depth=1 path=root/D0 deg_a=5 min_abs_prec=231 loss_from_N=29 coset=0
+NODE stage=pairing rep=24 depth=1 path=root/D0 deg_a=5 min_abs_prec=213 loss_from_N=47 coset=D0
+NODE stage=pairing rep=28 depth=1 path=root/D0 deg_a=5 min_abs_prec=245 loss_from_N=15 coset=0
+NODE stage=pairing rep=28 depth=1 path=root/D0 deg_a=5 min_abs_prec=240 loss_from_N=20 coset=D0
+NODE stage=pairing rep=32 depth=1 path=root/D0 deg_a=5 min_abs_prec=203 loss_from_N=57 coset=0
+NODE stage=pairing rep=32 depth=1 path=root/D0 deg_a=5 min_abs_prec=153 loss_from_N=107 coset=D0
+NODE stage=pairing_result rep=4 depth=1 path=root/D0 deg_a=5 min_abs_prec=245 loss_from_N=15 coset=0 vec=[0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0]
+NODE stage=pairing_result rep=4 depth=1 path=root/D0 deg_a=5 min_abs_prec=240 loss_from_N=20 coset=D0 vec=[0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0]
+NODE stage=pairing_result rep=8 depth=1 path=root/D0 deg_a=5 min_abs_prec=231 loss_from_N=29 coset=0 vec=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0]
+NODE stage=pairing_result rep=8 depth=1 path=root/D0 deg_a=5 min_abs_prec=213 loss_from_N=47 coset=D0 vec=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+NODE stage=halve rep=8 depth=1 path=root/D0 deg_a=5 min_abs_prec=213 loss_from_N=47 coset=D0 role=input
+NODE stage=halve rep=8 depth=1 path=root/D0 deg_a=5 min_abs_prec=133 loss_from_N=127 coset=D0 role=half
+NODE stage=double rep=8 depth=1 path=root/D0 deg_a=5 min_abs_prec=69 loss_from_N=191 coset=D0 role=double_half
+NODE stage=pairing_result rep=12 depth=1 path=root/D0 deg_a=5 min_abs_prec=245 loss_from_N=15 coset=0 vec=[0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0]
+NODE stage=pairing_result rep=12 depth=1 path=root/D0 deg_a=5 min_abs_prec=240 loss_from_N=20 coset=D0 vec=[0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0]
+NODE stage=pairing_result rep=16 depth=1 path=root/D0 deg_a=5 min_abs_prec=217 loss_from_N=43 coset=0 vec=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0]
+NODE stage=pairing_result rep=16 depth=1 path=root/D0 deg_a=5 min_abs_prec=183 loss_from_N=77 coset=D0 vec=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+NODE stage=halve rep=16 depth=1 path=root/D0 deg_a=5 min_abs_prec=183 loss_from_N=77 coset=D0 role=input
+FAIL: FAIL stage=halve rep=16 depth=1 path=root/D0 deg_a=5 min_abs_prec=183 loss_from_N=77 :: halve: no minimal monic w in deg 0..5 produced a verified half (deg a=5, N=260, T=32); diagnostics: deg_w=0: inconsistent row 3: residual rhs val=-3 abs_prec=145 (T=32); deg_w=1: inconsistent row 4: residual rhs val=2 abs_prec=147 (T=32); deg_w=2: inconsistent row 5: residual rhs val=4 abs_prec=148 (T=32); deg_w=3: inconsistent row 6: residual rhs val=16 abs_prec=144 (T=32); deg_w=4: inconsistent row 7: residual rhs val=6 abs_prec=145 (T=32); deg_w=5: PrecisionExhaustedError: trust floor violated (double(half candidate deg_w=5)): min_abs_prec=7 < T=2e+10=32 (t=6, N=260, loss_from_N=253); refusing before pairing consumption -- abort and rerun the whole tree at higher N (repricing ladder N += 40, max 2 reruns), do not widen tolerance and do not resume across N.  If the class is divisible (pairing vector 0) this is precision exhaustion -- rerun at higher N; a half that does not double back is never returned.
+EXIT:4

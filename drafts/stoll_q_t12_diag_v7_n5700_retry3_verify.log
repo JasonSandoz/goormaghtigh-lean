@@ -1,0 +1,7 @@
+START t12 diag retry3 Q-verifier 2026-12-20T12:49:54Z
+0f864e91596c1e99991647815ce8f467d81431b734a0db10f331dc8a031e97ee  drafts/stoll_q_verifier.py
+5c8cf91c8939f885e471cba0e1fbb81c149dd87af68da59c56f7b67c502ef992  drafts/stoll_q_t12_diag_v7_n5700_retry3_export.json
+b5efe3fdce4bffca7ee11592c438222ec41a0c42123e195261d9915a1c21fb01  drafts/t12_selmer_fast_v3.json
+CMD python3 drafts/stoll_q_verifier.py drafts/stoll_q_t12_diag_v7_n5700_retry3_export.json drafts/t12_selmer_fast_v3.json
+RESULT stoll_q_verifier t=12 s=7 rankSigma=7 cond2=1 claimed=1 excluded=0 consistent=1 ok=1
+VERIFY_EXIT:0

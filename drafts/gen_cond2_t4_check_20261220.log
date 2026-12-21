@@ -1,0 +1,13 @@
+warning: C7: no Selmer file passed; d0Coords derived as the unique preimage of sigmaD0 and s = kerDim checked only against the frozen spec (1)
+warning: C13: no Selmer file passed; d0Coords derived as the unique preimage of sigmaD0 and s = kerDim checked only against the frozen spec (2)
+warning: t6: header.grh=null (driver GRH=unknown) accepted only because passed Selmer certifyResult=1; GRH-free status is sourced to Selmer certify, not the q header
+warning: t6: imSigmaBasis is an RREF basis, not the sigma columns; span equality rank=s verified, bridge enumerates im(sigma) from sigmaMatrix columns
+warning: t8: header.grh=null (driver GRH=unknown) accepted only because passed Selmer certifyResult=1; GRH-free status is sourced to Selmer certify, not the q header
+warning: t8: imSigmaBasis is an RREF basis, not the sigma columns; span equality rank=s verified, bridge enumerates im(sigma) from sigmaMatrix columns
+warning: t5: header.grh=null (driver GRH=unknown) accepted only because passed Selmer certifyResult=1; GRH-free status is sourced to Selmer certify, not the q header
+warning: C19: imSigmaBasis is an RREF basis, not the sigma columns; span equality rank=s verified, bridge enumerates im(sigma) from sigmaMatrix columns
+warning: t12: imSigmaBasis is an RREF basis, not the sigma columns; span equality rank=s verified, bridge enumerates im(sigma) from sigmaMatrix columns
+warning: t14: imSigmaBasis is an RREF basis, not the sigma columns; span equality rank=s verified, bridge enumerates im(sigma) from sigmaMatrix columns
+warning: t10: imSigmaBasis is an RREF basis, not the sigma columns; span equality rank=s verified, bridge enumerates im(sigma) from sigmaMatrix columns
+warning: t11: imSigmaBasis is an RREF basis, not the sigma columns; span equality rank=s verified, bridge enumerates im(sigma) from sigmaMatrix columns
+RESULT check PASS drafts/h2_stoll_cond2_bridge.lean byte-identical sha256=0bc6d5d3301e2249be89bfe5f67d83b640273588199d528ea82171f6b778279a C7(s=1,|Y|=4,d0Coords=[1]) C13(s=2,|Y|=4,d0Coords=[1, 1]) t6(s=3,|Y|=4,d0Coords=[1, 1, 0]) t8(s=3,|Y|=4,d0Coords=[1, 0, 1]) t5(s=2,|Y|=4,d0Coords=[0, 1]) C19(s=6,|Y|=4,d0Coords=[1, 0, 1, 0, 0, 0]) t12(s=7,|Y|=4,d0Coords=[0, 0, 0, 1, 0, 1, 0]) t14(s=6,|Y|=4,d0Coords=[0, 1, 1, 0, 0, 0]) t10(s=2,|Y|=4,d0Coords=[1, 1]) t11(s=4,|Y|=4,d0Coords=[1, 0, 1, 0]) t4(s=1,vacuous,d0Coords=[1])

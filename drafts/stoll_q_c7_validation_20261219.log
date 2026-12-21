@@ -1,0 +1,5 @@
+START C7 halving validation fast helper N=90 cap900 2026-12-20T07:14:15+00:00
+stoll_q preflight t=7 s=1 kerSigmaDim=0 rankSigma=1 sigmaD0_nonzero=1 mode=tree cond2_tag=q_computed_validation N=90 floor=36 reps=[4, 12, 20, 28]
+stoll_q trust_floor T=36 N=90 loss_budget=54 (repricing: C7 priced N=90/100, C13 per SS2.2 formula)
+RESULT stoll_q t=7 s=1 cond2=1 tag=q_computed_validation depth=1 |Y|=4 N=90/100 stable=1 constancy=mod8 calib=1 GRH=0 isoUsed=unknown
+EXIT:0

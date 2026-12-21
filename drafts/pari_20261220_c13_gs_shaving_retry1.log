@@ -1,0 +1,16 @@
+START c13_gs_shaving_retry1 2026-12-20T16:04:52Z cap600 pid=18466 avail=6146Mi swapFree=494Mi balloon=384Mi memGate=pass(>=2560Mi) gp_path=/home/hatch/miniforge3/envs/sage/bin/gp script=drafts/c13_slot_gs.gp script_sha256=dd8255543bce590f829e89f734ddb9f1919d5c01df15fadbad598883c86e424d mode=c13 control=retry3 shave=0
+dd8255543bce590f829e89f734ddb9f1919d5c01df15fadbad598883c86e424d  drafts/c13_slot_gs.gp
+  ***   Warning: new stack size = 2000000000 (1907.349 Mbytes).
+START c13_slot_gs gp_version=[2, 17, 4] mode=c13
+date=2026-12-20T16:04:52+00:00
+command=GS_MODE=c13 timeout 600 gp -q drafts/c13_slot_gs.gp
+spec mode=c13 deg=25 t=13 coordDim=27 ambientDim=45 |S_K|=32
+export_sha256=b7140d9146aeb5c4212e2a4f5d2faf2af98e95d38ef09ae69006192fafd5967e
+slotv_sha256=be69db06b39edfbe5c376c2a9285a10b1f57525e94c185fe77300733aa850739
+control_log_sha256=a4245a997e4a61f87e5ce3d4e11a394e56bfe3d653fdce7d96e26a3c2d5e7b24
+stage provenance_pins ms=-22 total_ms=-22
+Gminus1 iP2=1 decPinned=1 rankV=32
+stage Gminus1_slotv ms=114 total_ms=92
+G0 clgpOrder=1 fu=12
+stage G0_provenance ms=1485 total_ms=1577
+EXIT:124

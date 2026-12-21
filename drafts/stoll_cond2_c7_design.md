@@ -249,12 +249,20 @@ Per `stoll_bypass_design.md` §4.2 (Stoll Prop 5.1):
   argument for all `t`, but the certificate is per-curve).
 - Half computation: solve Stoll (5.1) congruence system
   over `Q₂` at working precision (§3.3): find `s` with
-  `s² ≡ (−c)^{deg a}(a − a₁f₁) (mod g₇)`-shaped congruence
-  in `Q₂[Y]` (`c = 1`, `g₇` monic — record the exact form
-  used, with `a₁, f₁` defined, in the code header; the
-  design deliberately does not pin the formula from memory
-  because a sign/factor slip here produces halves of the
-  wrong class that still "look" like Mumford data — the
+  `s² ≡ (−c)^{deg a}(a − a₁f₁) (mod g₇)` in `Q₂[Y]`, where
+  Stoll's `c` is the leading coefficient of `g₇`, i.e.
+  **`c = 4`** (`g₇ = 1 + 4Y + … + 4Y¹³`, not monic;
+  correction per `drafts/stoll_51_transcription.md` §2–§3,
+  C7 instantiation §5). `c = 4` is square-equivalent to
+  `c = 1` (`(−4)^d = (−1)^d (2^d)^2`, `d = deg a`: same
+  half, `s, u, v` rescaled by `2^d`), but mixing
+  normalisations is a precision/bookkeeping hazard over
+  `Q₂`; implement the true `c = 4` normalisation and declare
+  it, with the exact (5.1) form and `a₁, f₁` defined, in the
+  code/export header (transcription §3.2, §6 — the formula is
+  pinned there, not to be reconstructed from memory, because
+  a sign/factor slip here produces halves of the wrong class
+  that still "look" like Mumford data — the
   guard is the verification assert next bullet, not care).
 - **Verification assert per node (mandatory):** given
   computed half `Q'`, Mumford-double it and check

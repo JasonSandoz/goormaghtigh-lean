@@ -1,0 +1,15 @@
+START c13_gs_shaving 2026-12-20T15:24:11Z cap600 control=retry2 shave=0
+ab0a6975195347d102e17bb93519bbf17e0bd126dfd813fd99a25fddb7c0a684  drafts/c13_slot_gs.gp
+  ***   Warning: new stack size = 2000000000 (1907.349 Mbytes).
+START c13_slot_gs gp_version=[2, 17, 4] mode=c13
+date=2026-12-20T15:24:11+00:00
+command=GS_MODE=c13 timeout 600 gp -q drafts/c13_slot_gs.gp
+spec mode=c13 deg=25 t=13 coordDim=27 ambientDim=45 |S_K|=32
+export_sha256=b7140d9146aeb5c4212e2a4f5d2faf2af98e95d38ef09ae69006192fafd5967e
+slotv_sha256=be69db06b39edfbe5c376c2a9285a10b1f57525e94c185fe77300733aa850739
+control_log_sha256=e0aa2afca2dd72eedbd33cc1a8b3bebde82dd2010966840b297f38d20d9e7b17
+stage provenance_pins ms=-25 total_ms=-25
+Gminus1 iP2=1 decPinned=1 rankV=32
+stage Gminus1_slotv ms=116 total_ms=91
+G0 clgpOrder=1 fu=12
+stage G0_provenance ms=1496 total_ms=1587

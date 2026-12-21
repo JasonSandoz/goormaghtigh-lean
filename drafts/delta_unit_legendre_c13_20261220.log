@@ -1,0 +1,23 @@
+START delta_unit C13 positive-only pmax2000 cap300 2026-12-20T08:44:54Z
+5d8c3055f6a7d31816ee904277e63b38da52d0da65ae38d136b55d83cad1d346  drafts/delta_unit_legendre.py
+b7140d9146aeb5c4212e2a4f5d2faf2af98e95d38ef09ae69006192fafd5967e  drafts/c13_selmer_export.json
+START delta_unit_legendre python=3.12.3 fields=C13 Pmax=2000 cap_s=300 positive_only=1
+stage field=C13 provenance source="drafts/c13_selmer_export.json" t=13 deg=25 index=1101824 fieldDisc=5131276625031220962583755683685140497929601024 disc_g_ok=1 fu=na_grh_conditional clgpOrder=na_grh_conditional norms=[-1, -1, -1, -1, -1, 1, -1, 1, -1, -1, -1, 1, -1] S_fin=[2, 3, 538073, 1167482317, 3456875449, 140841385373621] denom_primes=[2, 269] excluded_le_Pmax=[2, 3, 269] excluded_odd_le_Pmax=[3, 269]
+row field=C13 control=positive p=5 h=[4, 3, 3, 3, 3, 1] bits=0001111011101
+row field=C13 control=positive p=5 h=[1, 1, 2, 3, 4, 2, 2, 1, 0, 4, 1] bits=0000110101000
+row field=C13 control=positive p=7 h=[4, 1] bits=1110101011010
+row field=C13 control=positive p=7 h=[1, 6, 3, 2, 4, 0, 1, 6, 3, 2, 4, 0, 1, 6, 3, 2, 4, 0, 1, 6, 3, 2, 4, 0, 1] bits=0001000000111
+row field=C13 control=positive p=11 h=[6, 3, 1] bits=0000010100101
+row field=C13 control=positive p=13 h=[4, 1] bits=0000001001101
+row field=C13 control=positive p=13 h=[11, 5, 1] bits=0111111100010
+row field=C13 control=positive p=13 h=[7, 9, 11, 12, 1] bits=0111010001000
+row field=C13 control=positive p=13 h=[12, 3, 9, 8, 4, 2, 4, 7, 1] bits=0010111110110
+row field=C13 control=positive p=17 h=[4, 1] bits=0000010011110
+row field=C13 control=positive p=19 h=[15, 1] bits=1101001100101
+row field=C13 control=positive p=19 h=[17, 16, 18, 1] bits=1011111111011
+row field=C13 control=positive p=19 h=[3, 7, 7, 16, 16, 13, 10, 1] bits=1111010000100
+CERT_JSON {"field":"C13","t":13,"rank":13,"dunit_hi":0,"Pmax":2000,"rows":[[5,[4,3,3,3,3,1],[0,0,0,1,1,1,1,0,1,1,1,0,1]],[5,[1,1,2,3,4,2,2,1,0,4,1],[0,0,0,0,1,1,0,1,0,1,0,0,0]],[7,[4,1],[1,1,1,0,1,0,1,0,1,1,0,1,0]],[7,[1,6,3,2,4,0,1,6,3,2,4,0,1,6,3,2,4,0,1,6,3,2,4,0,1],[0,0,0,1,0,0,0,0,0,0,1,1,1]],[11,[6,3,1],[0,0,0,0,0,1,0,1,0,0,1,0,1]],[13,[4,1],[0,0,0,0,0,0,1,0,0,1,1,0,1]],[13,[11,5,1],[0,1,1,1,1,1,1,1,0,0,0,1,0]],[13,[7,9,11,12,1],[0,1,1,1,0,1,0,0,0,1,0,0,0]],[13,[12,3,9,8,4,2,4,7,1],[0,0,1,0,1,1,1,1,1,0,1,1,0]],[17,[4,1],[0,0,0,0,0,1,0,0,1,1,1,1,0]],[19,[15,1],[1,1,0,1,0,0,1,1,0,0,1,0,1]],[19,[17,16,18,1],[1,0,1,1,1,1,1,1,1,1,0,1,1]],[19,[3,7,7,16,16,13,10,1],[1,1,1,1,0,1,0,0,0,0,1,0,0]]]}
+stage field=C13 control=positive rank=13 expected=13 cols=13 rows_kept=13 pmax_used=19 scanned_to=19 dunit_hi=0 status=ok
+RESULT delta_unit C13 rank=13 t=13 dunit_hi=0 rows=13 pmax_used=19 GRH_class=open slack=8
+EXIT:0
+EXIT:0

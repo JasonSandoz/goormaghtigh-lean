@@ -1,0 +1,8 @@
+START cond2_bridge_t4gate 2026-12-20T17:26:19Z
+0bc6d5d3301e2249be89bfe5f67d83b640273588199d528ea82171f6b778279a  drafts/h2_stoll_cond2_bridge.lean
+MemAvailable:     297588 kB
+
+real	0m42.991s
+user	0m26.870s
+sys	0m6.027s
+EXIT:0

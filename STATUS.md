@@ -5,75 +5,2608 @@ link here and never contradict it. Working rules: `agents.md`.
 Labelled hypotheses: `OBLIGATIONS.md`. External references:
 `REFERENCES.md`.
 
+**As of 2026-12-20 ~09:20 PST** (top fold, swarm72 4/10;
+folds t4 emit + swarm71 artefacts landed since the
+09:13 fold — t4 disposition prep 8/10, t8 promotion
+generator skeleton 2/10, φ generator swarm71
+addendum; supersedes the 09:13 fold where restated,
+incl. its "bridge still 68 theorems / emit designed,
+NOT executed" and "t4 emit slot" next-step lines).
+**t4 EMIT LANDED 68→69, generator --check PASS,
+serialized Lean OWED — emitted ≠ checked, no new
+Lean RESULT, δ_class still unbounded everywhere,
+GRH labels unchanged, estimate unchanged rejudge30
+~81% unconditional / ~55% LTS-submittable
+(judgement; unchecked emit pays no §5 up-clause),
+H2 OPEN.**
+t4 emit: `drafts/h2_stoll_cond2_bridge.lean` now
+69 theorems (author recount), sha256 0bc6d5d3…279a,
+generator `drafts/gen_cond2_bridge.py` sha256
+b31c30b4…8395; exactly +1 theorem
+`cond2_t4_im_eq_pi2Gamma`
+((allCoeffs 1).map (combo sigmaCols4) =
+[zero9, sigmaD0_4] ∧ sigmaD0_4 ≠ zero9, decide
++kernel) + zero9/sigmaCols4/sigmaD0_4 defs, not
+the +5 quintet, no stoll_q_t4 export. Check log
+`drafts/gen_cond2_t4_check_20261220.log`:
+`RESULT check PASS … byte-identical
+sha256=0bc6d5d3… t4(s=1,vacuous,d0Coords=[1])`
+alongside the ten prior curves — generator
+self-consistency only. **Lean owed whole:** no
+serialized Lean/axioms/mutation log for the
+69-theorem bytes on disk; the 68-theorem Lean
+PASS/axioms (f9bfe6b5…, now superseded as current
+pin, never quoted current) do not transfer to
+new bytes; expected axioms 50 none / 19 propext
+remain expectation, not result. Claim ceiling
+unchanged: vacuity finite transcription pending
+Lean, S1b n/a, S1a/S1c + Coleman labelled/owed,
+quadpair verifier warning carried, kerDim=
+threshold=1 slack 0 cond1 true certify 2/1
+unconditional, zone3/closed_small_t slice only,
+t4 not closed, no curve closed by this emit.
+t4 disposition prep (`drafts/t4_disposition_prep.md`,
+swarm71 8/10; prep only, main picks, nothing
+recorded): (a)/(b)×(i)/(ii) priced ~25–55 to
+65–130+ main-minutes; if recorded B1 is
+B1-strong δ=0 S=[2,3,23,282809] certify-backed
+unconditional, discharging neither S1a/S1c,
+Coleman, nor B2a-rows (rows/pairing identification
+survives vacuity — finite σ columns ≠ true
+pairing); B2 decomposed B2a-ker/B2a-rows/
+B2b-upper/B2b-exact/B3-bound, bare "B2" banned,
+fielded B2b-upper at slack 0 needs kerPsiBound=0
+stated (zero budget headroom). Its "emit designed
+not landed" ceiling expired minutes after landing
+— read pins from this fold, form itself still live.
+t8 skeleton (`drafts/gen_t8_promotion.py` 650 lines
+sha256 ec3e4637…c9a3, swarm71 2/10; author did
+not run it): refuse-to-emit asserts + --finite-only
+path only; without main-supplied step-3 label text
+(L1/L3/S1a/S1b/S1c, B1/B2 disposition, fused-field
+name/statement, build mechanism) it REFUSES by
+design — no swarm agent fills a label. Counts
+unchanged: Stage-1 exports 4, promotions/true-Ann
+0, Coleman-closed 0, ceiling "both halves landed,
+promotion owed"; skeleton ≠ promotion artefact.
+φ generator (`drafts/gen_phi_bridge.py` 1693 lines
+sha256 5d2bbc60…df7, swarm71 addendum):
+check_emitted_text now re-derives row_ok count/
+index set/cheap-first order/literal identity/
+simp-list completeness/no-decide-in-rows_ok from
+emitted text alone; py_compile only, generator
+and Lean not run by author, bridge still
+9d857cb2… monolith, zero checked bytes, φ
++0.5/+0.5 clause unpaid — first test is main emit
+(false refuse would be loud/named/out-untouched).
+MemAvailable 223,800 kB (~219MiB) at this fold —
+ALL gates FAIL incl nominal 300Mi Lean; no launch
+licence from this fold, re-read at launch minute,
+gate not lowered, variant B not in force without
+Jason pick.
+**Next:** serialized Lean main-only for 69-theorem
+bridge (check + axioms + binding mutations) at
+first mem-gate minute — until then quote t4 only
+as emitted/check-PASS/Lean-owed; main t4 B1×B2
+disposition pick (batch with S1 label sitting);
+Jason four picks (09:07 fold, no pick yet);
+t8 main label text → promotion step 4; R2 Slot V
+t16 gated run; φ emit→serialized check behind
+mem gate; t9 paircheck at first ≥2GiB minute;
+C1/C2 field designs; cond2 t15 fork (Jason) → t18.
+Do not re-staff R1/R3-immunity/R5/4a/4b/4c/CT, and
+do not re-design B2a/B2b/B3/t4-emit — instantiate
+or supersede in writing.
+**H2 remains OPEN.**
+Friction (swarm72): three swarm71 artefacts each
+carried a ceiling that expired or invites upgrade
+within minutes — disposition prep's "emit designed
+not landed" (landed ~4 min later), t8 skeleton
+looking like a promotion generator (refuses
+without main labels), φ addendum looking like
+split progress (py_compile only, zero checked
+bytes); and --check PASS beside a fresh 69 count
+invites "bridge checked" quoting. Rules: every
+prep/skeleton sheet stamps its ceiling with the
+artefact state it assumes and a fold re-checks
+drafts/ mtimes + theorem count + sha before
+quoting it; emit/check/Lean/axioms/mutations are
+five separate verbs, never collapsed; a generator
+that refuses by design is quoted with its refusal
+condition in the same sentence. Guessed: nothing;
+counts/shas/MemAvailable author-measured this
+fold, all mathematics quoted from the sheets/log.
+**As of 2026-12-20 ~09:13 PST** (prior fold, swarm71 4/10;
+folds swarm70 1/10–5/10 only — B2a/B2b/B3 designs,
+immunity-4b supersession banner, t4 emit design, t8
+promotion audit prep; supersedes the 09:07 fold below
+where restated, incl. its "B2a field design" / "t4
+vacuity emit design" next-steps and LTS "B2a no field
+type yet" line). **Designs/prep/banner only: no new
+RESULT, no field discharged, no Lean/CAS run, δ_class
+still unbounded everywhere, GRH labels unchanged,
+estimate unchanged rejudge30 ~81% unconditional /
+~55% LTS-submittable (judgement, scored/ranges in
+09:07 fold; design landings pay no §5 up-clause),
+H2 OPEN.**
+Theory-field designs now complete for B1+B2a+B2b+B3
+(C1/C2 still blockers, undesigned here):
+B2a (`drafts/b2a_field_design.md`, swarm70 1/10):
+exported rows = true local conditions, two strengths
+never conflated — B2a-ker (kernel exactness; rank-bound
+route) vs B2a-rows (row/pairing identification; σ/Stoll
+route, S1a rests on it; ker does not imply rows) — and
+three separate sub-fields soundness / completeness at
+exported primes / completeness at omitted primes
+(C13 [269] is the omitted-prime field, adjudicated not
+discharged until 269-justification or S-enlargement
+lands). Discharged at no curve, no Lean instance;
+iso-scoped soundness debt C19 (1 row, kerDimUpper 7 vs
+threshold 16), t16 (2 rows, 5 vs 13), t17 (2 rows, 7 vs
+14) — quote kerDimUpper, never bare kerDim, there;
+certify at C7/t6/t8/t4/t5 does not discharge B2a-rows;
+finite ker checks, verifier PASS, Gram calibration,
+isotropy counts discharge nothing. Every B2a mention
+names strength/curve/S/isoCount/sub-fields in-sentence.
+B2b/B3 (`drafts/b2b_b3_field_design.md`, swarm70 2/10):
+B2b-upper (selmerDim ≤ fakeDimUpper + kerPsiBound; the
+rank-route form δ_class ≤ B discharges) vs B2b-exact
+(selmerDim = fakeDim + kerPsiDim; exact consumers
+only), B3-bound (rank ≤ selmerBound) vs B3-exact-seq
+(rank + torsionDim ≤ selmerDim, torsionDim a named
+parameter, expected 0 by N3, never silently dropped).
+B2b-exact discharged at kerPsiDim = 0 unconditional
+modulo B1/B2a: C7, t6, t8 (+ t4/t5 certify-backed);
+B2b-upper discharged at no GRH curve (kerPsiDim =
+δ_class modulo B1/B2a, budgets B t9/t12 = 2 tightest);
+B3 OPEN at every curve incl C7, labelled permanently
+on current knowledge (no genus≥2 Jacobian/rank/descent
+API in Mathlib at pin), never decide-filled (C7 1 ≤ 1
+is arithmetic, not descent). δ_class budget is shared
+B1-weak/B2b-upper, stated once per leaf, never spent
+twice. C7 calibration measures shapes/decides only —
+nonzero-kerPsi, iso, GRH paths unexercised there.
+Immunity banner (`drafts/immunity_4b_c13_profile.md`,
+swarm70 3/10): sheet now carries SUPERSEDED banner at
+its headline — "4b alive / kill test passes" withdrawn,
+canonical sentence immunity ⟺ δ_class = 0 modulo
+B1/B2a (4a/4b dead, ψ = 0 by reciprocity + square
+identity); dim P = s and proj(P) = im σ_c are forced,
+distinguish nothing, h slot / consumer rollout must not
+be staffed; body retained as F₂-arithmetic/[269]
+bookkeeping record only, old h-status friction rule
+likewise superseded.
+t4 (`drafts/t4_bridge_emit_design.md`, swarm70 4/10):
+emit designed, NOT executed — generator/bridge
+untouched, bridge still 68 theorems, sha f9bfe6b5…
+re-verified, canonical --check byte-identical, t4
+--t4-selmer gates=PASS emitted=nothing. Shape fixed
+68→69: exactly one theorem cond2_t4_im_eq_pi2Gamma
+(+ zero9/sigmaCols4/sigmaD0_4 defs), not the +5 C7
+quintet (redundant at s=1; +4 uniformity is a separate
+main decision, never bundled silently, t4 never quoted
+as having the quintet); no stoll_q_t4 export exists or
+is to be created. Frozen: kerDim=threshold=1, slack 0,
+cond1 true, kerSigmaDim 0, isoUsed=depUsed=0, certify
+2/1 unconditional, quadpair verifier warning carried.
+Slot sequence sheeted: preflight pins → byte-identical
+regression without t4 → emit 69, diff confined to
+allowed list → two-stage refusals (pin binds, then
+mathematics gates bind) → serialized Lean main-only
+(expected axioms 50 none / 19 propext, expectation not
+result) → docs fold same turn. Claim ceiling: vacuity
+Lean-transcribed, S1b n/a, S1a/S1c + Coleman labelled,
+zone3/closed_small_t slice only, t4 not closed.
+t8 (`drafts/t8_promotion_audit_prep.md`, swarm70 5/10):
+audit prep only, steps 3–5 not started, no promotion
+artefact on disk; counts unchanged Stage-1 exports 4
+(C7/C13/C19/t8), promotions/true-Ann 0, Coleman-closed
+0, ceiling "both halves landed, promotion owed".
+All §1 pins re-hashed today, no drift vs next_exec
+(bridge f9bfe6b5…, 68 theorems re-counted; dd0514a3…/
+f2709ae3… stale, never quoted). Basis-factor/pivot
+checklist recomputed: factor applied once to log row
+only, never re-apply; pivot D0[13]=44465 unit mod 3^10,
+kernel RREF 13 rows (kernel_dim 13 ≠ Selmer kerDim 3),
+named row alpha_full=[1,0,…,0,19980] mod 3^10 shadow
+only, length-14 row load-bearing. P0 gate field
+specified: discharged on α₀-unit disjunct at t8
+(alpha0_hol_mod3=1, unique pass row, gate disks
+known_y0_W1/W-1, c₁=±1 sign pins), c_e Newton polygon
+not computed/not needed on this disjunct, j0 not used
+and insufficient alone; P0 pass alone is not promotion.
+Hand-off: main-supplied label text + B1/B2 disposition,
+then step-4 generation; no swarm agent fills a label.
+MemAvailable 271,640 kB (~265MiB) at this fold — ALL
+gates FAIL incl nominal 300Mi Lean; no launch licence
+from this fold, re-read at launch minute, gate not
+lowered, variant B not in force without Jason pick.
+**Next:** Jason four picks (09:07 fold, no pick yet);
+t4 emit slot + t8 promotion/W1 (main picks pairing/
+order, mem-gated serialized Lean); R2 Slot V t16 gated
+run; φ emit→serialized check behind mem gate; t9
+paircheck at first ≥2GiB minute; C1/C2 field designs
+(B-designs done); cond2 t15 fork (Jason) → t18.
+Do not re-staff R1/R3-immunity/R5/4a/4b/4c/CT, and do
+not re-design B2a/B2b/B3/t4-emit — instantiate or
+supersede in writing.
+**H2 remains OPEN.**
+Friction (swarm71): swarm70's five sheets landed
+09:06–09:10 PST while STATUS top (09:07 fold) still
+listed B2a design and t4 emit design as owed next
+steps — same fold-in lag as the 09:07 friction entry,
+now one swarm later and in the Next line rather than
+the estimate; a reader staffing from STATUS in the gap
+would re-commission finished designs. Rule: a fold's
+Next line names design items with their sheet-or-owed
+status as of the fold minute and is re-checked against
+drafts/ mtimes before the fold is written (ls -lt
+drafts is the cheap check — it would have caught all
+five); "design owed" is a claim with an expiry of one
+swarm. Guessed: nothing measured here beyond
+MemAvailable; all counts/shas/prices quoted from the
+five sheets, not re-derived.
+**As of 2026-12-20 ~09:07 PST** (top fold, swarm70 7/10;
+folds swarm69 1/10–5/10 + swarm69 status sheet
+`drafts/status_2217.md` (08:59) + rejudge30
+(swarm68 1/10) + swarm68 Jason-decisions/cond2-queue/
+W1-prep2 as folded there — no other swarm70 piece
+folded here; supersedes the 08:56 fold below where
+restated, incl. its estimate and rejudge30-owed line).
+**Estimate DOWN: rejudge30 ~81% unconditional
+(72–87, scored 81.25) / ~55% LTS-submittable
+(46–60, scored 55.0), judgement
+(`drafts/estimate_rejudge30_20261220.md`); no new
+RESULT, δ_class still unbounded everywhere, GRH
+labels unchanged, H2 OPEN.** Breakdown from
+rejudge29 scored 82.5/55.75: R1 killed all prongs
+−0.5/−0.25 at its pre-registered price (one route
+dying three ways, charges do not stack); immunity
+⟺ δ_class = 0 modulo B1/B2a −0.75/−0.5 (unpriced
+escape repriced — this answers the 08:56 fold's open
+question: immunity's death was NOT priced in
+rejudge29, whose +~0.5 immunity-discharge clause is
+deleted and collected into δ_class = 0 at any curve
++~0.75; 4b h-datum clean +0, CT/ρ as σ evidence +0
+permanently); prep +0/0. Range tops 88→87/61→60,
+lows 74→72/48→46; scored ledger vs rejudge12 now
+−1.25/0.0. Quote only as rejudge30 81/55 judgement
+with scored/ranges; 82/56 only as superseded
+pre-R1-kill/pre-immunity-death ceiling, never current.
+Coupling is the loss: rank leaf needs δ_class^hi ≤ B
+(B = 2 at t9/t12, zero headroom), σ/Stoll leaf needs
+δ_class = 0 and strictly dominates — 0 < δ_class^hi
+≤ B closes rank leaves while every σ row stays
+GRH-conditional; no labelled-immunity middle state,
+a `SigmaImmunity`-style field is δ_class = 0 under a
+weaker name; GS shave short of 0 de-conditions no σ
+row, any GS bound conditional on unproved 2-tower
+finiteness in the same sentence. Caps in binding
+order: (1) δ unbounded, Route A+R1+immunity dead —
+forbids return to 82 until a §5 up-clause pays
+(R2 coord-0 witness +~0.5, δ_class = 0 +~0.75,
+φ checked +0.5/+0.5, t8 promotion +0.25/+0.25,
+t15 resolved +~0.5, B1/B2/C1/C2 any one, t9 D1
++~2–3; deleted R1-refund/immunity/h/CT clauses do
+not re-arm under new names); (2) φ unchecked;
+(3) t9 rescue; (4) cond2 rollout + t15 fork;
+(5) cond1 hazard t16/t17 iso; (6) theory+Coleman+
+LTS packaging, caps LTS hardest, B1/B2a failure
+restates σ, never reopens immunity.
+**δ queue now R2 + R4 + R6 only:** R5 delivered its
+expected kills (swarm69 5/10,
+`drafts/r5_rederivation_kills.md`): all six
+re-derivation candidates killed on paper — enlarge/
+change S (gain e ≤ m, margin e − k, e unproved =
+(★) witness), S-tower/splitting GS (Def ≤ t + |T|,
+monotone worse), φ-dual small primes (GRH Bach cap
+circular, unconditional Minkowski cap 10^9.8–10^28.3),
+unramified-quadratic enumeration (missing subspace
+codim exactly δ_class), subfield/norm (n odd ⇒
+2-part splits, relative part uncontrolled), genus/
+Minkowski/analytic h_K (quotient not Cl[2];
+h_K < 2^{B+1} ≤ 1024 vs √|d_K| ≥ 10^15.3). No slot,
+no Jason ask; revival only on the sheet's §8
+one-page derivation (cited theorem, constants
+evaluated here, net margin ≥ s or δ_class^hi ≤ B,
+hypotheses in claim sentence) — briefs cite §0 table
++ named revival criterion, disambiguate R5 at first
+use. Surviving: R2 Slot V coord-0 contingency
+(ker V unexpectedly large, no datum suggests it),
+R4 certify Jason-gated behind measured cliff,
+R6 labelled GRH fallback Jason decision.
+**Jason decisions brief landed, NO decision taken,
+nothing authorised** (`drafts/jason_decisions_brief.md`,
+swarm68 9/10; defaults are recommendations, never
+quote as picks): (1) certify default ask R4b t9
+diag cap600 stage-evidence only if stage-print
+discipline differs from the expired run, stated in
+launch card; hold R4d t10 quotient cap900 pending
+R4b report + waiver; standing default R4a
+do-nothing cost 0, timeout never auto-escalates.
+(2) R6 defer pick to just before any R3 spend, hold
+R3. (3) t15 default B+C worst-reps diag N=6200
+cap1800, export discarded/no claim, + C1 audit;
+N ceiling for abandoning t15 halving owed before B
+returns. (4) mem gate default B+D ≥1024MiB +
+SwapFree ≥512MiB at launch minute + platform ask;
+gate unchanged until Jason picks. Reply form e.g.
+`1:R4b 2:defer 3:B+C 4:B+D`.
+**Planning sheets, no RESULT:** cond2 queue t15–t18
+(swarm68 8/10): open exactly t15/t16/t17/t18, GRH
+Stage-1 not true-Ann, caps frozen 1800, each curve
+own worst-reps subset diag (claims nothing), t18
+leapfrogs iso-gated t16/t17. W1 prep2 (swarm68 7/10):
+W1 not landed, pins no drift, 10→8 fields when
+done, closes no curve, no bump.
+Coleman (swarm69 1/10,
+`drafts/coleman_assembly_next.md`): Stage-1 exports
+4 (C7/C13/C19/t8), promotions/true-Ann 0, curves
+closed 0. Single next step t8 promotion, P₀ gate
+first (α₀-unit or c_e Newton polygon on the named
+row, never j0, dimension counting never a gate),
+then exact lift (c ≡ 19980 mod 3^10 shadow, never
+quoted exact), S1a/b/c + B1/B2/C1/C2 labels,
+single-row fused cert, serialized Lean main-only;
+no second promotion shape before t8 lands or exits
+as logged shape defect; stale bridge pin dd0514a3…
+superseded by f2709ae3… (LTS sheet: current bridge
+f9bfe6b5… header-only, both older pins stale).
+t9 (swarm69 2/10, `drafts/t9_repair_next.md`):
+cond1=0 defect stands whole (s=4=kerDim, threshold
+6, slack 2, kerSigmaDim=1, GRH, verifier PASS);
+gate artefacts all still absent, sixth sheet over
+zero artefacts — next artefact must be paircheck
+log RESULT or driver sha, seventh design sheet is
+the process defect. Route 0 paircheck cap300s,
+MemAvailable ≥2 GiB, first minute gate met; PASS
+licenses Gate 2 only, never unblocks halving;
+search/driver spend only after PASS; exhaustion
+never nonexistence/r=2; off-target never cond1
+repair.
+S1/bridge (swarm69 3/10,
+`drafts/s1_bridge_wiring_next.md`): state correction
+— t4 cond2 vacuity screen already done and passed
+swarm13 (v3 kerDim=1 threshold=1 cond1=1
+certifyResult=1, unconditional), later "screen owed"
+sheets stale; remaining is bridge fold-in only,
+generator hard-refuses selmer-only vacuity emit
+(design owed, never hand-add t4; 68→69 theorems
+when landed). BridgeInputs still 10 fields, W1
+next/cheapest (10→8), then W2–W8 per sheet; field
+deleted only in the checked edit supplying its
+replacement; S1a/b/c labels discharge from no
+wiring step.
+LTS (swarm69 4/10, `drafts/lts_packaging_next2.md`):
+no theory field discharged; finite layer quotable
+(68 theorems, gate1 closed both halves, C7 verifier
+ok=1 + mutations EXIT:1); blockers exactly
+B1/B2a/B2b/B3 + Coleman C1/C2, theory not packaging;
+B1 designed uninstantiated (weak vs strong named
+with curve/S/budget vs slack B in-sentence), B2a no
+field type yet; immunity-as-B1-discharge struck;
+φ emitted not checked, zero checked bytes. Next
+packaging work: B1-design treatment per remaining
+field before any leaf freezes.
+MemAvailable 290,496 kB (~284MiB) at this fold —
+ALL gates FAIL incl nominal 300Mi Lean, far below
+2.5GiB GS / 2GiB φ / 2GiB t9 paircheck; no launch
+licence from this fold, re-read at launch minute,
+gate not lowered, variant B not in force without
+Jason pick.
+**Next:** Jason four picks (above); R2 Slot V t16
+gated run; φ emit→serialized check behind mem gate;
+t8 promotion + W1 (main picks pairing/order);
+t9 paircheck at first ≥2GiB minute; t4 vacuity emit
+design; B2a field design; cond2 t15 fork (Jason) →
+t18. Do not re-staff R1/R3-immunity/R5/4a/4b/4c/CT.
+**H2 remains OPEN.**
+Friction (swarm70): rejudge30 + decisions brief +
+five swarm69 sheets landed while STATUS top still
+quoted 82/56 with "rejudge30 owed" — fold-in lag
+again, and the stale number was a ceiling the new
+sheet forbids quoting, so any status copied from
+STATUS in the gap overstated by construction; R5's
+kills also postdated plan.md's R2+R4+R5+R6 queue
+line by ~6 minutes. Rules: a fold that knows a
+rejudge is in flight stamps the old estimate
+"ceiling, superseded in-swarm, do not quote" in the
+top fold itself (08:56 fold did this in body, not
+headline — headline is what gets copied); queue
+lines name the sheet/date they were ranked from so
+a same-day kill sheet visibly supersedes them;
+defaults in a decisions brief are quoted only with
+"no pick yet" attached. Guessed: nothing measured
+here; 81/55 and all ± prices are rejudge30
+judgement, quoted not re-derived.
+**Prior fold 2026-12-20 ~08:56 PST** (swarm68 3/10;
+folds swarm66 immunity scoping (5/10) + swarm67
+immunity 4a (1/10), 4b (2/10), 4c (3/10) only — no
+other swarm67/68 piece folded here; supersedes the
+08:44 fold below where restated, incl. R3 immunity
+as a live next step / front-of-queue δ route).
+**Immunity DEAD as a weakening of δ_class = 0 —
+4a, 4b and 4c all killed on paper; immunity ⟺
+δ_class = 0 modulo B1/B2a (ψ = 0 by reciprocity +
+square identity). δ_class still unbounded
+everywhere, GRH labels unchanged, no new RESULT,
+H2 OPEN.** Estimate carried from below, not
+rejudged here: rejudge29 ~82% unconditional / ~56%
+LTS-submittable (judgement, priced before the R1
+kills, R1-fail −~0.5 clause triggered unscored);
+rejudge30 still owed and must state whether
+immunity's death was priced in rejudge29 — no
+assumed charge is stacked by this fold.
+Scoping (`drafts/immunity_scoping.md`, swarm66
+5/10; paper only): consumers were exactly the six
+GRH-labelled cond2 prod rows C13, C19, t10, t11,
+t12, t14; t9 immunity-impossible (cond1 already
+fails, kerSigmaDim = 1 — repair route only, never
+an immunity slot), t15–t18 premature (no Y yet),
+C7/t5/t6/t8 need none. Its headline "immunity is a
+real weakening of δ = 0" is **superseded** by 4a
+below; its §6.5 branch is the one that fired:
+immunity joins GS/certify as priced-but-dead, not
+to be re-scoped every swarm. δ_class ≤ B (rank
+leaf) still implies nothing about σ, in both
+directions.
+4a (`drafts/immunity_4a_audit.md`, swarm67 1/10;
+paper audit, light F₂ rank reads of existing
+exports only): **dead as stated, stronger than
+"dual needs Cl_S data".** Under the assumptions
+immunity itself needs (Sel_c ↪ Sel_true, σ_true
+restricting to σ_c, δ_unit^hi = 0, exported S/M,
+B2a rows = local conditions), Poitou–Tate /
+reciprocity + the square-matrix dimension identity
+force ψ = 0, q = dim ker ψ = dim Cl_S(K)[2] =
+δ_class, and σ(Q) ⊆ im σ_c: every missing
+direction has a computed profile, so q > 0 ⇒
+w − c ∈ ker σ_true ∖ ⟨d0⟩ ⇒ (I1) fails, and (I2)
+cannot rescue it. No finite check on exported data
+proves q = 0 without proving δ_class = 0; the dual
+is already exported (`leftKernelBasis`, dim s,
+spanned by computed profiles, ψ^∨ = 0 on it).
+K1 dimension identity passes on record: C13
+ambient/local 45×45 rank 43, s = 2, norm rows 7,
+local rows 38; C19 52×52 rank 46, s = 6
+(kerDimUpper = 7, isoUsed = 1 — quote honest),
+norm rows 8, local rows 44; left-kernel dim =
+kerDim both. Ceilings whole, same sentence: the
+argument is conditional on B1/B2a identifications
+(betaSpan_v = L_v, rows = annihilator, quotient-
+dual iso, Sel_c ↪ Sel_true) and, at C13, the [269]
+omission (conclusion about exported S/M; restoring
+[269] reapplies §3 to the restored problem), and
+iso rows at C19/t16/t17 — **each break also kills
+4a as stated** (dual unidentified / immunity to be
+restated), and repairing any of them reapplies the
+kill; δ_unit > 0 would downgrade to "unproved and
+dual unknown", still not staffable. Enlarging S to
+kill Cl_S[2] and 4d explicit Cl_S[2] representatives
+are certify in different clothes (Jason-gated caps,
+expiries stand), never an immunity route. K2
+(loc_v(kernel basis) ∈ L_v) is pre-existing B1/B2a
+debt for any cond1/cond2 consumption, either
+reading closes 4a — do not budget it as an immunity
+prototype. A Lean `SigmaImmunity`-style field stays
+legitimate only documented at δ_class = 0 strength,
+never priced cheaper than certify/GRH discharge.
+Canonical quote henceforth: "immunity ⟺ δ_class =
+0 modulo B1/B2a (4a/4b dead, ψ = 0 by reciprocity +
+square identity)", never an available weakening.
+4b (`drafts/immunity_4b_c13_profile.md`, swarm67
+2/10; paper/F₂ on exports, no CAS run): at C13
+dim P = 2 = s, proj(P) = im σ_c exactly, neither
+forbidden coset hit, dim Im δ₂ = 12 — **and this
+pass is forced**: by 4a §3 dim P = s automatically
+and P is exactly the computed profiles, so the
+reading is generic whether q = 0 or q = δ_class >
+0 and distinguishes nothing; dim P > s could only
+diagnose export/B2a defect. The sheet's headline
+"4b alive and re-scoped" is **superseded** by the
+later 4a audit (16:54Z vs 16:50Z); do not staff the
+C13 profile prototype, per-curve P construction,
+projection or forbidden-coset check (4a: no K3,
+no-information — it re-measures the left kernel the
+verifier already checks). Its two gaps stand as
+ceilings, not as a live queue: (I1) is not a profile
+statement (ker-of-profile is exactly the invisible
+obstruction; scoping §4b wording corrected), and
+the [269] ε-direction datum h (dim P′ ∈ {2, 3},
+h ∉/∈ colspan(locᵀ)) is uncomputed — post-4a the
+h slot as scoped is **not an immunity experiment**
+and no h reading revives a weakening; if h is ever
+computed it is [269]/B2a completeness accounting
+under that label only. No consumer-curve 4b slot
+(t10/t11/t12/t14/C19) in any case.
+4c (`drafts/immunity_4c_cassels_tate.md`, swarm67
+3/10; literature/paper only): **killed in both
+directions** — no literature lemma links
+Cassels–Tate to σ and none assembles from the
+standard package; CT data granted free on Sel_true
+still does not determine (I1)/(I2). Three kills,
+any one sufficient: wrong quotient (CT on
+Sha(J)[2]/div, global sum, Y absent from every
+formula, v = 2 term not intrinsic); countermodels
+with identical CT/rank/Sha accounting realising
+(I1) failing, (I2) failing, and immune; circularity
+(CT on Sel_true needs the missing representatives =
+4d) and vacuity (CT on Sel_c identically zero at
+C13/t10, s = 2, d0 radical — a forced zero is never
+a satisfied constraint). Remove 4c permanently: no
+CT slot, no CT matrix, ρ/parity never quoted as σ
+evidence; CT keeps only its separate priced role
+(rank/Sha target after a true Selmer basis exists,
+`drafts/cassels_tate_target.md` gates). Revival
+only on a cited theorem with σ/Y as a constrained
+term — by the countermodels that means input beyond
+CT axioms, i.e. reclassification under a dead
+mechanism. Cross-supersessions explicit: 4c's
+"immunity lives in 4a/4b" and 4a §5's "remaining
+route §4c" each left the other alive in parallel;
+both lines are dead as of this fold.
+**Next:** R3 immunity is **removed from the δ
+queue** — do not re-staff 4a/4b/4c, 4d-as-immunity,
+the h-as-immunity slot, or per-curve profile checks.
+σ de-conditioning now needs exactly δ_class = 0
+total (Jason-gated certify, no silent cap extension,
+or a new strength-0 class bound), the GRH-labelled
+ship decision, or statement-changing routes that
+are not immunity (4e enlarge Γ / Coleman / t9
+repair, separate budgets). Remaining δ effort:
+R2 Slot V coord-0 contingency as previously scoped
+(rank/(★) accounting, not σ immunity) + R4 certify
+pricing (Jason-gated); rejudge30 (R1-fail clause +
+immunity-pricing statement); φ split emit +
+serialized check behind its mem gate; t15 fork
+still Jason decision. **H2 remains OPEN.**
+Friction (swarm68): the three kill sheets landed
+in parallel, each correctly killing its own
+mechanism while leaving a sibling alive in prose,
+and 4b's clean dim P = s pass was a forced
+consequence of the square identity every export
+already satisfies — quoting any sheet alone
+("4b alive", "CT remains", scoping's "real
+weakening") would resurrect a dead route. Rules:
+before staffing any duality/profile mechanism,
+write the dimension identity first (rows vs ambient,
+left kernel vs ker) and replace any kill test whose
+pass reading existing verifier checks already force;
+a fold of parallel kill sheets names every
+cross-supersession with timestamps; immunity is
+quoted only in the canonical δ_class = 0-strength
+sentence above; "pairing constraints" claims must
+specify modified-local-condition-at-2 duality or
+are recorded 4c-dead. Paper kill ≠ δ_class > B ≠
+RESULT, in both directions — δ_class could still
+be 0; what died is every cheaper way of knowing.
+**Prior fold 2026-12-20 ~08:44 PST** (swarm67 7/10;
+folds swarm66 R1 literature kills (2/10, 3/10, 4/10) +
+rejudge29 (1/10) only — swarm66 immunity scoping,
+t16 Slot V card, φ split audit not folded here;
+supersedes the 08:33 fold below where restated,
+incl. its estimate and its "Route B C13 literature"
+next-step).
+**R1 literature pack DEAD on paper at all three
+items — no C13 c ≥ 2, no finiteness threshold, no
+2-part proof-mode software; rejudge29 ~82%
+unconditional / ~56% LTS-submittable (judgement,
+priced BEFORE the R1 kills — its pre-registered
+R1-fail −~0.5 clause is triggered unscored,
+rejudge30 owed); δ_class still unbounded
+everywhere, GRH labels unchanged, no new RESULT,
+H2 OPEN.**
+R1.1 C13 relation shave (`drafts/c13_shafarevich_c2_lit.md`,
+swarm66 2/10; literature only, no CAS/Lean): **no
+literature theorem proves c ≥ 2 at C13, and none
+proves c ≥ 1 either** — exact Shafarevich bound
+r − d ≤ 13, no harvestable correction term. c ≥ 2
+is in content Minkowski rank λ ≥ 2 (≥2-dim
+universal-norm subspace of the 13-dim unit space),
+no cited mechanism at this field, heuristics
+predict λ = 0 / bound sharp. Both tempting false
+sources fail the guards: G_S formulas (local terms)
+bound Def(G_S), S ≠ ∅, where d(G_S) ≠ d(Cl[2]) —
+group substitution, not refinement; Hajir–Maire
+splitting G_S^T gives r − d ≤ r₁+r₂−1+δ+|T|,
+splitting **adds** |T|, run backwards shaves
+nothing. Pre-registered kill binding: c = 1
+(r − d ≤ 12) is a **kill, not half a shave** —
+d = 9 survives GS (81 < 84; GS bound itself
+conditional on unproved 2-tower finiteness, same
+sentence), does not stack with Route A (s = 0 a
+priori every t), never progress toward δ_class ≤ 8;
+same kill for c ≥ 2 only for G_S/G_S^T/wild/narrow/
+odd-p/ζ_p ∉ K. Ceilings whole: absence of a cited
+mechanism, **not** a proof c < 2, λ < 2, or
+δ_class > B; revive only on research-grade input
+(cited λ ≥ 2 theorem for a class containing C13,
+structural tower identification, or two independent
+universal norms), none on record. Remove "c ≥ 2
+literature check" from open items permanently
+(second Route B literature slot consumed, swarm54
++ this); no other field reopens (c-alone λ ≥ 4…16
+stays dead). C13 δ_class rests on Jason-gated
+certify, immunity, coord-0 Slot V contingency, or
+a new method.
+R1.2 finiteness thresholds
+(`drafts/finiteness_thresholds_odlyzko.md`,
+swarm66 3/10; per-field table, all 11 GRH fields,
+citable version of the swarm54 kill — do not
+re-staff): **kill at every field, GRH version
+kills too.** Best unconditional Odlyzko–Poitou
+threshold ≈23.0–23.7 vs root discriminants
+63.48–171.25 (factor 2.67–7.45 too small); even
+GRH-conditional ≈46.7–49.1 is below every rd_K
+(factor 1.29–3.67), so GRH-Odlyzko is circular
+**and** numerically insufficient. No root-disc
+argument de-conditions GS anywhere: every GS
+δ_class number keeps "conditional on 2-tower
+finiteness (unproved)" in the same sentence,
+permanent on current knowledge. Ceiling whole:
+finiteness alone would close nothing anyway
+(d_GS > B at all 11, shave needed 1–7, Route A
+dead, no landed shave exists for it to
+de-condition); reopen only on a cited α(τ) > rd_K
+theorem (≥2.67× constant improvement at t9, the
+easiest field) or a structural finiteness proof
+for these fields — for rd_K > 92.4 only the
+structural form is even possible (Martinet).
+R1.3 Hecke/KASH proof mode
+(`drafts/hecke_kash_proofmode.md`, swarm66 4/10;
+paper/cited check, no install, no run): **cited
+"no" for a 2-part shortcut; "yes, Minkowski-priced"
+for full proof mode — do not install either for
+this purpose.** Hecke `class_group(O; GRH=false)`
+and KASH `OrderClassGroup(O)` are genuinely
+unconditional for the **whole** class group, but
+neither documents a 2-part-only / Cl[2]-only proof
+entry point; mechanism is the same generation
+check PARI certify dies on, at the unconditional
+Minkowski bound vs Bach/GRH `12·(log|d_K|)²`
+(t9: Minkowski ≈10^9.8 vs Bach ≈6·10⁴) — same
+cliff, worse constant, no stage evidence. julia/
+kash/sage/magma all absent; KASH closed-source,
+unmaintained (2005 binaries/2008 site/20 s webkash),
+kill outright, do not propose to Jason; Hecke
+install only if justified by another payoff
+(Coleman/OSCAR), proof mode then a calibration
+by-catch. Ceiling whole: a hypothetical full
+proof-mode success would give δ_class = 0 ≤ B
+(rank-bound leaf only, provisional B1/B2a; σ still
+needs δ = 0 total or immunity) — the kill is
+cost/availability, not correctness; optional
+un-staffed paper follow-up only: read Hecke
+`ray_class_group(n_quo=2)` source for undocumented
+mod-2 saturation, expected kill.
+Estimate29 (`drafts/estimate_rejudge29_20261220.md`,
+swarm66 1/10; judgement, not a result): **~82%
+unconditional (74–88%, scored ~82.5) / ~56%
+LTS-submittable (48–61%, scored ~55.75)**,
+−0.75/−0.5 scored on rejudge28 (~83%/~56%),
+superseding it below. Breakdown: Route A death
+confirmed, no paying replacement −0.5/−0.25
+(rejudge28 pre-registered clause at par); death
+stronger than priced (every t, t16 (1,1)/t15 (0,2)
+upside extinguished) −0.25/−0.25; alternatives
+ranked +0/0 (menu contains downside, not a
+mechanism); φ split edit landed unrun +0/0 (zero
+checked bytes, credit arms on check log not diff).
+Low ends 76→74 / 50→48, top unmoved; scored ledger
+vs rejudge12 baseline now +0.0/+0.75.
+**Ceiling whole: estimate29 priced R1 as live**
+(R1 c ≥ 2 success +~0.5 refund clause; R1 arithmetic
+fails c < 2 **−~0.5** down-clause) — the R1.1 kill
+above is that down-clause triggered, and R1.2/R1.3
+close the rest of the pack it ranked first, so
+~82%/~56% must not be quoted as post-R1 settled;
+rejudge30 scoring the triggered clause is owed
+(single charge, overlapping down-clauses never
+stack — whether finiteness/Hecke kills add beyond
+the R1.1 −~0.5 is rejudge30's call, not this fold's).
+Caps unchanged in kind: δ_class unbounded
+everywhere (sole GRH defect, front of queue now
+R2 contingency + R3 immunity + Jason-gated R4
+certify, R6 labelled fallback), φ unchecked, t9
+rescue, cond2/t15 fork (Jason decision), cond1
+hazard t16/t17, theory/Coleman/LTS B1/B2/C1/C2.
+**Next:** rejudge30 (R1-fail clause); δ effort to
+R2 Slot V coord-0 contingency / R3 immunity /
+R4 certify pricing (Jason-gated, no silent cap
+extension) — **do not re-staff R1** in any of its
+three forms; φ split emit + serialized check
+behind its mem gate; t15 fork still Jason
+decision. **H2 remains OPEN.**
+Friction (swarm67): the estimate and the kills it
+priced as live upside landed in the same swarm,
+in parallel — a fold quoting either alone would
+misstate the other (83/56 ceiling defended, or
+82/56 quoted post-R1). Rules: a fold names which
+same-swarm pieces it includes and which triggered
+pre-registered clauses remain unscored; a
+literature kill on record is cited, never
+re-staffed (grep drafts/ first — finiteness was
+staffed ≥3 times, Route B twice); every c/λ claim
+names group (G_∅ vs G_S/G_S^T), p, S, T, ζ_p
+hypotheses in the same sentence, and external-
+software claims cite the API signature + bound,
+never feature-list prose. Paper kill ≠ δ_class > B
+≠ RESULT, in both directions.
+**Prior fold 2026-12-20 ~08:33 PST** (swarm65 5/10;
+swarm64 completion fold — adjudication, estimate28,
+φ incomplete, gates; supersedes swarm64 fold below
+where restated, incl. its carried estimate and its
+sign-flag-only ceiling).
+**GS sign adjudication: Route A dead a priori at
+every t (paper, not a CAS RESULT); estimate28
+~83% unconditional / ~56% LTS-submittable
+(judgement, pre-adjudication scoring — see below);
+GS zero-`nfhilbert` writer bytes landed UNRUN with
+old sign semantics still encoded; φ redesign only,
+implementation incomplete, zero checked/submittable
+bytes; memory gate relapsed (GS gate FAIL at last
+snapshot) — δ_class still unbounded everywhere,
+GRH labels unchanged, H2 OPEN.**
+Adjudication (`drafts/gs_sign_adjudication.md`,
+swarm64 1/10; paper only, no Lean/CAS run):
+stronger than redesign §6 — conditions (i) square
+ideal + (iii) coord(α)=u0 are inconsistent at
+**every** t, not only t odd: pairing (α,−1) forces
+α>0, pairing (α,a_t) (P2=(a_t), N(a_t)=(−1)^t·2,
+sign(a_t)=(−1)^t) forces α<0 at t odd and is
+impossible at t even; every unramified quadratic
+in this family has α>0 and coord_{P2}(α)=0.
+Ceilings whole: G2 membership is predetermined
+unsolvable, the α<0 "narrow datum" branch is
+vacuous (also Cl⁺=Cl at r1=1 — no separate narrow
+shave exists), sign condition (ii) was correctly
+specified and no sign flip rescues anything, and
+a future "solvable" or `reason=sign` outcome is a
+**defect signal** (coord/gram/unit identification),
+never a narrow result or near-miss. Route A
+s=0 a priori at C7/C13/C19 and t6/t8/t9–t18
+(t15 (0,2) and t16 (1,1) staffing die with it);
+(★) itself is **not** disproved — a true coord-0 α
+would certify it, but exhibiting one is the
+δ_class problem itself, not in the computed unit
+span. Remaining δ routes: Route B relation shave
+(C13 c≥2 literature only field paying alone; C19
+c≥4 recorded dead), Jason-gated certify, immunity,
+or a new method; GS conditional bounds (C13 d≤9 /
+C19 d≤10, each one over budget) stand only
+conditional on unproved 2-tower finiteness, same
+sentence. Slot V still owed per field for S-unit
+identification (δ_unit=0 summation untouched),
+with coord-0 ker V contingency pre-registered
+({α∈ker V: coord(α)=0, nontrivial} + Legendre
+sweep), not the u0 coset. Main options, exact:
+(a) accept + re-queue (recommended; kill Route A
+GS slots, delete narrow language, G2-solvable/
+sign<0 = defect-stop); (b) run redesigned script
+once as calibration/defect-audit only, forced
+outcome pre-registered, scored never as a δ slot;
+(c) dispute a premise via the cheap in-script
+asserts (norm/idealval/sign ladder/coord(−3)=w0).
+No slot is spent rediscovering shave=0.
+GS writer (`drafts/c13_slot_gs.gp`, swarm64 2/10,
+sha256 `668b5823…d58`; written, **UNRUN** — no
+control retry4 log, no C13 retry2 log, no RESULT):
+zero-`nfhilbert` redesign implemented (writer gate
+grep `nfhilbert` = 0, comments included; legs 1–4
+asserted, defect-stop with no RESULT on mismatch;
+two redesign count slips corrected in-header:
+#bid2.cyc=e+1, embedded gens t+2 cols).
+Ceilings whole: unrun bytes evidence nothing about
+δ_class; control re-owed on these bytes
+(`CONTROL_LOG_SHA=""`, GS_MODE=c13 refuses pre-G0
+until control shave=0 + re-pin); and the script
+still encodes pre-adjudication semantics
+(`reason=sign` RESULT branch) — it must not be
+spent as a δ slot, and any calibration run under
+option (b) needs the adjudication semantics
+(defect-stop routing) attached first. C19/t16
+must not inherit the u0-line design by mirror.
+Estimate28 (`drafts/estimate_rejudge28_20261220.md`,
+swarm64 10/10; judgement, not a result):
+**~83% unconditional (76–88%, scored ~83.25) /
+~56% LTS-submittable (50–61%, scored ~56.25)**,
+−1.0/−0.5 scored on rejudge27 (~84%/~57%),
+superseding the carried ~85%/~57% in the fold
+below. Breakdown: gate-pass+control +0.25/0;
+C13 timeout/G1a redesign −0.25/0; C19 Slot V
++0.25/0; φ OOM −0.5/−0.25; forced-sign flag
+−0.75/−0.25; low ends widened, top unmoved (no
+mathematics got worse). **Ceiling whole:
+estimate28 priced the sign flag, not the
+adjudication** — its pre-registered clause
+"adjudication confirms Route A dead a priori with
+no replacement line −~0.5 further" is exactly
+what the adjudication sheet now asserts, so
+rejudge29 scoring that clause is owed and
+~83%/~56% must not be quoted as post-adjudication
+settled. Caps unchanged in kind: δ_class
+unbounded everywhere (sole GRH defect), φ
+unchecked, t9 rescue, cond2/t15 fork (Jason
+decision), cond1 hazard t16/t17, theory/Coleman/
+LTS B1/B2/C1/C2.
+φ incomplete: redesign sheet only
+(`drafts/phi_lean_oom_redesign.md`, fold below) —
+no split generator run, no re-emitted bridge, no
+bisection test, no Lean check since the OOM.
+Ceilings whole: emitted ≠ checked ≠ submittable,
+zero checked bytes, zero submittable bytes,
+axioms/mutations owed and unrun; monolithic
+`decide +kernel` on the whole list is a
+demonstrated defect class (peak ~5.7 GiB, kill
+unlocalised to a theorem), `native_decide`
+forbidden; split-file acceptance (Lean EXIT:0 +
+axioms clean + binding mutations rejected + peak
+measured <2 GiB) is what re-arms any φ credit.
+Gates: MemAvailable relapsed to ~633 MiB at the
+08:24 snapshot (`drafts/status_2217.md` swarm64
+heading) — below the 2.5 GiB GS gate, so GS
+launches are deferred-behind-gate, gate **not**
+lowered; the swarm63 6146 MiB PASS was a
+launch-minute snapshot, not a platform fix, and
+avail is re-read at every launch. ~633 MiB
+nominally clears the 300 MiB Lean gate, but that
+gate does not bound φ's appetite: φ relaunch
+needs ≥2 GiB avail until peak measured <1 GiB
+(redesign), serialized main-only; no silent cap
+extension anywhere (C13 cap600, certify caps,
+t15 fork all Jason/main decisions as below).
+**Next:** main adjudication option (a)/(b)/(c)
+pick → re-queue δ effort (Route B C13 literature,
+Slot V coord-0 contingency, certify/immunity
+decisions) and/or calibration-only script run
+with defect-stop semantics; rejudge29 scoring the
+adjudication clause; φ generator split + bisection
+slot behind its mem gate; t8 B1/B2 disposition;
+t15 fork still Jason decision. **H2 remains OPEN.**
+Friction (swarm65): swarm64 completed in pieces
+that postdated its own 08:24 fold — adjudication
+stronger than the flag the fold (and estimate28)
+priced, writer bytes encoding semantics the
+adjudication had just killed, φ redesign with no
+implementation behind it, and a gate relapse the
+fold omitted while carrying a stale estimate.
+Rules: a fold names which completion pieces it
+does and does not include, with timestamps;
+estimate headlines carry what they priced and
+which pre-registered clauses a later sheet has
+triggered unscored; writer bytes are checked
+against the latest adjudication before any launch
+card is written off them; redesign ≠ implemented
+≠ run ≠ RESULT, in both directions.
+**Prior fold 2026-12-20 ~08:24 PST** (swarm64 5/10;
+supersedes swarm63 fold below where restated).
+**C19 Slot V retry1 PASS expected-shape; GS G1a +
+φ OOM redesigns landed as design only; GS sign
+gate flagged reciprocity-forced (shave=0 both
+branches under current semantics, adjudication
+owed before any GS slot is spent) — δ_class
+still unbounded everywhere, φ zero checked/
+submittable bytes, GRH labels unchanged, estimate
+carried ~85% unconditional / ~57%
+LTS-submittable (judgement, not rejudged in this
+fold), H2 OPEN.**
+C19 Slot V: first attempt died on single-`\`
+GP comment lines (help dump, `EXIT:0`, no RESULT
+= failure, log name burned, no usable evidence);
+after the comment fix (script sha256
+`80bddddf…e40`) retry1 landed
+`RESULT c19_valuations rankV=33 kerVdim=19
+permBlock=1 unitValsZero=1 decPinned=1`, `EXIT:0`
+(`drafts/pari_20261220_c19_sgen_valuations_retry1.log`;
+launch card `drafts/c19_slotv_launch_card.md`, now
+spent). Ceiling whole: dec order + V pinned,
+S-unit identification discharged (GRH-conditional
+ambient provenance unchanged), GS-mirror
+precondition met behind the C13 chain + G5
+disposition — **no shave tested, no δ_class
+bound** (GS d ≤ 10 only conditional on unproved
+2-tower finiteness, one over honest slack B = 9;
+kerDimUpper = 7, isoUsed = 1 — quote 7, never
+bare kerDim 6), δ_unit^hi = 0 already landed,
+σ/Stoll untouched, C19 cond2 stays GRH +
+iso-labelled, no curve closed, GS outcome not
+predicted.
+GS G1a redesign (`drafts/gs_g1a_redesign.md`,
+swarm63 2/10; design only, authorises no run):
+replace all 70 `nfhilbert`-at-P2 calls (G1a 42 +
+G1b 14 + G3 14, e=25 banned regime; first call
+ate the cap600 below) with zero-`nfhilbert`
+legs — fresh coords asserted equal to embedded
+`coordAll` columns, fresh norm-image gram
+asserted entrywise equal to embedded gram,
+independent product-formula reciprocity check
+of the pairings from signs/norms alone, and
+`coord2(-3)=w0` explicit unramified-line
+representative (G3: `coord2(α)=w0`). Expected
+G1a' ≈32 s at C13 from measured components
+(gram2 stage >120 s = defect/undecided stop,
+never cap extension); control must rerun first
+on redesigned bytes (cross-method
+Gfresh==nfhilbert-derived gram at e=13,
+pre-registered shave=0 shape; any deviation
+aborts, C13 not run). Ceiling: unrun text,
+stronger calibration on paper, **no RESULT, no
+δ_class evidence**; writer grep `nfhilbert(` = 0.
+**Sign-flag ceiling (adjudication owed, §6 of
+that sheet):** the reciprocity leg's corollary
+forces sign(α)<0 for any unit product α with
+coord(α)=w0 (P2=(a13), a13 norm −2, sign −1,
+t odd), so under current RESULT semantics the
+C13 slot is **predetermined shave=0 on both G2
+branches** (unsolvable ⇒ u0-not-in-span;
+solvable ⇒ sign, G4 unreachable) and cannot
+certify (★) as specified; the C7 control (same
+sign/norm pattern) cannot discriminate the sign
+branch, and the same corollary applies to the
+C19 mirror (t=19) before it inherits the script.
+This is a design-sheet argument flagging
+semantics for main adjudication — **not a CAS
+RESULT, not a landed shave=0, not yet a Route-A
+death certificate**: main picks before spending
+the redesigned slot (run anyway for
+membership/narrow datum with labelling
+re-derived, re-derive line/sign condition first,
+or both in that order); a sign-branch RESULT
+must never be quoted as a near-miss, and any
+eventual GS bound remains conditional on
+unproved 2-tower finiteness, same sentence.
+φ OOM redesign (`drafts/phi_lean_oom_redesign.md`,
+swarm63 3/10; design only, no Lean/CAS/generator
+run): split `rows_ok` per row via the generator
+(cheap rows first, p=7 deg-17 row 4 / mask 637
+isolated last, assembly by `simp only` over
+per-row theorems, never `decide +kernel` on the
+whole list again), split row 4 into components,
+try sharing-shape fix (3C) against an isolated
+one-symbol bisection test first, fall back to
+trace/Bézout certificate reflection (3A) if
+kernel sharing is the wall; `native_decide`
+forbidden (axiom + LTS lint), target whole-file
+peak RSS <2 GiB / wall <120 s measured before
+any C19 extrapolation, ≥2 GiB launch avail until
+peak measured <1 GiB. Ceiling whole: the OOM
+log below still does not localise the kill to a
+theorem (mechanisms are shape hypotheses,
+unmeasured), redesign changes no claim/label,
+φ remains emitted ≠ checked ≠ submittable,
+zero submittable bytes, axioms/mutations owed.
+Queue (`drafts/next_slots_after_c13timeout.md`,
+swarm63 10/10, planning only): GS redesign →
+control → C13 → φ split Lean → C19 → t8 → W1 →
+t15 as written; C19 Slot V has since landed
+(above) and the sign adjudication now gates the
+GS slots — no cap600→larger rerun of the
+`nfhilbert` script, no monolithic φ recheck.
+**Next:** main sign/line adjudication → GS writer
+(zero-`nfhilbert`) → control rerun → C13 only as
+adjudicated; φ generator split + bisection slot;
+t8 B1/B2 disposition; t15 fork still Jason
+decision. **H2 remains OPEN.**
+Friction (swarm64): three distinct predetermined/
+unpriced traps surfaced in one swarm — a slot
+whose sign gate was reciprocity-forced before it
+ran, calibration priced by smaller-e analogy into
+a banned regime, and a whole-structure `decide`
+whose OOM localised to no theorem; plus C19's
+EXIT:0-without-RESULT comment death. Rules:
+check binary-test gates for reciprocity-forced
+outcomes on paper before spending the slot;
+price per-call at target e/degree or replace with
+measured-cost construction (one calibration leg
+shares no code path with construction); split
+every structure-`decide` per element, cheap-first,
+per-theorem peak RSS; no CAS slot launches off a
+design sheet without its launch card (refusals
+unburn the log name, RESULT-or-failure at the
+launch site). Written ≠ run ≠ RESULT, in both
+directions.
+**Prior fold 2026-12-20 ~08:15 PST** (swarm63 4/10;
+supersedes swarm62 fold below where restated).
+**Control retry3 PASS (shave=0) → C13 GS retry1
+EXIT:124 cap600, no RESULT; φ t10 Lean check
+OOM-killed EXIT:-9 — δ_class still unbounded
+everywhere, φ zero checked/submittable bytes, GRH
+labels unchanged, estimate carried ~85%
+unconditional / ~57% LTS-submittable (judgement,
+not rejudged in this fold), H2 OPEN.**
+Control: balloon deflated (avail=6275Mi,
+balloon=256Mi, swapFree=480Mi, memGate pass
+≥2560Mi at launch minute — the 2.5 GiB gate was
+met as written, **no gate lowering taken or
+needed for this slot**; Jason A/B/C/D pick below
+is moot for these runs, not decided as policy).
+`RESULT c7_gs_shaving_control shave=0
+reason=u0-not-in-span dclass_hi=na
+finiteness=open`, EXIT:0
+(`drafts/pari_20261220_c7_gs_control_retry3.log`,
+script sha256 `4fd8181d…ed7`). Ceiling whole:
+validates heartbeat pipeline + deg-13 control
+shape only — not δ_class evidence, does not price
+C13 deg-25 G1a.
+C13 GS retry1: launched under same gate
+(avail=6146Mi, balloon=384Mi, cap600, script
+sha256 `dd825554…24d` — differs from control
+only by the filled `CONTROL_LOG_SHA` pin, as
+designed), reached G0 (`clgpOrder=1 fu=12`,
+total_ms=1577) then **EXIT:124 at cap600 with no
+G1a calib heartbeat line and no RESULT**
+(`drafts/pari_20261220_c13_gs_shaving_retry1.log`).
+Ceilings whole: Route A **undecided, not dead,
+not shave=0/1, no δ_class bound**; first G1a
+`nfhilbert` call(s) at e=25/deg25 exceed the
+600s cap as priced — per-call price still
+unmeasured (no heartbeat line landed), so no
+extrapolated ETA is quotable. **No silent cap
+extension**: longer cap / G1a redesign /
+calibration subset is a Jason/main decision,
+priced before any rerun. Any eventual GS bound
+remains conditional on unproved 2-tower
+finiteness, same sentence.
+φ t10 Lean: serialized check ran
+(`drafts/check_20261220_phi_t10_bridge.log`,
+sha256 `9d857cb2…17c4`, cap600, reqFree=300Mi
+memGate=PASS at avail_kb=349824) and was
+**OOM-killed: EXIT:-9, wall_s=73.04,
+peak_rss_kb=6014260 (~5.7 GiB)**. Ceilings whole:
+resource kill, **not** a Lean refutation of any
+φ statement and not a PASS — zero checked bytes,
+zero submittable bytes, axioms/mutations still
+owed and unrun; emit/`--check` PASS below stays
+generator self-consistency only. The 300 MiB
+launch gate does not bound this check's appetite
+(peak RSS ~17× launch avail): rerun needs a
+priced redesign (split file / cheaper decide /
+kernel-reduction avoidance) or a mem window
+sized to ~6 GiB peak, decided before relaunch —
+never quote "φ bridge checked" from this log.
+**Next:** Jason/main C13 cap-or-redesign decision
+(no auto-rerun); φ check redesign pricing before
+any relaunch; t8 B1/B2 disposition; t15 fork
+still Jason decision. **H2 remains OPEN.**
+Friction (swarm63): both gated slots finally ran
+and both died on resources, not mathematics —
+cap600 priced from a deg-13 control that costs
+~2s total, and a 300 MiB launch gate in front of
+a ~5.7 GiB-peak Lean check. Rules: caps/gates
+priced from the target workload's measured
+per-call/peak-RSS, never inherited from a control
+or launch-minute avail; a timeout/OOM log is a
+pricing datum (quote cap, last stage, peak RSS),
+never a RESULT in either direction.
+**Prior fold 2026-12-20 ~07:58 PST** (swarm62 3/10;
+supersedes swarm61 fold below where restated).
+**φ t10 emit + `--check` PASS — bridge emitted,
+Lean check still gated/owed, no Lean RESULT, δ_class
+still unbounded everywhere, GRH labels unchanged,
+estimate unchanged ~85% unconditional / ~57%
+LTS-submittable (judgement), H2 OPEN.**
+Emit: retry2 `EMITTED drafts/h2_phi_t10_bridge.lean
+bytes=21247 lines=600 sha256 9d857cb2…17c4`
+(`drafts/gen_phi_t10_retry2_20261220.log`); `--check`
+`CHECK OK … byte-identical` same sha
+(`drafts/gen_phi_t10_check_20261220.log`). Generator
+re-pinned at emit: `drafts/gen_phi_bridge.py` sha256
+`79f12dbd…1244` (supersedes the in-flight
+`46630214…7df` pin below). Refusal history whole:
+attempt1 REFUSE was the inverted divisibility assert
+(below); retry1 REFUSE `h degrees [2,2,1,1,17,3,1,2,2,1]
+!= expected [2,2,1,1,17,3,2,2,2,1]`, out file
+untouched (`drafts/gen_phi_t10_retry1_20261220.log`) —
+expected-degrees pin corrected before retry2 emitted;
+neither refusal is data evidence against φ.
+**Lean gated:** no serialized Lean/axiom/mutation log
+for `h2_phi_t10_bridge.lean` on disk yet — main-only
+serialized slot (check + axioms ⊆ {none, propext} +
+M1–M5 mutations, per `drafts/phi_emit_launch_card.md`)
+still owed, so **zero submittable bytes until the
+full acceptance gate passes whole**; emit/`--check`
+PASS is generator self-consistency, not a Lean proof.
+Ceiling whole: t10 finite layer only (10 cert masks,
+`inv_ok`/`ker_trivial` combo form in-template,
+unverified in Lean); δ_class open (slack B=5, shave 3
+owed conditional on unproved 2-tower finiteness if
+that route is taken), δ_unit/unit-ID/GRH untouched,
+σ/cond2 route not de-conditioned; no "rank 10 /
+kernel trivial in Lean" quote until Lean+axioms+
+mutations land. Mem-gate/t8 B1/B2/t15 decisions below
+unchanged, none taken.
+**Next:** main serialized φ Lean+axiom+mutation slot;
+Jason mem-gate pick → control retry3 → C13 GS; main
+t8 B1/B2 disposition; t15 fork still Jason decision.
+**H2 remains OPEN.**
+Friction (swarm62): two REFUSEs in a row (inverted
+assert, then stale expected-degrees pin) each read
+briefly as data defects — rule: a REFUSE names the
+assert/pin first, data second; re-pin generator sha
+at emit (concurrent edits void earlier pins), and
+emit/`--check` PASS must never be quoted as Lean
+PASS — written ≠ emitted ≠ checked ≠ accepted.
+**Prior fold 2026-12-20 ~07:56 PST** (swarm61 5/10;
+supersedes swarm60 fold below where restated).
+**Swarm60 folded + φ REFUSE bug — decision sheets/launch
+card/generator fix only, no CAS/Lean RESULT, δ_class still
+unbounded everywhere, GRH labels unchanged, estimate
+unchanged ~85% unconditional / ~57% LTS-submittable
+(judgement), H2 OPEN.**
+Mem gate: Jason decision brief
+(`drafts/mem_gate_decision_brief.md`, swarm60 3/10) prices
+A/B/C/D/B+D in one reply; **no option taken, 2.5 GiB gate
+NOT lowered** — A = indefinite deferral (never observed,
+max avail 1957 MiB, balloon 6.44 GiB of 8.19 GiB, effective
+RAM ≈1.75 GB), B (recommended, approval owed) =
+MemAvailable ≥1024 MiB + SwapFree ≥512 MiB at launch
+minute, C ≥450 MiB not recommended, D platform fix.
+Blocked queue unchanged: control retry3 → C13 GS
+(δ_class; any GS bound conditional on unproved 2-tower
+finiteness, same sentence) → W1 (own 300 MiB gate + B.5
+fix, not the 2.5 GiB decision).
+Control retry3 launch card
+(`drafts/control_retry3_launch_card.md`, swarm60 8/10):
+exact main-held wrapper, script sha256 `4fd8181d…ed7`
+refused on mismatch, gate read at launch minute, refusal
+before log creation (retry3 name unburned), pid/avail/
+balloon/swapFree/memGate in START, trap + PASS/decision
+tree; variants A (≥2560 MiB, in force) / B (≥1024+≥512,
+only on recorded Jason approval) as one-line switch.
+Ceiling: retry3 PASS validates heartbeat pipeline only —
+not δ_class evidence, does not price C13 deg-25 G1a, does
+not itself authorise `GS_MODE=c13`. **Not launched.**
+t8 B1/B2 disposition memo
+(`drafts/t8_b_disposition_memo.md`, swarm60 7/10): options
+only, main picks, silence/unreasoned-N/A are non-options;
+B1-strong (full `bnfcertify=1` at t8) is a design-sheet
+record authorising no label change, B2 has no t8 content
+in sources (B2=B2a unstated, not assumed). Ceiling whole:
+"both halves landed, promotion owed", promotions/true-Ann
+= 0, Coleman-closed curves = 0.
+φ REFUSE bug (ceilings whole): first generator run refused
+row 0, `p=5 divides a coefficient denominator`, out file
+untouched (`drafts/gen_phi_t10_20261220.log`) — **generator
+assert bug, not data**: assert read `p % den != 0`, false
+for every p at den=1; correct is `den % p != 0`. Fixed in
+`drafts/gen_phi_bridge.py` (sha256 `46630214…7df` at fold,
+concurrent swarm61 edit in flight — re-pin at rerun;
+audit found no other inverted refuse assert), together
+with the swarm59-owed `monicPoly` gcd fix and combo-form
+`ker_trivial` emission now in-template. Refuse semantics
+worked (nonzero, named reason, zero bytes written), but
+**no `h2_phi_t10_bridge.lean` emitted, generator rerun +
+re-audit diff + serialized Lean slot all still owed, zero
+submittable bytes, slot not ready**. Ceiling unchanged:
+t10 finite layer only; δ_class open (slack B=5), δ_unit/
+unit ID/GRH untouched; no "rank 10 / kernel trivial in
+Lean" quote until emitted and checked.
+**Next:** Jason mem-gate pick (A/B/C/D/B+D) → control
+retry3 under gate in force → C13 GS; φ rerun/re-audit
+before φ Lean slot; main t8 B1/B2 disposition; t15 fork
+still Jason decision. **H2 remains OPEN.**
+Friction (swarm61): an inverted divisibility assert
+survived static audit and only the first run caught it —
+at den=1 it refuses everything, so the REFUSE read as a
+data defect until the assert was read aloud. Rules: read
+every divisibility assert as "Y does not divide X" for
+`X % Y != 0`, test den=1/X=1 edges before first generator
+run; gated CAS slots get a launch card (exact wrapper,
+refusal unburns the log name) before they are launchable;
+a never-observed-passable gate is flagged as a Jason
+decision within one swarm, not carried as routine
+deferral; written ≠ run ≠ RESULT.
+**Prior fold 2026-12-20 ~07:51 PST** (swarm60 5/10;
+supersedes swarm59 fold below where restated).
+**Swarm59 mem/φ findings folded — audits/design only,
+nothing run, no new RESULT, δ_class still unbounded
+everywhere, GRH labels unchanged, H2 OPEN.**
+Mem ceiling (`drafts/mem_pressure_audit.md`, swarm59
+9/10): idle MemAvailable ~180–240 MiB because the
+virtio balloon holds 6,443,824 kB (79% of MemTotal
+8,189,764 kB); effective guest RAM ≈1.75 GB, no cgroup
+cap, no CAS process running — repo-side quiescing frees
+~nothing. Arithmetic ceiling even with zero processes
+≲1.5 GB, so the **2.5 GiB C13 GS gate is unreachable
+repo-side and has never been observed** (max recorded
+avail 1957 MiB; normal band 300–480 MiB, deflation
+windows 1843/1957 MiB). The audit does **not** lower
+the gate: it stands until Jason/main explicitly amend
+it. Priced options: (A) keep 2.5 GiB = indefinite
+deferral, not caution with an ETA; (B) recommended for
+approval — MemAvailable ≥1024 MiB + SwapFree ≥512 MiB
+at launch minute, heartbeat/control-retry3/main-held/
+cap600/parisize protocol unchanged, plus peak-RSS
+recording (wait-for-window; residual OOM if `nfhilbert`
+touches ≳1 GiB resident, but then decidable/priced);
+(C) ≥450 MiB launchable sooner, **not recommended** —
+repeats the undecided-death band; (D) platform
+RAM/balloon fix, only route making 2.5 GiB routinely
+passable. Whichever: launch-minute `avail=`/`balloon=`/
+`swapFree=` in START header + peak RSS at log end;
+never inherit avail from an earlier sheet.
+φ ceilings: generator audit
+(`drafts/gen_phi_bridge_audit.md`, swarm59 6/10, static,
+generator not run, no bridge emitted): asserts/header
+close to exec, ceiling carried whole, **zero submittable
+bytes, slot not ready** — (1) Lean `gcdFuel`/`modFuel`
+non-monic-divisor defect: likely `rows_ok` fuel failure
+on the deg-17 p=7 row, false-negative not false-pass;
+one-line `monicPoly` fix + re-audit diff owed **before**
+the serialized Lean slot; (2) `ker_trivial` absent and
+emitted `inv_ok` is the wrong side (M·N=I, N by columns;
+kernel triviality needs N·M=I row masks). `ker_trivial`
+design (`drafts/phi_ker_trivial_design.md`, swarm59
+7/10, design only, G5 closed on paper): emit N·M combo
+form (`invRowMasks`), fuel-recursive `dotF`/`xorF`/
+`comboF`, no Mathlib, no core bitwise API, no
+1024-case decide; ~100–140 shared lines + ~15/curve
+(guessed); mutation binding needs generator asserts
+`certMasks` all nonzero + every N column nonzero.
+Ceiling whole: t10 finite layer only — 10 masks have
+trivial F₂-kernel; nothing about δ_unit, δ_class
+(open, slack B=5), unit identification, or GRH; no
+"rank 10 / kernel trivial in Lean" quote until emitted
+and checked, and decide ker_trivial shape/emission
+before-or-after prototype explicitly, recorded.
+No estimate/label moves on audits/design.
+**Next:** Jason/main mem-gate decision (A/B/C/D) before
+any GS rerun; control retry3 still owed first under any
+option; φ gcd fix + ker_trivial emission decision
+before φ slot; t15 fork still Jason decision.
+**H2 remains OPEN.**
+Friction (swarm60): the balloon fact lived in a queue
+sheet, so a gate was written against a machine that
+does not exist; φ defects hid where the exec checklist
+was vaguest. Rules: mem gates priced from measured
+peak RSS + launch-minute avail/balloon/swapFree, never
+above ~1.9 GiB without a platform change;
+transcription generators static-audited against their
+exec checklist before the serialized slot (Python
+normalisation has a Lean twin; priced-unknown data/
+orientation present or named missing); written ≠ run
+≠ RESULT.
+**Prior fold 2026-12-20 ~07:44 PST** (swarm59 2/10;
+supersedes swarm57 fold below where restated).
+**Swarm58 folded — diagnosis/design/scripts only, no new
+RESULT, δ_class still unbounded everywhere, GRH labels
+unchanged, H2 OPEN.** C13 GS death diagnosed
+(`drafts/c13_gs_death_diagnosis.md`): cause formally
+unknown, parent-end/process-group kill most likely, OOM
+second, almost certainly inside G1a's silent loop of 42
+`nfhilbert` calls at e=25/deg25 — a regime agents.md bans
+at e≥13, priced only by the deg-13 control; timeout,
+script defect, stack overflow, segfault, still-running
+ruled out. **Route A undecided, not dead, not shave=0/1.**
+Heartbeat edit landed in `drafts/c13_slot_gs.gp` (now
+sha256 `4fd8181d…ed7`, per-call calib prints in
+G1a/G1b/G3, no logic change claimed) — script written ≠
+run; it supersedes both prior hashes, so control retry3
+(shave=0 required) is owed before C13 GS retry1
+(cap600, mem-gated, main-held, fresh log; no silent cap
+extension). Sha-diff adjudicated spec/provenance-pin-only
+(`drafts/gs_script_sha_diff_adjudication.md`): retry2
+control not re-owed for that diff, re-owed only for the
+heartbeat edit. Any eventual GS δ_class bound remains
+**conditional on unproved 2-tower finiteness, same
+sentence**, rank-bound only, B1/B2a provisional, σ
+untouched. Serial order sheet
+(`drafts/next_slots_after_gsdeath.md`): heartbeat →
+control retry3 → C13 GS retry1 → φ prototype → C19
+Slot V → t8 labels → W1 → t15 Jason decision; planning
+only, authorises no run. C19 Slot V design + script
+written, **not run** (`drafts/c19_slot_v_design.md`,
+`drafts/c19_sgen_valuations.gp` sha256 `cf281c05…2b27`,
+expected rankV=33 kerVdim=19; diagnostic/S-unit ID only,
+moves no GRH label). φ generator written, **not run, no
+bridge emitted** (`drafts/gen_phi_bridge.py` sha256
+`e029a33e…938`, no `h2_phi_t10_bridge.lean` on disk;
+exec checklist `drafts/phi_gen_prototype_exec.md` —
+t10 finite layer only, δ_class open B=5, zero
+submittable bytes until acceptance whole). t8 promotion
+re-pinned (`drafts/t8_promotion_next_exec.md`): steps
+3–5 owed, promotions/true-Ann = 0, "both halves landed,
+promotion owed" ceiling whole. W1 preflight
+(`drafts/w1_preflight_audit.md`): pins exact, **not
+landed, do not launch yet** — memory gate FAIL at audit,
+exec Check B.5 one-line fix owed; W1 closes no
+curve/branch/H2, fields 10→8 only. Pronic/small-t exec
+checklist (`drafts/pronic_exec_checklist.md`): three
+fields still labelled, W1 is not small-t progress,
+`BHVOddLehmerHyp` false as quantified, never cite.
+Estimate rejudge26 ~85%/~57% judgement (scored
+84.5/57.0) unchanged (+0.25 control, −0.25 GS death,
+designs 0); no label moves on sheets/scripts.
+**Next:** control retry3 → C13 GS retry1 (main-held
+serial CAS), then φ/C19 Slot V/t8 labels/W1 per sheet;
+t15 fork Jason decision. **H2 remains OPEN.**
+Friction (swarm59): scripts-on-disk (heartbeat GS, C19
+Slot V, φ generator) invite "landed" quotes — rule:
+written ≠ run ≠ RESULT; quote only RESULT+EXIT logs,
+missing RESULT = failure/undecided, and every GS number
+carries "conditional on unproved 2-tower finiteness" in
+the same sentence.
+**Prior fold 2026-12-20 ~07:32 PST** (swarm57 3/10;
+supersedes swarm55 fold below where restated).
+**C7 Slot V + GS negative control LANDED clean;
+C13 Slot GS dead after G0, no RESULT/EXIT =
+undecided, NOT a shave result; δ_class still
+unbounded everywhere, GRH labels unchanged, H2 OPEN.**
+C7 Slot V: `RESULT c7_valuations rankV=11 kerVdim=7
+permBlock=1 unitValsZero=1 decPinned=1` EXIT:0, cap300
+(`drafts/pari_20261220_c7_sgen_valuations.log`) —
+control precondition / S-unit identification only;
+C7 δ=0 was already certified, this bounds no
+δ_class and predicted no shave outcome.
+Control retry2: `RESULT c7_gs_shaving_control
+shave=0 reason=u0-not-in-span dclass_hi=na
+finiteness=open` EXIT:0, cap600
+(`drafts/pari_20261220_c7_gs_control_retry2.log`;
+G1a calib_calls=24 gram_hilbert_ok=1, α₀=−3,
+rankA=7 rankAug=8 solvable=0) — pipeline validated
+at the certified-δ=0 field only, no C13 bound.
+Earlier control attempts are defective and
+unquotable: attempt1 is syntax-error debris carrying
+spurious RESULT lines under EXIT:0, retry1 died on a
+Matrix-constructor defect, EXIT:0, no RESULT.
+C13 GS (`drafts/pari_20261220_c13_gs_shaving.log`,
+start 2026-12-20T15:24:11Z, cap600): G−1 iP2=1
+decPinned=1 rankV=32, G0 clgpOrder=1 fu=12, then
+stops — **no RESULT, no EXIT: dead/undecided, not
+shave=0, not shave=1, not timeout evidence** (no
+EXIT:124 on record). Any eventual GS δ_class ≤ 8
+remains **conditional on unproved 2-tower finiteness,
+same sentence**, rank-bound only, B1/B2a provisional,
+σ untouched; relaunch only explicitly under a new
+log after diagnosis, no silent cap extension.
+**Swarm56 folded (design/audit only, closes
+nothing):** t20/21 dispatch wiring already landed
+and checked, discharged inside `no_rawSol`
+conditional on `BridgeInputs` (hg construction,
+y≤2000 closed-small/pronic fields owed; not
+unconditional/all-y, `drafts/t19_t21_assembly_audit.md`);
+pronic/small-t single routing sheet, fields labelled,
+P1–P5/S1–S3 owed (`drafts/pronic_smallt_next.md`);
+B1 field-type design, weak/strong strengths must be
+named per use, no discharge (`drafts/theory_fields_b1_design.md`);
+t9 cond1 repair consolidation under anti-churn —
+next t9 artefact must be the paircheck gate log, not
+another sheet (`drafts/t9_cond1_repair_design.md`);
+C19 `ortho_mod_ok=false` adjudicated one-digit
+precision shortfall (34/35 dots 0 mod 3¹⁰, row34 dot
+=3⁹, gate row exact; C19 GRH/iso/Stage-1 ceilings
+unchanged, `drafts/c19_ortho_adjudication.md`);
+φ prototype design LTS check: 8 gaps, G1–G3 blocking
+generalisation past t10 (`drafts/gen_phi_bridge_design_check.md`);
+serial gate order C7 Slot V → control → C13 GS
+(`drafts/next_slots_after_slotv.md`). Estimate
+rejudge25 ~85%/~57% judgement (scored 84.5/57.0)
+unchanged; no label moves on design sheets.
+**Next:** diagnose + explicit C13 GS relaunch
+(main-held), t8 promotion steps 3–5, assembly W1,
+t15 fork Jason decision. **H2 remains OPEN.**
+Friction (swarm57): a syntax-debris log printed
+RESULT lines under EXIT:0 and a dead-after-G0 log
+invites shave inference — rule: quote only the clean
+retry2 RESULT, missing RESULT = failure/undecided
+regardless of EXIT, and no δ_class number without
+"conditional on unproved 2-tower finiteness" in the
+same sentence.
+**Prior fold 2026-12-20 ~07:19 PST** (swarm55 2/10;
+supersedes swarm53 fold below where restated).
+**C13 Slot V LANDED as expected; bridge gate 1 now
+fully discharged (C7+C13); literature kills recorded;
+closes no curve, GRH labels unchanged, H2 OPEN.**
+Slot V: `RESULT c13_valuations rankV=32 kerVdim=13
+permBlock=1 unitValsZero=1 decPinned=1` EXIT:0
+(`drafts/pari_20261220_c13_sgen_valuations_retry4.log`;
+attempts pathfail EXIT:127, attempt1 EXIT:124 script
+bug, retry1-3 string bugs — gp exact path + </dev/null
++ no strsearch/strleft). S-unit identification at C13
+discharged; gated Slot GS (cap600s, negative control
+first, `drafts/c13_slot_gs_script_design.md`) now open
+to staff. Any GS δ_class ≤ 8 quote is **conditional on
+unproved 2-tower finiteness, same sentence**, rank-bound
+only, B1/B2a provisional, σ untouched.
+**C7 verifier PASS** ok=1 + self-test PASS + mutations
+M1-M4 EXIT:1 binding=sigmaMatrix/sigmaD0/testLabels/
+selmerSha256; bridge gate fold header-only, bridge sha
+`f9bfe6b5…0d38`, 68 thm, Lean EXIT:0, axioms 50 none/
+18 propext/0 other. Validation-only corroboration:
+vacuity route remains C7 proof, S1b n/a, [269] C13 debt
+and Stage-1 ceilings survive, promotions 0.
+**Literature kills:** finiteness-threshold route dead at
+every field (thresholds ~23 vs root discs 63-171, GRH
+version also insufficient, `drafts/finiteness_threshold_lit.md`);
+Route B c≥2 dead as literature item (λ≥2 tower property,
+no correction term, `drafts/route_b_literature.md`).
+δ_class rests on Route A Slot GS (C13/C19 shave 1) or
+Jason-gated certify; t10/t15/t16 Slot V expected-clean
+= GS kill there. Estimate ~85%/~57% judgement unchanged.
+**Next:** Slot GS script+control, t8 promotion steps
+3-5, assembly W1, t15 fork Jason decision (default
+B+C cap1800 held). **H2 remains OPEN.**
+Friction (swarm55): Slot V success + gate discharge
+invite "δ_class done / bridge complete" quotes — rule:
+quote with "S-unit ID only, GS conditional on unproved
+finiteness" and "header-only, validation-only C7,
+[269] debt, promotions 0" in the same sentence.
+**Prior fold 2026-12-20 ~07:10 PST** (swarm53 2/10;
+supersedes the swarm52 fold's "δ_class design is now
+the sole GRH-removal debt / next: t8 promotion" lines
+below only where restated here; t8 audit and φ
+ceilings below unchanged).
+**Bridge C13 header-gate fold LANDED — header-only,
+68 theorems, Lean + axioms EXIT:0; C7 half still
+open, [269] debt carried, closes nothing.** Via
+generator only (`drafts/gen_cond2_bridge.py` sha256
+`0730899e…27b0`), `drafts/h2_stoll_cond2_bridge.lean`
+now sha256 `f2709ae3…84f4`, `--check` PASS
+byte-identical, diff vs bridge68 (`dd0514a3…cb4dd`)
+header gates 1–2 only, theorem bodies
+byte-identical (mutations not re-owed). Serialized
+main Lean EXIT:0
+(`drafts/check_20261220_cond2_bridge_c13gate.log`),
+axiom gate EXIT:0, `AXIOMS total=68 none=50
+propext=18 other=0`
+(`drafts/check_20261220_cond2_c13gate_axioms.log`).
+Gate 1: C13 half DISCHARGED (independent
+stoll_q_verifier PASS on record, ok=1,
+`drafts/stoll_q_c13_verify_20261220.log` + self-test
+PASS); **C7 half OPEN** — no independent verifier
+PASS on the C7 export yet, its acceptance remains
+exporter-asserted. Gate 2 adjudicated: generic
+Selmer verifier default mode PASS, 0 errors / 4
+warnings (`drafts/c13_selmer_verify_20261220.log`).
+Ceilings survive whole: C13 GRH-ambient, **[269]
+omitted-model-bad-prime completeness debt** (do NOT
+gate on `--canonical`; canonical FAIL is that known
+debt), exporter-asserted quadpair/divpoly certs,
+Stage-1 not true-annihilator; C13 rows must not
+shrink `curve_B` on these logs alone. Finite layer
+only, not wired into curve_A/curve_B; S1a/S1b/S1c +
+Coleman labelled; promotions 0.
+**Estimate rejudge24: ~85% unconditional / ~57%
+LTS-submittable (judgement, scored 84.75/57.0;
+`drafts/estimate_rejudge24_20261220.md`)**, +1.5/+0.75
+on rejudge23 for the φ sweep (+1.25/+0.5) and t8
+audit (+0.25/+0.25, half the pre-registered
+promotion price). Judgement only, not a result.
+**δ_class shave queue designed
+(`drafts/delta_class_queue_v3.md`) — design only, no
+δ_class bound landed, GRH labels unchanged.** With
+δ_unit^hi = 0 everywhere, rank-bound close needs
+δ_class^hi ≤ B = honest slack; GS arithmetic
+(Shafarevich, **conditional on unproved 2-tower
+finiteness — quote in the same sentence as any GS
+number**) gives shave needed d_GS − B: **C13=1,
+C19=1, t16=2, t15=2, t10=3, t17=3, t11=4, t14=4,
+t18=6, t9=6, t12=7**. Queue by shave, not B:
+C13 Slot V (cap300s nf-only, then gated Slot GS)
+→ C19 mirror sheet → t16/t15/t10 Slot V diagnostics
+(s ≥ 2 gated on ker V ⊋ units, never assumed);
+t11/t14 diagnostic only; t18/t9/t12 GS-dead
+(certify/immunity/new method only, certify caps
+Jason-gated, none extended). Rank-bound route
+provisional B1/B2a; σ route still needs δ = 0 or
+immunity. **Next:** C13 Slot V script+run
+(main-held), t8 promotion steps 3–5
+(`drafts/t8_promotion_exec.md`), assembly W1; t15
+fork still Jason's decision. **H2 remains OPEN.**
+Friction (swarm53): a header-only bridge sha change
+invites quoting the new sha as new mathematics, and
+a shave table invites quoting GS numbers without
+their finiteness hypothesis — rule: bridge quotes
+carry "header-only, bodies byte-identical, C7 half
+open, [269] debt" and every GS bound carries
+"conditional on 2-tower finiteness (unproved)" in
+the same sentence.
+**Prior fold 2026-12-20 ~07:07 PST** (swarm52 2/10;
+supersedes the swarm51 fold's t8 "basis identity
+inherited from exporter pins" wording below — the
+blocking basis-factor code audit has now landed — and
+adds the φ δ_unit sweep; bridge68 / cond2 ceilings
+below unchanged).
+**t8 basis code audit PASS — raw-dot reading holds,
+c ≡ 19980 (mod 3¹⁰); promotion still owed, t8 not
+closed.** `drafts/t8_basis_code_audit.md` traces the
+producer `drafts/coleman_t8_export_fix.py` of
+`drafts/coleman_t8_p3_logD0_export_v2.json` (sha256
+`3beb4c57…c768`): `basis_factor` (f₀=1/8192,
+f₁₃=8192) is folded into the D0 log row exactly once
+(L311–313), kernel/`alpha_full=[1,0,…,0,19980]` are
+already ω-basis coordinates, and the pairing is the
+plain dot — do not re-apply the factor. The weighted /
+inverse-weighted shadows 49707 / 11880 are rejected
+(double-fold / inverse-fold artefacts; all have
+v₃(c)=3, so valuation checks alone could not
+discriminate). `drafts/t8_exact_lift.md` stands as
+written, its label L2 now an audited code fact; no
+re-export, no hand-patch of 19980. Residual labels
+carried: Sage basis `X^i dX/(2V)` remains a repo pin
+(a common factor-2 error would cancel in c; only a
+per-index discrepancy could move the shadow, none
+indicated), L1/L3 (D0 identity/sign/basepoint,
+pairing-form identification) untouched, producer code
+version matched by log/sha/shape, not git. Ceiling:
+**audit discharges no promotion gate by itself — not
+a true annihilator, not "t8 closed"**; promotion
+steps 3–5 (S1a/S1b/S1c + theory labels → fused cert →
+serialized main Lean + axioms) remain owed, and t8's
+unconditional label lends nothing to GRH neighbours.
+**φ δ_unit sweep LANDED — δ_unit^hi = 0 on every
+GRH-conditional curve; δ_class open, GRH labels
+unchanged, closes no curve.** Legendre-symbol φ
+(`drafts/delta_unit_legendre.py`, positive-only,
+Pmax=2000, cap300s, certificate rows in each log)
+full rank on all 11 GRH curves, RESULT + EXIT:0 in
+`drafts/delta_unit_legendre_{c13,c19,t9,t10,t11,t12,t14,t15,t16,t17,t18}_20261220.log`:
+rank = t, dunit_hi=0, pmax_used ≤ 31 throughout
+(C13 13/13 slack 8; C19 19/19 slack 9; t9 9/9
+slack 2; t10 10/10 slack 5; t11 11/11 slack 4;
+t12 12/12 slack 2; t14 14/14 slack 5; t15 15/15
+slack 7; t16 16/16 slack 8; t17 17/17 slack 7;
+t18 18/18 slack 4; slack = honest threshold −
+kerDimUpper as printed in each RESULT). The unit
+half of δ is now paid everywhere, so each curve's
+remaining rank-bound class budget is B = slack
+(tightest **t9/t12, B = 2**). Ceilings: **φ pays the
+unit half only — δ_class remains unbounded/open on
+every one of these curves, every GRH label stands
+exactly as before, and no curve, branch, or H2
+closes on these logs**; a rank-bound close still
+needs proved δ_class^hi ≤ slack (provisional on
+computed-ambient injection B1/B2a), and slack
+absorption alone never de-conditions a σ/cond2 row
+(that route still needs δ = 0 total or a per-field
+immunity proof). No certify cap was extended and no
+δ_class slot is implied staffed by this sweep.
+Friction (swarm52): δ_unit = 0 everywhere is
+quotable-sounding while δ_class is untouched — every
+δ claim must name route + δ_class status + slack in
+the same sentence; likewise `basis_factor` in an
+export invites re-application, so future exports
+should carry `basis_factor_applied_to` (audit sheet
+footer) rather than relying on audit-caught
+double-folding. **Next: t8 promotion steps 3–5** as
+above; δ_class design is now the sole GRH-removal
+debt per curve (budgets B above). **H2 remains OPEN.**
+**Prior fold 2026-12-20 ~07:00 PST** (swarm51 2/10;
+supersedes the swarm49 fold's "next: t8 promotion …
+both halves landed, promotion owed" line below —
+bridge t10/t11 has now landed and t8 steps 1–2
+design/audit sheets have landed; promotion itself
+still owed).
+**Bridge68 LANDED — standalone cond2 finite bridge now
+C7/C13/t6/t8/t5/C19/t12/t14/t10/t11, 68 theorems, Lean
+check EXIT:0, axioms EXIT:0, mutations EXIT:1 as
+pre-registered; finite-layer only, closes no curve,
+Branch A/B, or H2.** Generated
+`drafts/h2_stoll_cond2_bridge.lean` sha256
+`dd0514a3…cb4dd` (generator `drafts/gen_cond2_bridge.py`
+sha256 `49026830…db85`): check
+`drafts/check_20261220_cond2_bridge_t10t11.log`
+(2026-12-20T14:57:16Z, Lean 4.34.1, EXIT:0, 35s),
+axioms `drafts/check_20261220_cond2_t10t11_axioms.log`
+(EXIT:0, 29s), mutations
+`drafts/check_20261220_cond2_t10t11_mutations.log`
+(t10 sigmaCols10 col1 flip and t11 qSet11 append-col1
+both MUT_EXIT 1, decide-fail as pre-registered) —
+shape/cond1/ker_sigma/sigmaD0/enumeration rows (all 10
+curves) and `cond2_c7_im_eq_pi2Gamma` depend on no
+axioms; `cond2_*`/`cond2_*_excluded`
+(C13/t6/t8/t5/C19/t12/t14/t10/t11) propext-only, never
+rounded to "no axioms". New rows: t10 localDim=21,
+s=2; t11 localDim=23, s=4 (ker_sigma trivial both).
+Ceilings (unchanged): **standalone finite Bool-data
+layer only — not wired into curve_A/curve_B, S1a/S1b/S1c
++ Coleman remain labelled, cond2 PASS alone closes no
+curve and no slice; never bare cond2=1.** Quote t10/t11
+only as **GRH-conditional Stage1-not-trueAnn** (t11
+benign-tolerance loss gate, certify EXIT:124 @900s on
+record), never unconditional/true-annihilator, and they
+close neither Branch A nor H2; GRH removal, Coleman
+true-Ann assembly remain open. Finite-Lean owed queue
+for CAS-landed rows now empty on t10/t11 (no CAS row
+yet t9, t15 — t15 diag EXIT:4 guard refusal below
+unchanged, not evidence for/against cond2).
+**Next: t8 promotion** (Coleman true-Ann template,
+`drafts/t8_promotion_queue_exact.md`: step 1
+basis-factor/pivot audit PASS, `drafts/t8_pivot_audit.md`
+— basis identity inherited from exporter pins, carried
+as labelled assumption into fused cert; step 2 exact-lift
+design `drafts/t8_exact_lift.md` — α=ω₀+c·ω₁₃ ∈
+H¹_dR⊗ℚ₃, c≡19980 mod 3¹⁰, exactness via unit pivot,
+α_hol=e₀ exact; **not a true annihilator, not "t8
+closed" until all five assembly parts close**;
+unconditional label lends nothing to GRH neighbours)
+**and C13 verifier on-record runs**
+(`drafts/c13_verifier_next.md`: recording debt only —
+Q-verifier PASS + Selmer FAIL-as-verifier-bug exist in
+prose, no logs on record; main light-python runs 1a–1c
+owed, frozen exports untouched, `--canonical` [269]
+trap not a gate; success upgrades C13 recording only,
+closes neither Branch B nor H2, `curve_B` must not
+shrink on verifier logs alone). **H2 remains OPEN.**
+**Prior fold 2026-12-20 ~06:51 PST** (swarm49 2/10;
+supersedes the swarm48 fold's "next: bridge t12/t14"
+line below — that extension has now landed).
+**Bridge54 LANDED — standalone cond2 finite bridge now
+C7/C13/t6/t8/t5/C19/t12/t14, 54 theorems, Lean check
+EXIT:0, axioms EXIT:0; finite-layer only, closes no
+curve, Branch A/B, or H2.** Generated
+`drafts/h2_stoll_cond2_bridge.lean` sha256
+`c4ce0180…bf65` (generator `drafts/gen_cond2_bridge.py`
+sha256 `c3a35195…c580`): check
+`drafts/check_20261220_cond2_bridge_t12t14.log`
+(2026-12-20T14:47:57Z, Lean 4.34.1, EXIT:0, 36s) and
+axioms `drafts/check_20261220_cond2_t12t14_axioms.log`
+(EXIT:0, 30s) — shape/cond1/ker_sigma/sigmaD0/enumeration
+rows (all 8 curves) and `cond2_c7_im_eq_pi2Gamma` depend
+on no axioms; `cond2_*`/`cond2_*_excluded`
+(C13/t6/t8/t5/C19/t12/t14) propext-only, never rounded
+to "no axioms". New rows: t12 localDim=25, s=7,
+kerSigmaDim=0; t14 localDim=29, s=6, kerSigmaDim=0.
+Ceilings (unchanged): **standalone finite Bool-data
+layer only — not wired into curve_A/curve_B, S1a/S1b/S1c
++ Coleman remain labelled, cond2 PASS alone closes no
+curve and no slice; never bare cond2=1.** Quote t12/t14
+only as **GRH-conditional Stage1-not-trueAnn** (t12
+amended-gate quotable, exact-loss gate NOT met as
+written; t14 benign-tolerance), never
+unconditional/true-annihilator, and they close neither
+Branch A nor H2; GRH removal, Coleman true-Ann assembly
+remain open. t11 prod / L1 / t15 diag EXIT:4 rows below
+unchanged (t11 GRH-conditional Stage1-not-trueAnn, its
+finite-Lean row still owed, closes neither Branch A nor
+H2; EXIT:4 guard refusal, not evidence for/against
+cond2). **Next: t8 promotion** (Coleman true-Ann
+template, `drafts/t8_promotion_queue_exact.md`: both
+halves landed, promotion owed — not a true annihilator,
+not "t8 closed" until all five assembly parts close;
+unconditional label lends nothing to GRH neighbours).
+**H2 remains OPEN.**
+**Prior fold 2026-12-20 ~06:46 PST** (swarm48 2/10;
+supersedes the swarm47 fold's "next: t11 prod … no t11
+prod RESULT/EXIT/verifier claim" line below — that slot
+has now run).
+**t11 prod LANDED — RESULT cond2=1 EXIT:0, verifier
+ok=1; GRH-conditional, Stage1-not-trueAnn, closes
+neither Branch A nor H2.** Main-held prod
+(`drafts/halving_t11_prod_v7_n4030_20261220.log`,
+295 lines, START 2026-12-20T14:38:24Z, N=4030/4040
+s=kerDim=4 cap1800 gp-timeout600, wall ~431s to
+export): RESULT stoll_q t=11 s=4 cond2=1 tag=q_computed
+depth=4 |Y|=4 N=4030/4040 stable=1 constancy=mod4
+calib=1 GRH=1 isoUsed=0, EXIT:0. Loss gate
+benign-tolerance met: LOSSCHECK per_depth={0:259,
+1:2153, 2:3377, 3:3918, 4:3957} Lmax=3957 vs diag
+3958 (≤ diag+15), cert_nodes=30 cert_min=90,
+minprec=73 ≥52, Y_equal=True, acceptance overall
+True, excluded=[]. Export
+`drafts/stoll_q_t11_export.json` sha256
+`e0eef35b…14bde`; Q-verifier
+(`drafts/stoll_q_t11_prod_v7_verify_20261220.log`):
+RESULT t=11 s=4 rankSigma=4 cond2=1 claimed=1
+excluded=0 consistent=1 **ok=1 VERIFY_EXIT:0**.
+Labels (same ceilings as diag): **t11 prod cond2 row
+quotable only as GRH-conditional Stage1-not-trueAnn —
+never bare cond2=1, never unconditional/true-annihilator,
+and it closes neither Branch A nor H2** (GRH removal,
+Coleman true-Ann assembly remain open; acceptance
+driver-trust, cert witnesses unexported). **t11 diag**
+(N=4200 cond2=1 EXIT:0, Lmax=3958) remains
+diag-not-prod, GRH-conditional, closes nothing on its
+own. L1 bridge / t15 diag EXIT:4 / t14/t12 prod rows
+below unchanged (L1 finite-layer only; EXIT:4 guard
+refusal, not evidence for/against cond2; t14/t12
+GRH-conditional Stage1-not-trueAnn, close neither
+Branch A nor H2). **Next: bridge t12/t14** generator
+extension per `drafts/bridge_t12t14_gen_design.md` §0
+(verify L1 landed as audited before emit; GRH-conditional
+Stage1-not-trueAnn ceilings for t12/t14 rows below
+unchanged). **H2 remains OPEN.**
+**Prior fold 2026-12-20 ~06:38 PST** (swarm47 2/10;
+supersedes any "L1 pending/unlanded" line in drafts below).
+**L1 LANDED — standalone cond2 finite bridge now
+C7/C13/t6/t8/t5/C19, 40 theorems, Lean check EXIT:0,
+axioms EXIT:0; finite-layer only, closes no curve,
+Branch A/B, or H2.** Generated
+`drafts/h2_stoll_cond2_bridge.lean` sha256
+`bfa2782d…a42f13` (generator `drafts/gen_cond2_bridge.py`
+sha256 `1a1de112…eddea`): check
+`drafts/check_20261220_cond2_bridge_t5c19.log`
+(2026-12-20T14:36:08Z, Lean 4.34.1, EXIT:0, 23s) and
+axioms `drafts/check_20261220_cond2_t5c19_axioms.log`
+(EXIT:0, 19s) — shape/cond1/ker_sigma/sigmaD0/enumeration
+rows and `cond2_c7_im_eq_pi2Gamma` depend on no axioms;
+`cond2_*`/`cond2_*_excluded` (C13/t6/t8/t5/C19) propext-only,
+never rounded to "no axioms". Ceilings (L1 sheet
+`drafts/lean_L1_after_t15.md`): **standalone finite
+Bool-data layer only — not wired into curve_A/curve_B,
+S1a/S1b/S1c + Coleman remain labelled, cond2 PASS alone
+closes no curve and no slice; never bare cond2=1.**
+Quote t5 and C19 separately: t5 only as zone3/
+`closed_small_t` slice (y>2000, 4∣y), second kernel vector
+UNIDENTIFIED, unconditional ambient via certify 2/1 with
+halving-driver GRH=unknown carried, isoUsed=depUsed=0,
+quadpair warning carried; C19 only modulo GRH +
+ALGEBRAIC-B2a iso row, kerDimUpper=7 quoted, never bare
+kerDim=6, never at C13 strength. t15 diag EXIT:4 below
+unchanged (guard refusal, not an L1 result, closes
+nothing). **Next: t11 prod** (main-held heavy CAS slot,
+`drafts/t11_prod_queue_v2.md`; no t11 prod RESULT/EXIT/
+verifier claim in this fold), **then bridge t12/t14**
+generator extension per
+`drafts/bridge_t12t14_gen_design.md` §0 (verify L1 landed
+as audited before emit; GRH-conditional Stage1-not-trueAnn
+ceilings for t12/t14 rows below unchanged). **H2 remains
+OPEN.**
+**Prior fold 2026-12-20 ~06:24 PST** (swarm45 2/10;
+supersedes the swarm43 fold's "next CAS slot: t15 diag
+repriced N=3460" line below — that slot has now run).
+**t15 diag EXIT:4 — saturated guard refusal at N=3460,
+no RESULT/export/verifier/prod; GRH-conditional
+diag-not-prod, Stage1-not-trueAnn, closes neither t15,
+Branch A, nor H2.** Attempt1
+(`drafts/halving_t15_diag_v7_n3460_20261220.log`, 38 lines,
+START 2026-12-20T14:12:55Z) **died with no RESULT/EXIT**
+(runtime restart, per retry1 header; not evidence
+for/against cond2). Retry1 toy/calib N=190 pass=1/calib=1
+EXIT:0 each (`drafts/halving_t15_{toy,calib}_v7_retry1_20261220.log`),
+then main-held diag retry1
+(`drafts/halving_t15_diag_v7_n3460_retry1_20261220.log`,
+114 lines, START 2026-12-20T14:16:52Z, v7 N=3460
+s=kerDim=5 floor T=68 budget=3392 reps=[4..32]
+cap1800 gp-timeout600, driver sha256 `5aacec3d…21a7f9`):
+**FAIL stage=halve rep=32 depth=1 path=root/D0 deg_a=14
+min_abs_prec=743 loss_from_N=2717, EXIT:4** — no minimal
+monic w in deg 0..14 produced a certificate-verified
+half; deg_w=14 candidate min_abs_prec=-564 < T=68,
+embedded loss_from_N=4024 (deg_w=13 loss 2821), so
+hidden loss ≥4024 by the queue sheet's extraction rule
+(`drafts/t15_diag_queue_exact.md` §4), saturated against
+budget 3392; pairing vector 0 (class divisible) at the
+failing node. No cond2 RESULT, no `stoll_q_t15*` export,
+no verifier row, no prod priced/run. Ceilings: **EXIT:4
+is precision exhaustion / trust-floor guard working, not
+a cond2 failure and not evidence for/against cond2 —
+never quote as t15 cond2=0/1, never bare cond2, never
+unconditional/true-annihilator, and it closes neither
+t15, Branch A, nor H2**; ambient remains the
+GRH-conditional t15 v3 export (cond1=1, s=5, slack=7,
+isoUsed=0). **Fork (pre-registered §4, memo
+`drafts/t15_exit4_fork.md` draft/pricing): retry pricing
+N ≥ ceil10(3/2·3460)=5190 wall-scales ~1750–2400s, at/over
+cap1800 — genuine fork: Jason cap decision vs
+worst-reps-only vs structural-loss diagnosis, under a
+fresh reprice sheet; no automatic rerun, no +60 ladder,
+no widened tolerance/trust floor, no downstream row
+inherits a number from the censored loss.** t14/t12 prod
+rows below unchanged (GRH-conditional Stage1-not-trueAnn,
+close neither Branch A nor H2). **H2 remains OPEN.**
+**Prior fold 2026-12-20 ~06:08 PST** (swarm43 2/10;
+supersedes the swarm42 fold's t14-diag-only /
+prod-retry1-in-run-no-claim line below).
+**t14 prod retry1 LANDED — RESULT cond2=1 EXIT:0,
+verifier ok=1; GRH-conditional, Stage1-not-trueAnn,
+closes neither Branch A nor H2.** Main-held retry1
+(`drafts/halving_t14_prod_v7_n2510_retry1_20261220.log`,
+292 lines, START 2026-12-20T13:56:41Z, N=2510/2520
+s=kerDim=6 cap1800 gp-timeout600, wall ~681s): RESULT
+stoll_q t=14 s=6 cond2=1 tag=q_computed depth=4 |Y|=4
+N=2510/2520 stable=1 constancy=mod4 calib=1 GRH=1
+isoUsed=0, EXIT:0. Loss gate benign-tolerance met:
+LOSSCHECK per_depth={0:134, 1:1117, 2:1891, 3:2420,
+4:2425} Lmax=2425 vs diag 2426 (≤ diag+15), minprec=95
+≥64, Y_equal=True, acceptance overall True, excluded=[];
+claim=quotable_benign_tolerance (main NOTE 14:08Z).
+Export `drafts/stoll_q_t14_export.json` sha256
+`44ae5462…f1362`; Q-verifier
+(`drafts/stoll_q_t14_prod_v7_verify_20261220.log`,
+START 2026-12-20T14:08:21Z): RESULT t=14 s=6
+rankSigma=6 cond2=1 claimed=1 excluded=0 consistent=1
+**ok=1 VERIFY_EXIT:0**. Labels (same ceilings as diag):
+**t14 prod cond2 row quotable only as GRH-conditional
+Stage1-not-trueAnn — never bare cond2=1, never
+unconditional/true-annihilator, and it closes neither
+Branch A nor H2. t14 prod attempt1 DIED with no EXIT**
+(no RESULT/EXIT quotable, not evidence for/against
+cond2); superseded by retry1 above. **t14 diag retry1**
+(N=2800 cond2=1 EXIT:0, Lmax=2426, verifier ok=1)
+remains diag-not-prod, GRH-conditional, closes nothing
+on its own. **t12 prod claim ALLOWED per reconciliation**
+(below): t12 v7 prod cond2=1 EXIT:0, verifier ok=1,
+**GRH-conditional** — never bare cond2=1, closes neither
+Branch A nor H2. **Next CAS slot: t15 diag repriced
+N=3460** (pair 3460/3470, cap1800 gp-timeout600;
+`drafts/next_slots_after_t14diag.md` §2 — sequential
+reprice off t14 Lmax, stale t11-anchored N=7180/9000
+must not be launched; diag = pricing data only,
+GRH-conditional, no PASS/prod claim; main-held,
+one heavy CAS at a time, gates in that sheet §2).
+**H2 remains OPEN.**
+**Prior fold 2026-12-20 ~05:56 PST** (swarm42 2/10;
+supersedes the swarm41 fold's t12-prod-claim-HELD /
+no-t14-launch-until-reconciled line below).
+**t14 diag retry1 SUCCEEDED — N=2800 cond2=1 EXIT:0,
+Lmax=2426, verifier ok=1; diag-not-prod, GRH-conditional,
+closes nothing.** Labels: **t14 diag-only GRH-conditional —
+verifier ok=1 does not mint a t14 prod cond2 row/PASS,
+never bare cond2=1, and closes neither t14, Branch A,
+nor H2. t14 prod attempt1 DIED with no EXIT** (no RESULT/
+EXIT quotable, not evidence for/against cond2); **t14 prod
+retry1 is main-held and in-run** — no prod RESULT/EXIT/
+verifier row yet, no t14 prod claim until it lands.
+**t12 prod claim now ALLOWED per reconciliation**
+(superseding the loss-shift hold below): t12 v7 prod
+cond2=1 EXIT:0, verifier ok=1, **GRH-conditional** — never
+bare cond2=1, and it closes neither Branch A nor H2.
+**H2 remains OPEN.**
+**Prior fold 2026-12-20 ~05:00 PST** (swarm41 2/10;
+supersedes the swarm40 fold's t12-diag-only / next-step-is-
+prod-pricing line and any stale "verifier BLOCKED / no v7
+row quotable / estimate 81/54" line below).
+**t12 v7 PROD run completed — RESULT cond2=1 EXIT:0,
+verifier ok=1; GRH-conditional, claim HELD pending loss
+reconciliation, closes nothing yet.** Main-held prod
+(`drafts/halving_t12_prod_v7_n1970_20261220.log`, 296 lines,
+START 2026-12-20T12:54:32Z, N=1970 floor=56 s=7 kerDim=7
+rankSigma=7 reps=[4,8,12,16,20,24,28,32], cap1800
+gp-timeout600, driver sha256 `5aacec3d…21a7f9`): RESULT
+stoll_q t=12 s=7 cond2=1 tag=q_computed depth=4 |Y|=4
+N=1970/1980 stable=1 constancy=mod4 calib=1 GRH=1
+isoUsed=0, EXIT:0; LOSSCHECK per_depth={0:115, 1:873,
+2:1460, 3:1869, 4:1889} Lmax=1889 cert_nodes=30
+cert_min=100; REPRO depth=4/4 Y_equal=True, all acceptance
+flags True, excluded=[]. Export
+`drafts/stoll_q_t12_export.json` sha256 `ea180a41…0f1`;
+Q-verifier (`drafts/stoll_q_t12_prod_v7_verify_20261220.log`,
+START 2026-12-20T12:59:38Z): RESULT t=12 s=7 rankSigma=7
+cond2=1 claimed=1 excluded=0 consistent=1 **ok=1
+VERIFY_EXIT:0**. **Loss-shift hold (main NOTE 13:00Z in
+prod log): prod per_depth {0:115,1:873,2:1460,3:1869,
+4:1889} vs diag {0:116,1:875,2:1464,3:1876,4:1896} —
+exact-loss gate in `drafts/t12_prod_queue_exact.md` §3.2
+NOT met as written; prod claim wording held pending
+swarm41 reconciliation (benign-direction shift vs
+precision-story break). No t14 launch until reconciled.**
+Labels until reconciled: **t12 prod cond2=1 GRH-conditional
+HELD — do not quote as a landed prod cond2 row/PASS, never
+bare cond2=1, closes neither t12, Branch A, nor H2.**
+**t12 v7 diag retry3 SUCCEEDED — RESULT cond2=1 EXIT:0,
+verifier ok=1; diag-only, GRH-conditional, closes nothing.**
+Main-held retry3 (`drafts/halving_t12_diag_v7_n5700_retry3_20261220.log`,
+291 lines, START 2026-12-20T12:29:53Z, cap1800
+gp-timeout600, driver sha256 `5aacec3d…21a7f9`) completed
+both trees: RESULT stoll_q t=12 s=7 cond2=1 tag=q_computed
+depth=4 |Y|=4 N=5700/5710 stable=1 constancy=mod4 calib=1
+GRH=1 isoUsed=0, EXIT:0; measured max loss_from_N=1896
+(argmax pairing_result rep=32 depth=4 path=root/D0/D0/D0/D0,
+min_abs_prec=3814) — now a completed-tree Lmax reading, no
+longer retry2's partial-not-Lmax 1896. Export
+`drafts/stoll_q_t12_diag_v7_n5700_retry3_export.json`
+sha256 `5c8cf91c…ef992`; Q-verifier
+(`drafts/stoll_q_t12_diag_v7_n5700_retry3_verify.log`,
+START 2026-12-20T12:49:54Z): RESULT t=12 s=7 rankSigma=7
+cond2=1 claimed=1 excluded=0 consistent=1 **ok=1
+VERIFY_EXIT:0**. Labels: **t12 diag-only GRH-conditional —
+verifier ok=1 does not mint a t12 prod cond2 row/PASS,
+prices no prod N here, and closes neither t12, Branch A,
+nor H2**; never bare cond2=1. (Prod run since completed — header
+above; next step is swarm41 loss reconciliation, then
+main-scheduled only, one heavy CAS at a time.)
+**v7 verifier now ok=1 on all five exports (t6/t8/t10/
+t11-diag below, t12-diag header) — mismatch blocker
+cleared.** Updated `drafts/stoll_q_verifier.py`
+(self-test PASS failures=0 SELFTEST_EXIT:0,
+`drafts/stoll_q_verifier_selftest_v7_verify2.log`) rechecks
+Stoll 5.1 HalfCerts; re-verify: t6 s=3, t8 s=3, t10 s=2,
+t11 diag s=4 each RESULT cond2=1 claimed=1 excluded=0
+consistent=1 **ok=1 VERIFY_EXIT:0**
+(`drafts/stoll_q_t{6,8,10}_v7_verify2.log`,
+`drafts/stoll_q_t11_diag_v7_verify2.log`; export sha256
+t6 `6140a713…3965`, t8 `1278bb95…ce0`, t10
+`0142848f…329`, t11 diag `cf035121…541`). This supersedes
+the verify (not verify2) FAIL/ok=0/VERIFY_EXIT:1 interface
+mismatch below. Labels unchanged: t6/t8 unconditional
+regressions (Y identical to v6), t10 GRH-conditional prod
+regression, **t11 diag-only GRH-conditional — verifier ok=1
+does not mint a t11 cond2 row/prod/PASS, closes nothing**;
+never bare cond2=1, never t11/Branch A/H2 closed.
+**Estimate rejudge11 (`drafts/estimate_rejudge11_20261220.md`,
+swarm35): ~82% unconditional (77–87%) / ~55%
+LTS-submittable (49–60%)** — judgement estimate, not a
+result; H2 remains OPEN. Rejudge11 priced v7 t6/t8/t10
+regressions + t11 diag mechanism (Lmax=3958) −0.5 verifier
+mismatch; the ok=1 verifier landing and the t12 diag
+retry3 success above are **not yet priced** (their
+pre-registered restorations are for the next rejudge, not
+folded here). No t9-rescue, iso discharge,
+GRH-removal, Coleman, theory, or assembly landing counted.
+**t12 v7 diag attempt1/retry1 DIED (detached, parent run
+end); retry2 DIED (runtime restart); retry3 main-held
+SUCCEEDED (header above).**
+Toy N=160 pass=1 EXIT:0 and calib N=160 calib=1 EXIT:0
+(`drafts/halving_t12_{toy,calib}_v7_20261220.log`). Diag
+(not prod) N=5700 s=7 kerDim=7 rankSigma=7 floor=56,
+reps=[4,8,12,16,20,24,28,32], driver sha256
+`5aacec3d…21a7f9`, GRH-conditional diag-not-prod throughout.
+Attempt1 START 2026-12-20T11:59:48Z pid=857206
+(`drafts/halving_t12_diag_v7_n5700_20261220.log`) **died
+without RESULT/EXIT**: last write 2026-12-20T12:06:38Z,
+process absent at 12:07Z, cause parent_run_end_or_unknown
+(per retry1's PRIOR_ATTEMPT line); tail depth=1
+`halve rep=32 path=root/D0 … role=input`, depth-1 partial
+loss_max_seen=674 — partial tree only, no cond2 row.
+**Retry1 also died without RESULT/EXIT**
+(`drafts/halving_t12_diag_v7_n5700_retry1_20261220.log`,
+52 lines): START 2026-12-20T12:07:55Z pid=858373
+avail=339Mi memGate=PASS cap1800 gp-timeout600, same
+preflight; last write 2026-12-20T12:10:29Z (per retry2's
+START line: detached died twice at parent run end), tail
+depth=0 `halve rep=20 path=root … role=input` after
+depth-0 half_cert verifies at rep=4/8/12/16 with
+loss_from_N=20/52/20/84 — partial tree only, no cond2 row,
+nothing quotable beyond that. **Retry2 also died without
+RESULT/EXIT** (`drafts/halving_t12_diag_v7_n5700_retry2_20261220.log`,
+250 lines): START 2026-12-20T12:11:32Z IN-RUN main-held
+cap1800 gp-timeout600, same N=5700/floor=56/reps preflight,
+avail=337Mi at START; **killed by runtime restart ~12:29Z**
+(per retry3's START line), last write 2026-12-20T12:28:53Z,
+mid-stability-tree tail depth=1
+`halve rep=32 path=root/D0 … role=input`; first tree reached
+depth=4, partial loss_max_seen=1896 (argmax pairing_result
+rep=32 depth=4 path=root/D0/D0/D0/D0) — **partial-not-Lmax,
+censored, no cond2 row, no export** (at that fold check).
+**Retry3 main-held then SUCCEEDED** — RESULT cond2=1
+EXIT:0, export + verifier ok=1 VERIFY_EXIT:0, measured
+max loss_from_N=1896, diag-only GRH-conditional, no prod
+row/PASS, closes nothing (full facts in header above).
+Main-held fixed the parent-run-end death; it does not
+protect against a runtime restart (retry2).
+**v7 gates on t6/t8 PASS, Y identical to v6; t10/t11 v7
+trees complete, verifier ok=1 (header).** Fixed driver `drafts/stoll_halving_v7.py`
+sha256 `5aacec3d…21a7f9`; self-test fix rerun groups=17
+pass=17 EXIT:0 (`drafts/halving_v7_selftest_fix_20261220.log`).
+t6 prod regression retry N=610: RESULT t=6 s=3 cond2=1
+depth=4 |Y|=4 N=610/620 stable=1 constancy=mod4 calib=1
+GRH=unknown isoUsed=0 EXIT:0
+(`drafts/halving_t6_prod_v7_n610_retry_20261220.log`,
+export `drafts/stoll_q_t6_v7_regression_export.json`).
+t8 prod regression N=1280: RESULT t=8 s=3 cond2=1 depth=4
+|Y|=4 N=1280/1290 stable=1 constancy=mod4 calib=1
+GRH=unknown isoUsed=0 EXIT:0
+(`drafts/halving_t8_prod_v7_n1280_20261220.log`,
+export `drafts/stoll_q_t8_v7_regression_export.json`).
+Checked directly against the v6 exports
+(`drafts/stoll_q_t6_export.json`,
+`drafts/stoll_q_t8_export.json`): **Y and
+Y_per_representative exactly equal on both t6 and t8**,
+cond2/depth unchanged — gate (2) identity vs v6 now shown
+on two unconditional curves, superseding the first t6
+prod EXIT:4 (`drafts/halving_t6_prod_v7_n610_20261220.log`,
+(half, HalfCert) interface bug, since fixed). This is a
+driver-regression landing, not a new cond2 row and closes
+nothing new. **t10 v7 prod regression N=1340 complete**
+(header; RESULT+EXIT:0 landed, verifier ok=0 per the
+mismatch, since cleared by verify2 ok=1, header); t10 remains GRH-conditional ambient.
+**t18 v3 full-basis cond1=1 at s=11=kerDim,
+GRH-conditional** — RESULT rank=37 kerDim=11 threshold=15
+slack=4 kerDimUpper=11 gate=PASS_threshold Md0ok=1
+kerEqD0=0 certOk=1 certifyMode=0 certifyResult=0
+sigma_rank=37/37 cond1=1 g0ok=1 isoUsed=0 depUsed=0
+clgp=[1, [], []] EXIT:0
+(`drafts/pari_20261220_t18_selmer_v3.log`,
+`drafts/t18_selmer_fast_v3.json`); verifier PASS
+(0 errors, 3 warnings) VERIFY_EXIT:0
+(`drafts/t18_v3_verify.log`). GRH-conditional ambient
+only — bnfinit uncertified, certify owed, GRH not
+removed, t18 not unconditional/closed, no cond2 row.
+**t17 v3 full-basis cond1=1 at s=5=kerDim,
+GRH-conditional** — RESULT rank=26 kerDim=5 threshold=14
+slack=9 kerDimUpper=7 gate=PASS_threshold_iso_upper
+Md0ok=1 kerEqD0=0 certOk=1 certifyMode=0
+certifyResult=0 sigma_rank=35/35 cond1=1 g0ok=1
+isoUsed=2 depUsed=0 clgp=[1, [], []] EXIT:0
+(`drafts/pari_20261220_t17_selmer_v3_retry2.log`,
+`drafts/t17_selmer_fast_v3.json`); verifier PASS
+(0 errors, 4 warnings) VERIFY_EXIT:0
+(`drafts/t17_v3_verify.log`). Honest slack vs
+kerDimUpper=7 is 7; t17 likewise GRH-conditional only,
+not unconditional/closed, no cond2 row.
+**Cond1 unmeasured: none.** Every curve now has a
+full-basis s=kerDim σ/cond1 reading quotable at v3
+strength; t9's measured cond1=0 (genuine, below) remains
+the special enlarged-Γ route, not an unmeasured curve.
+Newest logs: `drafts/halving_t11_diag_v7_n4200_20261220.log`,
+`drafts/stoll_q_t11_diag_v7_verify.log` (VERIFY_EXIT:1),
+`drafts/halving_t10_prod_v7_n1340_20261220.log`,
+`drafts/stoll_q_t{6,8,10}_v7_verify.log` (all VERIFY_EXIT:1)
+(gp=`~/miniforge3/envs/sage/bin/gp` — use this full path,
+`gp` is not on PATH; all START lines above comply).
+*Friction: v7 driver and Q-verifier were versioned
+independently — v7 deliberately dropped doubling
+verification for HalfCerts but no verifier update was
+queued with it, so four completed trees (t6/t8/t10/t11)
+all fail verification on interface, not math; rule —
+any driver acceptance-semantics change must land with
+its verifier counterpart and a verify log in the same
+slot, before the next tree runs. Kept: quote newest log
+per curve only (check `*_retry_*`/driver sha256), prod-
+path halve smoke coverage, and every PARI START line
+naming `~/miniforge3/envs/sage/bin/gp` explicitly.*
+
+**Halving driver v7 — gates (1)–(2) passed on t6/t8,
+production use still main-scheduled:**
+`drafts/stoll_halving_v7.py` (sha256 `5aacec3d…21a7f9`,
+fixed) implements `drafts/halving_verify_fix_spec.md`:
+halve acceptance by Stoll Prop. 5.1 hypothesis certificate
+(u,v,w,r,s) plus quotient/Bézout witnesses, rechecked by
+polynomial multiplication only, residuals certified zero mod 2^T
+with residual abs_prec ≥ T, unified `HalfCert` also for
+identity/squarefree-only halves, `doubling_verified=false`
+exported explicitly; no Cantor double in acceptance or N pricing
+(self-test cross-check only). v6 `drafts/stoll_halving.py` remains
+the driver behind every cond2 row quoted below; v7 t6/t8
+regressions reproduce the v6 Y exactly (header above) and
+add no new row. Gates (spec §7, main-scheduled, one heavy CAS
+at a time; nothing here authorises a v7 run): (1) §6 self-tests
+pass, logged — **done** (17/17 EXIT:0, fix rerun above);
+(2) toy + calibration + prod regression at priced N on
+completed unconditional curves, Y/tree shape/pairing
+vectors identical to v6 — **done on t6 (N=610) and t8
+(N=1280)**, Y/Y_per_representative exactly equal (header);
+(3) cross-validation diag — cert acceptance at every node
+where v6 double acceptance held, any disagreement
+fail-closed — not yet separately logged; t10 v7 N=1340
+and t11 v7 diag N=4200 trees complete (header) but the
+Q-verifier mismatch (ok=0, doubling-verified requirement
+vs v7 HalfCert/`doubling_verified=false`) blocks gate
+(3) discharge and any v7 quotable row until a v7-aware
+verifier lands; (4) only then reprice
+N ≥ T + max(L_half, L_Q+D0, L_pairing, L_cert) from a fresh diag —
+v6 double-loss columns are void for v7 and must not be carried
+over; t11 diag max loss 3958 at N=4200 prices no prod N
+here, and the v6 t11 stop-and-report below stands for v6.
+
 - **Exact statement:** H2 as in `README.md` / `lab/tree/R1.lean`:
   for all x y n, 2≤x → 2≤y → x≠y → 3≤n → Even n →
   repunit x 3 = repunit y n → repunit x 3 = 31 ∨ repunit x 3 = 8191.
   In desk letters: x^2+x+1 = R_{2t}(y), y small base; both known
   Goormaghtigh numbers have odd n, so H2 asserts no solutions.
-- **State:** OPEN. Spectral tail unconditional (hg proved); finite
-  curves Branch A t∈{6..21} / Branch B t∈{7,13,19}, small-t
-  t∈{3,4,5}, assembly wiring and pronic bridge remain. BHV
-  hypothesis as quantified is FALSE (Q=0 counterexample, see
-  Swarm 4–8 update); pronic19 has an unconditional non-Wieferich
-  sequence-level route, bridge unwired. No Left-to-Solve submission.
-  Estimate 2026-12-19 ~11:23 PST (judgement, not measured):
-  ~45% to complete unconditional H2 proof in repo, ~28% to
-  LTS-submittable. Hardest remaining: Selmer ker ≤ t−3 at
-  zero-slack Branch A curves + Coleman lead gates, neither tested
-  on a real curve yet.
-- **Head:** `1c3418e` on origin, plus uncommitted work listed below.
+- **State:** OPEN (2026-12-20 ~02:48 PST; `drafts/status_2217.md`
+  swarm12 sheet plus swarm13/14/15 t6/t8/t4/t5 logs, the C19
+  diag+production+verifier logs below, t5 production N=900,
+  Coleman t8 p=3 Stage-1 export/validate logs, t10 v3, t9 v3,
+  t11 v3, t12 v3, t14 v3, t15 v3 and t16 v3 GRH-conditional
+  Selmer export/verify logs,
+  `drafts/t9_cond1_adjudication.md` (t9 cond1=0 genuine, below),
+  the t10 halving diag **and production** logs and both t11
+  halving diag EXIT:4 logs (N=2100 and the N=4200 escalation,
+  below in this bullet), and
+  `drafts/estimate_rejudge5_20261220.md` (which predates the
+  second t11 EXIT:4, below), superseding
+  all earlier sheets and the dated updates below). Nothing here
+  is a closure claim. Spectral tail unconditional
+  (hg proved); bridge wiring Lean-checked as assembled (below).
+  All Selmer matrices computed, kerDim at/under threshold on every
+  curve (Branch B C7=1, C13=2, C19=6 with kerDimUpper=7,
+  isoUsed=1; Branch A t6=3, t8=3, t9=4, t10=2, t11=4, t12=7,
+  t14=6, t15=5, t16=3 with kerDimUpper=5, isoUsed=2, t17=5,
+  t18=11; t19 reuses C19).
+  Unconditional curves exactly t4 (ker1), t5 (ker2), C7 (ker1),
+  t6 (ker3), t8 (ker3) — bnfcertify=1 each, schema-v2/v3
+  verifier-PASS ker bounds; C13/C19/t9–t18 GRH-conditional.
+  Full-basis (s=kerDim) σ/cond1 quotable only where exported so:
+  C19 (s=6, GRH=1), t6/t8 v3 (s=3), t5 v3 (s=2), t4 v3 (s=1=kerDim),
+  t9 v3 (s=4, cond1=0 genuine, below), t11 v3 (s=4, cond1=1,
+  below), t12 v3 (s=7, cond1=1, below), t14 v3 (s=6, cond1=1,
+  below), t15 v3 (s=5, cond1=1, below), t16 v3 (s=3, cond1=1,
+  isoUsed=2, below); cond1 unmeasured: t17/t18 (header above),
+  **t10 v3 (s=2, GRH-conditional)** — RESULT rank=37 kerDim=2
+  threshold=7 slack=5 kerDimUpper=2 gate=PASS_threshold Md0ok=1
+  kerEqD0=0 certifyMode=0 certifyResult=0 sigma_rank=21/21
+  cond1=1 g0ok=1 isoUsed=0 depUsed=0 clgp=[1, [], []] EXIT:0
+  (`drafts/pari_20261220_t10_selmer_v3.log`,
+  `drafts/t10_selmer_fast_v3.json`); verifier PASS (0 errors,
+  3 warnings: GRH-conditional class/units, fieldDisc large
+  cofactor, quadpair/divpoly exporter-asserted) VERIFY_EXIT:0
+  (`drafts/t10_v3_verify.log`). This is a GRH-conditional
+  full-basis export only — bnfinit uncertified, certify owed,
+  GRH not removed, t10 not unconditional/closed;
+  **t11 v3 (s=4=kerDim, GRH-conditional) cond1=1** —
+  RESULT rank=22 kerDim=4 threshold=8 slack=4 kerDimUpper=4
+  gate=PASS_threshold Md0ok=1 kerEqD0=0 certifyMode=0
+  certifyResult=0 sigma_rank=23/23 cond1=1 (kerSigmaDim=0)
+  g0ok=1 isoUsed=0 depUsed=0 clgp=[1, [], []] EXIT:0
+  (`drafts/pari_20261220_t11_selmer_v3.log`,
+  `drafts/t11_selmer_fast_v3.json`); verifier PASS (0 errors,
+  2 warnings: GRH-conditional class/units, quadpair/divpoly
+  exporter-asserted) VERIFY_EXIT:0, sigmaCols=4=kerDim s=4
+  (`drafts/t11_v3_verify.log`). Full-basis cond1 row only at
+  that strength — GRH-conditional ambient, bnfinit
+  uncertified, certify owed, GRH not removed, no t11 cond2
+  claim here, closes nothing — never t11/Branch A/H2 closed;
+  **t12 v3 (s=7=kerDim, GRH-conditional) cond1=1** —
+  RESULT rank=32 kerDim=7 threshold=9 slack=2 kerDimUpper=7
+  gate=PASS_threshold Md0ok=1 kerEqD0=0 certifyMode=0
+  certifyResult=0 sigma_rank=25/25 cond1=1 (kerSigmaDim=0)
+  g0ok=1 isoUsed=0 depUsed=0 clgp=[1, [], []] EXIT:0
+  (`drafts/pari_20261220_t12_selmer_v3.log`,
+  `drafts/t12_selmer_fast_v3.json`); verifier PASS (0 errors,
+  3 warnings: GRH-conditional class/units, fieldDisc large
+  cofactor, quadpair/divpoly exporter-asserted) VERIFY_EXIT:0,
+  sigmaCols=7=kerDim s=7 (`drafts/t12_v3_verify.log`).
+  Full-basis cond1 row only at that strength —
+  GRH-conditional ambient, bnfinit uncertified, certify owed,
+  GRH not removed, no t12 cond2 claim here, closes nothing —
+  never t12/Branch A/H2 closed;
+  **t14 v3 (s=6=kerDim, GRH-conditional) cond1=1** —
+  RESULT rank=41 kerDim=6 threshold=11 slack=5 kerDimUpper=6
+  gate=PASS_threshold Md0ok=1 kerEqD0=0 certOk=1
+  certifyMode=0 certifyResult=0 sigma_rank=29/29 cond1=1
+  (kerSigmaDim=0) g0ok=1 isoUsed=0 depUsed=0 clgp=[1, [], []]
+  EXIT:0 (`drafts/pari_20261220_t14_selmer_v3.log`,
+  `drafts/t14_selmer_fast_v3.json`); verifier PASS (0 errors,
+  3 warnings: GRH-conditional class/units, fieldDisc large
+  cofactor, quadpair/divpoly exporter-asserted) VERIFY_EXIT:0,
+  sigmaCols=6=kerDim s=6 (`drafts/t14_v3_verify.log`).
+  Full-basis cond1 row only at that strength —
+  GRH-conditional ambient, bnfinit uncertified, certify owed,
+  GRH not removed, no t14 cond2 claim here, closes nothing —
+  never t14/Branch A/H2 closed; unpriced by rejudge5 below,
+  do not move the headline for it here;
+  **t15 v3 (s=5=kerDim, GRH-conditional) cond1=1** —
+  RESULT rank=33 kerDim=5 threshold=12 slack=7 kerDimUpper=5
+  gate=PASS_threshold Md0ok=1 kerEqD0=0 certOk=1
+  certifyMode=0 certifyResult=0 sigma_rank=31/31 cond1=1
+  (kerSigmaDim=0) g0ok=1 isoUsed=0 depUsed=0 clgp=[1, [], []]
+  EXIT:0 (`drafts/pari_20261220_t15_selmer_v3.log`,
+  `drafts/t15_selmer_fast_v3.json`); verifier PASS (0 errors,
+  3 warnings: GRH-conditional class/units, fieldDisc large
+  cofactor, quadpair/divpoly exporter-asserted) VERIFY_EXIT:0,
+  sigmaCols=5=kerDim s=5 (`drafts/t15_v3_verify.log`).
+  Full-basis cond1 row only at that strength —
+  GRH-conditional ambient, bnfinit uncertified, certify owed,
+  GRH not removed, no t15 cond2 claim here, closes nothing —
+  never t15/Branch A/H2 closed; unpriced by rejudge5 below,
+  do not move the headline for it here;
+  **t16 v3 (s=3=kerDim, GRH-conditional, isoUsed=2) cond1=1** —
+  RESULT rank=53 kerDim=3 threshold=13 slack=10 kerDimUpper=5
+  gate=PASS_threshold_iso_upper Md0ok=1 kerEqD0=0 certOk=1
+  certifyMode=0 certifyResult=0 sigma_rank=33/33 cond1=1
+  (kerSigmaDim=0) g0ok=1 isoUsed=2 depUsed=0 clgp=[1, [], []]
+  EXIT:0 (`drafts/pari_20261220_t16_selmer_v3.log`,
+  `drafts/t16_selmer_fast_v3.json`); verifier PASS (0 errors,
+  4 warnings: GRH-conditional class/units, fieldDisc large
+  cofactor, quadpair/divpoly exporter-asserted, 2 iso witnesses
+  maximal-isotropic completion ALGEBRAIC-B2a) VERIFY_EXIT:0,
+  sigmaCols=3=kerDim s=3 (`drafts/t16_v3_verify.log`).
+  Iso labels are load-bearing: quote kerDimUpper=5
+  (=kerDim+isoUsed), not bare kerDim=3, and gate as
+  PASS_threshold_iso_upper, never bare PASS_threshold.
+  Full-basis cond1 row only at that strength —
+  GRH-conditional ambient, bnfinit uncertified, certify owed,
+  GRH not removed, no t16 cond2 claim here, closes nothing —
+  never t16/Branch A/H2 closed; unpriced here, do not move
+  the headline for it. Cond1 remains unmeasured at t17/t18
+  (header above);
+  **t9 v3 (s=4=kerDim, GRH-conditional) cond1=0 — genuine,
+  adjudicated** (`drafts/t9_cond1_adjudication.md`) — RESULT
+  rank=28 kerDim=4 threshold=6
+  slack=2 kerDimUpper=4 gate=PASS_threshold Md0ok=1
+  kerEqD0=0 certifyMode=0 certifyResult=0 sigma_rank=19/19
+  cond1=0 (kerSigmaDim=1) g0ok=1 isoUsed=0 depUsed=0
+  clgp order 2 EXIT:0
+  (`drafts/pari_20261220_t9_selmer_v3.log`,
+  `drafts/t9_selmer_fast_v3.json`); verifier PASS (0 errors,
+  2 warnings: GRH-conditional class/units, quadpair/divpoly
+  exporter-asserted) VERIFY_EXIT:0
+  (`drafts/t9_v3_verify.log`). The 2026-12-19 t9 cond1=1 is
+  **void, not contradicted**: that run restricted σ to
+  ⟨d0⟩ (s=1, kerDim=4), so cond1 tested only σ(d0)≠0 — the
+  same ⟨d0⟩-only failure as t4/t5/t6/t8 v2; M/ker/d0/witnesses
+  and the σ body are identical across runs, the caller Bmat
+  (s=1→s=4) is the sole σ-relevant diff. v3 finds a genuine
+  extra ker σ direction v=(1,0,1,1) ∉ {0, d0Coords=(1,0,0,1)}
+  (rank Σ=3; sigma_rank=19/19 is rankAug/test-row completeness,
+  not rank Σ); basis/test-row/exporter artefacts ruled out in
+  the adjudication. Quote t9 only as v3 + GRH-conditional +
+  ker4/threshold6/slack2 + s=4 + cond1=0/kerSigmaDim=1 +
+  verifier PASS (0/2); kerDim≤threshold unaffected. t9
+  halving/cond2 stays blocked off this export — routes are
+  enlarge Γ by a class with δ-image v, or Coleman true-Ann
+  for t9 (separate sheets); do not launch t9 cond2 on this
+  export. Standing caveats unchanged: GRH-conditional only,
+  bnfinit uncertified, certify owed, GRH not removed,
+  B2a/S1a pairing identification (adjudication §4 test B,
+  raw-nfhilbert paircheck, not yet in logs — would upgrade
+  pairing values, never the GRH label), closes nothing —
+  never t9/Branch A/H2 closed. Stale cond1=1 shorthand at
+  `drafts/branchA_t9t10_export_queue.md:26`,
+  `drafts/lts_coleman_p5_bridge.md:24`,
+  `drafts/lts_packaging_plan.md:29` is void, to strike on
+  next docs fold-in (disjoint scopes, not edited here);
+  t4/t5/t6/t8 v2 σ was ⟨d0⟩-only s=1, its cond1 void — v3
+  re-exports discharge that blocker for all four (no t4 cond2
+  claim; t5 cond2 below). Cond2: C13 PASS N=170 GRH=1; C7 vacuous; **C19
+  production halving cond2=1, Q-verifier ok, GRH=1 isoUsed=1**
+  (prod N=200/210 depth=1 |Y|=4 stable=1 constancy=mod8
+  calib=1, EXIT:0, verifier ok=1 VERIFY_EXIT:0; quotable only
+  at reprice §3.2 strength — cond2=1 modulo GRH ambient +
+  ALGEBRAIC-B2a iso row at v=2, true span 17/18,
+  kerDimUpper=7, + B2a/S1a pairing identification; never bare
+  cond2=1, never C19/Branch B/H2 closed; prod Lmax=91 vs
+  diag Lmax=93, below);
+  **t5 production halving cond2=1, Q-verifier ok** (prod
+  N=900/910 depth=4 |Y|=4 stable=1 constancy=mod4 calib=1
+  EXIT:0, `drafts/halving_t5_prod_v6_n900_20261220.log`;
+  verifier ok=1 VERIFY_EXIT:0, `drafts/stoll_q_t5_verify.log`;
+  halving log labels GRH=unknown, underlying t5 v3 Selmer
+  certify=1 gives the unconditional ambient — carry both
+  labels, no stronger wording; isoUsed=0; second kernel
+  vector unidentified, never label it d3; supersedes the
+  earlier diag ladder EXIT:4 ×3 as evidence; closes nothing —
+  not t5/Branch A/H2 closed);
+  **t6 production halving cond2=1, Q-verifier ok**
+  (below; halving log itself labels GRH=unknown, underlying t6
+  Selmer certify=1 — carry both labels, no stronger wording);
+  **t8 production halving cond2=1, Q-verifier ok** (below;
+  diagnostic N=1400 superseded as evidence by production
+  N=1280; halving log labels GRH=unknown, underlying t8 Selmer
+  certify=1 — carry both labels, no stronger wording);
+  **t10 production halving cond2=1, Q-verifier ok (GRH=1,
+  isoUsed=0)** (prod RESULT `stoll_q t=10 s=2 cond2=1
+  tag=q_computed depth=4 |Y|=4 N=1340/1350 stable=1
+  constancy=mod4 calib=1 GRH=1 isoUsed=0` EXIT:0,
+  `drafts/halving_t10_prod_v6_n1340_20261220.log`, export
+  `drafts/stoll_q_t10_export.json` sha256 `e432f263…a2e2`;
+  verifier `stoll_q_verifier t=10 s=2 rankSigma=2 cond2=1
+  claimed=1 excluded=0 consistent=1 ok=1` VERIFY_EXIT:0,
+  `drafts/stoll_q_t10_verify.log`; first t≥9 production
+  cond2 row, superseding as evidence the diag: toy/calib
+  EXIT:0 at N=140, diag tree N=2000/2010 cond2=1 GRH=1
+  EXIT:0, Lmax=1271, prod priced
+  Np=ceil10(48+1271+15)=1340 per
+  `drafts/t10_halving_diag_pricing.md`). Quotable only at
+  that strength — never bare cond2=1; ambient is the
+  GRH-conditional t10 v3 export above (bnfinit uncertified,
+  certify owed, witness/fieldDisc warnings carried, GRH not
+  removed); closes nothing — never t10/Branch A/H2 closed.
+  **t11 halving diag EXIT:4, no cond2 row (GRH-conditional,
+  s=4=kerDim, cond1=1 ambient above):** toy+calib PASS at
+  N=150 (toy pass=1, calib=1, EXIT:0 each,
+  `drafts/halving_t11_{toy,calib}_v6_20261220.log`), then
+  diagnostic tree (no-PASS-claim, reps 4..32, floor T=52)
+  N=2100 EXIT:4 (`drafts/halving_t11_diag_v6_n2100_20261220.log`,
+  START 2026-12-20T10:23:02Z, preflight s=4 kerDim=4
+  kerSigmaDim=0 rankSigma=4): FAIL stage=halve rep=16
+  depth=1 path=root/D0 deg_a=10 min_abs_prec=1104
+  loss_from_N=996 — no minimal monic w in deg 0..10 produced
+  a verified half (deg_w=9/10 precision-exhausted, ill-
+  conditioned Mumford/Cantor loss; root rep32 double loss
+  1319 and depth1 rep32 pairing loss 1464 already in log).
+  No cond2 RESULT, no export, no verifier row, no prod
+  priced/run; EXIT:4 is the trust-floor/precision guard
+  working, not a cond2 failure and not evidence for/against
+  cond2 — never quote as t11 cond2=0/1, never t11/Branch
+  A/H2 closed. **Second t11 diag EXIT:4 at N=4200 (the one
+  priced escalation rung, `drafts/t11_diag_reprice.md`):**
+  diagnostic tree N=4200 (START 2026-12-20T10:30:35Z, cap
+  1800s, `--gp-timeout 600`, preflight s=4 kerDim=4
+  kerSigmaDim=0 rankSigma=4, floor T=52, loss_budget=4148)
+  EXIT:4 (`drafts/halving_t11_diag_v6_n4200_20261220.log`):
+  FAIL stage=halve rep=32 depth=1 path=root/D0 deg_a=10
+  min_abs_prec=2735 loss_from_N=1465 — pairing vector 0
+  (class divisible), deg_w=10 candidate precision-exhausted
+  (leading-coefficient abs_prec=6 < T=52), hidden loss
+  ≥4194 (=4200−6 by the reprice §2 extraction rule; largest
+  logged NODE loss 3570, rep16 depth1 double), saturated
+  against budget 4148. Progress vs N=2100 is real but
+  bounded: rep16 depth1 now halves (half loss 1374, double
+  loss 3570) and the failure moved rep16→rep32 at the same
+  depth; no RESULT, no export, no verifier row, no prod
+  priced/run. Per the reprice sheet's pre-registered gate, a
+  second EXIT:4 at budget 4148 falsifies the depth-4/
+  increment forecast itself (depth>4, increments growing,
+  or censoring excess >718) — **stop-and-report, no
+  automatic ladder**: no further t11 escalation in-slot, no
+  +60, never widen tolerance or silently extend caps; any
+  next rung needs a fresh priced sheet / Jason
+  machine-commitment decision. Still guard refusal, not a
+  cond2 failure and not evidence for/against cond2 — never
+  quote as t11 cond2=0/1, never t11/Branch A/H2 closed.
+  Standalone C7/C13/t6/t8 cond2 finite layer
+  Lean-checked EXIT:0, axioms propext-only on cond2_t6/t8
+  (rest no axioms; below), finite-data ceiling
+  only, not wired into curve_A/curve_B.
+  **Coleman t8 p=3 Stage-1 D0 row exported + strict-validated**
+  (export RESULT exit=0 schema=coleman_d0/v2 t=8 p=3
+  gate=alpha0_hol_mod3=1 kernel_dim=13 alpha0_pass_rows=1
+  prec=10 guard_prec=15 stable=1 ortho=1 elapsed=29.08 EXIT:0,
+  `drafts/coleman_t8_p3_export_20261220.log`; self-tests EXIT:0,
+  `drafts/coleman_t8_p3_selftest_20261220.log`; validator
+  `PASS: gate certified on named row; FULL_STAGE1_EXPORT shape
+  (Stage-1 until membership promotion)` EXIT:0, #C8(F3)=5 disks
+  (2 known/gated), gate PASS_ALPHA0_UNIT α₀≡1 mod 3 winner_e=1,
+  export sha256 `3beb4c57…a2c768`,
+  `drafts/coleman_t8_p3_validate_20261220.log` /
+  `drafts/coleman_t8_p3_logD0_export_v2.json`).
+  Quotable only at that strength: Stage-1, necessary-not-
+  sufficient, kernel_dim=13 is the D0 kernel (not Selmer
+  kerDim=3), unconditional t8 Selmer ambient (ker3/threshold5);
+  not true-Ann, no membership/identification promotion, no Lean
+  Coleman instantiation, closes nothing — never t8/Branch A/H2
+  closed. Validator PASS alone does not record the gate-audit
+  Step D eyeball pins (`drafts/coleman_t8_p3_gate_audit.md` §3;
+  basis_factor pairs/schema/branch/slice/gate_disks/c0/
+  log_pointer unchecked by validator) — that check is not in
+  the logs above, do not claim it done. Small-t
+  t3 open; curve_A/curve_B theory fields, cond2 rollout, GRH
+  removal and LTS packaging remain. BHV hypothesis as quantified
+  is FALSE (Q=0); pronic BHV Q≠0 repair ready, not applied. No
+  Left-to-Solve submission. Estimate 2026-12-20 ~02:31 PST
+  (judgement, not measured;
+  `drafts/estimate_rejudge5_20261220.md`):
+  **~79% unconditional (range 73–85%) / ~52% LTS-submittable
+  (range 46–58%)**, up from ~78%/~51% (rejudge4); net
+  +1/+1 = +~1.5 (t12 v3 full-basis s=7=kerDim cond1=1
+  GRH-conditional, largest-s reading yet, pre-registered
+  trigger scored slightly above band) − ~0.5 (first t11
+  diag EXIT:4 at N=2100, conditioning/schedule cost only —
+  pre-registered non-move for cond2) since rejudge4, so do
+  not move it again for those, never re-count t10 prod/
+  t11 cond1/t9 genuine (priced in rejudge4), and never
+  quote t12 cond1 as a cond2 row or GRH removal. It
+  explicitly does **not** count the second t11 diag EXIT:4
+  at N=4200 above (in flight at writing, no RESULT/EXIT
+  then): that landing is therefore **unpriced by
+  rejudge5** — do not quote ~79%/~52% as post-second-EXIT:4.
+  Rejudge5 §4 pre-registered it as a down-trigger
+  (−~1, stop-and-report branch: conditioning model wrong
+  at s=4, reprices all s≥4 trees), so a fresh re-judge is
+  owed before the headline moves; EXIT:4 remains a guard
+  refusal, not a genuine t11 prod cond2 failure, and no
+  t11 diag/prod credit is taken here.
+  Caps: t9 rescue execution (known-blocked curve, D1
+  existence/search + driver generalisation unbuilt),
+  Branch A cond2 rollout completion + conditioning (prod
+  rows t≥9 now 1, t10 only; t11 second diag EXIT:4 at
+  N=4200, stop-and-report, above; t12 s=7 / t18 s=11 trees
+  untested and budget-suspect),
+  cond1 hazard at remaining full-basis GRH curves
+  (softened by t12 s=7, t14 s=6 and t15 s=5 passes; cond1
+  unmeasured t16 (s=3) / t17 (s=5) / t18 (s=11), t18
+  the only non-iso curve beyond measured precedent,
+  t16/t17 iso hazard),
+  scaling past t=13 unpriced, t4 cond2 still open,
+  t9 cond1=0 genuine — halving blocked, enlarged-Γ/Coleman
+  route owed (above),
+  C19/t5 cond2 finite layers not yet in
+  standalone Lean bridge (C7/C13/t6/t8 only), Coleman
+  Stage-1 only (t8 p=3; no true-Ann/membership promotion/Lean
+  instantiation, Step D eyeball pins unrecorded), GRH removal
+  untouched (t9–t12/t14/t15 v3 exports are GRH-conditional, certify owed;
+  C13 δ_unit=0, class half
+  still open per `drafts/status_2217.md`), LTS theory fields
+  B1/B2/C1/C2.
+- **Head:** `14cc796` (committed+pushed 2026-12-19 21:51 PST on
+  Jason's instruction for that commit), plus uncommitted post-head
+  work (`h2_spectral_bridge_full.lean` modified vs head; drafts/).
+  Nothing further committed/pushed/submitted without Jason approval.
   Pins: Lean v4.34.1, Mathlib `d13f23b7`, openai/math `d8a83e95f278`.
   Submission pin is Lean v4.33.1; do not mix pins.
 - **Last verified checks (in-repo logs):**
+  Bridge wiring `h2_spectral_bridge_full.lean` EXIT:0, 84s,
+  axioms clean (`drafts/check_20261219_bridge_wiring.log`; olean
+  sha256 pins `drafts/check_20261219_bridge_wiring_oleans.log`):
+  t≤21 and t=20 (y<1.8×10^6) / t=21 (y<12800) height-bound wiring
+  checked as assembled; only unused-`ring` linter warnings
+  (:3124, :3209). Does not close H2 (theory fields below).
   `h2_spectral_hg_full.lean` EXIT:0 (`h2_spectral_hg_check.log`):
-  `hg_proved : Global Shape.Local`, `t_le_22_unconditional`,
-  `t_le_21_unconditional` (log y ≥ 8.2), standard axioms only.
-  Spectral tail unconditional on 4∣y, y>2000, y%12∈{0,8}, t≥6.
-  `h2_t22_finite.lean` EXIT:0 (`drafts/check_logs_overnight/t22v2.log`):
-  branch-A t=22 eliminated in 2000<y≤3640; branch A remainder t∈{6..21}.
-  `h2_closed_small_52.lean` EXIT:0
-  (`drafts/check_logs_overnight/closed52v4.log`): 33 bases killed,
-  19 pronic bases reduced to t%2520=1 (t≥2521), not yet closed
-  against t≤22. Adapter v2 / bridge full EXIT:0
-  (`drafts/check_logs_overnight/adapterv2.log`, `bridgefull.log`),
-  bridge modulo labelled `BridgeInputs`. Adapter logs carry one
-  unused-`ring` linter warning; nlinarith uses: adapter 13, v2 3.
-  The 798-module hg closure build log is held outside this repo;
-  in-repo evidence is `h2_spectral_hg_check.log`.
-  A 75-file check-queue run was reported PASS except retired
-  `h2_trackB_check` and 3 lab/tree external-module files, but its
-  run logs are not in this repo, so that claim is reported, not
-  verified here. `h2_check_queue.md` is superseded, to be rewritten.
-- **Open obligations:** see `OBLIGATIONS.md` (86 rows extracted
-  2026-12-19; rows 87–160 drafted in
-  `drafts/obligations_wall_rows.md`, not yet merged; critical rows
-  in `drafts/obligations_h2_critical_rows.md`). Critical path:
-  Wall 1 Selmer matrices (exporters written + σ-patched, none run
-  on a real curve; C7 h_K=1 certified, C13/C19 GRH-conditional),
-  Wall 2 Coleman data (bridges checked p=2/3/5 + Branch A two-disk;
-  lead gates untested, endgame disk is Weierstrass-residue at p=3),
-  Branch A zero-slack ker, small-t, pronic orientation bridge,
-  assembly wiring. BHV hypothesis false as stated (Q=0); repair
-  Q≠0 designed, not applied; do not cite BHV as discharging pronic.
-- **Next action:** serial CAS queue (`drafts/cas_queue_plan.md`):
-  bnfcertify C13 (running since ~10:52 PST under timeout 3600,
-  expires ~11:52 PST; expiry = ">1h at deg 25", then explicit
-  quotient-vs-longer-rerun decision) → C7 Selmer export + verifier
-  → Sage Coleman lead-gate route around Weierstrass-residue disk
-  → C13 export (269 audit in-script) → C19 quotient certify/export
-  → small-t → Branch A t=8 pilot. One heavy CAS job at a time;
-  Lean checks serialized, main agent only. Jason decision
-  2026-12-19: leave all current work UNCOMMITTED until the two
-  walls are finished. No commit, no push, no submission until
-  then or new Jason instruction. Jason has no Magma licence
-  (2026-12-19); Magma escalation gates are pruned — Stoll σ +
-  parity + Mumford sieve is the generator route.
+  `hg_proved`, `t_le_22_unconditional`, `t_le_21_unconditional`,
+  standard axioms; tail unconditional on 4∣y, y>2000,
+  y%12∈{0,8}, t≥6; t=22 eliminated (finite certs EXIT:0).
+  t20/t21 finite certificate EXIT:0, 101s. GateCert3 finite part
+  EXIT:0 (`drafts/check_20261219_gatecert3_v3.log`); shape/vanishes
+  theory remains.
+  Selmer RESULT lines in `drafts/pari_20261219_*_selmer_fast*.log`
+  and the export logs below; kerDim ≤ threshold everywhere.
+  C19 export2 RESULT rank=46 kerDim=6 sigma_rank=39/39 cond1=1
+  isoUsed=1 GRH=1, EXIT:0 (`drafts/pari_20261219_c19_selmer_export2.log`),
+  verifier PASS (0 errors, 4 warnings), VERIFY_EXIT:0
+  (`drafts/c19_verify.log`): GRH-conditional, kerDimUpper=7;
+  warnings (fieldDisc cofactor, quadpair/divpoly
+  exporter-asserted, iso) carried. First C19 run died no
+  RESULT/EXIT/JSON — not evidence. t6/t8 v3 full-basis exports
+  RESULT + EXIT:0, certify mode=2 result=1, verifier PASS
+  VERIFY_EXIT:0 (`drafts/pari_20261220_t{6,8}_selmer_v3.log`,
+  `drafts/t{6,8}_v3_verify.log`): t6 ker3=threshold slack0
+  depUsed=1, 1 quadpair warning; t8 ker3 threshold5 slack2,
+  2 warnings. t5 v3 full-basis RESULT + EXIT:0, certify=1,
+  verifier PASS (`drafts/pari_20261220_t5_selmer_v3.log`,
+  `drafts/t5_v3_verify.log`): ker2=threshold slack0, s=2,
+  sigma_rank=11/11 cond1=1, 1 quadpair warning; halving diag
+  ladder exhausted EXIT:4 ×3, no cond2 (below).
+  **t4 v3 PASS:** `drafts/pari_20261220_t4_selmer_v3.log`
+  `RESULT t4_selmer schemaVersion=2 rank=13 kerDim=1 threshold=1
+  slack=0 kerDimUpper=1 gate=PASS_threshold Md0ok=1 kerEqD0=1
+  certOk=1 certifyMode=2 certifyResult=1 sigma_rank=9/9 cond1=1
+  g0ok=1 isoUsed=0 depUsed=0 clgp=[1, [], []]
+  json=drafts/t4_selmer_fast_v3.json` + `EXIT:0`;
+  `drafts/t4_v3_verify.log`: CERTIFIED (mode=2, result=1),
+  sigmaCols=1=kerDim, ambientDim=14 rank(M)=13 kerDim=1
+  threshold=1, `PASS (0 errors, 1 warnings)`, `VERIFY_EXIT:0`
+  (standing quadpair warning). Uniformity re-export done; no
+  t4 cond2/halving claim. t4/t5/t6/t8 v2 σ was ⟨d0⟩-only s=1 —
+  v2 cond1/sigma_rank void, never quote; quote s alongside
+  kerDim, sigmaCols must equal kerDim. C13 finite
+  data verifier-PASS post f-truncation fix, GRH-conditional,
+  omitted prime [269] justification owed. Cond2: C13 PASS
+  N=170/180, Q-verifier ok, GRH=1; N=130 EXIT:4 trust floor
+  working. C7 cond2 vacuous, N=90/100 validation GRH=0.
+  **C19 cond2=1 production, verified (GRH=1, isoUsed=1):**
+  toy PASS (`drafts/stoll_q_c19_toy_20261220.log`,
+  s=6=kerDim, floor T=84, pass=1, EXIT:0 after a first
+  EXIT:127 launch failure — `/usr/bin/time` absent, no CAS ran,
+  restarted under python RSS wrapper) and calib PASS
+  (`drafts/stoll_q_c19_calib_20261220.log`, calib=1, EXIT:0),
+  then diagnostic tree N=500 no-PASS-claim
+  (`drafts/halving_c19_diag_v6_n500_20261220.log`, preflight
+  s=6=kerDim kerSigmaDim=0 floor T=84 reps=[4,12,20,28])
+  `RESULT stoll_q t=19 s=6 cond2=1 tag=q_computed depth=1
+  |Y|=4 N=500/510 stable=1 constancy=mod8 calib=1 GRH=1
+  isoUsed=1` + `EXIT:0`, elapsed 719.5s, LMAX 93 over 94
+  nodes, diag export `drafts/stoll_q_c19_diag_v6_n500_export.json`
+  (sha256 `5c3c14f2…29c29` per prod log header). Diag labelling
+  is carried despite the q_computed tag (t8 N=1400 convention):
+  this RESULT prices production, it is not a quotable C19
+  cond2 row. Production priced Np=ceil10(99+Lmax)=200
+  (`drafts/c19_halving_reprice.md` §3.2; N=230/240 void) and
+  run (`drafts/halving_c19_prod_v6_n200_20261220.log`,
+  START 2026-12-20T09:47:03Z, preflight s=6=kerDim
+  kerSigmaDim=0 floor T=84 loss_budget=116 reps=[4,12,20,28])
+  `RESULT stoll_q t=19 s=6 cond2=1 tag=q_computed depth=1
+  |Y|=4 N=200/210 stable=1 constancy=mod8 calib=1 GRH=1
+  isoUsed=1` + `EXIT:0`, elapsed 700.3s, export
+  `drafts/stoll_q_c19_export.json` (sha256 `362d96ad…542a2`);
+  `drafts/stoll_q_c19_verify.log`: `RESULT stoll_q_verifier
+  t=19 s=6 rankSigma=6 cond2=1 claimed=1 excluded=0
+  consistent=1 ok=1` + `VERIFY_EXIT:0` (verify log carries no
+  export sha pin — weaker pinning than t6/t8, note only).
+  **Lmax 91/93:** prod `LMAX 91` over 94 nodes vs diag
+  Lmax=93; the pre-registered gate wording expected prod
+  Lmax = diag 93, actual is 2 lower, so N=200 priced off 93
+  retains its margin (ceil10(99+91)=190 ≤ 200) — record as
+  ≤, not equality, and do not reprice downward off prod.
+  Quotable only at reprice §3.2 strength: cond2=1 modulo
+  GRH ambient (GRH=1, underlying C19 Selmer GRH-conditional,
+  kerDimUpper=7) + ALGEBRAIC-B2a iso row at v=2
+  (isoUsed=1, true span 17/18) + B2a/S1a pairing
+  identification; never bare cond2=1, never unconditional,
+  never C19/Branch B/H2 closed. C19 not yet in standalone
+  cond2 Lean bridge. Branch A
+  halving history (superseded, not evidence for cond2): t6
+  N=100/140/180, t8 N=120/160/200 EXIT:4 guard/precision
+  (`drafts/halving_t{6,8}_v3_20261220.log`), t6 N=260 diagnostic
+  EXIT:4 depth1/rep16 (`drafts/status_2217.md`); tolerance/caps
+  were not widened, repricing was per-node/per-rep loss.
+  **t6 cond2=1 production, verified:**
+  `drafts/halving_t6_prod_v6_n610_20261220.log` (preflight s=3=
+  kerDim, kerSigmaDim=0, floor T=32) `RESULT stoll_q t=6 s=3
+  cond2=1 tag=q_computed depth=4 |Y|=4 N=610/620 stable=1
+  constancy=mod4 calib=1 GRH=unknown isoUsed=0` + `EXIT:0`,
+  export `drafts/stoll_q_t6_export.json`;
+  `drafts/stoll_q_t6_verify.log` pins that export (sha256
+  `9a4964c4…a3144`) with `RESULT stoll_q_verifier t=6 s=3
+  rankSigma=3 cond2=1 claimed=1 excluded=0 consistent=1 ok=1`
+  + `VERIFY_EXIT:0`. GRH=unknown is the halving log's own label
+  and is carried as-is; do not restate this as an unconditional
+  cond2 theorem or as H2 progress beyond one Branch A curve.
+  **t8 cond2=1 production, verified:**
+  `drafts/halving_t8_prod_v6_n1280_20261220.log` (preflight
+  s=3=kerDim, kerSigmaDim=0, floor T=40; first attempt
+  truncated/no EXIT, rerun same N=1280 in same log)
+  `RESULT stoll_q t=8 s=3 cond2=1 tag=q_computed depth=4 |Y|=4
+  N=1280/1290 stable=1 constancy=mod4 calib=1 GRH=unknown
+  isoUsed=0` + `EXIT:0`, export `drafts/stoll_q_t8_export.json`;
+  `drafts/stoll_q_t8_verify.log` pins that export (sha256
+  `fca3a3c1…57fb9`) with `RESULT stoll_q_verifier t=8 s=3
+  rankSigma=3 cond2=1 claimed=1 excluded=0 consistent=1 ok=1`
+  + `VERIFY_EXIT:0`. GRH=unknown is the halving log's own label
+  and is carried as-is; do not restate as an unconditional
+  cond2 theorem. Prior diagnostic N=1400
+  (`drafts/halving_t8_diag_v6_n1400_20261220.log`, verifier ok)
+  is superseded as evidence, not the quoted row.
+  **t5 halving diag ladder exhausted, no cond2:** toy+calib
+  PASS (`drafts/halving_t5_{toy,calib}_v6_20261220.log`, s=2=
+  kerDim, floor T=28, calib=1, EXIT:0), then diagnostic tree
+  (no-PASS-claim, reps 4..32) EXIT:4 at every rung —
+  N=460 depth1/rep16 halve loss213, N=500 (rerun1/2) depth1/
+  rep16 loss214, N=590 (rerun2/2) depth1/rep32 loss304
+  (`drafts/halving_t5_diag_v6_n{460,500,590}_20261220.log`).
+  No cond2 RESULT, no export, no verifier row; EXIT:4 is the
+  trust-floor guard working, not a cond2 failure and not
+  evidence for/against cond2. Ladder (max 2 reruns) is spent:
+  stop and reprice from logged per-rep halve/double candidate
+  loss (pairing Lmax alone underprices — rep32 pairing loss304
+  was already visible at N=460) before any further t5 run;
+  never widen tolerance or silently extend the ladder.
+  Standalone cond2 finite layer `drafts/h2_stoll_cond2_bridge.lean`
+  (now C7/C13/t6/t8) EXIT:0 10s
+  (`drafts/check_20261220_cond2_bridge_t6t8.log`, sha256
+  `2f5b94d1…231`; earlier C7/C13 v3 EXIT:0 1s
+  `drafts/check_20261219_cond2_bridge_v3.log`, audited
+  `drafts/cond2_v3_audit.md`), axioms EXIT:0
+  (`drafts/check_20261220_cond2_t6t8_axioms.log`: cond2_t6/
+  cond2_t8 + excluded variants propext-only, cond2_c13 pair
+  propext-only, all other listed shape/cond1/ker/sigmaD0/
+  enumeration rows no axioms); finite Bool-data
+  ceiling, not wired into curve_A/curve_B, S1a/S1c/S1b + C13
+  GRH remain.
+  Fast GP Hilbert helper calibrated at C13 EXIT:0 38.1s. Coleman
+  validators self-test PASS (t8 p3, t6 p5); no real Coleman row.
+  Certify expiries EXIT:124 (expiry, not success): C13
+  full+quotient @3600s; t9–t12 full, t9 quotient+diag @900s.
+  Caps are not silently extended.
+- **Open obligations:** see `OBLIGATIONS.md` (86 extracted rows +
+  evidence annex; rows 87–160 still drafted, unmerged).
+  Critical path: Branch A cond2 rollout t9–t18 as GRH allows,
+  priced per curve from measured per-node loss (t6 production
+  N=610, t8 production N=1280 are the current price points, not
+  a scaling law);
+  C19 cond2 production + verifier (diag done: toy+calib PASS,
+  diag N=500 depth=1 |Y|=4 Lmax=93 no-PASS-claim; prod N=200
+  launched, RESULT/EXIT/verifier pending per
+  `drafts/c19_halving_reprice.md` §3.2 gate; N=230/240 void;
+  isoUsed=1, kerDimUpper=7, GRH=1 labels carried); t4 halving
+  not run, t5 diag ladder exhausted EXIT:4 ×3 — reprice owed
+  before any rerun (v3 full-basis cond1 in hand, no t4/t5
+  cond2 claim); cond2
+  finite-layer identification/wiring gates (audit ceiling:
+  transcribed lists only); real Coleman row (t6 p5 / t8 p3);
+  small-t t3; GateCert3 shape/vanishes + pronic BHV repair +
+  assembly wiring; GRH removal t9–t18/C13/C19 via δ≤slack
+  through `drafts/certify_one.gp` only; LTS packaging (theory
+  fields B1/B2/C1/C2; R3 keep H1–H4). [269] justification owed.
+  Stage-1 Branch B gate rows necessary-not-sufficient; P₀ gate
+  is α₀-unit / c_e Newton polygon (j0 insufficient). Iso rows
+  C19 (1), t16 (2), t17 (2) not critical-path (kerDimUpper well
+  under thresholds).
+- **Next action:** 1 C19 production halving N=200 already
+  launched — await RESULT/EXIT in
+  `drafts/halving_c19_prod_v6_n200_20261220.log`, then
+  Q-verifier in the same slot (`drafts/c19_halving_reprice.md`
+  §3.2 gate: prod Lmax must equal diag Lmax=93; no C19 cond2
+  quote before prod RESULT + verifier PASS; one heavy CAS at
+  a time; EXIT:4 = stop and reprice, never widen tolerance);
+  and t5 reprice from the exhausted diag ladder's per-rep
+  halve/double loss.
+  t6/t8 production cond2 + Lean finite layer done
+  (above); wiring/identification still owed, not closure. 2 t4 halving decision/run and repriced t5
+  production (v3 exports in hand; no cond2 quote before
+  RESULT + verifier).
+  3 cond2 rollout t9–t18 + Lean transcription per
+  `drafts/lean_cond2_wiring_plan.md` (C7 tag `im_eq_pi2Gamma`;
+  C13 must not shrink curve_B unconditionally while GRH=1).
+  4 real Coleman row. 5 small-t t3. 6 GateCert3 theory → pronic
+  repair → assembly. 7 GRH removal δ≤slack. 8 LTS packaging.
+  Lean checks serialized, main agent only; no Magma licence —
+  Stoll σ + parity + Mumford sieve is the generator route.
+  Nothing committed/pushed/submitted without Jason approval.
 - **Definition of done:** exact statement kernel-checked, no sorry,
   standard axioms only, minimal imports, pushed with detailed
   message and Jason approval, then Left-to-Solve submission.
 
 ## Claim discipline
-Never write "proved/closed/green" without a check log from this branch. Labelled hypotheses stay labelled in README, plan.md, and Lean structures. GRH-conditional computations are hypotheses, never absorbed.
+Never write "proved/closed/green" without a check log from this branch. Labelled hypotheses stay labelled in README, plan.md, and Lean structures. GRH-conditional computations are hypotheses, never absorbed. No run counts without a RESULT line + named artifact in the same
+log — EXIT:0 alone is never quoted as PASS, a dead run with no
+RESULT/EXIT is not evidence, and exporter logs end with the
+verifier verdict. A verifier/cond2 PASS never upgrades GRH.
+σ/cond1 is quoted only with its basis width s, and only when
+s=kerDim (full kerBasis, d0Coords in that basis); an s=1 ⟨d0⟩-only
+σ is never cond1, however green its RESULT/verifier lines look.
 
 ## Update 2026-12-19 (agents.md + 10-agent swarm, uncommitted)
 - `agents.md` created: swarm coding/research/everything besides Lean
@@ -431,3 +2964,148 @@ critical path only; never stop, always a subagent working.
   finished). H2 OPEN: Branch A t in {6..18} (t<=18 F(t)<0, no
   spectral height bound; Selmer/Coleman only), Branch B
   t in {7,13,19}, small-t, pronic/assembly wiring.
+
+## Update 2026-12-20 00:32 PST (fold-in of drafts/status_2217.md swarm10)
+
+This section plus the rewritten top supersede
+`drafts/status_2150.md`, `drafts/status_2217.md`, the exec1
+2026-12-19 23:52 PST freeze, and every dated section above
+where they conflict; dated sections remain history only.
+
+- halve() implemented, self-test 13/13 (`drafts/stoll_halving.py`,
+  Stoll (5.1) c=4 verbatim, `drafts/stoll_51_transcription.md`).
+- Fast GP Hilbert helper calibrated at C13: EXIT:0, 38.1s
+  (`drafts/pari_20261219_halving_gp_fast_calib_c13.log`),
+  superseding the old-helper EXIT:124 cost picture.
+- C13 driver toy PASS (`drafts/halving_c13_toy_fast.log`, N=90,
+  s=2); C7 cond2 validation PASS N=90/100, GRH=0, validation
+  only (C7 cond2 vacuous, im σ = π₂(Γ)).
+- C13 cond2 PASS at N=170/180, Q-verifier ok, GRH=1
+  (`drafts/stoll_q_c13_20261219_n170.log`); preceding N=130
+  EXIT:4 trust-floor refusal was the guard working.
+- C13 Selmer verifier PASS post f-truncation fix (verifier bug,
+  no exporter fix owed); still GRH-conditional, omitted prime
+  [269] justification owed.
+- t4/t5: schema-v1 verifier FAIL → v2 syntax-error
+  EXIT:0-with-no-RESULT FAIL → verifier FAIL on `-1` sentinel →
+  sentinel dropped, schema-v2 verifier PASS both, unconditional
+  ker bounds, slack 0 (ker=threshold), t5 second kernel vector
+  UNIDENTIFIED (never label d3). Correction: t4/t5 v2 σ was
+  ⟨d0⟩-only s=1, so v2 σ/cond1 wording is void; full-basis
+  re-export owed (t5, t4 uniformity) before any cond1 quote.
+- t6/t8 v2 verifier-PASS certified ker bounds → s=1 σ blocker
+  (same void-σ correction) → v3 full-basis s=3 exports
+  verifier-PASS certified (`drafts/pari_20261220_t{6,8}_selmer_v3.log`,
+  `drafts/t{6,8}_v3_verify.log`; t6 ker3=threshold slack0
+  depUsed=1, t8 ker3 threshold5 slack2) → Branch A halving
+  guard-exhausted: t6 EXIT:4 at N=100/140/180 (loss 149 @N=180),
+  t8 EXIT:4 at N=120/160/200
+  (`drafts/halving_t{6,8}_v3_20261220.log`); no Branch A cond2
+  row, repricing from measured loss owed, tolerance/caps not
+  widened.
+- Cond2 bridge v1/v2 EXIT:1 (Prelude-only `OfNat ℕ 0` root
+  cause) → v3 EXIT:0, 1s
+  (`drafts/check_20261219_cond2_bridge_v3.log`) → audit landed
+  (`drafts/cond2_v3_audit.md`: finite Bool-data ceiling,
+  transcribed lists only, identification/S1a/S1c/S1b + C13 GRH
+  outside) + axioms EXIT:0
+  (`drafts/check_20261219_cond2_axioms.log`: 10/12 no axioms,
+  cond2_c13 pair propext-only); not wired into curve_B.
+- C19 exporter first run died (no RESULT/EXIT/JSON, not
+  evidence) → export2 RESULT rank=46 kerDim=6/kerDimUpper=7
+  sigma full-basis s=6 cond1=1 isoUsed=1 GRH=1, EXIT:0
+  (`drafts/pari_20261219_c19_selmer_export2.log`), verifier PASS
+  (0 errors, 4 warnings), VERIFY_EXIT:0
+  (`drafts/c19_verify.log`); warnings carried (GRH-conditional,
+  fieldDisc cofactor, quadpair/divpoly exporter-asserted, iso).
+  C19 cond2 halving N=230/240 not yet run.
+- Verifier/make_exporter now assert sigmaCols=kerDim; old
+  t6/t8 v2 exports FAIL that check, intended.
+- Coleman t6 validator self-test PASS at p=5 (corrected
+  α₀-unit/c_e Newton-polygon gate only, j0 rejected); no real
+  Coleman row yet.
+- Swarm7/8 planning outputs: `drafts/c19_halving_runbook.md`,
+  `drafts/lean_cond2_wiring_plan.md`,
+  `drafts/coleman_c13_row_plan.md`,
+  `drafts/gatecert3_theory_next.md`,
+  `drafts/grh_c13_c19_next.md`,
+  `drafts/branchB_cond2_summary.md`,
+  `drafts/branchA_cond2_rollout.md`, `drafts/make_exporter.py`.
+- Bridge-wiring review C1–C5 recorded as applied-edit record;
+  bridge wiring checked EXIT:0, 84s, axioms clean (top).
+- Estimate held ~73% unconditional / ~43% LTS-submittable
+  (judgement, 2026-12-20): C19 export PASS + t6/t8 v3 + cond2
+  audit/axioms offset by s=1 blocker + halving guard
+  exhaustion. Caps: Branch A cond2 repricing/rollout scaling
+  past t=13 unpriced, C19 cond2 unrun, no Coleman row, GRH
+  removal untouched, LTS theory fields B1/B2/C1/C2.
+
+### Friction footers carried from drafts/status_2217.md (swarm10+9+8)
+
+- Trouble (swarm10): t4/t5/t6/t8 v2 RESULT lines printed
+  cond1=1 with full sigma_rank (9/9, 11/11, 13/13, 17/17)
+  while sigma was computed wrt Bmat=<d0>, s=1 — the
+  header even said "cond1 canonical only if ker=<d0>",
+  but RESULT/verifier PASS carried no width check, so
+  three status sheets quoted cond1-adjacent wording for
+  kerDim 2–3 curves that had only the d0 line tested.
+  The verifier PASSed these exports: it recomputes
+  rank/kerDim but did not flag sigmaMatrix columns (1)
+  != kerDim (3).
+- Rule (swarm10): every Selmer export/verifier run must
+  assert sigmaMatrix column count == kerDim (s=kerDim,
+  full kerBasis, d0Coords in that basis) before cond1,
+  sigma_rank, or cond2-ready is quoted; status sheets
+  quote s alongside kerDim. Add the width check to the
+  generic verifier so s<kerDim FAILs (or warns loudly)
+  instead of passing silently.
+- Expected effect: a d0-only sigma can never again
+  masquerade as cond1 in a RESULT line, and Branch A
+  halving only starts from full-basis exports.
+  Implemented same cycle: make_exporter + verifier assert
+  sigmaCols=kerDim, old t6/t8 v2 now FAIL intended, t6 v3
+  PASSes at s=3. New friction from that run: halving
+  precision pricing (C7/C13-derived budget) underpriced
+  t6 by ~half (loss 149 at N=180, Mumford ill-conditioning)
+  — reprice per curve from measured loss, guard EXIT:4
+  is guard-success, ladder exhaustion stops for repricing
+  rather than widening tolerance or extending caps.
+
+- Trouble (swarm9): (a) C19 exporter died silently — no
+  RESULT, no EXIT, no JSON — so the one heavy-CAS slot
+  sat on a dead run until the log was inspected; absence
+  of output was the only signal. (b) Cond2 bridge v3
+  flipped EXIT:1 → EXIT:0 in 1s, exactly the shape that
+  invites overclaiming a landed transcription before
+  anyone has audited what v3 actually checks.
+- Rule (swarm9): heavy-CAS logs get a liveness check
+  (RESULT/EXIT/artifact presence, not just process
+  existence) at every status fold, and a dead run is
+  relaunched explicitly with a new log name, never
+  silently extended; a fast green Lean check is logged
+  as EXIT:0-pending-audit, with no estimate/wording
+  upgrade until statements + axioms + non-vacuity are
+  audited.
+- Expected effect: dead CAS runs free the slot in one
+  status cycle instead of one cap, and green-but-unaudited
+  checks cannot leak into closure-adjacent wording.
+
+- Trouble (swarm8): (a) The cond2 Lean bridge failed in 1s
+  on `OfNat ℕ 0` synthesis plus non-reducing `decide`s —
+  a file authored against assumed Mathlib instances/
+  reducibility that minimal imports do not provide, so the
+  serialized Lean slot bought import/reduction bugs, not a
+  check of the C7/C13 finite data. (b) t4/t5 only passed
+  once the `-1` model-bad sentinel was dropped entirely;
+  the swarm7 fixture-pin rule was applied after the fact,
+  not before the first v2 CAS slot.
+- Rule (swarm8): Lean cert files get a pre-flight header
+  check (imports cover every literal/instance used;
+  `decide` targets stated over reducible/explicit
+  enumerations, tested on the smallest row) before taking
+  the serialized slot; sentinel encodings are banned from
+  schema-v2 exports unless a verifier fixture pins them
+  first — omit, don't encode absence as -1.
+- Expected effect: Lean slots check mathematics instead of
+  imports, and exporter/verifier convention bugs die in
+  fixtures instead of after CAS runs.

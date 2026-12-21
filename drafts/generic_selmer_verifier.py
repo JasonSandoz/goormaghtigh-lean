@@ -27,12 +27,30 @@ Checked exactly (F2 bit arithmetic, Fraction rationals, no floats):
     kernelBasis*basisLeftInv + projComplement*M = I
   rank(M) = ambientDim-kerDim, leftKernelBasis annihilates M on
   the left with rank kerDim;
+  stollSigma (when present) on the full kernel basis: note line
+  prints sigmaCols=<s> kerDim=<kerDim> s=<s> (s = sigmaMatrix
+  width), error unless sigmaCols = kerDim (s=1 <d0>-only exports
+  make cond1/cond2 vacuous), rows = localDim, d0Coords len kerDim;
   d0 nonzero, S-generator coordinates zero, M*d0 = 0,
   kernelBasis*d0Coords = d0 (kerDim=1 forces d0Coords=[1]);
-  localWitnesses: count per place = betaSpanDims, f(y0)
-  recomputed exactly from y0 and t and matched to fY0, square
-  certificate rechecked (valuation 0 and unit 1 mod 8 at 2,
-  Legendre symbol 1 at odd v);
+  localWitnesses: count per place = betaSpanDims, dispatched
+  on family (absent family = legacy point, general exporter):
+  point -- f(y0) recomputed exactly from y0 and t, matched to
+  fY0, Q_v-square rechecked (even valuation; unit 1 mod 8 at
+  2 / Legendre 1 at odd v), certificate text matched to the
+  actual valuation; quadpair {d,a,b} / divpoly {coeffs} --
+  exact shape (no y0/fY0: never fabricated), d nonsquare in
+  Q_v, b != 0, P monic separable integer deg 3..6 (<=4 at 2,
+  exporter Hensel cap), norm of f(a+b*sqrt(d)) resp. f mod P
+  recomputed exactly and required Q_v-square, divpoly Hensel
+  certificate re-searched when the search space is small
+  (8^m / v^m bounded); the square-in-extension certificate
+  itself stays exporter-asserted (ideallog/Hensel) and is
+  warned about, never silently upgraded; iso {poolExponents,
+  poolLabels} -- F2 exponents over unique pool labels, not
+  all zero, ALGEBRAIC-B2a warning, isoUsed/kerDimUpper/
+  kerDimNoIsoRows/depUsed cross-checked when present (quote
+  kerDimUpper, not bare kerDim, when iso rows are used);
   isotropyChecks all true; minimalS size/rank/kerDim consistent
   (and present exactly when 3 is an unramified anchor in S).
 
@@ -73,6 +91,45 @@ Friction footer:
   vocabulary in one place (general script header does; per-t
   scripts should adopt schema v2 verbatim), and verifier specs
   state which conditions are canonical-only vs always-on.
+- Friction (2026-12-19 swarm2 3/10, family witnesses): C13
+  export (4 quadpair + 11 divpoly of 38, no y0/fY0) could not
+  verify at all; point-only parsing also rejected honest
+  even-valuation point certificates. Slowed: three witness
+  dialects (general exporter: no family key; C7: family, iso
+  without squareCertificate; C13: family + certificate) and
+  the extension-square certificates (ideallog/Hensel at huge
+  v) are not light-recomputable in pure Python. Guessed:
+  exact shape + recomputed norm-square necessary condition +
+  bounded Hensel re-search + aggregate exporter-asserted
+  warning is the honest strictness level; unknown keys/families
+  error loudly. Rule: exporters emit family always, and a
+  machine-checkable square certificate (sqrt coeffs mod v^k)
+  if verifier-side rechecking beyond the norm is ever wanted.
+- Friction (2026-12-19 swarm4 1/10, C13 FAIL adjudication): the
+  6 errors (3 v=3 divpoly witnesses, drafts/c13_verify_report.md)
+  were this verifier's bug, not the exporter's: f_quad looped
+  range(1,2t-1) and divpoly used f_coeffs=[1]+[4]*(2t-2), both
+  dropping the top term 4y^(2t-1) of f=1+4*sum_{i=1}^{2t-1} y^i
+  (exporter fcurve, c13_selmer_fast_json.gp:59, filters on
+  issquareQp(resultant(P,f mod P)) + henselSquareCert before
+  accepting). With correct f all 12 divpoly + 3 quadpair C13
+  witnesses pass norm-square + Hensel; the 3 named witnesses
+  fail only under truncated f. Fixed both sites, retuned the
+  t=5 divpoly self-test fixture (it had been fit to truncated
+  f), added top-term regression pins. No exporter fix owed.
+  Slowed: point path (f_curve, correct) vs quad/div paths
+  (truncated) disagreed silently; most witnesses passed even
+  truncated, masking it. Rule: one shared f-coeffs helper for
+  all families, pinned by an f(1)=1+4(2t-1) style test.
+- Friction (2026-12-20 swarm11 8/10, sigmaCols note): the
+  sigmaCols=kerDim assert already failed t6 v2 (s=1) and passed
+  v3 (s=3), but neither run printed s, so logs alone could not
+  show which width was checked (stale t6_v2_verify.log PASS
+  predates the assert). Slowed: s is spelled three ways across
+  drafts (sigmaCols / s / sigmaMatrix cols). Guessed: one note
+  line carrying all three spellings, emitted before the assert
+  so FAIL logs show it too. Rule: gate asserts print the gated
+  quantities in the note line, not only in the error text.
 """
 import copy
 import json
@@ -213,6 +270,111 @@ def is_square_qp(q, p):
         return (unit.numerator % 8) * pow(unit.denominator % 8, -1, 8) % 8 == 1
     a = (unit.numerator % p) * pow(unit.denominator % p, -1, p) % p
     return pow(a, (p - 1) // 2, p) == 1
+
+
+def parse_int_pair(q):
+    """Witness rational: [num, den] ints as numerator()/
+    denominator() emit them (den > 0, reduced). Returns Fraction
+    or raises ValueError."""
+    if not (isinstance(q, list) and len(q) == 2
+            and all(is_int(x) for x in q)):
+        raise ValueError(f"expected [num, den] int pair, got {q!r:.80}")
+    num, den = q
+    if den <= 0:
+        raise ValueError("denominator must be > 0")
+    if gcd(abs(num), den) != 1:
+        raise ValueError("fraction not reduced")
+    return Fraction(num, den)
+
+
+def f_quad(a, b, d, t):
+    """f(a + b*sqrt(d)) = U + V*sqrt(d), exact Fractions."""
+    U, V = Fraction(1), Fraction(0)
+    pu, pv = Fraction(1), Fraction(0)
+    for _ in range(1, 2 * t):  # powers 1..2t-1, incl. top 4y^(2t-1)
+        pu, pv = pu * a + pv * b * d, pu * b + pv * a
+        U += 4 * pu
+        V += 4 * pv
+    return U, V
+
+
+def poly_mod(coeffs, P):
+    """coeffs mod monic P, ascending Fraction lists, deg < deg P."""
+    m = len(P) - 1
+    r = [Fraction(c) for c in coeffs] + [Fraction(0)] * m
+    for k in range(len(r) - 1, m - 1, -1):
+        if r[k]:
+            c = r[k]
+            for i in range(m + 1):
+                r[k - m + i] -= c * P[i]
+    return r[:m]
+
+
+def poly_resultant(P, R):
+    """Resultant of ascending-coeff polys via Sylvester det
+    (degrees <= 6 here, exact Fractions)."""
+    P = [Fraction(c) for c in P]
+    R = [Fraction(c) for c in R]
+    while len(P) > 1 and P[-1] == 0:
+        P.pop()
+    while len(R) > 1 and R[-1] == 0:
+        R.pop()
+    if all(c == 0 for c in P) or all(c == 0 for c in R):
+        return Fraction(0)
+    m, n = len(P) - 1, len(R) - 1
+    if m == 0:
+        return P[0] ** n
+    if n == 0:
+        return R[0] ** m
+    size = m + n
+    M = [[Fraction(0)] * size for _ in range(size)]
+    for i in range(n):
+        for j in range(m + 1):
+            M[i][i + j] = P[m - j]
+    for i in range(m):
+        for j in range(n + 1):
+            M[n + i][i + j] = R[n - j]
+    out = Fraction(1)
+    for c in range(size):
+        piv = next((i for i in range(c, size) if M[i][c]), None)
+        if piv is None:
+            return Fraction(0)
+        if piv != c:
+            M[c], M[piv] = M[piv], M[c]
+            out = -out
+        out *= M[c][c]
+        for i in range(c + 1, size):
+            fac = M[i][c] / M[c][c]
+            for j in range(c, size):
+                M[i][j] -= fac * M[c][j]
+    return out
+
+
+def hensel_square_cert(P, R, p, cap=200000):
+    """Exporter henselSquareCert replica: some integer s, deg <
+    deg P, coeffs in [0, mod0), with s^2 = R mod P coefficientwise
+    mod mod0 (8 at p=2 else p) and resultant(P, s) not 0 mod p.
+    Returns True/False, or None when mod0^m exceeds cap (huge v:
+    exporter search is early-exit, not light-recomputable)."""
+    m = len(P) - 1
+    mod0 = 8 if p == 2 else p
+    if mod0 ** m > cap:
+        return None
+    for code in range(mod0 ** m):
+        s, tmp = [], code
+        for _ in range(m):
+            s.append(tmp % mod0)
+            tmp //= mod0
+        if poly_resultant(P, s) % p == 0:
+            continue
+        sq = [0] * (2 * m - 1)
+        for i in range(m):
+            for j in range(m):
+                sq[i + j] += s[i] * s[j]
+        diff = poly_mod(sq, P)
+        if all((diff[i] - R[i]) % mod0 == 0 for i in range(m)):
+            return True
+    return False
 
 
 # ---------- report / schema helpers ----------
@@ -394,6 +556,32 @@ def verify(data, canonical=False, allow_over_threshold=False,
               f"localRows: expected ambientDim={ambient} (square M), "
               f"got {data.get('localRows')!r}")
     rep.check(ker <= ambient, "kerDim > ambientDim")
+
+    # --- stollSigma must be on the FULL kernel basis (s=kerDim);
+    # Bmat=<d0> exports (s=1, t4/t5/t6/t8 v2) make cond1/cond2 vacuous.
+    ss = data.get("stollSigma")
+    if isinstance(ss, dict):
+        sm = ss.get("sigmaMatrix")
+        if rep.check(isinstance(sm, list) and bool(sm)
+                     and all(isinstance(r, list) for r in sm),
+                     "stollSigma.sigmaMatrix must be a nonempty matrix"):
+            widths = [len(r) for r in sm]
+            # s = sigma width; ragged rows have no single s
+            s = widths[0] if len(set(widths)) == 1 else None
+            # note before the assert so PASS and FAIL logs both
+            # show sigmaCols/kerDim/s (stale PASS logs predate it)
+            rep.note(f"stollSigma sigmaCols={s} kerDim={ker} s={s}"
+                     + ("" if s is not None
+                        else f" (ragged row widths {widths})"))
+            rep.check(all(len(r) == ker for r in sm),
+                      f"stollSigma.sigmaMatrix cols "
+                      f"{widths} != kerDim {ker}: "
+                      "sigma not on full kernel basis (cond1/cond2 vacuous)")
+            rep.check(len(sm) == ss.get("localDim"),
+                      "stollSigma.sigmaMatrix rows != localDim")
+        dc = ss.get("d0Coords")
+        rep.check(isinstance(dc, list) and len(dc) == ker,
+                  f"stollSigma.d0Coords len != kerDim {ker}")
 
     # --- primes / S set ---
     primes = data.get("descentPrimes")
@@ -580,7 +768,8 @@ def verify(data, canonical=False, allow_over_threshold=False,
         rep.check(matvec_f2(B, d0coords) == d0,
                   "kernelBasis*d0Coords != d0")
 
-    # --- local witnesses: recompute f(y0) and square certificate ---
+    # --- local witnesses: family dispatch (point/quadpair/
+    # divpoly/iso; absent family = legacy point) ---
     wit = data.get("localWitnesses")
     if not rep.check(isinstance(wit, list),
                      "localWitnesses must be a list"):
@@ -589,6 +778,16 @@ def verify(data, canonical=False, allow_over_threshold=False,
               f"localWitnesses: expected {local_total} (sum of "
               f"betaSpanDims), got {len(wit)}")
     per_v = {p: 0 for p in primes}
+    fam_counts = {"point": 0, "quadpair": 0, "divpoly": 0, "iso": 0}
+    # exact key sets per family: no fabricated y0/fY0 on divisor
+    # or iso rows, no silent extra fields (fail loudly, schema v2)
+    fam_keys = {
+        "point": {"v", "family", "y0", "fY0", "squareCertificate"},
+        "quadpair": {"v", "family", "d", "a", "b", "squareCertificate"},
+        "divpoly": {"v", "family", "coeffs", "squareCertificate"},
+        "iso": {"v", "family", "poolExponents", "poolLabels",
+                "squareCertificate"},
+    }
     for i, w in enumerate(wit):
         if not rep.check(isinstance(w, dict),
                          f"localWitnesses[{i}] must be an object"):
@@ -598,43 +797,201 @@ def verify(data, canonical=False, allow_over_threshold=False,
             rep.err(f"localWitnesses[{i}].v={v!r} not in descentPrimes")
             continue
         per_v[v] += 1
-        y0_raw = w.get("y0")
-        try:
-            if not (isinstance(y0_raw, list) and len(y0_raw) == 2
-                    and all(is_int(x) for x in y0_raw)
-                    and y0_raw[1] != 0):
-                raise ValueError(f"y0 must be [num, den] ints, den!=0, "
-                                 f"got {y0_raw!r:.80}")
-            y0 = Fraction(y0_raw[0], y0_raw[1])
-        except ValueError as e:
-            rep.err(f"localWitnesses[{i}]: {e}")
+        fam = w.get("family", "point")
+        if fam not in fam_counts:
+            rep.err(f"localWitnesses[{i}].family={fam!r} unknown "
+                    "(point/quadpair/divpoly/iso only)")
             continue
-        fy = f_curve(y0, t)
-        try:
-            claimed = Fraction(str(w.get("fY0")))
-        except (ValueError, ZeroDivisionError):
-            rep.err(f"localWitnesses[{i}].fY0 unparsable: "
-                    f"{w.get('fY0')!r:.80}")
+        fam_counts[fam] += 1
+        keys = set(w)
+        # legacy point (general exporter) and C7 iso omit one key
+        allowed = fam_keys[fam]
+        required = allowed - {"family"} if fam == "point" else \
+            allowed - ({"squareCertificate"} if fam == "iso" else set())
+        if not (required <= keys <= allowed):
+            rep.err(f"localWitnesses[{i}] family={fam}: keys "
+                    f"{sorted(keys)} != expected {sorted(allowed)} "
+                    "(no y0/fY0 on quadpair/divpoly/iso rows)")
             continue
-        rep.check(claimed == fy,
-                  f"localWitnesses[{i}] (v={v}, y0={y0}): fY0 "
-                  f"{claimed} != recomputed f(y0) {fy}")
-        rep.check(valuation_frac(fy, v) == 0,
-                  f"localWitnesses[{i}] (v={v}, y0={y0}): "
-                  f"valuation of f(y0) at {v} != 0")
-        rep.check(is_square_qp(fy, v),
-                  f"localWitnesses[{i}] (v={v}, y0={y0}): f(y0) is "
-                  f"not a Q_{v} square (unit 1 mod 8 / Legendre 1 "
-                  "fails); beta not in Im delta_v")
         cert_text = str(w.get("squareCertificate", ""))
-        want_text = "1 mod 8" if v == 2 else "Legendre"
-        rep.check(want_text in cert_text,
-                  f"localWitnesses[{i}].squareCertificate must state "
-                  f"{want_text!r}, got {cert_text!r:.80}")
+        if fam == "point":
+            try:
+                y0 = parse_int_pair(w.get("y0"))
+            except ValueError as e:
+                rep.err(f"localWitnesses[{i}].y0: {e}")
+                continue
+            fy = f_curve(y0, t)
+            try:
+                claimed = Fraction(str(w.get("fY0")))
+            except (ValueError, ZeroDivisionError):
+                rep.err(f"localWitnesses[{i}].fY0 unparsable: "
+                        f"{w.get('fY0')!r:.80}")
+                continue
+            rep.check(claimed == fy,
+                      f"localWitnesses[{i}] (v={v}, y0={y0}): fY0 "
+                      f"{claimed} != recomputed f(y0) {fy}")
+            rep.check(is_square_qp(fy, v),
+                      f"localWitnesses[{i}] (v={v}, y0={y0}): f(y0) "
+                      f"is not a Q_{v} square (even valuation + unit "
+                      "1 mod 8 / Legendre 1 fails); beta not in "
+                      "Im delta_v")
+            if valuation_frac(fy, v) == 0:
+                want_text = "1 mod 8" if v == 2 else "Legendre"
+                rep.check(want_text in cert_text,
+                          f"localWitnesses[{i}].squareCertificate "
+                          f"must state {want_text!r} (valuation 0), "
+                          f"got {cert_text!r:.80}")
+            else:
+                rep.check("even valuation" in cert_text,
+                          f"localWitnesses[{i}].squareCertificate "
+                          "must state 'even valuation' (valuation "
+                          f"{valuation_frac(fy, v)} != 0), got "
+                          f"{cert_text!r:.80}")
+        elif fam == "quadpair":
+            d = w.get("d")
+            if not rep.check(is_int(d) and d != 0,
+                             f"localWitnesses[{i}].d must be a "
+                             f"nonzero int, got {d!r}"):
+                continue
+            rep.check(not is_square_qp(Fraction(d), v),
+                      f"localWitnesses[{i}] (v={v}): d={d} is a "
+                      f"Q_{v} square, not a quad pair")
+            try:
+                a, b = parse_int_pair(w.get("a")), \
+                    parse_int_pair(w.get("b"))
+            except ValueError as e:
+                rep.err(f"localWitnesses[{i}] quadpair a/b: {e}")
+                continue
+            rep.check(b != 0,
+                      f"localWitnesses[{i}] quadpair b=0: degenerate "
+                      "to a point witness, export it as one")
+            U, V = f_quad(a, b, d, t)
+            norm = U * U - d * V * V
+            rep.check((U, V) != (0, 0) and is_square_qp(norm, v),
+                      f"localWitnesses[{i}] (v={v}, d={d}, a={a}, "
+                      f"b={b}): norm of f(a+b*sqrt(d)) is not a "
+                      f"Q_{v} square; square-in-Q_v(sqrt(d)) "
+                      "certificate cannot hold")
+            rep.check("Q_v(sqrt(d))" in cert_text
+                      and ("ideallog" in cert_text
+                           or "exporter-asserted" in cert_text),
+                      f"localWitnesses[{i}].squareCertificate must "
+                      "state the Q_v(sqrt(d)) ideallog / "
+                      f"exporter-asserted cert, got {cert_text!r:.80}")
+        elif fam == "divpoly":
+            coeffs = w.get("coeffs")
+            if not rep.check(isinstance(coeffs, list)
+                             and all(is_int(c) for c in coeffs),
+                             f"localWitnesses[{i}].coeffs must be "
+                             f"ints, got {coeffs!r:.80}"):
+                continue
+            m = len(coeffs) - 1
+            if not rep.check(3 <= m <= 6 and coeffs[-1] == 1,
+                             f"localWitnesses[{i}] divpoly: P must "
+                             f"be monic deg 3..6, got coeffs "
+                             f"{coeffs!r:.80}"):
+                continue
+            rep.check(not (v == 2 and m > 4),
+                      f"localWitnesses[{i}] divpoly deg {m} at v=2: "
+                      "exporter Hensel cap is m<=4 there")
+            deriv = [coeffs[k] * k for k in range(1, m + 1)]
+            rep.check(poly_resultant(coeffs, deriv) != 0,
+                      f"localWitnesses[{i}] divpoly P not separable")
+            f_coeffs = [1] + [4] * (2 * t - 1)  # deg 2t-1, top 4y^(2t-1)
+            R = poly_mod(f_coeffs, coeffs)
+            norm = poly_resultant(coeffs, R)
+            rep.check(is_square_qp(norm, v),
+                      f"localWitnesses[{i}] (v={v}, coeffs="
+                      f"{coeffs}): norm of f mod P is not a Q_{v} "
+                      "square; Hensel certificate cannot hold")
+            hensel = hensel_square_cert(coeffs, R, v)
+            rep.check(hensel is not False,
+                      f"localWitnesses[{i}] (v={v}, coeffs="
+                      f"{coeffs}): bounded Hensel re-search found "
+                      "no sqrt of f mod P (exporter cert fails)")
+            rep.check("Q_v[y]/(P)" in cert_text
+                      and "Hensel" in cert_text,
+                      f"localWitnesses[{i}].squareCertificate must "
+                      "state the Q_v[y]/(P) Hensel cert, got "
+                      f"{cert_text!r:.80}")
+        else:  # iso
+            exps, labels = w.get("poolExponents"), w.get("poolLabels")
+            ok_exps = isinstance(exps, list) and bool(exps) and \
+                all(is_int(x) and x in (0, 1) for x in exps)
+            rep.check(ok_exps,
+                      f"localWitnesses[{i}].poolExponents must be a "
+                      f"nonempty F2 vector, got {exps!r:.80}")
+            ok_labels = isinstance(labels, list) and bool(labels) \
+                and all(isinstance(s, str) and s for s in labels)
+            rep.check(ok_labels,
+                      f"localWitnesses[{i}].poolLabels must be "
+                      f"nonempty strings, got {labels!r:.80}")
+            if ok_exps and ok_labels:
+                rep.check(len(exps) == len(labels),
+                          f"localWitnesses[{i}] iso: "
+                          f"{len(exps)} exponents vs {len(labels)} "
+                          "pool labels")
+                rep.check(len(set(labels)) == len(labels),
+                          f"localWitnesses[{i}] iso: pool labels "
+                          "not unique")
+                rep.check(any(exps),
+                          f"localWitnesses[{i}] iso: poolExponents "
+                          "all zero (beta = 1, row = 0)")
+            if "squareCertificate" in w:
+                rep.check("maximal-isotropic" in cert_text
+                          and "ALGEBRAIC-B2a" in cert_text,
+                          f"localWitnesses[{i}].squareCertificate "
+                          "must state maximal-isotropic / "
+                          f"ALGEBRAIC-B2a, got {cert_text!r:.80}")
     for p in primes:
         rep.check(per_v[p] == spans[str(p)],
                   f"localWitnesses at v={p}: expected "
                   f"betaSpanDims={spans[str(p)]}, got {per_v[p]}")
+    rep.note("witness families: " + ", ".join(
+        f"{k}={n}" for k, n in fam_counts.items() if n))
+    if fam_counts["quadpair"] or fam_counts["divpoly"]:
+        rep.warn(f"{fam_counts['quadpair']} quadpair + "
+                 f"{fam_counts['divpoly']} divpoly witness(es): "
+                 "square-in-extension certificate exporter-asserted "
+                 "(ideallog/Hensel); verifier recomputed shape + "
+                 "norm-square necessary condition (+ bounded Hensel "
+                 "re-search) only, beta in Im delta_v not "
+                 "independently rechecked")
+    # iso bookkeeping: ALGEBRAIC-B2a rows bound kerDim from above
+    iso_used = data.get("isoUsed")
+    if fam_counts["iso"]:
+        rep.warn(f"{fam_counts['iso']} iso witness(es): "
+                 "maximal-isotropic completion, ALGEBRAIC-B2a; "
+                 "quote kerDimUpper=kerDim+isoUsed, not bare kerDim")
+        rep.check("ALGEBRAIC-B2a" in flags,
+                  "iso witnesses present but provenance.flags does "
+                  "not label ALGEBRAIC-B2a")
+        rep.check(iso_used == fam_counts["iso"],
+                  f"isoUsed: expected {fam_counts['iso']} (iso "
+                  f"witness count), got {iso_used!r}")
+    elif iso_used is not None:
+        rep.check(iso_used == 0,
+                  f"isoUsed={iso_used!r} but no iso witnesses")
+    if iso_used is not None:
+        rep.check(is_int(iso_used) and iso_used >= 0,
+                  f"isoUsed must be a nonneg int, got {iso_used!r}")
+    ker_upper = data.get("kerDimUpper")
+    if ker_upper is not None:
+        rep.check(is_int(iso_used)
+                  and ker_upper == ker + iso_used,
+                  f"kerDimUpper: expected kerDim+isoUsed="
+                  f"{ker}+{iso_used}, got {ker_upper!r}")
+    ker_no_iso = data.get("kerDimNoIsoRows")
+    if ker_no_iso is not None:
+        rep.check(is_int(ker_no_iso) and is_int(ker_upper)
+                  and ker <= ker_no_iso <= ker_upper,
+                  f"kerDimNoIsoRows must lie in [kerDim, "
+                  f"kerDimUpper]=[{ker}, {ker_upper}], got "
+                  f"{ker_no_iso!r}")
+    dep_used = data.get("depUsed")
+    if dep_used is not None:
+        rep.check(is_int(dep_used) and dep_used >= 0,
+                  f"depUsed must be a nonneg int, got {dep_used!r}")
 
     # --- minimal-S cross-check ---
     mini = data.get("minimalS")
@@ -748,6 +1105,18 @@ def self_test():
            all(is_square_qp(f_curve(Fraction(0), 7), p)
                for p in (2, 3, 17)))
     expect("f(1) not Q2 square", not is_square_qp(f_curve(Fraction(1), 4), 2))
+    # top-term regression (2026-12-19 C13 adjudication): f_quad and
+    # the divpoly f_coeffs once dropped 4y^(2t-1), falsely failing
+    # 3 v=3 C13 divpoly witnesses; pin both against f_curve / the
+    # actual C13 witness [-1,0,0,-1,1] at t=13, v=3.
+    expect("f_quad keeps top term 4y^(2t-1)",
+           f_quad(Fraction(1), Fraction(0), 5, 13)
+           == (f_curve(Fraction(1), 13), Fraction(0)))
+    _P = [-1, 0, 0, -1, 1]
+    _R = poly_mod([1] + [4] * (2 * 13 - 1), _P)
+    expect("C13 v=3 divpoly [-1,0,0,-1,1] norm Q3 square + Hensel",
+           is_square_qp(poly_resultant(_P, _R), 3)
+           and hensel_square_cert(_P, _R, 3) is True)
 
     print("self-test: synthetic schema-v2 exports pass")
     for name, data, kw in [
@@ -766,6 +1135,126 @@ def self_test():
     expect("GRH export carries warning", bool(rep.warnings))
     rep = verify(synthetic_export(4, 1, threshold=99), canonical=True)
     expect("exploratory fails --canonical", bool(rep.errors))
+
+    print("self-test: stollSigma sigmaCols/kerDim/s note line")
+    # full-basis sigma (s=kerDim=2) passes and notes all spellings;
+    # <d0>-only sigma (s=1, t6 v2 shape) fails, note still printed
+    sigma_full = synthetic_export(5, 2)
+    sigma_full["stollSigma"] = {
+        "localDim": 3, "sigmaMatrix": [[1, 0], [0, 1], [1, 1]],
+        "d0Coords": [1, 0]}
+    rep = verify(sigma_full)
+    expect("stollSigma s=kerDim passes, note sigmaCols=2 kerDim=2 s=2",
+           not rep.errors and "stollSigma sigmaCols=2 kerDim=2 s=2"
+           in rep.notes)
+    sigma_d0only = copy.deepcopy(sigma_full)
+    sigma_d0only["stollSigma"] = {
+        "localDim": 3, "sigmaMatrix": [[1], [0], [1]],
+        "d0Coords": [1]}
+    rep = verify(sigma_d0only)
+    expect("stollSigma s=1<kerDim fails, note sigmaCols=1 kerDim=2 s=1",
+           bool(rep.errors) and "stollSigma sigmaCols=1 kerDim=2 s=1"
+           in rep.notes)
+
+    print("self-test: family witnesses (C13 shapes, t=5 fixture)")
+    # point (explicit family) + quadpair + divpoly at v=2, point
+    # at v=2, iso at v=3; quad/div norms are Q_2 squares and the
+    # divpoly Hensel cert re-searches clean (light fixtures for
+    # shape + necessary conditions, not C13 data)
+    fam_export = synthetic_export(5, 2)
+    fam_export["localWitnesses"][0]["family"] = "point"
+    fam_export["localWitnesses"][1] = {
+        "v": 2, "family": "quadpair", "d": -10, "a": [-2, 1],
+        "b": [1, 1],
+        "squareCertificate": "f(a+b*sqrt(d)) square in "
+        "Q_v(sqrt(d)), idealstar ideallog; exporter-asserted"}
+    fam_export["localWitnesses"][2] = {
+        "v": 2, "family": "divpoly", "coeffs": [-3, -3, -2, 1],
+        "squareCertificate": "f mod P square in Q_v[y]/(P), "
+        "Hensel; exporter-asserted"}
+    fam_export["localWitnesses"][4] = {
+        "v": 3, "family": "iso", "poolExponents": [1, 0, 1],
+        "poolLabels": ["ambient_a0", "ambient_a1", "minus1"],
+        "squareCertificate": "maximal-isotropic completion, "
+        "ALGEBRAIC-B2a"}
+    fam_export.update(isoUsed=1, kerDimUpper=3, kerDimNoIsoRows=3,
+                      depUsed=0)
+    fam_export["provenance"]["flags"] += \
+        "; iso rows ALGEBRAIC-B2a, quote kerDimUpper"
+    rep = verify(fam_export)
+    for e in rep.errors:
+        print(f"    error: {e}")
+    expect("quadpair/divpoly/iso fixture: no errors", not rep.errors)
+    expect("exporter-asserted + ALGEBRAIC-B2a warnings present",
+           any("exporter-asserted" in w for w in rep.warnings)
+           and any("ALGEBRAIC-B2a" in w for w in rep.warnings))
+    # C7-style iso without squareCertificate also accepted
+    c7_iso = copy.deepcopy(fam_export)
+    del c7_iso["localWitnesses"][4]["squareCertificate"]
+    expect("iso without squareCertificate (C7 shape) passes",
+           not verify(c7_iso).errors)
+    # C13-style isoUsed=0 / kerDimUpper=kerDim, point-only
+    c13_like = synthetic_export(5, 2)
+    c13_like.update(isoUsed=0, kerDimUpper=2, kerDimNoIsoRows=2,
+                    depUsed=0)
+    expect("isoUsed=0 bookkeeping passes", not verify(c13_like).errors)
+
+    def fam_mutated(name, fn):
+        mut = copy.deepcopy(fam_export)
+        fn(mut)
+        expect(name, bool(verify(mut).errors))
+
+    fam_mutated("quadpair with fabricated y0",
+                lambda m: m["localWitnesses"][1].update(y0=[0, 1]))
+    fam_mutated("quadpair d a Q_v square",
+                lambda m: m["localWitnesses"][1].update(d=1))
+    fam_mutated("quadpair b=0",
+                lambda m: m["localWitnesses"][1].update(b=[0, 1]))
+    fam_mutated("quadpair a unreduced",
+                lambda m: m["localWitnesses"][1].update(a=[-4, 2]))
+    fam_mutated("quadpair norm not Q_v square",
+                lambda m: m["localWitnesses"][1].update(
+                    a=[-5, 1], b=[1, 2]))
+    fam_mutated("quadpair cert text dropped",
+                lambda m: m["localWitnesses"][1].update(
+                    squareCertificate="trust me"))
+    fam_mutated("divpoly non-monic",
+                lambda m: m["localWitnesses"][2].update(
+                    coeffs=[-2, -2, -1, 2]))
+    fam_mutated("divpoly deg 2",
+                lambda m: m["localWitnesses"][2].update(
+                    coeffs=[-2, -1, 1]))
+    fam_mutated("divpoly coeffs changed (norm/Hensel fails)",
+                lambda m: m["localWitnesses"][2].update(
+                    coeffs=[0, 0, 0, 1]))
+    fam_mutated("divpoly cert text dropped",
+                lambda m: m["localWitnesses"][2].update(
+                    squareCertificate="trust me"))
+    fam_mutated("iso exponents all zero",
+                lambda m: m["localWitnesses"][4].update(
+                    poolExponents=[0, 0, 0]))
+    fam_mutated("iso label/exponent length mismatch",
+                lambda m: m["localWitnesses"][4].update(
+                    poolLabels=["ambient_a0"]))
+    fam_mutated("iso duplicate pool labels",
+                lambda m: m["localWitnesses"][4].update(
+                    poolLabels=["x", "x", "y"]))
+    fam_mutated("isoUsed mismatch",
+                lambda m: m.update(isoUsed=0))
+    fam_mutated("kerDimUpper mismatch",
+                lambda m: m.update(kerDimUpper=2))
+    fam_mutated("kerDimNoIsoRows out of range",
+                lambda m: m.update(kerDimNoIsoRows=4))
+    fam_mutated("ALGEBRAIC-B2a flag dropped",
+                lambda m: m["provenance"].update(
+                    flags=m["provenance"]["flags"].replace(
+                        "ALGEBRAIC-B2a", "ALGEBRAIC-B2x")))
+    fam_mutated("unknown family",
+                lambda m: m["localWitnesses"][1].update(
+                    family="divisor"))
+    fam_mutated("point cert text vs valuation mismatch",
+                lambda m: m["localWitnesses"][0].update(
+                    squareCertificate="even valuation 2"))
 
     print("self-test: mutations are caught")
     good = synthetic_export(5, 2)

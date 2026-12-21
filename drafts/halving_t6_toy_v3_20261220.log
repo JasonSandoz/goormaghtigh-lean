@@ -1,0 +1,6 @@
+START t6 toy-batch v3 N100 cap600 2026-12-20T08:25:15Z PATH sage-env
+b1567fed29fb2a190903ba299c8d5ad651b07043438e6aaaace05777a3f8f4b6  drafts/t6_selmer_fast_v3.json
+stoll_q preflight t=6 s=3 kerSigmaDim=0 rankSigma=3 sigmaD0_nonzero=1 mode=toy_batch cond2_tag=q_computed N=100 floor=32 reps=[]
+stoll_q trust_floor T=32 N=100 loss_budget=68 (repricing: C7 priced N=90/100, C13 per SS2.2 formula)
+RESULT stoll_q_toy t=6 s=3 mu1_zero=1 mu_minus_z_sigmaD0=1 newton_e=11 newton_f=1 nprimes=1 pass=1 runtime_seconds=0.561
+EXIT:0

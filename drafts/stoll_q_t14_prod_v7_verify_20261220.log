@@ -1,0 +1,6 @@
+START t14 prod retry1 Q-verifier 2026-12-20T14:08:21Z
+44ae54628ee412b43aa3d2c1ca1ec646fa4209c4d85b1519a830968c244f1362  drafts/stoll_q_t14_export.json
+0f864e91596c1e99991647815ce8f467d81431b734a0db10f331dc8a031e97ee  drafts/stoll_q_verifier.py
+c98391f18d8e17e0efadddb762c130e90aa94416f91835960955a7a854dc022a  drafts/t14_selmer_fast_v3.json
+RESULT stoll_q_verifier t=14 s=6 rankSigma=6 cond2=1 claimed=1 excluded=0 consistent=1 ok=1
+VERIFY_EXIT:0

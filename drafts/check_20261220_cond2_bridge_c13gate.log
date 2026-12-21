@@ -1,0 +1,11 @@
+START cond2_bridge_c13gate 2026-12-20T15:08:50Z
+lean_path=/home/hatch/.elan/bin/lean
+f2709ae30b1bf2d0b51f55b6b2daf8a247d45568c010d60fdea8e9428e7284f4  drafts/h2_stoll_cond2_bridge.lean
+0730899ee11c69374c2b351cca04e8246a5b90bf1163112e76ccd3b3b44927b0  drafts/gen_cond2_bridge.py
+MemAvailable:     699456 kB
+mutations_pre_registered: none re-owed (header-only diff, theorem bodies byte-identical to bridge68 dd0514a3)
+
+real	0m34.413s
+user	0m26.511s
+sys	0m5.718s
+EXIT:0

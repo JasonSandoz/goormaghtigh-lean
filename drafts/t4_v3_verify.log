@@ -1,0 +1,9 @@
+04355027aa17d960faa6d4fa95fda38951b339a4d097bdb0e8322fc5e0ae676d  drafts/t4_selmer_fast_v3.gp
+5303c3648271689ef1898e58d3cc6925d41cf0dc41c548624c6a8ed55b3e8818  drafts/t4_selmer_fast_v3.json
+note: certify flag: CERTIFIED (mode=2, result=1)
+note: stollSigma sigmaCols=1 kerDim=1 s=1
+note: t=4 ambientDim=14 rank(M)=13 kerDim=1 threshold=1
+note: witness families: point=8, quadpair=1
+warning: 1 quadpair + 0 divpoly witness(es): square-in-extension certificate exporter-asserted (ideallog/Hensel); verifier recomputed shape + norm-square necessary condition (+ bounded Hensel re-search) only, beta in Im delta_v not independently rechecked
+drafts/t4_selmer_fast_v3.json: PASS (0 errors, 1 warnings)
+VERIFY_EXIT:0

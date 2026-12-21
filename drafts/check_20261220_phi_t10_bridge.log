@@ -1,0 +1,8 @@
+START phi_t10_lean cap600 reqFree=300Mi memGate=PASS
+sha256 9d857cb22edbcbb4e6add5da439bc43e426e8e7de8f88d082250c62c230a17c4
+avail_kb 349824
+
+
+wall_s 73.04
+peak_rss_kb 6014260
+EXIT:-9

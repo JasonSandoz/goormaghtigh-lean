@@ -1,0 +1,15 @@
+START t6 halving v3 N100 cap900 2026-12-20T08:25:40Z toy+calib PASS
+FAIL: Mumford invariant cannot be verified at guard precision: remainder vals=[-66, -68, -71, -71, -73], abs_precs=[-44, -46, -49, -49, -51]; Cantor arithmetic lost precision (ill-conditioned Mumford coordinates, e.g. near degree drop) -- rerun at higher N, do not widen tolerance
+stoll_q preflight t=6 s=3 kerSigmaDim=0 rankSigma=3 sigmaD0_nonzero=1 mode=tree cond2_tag=q_computed N=100 floor=32 reps=[4, 8, 12, 16, 20, 24, 28, 32]
+stoll_q trust_floor T=32 N=100 loss_budget=68 (repricing: C7 priced N=90/100, C13 per SS2.2 formula)
+EXIT:4
+RETRY t6 halving v3 N140 ladder+40 cap900 2026-12-20T08:25:57Z prev EXIT4 guard
+FAIL: Mumford invariant cannot be verified at guard precision: remainder vals=[-99, -102, -106, -107, -110], abs_precs=[-70, -73, -77, -78, -81]; Cantor arithmetic lost precision (ill-conditioned Mumford coordinates, e.g. near degree drop) -- rerun at higher N, do not widen tolerance
+stoll_q preflight t=6 s=3 kerSigmaDim=0 rankSigma=3 sigmaD0_nonzero=1 mode=tree cond2_tag=q_computed N=140 floor=32 reps=[4, 8, 12, 16, 20, 24, 28, 32]
+stoll_q trust_floor T=32 N=140 loss_budget=108 (repricing: C7 priced N=90/100, C13 per SS2.2 formula)
+EXIT:4
+RETRY2 t6 halving v3 N180 ladder+40 cap900 2026-12-20T08:26:45Z prev EXIT4 guard x2
+FAIL: halve: no minimal monic w in deg 0..5 produced a verified half (deg a=5, N=180, T=32); diagnostics: deg_w=0: inconsistent row 3: residual rhs val=3 abs_prec=145 (T=32); deg_w=1: inconsistent row 4: residual rhs val=3 abs_prec=120 (T=32); deg_w=2: inconsistent row 5: residual rhs val=3 abs_prec=118 (T=32); deg_w=3: inconsistent row 6: residual rhs val=6 abs_prec=114 (T=32); deg_w=4: inconsistent row 7: residual rhs val=3 abs_prec=114 (T=32); deg_w=5: PrecisionExhaustedError: trust floor violated (double(half candidate deg_w=5)): min_abs_prec=31 < T=2e+10=32 (t=6, N=180, loss_from_N=149); refusing before pairing consumption -- abort and rerun the whole tree at higher N (repricing ladder N += 40, max 2 reruns), do not widen tolerance and do not resume across N.  If the class is divisible (pairing vector 0) this is precision exhaustion -- rerun at higher N; a half that does not double back is never returned.
+stoll_q preflight t=6 s=3 kerSigmaDim=0 rankSigma=3 sigmaD0_nonzero=1 mode=tree cond2_tag=q_computed N=180 floor=32 reps=[4, 8, 12, 16, 20, 24, 28, 32]
+stoll_q trust_floor T=32 N=180 loss_budget=148 (repricing: C7 priced N=90/100, C13 per SS2.2 formula)
+EXIT:4

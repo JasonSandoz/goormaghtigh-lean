@@ -1,0 +1,10 @@
+START cond2_bridge_c7gate 2026-12-20T15:18:07Z
+lean_path=/home/hatch/.elan/bin/lean
+f9bfe6b579aec285e0e6c1b143c9b60a223f579767036ddfe158bcbb610c0d38  drafts/h2_stoll_cond2_bridge.lean
+MemAvailable:     875136 kB
+mutations_pre_registered: none re-owed header-only
+
+real	0m38.535s
+user	0m26.660s
+sys	0m6.579s
+EXIT:0

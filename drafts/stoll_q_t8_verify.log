@@ -1,0 +1,3 @@
+fca3a3c117652881d3ad82b1a43252afd7316bc7d0cc6b8786a7cc8635c57fb9  drafts/stoll_q_t8_export.json
+RESULT stoll_q_verifier t=8 s=3 rankSigma=3 cond2=1 claimed=1 excluded=0 consistent=1 ok=1
+VERIFY_EXIT:0

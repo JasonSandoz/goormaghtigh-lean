@@ -252,7 +252,17 @@ no Sage, no Coleman):
    `Q_2[z]/(g_{2t})` — design choice at implementation;
    precision bookkeeping is the risk, see friction).
    If divisible, find `s` with `s^2 ≡ (-c)^{deg a}(a - a_1 f_1)
-   (mod g_t)` in `Q_2[y]` (c = 1, g_t monic), solve the
+   (mod g_t)` in `Q_2[y]`, where Stoll's `c` is the leading
+   coefficient of `g_t`, i.e. **`c = 4`** (`g_t = 1 + 4Y + … +
+   4Y^{2t-1}`, not monic; correction per
+   `drafts/stoll_51_transcription.md` §2–§3, which transcribes
+   Prop. 5.1/(5.1)–(5.3) and defines `a_1, f_1, u, v, w, r`).
+   `c = 4` is square-equivalent to `c = 1`
+   (`(-4)^d = (-1)^d (2^d)^2`, `d = deg a`: same half, `s, u, v`
+   rescaled by `2^d`), but mixing normalisations is a
+   precision/bookkeeping hazard over `Q_2`; implement the true
+   `c = 4` normalisation and declare it in the code/export
+   header (transcription §3.2, §6). Solve the
    congruence system (5.1) for `(u,v,w)`, half is
    `Q = [w, r]`. All halves: `s` up to sign and
    `J(Q_2)[2]`-translates; `J(Q_2)[2]` here: 2-torsion

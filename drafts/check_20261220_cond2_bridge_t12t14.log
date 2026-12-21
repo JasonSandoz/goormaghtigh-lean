@@ -1,0 +1,10 @@
+file: drafts/h2_stoll_cond2_bridge.lean
+lean_path: /home/hatch/.elan/bin/lean
+2026-12-20T14:47:57Z
+c4ce01802c420cbf211972fef6c6e9719fb941d81bb0aec6246b1b4232d7bf65  drafts/h2_stoll_cond2_bridge.lean
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+               total        used        free      shared  buff/cache   available
+Mem:           7.8Gi       7.2Gi       183Mi        67Mi       737Mi       579Mi
+Swap:          1.0Gi       401Mi       622Mi
+EXIT:0
+elapsed_seconds: 36

@@ -1,0 +1,11 @@
+0f3c84848cc55a117b274b64786f2270fff6981784ec7abd318d4d05849d712f  drafts/t12_selmer_fast_v3.gp
+b5efe3fdce4bffca7ee11592c438222ec41a0c42123e195261d9915a1c21fb01  drafts/t12_selmer_fast_v3.json
+note: certify flag: GRH-CONDITIONAL (mode=0, result=0)
+note: stollSigma sigmaCols=7 kerDim=7 s=7
+note: t=12 ambientDim=39 rank(M)=32 kerDim=7 threshold=9
+note: witness families: point=21, quadpair=6, divpoly=5
+warning: class/units GRH-CONDITIONAL: dim Sel conclusion stays conditional
+warning: fieldDisc has a large cofactor not resolved against S by trial division; check ramified support in the CAS log
+warning: 6 quadpair + 5 divpoly witness(es): square-in-extension certificate exporter-asserted (ideallog/Hensel); verifier recomputed shape + norm-square necessary condition (+ bounded Hensel re-search) only, beta in Im delta_v not independently rechecked
+drafts/t12_selmer_fast_v3.json: PASS (0 errors, 3 warnings)
+VERIFY_EXIT:0
