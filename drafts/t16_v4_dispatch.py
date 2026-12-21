@@ -77,7 +77,9 @@ BRANCH = "Goormaghtigh.goormaghtigh_conjecture.R1.H2"
 PRIMES = "2,3,7,101,107,8651143,3093114177462977494686107993820441047204845537"
 
 PINS = {
-    EXPORTER: "2a12160dd66bb00dbc0ef0e99ea62b3b25873db663ccc1e020f2cbd7df8b1dc1",
+    # exporter pin updated 2026-12-21: getwalltime timing fix
+    # (gettime resets per call; swarm111_t17_iso_failure_diag S3)
+    EXPORTER: "12b96c51fded234827f7a5f938520cd17f774a63c04f0504847f0c708c037979",
     VERIFIER: "b0970c542a4b42ea37a96c625dc03f8bea73c1d7e360f5ada07640be0e1ffacd",
     V3_JSON: "dc65c5c4fe9f9ca309f719a1c59afaf7f5806b2c76dac3cd864b2ff0e28bbe3a",
 }

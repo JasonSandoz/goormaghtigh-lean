@@ -37,7 +37,7 @@
 \\   on the generated file before queueing any CAS run.
 
 default(parisize, 4000000000);
-stage(name) = { my(t=gettime()); print("stage ", name, " ms=", t-TSTAGE, " total_ms=", t-T0); TSTAGE=t; };
+stage(name) = { my(t=getwalltime()); print("stage ", name, " ms=", t-TSTAGE, " total_ms=", t-T0); TSTAGE=t; };
 fail(msg) = { print("RESULT t16_selmer FAIL ", msg); error(msg); };
 assert(c, msg) = if(!c, fail(msg));
 fcurve(y) = 1 + 4*sum(i=1,31,y^i);
@@ -112,7 +112,7 @@ henselSquareCert(P,R,p) = {
 exactCacheKeys=[]; exactCacheData=[];
 exactCertAccepted=0; exactTests=0; exactMs=0;
 exactSquareCert(P,R,p) = {
-  my(t0=gettime(), key=[Vec(P),p], idx=0, out=1);
+  my(t0=getwalltime(), key=[Vec(P),p], idx=0, out=1);
   exactTests++;
   for(i=1,#exactCacheKeys,
     if(exactCacheKeys[i]==key, idx=i; break));
@@ -148,7 +148,7 @@ exactSquareCert(P,R,p) = {
     if(v%2!=0, out=0; break);
     my(lg=ideallog(nfL,alpha/pi^v,bid));
     if(vecmax(lg%2)!=0, out=0; break));
-  exactMs+=gettime()-t0;
+  exactMs+=getwalltime()-t0;
   out;
 };
 t16v4toy() = {
@@ -931,7 +931,7 @@ trueRowSearch(vi,p,rows0,betas0,betacoords0,wits0,target,globalRows0) = {
 };
 
 main() = {
-T0 = gettime(); TSTAGE = T0;
+T0 = getwalltime(); TSTAGE = T0;
 
 
 

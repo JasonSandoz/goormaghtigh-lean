@@ -37,6 +37,20 @@ EXIT:0 (GP false-green). isoUsed>0 or exactCertAccepted=0
 = finding, quote kerDimUpper, cond2 halving stays locked.
 GRH label unchanged by v4. Closes no leaf.
 
+Diag slot (swarm111 route A, after GHA 50896493486: isoUsed=2,
+exact 0/63, exactMs=-72318 gettime bug): --run-diag-slot runs
+toy + exporter with T17V4_DIAG=1 (getwalltime fix; exact also on
+the 7 Hensel-accepted p=2 controls, 63+7=70<=120 cap, no raise;
+one exactDiag rejection-reason line per exact test) + verifier.
+Diag acceptance is NOT accept(): isoUsed=2 / exactCertAccepted=0
+expected, B2a warning allowed. ok=1 means diag complete
+(controlTests=7, exactDiag lines=exactTests, exactMs>=0,
+verifier PASS 0 errors); verdict field carries the finding:
+genuine_routeA_closed (controls 7/7, exactCertAccepted=0) /
+bug_localised_production_shape (any control rejects) /
+unexpected_exact_accept. Dispatch: same heavy-slot command with
+args="--run-diag-slot" (caps unchanged 120/900/300, inner1500).
+
 Exit: 0 ok, 2 refusal, 1 slot failure. RESULT last always.
 """
 
@@ -55,8 +69,8 @@ ROOT = Path(__file__).resolve().parent.parent
 EXPORTER = ROOT / "drafts" / "t17_selmer_fast_v4.gp"
 VERIFIER = ROOT / "drafts" / "verify_t17_v4.py"
 OUT = ROOT / "drafts" / "t17_selmer_fast_v4.json"
-EXPORTER_PIN = ("548ad0fdc1d074b05edc93e0753cbd0022f583752"
-                "ed13aa2183fc69a3b4e8f14")
+EXPORTER_PIN = ("d54c274906f47c57b9205fa7c9f7ece5d2034010"
+                "7bbdfc283fbd7ac18605a1d6")
 VERIFIER_PIN = ("a4d4c2c73ddbb0ffa1f1f0f292646a2e759fc3df"
                 "69248dfdbc8ec4dffee84ddb")
 TOY_CAP, EXPORTER_CAP, VERIFIER_CAP = 120, 900, 300
@@ -249,6 +263,108 @@ def run_slot():
     return 0
 
 
+def diag_accept(f, exp_out, ver_out):
+    """Diag completeness failures ([] = diag complete) + verdict.
+    Finding itself (controls pass/fail) is verdict, not failure."""
+    bad = []
+    def req(cond, msg):
+        if not cond:
+            bad.append(msg)
+    tests, ms = iget(f, "exactTests"), iget(f, "exactMs")
+    ctl = iget(f, "exactControlTests")
+    ctl_ok = iget(f, "exactControlAccepted")
+    acc = iget(f, "exactCertAccepted")
+    req(tests is not None and 1 <= tests <= 120, "exactTests")
+    req(ms is not None and ms >= 0, "exactMs<0/absent")
+    req(ctl == 7, f"exactControlTests={ctl}!=7")
+    req(ctl_ok is not None and 0 <= ctl_ok <= 7,
+        "exactControlAccepted absent")
+    req(acc is not None and acc >= 0, "exactCertAccepted absent")
+    lines = [ln for ln in exp_out.splitlines()
+             if ln.startswith("exactDiag ")]
+    req(tests is not None and len(lines) == tests,
+        f"exactDiag lines {len(lines)}!=exactTests {tests}")
+    req(sum("tag=control" in ln for ln in lines) == 7,
+        "control diag lines!=7")
+    req(all("reason=" in ln and "comps=" in ln
+            and "v2NormA=" in ln for ln in lines),
+        "diag line missing reason/comps/v2NormA")
+    req(re.search(r": PASS \(0 errors, \d+ warnings\)",
+                  ver_out) is not None, "verifier not PASS/0err")
+    req("ERROR:" not in ver_out, "verifier ERROR line")
+    if ctl_ok is not None and ctl_ok < 7:
+        verdict = "bug_localised_production_shape"
+    elif acc:
+        verdict = "unexpected_exact_accept"
+    else:
+        verdict = "genuine_routeA_closed"
+    reasons = {}
+    for ln in lines:
+        m = re.search(r"reason=(\w+)", ln)
+        if m:
+            reasons[m.group(1)] = reasons.get(m.group(1), 0) + 1
+    return bad, verdict, reasons
+
+
+def run_diag_slot():
+    bad = gate()
+    if bad:
+        result("run-diag-slot", 0, bad)
+        return 2
+    gp = shutil.which("gp")
+    if not gp:
+        result("run-diag-slot", 0, "gp not on PATH")
+        return 2
+    rc, out = run([gp, "-q", str(EXPORTER.relative_to(ROOT))],
+                  TOY_CAP, {"T17V4_TOY": "1"})
+    if rc != 0 or "RESULT t17_v4_toy pass=1" not in out \
+            or "stage " in out:
+        result("run-diag-slot", 0, f"toy gate rc={rc}")
+        return 1
+    if OUT.exists():
+        OUT.unlink()
+    rc, out = run([gp, "-q", str(EXPORTER.relative_to(ROOT))],
+                  EXPORTER_CAP, {"T17V4_DIAG": "1"})
+    f = parse_result(out)
+    if rc != 0 or f is None:
+        result("run-diag-slot", 0,
+               f"exporter rc={rc} result={bool(f)}")
+        return 1
+    if not OUT.exists():
+        result("run-diag-slot", 0, "JSON absent")
+        return 1
+    print(f"json sha256={sha256(OUT)}", flush=True)
+    try:
+        data = json.loads(OUT.read_text())
+    except (OSError, ValueError) as e:
+        result("run-diag-slot", 0, f"JSON unparsable {e}")
+        return 1
+    if data.get("t") != 17:
+        result("run-diag-slot", 0, "json t!=17")
+        return 1
+    rc, vout = run([sys.executable,
+                    str(VERIFIER.relative_to(ROOT)),
+                    str(OUT.relative_to(ROOT))], VERIFIER_CAP)
+    if rc != 0:
+        result("run-diag-slot", 0, f"verifier rc={rc}")
+        return 1
+    bad, verdict, reasons = diag_accept(f, out, vout)
+    if bad:
+        result("run-diag-slot", 0, "diag " + ";".join(bad))
+        return 1
+    result("run-diag-slot", 1,
+           extra=f" verdict={verdict}"
+                 f" kerDim={f.get('kerDim')}"
+                 f" kerDimUpper={f.get('kerDimUpper')}"
+                 f" isoUsed={f.get('isoUsed')}"
+                 f" exactCertAccepted={f['exactCertAccepted']}"
+                 f" exactTests={f['exactTests']}"
+                 f" exactMs={f['exactMs']}"
+                 f" control={f['exactControlAccepted']}/7"
+                 f" reasons={reasons} GRH=1 closes=0")
+    return 0
+
+
 def self_test():
     fake = ("RESULT t17_selmer cert=exact-component-v4 kerDim=5 "
             "isoUsed=0 exactCertAccepted=3 gate=PASS_threshold\n")
@@ -294,8 +410,33 @@ def self_test():
     bad_prov["provenance"]["script"] = \
         "drafts/t17_selmer_fast_v3.gp"
     assert accept(f, bad_prov, exp, ver)
+    diag_lines = "".join(
+        f"exactDiag tag=control m=3 coeffs=[0,0,0,1] out=1 "
+        f"reason=accept comps=[[3,1,1,0,[0]]] v2NormA=0 ms=1\n"
+        for _ in range(7)) + "".join(
+        f"exactDiag tag=hensel_fail m=4 coeffs=[0,0,0,0,1] out=0 "
+        f"reason={'valuation_odd' if i % 2 else 'unit_class'} "
+        f"comps=[[4,1,1,1,[]]] v2NormA=2 ms=1\n"
+        for i in range(63))
+    df = dict(f, exactTests="70", exactMs="5000",
+              exactCertAccepted="0", exactControlTests="7",
+              exactControlAccepted="7")
+    bad, verdict, reasons = diag_accept(df, diag_lines, ver)
+    assert bad == [] and verdict == "genuine_routeA_closed", \
+        (bad, verdict)
+    assert reasons == {"accept": 7, "valuation_odd": 31,
+                       "unit_class": 32}, reasons
+    bad, verdict, _ = diag_accept(
+        dict(df, exactControlAccepted="6"), diag_lines, ver)
+    assert bad == [] and \
+        verdict == "bug_localised_production_shape", (bad, verdict)
+    for mf, mout in ((dict(df, exactControlTests="6"), diag_lines),
+                     (dict(df, exactMs="-1"), diag_lines),
+                     (df, diag_lines.replace("exactDiag", "x", 1))):
+        assert diag_accept(mf, mout, ver)[0], "diag mutation ok"
     result("self-test", 1,
-           extra=f" mutations={2 + len(muts) + 1} gate_checked=1")
+           extra=f" mutations={2 + len(muts) + 1} gate_checked=1"
+                 f" diag_fixtures=5")
     return 0
 
 def main():
@@ -304,22 +445,29 @@ def main():
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--self-test", action="store_true")
     ap.add_argument("--run-slot", action="store_true")
+    ap.add_argument("--run-diag-slot", action="store_true")
+    ap.add_argument("--print-diag", action="store_true")
     a = ap.parse_args()
     if a.self_test:
         return self_test()
     if a.run_slot:
         return run_slot()
+    if a.run_diag_slot:
+        return run_diag_slot()
+    mode = ("print-diag" if a.print_diag else
+            "print" if a.print_ else "check")
     bad = gate()
     if bad:
-        result("print" if a.print_ else "check", 0, bad)
+        result(mode, 0, bad)
         return 2
-    if a.print_:
+    if a.print_ or a.print_diag:
+        slot_args = "--run-diag-slot" if a.print_diag else "--run-slot"
         print("gh workflow run heavy-slot.yml \\\n"
               "  --ref Goormaghtigh.goormaghtigh_conjecture.R1.H2 \\\n"
               "  -f kind=python -f target=drafts/t17_v4_dispatch.py \\\n"
-              "  -f args=\"--run-slot\" \\\n"
+              f"  -f args=\"{slot_args}\" \\\n"
               "  -f inner_timeout_seconds=1500 -f timeout_minutes=60")
-    result("print" if a.print_ else "check", 1)
+    result(mode, 1)
     return 0
 
 
