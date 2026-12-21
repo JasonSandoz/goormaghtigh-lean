@@ -187,22 +187,50 @@ theorem cantorPrecision_ge_two (vpM : Nat) :
   unfold cantorPrecision
   omega
 
+/-- Ramified disk at p = 3 (swarm97): the reduction class
+    of D_ram = [(r, 0) - infinity], r = 2 mod 3, has exact
+    order m_D = 2, so v_3(m_D) = 0 and the c0 precision
+    exponent is cantorPrecision 0 = 2, i.e. precision 3^2.
+    The order statement itself is the CantorOrder field at
+    instantiation; only this arithmetic is proved here. -/
+theorem ramified_cantorPrecision :
+    cantorPrecision 0 = 2 := rfl
+
+theorem ramified_precision :
+    3 ^ cantorPrecision 0 = 9 := by decide
+
+/-- Mod 3^2 linearisation applies on the ramified disk:
+    exponent_ge_two at p = 3, k = v_3(2) = 0, m = 2. -/
+theorem ramified_exponent_ge_two : 2 ≤ 2 - 0 :=
+  exponent_ge_two (by decide) (by decide) (by decide)
+
 structure ExtensionByMultiple
     (p m : Nat)
     (CantorOrder LogIndependent C0Valuation : Prop) where
   hp : 3 ≤ p
   hm : 1 ≤ m
-  /-- Sub-debt: m kills the named reduction class,
-      verified by Cantor double-and-add in F_p[y].  When
-      p divides m the precision lifts to p^(v_p(m)+2). -/
+  /-- Sub-debt: m kills the named reduction class Dbar,
+      where D = [P_disk - infinity] for the named disk
+      (infinity-centring, swarm97 section 1), verified by
+      Cantor double-and-add in F_p[y] with the exactness
+      certificate of swarm97 section 4.3.  The m in this
+      statement is the same m as in the type; when p
+      divides m the precision lifts to p^(v_p(m)+2). -/
   cantor_order : CantorOrder
-  /-- Sub-debt: (1/m) log(m D) independent of m. -/
+  /-- Sub-debt: (1/m) log(m D) independent of the chosen
+      killing multiple.  Nontrivial exactly when m > 1;
+      it may not be discharged by an m = 1 specialisation
+      on a disk whose m_D > 1. -/
   log_independent : LogIndependent
-  /-- Sub-debt: c0 = 0 on a known-point disk, c0 nonzero
-      valuation on a zero-point disk, at the precision
-      above.  Normalisation matters: a series 1 + z has
-      c0 a unit and a zero, so coefficient valuations are
-      owed, never inferred from shape alone. -/
+  /-- Sub-debt: c0 clause for the named disk, at precision
+      p^(v_p(m)+2).  Known rational-point disk: c0 = 0.
+      Zero-point disk: c0 nonzero valuation.  Ramified
+      Weierstrass disk: neither clause by default (see
+      InstancePackage); the actual normalised coefficient
+      valuation at the stated precision is owed.
+      Normalisation matters: a series 1 + z has c0 a unit
+      and a zero, so coefficient valuations are owed,
+      never inferred from shape alone. -/
   c0_valuation : C0Valuation
 
 /-! ## Gate kinds
@@ -242,7 +270,7 @@ theorem alpha0_check_range_empty (p : Nat) :
 
 p = 3 is good when 3 does not divide t.  f_t(y) mod 3 is
 R_{2t}(y) mod 3 shape; f_t(0) = 1, f_t(1) = 8t - 3,
-f_t(-1) = 3 shape values give the disk table.  Only the
+f_t(-1) = -3 shape values give the disk table.  Only the
 arithmetic is proved; disk closure is discharge. -/
 
 /-- f_t(1) = 8t - 3, Nat form for t at least 1. -/
@@ -253,10 +281,13 @@ theorem fAtOne_t8 : fAtOne 8 = 61 := by decide
 theorem fAtOne_t13 : fAtOne 13 = 101 := by decide
 
 /-- Mod 3 residues: t7 f(1) = 2 non-square, t8 f(1) = 1
-    square, C13 f(1) = 2 non-square.  Hence smooth F_3
-    disks: t7 and C13 only (0, ±1) known points plus
-    Weierstrass (-1, 0); t8 adds (1, ±1) zero-point disks
-    needing cond1 c0 nonzero or cond2. -/
+    square, C13 f(1) = 2 non-square.  Hence F_3 disks:
+    t7 and C13 only (0, ±1) known rational points plus
+    the ramified centre (2, 0), i.e. (-1, 0) mod 3, whose
+    Q_3 Weierstrass lift (r, 0), r = 2 mod 3, is not a
+    rational point (at y = -1, X^2 = f_t(-1) = -3); t8
+    adds (1, ±1) zero-point disks needing cond1 c0
+    nonzero or cond2. -/
 theorem fAtOne_mod3_t7 : fAtOne 7 % 3 = 2 := by decide
 theorem fAtOne_mod3_t8 : fAtOne 8 % 3 = 1 := by decide
 theorem fAtOne_mod3_t13 : fAtOne 13 % 3 = 2 := by decide
@@ -272,23 +303,55 @@ theorem three_not_dvd_t7 : 7 % 3 = 1 := by decide
 theorem three_not_dvd_t8 : 8 % 3 = 2 := by decide
 theorem three_not_dvd_t13 : 13 % 3 = 1 := by decide
 
-/-- Instance package: formal group, symmetric log,
-    extension, and gate at one named t, p = 3.  Fields
-    stay separate; no instance is constructed here. -/
+/-- Disk kind at p = 3 (swarm97 section 2).  One
+    InstancePackage per disk (shape A): the gate triple
+    (e, V, kind) and the Cantor order m_D are per-disk
+    data, so a single package is never a whole curve. -/
+inductive DiskKind where
+  | infinity
+  | knownPoint
+  | ramifiedWeierstrass
+  | zeroPoint
+  deriving DecidableEq
+
+/-- Instance package for ONE named disk at one named t,
+    p = 3: formal group, symmetric log, extension, gate.
+    D_disk = [P_disk - infinity] (infinity-centring) and
+    mD is the exact order of its reduction class in
+    J(F_3); CantorOrder, LogIndependent and C0Valuation
+    must all be stated for that D_disk and that mD, at
+    c0 precision 3^(v_3(mD)+2).  On a ramified disk
+    mD = 2 (hmD_ramified), v_3(mD) = 0, precision 3^2
+    (ramified_precision), and C0Valuation is NOT the
+    known-point c0 = 0 clause: for t7_ram, centre
+    (2, 0) = (-1, 0) mod 3, it must state the actual
+    normalised c0 valuation at precision 3^2 for the
+    Q_3 Weierstrass lift (r, 0), r = 2 mod 3, with any
+    vanishing proved from that lift / series, never
+    from a rational known point (none exists there).
+    Fields stay separate; no instance is constructed
+    here, and no disk is closed by this package alone. -/
 structure InstancePackage
-    (t : Nat)
+    (t mD : Nat) (disk : DiskKind)
     (HenselW OmegaIntegral SigmaValuation
       PowerSumValuation AbelTrace LogHomomorphism
       CantorOrder LogIndependent C0Valuation
       FiniteChecks TailDominance AtMostEZeros : Prop)
     (e V : Nat) (kind : GateKind) where
+  /-- Ramified disks have m_D = 2 exactly (swarm97
+      section 3: div(y - r) = 2(r, 0) - 2 infinity and
+      Mumford u = y - 2 /= 1).  For other disk kinds this
+      field is discharged by constructor discrimination;
+      their mD values come from swarm97 section 4. -/
+  hmD_ramified :
+    disk = DiskKind.ramifiedWeierstrass -> mD = 2
   formal_group :
     FormalGroupAtInfinity t (t - 1) 3 HenselW OmegaIntegral
   symmetric_log :
     SymmetricPowerLog (t - 1) 3 SigmaValuation
       PowerSumValuation AbelTrace LogHomomorphism
   extension :
-    ExtensionByMultiple 3 1 CantorOrder LogIndependent
+    ExtensionByMultiple 3 mD CantorOrder LogIndependent
       C0Valuation
   gate :
     NewtonGate 3 e V kind FiniteChecks TailDominance
@@ -297,12 +360,12 @@ structure InstancePackage
 /-- Projection: an instance package yields its gate.
     Nothing stronger is licensed without discharge. -/
 theorem instance_gate
-    {t e V : Nat} {kind : GateKind}
+    {t mD e V : Nat} {disk : DiskKind} {kind : GateKind}
     {HenselW OmegaIntegral SigmaValuation
       PowerSumValuation AbelTrace LogHomomorphism
       CantorOrder LogIndependent C0Valuation
       FiniteChecks TailDominance AtMostEZeros : Prop}
-    (pkg : InstancePackage t HenselW OmegaIntegral
+    (pkg : InstancePackage t mD disk HenselW OmegaIntegral
       SigmaValuation PowerSumValuation AbelTrace
       LogHomomorphism CantorOrder LogIndependent
       C0Valuation FiniteChecks TailDominance
@@ -310,5 +373,23 @@ theorem instance_gate
     NewtonGate 3 e V kind FiniteChecks TailDominance
       AtMostEZeros :=
   pkg.gate
+
+/-- Projection: an instance package yields its per-disk
+    extension at its own mD.  Nothing stronger is
+    licensed without discharge. -/
+theorem instance_extension
+    {t mD e V : Nat} {disk : DiskKind} {kind : GateKind}
+    {HenselW OmegaIntegral SigmaValuation
+      PowerSumValuation AbelTrace LogHomomorphism
+      CantorOrder LogIndependent C0Valuation
+      FiniteChecks TailDominance AtMostEZeros : Prop}
+    (pkg : InstancePackage t mD disk HenselW OmegaIntegral
+      SigmaValuation PowerSumValuation AbelTrace
+      LogHomomorphism CantorOrder LogIndependent
+      C0Valuation FiniteChecks TailDominance
+      AtMostEZeros e V kind) :
+    ExtensionByMultiple 3 mD CantorOrder LogIndependent
+      C0Valuation :=
+  pkg.extension
 
 end FormalGroupLog
