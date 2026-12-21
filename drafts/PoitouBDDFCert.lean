@@ -4,7 +4,8 @@ import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Algebra.Order.Chebyshev
 import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Data.Rat.Floor
-import Mathlib.Data.Real.Basic
+import Mathlib.Algebra.Order.Archimedean.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.NumberTheory.NumberField.Basic
 import Mathlib.Order.Interval.Finset.Basic
 import Mathlib.Tactic.Linarith
@@ -220,6 +221,7 @@ theorem R0_sub_autocorr_le_sq (M : ℕ) (g : Fin M → ℕ) (k : ℕ) :
         ∑ r ∈ Finset.range k,
           (extG M g (z + (r : ℤ) + 1) - extG M g (z + (r : ℤ))) := by
     intro z
+    clear hLHS
     induction k with
     | zero => simp
     | succ n ih =>
@@ -232,7 +234,7 @@ theorem R0_sub_autocorr_le_sq (M : ℕ) (g : Fin M → ℕ) (k : ℕ) :
           (extG M g (z + (r : ℤ) + 1) - extG M g (z + (r : ℤ))) ^ 2 := by
     intro z
     rw [htelescope z]
-    have hcs := Finset.sq_sum_le_card_mul_sum_sq
+    have hcs := _root_.sq_sum_le_card_mul_sum_sq
       (s := Finset.range k)
       (f := fun r => extG M g (z + (r : ℤ) + 1) - extG M g (z + (r : ℤ)))
     simpa [Finset.card_range] using hcs
@@ -350,7 +352,7 @@ theorem one_sub_fStep_le (M : ℕ) (g : Fin M → ℕ) (h : ℚ)
   simp only [max_eq_right hx]
   set t : ℝ := x / (h : ℝ)
   set k : ℕ := Nat.floor t
-  set theta : ℝ := t - (k : ℝ)
+  set theta : ℝ := t - (k : ℝ) with htheta_def
   have ht_nn : 0 ≤ t := div_nonneg hx (by exact_mod_cast le_of_lt hh)
   have htheta_nn : 0 ≤ theta := sub_nonneg.mpr (Nat.floor_le ht_nn)
   have htheta_le : theta ≤ 1 := by
@@ -375,10 +377,11 @@ theorem one_sub_fStep_le (M : ℕ) (g : Fin M → ℕ) (h : ℚ)
     linarith
   have hpoly :
       (1 - theta) * (k : ℝ) ^ 2 + theta * ((k + 1 : ℕ) : ℝ) ^ 2 ≤ t + t ^ 2 := by
-    have hk_eq : (k : ℝ) = t - theta := by unfold_let theta; ring
+    have hk_eq : (k : ℝ) = t - theta := by rw [htheta_def]; ring
     have hcast : ((k + 1 : ℕ) : ℝ) = t - theta + 1 := by push_cast; linarith
+    have hk_nn : (0 : ℝ) ≤ (k : ℝ) := Nat.cast_nonneg k
     rw [hk_eq, hcast]
-    nlinarith
+    nlinarith [hk_nn, sq_nonneg theta, htheta_nn, htheta_le]
   calc (1 - theta) * (1 - (fRat M g k : ℝ)) + theta * (1 - (fRat M g (k + 1) : ℝ))
       ≤ ((1 - theta) * (k : ℝ) ^ 2 + theta * ((k + 1 : ℕ) : ℝ) ^ 2) *
           (1 - (fRat M g 1 : ℝ)) := hcomb
@@ -456,7 +459,7 @@ theorem atanhLowerAux_nonneg (u u2 cur : ℚ) (hu2 : 0 ≤ u2) (hcur : 0 ≤ cur
     unfold atanhLowerAux
     apply add_nonneg
     · positivity
-    · exact ih (cur * u2) (k + 1) (mul_nonneg hcur hu2)
+    · exact ih (cur * u2) (mul_nonneg hcur hu2) (k + 1)
 
 theorem atanhLower_nonneg (u : ℚ) (hu : 0 ≤ u) (terms : ℕ) :
     0 ≤ atanhLower u terms :=
