@@ -43,7 +43,7 @@ W_all counts every non-S ideal as certified split: certified=0,
 delta_paid=0, GRH whole.  Margin>0 is necessary, not sufficient:
 gate is alpha/pairing witnesses at rho>=rho_needed + Poitou in Lean.
 
-THRESHOLDS: T optimised on grid [8,120] (decoupled, T >> log B0
+THRESHOLDS: T optimised on grid [8,320] (optimum scales ~d^(1/3); grid-edge T at 120 for d>=64 was an artefact) (decoupled, T >> log B0
 allowed) minimising log B0* for margin>=+2.  If margin>=+2 already
 at CAP, B0* is MEASURED (first ideal norm where cumulative actual
 W crosses ceil+2; B0*_margin0 likewise).  If not, B0* is
@@ -155,6 +155,33 @@ def gp_ideals(n, primes):
     return res
 
 
+def gp_s_ideals(n, primes):
+    """[(p,fdeg)] prime ideals above S primes via idealprimedec
+    (valid even when p|index, e.g. t15 p=3); checksum sum e*f=n."""
+    if not primes:
+        return []
+    body = "".join(
+        "my(pr=idealprimedec(nf,%d));"
+        "for(i=1,#pr,print(%d,\",\",pr[i].f,\",\",pr[i].e));" % (p, p)
+        for p in primes)
+    prog = ("default(parisize,200000000);\n"
+            "main()={my(g=x^%d+4*sum(i=0,%d,x^i),nf=nfinit(g));%s};"
+            "\nmain();\nquit;\n" % (n, n - 1, body))
+    out = subprocess.run([find_gp(), "-q"], input=prog,
+                         capture_output=True, text=True, timeout=900)
+    assert out.returncode == 0, out.stderr[:500]
+    res, tot = [], {}
+    for line in out.stdout.splitlines():
+        parts = line.strip().split(",")
+        if len(parts) != 3 or not all(v.isdigit() for v in parts):
+            continue
+        p, fdeg, exp = (int(v) for v in parts)
+        tot[p] = tot.get(p, 0) + fdeg * exp
+        res.append((p, fdeg))
+    assert set(tot) == set(primes) and all(v == n for v in tot.values()), tot
+    return res
+
+
 def gp_sweep(n, cap):
     prog = ("main()={my(g=x^%d+4*sum(i=0,%d,x^i));"
             "forprime(p=3,%d,my(f=factormod(g,p));"
@@ -210,7 +237,9 @@ def load(t):
     e = json.loads((ROOT / "drafts" / fname).read_text())
     n = e["degree"]
     assert e["t"] == t and n == 2 * t - 1, (t, e["t"], n)
-    assert e["index"] & (e["index"] - 1) == 0, (t, e["index"])  # 2-power
+    # index need not be a 2-power (t13: 2^12*269, t15: 2^14*3):
+    # sweep excludes p|index (Dedekind fails there, skip-safe);
+    # S ideals use idealprimedec, valid regardless of index.
     B = e["threshold"] - e["kerDimUpper"]
     logD = math.log(abs(int(e["fieldDisc"])))
     rd = math.exp(logD / n)
@@ -228,9 +257,7 @@ def s_weight(F, T):
     key = (F["n"], tuple(F["s_fin"]))
     if key not in _S_CACHE:
         odd = [p for p in F["s_fin"] if 2 < p <= S_FACTORMOD_MAX]
-        for p in odd:
-            assert F["index"] % p != 0
-        idls = [(2, 1)] + gp_ideals(F["n"], odd)
+        idls = [(2, 1)] + gp_s_ideals(F["n"], odd)
         _S_CACHE[key] = (idls, ideal_terms(idls, 10 ** 30))
     idls, (Qs, xs, cs) = _S_CACHE[key]
     w = float(weights(Qs, xs, cs, T).sum())
@@ -276,11 +303,11 @@ def threshold(F, Qs, xs, cs, cap, T, target_margin):
 def run_t(t, cap):
     F = load(t)
     idls = [(p, f) for p, f in gp_sweep(F["n"], cap)
-            if p not in F["s_fin"]]
+            if p not in F["s_fin"] and F["index"] % p != 0]
     Qs, xs, cs = ideal_terms(idls, cap)
     deg1 = sum(1 for p, f in idls if f == 1)
     best = None
-    for T in list(range(8, 121, 2)):
+    for T in list(range(8, 321, 4)):
         logB0, meas, marg, wS, ceil_b, ceil_e = threshold(
             F, Qs, xs, cs, cap, float(T), 2.0)
         if best is None or logB0 < best[0]:
