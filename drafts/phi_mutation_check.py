@@ -461,20 +461,24 @@ def emit_mutations(data, outdir):
                          "(drift; re-register card, never improvise)"
                          % (data["sha256"], BRIDGE_SHA256_PIN))
     os.makedirs(outdir, exist_ok=True)
-    written = []
+    # Preflight every anchor and target before writing any file, so a
+    # refusal never leaves a partial mutation set behind.
+    plan = []
     for name in ("m1", "m2", "m3", "m4", "m5"):
         old, new, count, append = TEXT_MUTATIONS[name]
-        text = data["text"]
-        found = text.count(old)
+        found = data["text"].count(old)
         if found != count:
             raise SystemExit("REFUSE emit %s: anchor count %d != %d"
                              % (name, found, count))
-        mutated = text.replace(old, new)
-        if append:
-            mutated += append
         path = os.path.join(outdir, "phi_%s.lean" % name)
         if os.path.exists(path):
             raise SystemExit("REFUSE emit: %s exists (no overwrite)" % path)
+        mutated = data["text"].replace(old, new)
+        if append:
+            mutated += append
+        plan.append((name, path, mutated))
+    written = []
+    for name, path, mutated in plan:
         with open(path, "x") as fh:
             fh.write(mutated)
         written.append((name, path,
