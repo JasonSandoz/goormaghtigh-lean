@@ -70,6 +70,8 @@ UNTOUCHED = [  # steps 7/4 debts must survive step 6 verbatim
 
 def transform(text):
     """Pure step-6 transform; raises SystemExit (no write) on any drift."""
+    if base.APPLIED[STEP] in text:
+        raise SystemExit(f"STOP step {STEP} already applied; no write")
     before = base.field_count(text)
     if before != 10:
         raise SystemExit(f"STOP pre-state fields={before}, want 10; no write")
@@ -138,9 +140,11 @@ def self_test():
             assert "anchor count 0" in str(e), e
         assert t.read_text() == drift
         # Mutation 3: wrong pre-state field count refused.
-        t.write_text(applied)
+        nine = src.replace("\n  curve_A :", "\n  curve_A_drift :", 1)
+        assert base.field_count(nine) == 9
+        t.write_text(nine)
         try:
-            transform(applied)
+            transform(nine)
             raise AssertionError("9-field pre-state not refused")
         except SystemExit as e:
             assert "want 10" in str(e), e

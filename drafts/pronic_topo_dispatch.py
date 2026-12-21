@@ -66,8 +66,47 @@ def result(mode, ok, fail="none"):
           flush=True)
 
 
+# Tactic -> providing Mathlib module. Run 50854066306 burned the
+# 96s bootstrap then died at module 1/9: quad_ideal_bridge uses
+# linear_combination 6x but imports only NormNum/Linarith/Ring/
+# Parity (unknown tactic :329/:368/:426/:453). Lint in preflight,
+# before bootstrap/build, with the exact one-line remedy. A tactic
+# counts as provided if imported directly or via a local module
+# imported (transitively) by the file.
+TACTIC_IMPORTS = {"linear_combination": "Mathlib.Tactic.LinearCombination"}
+
+
+def tactic_import_lint(modules):
+    import re
+    def imports_of(mod, seen=None):
+        seen = set() if seen is None else seen
+        src = ROOT / f"{mod}.lean"
+        if mod in seen or not src.exists():
+            return set()
+        seen.add(mod)
+        out = set()
+        for imp in re.findall(r"^import (\S+)", src.read_text(), re.M):
+            out.add(imp)
+            if "." not in imp:  # local module
+                out |= imports_of(imp, seen)
+        return out
+    for mod in modules:
+        text = (ROOT / f"{mod}.lean").read_text()
+        have = imports_of(mod)
+        for tactic, provider in TACTIC_IMPORTS.items():
+            if re.search(rf"\b{tactic}\b", text) and provider not in have:
+                return (f"{mod}.lean uses {tactic} but neither it nor "
+                        f"its local imports import {provider}; add "
+                        f"`import {provider}` to {mod}.lean "
+                        f"(run 50854066306 root cause)")
+    return None
+
+
 def preflight(modules):
     """Light checks only: files, patch state, impl presence. No Lean."""
+    err = tactic_import_lint(modules)
+    if err:
+        return err
     if not IMPL.exists():
         return "drafts/impl_pronic_topo.py absent"
     for mod in modules:

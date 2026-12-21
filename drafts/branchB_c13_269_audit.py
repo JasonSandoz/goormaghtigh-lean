@@ -43,7 +43,8 @@ def main():
     res_disc = (136**2 - 4 * 199 * 233) % P
     assert res_disc == 77 and legendre(77) == -1  # twin prime f=2,e=1
     # kernel basis supports + F2 kernel check
-    kb = j["kernelCert"]["kernelBasis"]; M = j["kernelCert"]["localMatrix"]
+    kbT = j["kernelCert"]["kernelBasis"]; M = j["kernelCert"]["localMatrix"]
+    kb = [[kbT[i][k] for i in range(len(kbT))] for k in range(len(kbT[0]))]
     supports = [sorted(i for i, b in enumerate(row) if b) for row in kb]
     assert supports == [[0, 2], [6, 10, 11]], supports
     assert j["d0Coords"] == [1, 1]
