@@ -11,13 +11,11 @@ vs kerDimUpper), cond1=1, delta_class<=7 open. v4 exporter
 Hensel first pass, exact only p=2 Hensel-fail, cap 120 exact
 tests) toy PASS; production not run, no v4 JSON.
 
-GATE (fail closed): drafts/verify_t17_v4.py does not exist yet
-and generic_selmer_verifier.py has NO exact-component branch
-(grep count 0), so it would Hensel-re-search and reject rescued
-rows. --print/--run-slot refuse until verify_t17_v4.py lands
-with the exact-component branch (mirror verify_t16_v4.py) and
-its sha256 is pinned below (VERIFIER_PIN). Exporter-only slot
-self-defeats; do not dispatch around this gate.
+GATE (fail closed): drafts/verify_t17_v4.py landed with the
+exact-component branch; its sha256 is pinned below
+(VERIFIER_PIN, swarm97 measured). --print/--run-slot refuse
+on pin drift. Exporter-only slot self-defeats; do not
+dispatch around this gate. t16-before-t17 order kept.
 
 Frozen slot: toy gate gp cap120 (T17V4_TOY=1, RESULT
 t17_v4_toy pass=1, no stage lines), exporter gp cap900 frozen,
@@ -56,7 +54,8 @@ VERIFIER = ROOT / "drafts" / "verify_t17_v4.py"
 OUT = ROOT / "drafts" / "t17_selmer_fast_v4.json"
 EXPORTER_PIN = ("9bc59063fab9dabec5567d00bed5030b4e802e20b"
                 "7711a2f62408928e30e3c8a")
-VERIFIER_PIN = None  # pin when verify_t17_v4.py lands; None = gate shut
+VERIFIER_PIN = ("a4d4c2c73ddbb0ffa1f1f0f292646a2e759fc3df"
+                "69248dfdbc8ec4dffee84ddb")
 TOY_CAP, EXPORTER_CAP, VERIFIER_CAP = 120, 900, 300
 
 
