@@ -1,12 +1,13 @@
 name: heavy-slot
 # Heavy Lean/CAS slots that do not fit the local VM (virtio balloon
-# leaves ~1.8 GiB effective). Manual dispatch only; one slot at a time
-# via concurrency group. Pins: Lean v4.34.1, Mathlib d13f23b7.
+# leaves ~1.8 GiB effective). Manual dispatch only; parallel per
+# kind+target via concurrency group. Pins: Lean v4.34.1,
+# Mathlib d13f23b7, Sage 10.10 (conda-forge).
 on:
   workflow_dispatch:
     inputs:
       kind:
-        description: "lean | gp | python"
+        description: "lean | gp | python | sage"
         required: true
         default: "lean"
       target:
@@ -50,10 +51,25 @@ jobs:
           git -C "$HOME/mathlib4" checkout d13f23b723b8a846827a245b89c10fc7d3f11612
           cd "$HOME/mathlib4" && "$HOME/.elan/bin/lake" exe cache get
       - name: Install PARI/GP
-        if: inputs.kind != 'lean'
+        if: inputs.kind == 'gp' || inputs.kind == 'python'
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq pari-gp
           gp --version | head -1
+      - name: Install Sage (micromamba, pinned)
+        if: inputs.kind == 'sage'
+        uses: mamba-org/setup-micromamba@v2
+        with:
+          environment-name: sage-env
+          create-args: >-
+            sage=10.10
+          cache-environment: true
+          cache-environment-key: sage-10.10-${{ runner.os }}
+      - name: Sage version report
+        if: inputs.kind == 'sage'
+        run: |
+          sage --version
+          gp --version | head -1
+          python3 --version
       - name: Run slot
         id: slot
         run: |
@@ -87,6 +103,11 @@ jobs:
               ;;
             python)
               /usr/bin/time -v $TO python3 -u "${{ inputs.target }}" ${{ inputs.args }} >>"$LOG" 2>&1
+              ec=$?
+              ;;
+            sage)
+              sage --version | tee -a "$LOG"
+              /usr/bin/time -v $TO sage -python "${{ inputs.target }}" ${{ inputs.args }} >>"$LOG" 2>&1
               ec=$?
               ;;
             *)

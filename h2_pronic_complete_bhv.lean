@@ -203,11 +203,12 @@ theorem h2_pronic_le_14_unconditional {k ℓ : ℕ} (hk : 1 ≤ k) (hℓ1 : 1 �
 /-! ## 4. Complete Closure of ALL Pronic Bases `y = k(k + 1)` (`k ≥ 1`, `ℓ ≥ 1`, Zero Wieferich Caveat) -/
 
 /-- Explicitly labelled hypothesis for **Bilu–Hanrot–Voutier (2001, Theorem 1.4)** on odd-index
-    Lehmer sequences: every coprime, negative-discriminant, non-degenerate Lehmer pair `(R, Q)`
+    Lehmer sequences: every coprime, negative-discriminant, non-degenerate Lehmer pair `(R, Q)` with `Q ≠ 0`
     satisfies `|L_{2ℓ+1}(√R, Q)| > 1` (i.e. `L_{2ℓ+1} ≠ ±1`) for every `ℓ ≥ 15` (`2ℓ + 1 ≥ 31`). -/
 structure BHVOddLehmerHyp : Prop where
   odd_ne_pm_one : ∀ (R Q : ℤ) (ℓ : ℕ),
     IsCoprime R Q →
+    Q ≠ 0 →
     R - 4 * Q < 0 →
     (R ≠ 0 ∧ R ≠ Q ∧ R ≠ 2 * Q ∧ R ≠ 3 * Q ∧ R ≠ 4 * Q) →
     15 ≤ ℓ →
@@ -229,7 +230,8 @@ theorem h2_pronic_complete_all_k (hBHV : BHVOddLehmerHyp) {k ℓ : ℕ} (hk : 1 
         mul_le_mul (by omega) (by omega) (by omega) (by omega)
       omega
     have hL := hBHV.odd_ne_pm_one M (y ^ 2) ℓ
-      (pronic_lehmer_coprime y) (pronic_lehmer_disc_neg hy2) (pronic_lehmer_nondeg hy2) (by omega)
+      (pronic_lehmer_coprime y) (pow_ne_zero 2 (by omega : y ≠ 0))
+      (pronic_lehmer_disc_neg hy2) (pronic_lehmer_nondeg hy2) (by omega)
     rw [pronicSeq_eq_neg_one_pow_mul_lehmerOdd]
     have hsign : (-1 : ℤ) ^ ℓ = 1 ∨ (-1 : ℤ) ^ ℓ = -1 := by
       rcases Nat.even_or_odd ℓ with ⟨m, rfl⟩ | ⟨m, rfl⟩

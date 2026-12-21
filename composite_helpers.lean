@@ -5,7 +5,7 @@ import Mathlib.Data.Nat.GCD.Basic
 import small_bases_3_4_7
 import quad_ideal_bridge
 import hensel_split
-import qadic_aligned
+import qadic_aligned_jay
 
 /-!
 # Composite-base certificate helpers for Track B (`a ∈ [6, 39]`)

@@ -2,7 +2,7 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.IntervalCases
 import quad_ideal_bridge
 import hensel_split
-import qadic_aligned
+import qadic_aligned_jay
 import composite_helpers
 import Mathlib.Tactic.Ext
 

@@ -7,7 +7,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import quad_ideal_bridge
 import hensel_split
-import qadic_aligned
+import qadic_aligned_jay
 import h2_free_kills
 import h2_trackB_engine
 

@@ -5,6 +5,87 @@ link here and never contradict it. Working rules: `agents.md`.
 Labelled hypotheses: `OBLIGATIONS.md`. External references:
 `REFERENCES.md`.
 
+**As of 2026-12-21 ~09:02 PST (status fold; head
+`c35d450` on the R1.H2 branch, verified at fold time;
+supersedes the headline/next-step state below where it
+conflicts — the defaults `1:R4b 2:defer 3:B+C 4:B+D
+5:hold-R3`, frozen caps, GRH/Stage-1 labels, and all
+checked results below otherwise stand). H2 OPEN,
+estimate unchanged ~81% unconditional / ~55%
+LTS-submittable (judgement, not measurement). One
+reduction at a time: R1.H2.R1 leaf H1 = Branch A
+(y≡0 mod 6) first, then leaf H2 = Branch B, then
+R1.H2.R2, then R1.H2.R3 last (held). Nothing solved,
+nothing uploadable to Left to Solve yet.**
+Landed since the fold below, ceilings quoted whole:
+(1) **Assembly kill rerun SUCCESS** — GHA heavy-slot
+run 50852376977 (`h2_y_mod4_eq2_kill.lean`, after the
+one-line `Nat.prime_three` fix for the sole prior
+error, unsolved goals at :130 proving `Nat.Prime 3`
+by `norm_num`). This supersedes every "kill
+UNCHECKED / rerun in flight" line below. Ceiling: the
+kill file now checks; assembly wiring (fields
+6→7→4), axioms scratch, and the OAI-venue bridge
+check are still owed, so no assembly field or leaf is
+discharged by this alone. (2) **t15 B diag EXIT:4 at
+the N=6200 ceiling** — GHA 50850926820, toy/calib
+PASS, tree precision exhaustion at rep32 depth2,
+loss_from_N=6306 censored above ceiling, export
+DISCARD, labels GRH-conditional / cond1=1 /
+s=kerDim=5 / isoUsed=0 / Stage-1 / not true-Ann.
+No cond2 claim, C1 dedup moot, and per
+pre-registration no rerun or higher N is authorised:
+structural loss work vs raising the ceiling vs
+defer/leapfrog (t18 first) is a priced Jason
+decision; caps/N are never silently extended.
+(3) **δ Slot V landings** — C7 rankV/kerVdim 11/7,
+C13 32/13, C19 33/19, t16 PASS GHA 50851319589
+`rankV=40 kerVdim=16 permBlock=1 unitValsZero=1
+decPinned=1` EXIT:0, t15 (50851564083) and t10
+(50851706711) Slot V success. Ceiling on every one:
+s=0 identification, pays nothing toward δ_class.
+GRH removal still turns on δ_class≤slack alone
+(δ_unit=0 everywhere; tightest t9/t12 B=2); Route A
+dead at every t, immunity R3 dead, R6 deferred.
+Next δ artefact is the t12 Slot V script build then
+cap300 GHA dispatch (expected rankV=27/kerVdim=12),
+then t11/t18→t14→t17; R4b t9 diag fold branches
+remain pre-registered, no cap escalation.
+(4) **t9 paircheck PASS** — GHA 50848701579,
+`RESULT t9_cond1_paircheck v_all_plus=1
+d0_pattern_ok=1 calls=38`, EXIT:0 (first dispatch
+void: GP syntax errors, EXIT:0 with no RESULT =
+failure). Ceiling: cond1=0 at t9 is genuine
+(kerSigmaDim=1, s=4, slack B=2, GRH-conditional);
+the enlarged-Γ repair is live but repairs nothing
+alone — installed driver, exact verifier, and the
+α-sign toy gate precede any search box, cap3600
+frozen, exhaustion ≠ NONE-EXIST.
+**Reporting cadence:** Jason asked 2026-12-21
+09:01 PST, "I want a status report every 5
+minutes." Recorded here as the standing cadence:
+reports name what is actually running (agents/GHA
+runs with IDs), what landed since the last report
+with labels/ceilings whole, what is left on the
+Branch A critical path, and any decision that is
+Jason's (currently: t15 after EXIT:4); estimates
+keep both denominators (~81% unconditional / ~55%
+LTS-submittable, judgement) and say what moved.
+**Next:** fold φ t10 (50847253259) and R4b
+(50850919084) artefacts on landing (EXIT + RESULT
+required, missing RESULT = failure); kill axioms
+scratch + assembly wiring; Sage-on-GHA patch + t8
+smoke, OAI workflow patch, agents.md Heavy-slot
+rule; t3 exporter gate; pronic patch sequence;
+t9 driver/verifier; δ t12 gate; t18 diag arming
+(DIAG_N=7500 band-top, caps frozen). Critical path
+left: cond2 t15–t18 + t9 enlarged-Γ → Coleman
+true-Ann promotions (Stage-1 exports 4,
+promotions/true-Ann/closed 0) → δ_class≤slack →
+assembly/pronic/small-t wiring → LTS packaging
+(B1/B2/C1/C2 blockers, R3 held). No Lean, git, or
+heavy CAS was run for this fold.
+
 **As of 2026-12-21 (defaults fold, swarm76 9/10;
 records Jason 2026-12-21 08:15 PST "Defaults go,
 remember your rules tho", adopting the default line
