@@ -96,7 +96,7 @@ jobs:
           echo "elapsed_seconds: $(( $(date +%s) - start ))" | tee -a "$LOG"
           echo "EXIT:$ec" | tee -a "$LOG"
           cp drafts/*.log slot-out/ 2>/dev/null || true
-          cp drafts/*DISCARD*.json slot-out/ 2>/dev/null || true
+          cp drafts/*.json slot-out/ 2>/dev/null || true
           tail -50 "$LOG"
           exit "$ec"
       - name: Upload log
