@@ -38,7 +38,7 @@ Friction: external T~log(B0) values quoted as if forced;
 rule -- state (T,B0) pair and whether T was optimised or tied
 to B0 in every margin quote.
 """
-import math, sys
+import functools, math, sys
 from pathlib import Path
 
 import numpy as np
@@ -61,18 +61,31 @@ def s_ideals(F):
 
 
 def W(idls, T, B0, coeff=2.0, deg1_only=False):
-    tot = 0.0
-    for p, f in idls:
-        Q = p ** f
-        if Q > B0 or (deg1_only and f != 1):
-            continue
-        tot += (coeff / 2.0) * w_grh(Q, T)
-    return tot
+    Qs = np.array([p ** f for p, f in idls
+                   if p ** f <= B0 and not (deg1_only and f != 1)],
+                  dtype=float)
+    if Qs.size == 0:
+        return 0.0
+    lQ = np.log(Qs)
+    tot, m = 0.0, 1
+    while m * lQ.min() < T:
+        x = m * lQ
+        mask = x < T
+        if mask.any():
+            tot += float(np.sum(2.0 * lQ[mask] / Qs[mask] ** (m / 2.0)
+                                * f_cos(x[mask], T)))
+        m += 1
+    return (coeff / 2.0) * tot
+
+
+@functools.lru_cache(maxsize=None)
+def _ceiling_cached(n, d, logD, T, bound):
+    return ceiling(dict(n=n, d=d, logD=logD), T, bound=bound)
 
 
 def score(F, idls, s_idls, T, B0, **kw):
-    ceil_b, c0, arch_b, pole_d = ceiling(F, T, bound=True)
-    ceil_e, _, arch_e, _ = ceiling(F, T, bound=False)
+    ceil_b, c0, arch_b, pole_d = _ceiling_cached(F["n"], F["d"], F["logD"], T, True)
+    ceil_e, _, arch_e, _ = _ceiling_cached(F["n"], F["d"], F["logD"], T, False)
     wS = W(s_idls, T, 10 ** 18)  # S free, all norms (f>=0 skip-safe lb)
     w = W(idls, T, B0, **kw)
     return dict(T=T, ceil_b=ceil_b, ceil_e=ceil_e, c0=c0, arch_b=arch_b,
@@ -114,11 +127,10 @@ def self_test():
         with np.errstate(divide="ignore", invalid="ignore"):
             Hg = n / (2 * np.sinh(xs / 2)) + 1 / (2 * np.cosh(xs / 2))
             Hu = n / np.sinh(xs) + 1 / (1 + np.cosh(xs))
-        arch_m = np.trapz((1 - Fc) * Hg, xs[1:].tolist() and xs) \
-            if False else None
         # integrand finite at 0: (1-F)~x^2/8+.., Hg~n/x
-        gm = (1 - Fc) * Hg; gm[0] = 0.0
-        gu = (1 - f) * Hu; gu[0] = 0.0
+        with np.errstate(invalid="ignore"):
+            gm = (1 - Fc) * Hg; gm[0] = 0.0
+            gu = (1 - f) * Hu; gu[0] = 0.0
         master = (F["logD"] - n * (GAMMA + math.log(8 * math.pi))
                   - math.pi / 2 + np.trapz(gm, xs)
                   + 4 * np.trapz(Fc * np.cosh(xs / 2), xs) / d)
@@ -175,8 +187,9 @@ def main():
             cross = None
             for B0 in (100, 200, 500, 1000, 1500, 2000, 3000, 5000,
                        10000, 20000, 50000, 99000):
-                r = (opt_T(F, idls_all, s_idls, B0) if mode == "optT"
-                     else score(F, idls_all, s_idls, math.log(B0), B0))
+                sub = [(p, f) for p, f in idls_all if p ** f <= B0]
+                r = (opt_T(F, sub, s_idls, B0) if mode == "optT"
+                     else score(F, sub, s_idls, math.log(B0), B0))
                 if r["margin_b"] > 0:
                     cross = (B0, round(r["margin_b"], 2))
                     break
