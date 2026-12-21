@@ -21,7 +21,7 @@ on:
         required: false
         default: "120"
 concurrency:
-  group: heavy-slot
+  group: heavy-slot-${{ inputs.kind }}-${{ inputs.target }}
   cancel-in-progress: false
 jobs:
   slot:
