@@ -22,8 +22,9 @@ verify_candidate(u_coeffs[, v_coeffs]) recomputes, exactly:
   (b) delta-coords: delta = (-1)^d * u(1/z) in K = Q[z]/(g),
       g = z^17 + 4*(1+z+...+z^16). Ambient exponent vector
       e in F2^32 against the pinned export's ambient generators
-      is solved from bnfunits discrete logs (delta and every
-      generator, same S-unit basis), then certified exactly:
+      is solved from bnfsunit discrete logs (delta and every
+      generator, same enlarged S-unit basis; ambient gens
+      need not be S-units, measured gen11 norm -3/23), then certified exactly:
       delta / prod a_i^{e_i} must be a square in K, with the
       square root returned by GP nffactor and re-verified by
       exact rational arithmetic mod g in this file. The bnf
@@ -268,23 +269,29 @@ def gp_stage1(d, u):
     lines.append("gens=vector(32);")
     for i, coeffs in enumerate(d["ambientGeneratorCoeffs"], 1):
         lines.append(f"gens[{i}]={gen_expr(coeffs)};")
-    # Ambient principal gens need not be S-units: enlarge the
-    # discrete-log prime set by every prime dividing a gen or
-    # delta. Solver only; square certificate is the proof.
+    # Ambient principal gens need not be S-units (measured:
+    # gen11 norm -3/23), and bnfisunit(bnf,gen,bnfunits(bnf,S))
+    # returns [] for them even after enlarging S. Solver used
+    # instead: enlarge prime set by every prime dividing a gen
+    # or delta, bnfsunit generators, valuation-matrix solve for
+    # S-unit exponents, plain bnfisunit for the unit remainder.
+    # Solver only; square certificate below is the proof.
     lines.append(
         'for(i=0,32,my(el=if(i==0,delta,gens[i]),fa=idealfactor(nf,el));'
         'for(j=1,matsize(fa)[1],my(pr=fa[j,1],seen=0);'
         'for(k=1,#SK,if(SK[k]==pr,seen=1));'
         'if(!seen,SK=concat(SK,[pr]))));')
     lines.append('print("NSPRIMES ",#SK);')
-    lines.append("U=bnfunits(bnf,SK);")
-    lines.append("de=bnfisunit(bnf,delta,U);")
-    lines.append('if(#de==0,print("DELTAEXP EMPTY"),'
-                 'print("DELTAEXP ",concat(vector(#de,k,Str(de[k]," ")))));')
+    lines.append("su=bnfsunit(bnf,SK);")
+    lines.append("Vmat=matrix(#SK,#su[1],i,j,idealval(nf,su[1][j],SK[i]));")
     lines.append(
-        'for(i=1,32,my(ge=bnfisunit(bnf,gens[i],U));'
-        'if(#ge==0,print("GENEXP ",i," EMPTY"),'
-        'print("GENEXP ",i," ",concat(vector(#ge,k,Str(ge[k]," "))))));')
+        'for(i=0,32,my(el=if(i==0,delta,gens[i]),'
+        'vals=vector(#SK,k,idealval(nf,el,SK[k]))~,'
+        'exps=Vmat^-1*vals,r=el);'
+        'for(j=1,#su[1],r=r/su[1][j]^exps[j]);'
+        'my(ue=bnfisunit(bnf,r));'
+        'print("EXP ",i," ",concat(vector(#exps,k,Str(exps[k]," "))),"| ",'
+        'if(#ue==0,"EMPTY",concat(vector(#ue,k,Str(ue[k]," "))))));')
     lines.append('print("RESULT t9_exact_gp done=1");')
     lines.append("};")
     lines.append("main();")
@@ -377,7 +384,7 @@ def parse_coeffs(coeffs, name):
 def verify_candidate(u_coeffs, v_coeffs=None, export_path=EXPORT,
                      expected_sha=EXPORT_SHA256):
     """Exact verification. Returns dict; raises Refusal on bad input.
-    status: ok | identity_fail | not_s_unit | ambient_fail |
+    status: ok | identity_fail | ambient_fail |
             off_kernel | square_cert_fail."""
     u = parse_coeffs(u_coeffs, "u")
     while len(u) > 1 and u[-1] == 0:
@@ -407,13 +414,21 @@ def verify_candidate(u_coeffs, v_coeffs=None, export_path=EXPORT,
             roots[int(parts[1])] = [Fraction(s) for s in parts[2:]]
         elif parts[0] == "NOROOT":
             roots[int(parts[1])] = None
-        elif parts[0] == "DELTAEXP":
-            delta_exp = None if parts[1] == "EMPTY" else \
-                [int(s) for s in parts[1:]]
-        elif parts[0] == "GENEXP":
-            gen_exps[int(parts[1])] = None if parts[2] == "EMPTY" else \
-                [int(s) for s in parts[2:]]
-    if not factors or len(gen_exps) != 32:
+        elif parts[0] == "EXP":
+            if "EMPTY" in parts:
+                raise VerifierError(f"unit_remainder_not_unit_exp{parts[1]}")
+            bar = parts.index("|")
+            exp = [Fraction(s) for s in parts[2:bar]] + \
+                [Fraction(s) for s in parts[bar + 1:]]
+            if any(x.denominator != 1 for x in exp):
+                raise VerifierError(
+                    f"noninteger_sunit_exp{parts[1]}:{exp}")
+            exp = [int(x) for x in exp]
+            if int(parts[1]) == 0:
+                delta_exp = exp
+            else:
+                gen_exps[int(parts[1])] = exp
+    if not factors or len(gen_exps) != 32 or delta_exp is None:
         raise VerifierError("gp_stage1_incomplete_output")
 
     # (a) Mumford identity
@@ -433,10 +448,6 @@ def verify_candidate(u_coeffs, v_coeffs=None, export_path=EXPORT,
             raise VerifierError("constructed_v_fails_identity")
 
     # (b) ambient vector + coords
-    if delta_exp is None:
-        return {"status": "not_s_unit", "u": u, "v": v}
-    if any(gen_exps[i] is None for i in range(1, 33)):
-        raise VerifierError("ambient_gen_not_s_unit")
     n_exp = len(delta_exp)
     rows = [[gen_exps[j + 1][i] % 2 for j in range(32)]
             for i in range(n_exp)]

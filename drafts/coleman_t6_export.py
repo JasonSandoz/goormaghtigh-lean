@@ -90,8 +90,9 @@ def match_guard(primary_full,primary_c0,guard_full,guard_c0,coeffs,prec,guard_pr
         for j,grow in enumerate(guard_full):
             if j in used: continue
             for u in (1,2,3,4):
-                if all((u*grow[k]-row[k])%mod==0 for k in range(2*G)):
-                    found=(j,u); break
+                scale=pow(u,-1,gmod)  # guard = u*primary => rescale by u^-1 mod 5^guard
+                if all((scale*grow[k]-row[k])%mod==0 for k in range(2*G)):
+                    found=(j,scale); break
             if found: break
         if not found: return None
         used.add(found[0]); matched.append(found)
@@ -269,7 +270,7 @@ def self_test():
     kernel=[[1]+[0]*9,[0,1]+[0]*8]
     primary={"log_row_mod":[0,0,1]+[0]*7,"min_valuation":-1,
              "kernel_full_mod":kernel,"kernel_basis_c0_mod":[0,1]}
-    guard={"kernel_full_mod":[[2+mod]+[0]*9,[0,3]+[0]*8],
+    guard={"kernel_full_mod":[[2]+[0]*9,[0,3]+[0]*8],
            "kernel_basis_c0_mod":[0,3]}
     exp=build_export(prec,3,8,"synthetic",primary,guard)
     assert export_ok(exp) and not _has_j0(exp)

@@ -1,5 +1,33 @@
 # Plan — R1.H2 (even length)
 
+## Execution fold 2026-12-21 ~09:06 PST (supersedes below where conflicts)
+
+H2 OPEN ~81% unconditional / ~55% LTS (judgement), leaf
+R1.H2.R1.H1 Branch A first, nothing solved/uploadable.
+Jason: status report every 5 min (cron updated); defaults
+1:R4b 2:defer 3:B+C 4:B+D 5:hold-R3; t15 N ceiling 6200.
+
+Landed/applied: GHA parallel per-target heavy slots; Sage
+kind applied (micromamba 10.10, smoke dispatched);
+agents.md Heavy-slot rule :569; assembly kill CHECKED
+EXIT:0 (50852376977, Nat.prime_three); t9 paircheck PASS
+(cond1=0 genuine), driver installed+calibrated;
+t3 exporter generated (Gate A greps flawed, template-normal);
+δ Slot V C7/C13/C19/t16/t15/t10 PASS (s=0, pays nothing
+toward δ_class, B=2 tightest), t11/t12/t14/t17/t18 scripts
+built; t18 wrapper armed DIAG_N=7500 dispatched;
+t15 B EXIT:4 at N=6200 (loss 6306 censored, Jason decision:
+structural vs raise vs defer); pronic BHV Q≠0 + hensel
+rename + qadic + h2_check extension applied-unchecked;
+Coleman t10 exporter built self-test PASS; iso t16 toy PASS;
+t15 structural-loss prototype dedup-verify PASS.
+Dispatched parallel: δ t11/t12/t14, t18 diag, t3, Sage t8
+smoke, φ/R4b in flight. Next: fold artefacts RESULT+EXIT,
+Sage PASS→t10/t5/t6 Stage-1, OAI patch, assembly 6→7→4,
+true-Ann promotions, δ_class≤B, cond2 t16iso/t17/t18/t9Γ.
+Caps frozen; R3/cap raises Jason decisions.
+
+
 Status: **open, main effort** (2026-12-21, swarm73 3/10 plan
 queue update; supersedes swarm72 fold-in below where they
 differ). Head `14cc796` plus uncommitted post-head work;
