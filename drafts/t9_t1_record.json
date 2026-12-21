@@ -1,0 +1,38 @@
+{
+ "selmer_sha256": "7158fdeed7a26e31b9d76d8a582a68ae8c85eb6c061512a6cd0512bd43521944",
+ "coords": [
+  1,
+  0,
+  1,
+  1
+ ],
+ "label": "T1",
+ "mumford": {
+  "u": [
+   "1",
+   "-1",
+   "-1",
+   "1",
+   "0",
+   "1",
+   "-1",
+   "-2",
+   "1"
+  ],
+  "v": [
+   "-7",
+   "2",
+   "8",
+   "-2",
+   "-2",
+   "-10",
+   "-2",
+   "12"
+  ]
+ },
+ "exact_verifier_result": "RESULT t9_exact_verifier status=ok coords=(1, 0, 1, 1) label=T1",
+ "exact_verifier_artefact": "drafts/t9_t1_exact_verifier.log",
+ "exact_verifier_artefact_sha256": "6695496790e32b9eb7298ea41d54ed232fbe02650407ce56dabfbbd178d23b3d",
+ "saturation": "UNKNOWN",
+ "GRH": 1
+}

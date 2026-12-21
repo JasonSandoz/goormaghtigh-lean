@@ -1,0 +1,70 @@
+kind: sage
+target: drafts/coleman_t10_dispatch.py
+args: --run-slot
+head: 10b5dbcf3bec665489db035311f4d4653f7b6d53
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       2.0Gi       6.5Gi        46Mi       7.5Gi        13Gi
+env: COLEMAN_T10_SMOKE_OK=1
+env: COLEMAN_SMOKE_RUN=50854685859
+10.10
+smoke_run=50854685859 asserted_by_dispatcher=1
+pin drafts/coleman_t10_export.py sha256=959a917ea16c697401f0204dc5edbeca140e621e6db304cb863821d79902fc55
+pin drafts/coleman_validator_v2.py sha256=772477943aa7131c407169116af630d8368f2ce519aafec45665125f82bcd265
+pin drafts/coleman_export_contract.md sha256=cf4fffdb26e1a289a9266c6b497cda35b8091266a3ca8c0708a917659d1c044a
+pin drafts/exec_coleman_t10_card.md sha256=0d8d59c7e7d73da910a1aecf827e00f80367edb479086da3168ab58bc0b2f6ae
+self-test: disks (#C10(F3)=3, gated=2 known), monic model, basis-factor units, scaling s=max(0,-mv), A_hol-only selection (tail-primitive trap skipped, alpha_0 normalised), guard match/drift, v2 export shape, functional-zero rejection all OK
+RESULT exit=0 self_test=1
+SELF-TEST PASS known/ramified/branchB gates, polygon, j0 ties, truncation, mutations
+RESULT coleman_validator_v2 self_test=1 pass=1
++ /home/runner/micromamba/envs/sage-env/bin/python3 -u /home/runner/work/goormaghtigh-lean/goormaghtigh-lean/drafts/coleman_t10_export.py --prec 10 --guard-prec 15 --internal-guard 8 --out drafts/coleman_t10_p3_logD0_export.json
+sage_version: 10.10
+prec=10 kernel_dim=17 mv=-2 s=2
+guard_prec=15 kernel_dim=17
+wrote drafts/coleman_t10_p3_logD0_export.json
+RESULT exit=0 schema=coleman_d0/v2 t=10 p=3 gate=alpha0-unit alpha0_hol_mod3=1 GRH=1 kernel_dim=17 alpha0_pass_rows=1 A_full_pass_rows=17 A_hol_pass_rows=1 gate_row=0 prec=10 guard_prec=15 stable=1 ortho=1 elapsed=38.46
+export_json=drafts/coleman_t10_p3_logD0_export.json sha256=013e34e539c1863f22e1e33032914ab81ff085faca755a5f94d0daf4ff55b5e0
++ /home/runner/micromamba/envs/sage-env/bin/python3 -u /home/runner/work/goormaghtigh-lean/goormaghtigh-lean/drafts/coleman_validator_v2.py --strict /home/runner/work/goormaghtigh-lean/goormaghtigh-lean/drafts/coleman_t10_p3_logD0_export.json
+#C_t(F_3) affine=3
+gate known_y0_W1: PASS_ALPHA0_UNIT 
+gate known_y0_W-1: PASS_ALPHA0_UNIT 
+D0-kernel rows=17 (not assumed kerDim)
+completeness: FULL_STAGE1_EXPORT
+RESULT coleman_validator_v2 pass=1 t=10 p=3 verdict=PASS_ALL_DISKS completeness=FULL_STAGE1_EXPORT stage1=1 true_ann=0
++ /home/runner/micromamba/envs/sage-env/bin/python3 -u /home/runner/work/goormaghtigh-lean/goormaghtigh-lean/drafts/coleman_validator_v2.py --strict /tmp/tmpyvj6ol31.json
+#C_t(F_3) affine=3
+gate known_y0_W1: PASS_ALPHA0_UNIT 
+gate known_y0_W-1: PASS_ALPHA0_UNIT 
+D0-kernel rows=17 (not assumed kerDim)
+completeness: FULL_STAGE1_EXPORT
+REJECT/FAIL:
+ - alpha_full[:g] != alpha_hol mod p^prec: basis collision
+ - guard row changed mod p^prec
+ - combo_coeffs do not reproduce alpha_hol/every c0
+RESULT coleman_validator_v2 pass=0 t=10 p=3 verdict=PASS_ALL_DISKS completeness=FULL_STAGE1_EXPORT stage1=1 true_ann=0
+mutation alpha_hol[0]+=1 rejected pass=0
+RESULT coleman_t10_dispatch mode=run_slot ok=1 fail=none json_sha256=013e34e539c1863f22e1e33032914ab81ff085faca755a5f94d0daf4ff55b5e0 validator=pass mutation=rejected GRH=1 stage1=1 true_ann=0 elapsed=38.8
+	Command being timed: "timeout 1200 micromamba run -n sage-env python3 -u drafts/coleman_t10_dispatch.py --run-slot"
+	User time (seconds): 41.09
+	System time (seconds): 0.47
+	Percent of CPU this job got: 103%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:40.05
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 326864
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 156375
+	Voluntary context switches: 2371
+	Involuntary context switches: 807
+	Swaps: 0
+	File system inputs: 8
+	File system outputs: 456
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+elapsed_seconds: 42
+EXIT:0

@@ -1,0 +1,2 @@
+RESULT t9_exact_verifier status=ok coords=(1, 0, 1, 1) label=T1
+source=drafts/t9_survivors.md run=50855564578 distinct_survivors=1

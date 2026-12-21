@@ -1,0 +1,101 @@
+{
+ "schema": "t9_enlarged_cond2_config/v1",
+ "t": 9,
+ "branch": "A",
+ "gamma": "<D0,D1>",
+ "d1_label": "T1",
+ "selmer": "drafts/t9_selmer_fast_v3.json",
+ "selmer_sha256": "7158fdeed7a26e31b9d76d8a582a68ae8c85eb6c061512a6cd0512bd43521944",
+ "labels": "GRH-conditional s=4=kerDim kerDim=4 threshold=6 slack=2 kerSigmaDim=1 isoUsed=0 clgp=2 cond1_repaired_enlarged_gamma_only cond2_not_run Stage-1/halving not true-Ann",
+ "cond1_enlarged": 1,
+ "pi2_gamma": "{0,sigmaD0} RHS unchanged, sigma(d1) in {0,sigmaD0} verified",
+ "cosets": [
+  {
+   "name": "0",
+   "coords": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "mumford": "identity"
+  },
+  {
+   "name": "D0",
+   "coords": [
+    1,
+    0,
+    0,
+    1
+   ],
+   "mumford": {
+    "u": [
+     "0",
+     "1"
+    ],
+    "v": [
+     "1"
+    ]
+   }
+  },
+  {
+   "name": "D1",
+   "coords": [
+    1,
+    0,
+    1,
+    1
+   ],
+   "mumford": {
+    "u": [
+     "1",
+     "-1",
+     "-1",
+     "1",
+     "0",
+     "1",
+     "-1",
+     "-2",
+     "1"
+    ],
+    "v": [
+     "-7",
+     "2",
+     "8",
+     "-2",
+     "-2",
+     "-10",
+     "-2",
+     "12"
+    ]
+   }
+  },
+  {
+   "name": "D0+D1",
+   "coords": [
+    0,
+    0,
+    1,
+    0
+   ],
+   "mumford": "OWED: Cantor composition in driver, 2-adic precision"
+  }
+ ],
+ "pricing": {
+  "e": 17,
+  "trust_floor_T": 44,
+  "diag_N_start": 1800,
+  "diag_lmax": null,
+  "prod_N": null,
+  "prod_N_rule": "ceil10(44+Lmax+15), Lmax from landed diag only"
+ },
+ "driver_generalisation_owed": 1,
+ "owed": [
+  "4-coset halving tree in driver (v7 is <D0> 2-coset)",
+  "D0+D1 Mumford composition at 2-adic precision",
+  "toy/calib re-run under enlarged Gamma",
+  "cond2 diag then prod, verifier same slot",
+  "Coleman p=5 rows annihilating log D0 and log D1",
+  "Lean cond1 field naming Gamma=<D0,D1>"
+ ]
+}

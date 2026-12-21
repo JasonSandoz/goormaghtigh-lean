@@ -1,5 +1,6 @@
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.NormNum.Prime
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Ring.Parity
@@ -486,7 +487,7 @@ private theorem exists_two_three_pow :
         rw [hn'eq, hp_eq, hrs, pow_succ]; ring
       · refine ⟨r, s + 1, ?_⟩
         rw [hn'eq, hp_eq, hrs, pow_succ]; ring
-      · rw [hp_eq] at hp; norm_num at hp
+      · rw [hp_eq] at hp; exact absurd hp (by norm_num)
 
 theorem exists_qadic_witness {a : ℕ} (ha : 3 ≤ a) (h3 : a ≠ 3) (h4 : a ≠ 4) (h7 : a ≠ 7) :
     (∃ q : ℕ, Nat.Prime q ∧ 5 ≤ q ∧ q ∣ a - 1) ∨

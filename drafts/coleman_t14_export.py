@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fixed Sage Coleman D0 exporter: Branch A t=14, p=3, coleman_d0/v2.
+"""FIX 2026-12-21 run 50855181061 stable=0 single-row guard match, ortho=1: defaults prec12/guard20/internal12 (C19 one-digit shortfall) + guard-span combo match. Fixed Sage Coleman D0 exporter: Branch A t=14, p=3, coleman_d0/v2.
 
 Swarm7 8/10, this file only. No Lean/git/heavy CAS run by the
 author; uncommitted (Jason approval). First-line tuple:
@@ -195,6 +195,67 @@ def match_guard_row(kernel_full_guard, alpha_full, prec):
             return cand
     return None
 
+def _solve_mod3(rows, target):
+    """Solve sum c_i rows[i] = target over F3, or None."""
+    n = len(rows); m = len(target)
+    # augmented matrix m x (n+1)
+    A = [[rows[i][j] % 3 for i in range(n)] + [target[j] % 3]
+         for j in range(m)]
+    piv = []; r = 0
+    for c in range(n):
+        piv_row = next((k for k in range(r, m) if A[k][c] % 3), None)
+        if piv_row is None:
+            continue
+        A[r], A[piv_row] = A[piv_row], A[r]
+        inv = 1 if A[r][c] % 3 == 1 else 2
+        A[r] = [(v * inv) % 3 for v in A[r]]
+        for k in range(m):
+            if k != r and A[k][c] % 3:
+                f = A[k][c] % 3
+                A[k] = [(A[k][j] - f * A[r][j]) % 3
+                        for j in range(n + 1)]
+        piv.append(c); r += 1
+        if r == m:
+            break
+    for k in range(m):
+        if all(A[k][c] % 3 == 0 for c in range(n)) and A[k][n] % 3:
+            return None
+    coeffs = [0] * n
+    for i, c in enumerate(piv):
+        coeffs[c] = A[i][n] % 3
+    return coeffs
+
+
+def match_guard_combo(kernel_full_guard, alpha_full, prec):
+    """Guard-span combo congruent to named row mod 3^prec.
+
+    Kernel bases at two precisions need not share a basis row
+    (t14 run 50855181061: stable=0 by single-row match while
+    ortho=1); the named row lies in the guard kernel span.
+    Digit-lift coeffs mod 3^prec; returns combo full row at
+    guard reps or None.  Coefficients beyond prec are not
+    claimed: alpha_hol_guard is checked mod 3^prec only."""
+    mod = P ** prec
+    rows = [[c % mod for c in row] for row in kernel_full_guard]
+    coeffs = [0] * len(rows)
+    cur = [0] * len(alpha_full)
+    for digit in range(prec):
+        resid = [((alpha_full[j] - cur[j]) // (P ** digit)) % P
+                 for j in range(len(alpha_full))]
+        step = _solve_mod3(rows, resid)
+        if step is None:
+            return None
+        for i in range(len(rows)):
+            coeffs[i] += step[i] * (P ** digit)
+        cur = [sum(coeffs[i] * rows[i][j]
+                   for i in range(len(rows))) % mod
+               for j in range(len(alpha_full))]
+    if any((cur[j] - alpha_full[j]) % mod for j in range(len(alpha_full))):
+        return None
+    return [sum(coeffs[i] * kernel_full_guard[i][j]
+                for i in range(len(rows)))
+            for j in range(len(alpha_full))]
+
 
 # ------------------------------------------------------------ export
 def build_export(prec, guard_prec, internal_guard, sage_version,
@@ -220,8 +281,8 @@ def build_export(prec, guard_prec, internal_guard, sage_version,
                        "functional = 0 on D0 kernel mod 3; no "
                        "alpha_0-unit combination exists")
     else:
-        guard_full = match_guard_row(guard_kernel_full,
-                                     sel["alpha_full"], prec)
+        guard_full = match_guard_combo(guard_kernel_full,
+                                       sel["alpha_full"], prec)
         stable = guard_full is not None
         combo = [0] * len(kernel_full)
         combo[sel["index"]] = sel["scale"]
@@ -342,10 +403,10 @@ def compute_at_prec(H, QQ, Qp, prec, internal_guard):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("--prec", type=int, default=10)
-    ap.add_argument("--guard-prec", type=int, default=15,
+    ap.add_argument("--prec", type=int, default=12)
+    ap.add_argument("--guard-prec", type=int, default=20,
                     help="rerun precision, must exceed --prec")
-    ap.add_argument("--internal-guard", type=int, default=8,
+    ap.add_argument("--internal-guard", type=int, default=12,
                     help="internal working digits only; NOT "
                          "the contract guard_prec")
     ap.add_argument("--out", default=DEFAULT_OUT)
@@ -354,7 +415,8 @@ def main(argv=None):
     t_start = time.time()
     if args.self_test:
         return self_test()
-    if not (args.guard_prec > args.prec >= 1) \
+    if not (args.guard_prec >= 20 and args.prec >= 12
+            and args.guard_prec > args.prec) \
             or args.internal_guard < 0:
         print("need guard_prec > prec >= 1, internal_guard >= 0")
         print("RESULT exit=2 bad_prec=1")
@@ -458,7 +520,7 @@ def self_test():
                  for j, c in enumerate(sel["alpha_full"])]
     assert match_guard_row([trap, guard_row],
                            sel["alpha_full"], prec) == guard_row
-    drift = [1, 5] + [0] * 24
+    drift = [3, 1] + [0] * 24
     assert match_guard_row([drift], sel["alpha_full"], prec) \
         is None
     # Synthetic full export shape (shape test only, NOT data):

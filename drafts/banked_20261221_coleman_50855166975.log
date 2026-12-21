@@ -1,0 +1,37 @@
+kind: sage
+target: drafts/coleman_t12_export.py
+args: 
+head: 10b5dbcf3bec665489db035311f4d4653f7b6d53
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       2.1Gi       6.4Gi        45Mi       7.5Gi        13Gi
+10.10
+sage_version: 10.10
+prec=10 kernel_dim=21 mv=-1 s=1
+guard_prec=15 kernel_dim=21
+wrote drafts/coleman_t12_p5_logD0_export.json
+RESULT exit=0 schema=coleman_d0/v2 t=12 p=5 gate=alpha0-unit alpha0_hol_mod5=1 GRH=1 kernel_dim=21 alpha0_pass_rows=1 A_full_pass_rows=21 A_hol_pass_rows=1 gate_row=0 prec=10 guard_prec=15 stable=1 ortho=1 elapsed=180.53
+	Command being timed: "timeout 900 micromamba run -n sage-env python3 -u drafts/coleman_t12_export.py"
+	User time (seconds): 182.69
+	System time (seconds): 0.48
+	Percent of CPU this job got: 100%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:01.74
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 527072
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 194760
+	Voluntary context switches: 2186
+	Involuntary context switches: 1793
+	Swaps: 0
+	File system inputs: 8
+	File system outputs: 464
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+elapsed_seconds: 184
+EXIT:0
