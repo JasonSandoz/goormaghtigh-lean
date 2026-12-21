@@ -95,11 +95,7 @@ def ghat_sq(xi, A, B):
         return val * val
     tot = 0j
     for t0, t1, a, b in segs:
-        # int_{t0}^{t1} (a+bt) e^{-i xi t} dt
-        def F(t):
-            return ((a + b * t) * 1j / xi - b / xi ** 2) * \
-                complex(math.cos(xi * t), -math.sin(xi * t)) * -1.0
-        # d/dt [ -(a+bt)/(i xi) e^{-i xi t} + b/(i xi)^2 e^{-i xi t} ]
+        # antiderivative: [ -(a+bt)/(i xi) + b/(i xi)^2 ] e^{-i xi t}
         def F2(t):
             e = complex(math.cos(xi * t), -math.sin(xi * t))
             return (-(a + b * t) / (1j * xi) + b / (1j * xi) ** 2) * e
@@ -165,7 +161,7 @@ def main():
         ok &= valid
         print(f"RESULT bddf_f_audit case={label} A={A} B_taper={B} "
               f"T={T:.3f} int_f_over_T={ratio:.4f} le_half={int(ratio<=0.5)} "
-              f"min_fhat_0_50={min_fh:.5f} argmin_xi={argmin:.2f} "
+              f"min_fhat_0_50={min_fh:.2e} argmin_xi={argmin:.2f} "
               f"fhat_identity_err={ident_err:.2e} f_0.05={f_small:.6f} "
               f"deriv0_approx={deriv0:.2e} autocorr_valid={int(valid)} "
               f"delta_paid=0")
@@ -211,7 +207,7 @@ def main():
               f"shape_gain_cos={gain:+.3f} hint_cos={hint:.4f} "
               f"hint_bound={bound:.4f} bound_ok={int(hint<=bound)} "
               f"int_f_cos_over_T={intfc/T:.4f} expect={4/math.pi**2:.4f} "
-              f"min_fhat_cos={min_fh_c:.5f} delta_paid=0")
+              f"min_fhat_cos={min_fh_c:.2e} delta_paid=0")
 
     print(f"RESULT bddf_f_audit_summary plateau_autocorr_valid={int(ok)} "
           f"literal_trapezoid_caught={int(mut_caught)} "

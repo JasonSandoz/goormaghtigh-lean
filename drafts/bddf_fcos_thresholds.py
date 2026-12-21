@@ -112,9 +112,10 @@ def h_integral(n, T):
                          np.linspace(16, 64, 481)[1:]])
     with np.errstate(divide="ignore", invalid="ignore"):
         H = n / np.sinh(xs) + 1.0 / (1.0 + np.cosh(xs))
+    H[0] = 0.0
     g = (1.0 - f_cos(xs, T)) * H
     g[0] = 0.0  # (1-f)~pi^2 x^2/(2T^2), H~n/x -> 0
-    return float(np.trapezoid(g, xs))
+    return float(np.trapz(g, xs))
 
 
 def hint_bound(n, T):
@@ -219,13 +220,19 @@ def load(t):
                 C0=logD - n * (GAMMA + math.log(4 * math.pi)) - 1)
 
 
+_S_CACHE = {}
+
+
 def s_weight(F, T):
     """W_S lower bound + omitted-weight upper bound."""
-    odd = [p for p in F["s_fin"] if 2 < p <= S_FACTORMOD_MAX]
-    for p in odd:
-        assert F["index"] % p != 0
-    idls = [(2, 1)] + gp_ideals(F["n"], odd)
-    Qs, xs, cs = ideal_terms(idls, 10 ** 30)
+    key = (F["n"], tuple(F["s_fin"]))
+    if key not in _S_CACHE:
+        odd = [p for p in F["s_fin"] if 2 < p <= S_FACTORMOD_MAX]
+        for p in odd:
+            assert F["index"] % p != 0
+        idls = [(2, 1)] + gp_ideals(F["n"], odd)
+        _S_CACHE[key] = (idls, ideal_terms(idls, 10 ** 30))
+    idls, (Qs, xs, cs) = _S_CACHE[key]
     w = float(weights(Qs, xs, cs, T).sum())
     omit_ub = 0.0
     for p in F["s_fin"]:
@@ -313,7 +320,7 @@ def self_test():
         assert abs(float(f_cos(0.0, T)) - 1.0) < 1e-12
         assert abs(float(f_cos(T, T))) < 1e-12
         xs = np.linspace(0, T, 20001)
-        assert abs(np.trapezoid(f_cos(xs, T), xs)
+        assert abs(np.trapz(f_cos(xs, T), xs)
                    - 4 * T / math.pi ** 2) < 1e-4
         assert abs(int_f_cos(T, T) - 4 * T / math.pi ** 2) < 1e-12
         assert f_cos(xs, T).min() > -1e-12
@@ -324,8 +331,9 @@ def self_test():
     # arch bound constants: pi^2/2 int x^2/sinh, pi^2/2 int x^2/(1+cosh)
     xs = np.concatenate([np.linspace(0, 1, 2001), np.linspace(1, 40, 8001)[1:]])
     with np.errstate(divide="ignore", invalid="ignore"):
-        i1 = np.trapezoid(xs ** 2 / np.sinh(xs), xs)
-        i2 = np.trapezoid(xs ** 2 / (1 + np.cosh(xs)), xs)
+        a1 = xs ** 2 / np.sinh(xs); a1[0] = 0.0
+        i1 = np.trapz(a1, xs)
+        i2 = np.trapz(xs ** 2 / (1 + np.cosh(xs)), xs)
     assert abs(math.pi ** 2 / 2 * i2 - 16.23) < 0.01, i2
     assert abs(math.pi ** 2 / 2 * i1 - 20.76) < 0.05, i1
     for n, T in [(23, 24.0), (37, 100.0), (19, 30.0)]:
