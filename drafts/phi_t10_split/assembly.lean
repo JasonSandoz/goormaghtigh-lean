@@ -578,6 +578,7 @@ the degree seventeen row last; each decide +kernel
 carries one row only.  rows_ok below is assembled by
 rewriting with these, with no decide over certRows.all. -/
 
+set_option maxRecDepth 8192 in
 theorem rows_ok_of
     (h0 : rowOk (5, [3, 3, 1], 620) = true)
     (h1 : rowOk (5, [4, 3, 1], 292) = true)
@@ -590,16 +591,19 @@ theorem rows_ok_of
     (h8 : rowOk (17, [9, 3, 1], 170) = true)
     (h9 : rowOk (19, [4, 1], 993) = true) :
     certRows.all rowOk = true := by
-  show (rowOk (5, [3, 3, 1], 620) &&
-      rowOk (5, [4, 3, 1], 292) &&
-      rowOk (7, [4, 1], 463) &&
-      rowOk (7, [6, 1], 963) &&
-      rowOk (7, [6, 0, 4, 2, 5, 5, 4, 5, 2, 0, 3, 3, 2, 3, 0, 5, 1, 1], 637) &&
-      rowOk (11, [6, 6, 3, 1], 829) &&
-      rowOk (13, [4, 1], 588) &&
-      rowOk (13, [8, 2, 1], 40) &&
-      rowOk (17, [9, 3, 1], 170) &&
-      rowOk (19, [4, 1], 993) && true) = true
-  simp only [h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, Bool.true_and]
+  -- No `show` of the expanded `&&` chain: checking that
+  -- `show` against the goal is a defeq test, and whnf of
+  -- `Bool.and (rowOk row0) _` evaluates `rowOk row0`
+  -- (then each further row) in the elaborator, which is
+  -- the maxRecDepth failure at the old line 593 and
+  -- defeats the per-row split.  Instead unfold only the
+  -- list literal and rewrite `List.all` by its equation
+  -- lemmas plus h0..h9 syntactically; no `rowOk` term is
+  -- ever evaluated here.  The maxRecDepth bump is only
+  -- headroom for elaborating the ten literal hypotheses,
+  -- not a licence to evaluate the rows.
+  unfold certRows
+  simp only [List.all, h0, h1, h2, h3, h4, h5, h6, h7,
+    h8, h9, Bool.true_and]
 
 end GoormaghtighH2PhiT10
