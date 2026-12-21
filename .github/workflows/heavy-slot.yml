@@ -67,9 +67,9 @@ jobs:
       - name: Sage version report
         if: inputs.kind == 'sage'
         run: |
-          sage --version
-          gp --version | head -1
-          python3 --version
+          micromamba run -n sage-env sage --version
+          micromamba run -n sage-env gp --version | head -1
+          micromamba run -n sage-env python3 --version
       - name: Run slot
         id: slot
         run: |
@@ -106,8 +106,8 @@ jobs:
               ec=$?
               ;;
             sage)
-              sage --version | tee -a "$LOG"
-              /usr/bin/time -v $TO sage -python "${{ inputs.target }}" ${{ inputs.args }} >>"$LOG" 2>&1
+              micromamba run -n sage-env sage --version | tee -a "$LOG"
+              /usr/bin/time -v $TO micromamba run -n sage-env sage -python "${{ inputs.target }}" ${{ inputs.args }} >>"$LOG" 2>&1
               ec=$?
               ;;
             *)
