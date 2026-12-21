@@ -2,12 +2,16 @@
 
 GATED: refuses unless env T18_PROD_N and T18_DIAG_LMAX are set
 from a landed full/subset diag LOSSCHECK, with
-T18_PROD_N == ceil10(64 + T18_DIAG_LMAX + 15) (t14 pricing rule).
-No diag pricing on disk yet (subset diag reps16,32 N=7500 first);
-this wrapper must not be dispatched with invented N/Lmax.
+T18_PROD_N == ceil10(80 + T18_DIAG_LMAX + 15) (T=80, margin 15).
+No diag pricing on disk: subset diag reps16,32 N=7500 ran
+EXIT:4 (run 50853836543), no measured Lmax; this wrapper
+must not be dispatched with invented N/Lmax.
+Prod tree cap is NOT asserted here: env T18_PROD_CAP and
+T18_PROD_CAP_DECISION (recorded Jason decision, with Lmax in
+hand) are required; absent either, fail closed. No default cap.
 
 Chain: toy cap600 -> calib full reps cap600 -> prod full reps
-4,8,12,16,20,24,28,32 cap3600 frozen -> Q-verifier same slot.
+4,8,12,16,20,24,28,32 cap=T18_PROD_CAP -> Q-verifier same slot.
 Acceptance conjunctive: prod RESULT cond2=1 stable=1 calib=1
 GRH=1 AND verifier RESULT ok=1 AND export JSON in slot-out/.
 Missing RESULT = failure. Labels: GRH-conditional, cond1=1,
@@ -18,7 +22,8 @@ no cap/N raise without Jason decision.
 
 GHA-ONLY (apt gp symlink, fails closed locally), dispatch
 --ref Goormaghtigh.goormaghtigh_conjecture.R1.H2, env via
-heavy-slot env input: T18_PROD_N=<n> T18_DIAG_LMAX=<lmax>.
+heavy-slot env input: T18_PROD_N=<n> T18_DIAG_LMAX=<lmax>
+T18_PROD_CAP=<seconds> T18_PROD_CAP_DECISION=<jason-decision-ref>.
 """
 
 import hashlib
@@ -50,7 +55,6 @@ VERIFY_LOG = "slot-out/t18prod_verify.log"
 VERIFIER = "drafts/stoll_q_verifier.py"
 TOY_CAP = 600
 CAL_CAP = 600
-TREE_CAP = 3600
 FULL_REPS = "4,8,12,16,20,24,28,32"
 TOY_N = 220
 
@@ -172,11 +176,22 @@ def prod_n():
     if not n_raw.isdigit() or not l_raw.isdigit():
         fail(2, "T18_PROD_N/T18_DIAG_LMAX unset: diag pricing required, no invented N")
     n, lmax = int(n_raw), int(l_raw)
-    expect = -(-(64 + lmax + 15) // 10) * 10
-    print(f"prod_N={n} diag_Lmax={lmax} expect_ceil10_64_Lmax_15={expect}", flush=True)
+    expect = -(-(80 + lmax + 15) // 10) * 10
+    print(f"prod_N={n} diag_Lmax={lmax} expect_ceil10_80_Lmax_15={expect}", flush=True)
     if n != expect:
         fail(2, f"prod N {n} != priced {expect}; stop + reprice")
     return n
+
+
+def prod_cap():
+    cap_raw = os.environ.get("T18_PROD_CAP", "")
+    decision = os.environ.get("T18_PROD_CAP_DECISION", "").strip()
+    if not cap_raw.isdigit() or int(cap_raw) <= 0 or not decision:
+        fail(2, "T18_PROD_CAP/T18_PROD_CAP_DECISION unset: prod cap "
+                "is a Jason decision with Lmax in hand, no default")
+    cap = int(cap_raw)
+    print(f"prod_cap={cap} cap_decision={decision}", flush=True)
+    return cap, decision
 
 
 def run_step(name, cap, args, log_path, start_lines, heartbeat=False):
@@ -286,6 +301,7 @@ def main():
         return 2
 
     n_prod = prod_n()
+    tree_cap, cap_decision = prod_cap()
     common_start = (
         "memGateB-substituted-GHA gp=apt "
         "queue=drafts/now_t18.md GRH-conditional "
@@ -331,7 +347,7 @@ def main():
 
     memgate()  # re-checked before tree (card:154); fail -> exit 2
     tree_rc = run_step(
-        "tree", TREE_CAP,
+        "tree", tree_cap,
         ["--t", "18", "--selmer-json", SELMER,
          "--disk-mod", "4", "--disk-residue", "0",
          "--disk-reps", FULL_REPS, "--N", str(n_prod), "--guard", "10",
@@ -341,7 +357,7 @@ def main():
          "--output", OUT_JSON],
         TREE_LOG,
         [f"START t18 COND2-PROD full-reps v7 N{n_prod} "
-         f"cap3600-frozen gp-timeout600 {utc()} IN-RUN "
+         f"cap{tree_cap} cap_decision={cap_decision} gp-timeout600 {utc()} IN-RUN "
          f"{common_start} priced-from-diag-Lmax "
          f"export_prod={OUT_JSON} verifier-same-slot "
          "kerDimUpper=11 slack=4 Stage1-not-trueAnn GRH-conditional",
