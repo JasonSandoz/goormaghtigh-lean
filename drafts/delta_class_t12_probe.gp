@@ -102,7 +102,11 @@ for(j=1,25,Gram[24,j]=[0, 0, 1, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 
 for(j=1,25,Gram[25,j]=[1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0][j]);
 
 assert(matsize(C)==[25,12],"C shape");
-for(i=1,25,assert(Gram[i,i]==0,"gram diag");for(j=1,25,assert(Gram[i,j]==Gram[j,i],"gram sym")));
+\\ Gram is the dyadic Hilbert pairing: symmetric, NOT alternating.
+\\ (a,a)=(a,-1) need not vanish; zero-diag assert was false.
+\\ Exact diag pinned from export gram2 (verified byte-equal rows):
+gramDiag=[0,0,0,1,0,1,0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0];
+for(i=1,25,assert(Gram[i,i]==gramDiag[i],Str("gram diag ",i));for(j=1,25,assert(Gram[i,j]==Gram[j,i],"gram sym")));
 gens=vector(12,j,Mod(sum(i=0,22,coeffs[j][i+1]*x^i),g));
 root=polrootsreal(g)[1];
 for(j=1,12,assert(abs(nfnorm(nf,gens[j]))==1,Str("a",j-1," norm!=+-1")));

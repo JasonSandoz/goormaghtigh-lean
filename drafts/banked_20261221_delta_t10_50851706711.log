@@ -1,0 +1,138 @@
+kind: gp
+target: drafts/t10_sgen_valuations.gp
+args: 
+head: 2dfc6e5219a2a1a37ebc654c10e7e1ff708e4432
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       1.5Gi        11Gi        43Mi       2.6Gi        14Gi
+[0;31m  ***   Warning: new stack size = 2000000000 (1907.349 Mbytes).[0m
+START t10_sgen_valuations gp_version=[2, 17, 3]
+heartbeat V0_start total_ms=-16
+export_sha256_line=339fa5af1a06b6b8608247f92d487afccbc076dedcc5f070a57484aa078ccdaf
+date=2026-12-21T16:56:21+00:00
+command=timeout 300 ~/miniforge3/envs/sage/bin/gp -q drafts/t10_sgen_valuations.gp
+V0 disc=-305001524786371789870011466344300544 index=512 sign=[1, 9]
+stage V0_provenance ms=11 total_ms=11
+heartbeat V1_start total_ms=-17
+dec p=2 count=1 types_e_f=[[19, 1]]
+dec p=3 count=6 types_e_f=[[1, 1], [1, 2], [1, 4], [1, 4], [1, 4], [1, 4]]
+dec p=3253 count=4 types_e_f=[[2, 1], [1, 1], [1, 1], [1, 15]]
+dec p=346501 count=9 types_e_f=[[1, 1], [2, 1], [1, 1], [1, 1], [1, 1], [1, 1], [1, 2], [1, 3], [1, 7]]
+dec p=17594986063 count=4 types_e_f=[[2, 1], [1, 1], [1, 5], [1, 11]]
+dec p=58665747109 count=5 types_e_f=[[1, 1], [2, 1], [1, 1], [1, 2], [1, 13]]
+SK[1] p=2 e=19 f=1 norm=2
+SK[2] p=3 e=1 f=1 norm=3
+SK[3] p=3 e=1 f=2 norm=9
+SK[4] p=3 e=1 f=4 norm=81
+SK[5] p=3 e=1 f=4 norm=81
+SK[6] p=3 e=1 f=4 norm=81
+SK[7] p=3 e=1 f=4 norm=81
+SK[8] p=3253 e=2 f=1 norm=3253
+SK[9] p=3253 e=1 f=1 norm=3253
+SK[10] p=3253 e=1 f=1 norm=3253
+SK[11] p=3253 e=1 f=15 norm=48334913890663886214378817691097044780599691489400157
+SK[12] p=346501 e=1 f=1 norm=346501
+SK[13] p=346501 e=2 f=1 norm=346501
+SK[14] p=346501 e=1 f=1 norm=346501
+SK[15] p=346501 e=1 f=1 norm=346501
+SK[16] p=346501 e=1 f=1 norm=346501
+SK[17] p=346501 e=1 f=1 norm=346501
+SK[18] p=346501 e=1 f=2 norm=120062943001
+SK[19] p=346501 e=1 f=3 norm=41601929812789501
+SK[20] p=346501 e=1 f=7 norm=599696406197937584666430840895684675501
+SK[21] p=17594986063 e=2 f=1 norm=17594986063
+SK[22] p=17594986063 e=1 f=1 norm=17594986063
+SK[23] p=17594986063 e=1 f=5 norm=1686338036118952618448786173010136548086174380166543
+SK[24] p=17594986063 e=1 f=11 norm=50035494795274306397645952909897363914793915887108570014974410709143246825599096550221367361439196074814407077487
+SK[25] p=58665747109 e=1 f=1 norm=58665747109
+SK[26] p=58665747109 e=2 f=1 norm=58665747109
+SK[27] p=58665747109 e=1 f=1 norm=58665747109
+SK[28] p=58665747109 e=1 f=2 norm=3441669883857141857881
+SK[29] p=58665747109 e=1 f=13 norm=97498935765570633973857385529908660097687552219592936860878298090399465209340311367431115423409400284579505102398733403660347251326533064629
+stage V1_dec ms=-25 total_ms=-14
+heartbeat V2_start total_ms=-16
+heartbeat V2_row_1_of_29 total_ms=-16
+heartbeat V2_row_2_of_29 total_ms=-17
+heartbeat V2_row_3_of_29 total_ms=-17
+heartbeat V2_row_4_of_29 total_ms=-17
+heartbeat V2_row_5_of_29 total_ms=-17
+heartbeat V2_row_6_of_29 total_ms=-17
+heartbeat V2_row_7_of_29 total_ms=-17
+heartbeat V2_row_8_of_29 total_ms=-17
+heartbeat V2_row_9_of_29 total_ms=-17
+heartbeat V2_row_10_of_29 total_ms=-17
+heartbeat V2_row_11_of_29 total_ms=-17
+heartbeat V2_row_12_of_29 total_ms=-17
+heartbeat V2_row_13_of_29 total_ms=-17
+heartbeat V2_row_14_of_29 total_ms=-17
+heartbeat V2_row_15_of_29 total_ms=-17
+heartbeat V2_row_16_of_29 total_ms=-17
+heartbeat V2_row_17_of_29 total_ms=-17
+heartbeat V2_row_18_of_29 total_ms=-17
+heartbeat V2_row_19_of_29 total_ms=-17
+heartbeat V2_row_20_of_29 total_ms=-17
+heartbeat V2_row_21_of_29 total_ms=-17
+heartbeat V2_row_22_of_29 total_ms=-17
+heartbeat V2_row_23_of_29 total_ms=-17
+heartbeat V2_row_24_of_29 total_ms=-17
+heartbeat V2_row_25_of_29 total_ms=-17
+heartbeat V2_row_26_of_29 total_ms=-17
+heartbeat V2_row_27_of_29 total_ms=-17
+heartbeat V2_row_28_of_29 total_ms=-17
+heartbeat V2_row_29_of_29 total_ms=-17
+Vrow 1 p=2 bits=000000000010000000000000000000000000000
+Vrow 2 p=3 bits=000000000001000000000000000000000000000
+Vrow 3 p=3 bits=000000000000100000000000000000000000000
+Vrow 4 p=3 bits=000000000000010000000000000000000000000
+Vrow 5 p=3 bits=000000000000001000000000000000000000000
+Vrow 6 p=3 bits=000000000000000100000000000000000000000
+Vrow 7 p=3 bits=000000000000000010000000000000000000000
+Vrow 8 p=3253 bits=000000000000000001000000000000000000000
+Vrow 9 p=3253 bits=000000000000000000100000000000000000000
+Vrow 10 p=3253 bits=000000000000000000010000000000000000000
+Vrow 11 p=3253 bits=000000000000000000001000000000000000000
+Vrow 12 p=346501 bits=000000000000000000000100000000000000000
+Vrow 13 p=346501 bits=000000000000000000000010000000000000000
+Vrow 14 p=346501 bits=000000000000000000000001000000000000000
+Vrow 15 p=346501 bits=000000000000000000000000100000000000000
+Vrow 16 p=346501 bits=000000000000000000000000010000000000000
+Vrow 17 p=346501 bits=000000000000000000000000001000000000000
+Vrow 18 p=346501 bits=000000000000000000000000000100000000000
+Vrow 19 p=346501 bits=000000000000000000000000000010000000000
+Vrow 20 p=346501 bits=000000000000000000000000000001000000000
+Vrow 21 p=17594986063 bits=000000000000000000000000000000100000000
+Vrow 22 p=17594986063 bits=000000000000000000000000000000010000000
+Vrow 23 p=17594986063 bits=000000000000000000000000000000001000000
+Vrow 24 p=17594986063 bits=000000000000000000000000000000000100000
+Vrow 25 p=58665747109 bits=000000000000000000000000000000000010000
+Vrow 26 p=58665747109 bits=000000000000000000000000000000000001000
+Vrow 27 p=58665747109 bits=000000000000000000000000000000000000100
+Vrow 28 p=58665747109 bits=000000000000000000000000000000000000010
+Vrow 29 p=58665747109 bits=000000000000000000000000000000000000001
+V2 rankV=29 kerVdim=10 permBlock=1 unitValsZero=1
+stage V2_valuations ms=-3 total_ms=-17
+RESULT t10_valuations rankV=29 kerVdim=10 permBlock=1 unitValsZero=1 decPinned=1
+	Command being timed: "timeout 300 gp -q drafts/t10_sgen_valuations.gp"
+	User time (seconds): 0.06
+	System time (seconds): 0.01
+	Percent of CPU this job got: 100%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.07
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 21372
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 6
+	Minor (reclaiming a frame) page faults: 5223
+	Voluntary context switches: 108
+	Involuntary context switches: 19
+	Swaps: 0
+	File system inputs: 400
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+elapsed_seconds: 0
+EXIT:0

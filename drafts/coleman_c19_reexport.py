@@ -546,10 +546,11 @@ def self_test():
     assert (LEGACY_GATE_C - LEGACY_GATE_C) % (P ** 5) == 0
     # A_hol selection trap: row 0 with A_hol(2)=0 but passing
     # A_full(2) via the tail (alpha_18=1: 2^18=1 mod 3) must
-    # be skipped; row 1 alpha_0=2 selected, normalised A(2)=1.
+    # be skipped; row 1 alpha_0=2 (A(2)=2) selected,
+    # normalised by scale 2 to A(2)=1.
     trap = [0] * 18 + [1] + [0] * 17
     assert a2_hol(trap) == 0 and a2_full(trap) == 1
-    good = [2, 1] + [0] * 34
+    good = [2] + [0] * 35
     sel = select_gate_row([trap, good])
     assert sel["index"] == 1 and sel["scale"] == 2
     assert a2_hol(sel["alpha_full"]) == 1

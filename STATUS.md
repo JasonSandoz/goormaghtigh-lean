@@ -5,6 +5,39 @@ link here and never contradict it. Working rules: `agents.md`.
 Labelled hypotheses: `OBLIGATIONS.md`. External references:
 `REFERENCES.md`.
 
+**As of 2026-12-21 ~09:09 PST (execution fold; head
+`625ad80` pushed on R1.H2, workflow copy `2f8bbff`
+on R1.H1; supersedes 09:02 next-step state where it
+conflicts). H2 OPEN ~81% unconditional / ~55%
+LTS-submittable (judgement, unchanged). Nothing
+solved/uploadable. Applied, not sheeted: Sage kind
+in heavy-slot workflow (micromamba Sage 10.10,
+YAML-valid), agents.md Heavy-slot rule (:569),
+pronic BHV `Q ≠ 0` repair + hensel rename + qadic
+imports (applied-unchecked), t9 driver installed
+byte-identical + CALIBRATE_OK, t3 exporter
+generated (Gate-A greps nfhilbert=0/disc-literal
+fail as written — template-normal, amend criteria),
+t11/t12/t14/t17/t18 δ Slot V scripts built
+(nf-only, toy gates where run), t18 wrapper armed
+DIAG_N=7500, Coleman t10 exporter + t15 structural-
+loss analysis + iso t16 exact toy + assembly
+fields 6→7→4 patch text built. Dispatched parallel
+GHA: δ t12 50853097135, t14 50853104014, t18 diag
+50853111127, t3 50853120304, t11 50853150356,
+Sage t8 smoke 50853164265; φ 50847253259 and R4b
+50850919084 still owed folds. Acceptance: EXIT +
+RESULT in artefact, missing RESULT = failure.
+Remaining problems, formulas in STATUS/OBLIGATIONS:
+δ_class≤slack (tightest t9/t12 B=2, δ_unit=0);
+Coleman true-Ann (Stage-1 4, promotions 0, gate
+α₀-unit/c_e Newton, j0 banned); cond2 t15 (EXIT:4
+N=6200, Jason decision) / t16-t17 iso / t18 diag /
+t9 cond1=0 enlarged-Γ; assembly fields, pronic
+topo check, LTS B1/B2/C1/C2, R3 held. Status
+reports every 5 min per Jason 09:01 PST. No Lean/
+git/heavy run for this fold.**
+
 **As of 2026-12-21 ~09:02 PST (status fold; head
 `c35d450` on the R1.H2 branch, verified at fold time;
 supersedes the headline/next-step state below where it
