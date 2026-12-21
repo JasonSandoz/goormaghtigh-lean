@@ -236,6 +236,7 @@ structure NewtonGate
 theorem alpha0_check_range_empty (p : Nat) :
     tailHorizon p 0 ≤ 1 := by
   rw [tailHorizon_zero]
+  exact Nat.le_refl 1
 
 /-! ## Instances t7, t8, C13 at p = 3
 
