@@ -1,0 +1,93 @@
+name: heavy-slot
+# Heavy Lean/CAS slots that do not fit the local VM (virtio balloon
+# leaves ~1.8 GiB effective). Manual dispatch only; one slot at a time
+# via concurrency group. Pins: Lean v4.34.1, Mathlib d13f23b7.
+on:
+  workflow_dispatch:
+    inputs:
+      kind:
+        description: "lean | gp | python"
+        required: true
+        default: "lean"
+      target:
+        description: "Repo-relative file to check/run"
+        required: true
+      args:
+        description: "Extra args (python/gp modes)"
+        required: false
+        default: ""
+      timeout_minutes:
+        description: "Job timeout (max 350)"
+        required: false
+        default: "120"
+concurrency:
+  group: heavy-slot
+  cancel-in-progress: false
+jobs:
+  slot:
+    runs-on: ubuntu-latest
+    timeout-minutes: ${{ fromJSON(inputs.timeout_minutes) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Machine report
+        run: |
+          date -Is; free -h; nproc; df -h . | tail -1
+          git rev-parse HEAD
+      - name: Install Lean + Mathlib cache
+        if: inputs.kind == 'lean'
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.34.1
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          git clone --filter=blob:none https://github.com/leanprover-community/mathlib4 "$HOME/mathlib4"
+          git -C "$HOME/mathlib4" checkout d13f23b723b8a846827a245b89c10fc7d3f11612
+          cd "$HOME/mathlib4" && "$HOME/.elan/bin/lake" exe cache get
+      - name: Install PARI/GP
+        if: inputs.kind != 'lean'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq pari-gp
+          gp --version | head -1
+      - name: Run slot
+        id: slot
+        run: |
+          set +e
+          mkdir -p slot-out
+          LOG="slot-out/slot.log"
+          {
+            echo "kind: ${{ inputs.kind }}"
+            echo "target: ${{ inputs.target }}"
+            echo "args: ${{ inputs.args }}"
+            echo "head: $(git rev-parse HEAD)"
+            free -h | head -2
+          } | tee "$LOG"
+          start=$(date +%s)
+          case "${{ inputs.kind }}" in
+            lean)
+              lean --version | tee -a "$LOG"
+              DEPS=$(ls -d "$HOME"/mathlib4/.lake/packages/*/.lake/build/lib/lean 2>/dev/null | paste -sd: -)
+              export LEAN_PATH="$GITHUB_WORKSPACE:$HOME/mathlib4/.lake/build/lib/lean${DEPS:+:$DEPS}"
+              echo "LEAN_PATH: $LEAN_PATH" | tee -a "$LOG"
+              /usr/bin/time -v lean -j1 -s65536 "${{ inputs.target }}" >>"$LOG" 2>&1
+              ec=$?
+              ;;
+            gp)
+              /usr/bin/time -v gp -q "${{ inputs.target }}" ${{ inputs.args }} >>"$LOG" 2>&1
+              ec=$?
+              ;;
+            python)
+              /usr/bin/time -v python3 -u "${{ inputs.target }}" ${{ inputs.args }} >>"$LOG" 2>&1
+              ec=$?
+              ;;
+            *)
+              echo "unknown kind" | tee -a "$LOG"; ec=2
+              ;;
+          esac
+          echo "elapsed_seconds: $(( $(date +%s) - start ))" | tee -a "$LOG"
+          echo "EXIT:$ec" | tee -a "$LOG"
+          tail -50 "$LOG"
+          exit "$ec"
+      - name: Upload log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: heavy-slot-log
+          path: slot-out/
