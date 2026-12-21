@@ -1,2 +1,21 @@
 SELFTEST t12_reduced_convert p3_sign=1 p3_alphap_ok=1 mutations_rejected=4 (sign_flip,alpha_x2,wrong_r,alphap_x2)
 BENCHMARK t12_conversion records=512 ms_per_record=1.734 projected_total_sec=258.3 kernel=python gp_available=0
+SHARD 0 records=11635 den_ne_1_raw=11616 alphap_nonintegral_raw=11616 witness_fit=19 sign_plus=5888 sign_minus=5747 pack_fail=0 kron_fail=0 elapsed_sec=22.0
+SHARD 1 records=10198 den_ne_1_raw=10187 alphap_nonintegral_raw=10187 witness_fit=11 sign_plus=4977 sign_minus=5221 pack_fail=3 kron_fail=0 elapsed_sec=18.4
+SHARD 2 records=9942 den_ne_1_raw=9933 alphap_nonintegral_raw=9933 witness_fit=9 sign_plus=4981 sign_minus=4961 pack_fail=4 kron_fail=0 elapsed_sec=18.1
+SHARD 3 records=9628 den_ne_1_raw=9625 alphap_nonintegral_raw=9625 witness_fit=3 sign_plus=4855 sign_minus=4773 pack_fail=5 kron_fail=0 elapsed_sec=19.9
+SHARD 4 records=9562 den_ne_1_raw=9550 alphap_nonintegral_raw=9550 witness_fit=12 sign_plus=4719 sign_minus=4843 pack_fail=2 kron_fail=0 elapsed_sec=21.8
+SHARD 5 records=9364 den_ne_1_raw=9356 alphap_nonintegral_raw=9356 witness_fit=8 sign_plus=4689 sign_minus=4675 pack_fail=5 kron_fail=0 elapsed_sec=25.8
+SHARD 6 records=9082 den_ne_1_raw=9076 alphap_nonintegral_raw=9076 witness_fit=6 sign_plus=4571 sign_minus=4511 pack_fail=2 kron_fail=0 elapsed_sec=24.5
+SHARD 7 records=9077 den_ne_1_raw=9071 alphap_nonintegral_raw=9071 witness_fit=6 sign_plus=4502 sign_minus=4575 pack_fail=2 kron_fail=0 elapsed_sec=26.3
+SHARD 8 records=8863 den_ne_1_raw=8858 alphap_nonintegral_raw=8858 witness_fit=5 sign_plus=4409 sign_minus=4454 pack_fail=3 kron_fail=0 elapsed_sec=35.4
+SHARD 9 records=8826 den_ne_1_raw=8825 alphap_nonintegral_raw=8825 witness_fit=1 sign_plus=4367 sign_minus=4459 pack_fail=4 kron_fail=0 elapsed_sec=31.2
+SHARD 10 records=8853 den_ne_1_raw=8849 alphap_nonintegral_raw=8849 witness_fit=4 sign_plus=4497 sign_minus=4356 pack_fail=6 kron_fail=0 elapsed_sec=23.6
+SHARD 11 records=8902 den_ne_1_raw=8898 alphap_nonintegral_raw=8898 witness_fit=4 sign_plus=4464 sign_minus=4438 pack_fail=4 kron_fail=0 elapsed_sec=24.0
+SHARD 12 records=8860 den_ne_1_raw=8858 alphap_nonintegral_raw=8858 witness_fit=2 sign_plus=4464 sign_minus=4396 pack_fail=7 kron_fail=0 elapsed_sec=23.8
+SHARD 13 records=8665 den_ne_1_raw=8658 alphap_nonintegral_raw=8658 witness_fit=7 sign_plus=4303 sign_minus=4362 pack_fail=5 kron_fail=0 elapsed_sec=24.6
+SHARD 14 records=8784 den_ne_1_raw=8778 alphap_nonintegral_raw=8778 witness_fit=6 sign_plus=4353 sign_minus=4431 pack_fail=6 kron_fail=0 elapsed_sec=33.6
+SHARD 15 records=8751 den_ne_1_raw=8747 alphap_nonintegral_raw=8747 witness_fit=4 sign_plus=4340 sign_minus=4411 pack_fail=8 kron_fail=0 elapsed_sec=40.5
+RESULT t12_conversion_stats records=148992 scored=148991 s_dropped=1 parse_fail=0 den_ne_1=148885 alphap_nonintegral=0 norm_fail=0 verify_fail=0 witness_fit=107 sign_plus=74379 sign_minus=74613 maxabs_alpha=10168406480895236 maxabs_alphap=1469674482105412680966 pack_fail=66 kron_fail=0 dupes=0 kernel=python den_ne_1_raw=148885 alphap_nonintegral_raw=148885 pack_fail_alpha=0 pack_fail_alphap=66 pack_fail_witness_fit=0 kron_fail_witness_fit=0 witness_fit_scored=107 norm_sign_plus=74613 norm_sign_minus=74379 s_count=1 reconciled=1 chunk_generation_blocked=1 delta_paid=0 grh=1
+EXIT:0
+EXIT:0
