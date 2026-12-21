@@ -2,7 +2,7 @@ name: heavy-slot
 # Heavy Lean/CAS slots that do not fit the local VM (virtio balloon
 # leaves ~1.8 GiB effective). Manual dispatch only; parallel per
 # kind+target via concurrency group. Pins: Lean v4.34.1,
-# Mathlib d13f23b7, Sage 10.10 (conda-forge).
+# Mathlib d13f23b7, Sage 10.10 (conda-forge), OAI d8a83e95 (oai=true only).
 on:
   workflow_dispatch:
     inputs:
@@ -29,6 +29,10 @@ on:
         description: "Job timeout (max 350)"
         required: false
         default: "120"
+      oai:
+        description: "Build OAI 7-module closure (lean only)"
+        required: false
+        default: "false"
 concurrency:
   group: heavy-slot-${{ inputs.kind }}-${{ inputs.target }}
   cancel-in-progress: false
@@ -50,6 +54,35 @@ jobs:
           git clone --filter=blob:none https://github.com/leanprover-community/mathlib4 "$HOME/mathlib4"
           git -C "$HOME/mathlib4" checkout d13f23b723b8a846827a245b89c10fc7d3f11612
           cd "$HOME/mathlib4" && "$HOME/.elan/bin/lake" exe cache get
+      - name: Install OAI modules
+        if: inputs.kind == 'lean' && inputs.oai == 'true'
+        run: |
+          set -e
+          mkdir -p slot-out
+          exec > >(tee slot-out/oai.log) 2>&1
+          git clone --filter=blob:none https://github.com/openai/math "$HOME/oai-lean"
+          git -C "$HOME/oai-lean" checkout d8a83e95f2784780115951f4e26343f0de305676
+          cd "$HOME/oai-lean"
+          cat > /tmp/oai.sha256 <<'EOF'
+          7a3d0a46c0c7d3a8402868dbeba7ad1b02c6d2ae244a6f21263ce026ecc01020  OAI/NumberTheory/Beal/Cyclic/Cover.lean
+          ce46f676335b66537c4f83f64feed6fdfa09cf5260a924aa48369f70df6c53a3  OAI/NumberTheory/Beal/Cyclic/Global.lean
+          001fa74527532d9ce47412594d3c0bb537d4ecef4820ee58e16ec1f1275ab656  OAI/NumberTheory/Beal/Cyclic/Local.lean
+          75af588feef213de2d06bacc78b1280598e0db8e388920cc1243d74e7fa46111  OAI/NumberTheory/Beal/Jets.lean
+          87dc03ed000273cd0b98ee63f89e8f1382dfd56927c5a2aec058ad0743e2532f  OAI/NumberTheory/Beal/Jets/Algebra.lean
+          c2673061a6b7f4d0a425c3e41a884663c55f51f4d62f3ae3fc65986477d2e925  OAI/NumberTheory/Beal/Jets/Cast.lean
+          de840a830d066b0d44fffb408ddcfcfa147bfadcfd911693f4049e487d205a30  OAI/NumberTheory/Beal/Jets/Valuation.lean
+          EOF
+          sha256sum -c /tmp/oai.sha256
+          DEPS=$(ls -d "$HOME"/mathlib4/.lake/packages/*/.lake/build/lib/lean 2>/dev/null | paste -sd: -)
+          export LEAN_PATH="$HOME/oai-lean:$HOME/mathlib4/.lake/build/lib/lean${DEPS:+:$DEPS}"
+          for m in Cyclic/Cover Cyclic/Global Jets Cyclic/Local Jets/Valuation Jets/Algebra Jets/Cast; do
+            src="$HOME/oai-lean/OAI/NumberTheory/Beal/$m.lean"
+            echo "building OAI $m"
+            timeout 1800 lean -j1 -s65536 -DautoImplicit=false -R . -o "${src%.lean}.olean" "$src"
+            echo "OAI $m EXIT:0"
+          done
+          echo "OAI_LEAN_PATH=$HOME/oai-lean" >> "$GITHUB_ENV"
+          echo "oai_rev: d8a83e95f2784780115951f4e26343f0de305676"
       - name: Install PARI/GP
         if: inputs.kind == 'gp' || inputs.kind == 'python'
         run: |
@@ -92,7 +125,7 @@ jobs:
             lean)
               lean --version | tee -a "$LOG"
               DEPS=$(ls -d "$HOME"/mathlib4/.lake/packages/*/.lake/build/lib/lean 2>/dev/null | paste -sd: -)
-              export LEAN_PATH="$GITHUB_WORKSPACE:$HOME/mathlib4/.lake/build/lib/lean${DEPS:+:$DEPS}"
+              export LEAN_PATH="$GITHUB_WORKSPACE${OAI_LEAN_PATH:+:$OAI_LEAN_PATH}:$HOME/mathlib4/.lake/build/lib/lean${DEPS:+:$DEPS}"
               echo "LEAN_PATH: $LEAN_PATH" | tee -a "$LOG"
               /usr/bin/time -v $TO lean -j1 -s65536 "${{ inputs.target }}" >>"$LOG" 2>&1
               ec=$?
