@@ -573,12 +573,11 @@ theorem ker_trivial_rows (e : Nat) (he : e < 1024)
       rw [← hreq]
       exact h r hrmem
 
+set_option maxRecDepth 8192 in
 /-- Per-row rowOk checks, cheap-first by h degree with
 the degree seventeen row last; each decide +kernel
 carries one row only.  rows_ok below is assembled by
 rewriting with these, with no decide over certRows.all. -/
-
-set_option maxRecDepth 8192 in
 theorem rows_ok_of
     (h0 : rowOk (5, [3, 3, 1], 620) = true)
     (h1 : rowOk (5, [4, 3, 1], 292) = true)
