@@ -24,7 +24,7 @@
 \\ Certify: certifyMode=0 certifyResult=0: GRH-CONDITIONAL, certify is a separate capped step, merged via --certify-result/--certify-log on regeneration before any unconditional claim.
 \\ Run (main agent only, serialized, one heavy CAS at a time):
 \\   PATH=$HOME/miniforge3/envs/sage/bin:$PATH timeout 900 \
-\\     gp -q drafts/t17_selmer_fast_v3.gp > drafts/pari_20261219_t17_selmer_fast1.log 2>&1; echo EXIT:$?
+\\     gp -q drafts/t17_selmer_fast_v4.gp > drafts/pari_<YYYYMMDD>_t17_selmer_v4.log 2>&1; echo EXIT:$?
 \\ Acceptance: EXIT:0 AND RESULT t17_selmer line (GP exits 0 on
 \\ syntax error; missing RESULT = failure) AND JSON present.
 \\ Nothing committed/pushed/submitted without Jason approval.
@@ -1064,8 +1064,8 @@ stage("norm matrix");
 
 targets = [16,2,5,3];
 beta0 = -1/Mod(x,g);
-  print("DEBUG v3 rowFast y0=0 ", rowFast(2,beta0));
-  print("DEBUG v3 rowDirect y0=0 ", rowfor(beta0, dec[2]));
+  print("DEBUG v4 rowFast y0=0 ", rowFast(2,beta0));
+  print("DEBUG v4 rowDirect y0=0 ", rowfor(beta0, dec[2]));
   print("DEBUG v2 rowFast y0=0 ", rowFast(1,beta0));
 print("DEBUG coordGens ranks ", vector(4,vi,matrank(Mod(fastCoordGens[vi],2))));
 allrows = []; witnesses = []; spandims = vector(4);
@@ -1335,15 +1335,18 @@ if(idx3 && valuation(nf.disc,3)==0,
   minJson = Str("{\"size\":", #keepc, ",\"rank\":", rkmin,
                 ",\"kerDim\":", #keepc-rkmin, "}");
 );
+witFlag = if(isoUsed==0,
+  "beta witnesses point/quadpair/divpoly EXACT-divisor (exact-component ideallog exporter-asserted where tagged), no iso rows, isotropy asserted in-script",
+  "beta witnesses point/quadpair/divpoly EXACT-divisor or iso ALGEBRAIC-B2a per family, isotropy asserted in-script");
 json = Str(
   "{\"schemaVersion\":2,\"schema\":\"t17-selmer-fast-v2\"",
   ",\"provenance\":{\"tool\":\"PARI/gp (version in log)\"",
-  ",\"script\":\"drafts/t17_selmer_fast_v3.gp\",\"sha256\":\"", sha, "\"",
+  ",\"script\":\"drafts/t17_selmer_fast_v4.gp\",\"sha256\":\"", sha, "\"",
   ",\"date\":\"", date, "\"",
   ",\"certifyMode\":", certModeV, ",\"certifyResult\":", certResultV,
   ",\"certifyLog\":null",
   ",\"flags\":\"field EXACT (nfinit); class/units ", certFlag,
-  "; ambient by construction; norm EXACT; beta witnesses point/quadpair/divpoly EXACT-divisor or iso ALGEBRAIC-B2a per family, isotropy asserted in-script; pairing rows THEORY-BRIDGE-B2a; fake=true/kerPsiDim=0 under certify flag via Cl_S[2]=0, THEORY-BRIDGE-B2b; rankBound THEORY-BRIDGE-B3; sigmaPairing THEORY-BRIDGE-B2a/Stoll-S1a wrt full kernel basis s=kerDim; cond1 verifier-recomputed; localRowsFast coords+Gram THEORY-BRIDGE-B2a, Gram nfhilbert-calibrated on reps\"}",
+  "; ambient by construction; norm EXACT; ", witFlag, "; pairing rows THEORY-BRIDGE-B2a; fake=true/kerPsiDim=0 under certify flag via Cl_S[2]=0, THEORY-BRIDGE-B2b; rankBound THEORY-BRIDGE-B3; sigmaPairing THEORY-BRIDGE-B2a/Stoll-S1a wrt full kernel basis s=kerDim; cond1 verifier-recomputed; localRowsFast coords+Gram THEORY-BRIDGE-B2a, Gram nfhilbert-calibrated on reps\"}",
   ",\"normalisation\":\"odd-degree model X^2=f(y); S-unit ambient; S_fin=[2,3,3405562174779838581949267,35742965420537345919218091786679028107]; D0 counted; torsion not subtracted\"",
   ",\"t\":17,\"branch\":\"A\",\"genus\":16,\"degree\":33",
   ",\"threshold\":14,\"expectedKerDim\":5",
