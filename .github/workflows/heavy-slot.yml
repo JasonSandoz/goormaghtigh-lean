@@ -42,6 +42,22 @@ jobs:
     timeout-minutes: ${{ fromJSON(inputs.timeout_minutes) }}
     steps:
       - uses: actions/checkout@v4
+      - name: Guard target exists (test -f)
+        env:
+          TARGET: ${{ inputs.target }}
+        run: |
+          case "$TARGET" in
+            ""|/*|../*|*/../*|*/..)
+              echo "REFUSE target must be a non-empty repo-relative path: '$TARGET'"
+              exit 2
+              ;;
+          esac
+          if ! test -f "$TARGET"; then
+            echo "REFUSE target file not found on this ref: '$TARGET'"
+            echo "head: $(git rev-parse HEAD)"
+            exit 2
+          fi
+          echo "target ok: $TARGET"
       - name: Machine report
         run: |
           date -Is; free -h; nproc; df -h . | tail -1
