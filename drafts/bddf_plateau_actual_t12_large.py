@@ -89,9 +89,10 @@ def pi_count(n):
 def ideals(b0):
     """Stream GP factormod g24 mod p, odd p<=b0.
 
-    Returns (excl, s_odd, n_primes): lists of (Q, logQ) prime ideals
-    norm<=b0, headline excl-S and odd-S separately.  Degree checksum
-    sum f*e=23 per prime; parsed count asserted vs pi(b0)-1 (odd)."""
+    Returns (excl, s_odd, n_primes, deg1_excl): lists of (Q, logQ)
+    prime ideals norm<=b0, headline excl-S and odd-S separately, plus
+    excl-S degree-1 count.  Degree checksum sum f*e=23 per prime;
+    parsed count asserted vs pi(b0)-1 (odd)."""
     gp = gp_path()
     prog = ("main()={my(g=x^23+4*sum(i=0,22,x^i));"
             f"forprime(p=3,{b0},my(f=factormod(g,p));print1(p,\":\");"
@@ -101,7 +102,7 @@ def ideals(b0):
                             stdout=subprocess.PIPE, text=True)
     proc.stdin.write(prog)
     proc.stdin.close()
-    excl, s_odd, n_primes, last_p = [], [], 0, 0
+    excl, s_odd, n_primes, last_p, deg1_excl = [], [], 0, 0, 0
     s_set = set(S_FIN)
     for line in proc.stdout:
         line = line.strip()
@@ -121,7 +122,11 @@ def ideals(b0):
             tot += fdeg * exp
             q = p ** fdeg
             if q <= b0:
-                (s_odd if p in s_set else excl).append((q, fdeg * lp))
+                if p in s_set:
+                    s_odd.append((q, fdeg * lp))
+                else:
+                    excl.append((q, fdeg * lp))
+                    deg1_excl += (fdeg == 1)
         assert tot == N, (p, tot)
     rc = proc.wait()
     assert rc == 0, rc
@@ -130,7 +135,7 @@ def ideals(b0):
     assert excl, "no ideals parsed (GP output shape drift?)"
     excl.sort()
     s_odd.sort()
-    return excl, s_odd, n_primes
+    return excl, s_odd, n_primes, deg1_excl
 
 
 def contrib(q, lq, A, Bt):
@@ -234,7 +239,7 @@ def self_test():
     assert abs(rd - 94.70) < 0.01
     assert abs(f_plateau(0.0, A_DENS, BT_DENS) - 1.0) < 1e-12
     assert f_plateau(A_DENS + 2 * BT_DENS, A_DENS, BT_DENS) == 0.0
-    excl, s_odd, npr = ideals(2000)
+    excl, s_odd, npr, _deg1 = ideals(2000)
     # naive degree-1 root counts p<=200, excl S (3,131 in range)
     deg1 = {}
     for q, lq in excl:
@@ -281,9 +286,8 @@ def main():
         return self_test()
     t0 = time.time()
     logD, rd = load_export()
-    excl, s_odd, npr = ideals(a.b0)
+    excl, s_odd, npr, deg1 = ideals(a.b0)
     t_gp = time.time() - t0
-    deg1 = sum(1 for q, lq in excl if abs(lq - math.log(q)) < 1e-9)
     rows = {}
     for name, (A, Bt) in [("density_opt", (A_DENS, BT_DENS)),
                           ("actual_opt", optimise_actual(excl, logD))]:

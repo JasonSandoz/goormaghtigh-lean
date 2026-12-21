@@ -1,0 +1,42 @@
+kind: gp
+target: drafts/delta_shard_t9_s14.gp
+args: 
+head: 0553fb83eeb4b9dc750e6a7b032e25ac516d0e67
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       1.6Gi        11Gi        45Mi       2.6Gi        14Gi
+START delta_shard_t9 shard=14 lo=41365678 hi=44518982 gp=[2, 17, 3]
+stage spot_ok=1 e0=[0]~
+passing p = 41717947 / 47685028 shard=14 tested=20051 elapsed_ms=24201
+passing p = 42070267 / 47685028 shard=14 tested=40204 elapsed_ms=48238
+passing p = 42419759 / 47685028 shard=14 tested=60308 elapsed_ms=72264
+passing p = 42771437 / 47685028 shard=14 tested=80290 elapsed_ms=96155
+passing p = 43124321 / 47685028 shard=14 tested=100421 elapsed_ms=120216
+passing p = 43475813 / 47685028 shard=14 tested=120416 elapsed_ms=144115
+passing p = 43828597 / 47685028 shard=14 tested=140262 elapsed_ms=167928
+passing p = 44180699 / 47685028 shard=14 tested=160141 elapsed_ms=191774
+RESULT delta_shard_t9 shard=14 lo=41365678 hi=44518982 primes=179202 tested=179497 skip=436961 e0=89823 e1=89674 bad=0 spot_ok=1 clgp=2 fu=8 elapsed_ms=214977
+	Command being timed: "timeout 600 gp -q drafts/delta_shard_t9_s14.gp"
+	User time (seconds): 214.96
+	System time (seconds): 0.02
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:35.00
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 21500
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 6
+	Minor (reclaiming a frame) page faults: 4158
+	Voluntary context switches: 503
+	Involuntary context switches: 1336
+	Swaps: 0
+	File system inputs: 400
+	File system outputs: 32
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+elapsed_seconds: 215
+EXIT:0

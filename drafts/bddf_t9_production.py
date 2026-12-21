@@ -33,7 +33,9 @@ future GHA slot.  Candidates sorted by descending opt-tent weight
 (so a partial/timeout log still banks the heaviest primes first).
 Per candidate: idealprimedec identification of (p,z-r), then
 bnfisprincipal(bnf,pr,1) = [e,alpha]; principal iff class-exponent
-vector e is ZERO (alpha is nonzero also for non-principal pr, as
+COLUMN vector e is ZERO (compare vector(#e)~ ; row vector(#e)
+never equals [0]~ -- that bug zeroed run 50857863325 reduced=0
+with 1158 e=[0]~ SKIP records, extraction delta_gha_0930.md) (alpha is nonzero also for non-principal pr, as
 generator of pr/prod gen^e -- checking alpha!=0 would false-reduce;
 e is printed on every SKIP so H_known/G_S+2Cl_S membership of the
 skipped class can be priced later).  Principal-only is
@@ -146,7 +148,7 @@ for(k=1,#cands,my(p=cands[k][1],r=cands[k][2],prs=idealprimedec(bnf,p),pr=0);
  if(pr==0,skip++;print("SKIP p=",p," r=",r," why=no_deg1_prime"),
   my(res=iferr(bnfisprincipal(bnf,pr,1),E,0));
   if(res==0,skip++;print("SKIP p=",p," r=",r," why=error"),
-   if(res[1]==vector(#res[1]),red++;print("REDUCED p=",p," r=",r," alpha=",res[2]),
+   if(res[1]==vector(#res[1])~,red++;print("REDUCED p=",p," r=",r," alpha=",res[2]),
     skip++;print("SKIP p=",p," r=",r," why=not_principal e=",res[1])))));
 print("RESULT bddf_t9_reduction_gp candidates=",#cands," reduced=",red," skipped=",skip," B0={b0} delta_paid=0 grh=1")}};
 main();quit;
@@ -193,16 +195,26 @@ def main():
             toy = Path(td) / "toy.gp"
             sha = emit_gp(cands[:5], toy, 200)
             txt = toy.read_text()
-            assert "res[1]==vector(#res[1])" in txt and "RESULT bddf_t9_reduction_gp" in txt
+            assert "res[1]==vector(#res[1])~" in txt and "RESULT bddf_t9_reduction_gp" in txt
             assert txt.rstrip().endswith("main();quit;") and len(sha) == 64
             try:
                 emit_gp(cands[:5], toy, 200)
                 raise AssertionError("overwrite not refused")
             except SystemExit:
                 pass
+            # toy principal prime asserted REDUCED: (17,13) e=[0]~,
+            # (11,9) e=[1]~ (measured GP 2.17.4); catches row/col bug
+            toy2 = Path(td) / "toy2.gp"
+            emit_gp([(17, 13), (11, 9)], toy2, 200)
+            out = subprocess.run([find_gp(), "-q", str(toy2)],
+                                 capture_output=True, text=True, timeout=300)
+            assert out.returncode == 0, out.stderr[:500]
+            assert "REDUCED p=17 r=13 alpha=" in out.stdout, out.stdout
+            assert "SKIP p=11 r=9 why=not_principal e=[1]~" in out.stdout
+            assert "candidates=2 reduced=1 skipped=1" in out.stdout
         assert abs(rd - 63.48) < 0.01 and D == 2 ** (B + 1)
         print(f"RESULT bddf_t9_production self_test=1 cands_le200={len(cands)} "
-              f"naive_crosscheck=1 mutations_ok=1 gp_emit_shape=1 "
+              f"naive_crosscheck=1 mutations_ok=1 gp_emit_shape=1 toy_principal_reduced=1 "
               f"rd={rd:.2f} delta_paid=0")
         return 0
     cands = candidates(a.b0)
