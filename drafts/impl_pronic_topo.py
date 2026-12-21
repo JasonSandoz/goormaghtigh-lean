@@ -71,14 +71,24 @@ def refuse(msg: str) -> int:
     return 2
 
 
-# Tactic -> providing Mathlib module. Run 50854066306 burned the
-# 96s bootstrap then died at module 1/9: quad_ideal_bridge uses
-# linear_combination 6x but imports only NormNum/Linarith/Ring/
-# Parity (unknown tactic :329/:368/:426/:453). Lint in preflight,
-# before bootstrap/build, with the exact one-line remedy. A tactic
-# counts as provided if imported directly or via a local module
-# imported (transitively) by the file.
-TACTIC_IMPORTS = {"linear_combination": "Mathlib.Tactic.LinearCombination"}
+# Tactic -> providing Mathlib module(s). Run 50854066306 burned
+# the 96s bootstrap then died at module 1/9: quad_ideal_bridge
+# uses linear_combination 6x but imported only NormNum/Linarith/
+# Ring/Parity (unknown tactic :329/:368/:426/:453). Run
+# 50854757312 (quad import fixed, modules 1-2 green) then died
+# at module 3/9: small_bases_3_4_7 uses ring 15x but imports
+# only Nat.Prime/NormNum/Linarith/LinearCombination (unknown
+# tactic :54/:57/:60/...). Lint in preflight, before bootstrap/
+# build, with the exact one-line remedy. A tactic counts as
+# provided if imported directly or via a local module imported
+# (transitively) by the file. Only tactics proven NOT to arrive
+# transitively via the other Mathlib imports in these files are
+# listed (ext/norm_num do arrive that way; listing them would
+# false-refuse quad_ideal_bridge/h2_free_kills).
+TACTIC_IMPORTS = {
+    "linear_combination": ("Mathlib.Tactic.LinearCombination",),
+    "ring": ("Mathlib.Tactic.Ring", "Mathlib.Tactic.Ring.Basic"),
+}
 
 
 def tactic_import_lint(modules):
@@ -98,12 +108,13 @@ def tactic_import_lint(modules):
     for mod in modules:
         text = (ROOT / f"{mod}.lean").read_text()
         have = imports_of(mod)
-        for tactic, provider in TACTIC_IMPORTS.items():
-            if re.search(rf"\b{tactic}\b", text) and provider not in have:
+        for tactic, providers in TACTIC_IMPORTS.items():
+            if (re.search(rf"\b{tactic}\b", text)
+                    and not any(p in have for p in providers)):
                 return (f"{mod}.lean uses {tactic} but neither it nor "
-                        f"its local imports import {provider}; add "
-                        f"`import {provider}` to {mod}.lean "
-                        f"(run 50854066306 root cause)")
+                        f"its local imports import {providers[0]}; add "
+                        f"`import {providers[0]}` to {mod}.lean "
+                        f"(runs 50854066306/50854757312 root cause)")
     return None
 
 

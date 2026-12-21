@@ -214,7 +214,7 @@ def stage_a_int(out_f, checkpoint, max_scan, no_exact, conds_hash):
             elif rec["label"] == "OFF-TARGET":
                 offtarget += 1
         rec["sieve_hash"] = conds_hash
-        out_f.write(json.dumps(rec) + "\n")
+        out_f.write(json.dumps(rec) + "\n"); print("SURVIVOR",json.dumps(rec),flush=True)
         out_f.flush()
         if scanned % 200_000 == 0:
             write_checkpoint(checkpoint, "A-int", scanned, survivors)
@@ -268,7 +268,7 @@ def stage_b(stage, conds, out_f, checkpoint, max_scan, no_exact,
                     elif rec["label"] == "OFF-TARGET":
                         offtarget += 1
                 rec["sieve_hash"] = conds_hash
-                out_f.write(json.dumps(rec) + "\n")
+                out_f.write(json.dumps(rec) + "\n"); print("SURVIVOR",json.dumps(rec),flush=True)
                 out_f.flush()
         write_checkpoint(checkpoint, stage, scanned, survivors,
                          extra={"deg_done": deg})

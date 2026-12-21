@@ -1,0 +1,101 @@
+kind: gp
+target: drafts/t3_selmer_fast_v3.gp
+args: 
+head: b7c0f00c0c7a94932cca0b97820e13a341961576
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       1.5Gi        11Gi        46Mi       2.7Gi        14Gi
+[0;31m  ***   Warning: new stack size = 4000000000 (3814.697 Mbytes).[0m
+fast idealstar structure_ms=1 cyc=[2, 2, 2, 2, 2, 2]
+disc=89424 index=4 sign=[1, 2]
+disc ok
+index=4
+sign=[1, 2]
+clgp=[1, [], []] fu_count=2 tu=[2, -1]
+fu=2 clgp=[1, [], []]
+certifyMode=2 certifyResult=1 external log drafts/pari_20261219_t3_certify_toy2.log
+stage field+certify ms=-9 total_ms=-9
+dec 2 types=[[5, 1]]
+dec 3 types=[[3, 1], [2, 1]]
+dec 23 types=[[2, 1], [1, 3]]
+|SK|=5
+bnfsunit res5 S-classgroup=[1, [], []]
+stage S primes ms=-6 total_ms=-15
+rest=4
+principal gen 4 p=3 e=3 f=1 eexp=[]~
+principal gen 5 p=3 e=2 f=1 eexp=[]~
+principal gen 6 p=23 e=2 f=1 eexp=[]~
+principal gen 7 p=23 e=1 f=3 eexp=[]~
+stage ambient basis ms=-1 total_ms=-16
+gram2 b idx=1 ng=12 ms=1
+gram2 b idx=2 ng=20 ms=1
+gram2 b idx=3 ng=12 ms=1
+gram2 b idx=4 ng=12 ms=1
+gram2 b idx=5 ng=12 ms=1
+gram2 b idx=6 ng=12 ms=1
+gram2 b idx=7 ng=12 ms=0
+fast place v=2 dim=7 setup_ms=7 nfhilbert_calls=0
+fast place v=3 dim=4 setup_ms=2 nfhilbert_calls=6
+fast place v=23 dim=4 setup_ms=2 nfhilbert_calls=12
+stage fast places ms=11 total_ms=-5
+uD0 check Mod(-x, x^5 + 4*x^4 + 4*x^3 + 4*x^2 + 4*x + 4)
+bnfisunit(uD0)=[-1, 1, 1]~
+exps len 3
+d0=[1, 1, 1, 0, 0, 0, 0, 0]
+stage D0 ms=-11 total_ms=-16
+norm matrix rank=4
+norm rows=4 (sign+3 places), rank reported not asserted
+stage norm matrix ms=0 total_ms=-16
+DEBUG v3 rowFast y0=0 [0, 0, 0, 0, 0, 1, 0, 0]
+DEBUG v3 rowDirect y0=0 [0, 0, 0, 0, 0, 1, 0, 0]
+DEBUG v2 rowFast y0=0 [0, 0, 0, 0, 0, 1, 1, 0]
+DEBUG coordGens ranks [7, 4, 4]
+v=2 beta y0=0 span=1/2
+v=2 beta y0=2 span=2/2
+place v=2 span=2/2
+stage local v=2 ms=795 total_ms=779
+fast spot-check v=3 OK calls=18
+v=3 beta y0=0 span=1/1
+place v=3 span=1/1
+stage local v=3 ms=-155 total_ms=624
+fast spot-check v=23 OK calls=24
+v=23 beta y0=0 span=1/1
+place v=23 span=1/1
+stage local v=23 ms=1 total_ms=625
+M rank=7 kerDim=1 threshold=0 slack=-1 kerDimUpper=1
+ker=[Mod(1, 2); Mod(1, 2); Mod(1, 2); Mod(0, 2); Mod(0, 2); Mod(0, 2); Mod(0, 2); Mod(0, 2)]
+Md0=[0, 0, 0, 0, 0, 0, 0, 0]
+d0=[1, 1, 1, 0, 0, 0, 0, 0]
+M=[1, 1, 0, 1, 0, 0, 0, 0; 0, 0, 0, 1, 0, 0, 0, 0; 0, 0, 0, 0, 1, 1, 0, 0; 0, 0, 0, 0, 0, 0, 1, 1; 0, 0, 0, 0, 0, 1, 1, 0; 0, 1, 1, 0, 0, 0, 0, 1; 0, 0, 0, 0, 0, 1, 0, 0; 0, 0, 0, 0, 0, 0, 1, 0]
+witnesses=[[2, 0, 1], [2, 2, 249], [3, 0, 1], [23, 0, 1]]
+sigmaFast rankAug=7/7 ambientCandRank=7 sel=7 kerSigmaDim=0 cond1=1 g0ok=1
+stage sigma pairing ms=-638 total_ms=-13
+ker gate threshold=0 kerDim=1 slack=-1 kerDimUpper=1 Md0ok=1 kerEqD0=1 gate=FAIL_ker_above_threshold
+certifyMode=2 certifyResult=1 certFlag=CERTIFIED (full bnfcertify external log drafts/pari_20261219_t3_certify_toy2.log; class+units)
+modelBadPrimes=[2, 3, 23] omittedModelBadPrimes=[]
+stage export ms=-2 total_ms=-15
+RESULT t3_selmer schemaVersion=2 rank=7 kerDim=1 threshold=0 slack=-1 kerDimUpper=1 gate=FAIL_ker_above_threshold Md0ok=1 kerEqD0=1 certOk=1 certifyMode=2 certifyResult=1 sigma_rank=7/7 cond1=1 g0ok=1 isoUsed=0 depUsed=0 clgp=[1, [], []] json=drafts/t3_selmer_fast_v3.json
+	Command being timed: "timeout 900 gp -q drafts/t3_selmer_fast_v3.gp"
+	User time (seconds): 2.11
+	System time (seconds): 0.44
+	Percent of CPU this job got: 100%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:02.56
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 23852
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 6
+	Minor (reclaiming a frame) page faults: 292790
+	Voluntary context switches: 105
+	Involuntary context switches: 15
+	Swaps: 0
+	File system inputs: 400
+	File system outputs: 16
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+elapsed_seconds: 2
+EXIT:0

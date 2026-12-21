@@ -1,0 +1,348 @@
+kind: python
+target: drafts/pronic_topo_dispatch.py
+args: --run-slot
+head: a550d3c3ac4f7ca53b36f2c3430c245133325799
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       1.4Gi        11Gi        45Mi       2.7Gi        13Gi
+pin quad_ideal_bridge.lean sha256=1c47c6a172eb891c7eb7f47d530b1c3f9a3450d018377070f299f4f5ce0305e7
+pin hensel_split.lean sha256=8a53fc0dbf5c88859395991af503a6bf32a9f17664a61c19e34ea7e276243bab
+pin small_bases_3_4_7.lean sha256=f3e2e2cd7ff1af5e2c6c65f913d2b217653d82cb5f4b4240419e5058d3b407e9
+pin qadic_aligned_jay.lean sha256=55ef1fb97ff72b0f469a4fde4b46e406956c8a5f260bf8c7547cec2a1368772c
+pin h2_free_kills.lean sha256=8830797dc12b81d26ce5009e4a80f71fbe5af42b984e5b3f7bcfedbd63718ece
+pin h2_trackB_engine.lean sha256=86a1412487af47bd05e0c6be2d401eb9a16dda02bdf86c32fec8f3742bba7f85
+pin h2_trackB_ruleB.lean sha256=1b61dbddab732bb88c7ab6e176a23eea0894a916ddd22e8f83a352c0f37ab181
+pin h2_trackB_helpers.lean sha256=32965f8a8327c874eb0544a340bc7de997a2368096157d5316f2603e295143d0
+pin h2_trackB_closed.lean sha256=93d8f84d6f40af0c09d704798f82f24c404d44a27d115f64969d4972bb30d9c3
++ bash -c curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.34.1
+info: downloading installer
+info: default toolchain set to 'leanprover/lean4:v4.34.1'
++ git clone --filter=blob:none https://github.com/leanprover-community/mathlib4 /home/runner/mathlib4
+Cloning into '/home/runner/mathlib4'...
+Updating files:   0% (1/9606)Updating files:   1% (97/9606)Updating files:   2% (193/9606)Updating files:   3% (289/9606)Updating files:   4% (385/9606)Updating files:   5% (481/9606)Updating files:   6% (577/9606)Updating files:   7% (673/9606)Updating files:   8% (769/9606)Updating files:   9% (865/9606)Updating files:  10% (961/9606)Updating files:  11% (1057/9606)Updating files:  12% (1153/9606)Updating files:  13% (1249/9606)Updating files:  14% (1345/9606)Updating files:  15% (1441/9606)Updating files:  16% (1537/9606)Updating files:  17% (1634/9606)Updating files:  18% (1730/9606)Updating files:  19% (1826/9606)Updating files:  20% (1922/9606)Updating files:  21% (2018/9606)Updating files:  22% (2114/9606)Updating files:  23% (2210/9606)Updating files:  24% (2306/9606)Updating files:  25% (2402/9606)Updating files:  26% (2498/9606)Updating files:  27% (2594/9606)Updating files:  28% (2690/9606)Updating files:  29% (2786/9606)Updating files:  30% (2882/9606)Updating files:  31% (2978/9606)Updating files:  32% (3074/9606)Updating files:  33% (3170/9606)Updating files:  34% (3267/9606)Updating files:  35% (3363/9606)Updating files:  36% (3459/9606)Updating files:  37% (3555/9606)Updating files:  38% (3651/9606)Updating files:  39% (3747/9606)Updating files:  40% (3843/9606)Updating files:  41% (3939/9606)Updating files:  42% (4035/9606)Updating files:  43% (4131/9606)Updating files:  44% (4227/9606)Updating files:  45% (4323/9606)Updating files:  46% (4419/9606)Updating files:  47% (4515/9606)Updating files:  48% (4611/9606)Updating files:  49% (4707/9606)Updating files:  50% (4803/9606)Updating files:  51% (4900/9606)Updating files:  52% (4996/9606)Updating files:  53% (5092/9606)Updating files:  54% (5188/9606)Updating files:  55% (5284/9606)Updating files:  56% (5380/9606)Updating files:  57% (5476/9606)Updating files:  58% (5572/9606)Updating files:  59% (5668/9606)Updating files:  60% (5764/9606)Updating files:  61% (5860/9606)Updating files:  62% (5956/9606)Updating files:  63% (6052/9606)Updating files:  64% (6148/9606)Updating files:  65% (6244/9606)Updating files:  66% (6340/9606)Updating files:  67% (6437/9606)Updating files:  68% (6533/9606)Updating files:  69% (6629/9606)Updating files:  70% (6725/9606)Updating files:  71% (6821/9606)Updating files:  72% (6917/9606)Updating files:  73% (7013/9606)Updating files:  74% (7109/9606)Updating files:  75% (7205/9606)Updating files:  76% (7301/9606)Updating files:  77% (7397/9606)Updating files:  78% (7493/9606)Updating files:  79% (7589/9606)Updating files:  80% (7685/9606)Updating files:  81% (7781/9606)Updating files:  82% (7877/9606)Updating files:  83% (7973/9606)Updating files:  84% (8070/9606)Updating files:  85% (8166/9606)Updating files:  86% (8262/9606)Updating files:  87% (8358/9606)Updating files:  88% (8454/9606)Updating files:  89% (8550/9606)Updating files:  90% (8646/9606)Updating files:  91% (8742/9606)Updating files:  92% (8838/9606)Updating files:  93% (8934/9606)Updating files:  94% (9030/9606)Updating files:  95% (9126/9606)Updating files:  96% (9222/9606)Updating files:  97% (9318/9606)Updating files:  98% (9414/9606)Updating files:  99% (9510/9606)Updating files: 100% (9606/9606)Updating files: 100% (9606/9606), done.
++ git -C /home/runner/mathlib4 checkout d13f23b723b8a846827a245b89c10fc7d3f11612
+Note: switching to 'd13f23b723b8a846827a245b89c10fc7d3f11612'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at d13f23b723 chore: bump toolchain to v4.34.1
++ /home/runner/.elan/bin/lake exe cache get
+info: downloading https://releases.lean-lang.org/lean4/v4.34.1/lean-4.34.1-linux.tar.zst
+info: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.34.1
+info: plausible: cloning https://github.com/leanprover-community/plausible
+info: plausible: checking out revision '118aa17ee84656b8bd727fef7c458ee8c833385c'
+info: LeanSearchClient: cloning https://github.com/leanprover-community/LeanSearchClient
+info: LeanSearchClient: checking out revision 'ddf04cf3949fa556442341e87d47f9f6e6074707'
+info: importGraph: cloning https://github.com/leanprover-community/import-graph
+info: importGraph: checking out revision 'e928b72544873815af278d38681b31c0293588e3'
+info: proofwidgets: cloning https://github.com/leanprover-community/ProofWidgets4
+info: proofwidgets: checking out revision '106ff4fafc74ef4ac99d81dbf3ab399118f497a5'
+info: aesop: cloning https://github.com/leanprover-community/aesop
+info: aesop: checking out revision '355695d523e41d0554926416cba2a2b3544fbbc9'
+info: Qq: cloning https://github.com/leanprover-community/quote4
+info: Qq: checking out revision '6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259'
+info: batteries: cloning https://github.com/leanprover-community/batteries
+info: batteries: checking out revision 'f2effa3d803fda822b1f97b806c47cf2adfbcbc2'
+info: Cli: cloning https://github.com/leanprover/lean4-cli
+info: Cli: checking out revision 'e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204'
+✔ [2/42] Built Cache.Cli (233ms)
+✔ [5/42] Built Cache.Lean (312ms)
+✔ [6/42] Built Cache.Cli:c.o (126ms)
+✔ [7/42] Built Cache.Lean:c.o (144ms)
+✔ [8/42] Built Cache.Env (300ms)
+✔ [9/42] Built Cache.Env:c.o (141ms)
+✔ [10/42] Built Cache.Infra (315ms)
+✔ [11/42] Built Batteries.Tactic.OpenPrivate (719ms)
+✔ [12/42] Built Cache.Infra:c.o (169ms)
+✔ [13/42] Built Cache.IO (1.0s)
+✔ [14/42] Built Batteries.Tactic.OpenPrivate:c.o (947ms)
+✔ [15/42] Built Cache.Hashing (598ms)
+✔ [16/42] Built Cache.Hashing:c.o (363ms)
+✔ [17/42] Built Cache.IO:c.o (1.3s)
+✔ [18/42] Built Cache.Requests (1.4s)
+✔ [19/42] Built Cache.Marker (395ms)
+✔ [20/42] Built Cache.Marker:c.o (126ms)
+✔ [21/42] Built Cache.Upload.Dest (565ms)
+✔ [22/42] Built Cache.Upload.Dest:c.o (120ms)
+✔ [23/42] Built Cache.Query (710ms)
+✔ [24/42] Built Cache.Query:c.o (279ms)
+✔ [25/42] Built Cache.Upload.Rclone (673ms)
+✔ [26/42] Built Cache.Upload.Curl (696ms)
+✔ [27/42] Built Cache.Upload.Rclone:c.o (176ms)
+✔ [28/42] Built Cache.Upload.Curl:c.o (205ms)
+✔ [29/42] Built Cache.Warning (683ms)
+✔ [30/42] Built Cache.Warning:c.o (248ms)
+✔ [31/42] Built Cache.Upload.Azure (636ms)
+✔ [32/42] Built Cache.Requests:c.o (2.5s)
+✔ [33/42] Built Cache.Upload.Azure:c.o (95ms)
+✔ [34/42] Built Cache.Upload.S3 (633ms)
+✔ [35/42] Built Cache.Upload.S3:c.o (224ms)
+✔ [36/42] Built Cache.Upload.Defs (404ms)
+✔ [37/42] Built Cache.Upload.Defs:c.o (107ms)
+✔ [38/42] Built Cache.Upload (358ms)
+✔ [39/42] Built Cache.Upload:c.o (88ms)
+✔ [40/42] Built Cache.Main (776ms)
+✔ [41/42] Built Cache.Main:c.o (657ms)
+✔ [42/42] Built cache:exe (591ms)
+Current branch: HEAD
+Using cache from origin: (some leanprover-community/mathlib4)
+Attempting to download 8908 file(s) from leanprover-community/mathlib4 cache at https://cache.mathlib.org/mathlib4-master
+Downloaded: 5 file(s) [attempted 5/8908 = 0%, 764 KB/s], Decompressed: 3Downloaded: 144 file(s) [attempted 144/8908 = 1%, 982 KB/s], Decompressed: 5Downloaded: 240 file(s) [attempted 240/8908 = 2%, 281 KB/s], Decompressed: 55Downloaded: 398 file(s) [attempted 398/8908 = 4%, 1095 KB/s], Decompressed: 55Downloaded: 538 file(s) [attempted 538/8908 = 6%, 2981 KB/s], Decompressed: 55Downloaded: 684 file(s) [attempted 684/8908 = 7%, 728 KB/s], Decompressed: 190Downloaded: 796 file(s) [attempted 796/8908 = 8%, 1035 KB/s], Decompressed: 190Downloaded: 919 file(s) [attempted 919/8908 = 10%, 1343 KB/s], Decompressed: 190Downloaded: 1031 file(s) [attempted 1031/8908 = 11%, 2114 KB/s], Decompressed: 190Downloaded: 1150 file(s) [attempted 1150/8908 = 12%, 318 KB/s], Decompressed: 190Downloaded: 1271 file(s) [attempted 1271/8908 = 14%, 77 KB/s], Decompressed: 190Downloaded: 1369 file(s) [attempted 1369/8908 = 15%, 2815 KB/s], Decompressed: 190Downloaded: 1500 file(s) [attempted 1500/8908 = 16%, 602 KB/s], Decompressed: 190Downloaded: 1648 file(s) [attempted 1648/8908 = 18%, 270 KB/s], Decompressed: 190Downloaded: 1794 file(s) [attempted 1794/8908 = 20%, 897 KB/s], Decompressed: 190Downloaded: 1915 file(s) [attempted 1915/8908 = 21%, 955 KB/s], Decompressed: 190Downloaded: 2011 file(s) [attempted 2011/8908 = 22%, 636 KB/s], Decompressed: 634Downloaded: 2132 file(s) [attempted 2132/8908 = 23%, 847 KB/s], Decompressed: 634Downloaded: 2246 file(s) [attempted 2246/8908 = 25%, 240 KB/s], Decompressed: 634Downloaded: 2347 file(s) [attempted 2347/8908 = 26%, 929 KB/s], Decompressed: 634Downloaded: 2418 file(s) [attempted 2418/8908 = 27%, 408 KB/s], Decompressed: 634Downloaded: 2527 file(s) [attempted 2527/8908 = 28%, 1529 KB/s], Decompressed: 634Downloaded: 2667 file(s) [attempted 2667/8908 = 29%, 1090 KB/s], Decompressed: 634Downloaded: 2756 file(s) [attempted 2756/8908 = 30%, 2607 KB/s], Decompressed: 634Downloaded: 2877 file(s) [attempted 2877/8908 = 32%, 416 KB/s], Decompressed: 634Downloaded: 3002 file(s) [attempted 3002/8908 = 33%, 837 KB/s], Decompressed: 634Downloaded: 3124 file(s) [attempted 3124/8908 = 35%, 1133 KB/s], Decompressed: 634Downloaded: 3222 file(s) [attempted 3222/8908 = 36%, 500 KB/s], Decompressed: 634Downloaded: 3306 file(s) [attempted 3306/8908 = 37%, 965 KB/s], Decompressed: 634Downloaded: 3431 file(s) [attempted 3431/8908 = 38%, 781 KB/s], Decompressed: 634Downloaded: 3546 file(s) [attempted 3546/8908 = 39%, 291 KB/s], Decompressed: 634Downloaded: 3661 file(s) [attempted 3661/8908 = 41%, 702 KB/s], Decompressed: 634Downloaded: 3773 file(s) [attempted 3773/8908 = 42%, 561 KB/s], Decompressed: 634Downloaded: 3873 file(s) [attempted 3873/8908 = 43%, 322 KB/s], Decompressed: 634Downloaded: 4005 file(s) [attempted 4005/8908 = 44%, 1413 KB/s], Decompressed: 634Downloaded: 4142 file(s) [attempted 4142/8908 = 46%, 204 KB/s], Decompressed: 634Downloaded: 4272 file(s) [attempted 4272/8908 = 47%, 880 KB/s], Decompressed: 634Downloaded: 4432 file(s) [attempted 4432/8908 = 49%, 251 KB/s], Decompressed: 634Downloaded: 4560 file(s) [attempted 4560/8908 = 51%, 955 KB/s], Decompressed: 634Downloaded: 4654 file(s) [attempted 4654/8908 = 52%, 658 KB/s], Decompressed: 634Downloaded: 4786 file(s) [attempted 4786/8908 = 53%, 89 KB/s], Decompressed: 634Downloaded: 4910 file(s) [attempted 4910/8908 = 55%, 87 KB/s], Decompressed: 634Downloaded: 5060 file(s) [attempted 5060/8908 = 56%, 2067 KB/s], Decompressed: 634Downloaded: 5188 file(s) [attempted 5188/8908 = 58%, 124 KB/s], Decompressed: 634Downloaded: 5321 file(s) [attempted 5321/8908 = 59%, 580 KB/s], Decompressed: 634Downloaded: 5417 file(s) [attempted 5417/8908 = 60%, 298 KB/s], Decompressed: 1924Downloaded: 5586 file(s) [attempted 5586/8908 = 62%, 353 KB/s], Decompressed: 1924Downloaded: 5666 file(s) [attempted 5666/8908 = 63%, 3451 KB/s], Decompressed: 1924Downloaded: 5803 file(s) [attempted 5803/8908 = 65%, 806 KB/s], Decompressed: 1924Downloaded: 5921 file(s) [attempted 5921/8908 = 66%, 950 KB/s], Decompressed: 1924Downloaded: 6061 file(s) [attempted 6061/8908 = 68%, 308 KB/s], Decompressed: 1924Downloaded: 6195 file(s) [attempted 6195/8908 = 69%, 243 KB/s], Decompressed: 1924Downloaded: 6317 file(s) [attempted 6317/8908 = 70%, 4429 KB/s], Decompressed: 1924Downloaded: 6449 file(s) [attempted 6449/8908 = 72%, 3089 KB/s], Decompressed: 1924Downloaded: 6586 file(s) [attempted 6586/8908 = 73%, 1279 KB/s], Decompressed: 1924Downloaded: 6709 file(s) [attempted 6709/8908 = 75%, 5413 KB/s], Decompressed: 1924Downloaded: 6793 file(s) [attempted 6793/8908 = 76%, 409 KB/s], Decompressed: 1924Downloaded: 6867 file(s) [attempted 6867/8908 = 77%, 258 KB/s], Decompressed: 1924Downloaded: 7009 file(s) [attempted 7009/8908 = 78%, 6989 KB/s], Decompressed: 1924Downloaded: 7168 file(s) [attempted 7168/8908 = 80%, 5112 KB/s], Decompressed: 1924Downloaded: 7273 file(s) [attempted 7273/8908 = 81%, 5646 KB/s], Decompressed: 1924Downloaded: 7324 file(s) [attempted 7324/8908 = 82%, 2719 KB/s], Decompressed: 1924Downloaded: 7472 file(s) [attempted 7472/8908 = 83%, 1531 KB/s], Decompressed: 1924Downloaded: 7609 file(s) [attempted 7609/8908 = 85%, 1095 KB/s], Decompressed: 1924Downloaded: 7735 file(s) [attempted 7735/8908 = 86%, 221 KB/s], Decompressed: 1924Downloaded: 7876 file(s) [attempted 7876/8908 = 88%, 840 KB/s], Decompressed: 1924Downloaded: 7991 file(s) [attempted 7991/8908 = 89%, 482 KB/s], Decompressed: 1924Downloaded: 8155 file(s) [attempted 8155/8908 = 91%, 3142 KB/s], Decompressed: 1924Downloaded: 8260 file(s) [attempted 8260/8908 = 92%, 363 KB/s], Decompressed: 1924Downloaded: 8377 file(s) [attempted 8377/8908 = 94%, 898 KB/s], Decompressed: 1924Downloaded: 8521 file(s) [attempted 8521/8908 = 95%, 1787 KB/s], Decompressed: 1924Downloaded: 8655 file(s) [attempted 8655/8908 = 97%, 1269 KB/s], Decompressed: 1924Downloaded: 8806 file(s) [attempted 8806/8908 = 98%, 620 KB/s], Decompressed: 1924Downloaded: 8908 file(s) [attempted 8908/8908 = 100%, 620 KB/s], Decompressed: 1924
+Decompressed 8908 file(s)
+Already decompressed 8908 file(s)
+LEAN_PATH=/home/runner/work/goormaghtigh-lean/goormaghtigh-lean:/home/runner/mathlib4/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/proofwidgets/.lake/build/lib/lean
++ lean --version
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
++ /usr/bin/python3 -u /home/runner/work/goormaghtigh-lean/goormaghtigh-lean/drafts/impl_pronic_topo.py
+lean_version: Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+pin quad_ideal_bridge.lean sha256=1c47c6a172eb891c7eb7f47d530b1c3f9a3450d018377070f299f4f5ce0305e7
+pin hensel_split.lean sha256=8a53fc0dbf5c88859395991af503a6bf32a9f17664a61c19e34ea7e276243bab
+pin small_bases_3_4_7.lean sha256=f3e2e2cd7ff1af5e2c6c65f913d2b217653d82cb5f4b4240419e5058d3b407e9
+pin qadic_aligned_jay.lean sha256=55ef1fb97ff72b0f469a4fde4b46e406956c8a5f260bf8c7547cec2a1368772c
+pin h2_free_kills.lean sha256=8830797dc12b81d26ce5009e4a80f71fbe5af42b984e5b3f7bcfedbd63718ece
+pin h2_trackB_engine.lean sha256=86a1412487af47bd05e0c6be2d401eb9a16dda02bdf86c32fec8f3742bba7f85
+pin h2_trackB_ruleB.lean sha256=1b61dbddab732bb88c7ab6e176a23eea0894a916ddd22e8f83a352c0f37ab181
+pin h2_trackB_helpers.lean sha256=32965f8a8327c874eb0544a340bc7de997a2368096157d5316f2603e295143d0
+pin h2_trackB_closed.lean sha256=93d8f84d6f40af0c09d704798f82f24c404d44a27d115f64969d4972bb30d9c3
+BUILD start quad_ideal_bridge cap=900
+quad_ideal_bridge.lean:152:25: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+quad_ideal_bridge.lean:153:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+quad_ideal_bridge.lean:178:18: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+quad_ideal_bridge.lean:183:18: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+quad_ideal_bridge.lean:188:23: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+quad_ideal_bridge.lean:194:23: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+quad_ideal_bridge.lean:200:23: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+quad_ideal_bridge.lean:206:23: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+quad_ideal_bridge.lean:212:24: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+quad_ideal_bridge.lean:219:24: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+quad_ideal_bridge.lean:227:55: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+quad_ideal_bridge.lean:229:55: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+quad_ideal_bridge.lean:239:19: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+quad_ideal_bridge.lean:242:19: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+quad_ideal_bridge.lean:268:46: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+quad_ideal_bridge.lean:287:46: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+quad_ideal_bridge.lean:310:13: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+quad_ideal_bridge.lean:313:13: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+quad_ideal_bridge.lean:329:7: error: unknown tactic
+quad_ideal_bridge.lean:328:57: error: unsolved goals
+a : ℕ
+ha : 3 ≤ a
+b k : ℕ
+hsol : (↑a - 1) * (2 * ↑b + 1) ^ 2 + (3 * ↑a + 1) = 4 * ↑a ^ (2 * k + 1)
+hgy : (gammaElt a b).y = 1
+h4 : 4 * QuadElt.norm (rOf a) (sOf a) (gammaElt a b) = ((↑a - 1) * (2 * ↑b + 1)) ^ 2 - -(↑a - 1) * (3 * ↑a + 1) * 1 ^ 2
+⊢ 4 * QuadElt.norm (rOf a) (sOf a) (gammaElt a b) = 4 * ((↑a - 1) * ↑a ^ (2 * k + 1))
+quad_ideal_bridge.lean:324:49: error: unsolved goals
+a : ℕ
+ha : 3 ≤ a
+b k : ℕ
+hsol : (↑a - 1) * (2 * ↑b + 1) ^ 2 + (3 * ↑a + 1) = 4 * ↑a ^ (2 * k + 1)
+hgy : (gammaElt a b).y = 1
+h4 : 4 * QuadElt.norm (rOf a) (sOf a) (gammaElt a b) = ((↑a - 1) * (2 * ↑b + 1)) ^ 2 - -(↑a - 1) * (3 * ↑a + 1) * 1 ^ 2
+h4' : 4 * QuadElt.norm (rOf a) (sOf a) (gammaElt a b) = 4 * ((↑a - 1) * ↑a ^ (2 * k + 1))
+⊢ QuadElt.norm (rOf a) (sOf a) (gammaElt a b) = (↑a - 1) * ↑a ^ (2 * k + 1)
+quad_ideal_bridge.lean:321:75: error: unsolved goals
+a : ℕ
+ha : 3 ≤ a
+b k : ℕ
+hsol : (↑a - 1) * (2 * ↑b + 1) ^ 2 + (3 * ↑a + 1) = 4 * ↑a ^ (2 * k + 1)
+hgy : (gammaElt a b).y = 1
+hN_gamma : QuadElt.norm (rOf a) (sOf a) (gammaElt a b) = (↑a - 1) * ↑a ^ (2 * k + 1)
+⊢ QuadElt.norm (rOf a) (sOf a) (betaMinus a b) = ↑a ^ (2 * k + 2) ∧
+    QuadElt.norm (rOf a) (sOf a) (betaPlus a b) = ↑a ^ (2 * k + 2)
+quad_ideal_bridge.lean:368:47: error: unknown tactic
+quad_ideal_bridge.lean:368:43: error: unsolved goals
+a : ℕ
+ha : 3 ≤ a
+ζ : QuadElt
+h : QuadElt.norm (rOf a) (sOf a) ζ = 1
+ha3 : 3 ≤ ↑a
+hprod : 2 * 10 ≤ (↑a - 1) * (3 * ↑a + 1)
+hD : disc (rOf a) (sOf a) < 0
+h4 : 4 * 1 = QuadElt.trace (rOf a) ζ ^ 2 - disc (rOf a) (sOf a) * ζ.y ^ 2
+hlt : 4 < -disc (rOf a) (sOf a)
+hzy : ζ.y = 0
+hzx2 : ζ.x ^ 2 = 1
+⊢ (ζ.x - 1) * (ζ.x + 1) = 0
+quad_ideal_bridge.lean:351:32: error: unsolved goals
+a : ℕ
+ha : 3 ≤ a
+ζ : QuadElt
+h : QuadElt.norm (rOf a) (sOf a) ζ = 1
+ha3 : 3 ≤ ↑a
+hprod : 2 * 10 ≤ (↑a - 1) * (3 * ↑a + 1)
+hD : disc (rOf a) (sOf a) < 0
+h4 : 4 * 1 = QuadElt.trace (rOf a) ζ ^ 2 - disc (rOf a) (sOf a) * ζ.y ^ 2
+hlt : 4 < -disc (rOf a) (sOf a)
+hzy : ζ.y = 0
+hzx2 : ζ.x ^ 2 = 1
+hfac : (ζ.x - 1) * (ζ.x + 1) = 0
+⊢ ζ = { x := 1, y := 0 } ∨ ζ = { x := -1, y := 0 }
+quad_ideal_bridge.lean:426:5: error: unknown tactic
+quad_ideal_bridge.lean:425:63: error: unsolved goals
+a : ℕ
+ha : 3 ≤ a
+𝔌 𝔍 : IdealCert (rOf a) (sOf a)
+μ ν : QuadElt
+hν : ν ≠ { x := 0, y := 0 }
+hnorm : QuadElt.norm (rOf a) (sOf a) μ * ↑𝔌.N = QuadElt.norm (rOf a) (sOf a) ν * ↑𝔍.N
+hsub : ∀ (α : QuadElt), 𝔌.mem α → ∃ τ, 𝔍.mem τ ∧ QuadElt.mul (rOf a) (sOf a) μ α = QuadElt.mul (rOf a) (sOf a) ν τ
+hJ1 : 1 < 𝔍.N
+hJlt : 4 * ↑𝔍.N < (↑a - 1) * (3 * ↑a + 1)
+η : QuadElt
+hηN : QuadElt.norm (rOf a) (sOf a) η = ↑𝔌.N
+hηmem : ∀ (β : QuadElt), 𝔌.mem β ↔ ∃ γ, β = QuadElt.mul (rOf a) (sOf a) η γ
+hη_in : 𝔌.mem η
+τ : QuadElt
+hτ_in : 𝔍.mem { x := τ.x, y := 0 }
+hmul : QuadElt.mul (rOf a) (sOf a) μ η = QuadElt.mul (rOf a) (sOf a) ν τ
+hN_mul : QuadElt.norm (rOf a) (sOf a) μ * ↑𝔌.N = QuadElt.norm (rOf a) (sOf a) ν * QuadElt.norm (rOf a) (sOf a) τ
+hD : disc (rOf a) (sOf a) < 0
+hν_pos : 0 < QuadElt.norm (rOf a) (sOf a) ν
+hτN : QuadElt.norm (rOf a) (sOf a) τ = ↑𝔍.N
+h4 : 4 * ↑𝔍.N = QuadElt.trace (rOf a) τ ^ 2 - disc (rOf a) (sOf a) * τ.y ^ 2
+hlt_disc : 4 * ↑𝔍.N < -disc (rOf a) (sOf a)
+hτy : τ.y = 0
+hτ_eq : τ = { x := τ.x, y := 0 }
+hτx_sq : τ.x ^ 2 = ↑𝔍.N
+q : ℤ
+hq : τ.x = ↑𝔍.N * q
+hJN_pos : 0 < ↑𝔍.N
+⊢ ↑𝔍.N * (↑𝔍.N * q ^ 2) = ↑𝔍.N * 1
+quad_ideal_bridge.lean:396:23: error: unsolved goals
+a : ℕ
+ha : 3 ≤ a
+𝔌 𝔍 : IdealCert (rOf a) (sOf a)
+μ ν : QuadElt
+hν : ν ≠ { x := 0, y := 0 }
+hnorm : QuadElt.norm (rOf a) (sOf a) μ * ↑𝔌.N = QuadElt.norm (rOf a) (sOf a) ν * ↑𝔍.N
+hsub : ∀ (α : QuadElt), 𝔌.mem α → ∃ τ, 𝔍.mem τ ∧ QuadElt.mul (rOf a) (sOf a) μ α = QuadElt.mul (rOf a) (sOf a) ν τ
+hJ1 : 1 < 𝔍.N
+hJlt : 4 * ↑𝔍.N < (↑a - 1) * (3 * ↑a + 1)
+η : QuadElt
+hηN : QuadElt.norm (rOf a) (sOf a) η = ↑𝔌.N
+hηmem : ∀ (β : QuadElt), 𝔌.mem β ↔ ∃ γ, β = QuadElt.mul (rOf a) (sOf a) η γ
+hη_in : 𝔌.mem η
+τ : QuadElt
+hτ_in : 𝔍.mem { x := τ.x, y := 0 }
+hmul : QuadElt.mul (rOf a) (sOf a) μ η = QuadElt.mul (rOf a) (sOf a) ν τ
+hN_mul : QuadElt.norm (rOf a) (sOf a) μ * ↑𝔌.N = QuadElt.norm (rOf a) (sOf a) ν * QuadElt.norm (rOf a) (sOf a) τ
+hD : disc (rOf a) (sOf a) < 0
+hν_pos : 0 < QuadElt.norm (rOf a) (sOf a) ν
+hτN : QuadElt.norm (rOf a) (sOf a) τ = ↑𝔍.N
+h4 : 4 * ↑𝔍.N = QuadElt.trace (rOf a) τ ^ 2 - disc (rOf a) (sOf a) * τ.y ^ 2
+hlt_disc : 4 * ↑𝔍.N < -disc (rOf a) (sOf a)
+hτy : τ.y = 0
+hτ_eq : τ = { x := τ.x, y := 0 }
+hτx_sq : τ.x ^ 2 = ↑𝔍.N
+q : ℤ
+hq : τ.x = ↑𝔍.N * q
+hJN_pos : 0 < ↑𝔍.N
+h1 : ↑𝔍.N * (↑𝔍.N * q ^ 2) = ↑𝔍.N * 1
+⊢ False
+quad_ideal_bridge.lean:453:5: error: unknown tactic
+quad_ideal_bridge.lean:453:2: error: unsolved goals
+case x
+a : ℕ
+hid :
+  QuadElt.norm (rOf a) (sOf a) (gamma1 a) = (↑a - 1) * ↑a ∧
+    QuadElt.norm (rOf a) (sOf a) (alphaBar a) = ↑a ^ 2 ∧
+      QuadElt.mul (rOf a) (sOf a) (gamma1 a) (gamma1 a) = QuadElt.smul (-(↑a - 1)) (alphaBar a) ∧
+        QuadElt.trace (rOf a) (alphaBar a) = ↑a + 1 ∧
+          QuadElt.mul (rOf a) (sOf a) (gammaElt a 0) (QuadElt.conj (rOf a) (gamma1 a)) =
+              QuadElt.smul (↑a - 1) (betaMinus a 0) ∧
+            QuadElt.mul (rOf a) (sOf a) (QuadElt.conj (rOf a) (gammaElt a 0)) (gamma1 a) =
+              QuadElt.smul (↑a - 1) (betaPlus a 0)
+htr : 2 * (alphaBar a).x + rOf a * (alphaBar a).y = ↑a + 1
+hN : (alphaBar a).x ^ 2 + rOf a * (alphaBar a).x * (alphaBar a).y + sOf a * (alphaBar a).y ^ 2 = ↑a ^ 2
+⊢ (alphaBar a).x * (alphaBar a).x - sOf a * (alphaBar a).y * (alphaBar a).y = (↑a + 1) * (alphaBar a).x - ↑a ^ 2
+quad_ideal_bridge.lean:446:30: error: unsolved goals
+case y
+a : ℕ
+hid :
+  QuadElt.norm (rOf a) (sOf a) (gamma1 a) = (↑a - 1) * ↑a ∧
+    QuadElt.norm (rOf a) (sOf a) (alphaBar a) = ↑a ^ 2 ∧
+      QuadElt.mul (rOf a) (sOf a) (gamma1 a) (gamma1 a) = QuadElt.smul (-(↑a - 1)) (alphaBar a) ∧
+        QuadElt.trace (rOf a) (alphaBar a) = ↑a + 1 ∧
+          QuadElt.mul (rOf a) (sOf a) (gammaElt a 0) (QuadElt.conj (rOf a) (gamma1 a)) =
+              QuadElt.smul (↑a - 1) (betaMinus a 0) ∧
+            QuadElt.mul (rOf a) (sOf a) (QuadElt.conj (rOf a) (gammaElt a 0)) (gamma1 a) =
+              QuadElt.smul (↑a - 1) (betaPlus a 0)
+htr : 2 * (alphaBar a).x + rOf a * (alphaBar a).y = ↑a + 1
+hN : (alphaBar a).x ^ 2 + rOf a * (alphaBar a).x * (alphaBar a).y + sOf a * (alphaBar a).y ^ 2 = ↑a ^ 2
+⊢ (alphaBar a).x * (alphaBar a).y + (alphaBar a).y * (alphaBar a).x + rOf a * (alphaBar a).y * (alphaBar a).y =
+    (↑a + 1) * (alphaBar a).y - 0
+quad_ideal_bridge.lean:469:13: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+quad_ideal_bridge.lean:474:13: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+'GoormaghtighQuadBridge.disc_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighQuadBridge.gamma_identities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighQuadBridge.beta_norms' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GoormaghtighQuadBridge.units' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GoormaghtighQuadBridge.nonprincipal_of_cert' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GoormaghtighQuadBridge.aligned_yCoeff_eq_pm_one' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GoormaghtighQuadBridge.spikeJ_nonprincipal' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+Command exited with non-zero status 1
+	Command being timed: "timeout 900 lean -j1 -s65536 -R . -o quad_ideal_bridge.olean quad_ideal_bridge.lean"
+	User time (seconds): 2.83
+	System time (seconds): 0.21
+	Percent of CPU this job got: 100%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:03.02
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1826812
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 39707
+	Voluntary context switches: 2879
+	Involuntary context switches: 26
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 16
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1
+BUILD end quad_ideal_bridge rc=1 elapsed=3.0s
+RESULT pronic_topo upto=9 ok=0/9 fail=quad_ideal_bridge
+RESULT pronic_topo_dispatch mode=run_slot ok=0 fail=topo
+Command exited with non-zero status 1
+	Command being timed: "timeout 10800 python3 -u drafts/pronic_topo_dispatch.py --run-slot"
+	User time (seconds): 85.71
+	System time (seconds): 22.35
+	Percent of CPU this job got: 112%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:35.89
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1826812
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 454
+	Minor (reclaiming a frame) page faults: 5473188
+	Voluntary context switches: 342369
+	Involuntary context switches: 20046
+	Swaps: 0
+	File system inputs: 2136
+	File system outputs: 22752192
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1
+elapsed_seconds: 96
+EXIT:1

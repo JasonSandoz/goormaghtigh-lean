@@ -68,7 +68,8 @@ def classify(t):
                     + (["claimed"] if r["cond2_claimed"] is not True else [])
             status = "REFUSED"
             why = "fails=%s ortho_vp=%d prec=%d" % (
-                ",".join(fails), r["ortho_vp"], 10)
+                ",".join(fails), r["ortho_vp"],
+                json.load(open(os.path.join(HERE, PAIRS[t][0])))["prec"])
         return dict(t=t, status=status, why=why, s=r["s"],
                     kernel_dim=r["kernel_dim"], gate="%s:%d" % (r["gate_kind"], r["gate_value"]),
                     grh=r["grh_header"], stoll=PAIRS[t][1], coleman=PAIRS[t][0])

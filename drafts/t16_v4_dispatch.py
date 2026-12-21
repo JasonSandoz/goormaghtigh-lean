@@ -62,7 +62,6 @@ RESULT t16_v4_dispatch ...
 import hashlib
 import json
 import os
-import re
 import subprocess
 import sys
 import tempfile
