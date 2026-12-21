@@ -12,6 +12,24 @@ wiring/statement-match owed), OPEN, OPEN-PUBLISHED, VACUOUS
 (field assumes nothing; restate before discharge), DRAFT, SUPERSEDED.
 Owner is a suggested role; no owner is recorded in the repo.
 
+Dated delta 2026-12-21 ~09:03 PST: assembly kill
+`h2_y_mod4_eq2_kill.lean` CHECKED EXIT:0 on GitHub Actions
+run 50852376977 after `Nat.prime_three` fix (supersedes
+UNCHECKED/EXIT:1 lines; row 15 statement-match/wiring and
+axioms scratch still owed, closes no leaf). Sage heavy-slot
+kind APPLIED to `.github/workflows/heavy-slot.yml`
+(micromamba Sage 10.10 pinned, YAML-valid; smoke dispatch
++ default-branch workflow copy still owed, no Coleman
+production claim). `agents.md` Heavy-slot rule APPLIED
+(:569; local serialization vs GHA parallel per-target,
+contradiction closed). Pronic patches APPLIED, UNCHECKED:
+`hensel_split_full.lean`→`hensel_split.lean` + quad import
+uncommented, stale `import qadic_aligned`→`qadic_aligned_jay`
+(composite_certs/helpers/trackB), BHV `Q ≠ 0` repair in
+source+concatenated copies with call-site `pow_ne_zero`;
+topo Lean check still owed, BHV remains OPEN-PUBLISHED.
+H2 open ~81%/~55% judgement, nothing uploadable.
+
 Evidence annex §11 added 2026-12-20 00:32 PST at head `14cc796` +
 uncommitted work, folded from `drafts/status_2217.md` via
 `drafts/docs_foldin_exec.md` §5 as amended by
@@ -2190,7 +2208,7 @@ never cond1, however green its RESULT/verifier lines look.
 |---|------------|------|-----------------|-------|--------|
 | 13 | `BridgeInputs.hg` (`:2809`) | formalization | row 12, `hg_proved` | spectral | DISCHARGED-ELSEWHERE — not wired into bridge copy; bridge-wiring check EXIT:0 is assembly evidence only, no upgrade unless main confirms `hg_proved` wired in the checked bridge copy (§11) |
 | 14 | `BridgeInputs.closed_small` (`:2813`, `y ≤ 2000 → False`) | formalization | frontier files `h2_frontier_62_to_2000_rq.lean` + small-base certs; README/STATUS claim all `y ≤ 2000` closed | finite-curves | DISCHARGED-ELSEWHERE — RawSol-form statement match owed (`:2810-2812` says so) |
-| 15 | `BridgeInputs.closed_mod4` (`:2816`, `y % 4 = 2 → False`) | formalization | `h2_y_mod4_eq2_impossible` (`h2_y_mod4_eq2_kill.lean:1938`) | finite-curves | DISCHARGED-ELSEWHERE — statement match owed |
+| 15 | `BridgeInputs.closed_mod4` (`:2816`, `y % 4 = 2 → False`) | formalization | `h2_y_mod4_eq2_impossible` (`h2_y_mod4_eq2_kill.lean:1938`) | finite-curves | DISCHARGED-ELSEWHERE — kill file CHECKED EXIT:0 GHA 50852376977 (`Nat.prime_three` fix); statement match/wiring + axioms scratch owed |
 | 16 | `BridgeInputs.closed_small_t` (`:2820`, `y > 2000`, `4 ∣ y`, `t ≤ 5`) | hypothesis (Chabauty/Coleman) | Zone 3 / `t ∈ {3,4,5}` closures: rows 30–44, 63–65 | finite-curves | OPEN — conditional, do not discharge silently (`:2817-2819`); t4/t5 Selmer finite gate discharged incl. t4 v3 uniformity + t5 v3 s=2 (P3); t5 disk pin DISCHARGED for this `closed_small_t` slice only (`drafts/t5_disk_pin.md`: X={y≡0 mod4}, reps 4,8,…,32; not all-y `h_zone3_t5`), t5 cond2 PRODUCTION finite layer DISCHARGED (diag N=1400 pricing-only LMAX 854; prod N=900 RESULT cond2=1 depth=4 |Y|=4 N=900/910 stable=1 constancy=mod4 calib=1 GRH=unknown isoUsed=0 EXIT:0 LMAX 851 `drafts/halving_t5_prod_v6_n900_20261220.log`, export `drafts/stoll_q_t5_export.json`, Q-verifier ok=1 VERIFY_EXIT:0 `drafts/stoll_q_t5_verify.log` — quote prod only; GRH=unknown is halving tag, unconditionality rests on v3 certifyMode=2/certifyResult=1; disk scope is this row's slice only); theory/identification (S1a/S1b/S1c, Coleman, second kernel vector UNIDENTIFIED) + wiring OPEN (P1); Lean L1 bridge finite layer LANDED swarm47 (40 thms, sha256 `bfa2782d…f13`, check EXIT:0, axioms ⊆{propext} — header delta ceilings: closed_small_t slice only, certify 2/1, not all-y); t3 open (P5) |
 | 17 | `BridgeInputs.prime_factor` (`:2826`) | formalization | proved in `lab/tree/R1.H2.R1.lean` reduction; restate in RawSol form | bridge | DISCHARGED-ELSEWHERE — restatement owed |
 | 18 | `BridgeInputs.exists_prime_two_mod_three` (`:2831`) | formalization | elementary residue-product argument; prove at integration (`:2828-2830`) | bridge | OPEN (elementary, unwired) |
@@ -2204,7 +2222,7 @@ never cond1, however green its RESULT/verifier lines look.
 
 | # | Obligation | Type | Discharge route | Owner | Status |
 |---|------------|------|-----------------|-------|--------|
-| 24 | `BHVOddLehmerHyp.odd_ne_pm_one` (`h2_pronic_complete_bhv.lean:208-209`, Bilu–Hanrot–Voutier 2001 Thm 1.4, `ℓ ≥ 15`) | hypothesis (published) | formalize BHV, or circumvent per-curve; consumers `h2_pronic_complete_all_k` (`:219`), `h2_pronic_quadElt_complete_all_k` (`:247`); also blocks 19 pronic bases in `h2_closed_small_52.lean:21` | pronic | OPEN-PUBLISHED — pronic closure conditional on this row; check logs `h2_pronic_complete_bhv_check*.log` (historical-exempt glob, carried pre-rule) verify only the conditional implication; pronic BHV Q≠0 repair ready, not applied/checked; pronic19 needs no BHV (§11 P6) |
+| 24 | `BHVOddLehmerHyp.odd_ne_pm_one` (`h2_pronic_complete_bhv.lean:208-209`, Bilu–Hanrot–Voutier 2001 Thm 1.4, `ℓ ≥ 15`) | hypothesis (published) | formalize BHV, or circumvent per-curve; consumers `h2_pronic_complete_all_k` (`:219`), `h2_pronic_quadElt_complete_all_k` (`:247`); also blocks 19 pronic bases in `h2_closed_small_52.lean:21` | pronic | OPEN-PUBLISHED — pronic closure conditional on this row; check logs `h2_pronic_complete_bhv_check*.log` (historical-exempt glob, carried pre-rule) verify only the conditional implication; pronic BHV Q≠0 repair APPLIED 2026-12-21 (source+concat, call-site `pow_ne_zero`), UNCHECKED — topo check owed; pronic19 needs no BHV (§11 P6) |
 | 25 | `EffectiveABCReal` (`h2_abc_reduction.lean:49`, OpenAI abc manuscript Theorem A) | hypothesis (external manuscript) | formalize Theorem A or drop route (spectral tail supersedes Zone 4) | abc | OPEN — unformalized external statement; consumers `:237`, `h2_zones1_to_4_master.lean:123,163` |
 | 26 | `EffectiveABCQuarter` (`h2_abc_reduction.lean:56`) | hypothesis | derived from row 25 by `effectiveABC_quarter_of_real` (`:61`); consumed at `:178` | abc | OPEN — bridge DISCHARGED, hypothesis itself open |
 | 27 | `EffectiveABCThird` (`h2_zones1_to_4_master.lean:37`) | hypothesis | derived from row 25 by `effectiveABC_third_of_real` (`:41`); consumed at `:58` | abc | OPEN — bridge DISCHARGED, hypothesis itself open |
@@ -2290,8 +2308,8 @@ and OBLIGATIONS.md rules require a row each.
 | 66 | `ModuleE` fields `Q1_upper` (`bgk2.lean:201`), `numerics_table` (`:205`), `numerics_tail` (`:209`) | formalization/computation | `bgk2_jay.lean` Q1 upper bound + `bgk3_jay.lean` numerics | H1-legacy | DISCHARGED-ELSEWHERE, same wiring caveat as row 65 |
 | 67 | `LowerBound.q1_lower_bound_of_four_dvd` (`bgk2.lean:219`) | formalization | `q1_lower_bound_of_four_dvd` (`bgk1-jay.lean:219`) verbatim in assembled file (`bgk2.lean:214-217`) | H1-legacy | DISCHARGED-ELSEWHERE — instance not constructed in `bgk2.lean` |
 | 68 | `BridgeInterface.disc_eq` (`quad_ideal_bridge-skeleton.lean:262`), `.gamma_identities` (`:267`), `.beta_norms` (`:284`), `.units` (`:293`), `.nonprincipal_of_cert` (`:299`) | formalization | same-named theorems `quad_ideal_bridge.lean:235,253,317,349,387`; header `:11-20` | H1-legacy | DISCHARGED — `quad_ideal_bridge3.log` standard axioms. Skeleton file itself is interface-only (`quad_ideal_bridge-skeleton.lean:14-15`) |
-| 69 | `BridgeInterface.aligned_eq` (`quad_ideal_bridge-skeleton.lean:309`) | formalization | prime-power: `hensel_split_full.lean:950` `aligned_eq_of_prime_power`; composite pattern split + Rule A/B cert table (`quad_ideal_bridge.lean:20-22`) | H1-legacy | OPEN for composite patterns; prime-power case DISCHARGED-ELSEWHERE. `aligned_yCoeff_eq_pm_one` (`quad_ideal_bridge.lean:496`) assumes the aligned form, does not prove it |
-| 70 | `QadicInterface.split_root` (`qadic_aligned.lean:90`), `.hensel_lift` (`:97`) | formalization | `hensel_split_full.lean` split/Hensel layer | H1-legacy | DISCHARGED-ELSEWHERE — skeleton unchecked (`qadic_aligned.lean:6-11`), no instance |
+| 69 | `BridgeInterface.aligned_eq` (`quad_ideal_bridge-skeleton.lean:309`) | formalization | prime-power: `hensel_split.lean:950` (renamed 2026-12-21, unchecked) `aligned_eq_of_prime_power`; composite pattern split + Rule A/B cert table (`quad_ideal_bridge.lean:20-22`) | H1-legacy | OPEN for composite patterns; prime-power case DISCHARGED-ELSEWHERE. `aligned_yCoeff_eq_pm_one` (`quad_ideal_bridge.lean:496`) assumes the aligned form, does not prove it |
+| 70 | `QadicInterface.split_root` (`qadic_aligned.lean:90`), `.hensel_lift` (`:97`) | formalization | `hensel_split.lean` split/Hensel layer (renamed 2026-12-21, unchecked) | H1-legacy | DISCHARGED-ELSEWHERE — skeleton unchecked (`qadic_aligned.lean:6-11`), no instance |
 | 71 | `QadicInterface.cong_prime` (`:105`), `.aligned_prime_power` (`:114`), `.aligned_pattern_one` (`:123`), `.yCoeff_eq_seqC` (`:130`), `.seqC_ne_pm_one_generic` (`:140`) | hypothesis | restate — all five fields conclude `True` | H1-legacy | VACUOUS as stated; underlying content: seqC kill + prime-power closure DISCHARGED-ELSEWHERE (`qadic_aligned_jay.lean:536` `aligned_impossible`, `qadic_check3.log`); pattern-one composite alignment OPEN (row 69) |
 | 72 | `PrimePowerKill` (`qadic_aligned.lean:152`), `PatternOneKill` (`:161`), `SmallPrimePowerResidue` (`:169`) | formalization | `qadic_aligned_jay.lean` prime-power closure; `small_bases_3_4_7.lean` stride | H1-legacy | PrimePowerKill/SmallPrimePowerResidue DISCHARGED-ELSEWHERE; PatternOneKill OPEN (composite aligned, row 69). Definitions only in skeleton, no proof claimed (`:145-150`) |
 | 73 | Pell `hle` (Le lemma) argument, `no_solution_of_le` (`pell1.lean:163-165`) | hypothesis (published) | Le, J. Reine Angew. Math. 543 (2002), via He 2009 Lemma 4; formalize or cite-route | H1-legacy | OPEN-PUBLISHED — explicitly not proved in file (`pell1.lean:15-17,157-162`) |
@@ -3294,7 +3312,7 @@ numbered row wholesale; sub-gates are annotated in place.
   (pre-registered cap; C19 prod/verifier now discharged,
   CAS slot no longer blocked on it; rows 30–35 unchanged OPEN).
 - P6 GateCert3 shape/vanishes; pronic BHV Q≠0 repair
-  apply+check; assembly curve_A t≤19 + t20/21 dispatch
+  applied 2026-12-21, topo check owed; assembly curve_A t≤19 + t20/21 dispatch
   (owner: bridge/pronic) — OPEN.
 - P7 GRH removal t9–t18/C13/C19 via δ≤slack, `drafts/certify_one.gp`
   only, toy rung first (owner: finite-curves) — OPEN, narrowed
@@ -3811,3 +3829,12 @@ numbered row wholesale; sub-gates are annotated in place.
   bytes/lines re-read from `drafts/*20261220*`
   logs and file headers at write time.
   No Lean, git, or CAS run; no other file touched.
+
+
+## Friction footer (2026-12-21 OBLIGATIONS fold)
+- Trouble: rows lagged applied patches/checks (kill UNCHECKED,
+  BHV repair "not applied", stale hensel filename) while prep
+  sheets stacked. Rule: fold is part of the slot — same-turn
+  row supersession with ceilings (checked vs applied-unchecked
+  vs smoke-owed) kept distinct. Measure next swarm by artefact
+  kind: gate logs/applied diffs, 0 new prep sheets per lane.
