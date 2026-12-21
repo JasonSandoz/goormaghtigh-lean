@@ -1,0 +1,142 @@
+file: drafts/h2_stoll_cond2_bridge.lean
+date: 2026-12-20T07:37:54+00:00
+head: 14cc7968962173d5825b9b25e211dbf294fe57be
+?? drafts/h2_stoll_cond2_bridge.lean
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+mathlib: d13f23b723b8a846827a245b89c10fc7d3f11612
+LEAN_PATH: /home/hatch/workspace/goormaghtigh-lean:/home/hatch/workspace/oai-lean:/home/hatch/workspace/mathlib4/.lake/build/lib/lean:/home/hatch/workspace/mathlib4/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/hatch/workspace/mathlib4/.lake/packages/Qq/.lake/build/lib/lean:/home/hatch/workspace/mathlib4/.lake/packages/aesop/.lake/build/lib/lean:/home/hatch/workspace/mathlib4/.lake/packages/batteries/.lake/build/lib/lean:/home/hatch/workspace/mathlib4/.lake/packages/importGraph/.lake/build/lib/lean:/home/hatch/workspace/mathlib4/.lake/packages/plausible/.lake/build/lib/lean:/home/hatch/workspace/mathlib4/.lake/packages/proofwidgets/.lake/build/lib/lean
+               total        used        free      shared  buff/cache   available
+Mem:           7.8Gi       5.3Gi       2.3Gi        42Mi       596Mi       2.5Gi
+drafts/h2_stoll_cond2_bridge.lean:94:4: error: Type mismatch
+  Nat.zero
+has type
+  Nat
+but is expected to have type
+  ℕ
+drafts/h2_stoll_cond2_bridge.lean:218:2: error: Tactic `decide` failed for proposition
+  (∀ (col : List Bool), col ∈ sigmaCols7 → col.length = 15) ∧
+    sigmaCols7.length = 1 ∧
+      sigmaD0_7.length = 15 ∧
+        (∀ (v : List Bool), v ∈ pi2Gamma7 → v.length = 15) ∧
+          pi2Gamma7 = [zero15, sigmaD0_7] ∧
+            testLabels7.length = 15 ∧ (allCoeffs 1).length = 2 ∧ ∀ (c : List Bool), c ∈ allCoeffs 1 → c.length = 1
+because its `Decidable` instance
+  instDecidableAnd
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  match h : (allCoeffs 1).length.beq 2 with
+  | true => isTrue ⋯
+  | false => isFalse ⋯
+drafts/h2_stoll_cond2_bridge.lean:231:2: error: Tactic `decide` failed for proposition
+  (∀ (col : List Bool), col ∈ sigmaCols13 → col.length = 27) ∧
+    sigmaCols13.length = 2 ∧
+      sigmaD0_13.length = 27 ∧
+        (∀ (v : List Bool), v ∈ pi2Gamma13 → v.length = 27) ∧
+          pi2Gamma13 = [zero27, sigmaD0_13] ∧
+            (∀ (y : List Bool), y ∈ qSet13 → y.length = 27) ∧
+              qSet13.length = 4 ∧
+                testLabels13.length = 27 ∧ (allCoeffs 2).length = 4 ∧ ∀ (c : List Bool), c ∈ allCoeffs 2 → c.length = 2
+because its `Decidable` instance
+  instDecidableAnd
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  match h : (allCoeffs 2).length.beq 4 with
+  | true => isTrue ⋯
+  | false => isFalse ⋯
+drafts/h2_stoll_cond2_bridge.lean:244:2: error: Tactic `decide` failed for proposition
+  ∀ (c : List Bool), c ∈ allCoeffs 1 → combo sigmaCols7 c = zero15 → c = [false] ∨ c = [true]
+because its `Decidable` instance
+  List.decidableBAll (fun c => combo sigmaCols7 c = zero15 → c = [false] ∨ c = [true]) (allCoeffs 1)
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  List.decidableBAll (fun c => combo sigmaCols7 c = zero15 → c = [false] ∨ c = [true]) (allCoeffs 1)
+drafts/h2_stoll_cond2_bridge.lean:249:2: error: Tactic `decide` failed for proposition
+  ∀ (c : List Bool), c ∈ allCoeffs 2 → combo sigmaCols13 c = zero27 → c = [false, false] ∨ c = [true, true]
+because its `Decidable` instance
+  List.decidableBAll (fun c => combo sigmaCols13 c = zero27 → c = [false, false] ∨ c = [true, true]) (allCoeffs 2)
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  List.decidableBAll (fun c => combo sigmaCols13 c = zero27 → c = [false, false] ∨ c = [true, true]) (allCoeffs 2)
+drafts/h2_stoll_cond2_bridge.lean:256:2: error: Tactic `decide` failed for proposition
+  ∀ (c : List Bool), c ∈ allCoeffs 1 → combo sigmaCols7 c = zero15 → c = [false]
+because its `Decidable` instance
+  List.decidableBAll (fun c => combo sigmaCols7 c = zero15 → c = [false]) (allCoeffs 1)
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  List.decidableBAll (fun c => combo sigmaCols7 c = zero15 → c = [false]) (allCoeffs 1)
+drafts/h2_stoll_cond2_bridge.lean:264:2: error: Tactic `decide` failed for proposition
+  ∀ (c : List Bool), c ∈ allCoeffs 2 → combo sigmaCols13 c = zero27 → c = [false, false]
+because its `Decidable` instance
+  List.decidableBAll (fun c => combo sigmaCols13 c = zero27 → c = [false, false]) (allCoeffs 2)
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  List.decidableBAll (fun c => combo sigmaCols13 c = zero27 → c = [false, false]) (allCoeffs 2)
+drafts/h2_stoll_cond2_bridge.lean:288:2: error: Tactic `decide` failed for proposition
+  List.map (combo sigmaCols7) (allCoeffs 1) = [zero15, sigmaD0_7] ∧ sigmaD0_7 ≠ zero15
+because its `Decidable` instance
+  instDecidableAnd
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  match List.map (combo sigmaCols7) (allCoeffs 1) with
+  | [] =>
+    match [zero15, sigmaD0_7] with
+    | [] => isTrue ⋯
+    | head :: tail => isFalse ⋯
+  | a :: as =>
+    match [zero15, sigmaD0_7] with
+    | [] => isFalse ⋯
+    | b :: bs =>
+      match decEq a b with
+      | isTrue hab =>
+        match as.hasDecEq bs with
+        | isTrue habs => isTrue ⋯
+        | isFalse nabs => isFalse ⋯
+      | isFalse nab => isFalse ⋯
+drafts/h2_stoll_cond2_bridge.lean:294:2: error: Tactic `decide` failed for proposition
+  ∀ (y : List Bool), y ∈ qSet13 → y ∈ List.map (combo sigmaCols13) (allCoeffs 2) → y = zero27 ∨ y = sigmaD0_13
+because its `Decidable` instance
+  List.decidableBAll (fun y => y ∈ List.map (combo sigmaCols13) (allCoeffs 2) → y = zero27 ∨ y = sigmaD0_13) qSet13
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  match
+    List.elem
+      [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false,
+        false, false, false, false, false, false, false, false, false, false, false]
+      (List.map (combo sigmaCols13) (allCoeffs 2)),
+    true with
+  | false, false => isTrue ⋯
+  | false, true => isFalse ⋯
+  | true, false => isFalse ⋯
+  | true, true => isTrue ⋯
+drafts/h2_stoll_cond2_bridge.lean:307:2: error: Tactic `decide` failed for proposition
+  List.map (combo sigmaCols13) (allCoeffs 2) = [zero27] ++ sigmaCols13 ++ [sigmaD0_13]
+because its `Decidable` instance
+  instDecidableEqList (List.map (combo sigmaCols13) (allCoeffs 2)) ([zero27] ++ sigmaCols13 ++ [sigmaD0_13])
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  match List.map (combo sigmaCols13) (allCoeffs 2) with
+  | [] =>
+    match [zero27] ++ sigmaCols13 ++ [sigmaD0_13] with
+    | [] => isTrue ⋯
+    | head :: tail => isFalse ⋯
+  | a :: as =>
+    match [zero27] ++ sigmaCols13 ++ [sigmaD0_13] with
+    | [] => isFalse ⋯
+    | b :: bs =>
+      match decEq a b with
+      | isTrue hab =>
+        match as.hasDecEq bs with
+        | isTrue habs => isTrue ⋯
+        | isFalse nabs => isFalse ⋯
+      | isFalse nab => isFalse ⋯
+elapsed_seconds: 6
+EXIT:1

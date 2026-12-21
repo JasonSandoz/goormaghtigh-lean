@@ -1,0 +1,114 @@
+  ***   Warning: new stack size = 4000000000 (3814.697 Mbytes).
+fast idealstar structure_ms=11 cyc=[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+disc=2112431718589188788224 index=64 sign=[1, 6]
+clgp=[1, [], []] fu_count=6 tu=[2, -1]
+bnfcertify=1
+stage field+certify ms=5667 total_ms=5667
+dec 2 types=[[13, 1]]
+dec 3 types=[[1, 1], [1, 6], [1, 6]]
+dec 17 types=[[1, 1], [2, 1], [1, 10]]
+dec 30337082355658157 types=[[2, 1], [1, 2], [1, 4], [1, 5]]
+bnfsunit res5 S-classgroup=[1, [], []]
+stage S primes ms=-5674 total_ms=-7
+principal gen a9 prime p=3 e=1 f=6
+principal gen a10 prime p=3 e=1 f=6
+principal gen a11 prime p=17 e=1 f=1
+principal gen a12 prime p=17 e=2 f=1
+principal gen a13 prime p=17 e=1 f=10
+principal gen a14 prime p=30337082355658157 e=2 f=1
+principal gen a15 prime p=30337082355658157 e=1 f=2
+principal gen a16 prime p=30337082355658157 e=1 f=4
+principal gen a17 prime p=30337082355658157 e=1 f=5
+stage ambient basis ms=0 total_ms=-7
+fast place v=2 dim=15 setup_ms=9397 nfhilbert_calls=121
+fast place v=3 dim=6 setup_ms=50 nfhilbert_calls=130
+fast place v=17 dim=6 setup_ms=67 nfhilbert_calls=139
+fast place v=30337082355658157 dim=8 setup_ms=279 nfhilbert_calls=151
+stage fast places ms=9667 total_ms=9660
+bnfisunit(uD0)=[-1, 0, 2, 0, 1, -1, 0]~
+d0=[0, 1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+stage D0 ms=-9690 total_ms=-30
+norm matrix rank=5
+stage norm matrix ms=-1 total_ms=-31
+DEBUG v3 rowFast y0=0 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+DEBUG v3 rowDirect y0=0 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+DEBUG v2 rowFast y0=0 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0]
+DEBUG coordGens ranks [15, 6, 6, 8]
+fast spot-check v=2 OK calls=154
+v=2 beta y0=0 span=1/6
+v=2 beta y0=2 span=2/6
+v=2 beta y0=5/4 span=3/6
+v=2 quadpair d=5 a=0 b=1 span=4/6
+v=2 quad d=5 tried=3240 normpass=910 certpass=410 zerocoord=305 accepted=1 reserve=0 span=4/6
+v=2 quadpair d=-1 a=-1 b=1 span=5/6
+v=2 quad d=-1 tried=3240 normpass=1230 certpass=355 zerocoord=255 accepted=1 reserve=0 span=5/6
+v=2 quad d=-5 tried=3240 normpass=1220 certpass=360 zerocoord=255 accepted=0 reserve=0 span=5/6
+v=2 quad d=2 tried=3240 normpass=1210 certpass=360 zerocoord=305 accepted=0 reserve=0 span=5/6
+v=2 quad d=10 tried=3240 normpass=1210 certpass=360 zerocoord=305 accepted=0 reserve=0 span=5/6
+v=2 quad d=-2 tried=3240 normpass=1210 certpass=360 zerocoord=305 accepted=0 reserve=0 span=5/6
+v=2 quad d=-10 tried=3240 normpass=1210 certpass=360 zerocoord=305 accepted=0 reserve=0 span=5/6
+v=2 divpoly m=3 coeffs=[-2, -2, -2, 1] span=6/6
+v=2 divpoly m=3 tried=1 normpass=1 uncertifiedIndependent=0 accepted=1 reserve=0 span=6/6
+true-row search v=2 span=6/6 depUsed=0
+place v=2 span=6/6
+stage local v=2 ms=27965 total_ms=27934
+v=3 quadpair d=2 a=-1 b=1 span=1/2
+v=3 quad d=2 tried=1830 normpass=921 certpass=92 zerocoord=43 accepted=1 reserve=0 span=1/2
+v=3 quad d=3 tried=1830 normpass=1356 certpass=676 zerocoord=676 accepted=0 reserve=0 span=1/2
+v=3 quad d=6 tried=1830 normpass=1356 certpass=679 zerocoord=679 accepted=0 reserve=0 span=1/2
+v=3 divpoly m=3 coeffs=[-1, -2, -2, 1] span=2/2
+v=3 divpoly m=3 tried=5 normpass=2 uncertifiedIndependent=0 accepted=1 reserve=0 span=2/2
+true-row search v=3 span=2/2 depUsed=0
+place v=3 span=2/2
+stage local v=3 ms=-17754 total_ms=10180
+fast spot-check v=17 OK calls=163
+v=17 beta y0=0 span=1/2
+v=17 beta y0=1 span=2/2
+place v=17 span=2/2
+stage local v=17 ms=-8687 total_ms=1493
+fast spot-check v=30337082355658157 OK calls=175
+v=30337082355658157 beta y0=1 span=1/3
+v=30337082355658157 beta y0=-2 span=2/3
+v=30337082355658157 beta y0=3 span=3/3
+place v=30337082355658157 span=3/3
+stage local v=30337082355658157 ms=17 total_ms=1510
+M rank=17
+ker=[Mod(0, 2); Mod(1, 2); Mod(0, 2); Mod(0, 2); Mod(0, 2); Mod(1, 2); Mod(1, 2); Mod(0, 2); Mod(0, 2); Mod(0, 2); Mod(0, 2); Mod(0, 2); Mod(0, 2); Mod(0, 2); Mod(0, 2); Mod(0, 2); Mod(0, 2); Mod(0, 2)]
+Md0=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+cumrank 1 1
+cumrank 2 2
+cumrank 3 3
+cumrank 4 4
+cumrank 5 5
+cumrank 6 6
+cumrank 7 7
+cumrank 8 8
+cumrank 9 9
+cumrank 10 10
+cumrank 11 11
+cumrank 12 12
+cumrank 13 13
+cumrank 14 13
+cumrank 15 14
+cumrank 16 15
+cumrank 17 16
+cumrank 18 17
+M=[1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 0, 1, 0, 1, 1, 0, 1, 1; 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0; 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0; 0, 1, 1, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0; 0, 1, 1, 0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0; 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0; 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0; 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0; 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0; 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1]
+ker dim=1
+leftKernel=[0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0]
+stage stacked matrix ms=-1540 total_ms=-30
+minimal-S rank=14
+stage minimal-S ms=-1 total_ms=-31
+stage projComplement ms=27 total_ms=-4
+sigmaFast rankAug=15/15 ambientCandRank=15 sel=15 kerSigmaDim=0 cond1=1 g0ok=1
+stage sigma pairing ms=122 total_ms=118
+  ***   at top-level: main()
+  ***                 ^------
+  ***   in function main: ...rue}",",\"stollSigma\":",sigJson(sig),",\"loca
+  ***                                                 ^---------------------
+  ***   in function sigJson: ...5],",\"kerSigmaBasis\":",sigJmat(sig[16]),",\"
+  ***                                                    ^---------------------
+  ***   in function sigJmat: Str("[",concat(vector(matsize(Mm)[1],i,Str(if(
+  ***                                ^--------------------------------------
+  *** concat: domain error in concat: vector = []
+... skipping file 'drafts/c7_selmer_export.gp'

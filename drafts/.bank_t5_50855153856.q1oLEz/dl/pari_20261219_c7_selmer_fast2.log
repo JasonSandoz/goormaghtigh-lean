@@ -1,0 +1,35 @@
+  ***   Warning: new stack size = 4000000000 (3814.697 Mbytes).
+fast idealstar structure_ms=10 cyc=[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+disc=2112431718589188788224 index=64 sign=[1, 6]
+clgp=[1, [], []] fu_count=6 tu=[2, -1]
+bnfcertify=1
+stage field+certify ms=5613 total_ms=5613
+dec 2 types=[[13, 1]]
+dec 3 types=[[1, 1], [1, 6], [1, 6]]
+dec 17 types=[[1, 1], [2, 1], [1, 10]]
+dec 30337082355658157 types=[[2, 1], [1, 2], [1, 4], [1, 5]]
+bnfsunit res5 S-classgroup=[1, [], []]
+stage S primes ms=-5619 total_ms=-6
+principal gen a9 prime p=3 e=1 f=6
+principal gen a10 prime p=3 e=1 f=6
+principal gen a11 prime p=17 e=1 f=1
+principal gen a12 prime p=17 e=2 f=1
+principal gen a13 prime p=17 e=1 f=10
+principal gen a14 prime p=30337082355658157 e=2 f=1
+principal gen a15 prime p=30337082355658157 e=1 f=2
+principal gen a16 prime p=30337082355658157 e=1 f=4
+principal gen a17 prime p=30337082355658157 e=1 f=5
+stage ambient basis ms=0 total_ms=-6
+fast place v=2 dim=15 setup_ms=9326 nfhilbert_calls=121
+  ***   at top-level: main()
+  ***                 ^------
+  ***   in function main: ..."ambient basis");if(FAST,setupFastPlaces();sta
+  ***                                                 ^---------------------
+  ***   in function setupFastPlaces: ...i]);for(k=1,#dec[vi],blk=
+  ***   oddPrimeSetup(dec[vi]
+  ***   ^---------------------
+  ***   in function oddPrimeSetup: ...oly,g);break)));if(ns==0,
+  ***   error(Str("fast: no n
+  ***   ^---------------------
+  ***   user error: fast: no nonsquare unit found, p=3
+... skipping file 'drafts/c7_selmer_export.gp'

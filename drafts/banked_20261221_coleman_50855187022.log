@@ -1,0 +1,36 @@
+kind: sage
+target: drafts/coleman_c19_reexport.py
+args: 
+head: 10b5dbcf3bec665489db035311f4d4653f7b6d53
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       1.8Gi       6.4Gi        45Mi       7.5Gi        13Gi
+10.10
+sage_version: 10.10
+coleman failed: ValueError: entry known only to precision 11 < prec 12; refusing to lift a garbage top digit (raise internal_guard, do not emit)
+RESULT exit=1 gate=coleman
+Command exited with non-zero status 1
+	Command being timed: "timeout 1800 micromamba run -n sage-env python3 -u drafts/coleman_c19_reexport.py"
+	User time (seconds): 342.91
+	System time (seconds): 0.42
+	Percent of CPU this job got: 100%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 5:42.17
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 594948
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 2
+	Minor (reclaiming a frame) page faults: 211664
+	Voluntary context switches: 2228
+	Involuntary context switches: 2617
+	Swaps: 0
+	File system inputs: 8
+	File system outputs: 432
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1
+elapsed_seconds: 344
+EXIT:1

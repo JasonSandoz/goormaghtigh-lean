@@ -1,0 +1,68 @@
+START t6 export cap1800 2026-12-20T08:14:45Z
+  ***   Warning: new stack size = 4000000000 (3814.697 Mbytes).
+fast idealstar structure_ms=7 cyc=[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+disc=-8521364694518784 index=96 sign=[1, 5]
+disc ok
+index=96
+sign=[1, 5]
+clgp=[1, [], []] fu_count=5 tu=[2, -1]
+fu=5 clgp=[1, [], []]
+certifyMode=2 certifyResult=1 external log drafts/pari_20261219_t6_certify.log
+stage field+certify ms=20 total_ms=20
+dec 2 types=[[11, 1]]
+dec 3 types=[[3, 1], [1, 2], [3, 2]]
+dec 47 types=[[1, 1], [2, 1], [1, 8]]
+dec 8995391 types=[[2, 1], [1, 2], [1, 7]]
+|SK|=10
+bnfsunit res5 S-classgroup=[1, [], []]
+stage S primes ms=-34 total_ms=-14
+rest=9
+principal gen 7 p=3 e=3 f=1 eexp=[]~
+principal gen 8 p=3 e=1 f=2 eexp=[]~
+principal gen 9 p=3 e=3 f=2 eexp=[]~
+principal gen 10 p=47 e=1 f=1 eexp=[]~
+principal gen 11 p=47 e=2 f=1 eexp=[]~
+principal gen 12 p=47 e=1 f=8 eexp=[]~
+principal gen 13 p=8995391 e=2 f=1 eexp=[]~
+principal gen 14 p=8995391 e=1 f=2 eexp=[]~
+principal gen 15 p=8995391 e=1 f=7 eexp=[]~
+stage ambient basis ms=4 total_ms=-10
+gram2 b idx=1 ng=24 ms=21
+gram2 b idx=2 ng=38 ms=26
+gram2 b idx=3 ng=24 ms=14
+gram2 b idx=4 ng=24 ms=14
+gram2 b idx=5 ng=24 ms=14
+gram2 b idx=6 ng=24 ms=20
+gram2 b idx=7 ng=24 ms=14
+gram2 b idx=8 ng=24 ms=15
+gram2 b idx=9 ng=24 ms=15
+gram2 b idx=10 ng=24 ms=15
+gram2 b idx=11 ng=24 ms=16
+gram2 b idx=12 ng=24 ms=16
+gram2 b idx=13 ng=24 ms=18
+fast place v=2 dim=13 setup_ms=283 nfhilbert_calls=0
+fast place v=3 dim=6 setup_ms=62 nfhilbert_calls=9
+fast place v=47 dim=6 setup_ms=48 nfhilbert_calls=18
+fast place v=8995391 dim=6 setup_ms=85 nfhilbert_calls=27
+stage fast places ms=452 total_ms=442
+uD0 check Mod(-x, x^11 + 4*x^10 + 4*x^9 + 4*x^8 + 4*x^7 + 4*x^6 + 4*x^5 + 4*x^4 + 4*x^3 + 4*x^2 + 4*x + 4)
+bnfisunit(uD0)=[-1, -2, -1, -2, 1, 0]~
+exps len 6
+d0=[0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+stage D0 ms=-474 total_ms=-32
+norm matrix rank=5
+norm rows=5 (sign+4 places), rank reported not asserted
+stage norm matrix ms=-1 total_ms=-33
+DEBUG v3 rowFast y0=0 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+DEBUG v3 rowDirect y0=0 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+DEBUG v2 rowFast y0=0 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0]
+DEBUG coordGens ranks [12, 6, 6, 6]
+v=2 beta y0=0 span=1/5
+v=2 beta y0=2 span=2/5
+v=2 beta y0=5/4 span=3/5
+v=2 quadpair d=5 a=1/2 b=1/2 span=4/5
+v=2 quadpair d=5 a=0 b=1 span=5/5
+v=2 quad d=5 tried=29 normpass=8 certpass=5 zerocoord=1 accepted=2 reserve=0 span=5/5
+true-row search v=2 span=5/5 depUsed=0
+place v=2 span=5/5
+stage local v=2 ms=10883 total_ms=10850

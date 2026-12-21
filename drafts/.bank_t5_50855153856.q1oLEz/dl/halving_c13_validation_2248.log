@@ -1,0 +1,3 @@
+START halving validation C13 2026-12-20T06:53:58+00:00
+CONFIG/VALIDATION ERROR: required config: --t --selmer-json --disk-mod --disk-residue --disk-reps --N --output (disk is explicit config, never a Branch-B default silently applied to Branch A)
+EXIT:2

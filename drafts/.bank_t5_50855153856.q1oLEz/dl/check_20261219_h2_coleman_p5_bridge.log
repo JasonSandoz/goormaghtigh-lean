@@ -1,0 +1,13 @@
+file: h2_coleman_p5_bridge.lean
+date: 2026-12-19T11:15:00-08:00
+head: 1c3418ec0160ae6626fa6072ba47ee0b8515a63f
+?? h2_coleman_p5_bridge.lean
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+mathlib: d13f23b723b8a846827a245b89c10fc7d3f11612
+LEAN_PATH: /home/hatch/workspace/goormaghtigh-lean:/home/hatch/workspace/oai-lean:/home/hatch/workspace/mathlib4/.lake/build/lib/lean:/home/hatch/workspace/mathlib4/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/hatch/workspace/mathlib4/.lake/packages/Qq/.lake/build/lib/lean:/home/hatch/workspace/mathlib4/.lake/packages/aesop/.lake/build/lib/lean:/home/hatch/workspace/mathlib4/.lake/packages/batteries/.lake/build/lib/lean:/home/hatch/workspace/mathlib4/.lake/packages/importGraph/.lake/build/lib/lean:/home/hatch/workspace/mathlib4/.lake/packages/plausible/.lake/build/lib/lean:/home/hatch/workspace/mathlib4/.lake/packages/proofwidgets/.lake/build/lib/lean
+               total        used        free      shared  buff/cache   available
+Mem:           7.8Gi       5.8Gi       304Mi       250Mi       2.3Gi       2.0Gi
+h2_coleman_p5_bridge.lean:423:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+h2_coleman_p5_bridge.lean:442:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+elapsed_seconds: 30
+EXIT:0

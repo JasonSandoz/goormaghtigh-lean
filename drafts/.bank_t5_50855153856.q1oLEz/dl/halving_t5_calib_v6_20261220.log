@@ -1,0 +1,8 @@
+START t5 calib v6 2026-12-20T09:28:45Z DISK-PIN t5 y==0 mod4 reps4,8,12,16,20,24,28,32 branch zone3
+stoll_q preflight t=5 s=2 kerDim=2 kerSigmaDim=0 rankSigma=2 sigmaD0_nonzero=1 mode=calibration_only cond2_tag=q_computed N=100 floor=28 reps=[4, 8, 12, 16, 20, 24, 28, 32]
+stoll_q trust_floor T=28 N=100 loss_budget=72 (repricing: C7 priced N=90/100, C13 per SS2.2 formula)
+NODE stage=pairing rep=4 depth=0 path=calibration deg_a=1 min_abs_prec=100 loss_from_N=0 coset=i(P_y0)
+NODE stage=pairing rep=4 depth=0 path=calibration deg_a=1 min_abs_prec=132 loss_from_N=0 coset=D0
+NODE stage=pairing rep=4 depth=0 path=calibration deg_a=2 min_abs_prec=99 loss_from_N=1 coset=i(P_y0)+D0
+RESULT stoll_q_calibration t=5 s=2 y0=4 calib=1 N=100 newton_e=9 newton_f=1 nprimes=1 runtime_seconds=0.184
+EXIT:0

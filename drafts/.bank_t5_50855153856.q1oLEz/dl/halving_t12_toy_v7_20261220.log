@@ -1,0 +1,10 @@
+START t12 toy v7 N160 2026-12-20T11:59:32Z gp=/home/hatch/miniforge3/envs/sage/bin/gp pid=857206 reqFree=300Mi memGate=PASS GRH-conditional diag-not-prod
+               total        used        free      shared  buff/cache   available
+Mem:           7.8Gi       7.5Gi       258Mi       100Mi       434Mi       338Mi
+Swap:          1.0Gi       375Mi       648Mi
+5aacec3dc7600403d1a9bea6e8dc61b61d883af1568629fea246033e3f21a7f9  drafts/stoll_halving_v7.py
+b5efe3fdce4bffca7ee11592c438222ec41a0c42123e195261d9915a1c21fb01  drafts/t12_selmer_fast_v3.json
+stoll_q preflight t=12 s=7 kerDim=7 kerSigmaDim=0 rankSigma=7 sigmaD0_nonzero=1 mode=toy_batch cond2_tag=q_computed N=160 floor=56 reps=[]
+stoll_q trust_floor T=56 N=160 loss_budget=104 (repricing: C7 priced N=90/100, C13 per SS2.2 formula)
+RESULT stoll_q_toy t=12 s=7 mu1_zero=1 mu_minus_z_sigmaD0=1 newton_e=23 newton_f=1 nprimes=1 pass=1 runtime_seconds=7.213
+EXIT:0

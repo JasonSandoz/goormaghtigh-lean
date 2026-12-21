@@ -1,0 +1,10 @@
+START t15 toy v7 N190 cap600 gp-timeout300 2026-12-20T14:15:32Z IN-RUN main-held reqFree=300Mi queue=drafts/t15_diag_queue_exact.md GRH-conditional cond1=true s=kerDim=5 isoUsed=0 normAudit=OBLIGATIONS.md:730-row48-norm-audit-star-discharged-corrected-normTest-t15_selmer_fast_v3.gp:706-isoUsed=0 diag-not-prod
+               total        used        free      shared  buff/cache   available
+Mem:           7.8Gi       6.0Gi       1.0Gi       103Mi       1.1Gi       1.8Gi
+Swap:          1.0Gi          0B       1.0Gi
+5aacec3dc7600403d1a9bea6e8dc61b61d883af1568629fea246033e3f21a7f9  drafts/stoll_halving_v7.py
+ab73496125d116a0eee7b9d2da5c62e952fbc0bd84cc0cb8538ac112fcbbd2c3  drafts/t15_selmer_fast_v3.json
+stoll_q preflight t=15 s=5 kerDim=5 kerSigmaDim=0 rankSigma=5 sigmaD0_nonzero=1 mode=toy_batch cond2_tag=q_computed N=190 floor=68 reps=[]
+stoll_q trust_floor T=68 N=190 loss_budget=122 (repricing: C7 priced N=90/100, C13 per SS2.2 formula)
+RESULT stoll_q_toy t=15 s=5 mu1_zero=1 mu_minus_z_sigmaD0=1 newton_e=29 newton_f=1 nprimes=1 pass=1 runtime_seconds=39.632
+EXIT:0

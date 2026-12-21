@@ -1,0 +1,35 @@
+kind: python
+target: drafts/t9_box_search.py
+args: --stage B
+head: 4754ede78b4f30b2d8ebe61b693126d3777ec479
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       1.6Gi        11Gi        46Mi       2.7Gi        14Gi
+RESULT t9_box_search CALIBRATE_OK aux=64 cond_hash=2e91be995e2beee6 D0_pass=all y2_pass=all
+SURVIVOR {"stage": "B2", "u": [1, -1, -1, 1, 0, 1, -1, -2, 1], "sieve_mask": 1, "status": "ok", "label": "T1", "coords": [1, 0, 1, 1], "v": ["-7", "2", "8", "-2", "-2", "-10", "-2", "12"], "ambient": [1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "selmer_sha256": "7158fdeed7a26e31b9d76d8a582a68ae8c85eb6c061512a6cd0512bd43521944", "saturation": "UNKNOWN", "sieve_hash": "2e91be995e2beee6"}
+SURVIVOR {"stage": "B3", "u": [1, -1, -1, 1, 0, 1, -1, -2, 1], "sieve_mask": 1, "status": "ok", "label": "T1", "coords": [1, 0, 1, 1], "v": ["-7", "2", "8", "-2", "-2", "-10", "-2", "12"], "ambient": [1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "selmer_sha256": "7158fdeed7a26e31b9d76d8a582a68ae8c85eb6c061512a6cd0512bd43521944", "saturation": "UNKNOWN", "sieve_hash": "2e91be995e2beee6"}
+RESULT t9_d1 stage=B scanned=6161972 survivors=2 target_hits=2 offtarget_hits=0 s=4 cond1=0 GRH=1 status=EXHAUSTED cond_hash=2e91be995e2beee6 elapsed=7.9s rate=775897/s exact=1
+	Command being timed: "timeout 3600 python3 -u drafts/t9_box_search.py --stage B"
+	User time (seconds): 7.98
+	System time (seconds): 0.05
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:08.11
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 23776
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 6
+	Minor (reclaiming a frame) page faults: 18049
+	Voluntary context switches: 1677
+	Involuntary context switches: 208
+	Swaps: 0
+	File system inputs: 400
+	File system outputs: 280
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+elapsed_seconds: 8
+EXIT:0

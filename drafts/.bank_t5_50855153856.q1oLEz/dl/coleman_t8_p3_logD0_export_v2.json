@@ -1,0 +1,553 @@
+{
+  "schema": "coleman_d0/v2",
+  "t": 8,
+  "p": 3,
+  "genus": 7,
+  "branch": "A",
+  "slice": "y = 0 mod 12",
+  "model": "W^2 = g_8(y) = 4*R_16(y)-3, W=2x+1",
+  "basis": "omega_j = y^j dy/W, j=0..13 full, holomorphic = first 7",
+  "basis_factor": [
+    [
+      1,
+      8192
+    ],
+    [
+      1,
+      2048
+    ],
+    [
+      1,
+      512
+    ],
+    [
+      1,
+      128
+    ],
+    [
+      1,
+      32
+    ],
+    [
+      1,
+      8
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      8,
+      1
+    ],
+    [
+      32,
+      1
+    ],
+    [
+      128,
+      1
+    ],
+    [
+      512,
+      1
+    ],
+    [
+      2048,
+      1
+    ],
+    [
+      8192,
+      1
+    ]
+  ],
+  "known_points_yW": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      -1
+    ],
+    "inf"
+  ],
+  "disks": [
+    {
+      "y_mod_p": 0,
+      "W_mod_p": 1,
+      "ramified": false,
+      "known": true
+    },
+    {
+      "y_mod_p": 0,
+      "W_mod_p": 2,
+      "ramified": false,
+      "known": true
+    },
+    {
+      "y_mod_p": 1,
+      "W_mod_p": 1,
+      "ramified": false,
+      "known": false
+    },
+    {
+      "y_mod_p": 1,
+      "W_mod_p": 2,
+      "ramified": false,
+      "known": false
+    },
+    {
+      "y_mod_p": 2,
+      "W_mod_p": 0,
+      "ramified": true,
+      "known": false
+    }
+  ],
+  "gate_disks": [
+    "known_y0_W1",
+    "known_y0_W-1"
+  ],
+  "gate_disks_reason": "slice y=0 mod 12 lands only in y=0 mod 3 disks; y=1 pair and y=2 ramified disk are slice-disjoint",
+  "prec": 10,
+  "guard_prec": 15,
+  "internal_guard": 8,
+  "sage_version": "10.10",
+  "selmer": {
+    "kerDim": 3,
+    "threshold": 5,
+    "provenance": "unconditional (bnfcertify=1); kerDim=3 < thr=5",
+    "log_pointer": "drafts/pari_20261220_t8_selmer_v3.log",
+    "certify_log_pointer": "drafts/pari_20261219_t8_certify.log"
+  },
+  "D0_log_row_mod": [
+    40554,
+    34263,
+    33471,
+    34884,
+    1944,
+    19251,
+    12744,
+    15300,
+    429,
+    25767,
+    23790,
+    36143,
+    26870,
+    44465
+  ],
+  "D0_log_scaling_exponent": 1,
+  "D0_log_min_valuation": -1,
+  "kernel_basis_full_mod": [
+    [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      19980
+    ],
+    [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      23328
+    ],
+    [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      36252
+    ],
+    [
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      48087
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      486
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      58941
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      22869
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      56313
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      22524
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      27765
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      57342
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      23069
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      26765
+    ]
+  ],
+  "kernel_basis_hol_mod": [
+    [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "kernel_basis_c0_mod": {},
+  "kernel_dim": 13,
+  "alpha0_hol_mod3_per_basis_row": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "alpha0_hol_pass_rows": 1,
+  "ortho_mod_ok": true,
+  "named_gate_row": {
+    "alpha_hol": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "alpha_full": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      19980
+    ],
+    "alpha_hol_guard": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "c0": {},
+    "c0_guard": {},
+    "mode": "mod",
+    "K": 10,
+    "combo_coeffs": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "basis_row_index": 0,
+    "normalisation": "alpha_0 = 1 mod 3"
+  },
+  "gate_status": "PASS_ALPHA0_UNIT",
+  "guard_stable": true,
+  "membership": "Stage-1 D0-only until cond2/Route-B promotion; gate pass is necessary-not-sufficient"
+}

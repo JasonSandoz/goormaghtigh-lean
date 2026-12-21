@@ -1,0 +1,3 @@
+ad1953c9cd7b59e1e12754d9119eeae7089595783298a2e47bf3efcde761262a  drafts/stoll_q_t5_diag_v6_n1400_export.json
+RESULT stoll_q_verifier t=5 s=2 rankSigma=2 cond2=1 claimed=1 excluded=0 consistent=1 ok=1
+VERIFY_EXIT:0

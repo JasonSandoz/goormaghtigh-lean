@@ -1,0 +1,10 @@
+791a3df193f7d41b98b9e782c42ca9e4cd16716fe676a52c1fb26ae02079f6df  drafts/t9_selmer_fast_v3.gp
+7158fdeed7a26e31b9d76d8a582a68ae8c85eb6c061512a6cd0512bd43521944  drafts/t9_selmer_fast_v3.json
+note: certify flag: GRH-CONDITIONAL (mode=0, result=0)
+note: stollSigma sigmaCols=4 kerDim=4 s=4
+note: t=9 ambientDim=32 rank(M)=28 kerDim=4 threshold=6
+note: witness families: point=18, quadpair=4, divpoly=2
+warning: class/units GRH-CONDITIONAL: dim Sel conclusion stays conditional
+warning: 4 quadpair + 2 divpoly witness(es): square-in-extension certificate exporter-asserted (ideallog/Hensel); verifier recomputed shape + norm-square necessary condition (+ bounded Hensel re-search) only, beta in Im delta_v not independently rechecked
+drafts/t9_selmer_fast_v3.json: PASS (0 errors, 2 warnings)
+VERIFY_EXIT:0

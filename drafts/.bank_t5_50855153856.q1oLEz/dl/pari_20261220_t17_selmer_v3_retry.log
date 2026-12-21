@@ -1,0 +1,7 @@
+START t17 v3 GRH export RETRY cap1800 2026-12-20T11:07:30Z cond1 unmeasured s=5 iso-star pid=603467 reqFree=300Mi memGate=PASS_if_avail_ge_300Mi prior_log=drafts/pari_20261220_t17_selmer_v3.log_no_RESULT_gram2_idx17
+               total        used        free      shared  buff/cache   available
+Mem:           7.8Gi       7.0Gi       702Mi        79Mi       409Mi       778Mi
+Swap:          1.0Gi       392Mi       631Mi
+2dfc778febb925c09a2ca8f4bcf812ab042e3a88acfb3570ef343c9ea335503e  drafts/t17_selmer_fast_v3.gp
+timeout: failed to run command 'gp': No such file or directory
+EXIT:127

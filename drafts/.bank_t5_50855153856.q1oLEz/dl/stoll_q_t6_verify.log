@@ -1,0 +1,3 @@
+9a4964c42f8fc78d2288681e4cfe5300e2f89d3cf92045d7b3608fb8802a3144  drafts/stoll_q_t6_export.json
+RESULT stoll_q_verifier t=6 s=3 rankSigma=3 cond2=1 claimed=1 excluded=0 consistent=1 ok=1
+VERIFY_EXIT:0

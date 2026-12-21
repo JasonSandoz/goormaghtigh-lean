@@ -1,0 +1,123 @@
+  ***   Warning: new stack size = 4000000000 (3814.697 Mbytes).
+fast idealstar structure_ms=36 cyc=[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+disc=26609386295324692476130814361404399681536 index=1024 sign=[1, 10]
+disc ok
+index=1024
+sign=[1, 10]
+clgp=[1, [], []] fu_count=10 tu=[2, -1]
+fu=10 clgp=[1, [], []]
+GRH-conditional, certify skipped
+stage field+certify ms=865 total_ms=865
+dec 2 types=[[21, 1]]
+dec 3 types=[[1, 1], [1, 5], [1, 5], [1, 5], [1, 5]]
+dec 1933 types=[[2, 1], [1, 1], [1, 2], [1, 4], [1, 12]]
+dec 13128136722805800971319222468217 types=[[1, 1], [2, 1], [1, 5], [1, 13]]
+|SK|=15
+bnfsunit res5 S-classgroup=[1, [], []]
+stage S primes ms=-700 total_ms=165
+rest=14
+principal gen 12 p=3 e=1 f=1 eexp=[]~
+principal gen 13 p=3 e=1 f=5 eexp=[]~
+principal gen 14 p=3 e=1 f=5 eexp=[]~
+principal gen 15 p=3 e=1 f=5 eexp=[]~
+principal gen 16 p=3 e=1 f=5 eexp=[]~
+principal gen 17 p=1933 e=2 f=1 eexp=[]~
+principal gen 18 p=1933 e=1 f=1 eexp=[]~
+principal gen 19 p=1933 e=1 f=2 eexp=[]~
+principal gen 20 p=1933 e=1 f=4 eexp=[]~
+principal gen 21 p=1933 e=1 f=12 eexp=[]~
+principal gen 22 p=13128136722805800971319222468217 e=1 f=1 eexp=[]~
+principal gen 23 p=13128136722805800971319222468217 e=2 f=1 eexp=[]~
+principal gen 24 p=13128136722805800971319222468217 e=1 f=5 eexp=[]~
+principal gen 25 p=13128136722805800971319222468217 e=1 f=13 eexp=[]~
+stage ambient basis ms=-26 total_ms=139
+gram2 b idx=1 ng=44 ms=141
+gram2 b idx=2 ng=68 ms=217
+gram2 b idx=3 ng=44 ms=141
+gram2 b idx=4 ng=44 ms=142
+gram2 b idx=5 ng=44 ms=143
+gram2 b idx=6 ng=44 ms=143
+gram2 b idx=7 ng=44 ms=143
+gram2 b idx=8 ng=44 ms=140
+gram2 b idx=9 ng=44 ms=139
+gram2 b idx=10 ng=44 ms=145
+gram2 b idx=11 ng=44 ms=143
+gram2 b idx=12 ng=44 ms=142
+gram2 b idx=13 ng=44 ms=150
+gram2 b idx=14 ng=44 ms=147
+gram2 b idx=15 ng=44 ms=151
+gram2 b idx=16 ng=44 ms=147
+gram2 b idx=17 ng=44 ms=148
+gram2 b idx=18 ng=44 ms=208
+gram2 b idx=19 ng=44 ms=157
+gram2 b idx=20 ng=44 ms=167
+gram2 b idx=21 ng=44 ms=168
+gram2 b idx=22 ng=44 ms=188
+gram2 b idx=23 ng=44 ms=216
+fast place v=2 dim=23 setup_ms=4339 nfhilbert_calls=0
+fast place v=3 dim=10 setup_ms=609 nfhilbert_calls=15
+fast place v=1933 dim=10 setup_ms=941 nfhilbert_calls=30
+fast place v=13128136722805800971319222468217 dim=8 setup_ms=1256 nfhilbert_calls=42
+stage fast places ms=6951 total_ms=7090
+uD0 check Mod(-x, x^21 + 4*x^20 + 4*x^19 + 4*x^18 + 4*x^17 + 4*x^16 + 4*x^15 + 4*x^14 + 4*x^13 + 4*x^12 + 4*x^11 + 4*x^10 + 4*x^9 + 4*x^8 + 4*x^7 + 4*x^6 + 4*x^5 + 4*x^4 + 4*x^3 + 4*x^2 + 4*x + 4)
+bnfisunit(uD0)=[-1, -3, 2, -1, 0, 0, 0, 0, 0, 0, 1]~
+exps len 11
+d0=[1, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+stage D0 ms=-7119 total_ms=-29
+norm matrix rank=5
+norm rank expected 7
+stage norm matrix ms=5 total_ms=-24
+DEBUG v3 rowFast y0=0 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+DEBUG v3 rowDirect y0=0 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+DEBUG v2 rowFast y0=0 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0]
+DEBUG coordGens ranks [22, 10, 10, 8]
+v=2 beta y0=0 span=1/10
+v=2 beta y0=2 span=2/10
+v=2 beta y0=5/4 span=3/10
+v=2 quadpair d=5 a=-1/2 b=1/2 span=4/10
+v=2 quadpair d=5 a=1/2 b=1/2 span=5/10
+v=2 quadpair d=5 a=0 b=1 span=6/10
+v=2 quadpair d=5 a=-3/2 b=1/2 span=7/10
+v=2 quad d=5 tried=3240 normpass=1110 certpass=610 zerocoord=305 accepted=4 reserve=0 span=7/10
+v=2 quadpair d=-1 a=-1 b=1 span=8/10
+v=2 quad d=-1 tried=3240 normpass=1230 certpass=355 zerocoord=255 accepted=1 reserve=0 span=8/10
+v=2 quad d=-5 tried=3240 normpass=1220 certpass=360 zerocoord=255 accepted=0 reserve=0 span=8/10
+v=2 quad d=2 tried=3240 normpass=1210 certpass=360 zerocoord=305 accepted=0 reserve=0 span=8/10
+v=2 quad d=10 tried=3240 normpass=1210 certpass=360 zerocoord=305 accepted=0 reserve=0 span=8/10
+v=2 quad d=-2 tried=3240 normpass=1210 certpass=360 zerocoord=305 accepted=0 reserve=0 span=8/10
+v=2 quad d=-10 tried=3240 normpass=1210 certpass=360 zerocoord=305 accepted=0 reserve=0 span=8/10
+v=2 divpoly m=3 coeffs=[-2, -2, -2, 1] span=9/10
+v=2 divpoly m=3 coeffs=[1, -1, -2, 1] span=10/10
+v=2 divpoly m=3 tried=33 normpass=27 uncertifiedIndependent=3 accepted=2 reserve=0 span=10/10
+true-row search v=2 span=10/10 depUsed=0
+place v=2 span=10/10
+stage local v=2 ms=75152 total_ms=75128
+fast spot-check v=3 OK calls=57
+v=3 beta y0=0 span=1/4
+v=3 beta y0=1 span=2/4
+v=3 beta y0=-4 span=3/4
+v=3 quadpair d=2 a=-1 b=1 span=4/4
+v=3 quad d=2 tried=13 normpass=5 certpass=1 zerocoord=0 accepted=1 reserve=0 span=4/4
+true-row search v=3 span=4/4 depUsed=0
+place v=3 span=4/4
+stage local v=3 ms=-26502 total_ms=48626
+fast spot-check v=1933 OK calls=72
+v=1933 beta y0=0 span=1/4
+v=1933 beta y0=1 span=2/4
+v=1933 beta y0=-1 span=3/4
+v=1933 beta y0=-2 span=4/4
+place v=1933 span=4/4
+stage local v=1933 ms=-47010 total_ms=1616
+fast spot-check v=13128136722805800971319222468217 OK calls=84
+v=13128136722805800971319222468217 beta y0=-1 span=1/3
+v=13128136722805800971319222468217 beta y0=2 span=2/3
+v=13128136722805800971319222468217 beta y0=-13 span=3/3
+place v=13128136722805800971319222468217 span=3/3
+stage local v=13128136722805800971319222468217 ms=10 total_ms=1626
+M rank=22 kerDim=4
+ker=[Mod(0, 2), Mod(1, 2), Mod(1, 2), Mod(1, 2); Mod(0, 2), Mod(0, 2), Mod(1, 2), Mod(1, 2); Mod(1, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2); Mod(0, 2), Mod(1, 2), Mod(0, 2), Mod(0, 2); Mod(0, 2), Mod(0, 2), Mod(1, 2), Mod(0, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(1, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(1, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(1, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2)]
+Md0=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+d0=[1, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+M=[1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0, 1, 0; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0; 0, 1, 0, 0, 1, 1, 1, 0, 1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1, 0; 0, 1, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0, 0, 1, 0, 0, 1, 0, 1, 0, 1, 1, 1, 0, 0, 1; 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0; 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 1, 0, 1, 1, 0, 1, 0, 1, 1, 1, 1; 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 0, 0, 0, 0; 0, 1, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 0; 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 1, 1, 0, 0, 1, 0, 0, 0, 0, 1, 1, 0, 1; 0, 1, 0, 0, 1, 0, 1, 1, 1, 1, 1, 0, 0, 0, 1, 0, 1, 1, 1, 0, 1, 1, 0, 1, 1, 0; 0, 0, 0, 0, 0, 1, 1, 0, 1, 1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 1; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0]
+sigmaFast rankAug=23/23 ambientCandRank=22 sel=23 kerSigmaDim=0 cond1=1 g0ok=1
+RESULT t11_selmer rank=22 kerDim=4 sigma_rank=23/23 cond1=1 g0ok=1 isoUsed=0 depUsed=0 GRH=1 clgp=[1, [], []]

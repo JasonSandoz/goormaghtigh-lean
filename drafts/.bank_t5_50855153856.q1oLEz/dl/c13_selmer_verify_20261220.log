@@ -1,0 +1,15 @@
+2026-12-20T15:00:08Z
+c2b3d040cc1e818aa483c22c2e8073777bcfe346b996c5ccb5e5c86275ea1aa3  drafts/stoll_q_c13_export.json
+b7140d9146aeb5c4212e2a4f5d2faf2af98e95d38ef09ae69006192fafd5967e  drafts/c13_selmer_export.json
+0f864e91596c1e99991647815ce8f467d81431b734a0db10f331dc8a031e97ee  drafts/stoll_q_verifier.py
+b2be8b34945c2be5312ca9836e18b490169a10e21d40bdc60050c592f4618a69  drafts/generic_selmer_verifier.py
+note: certify flag: GRH-CONDITIONAL (mode=0, result=0)
+note: stollSigma sigmaCols=2 kerDim=2 s=2
+note: t=13 ambientDim=45 rank(M)=43 kerDim=2 threshold=10
+note: witness families: point=23, quadpair=3, divpoly=12
+warning: class/units GRH-CONDITIONAL: dim Sel conclusion stays conditional
+warning: omitted model-bad primes [269]: omission must be justified (269 rule) before import
+warning: fieldDisc has a large cofactor not resolved against S by trial division; check ramified support in the CAS log
+warning: 3 quadpair + 12 divpoly witness(es): square-in-extension certificate exporter-asserted (ideallog/Hensel); verifier recomputed shape + norm-square necessary condition (+ bounded Hensel re-search) only, beta in Im delta_v not independently rechecked
+drafts/c13_selmer_export.json: PASS (0 errors, 4 warnings)
+VERIFY_EXIT:0

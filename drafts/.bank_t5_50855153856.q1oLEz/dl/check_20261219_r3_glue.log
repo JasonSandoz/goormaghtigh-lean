@@ -1,0 +1,8 @@
+R3 glue check with stubbed parent module (repunit + R1.H2 statement copied from lab/tree/R1.lean)
+2026-12-19T10:35:36-08:00
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+               total        used        free      shared  buff/cache   available
+Mem:           7.8Gi       4.1Gi       408Mi        23Mi       3.6Gi       3.7Gi
+STUB_EXIT:0
+elapsed_seconds: 7
+EXIT:0

@@ -1,0 +1,13 @@
+START t11 calib v7 N150 2026-12-20T11:47:51Z gp=/home/hatch/miniforge3/envs/sage/bin/gp pid=855570 reqFree=300Mi memGate=PASS GRH-conditional diag-not-prod
+               total        used        free      shared  buff/cache   available
+Mem:           7.8Gi       7.0Gi       702Mi        85Mi       508Mi       873Mi
+Swap:          1.0Gi       388Mi       635Mi
+5aacec3dc7600403d1a9bea6e8dc61b61d883af1568629fea246033e3f21a7f9  drafts/stoll_halving_v7.py
+dc21cc7ac8979ef301b30c9f324f7c2441ebd6c2517b4b7ba121d596dc66bc28  drafts/t11_selmer_fast_v3.json
+stoll_q preflight t=11 s=4 kerDim=4 kerSigmaDim=0 rankSigma=4 sigmaD0_nonzero=1 mode=calibration_only cond2_tag=q_computed N=150 floor=52 reps=[4, 8, 12, 16, 20, 24, 28, 32]
+stoll_q trust_floor T=52 N=150 loss_budget=98 (repricing: C7 priced N=90/100, C13 per SS2.2 formula)
+NODE stage=pairing rep=4 depth=0 path=calibration deg_a=1 min_abs_prec=150 loss_from_N=0 coset=i(P_y0)
+NODE stage=pairing rep=4 depth=0 path=calibration deg_a=1 min_abs_prec=182 loss_from_N=0 coset=D0
+NODE stage=pairing rep=4 depth=0 path=calibration deg_a=2 min_abs_prec=149 loss_from_N=1 coset=i(P_y0)+D0
+RESULT stoll_q_calibration t=11 s=4 y0=4 calib=1 N=150 newton_e=21 newton_f=1 nprimes=1 runtime_seconds=4.515
+EXIT:0

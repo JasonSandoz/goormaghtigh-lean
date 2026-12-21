@@ -1,0 +1,349 @@
+kind: python
+target: drafts/pronic_topo_dispatch.py
+args: --run-slot
+head: 4754ede78b4f30b2d8ebe61b693126d3777ec479
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       1.4Gi        11Gi        46Mi       2.7Gi        14Gi
+pin quad_ideal_bridge.lean sha256=cefd686a06213ecc389e24baa02b05b6644ba187ccda9a6665d93f086e117230
+pin hensel_split.lean sha256=8a53fc0dbf5c88859395991af503a6bf32a9f17664a61c19e34ea7e276243bab
+pin small_bases_3_4_7.lean sha256=e91e5b4c9ab8e178c1b7f883fca21ddd31fa26e3fed09271b8afb5adf5c90c76
+pin qadic_aligned_jay.lean sha256=55ef1fb97ff72b0f469a4fde4b46e406956c8a5f260bf8c7547cec2a1368772c
+pin h2_free_kills.lean sha256=8830797dc12b81d26ce5009e4a80f71fbe5af42b984e5b3f7bcfedbd63718ece
+pin h2_trackB_engine.lean sha256=86a1412487af47bd05e0c6be2d401eb9a16dda02bdf86c32fec8f3742bba7f85
+pin h2_trackB_ruleB.lean sha256=1b61dbddab732bb88c7ab6e176a23eea0894a916ddd22e8f83a352c0f37ab181
+pin h2_trackB_helpers.lean sha256=32965f8a8327c874eb0544a340bc7de997a2368096157d5316f2603e295143d0
+pin h2_trackB_closed.lean sha256=93d8f84d6f40af0c09d704798f82f24c404d44a27d115f64969d4972bb30d9c3
++ bash -c curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.34.1
+info: downloading installer
+info: default toolchain set to 'leanprover/lean4:v4.34.1'
++ git clone --filter=blob:none https://github.com/leanprover-community/mathlib4 /home/runner/mathlib4
+Cloning into '/home/runner/mathlib4'...
+Updating files:   0% (1/9606)Updating files:   1% (97/9606)Updating files:   2% (193/9606)Updating files:   3% (289/9606)Updating files:   4% (385/9606)Updating files:   5% (481/9606)Updating files:   6% (577/9606)Updating files:   7% (673/9606)Updating files:   8% (769/9606)Updating files:   9% (865/9606)Updating files:  10% (961/9606)Updating files:  11% (1057/9606)Updating files:  12% (1153/9606)Updating files:  13% (1249/9606)Updating files:  14% (1345/9606)Updating files:  15% (1441/9606)Updating files:  16% (1537/9606)Updating files:  17% (1634/9606)Updating files:  18% (1730/9606)Updating files:  19% (1826/9606)Updating files:  20% (1922/9606)Updating files:  21% (2018/9606)Updating files:  22% (2114/9606)Updating files:  23% (2210/9606)Updating files:  24% (2306/9606)Updating files:  25% (2402/9606)Updating files:  26% (2498/9606)Updating files:  27% (2594/9606)Updating files:  27% (2669/9606)Updating files:  28% (2690/9606)Updating files:  29% (2786/9606)Updating files:  30% (2882/9606)Updating files:  31% (2978/9606)Updating files:  32% (3074/9606)Updating files:  33% (3170/9606)Updating files:  34% (3267/9606)Updating files:  35% (3363/9606)Updating files:  36% (3459/9606)Updating files:  37% (3555/9606)Updating files:  38% (3651/9606)Updating files:  39% (3747/9606)Updating files:  40% (3843/9606)Updating files:  41% (3939/9606)Updating files:  42% (4035/9606)Updating files:  43% (4131/9606)Updating files:  44% (4227/9606)Updating files:  45% (4323/9606)Updating files:  46% (4419/9606)Updating files:  47% (4515/9606)Updating files:  48% (4611/9606)Updating files:  49% (4707/9606)Updating files:  50% (4803/9606)Updating files:  51% (4900/9606)Updating files:  52% (4996/9606)Updating files:  53% (5092/9606)Updating files:  54% (5188/9606)Updating files:  55% (5284/9606)Updating files:  56% (5380/9606)Updating files:  57% (5476/9606)Updating files:  58% (5572/9606)Updating files:  59% (5668/9606)Updating files:  60% (5764/9606)Updating files:  61% (5860/9606)Updating files:  62% (5956/9606)Updating files:  63% (6052/9606)Updating files:  64% (6148/9606)Updating files:  65% (6244/9606)Updating files:  66% (6340/9606)Updating files:  67% (6437/9606)Updating files:  68% (6533/9606)Updating files:  69% (6629/9606)Updating files:  70% (6725/9606)Updating files:  71% (6821/9606)Updating files:  72% (6917/9606)Updating files:  73% (7013/9606)Updating files:  74% (7109/9606)Updating files:  75% (7205/9606)Updating files:  76% (7301/9606)Updating files:  77% (7397/9606)Updating files:  78% (7493/9606)Updating files:  79% (7589/9606)Updating files:  80% (7685/9606)Updating files:  81% (7781/9606)Updating files:  82% (7877/9606)Updating files:  83% (7973/9606)Updating files:  84% (8070/9606)Updating files:  85% (8166/9606)Updating files:  86% (8262/9606)Updating files:  87% (8358/9606)Updating files:  88% (8454/9606)Updating files:  89% (8550/9606)Updating files:  90% (8646/9606)Updating files:  91% (8742/9606)Updating files:  92% (8838/9606)Updating files:  93% (8934/9606)Updating files:  94% (9030/9606)Updating files:  95% (9126/9606)Updating files:  96% (9222/9606)Updating files:  97% (9318/9606)Updating files:  98% (9414/9606)Updating files:  99% (9510/9606)Updating files: 100% (9606/9606)Updating files: 100% (9606/9606), done.
++ git -C /home/runner/mathlib4 checkout d13f23b723b8a846827a245b89c10fc7d3f11612
+Note: switching to 'd13f23b723b8a846827a245b89c10fc7d3f11612'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at d13f23b723 chore: bump toolchain to v4.34.1
++ /home/runner/.elan/bin/lake exe cache get
+info: downloading https://releases.lean-lang.org/lean4/v4.34.1/lean-4.34.1-linux.tar.zst
+info: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.34.1
+info: plausible: cloning https://github.com/leanprover-community/plausible
+info: plausible: checking out revision '118aa17ee84656b8bd727fef7c458ee8c833385c'
+info: LeanSearchClient: cloning https://github.com/leanprover-community/LeanSearchClient
+info: LeanSearchClient: checking out revision 'ddf04cf3949fa556442341e87d47f9f6e6074707'
+info: importGraph: cloning https://github.com/leanprover-community/import-graph
+info: importGraph: checking out revision 'e928b72544873815af278d38681b31c0293588e3'
+info: proofwidgets: cloning https://github.com/leanprover-community/ProofWidgets4
+info: proofwidgets: checking out revision '106ff4fafc74ef4ac99d81dbf3ab399118f497a5'
+info: aesop: cloning https://github.com/leanprover-community/aesop
+info: aesop: checking out revision '355695d523e41d0554926416cba2a2b3544fbbc9'
+info: Qq: cloning https://github.com/leanprover-community/quote4
+info: Qq: checking out revision '6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259'
+info: batteries: cloning https://github.com/leanprover-community/batteries
+info: batteries: checking out revision 'f2effa3d803fda822b1f97b806c47cf2adfbcbc2'
+info: Cli: cloning https://github.com/leanprover/lean4-cli
+info: Cli: checking out revision 'e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204'
+✔ [4/42] Built Cache.Cli (441ms)
+✔ [5/42] Built Cache.Lean (567ms)
+✔ [6/42] Built Cache.Cli:c.o (155ms)
+✔ [7/42] Built Cache.Env (455ms)
+✔ [8/42] Built Cache.Lean:c.o (171ms)
+✔ [9/42] Built Cache.Env:c.o (213ms)
+✔ [10/42] Built Cache.Infra (461ms)
+✔ [11/42] Built Batteries.Tactic.OpenPrivate (1.0s)
+✔ [12/42] Built Cache.Infra:c.o (220ms)
+✔ [13/42] Built Batteries.Tactic.OpenPrivate:c.o (1.1s)
+✔ [14/42] Built Cache.IO (1.3s)
+✔ [15/42] Built Cache.Hashing (736ms)
+✔ [16/42] Built Cache.Hashing:c.o (477ms)
+✔ [17/42] Built Cache.IO:c.o (1.4s)
+✔ [18/42] Built Cache.Requests (1.8s)
+✔ [19/42] Built Cache.Marker (545ms)
+✔ [20/42] Built Cache.Marker:c.o (133ms)
+✔ [21/42] Built Cache.Upload.Dest (844ms)
+✔ [22/42] Built Cache.Query (901ms)
+✔ [23/42] Built Cache.Upload.Dest:c.o (148ms)
+✔ [24/42] Built Cache.Query:c.o (374ms)
+✔ [25/42] Built Cache.Upload.Curl (851ms)
+✔ [26/42] Built Cache.Upload.Rclone (927ms)
+✔ [27/42] Built Cache.Upload.Curl:c.o (254ms)
+✔ [28/42] Built Cache.Upload.Rclone:c.o (192ms)
+✔ [29/42] Built Cache.Warning (1.0s)
+✔ [30/42] Built Cache.Requests:c.o (2.9s)
+✔ [31/42] Built Cache.Warning:c.o (298ms)
+✔ [32/42] Built Cache.Upload.Azure (788ms)
+✔ [33/42] Built Cache.Upload.S3 (893ms)
+✔ [34/42] Built Cache.Upload.Azure:c.o (133ms)
+✔ [35/42] Built Cache.Upload.S3:c.o (276ms)
+✔ [36/42] Built Cache.Upload.Defs (561ms)
+✔ [37/42] Built Cache.Upload.Defs:c.o (123ms)
+✔ [38/42] Built Cache.Upload (519ms)
+✔ [39/42] Built Cache.Upload:c.o (105ms)
+✔ [40/42] Built Cache.Main (1.1s)
+✔ [41/42] Built Cache.Main:c.o (760ms)
+✔ [42/42] Built cache:exe (704ms)
+Current branch: HEAD
+Using cache from origin: (some leanprover-community/mathlib4)
+Attempting to download 8908 file(s) from leanprover-community/mathlib4 cache at https://cache.mathlib.org/mathlib4-master
+Downloaded: 1 file(s) [attempted 1/8908 = 0%, 602 KB/s], Decompressed: 0Downloaded: 176 file(s) [attempted 176/8908 = 1%, 985 KB/s], Decompressed: 1Downloaded: 350 file(s) [attempted 350/8908 = 3%, 1585 KB/s], Decompressed: 51Downloaded: 472 file(s) [attempted 472/8908 = 5%, 6500 KB/s], Decompressed: 51Downloaded: 577 file(s) [attempted 577/8908 = 6%, 616 KB/s], Decompressed: 51Downloaded: 727 file(s) [attempted 727/8908 = 8%, 661 KB/s], Decompressed: 51Downloaded: 904 file(s) [attempted 904/8908 = 10%, 1004 KB/s], Decompressed: 51Downloaded: 1064 file(s) [attempted 1064/8908 = 11%, 1139 KB/s], Decompressed: 51Downloaded: 1273 file(s) [attempted 1273/8908 = 14%, 661 KB/s], Decompressed: 241Downloaded: 1455 file(s) [attempted 1455/8908 = 16%, 591 KB/s], Decompressed: 241Downloaded: 1622 file(s) [attempted 1622/8908 = 18%, 2577 KB/s], Decompressed: 241Downloaded: 1794 file(s) [attempted 1794/8908 = 20%, 918 KB/s], Decompressed: 241Downloaded: 1926 file(s) [attempted 1926/8908 = 21%, 3460 KB/s], Decompressed: 241Downloaded: 2093 file(s) [attempted 2093/8908 = 23%, 221 KB/s], Decompressed: 241Downloaded: 2274 file(s) [attempted 2274/8908 = 25%, 2041 KB/s], Decompressed: 241Downloaded: 2468 file(s) [attempted 2468/8908 = 27%, 973 KB/s], Decompressed: 241Downloaded: 2679 file(s) [attempted 2679/8908 = 30%, 2497 KB/s], Decompressed: 241Downloaded: 2843 file(s) [attempted 2843/8908 = 31%, 1775 KB/s], Decompressed: 241Downloaded: 3001 file(s) [attempted 3001/8908 = 33%, 1610 KB/s], Decompressed: 241Downloaded: 3166 file(s) [attempted 3166/8908 = 35%, 4481 KB/s], Decompressed: 241Downloaded: 3289 file(s) [attempted 3289/8908 = 36%, 274 KB/s], Decompressed: 241Downloaded: 3479 file(s) [attempted 3479/8908 = 39%, 1369 KB/s], Decompressed: 241Downloaded: 3642 file(s) [attempted 3642/8908 = 40%, 596 KB/s], Decompressed: 241Downloaded: 3813 file(s) [attempted 3813/8908 = 42%, 4642 KB/s], Decompressed: 241Downloaded: 4015 file(s) [attempted 4015/8908 = 45%, 513 KB/s], Decompressed: 241Downloaded: 4197 file(s) [attempted 4197/8908 = 47%, 913 KB/s], Decompressed: 241Downloaded: 4409 file(s) [attempted 4409/8908 = 49%, 4111 KB/s], Decompressed: 241Downloaded: 4569 file(s) [attempted 4569/8908 = 51%, 293 KB/s], Decompressed: 241Downloaded: 4681 file(s) [attempted 4681/8908 = 52%, 1173 KB/s], Decompressed: 241Downloaded: 4867 file(s) [attempted 4867/8908 = 54%, 922 KB/s], Decompressed: 241Downloaded: 5072 file(s) [attempted 5072/8908 = 56%, 671 KB/s], Decompressed: 241Downloaded: 5257 file(s) [attempted 5257/8908 = 59%, 994 KB/s], Decompressed: 1101Downloaded: 5472 file(s) [attempted 5472/8908 = 61%, 422 KB/s], Decompressed: 1101Downloaded: 5601 file(s) [attempted 5601/8908 = 62%, 132 KB/s], Decompressed: 1101Downloaded: 5696 file(s) [attempted 5696/8908 = 63%, 2613 KB/s], Decompressed: 1101Downloaded: 5809 file(s) [attempted 5809/8908 = 65%, 1516 KB/s], Decompressed: 1101Downloaded: 5895 file(s) [attempted 5895/8908 = 66%, 4489 KB/s], Decompressed: 1101Downloaded: 6007 file(s) [attempted 6007/8908 = 67%, 288 KB/s], Decompressed: 1101Downloaded: 6106 file(s) [attempted 6106/8908 = 68%, 399 KB/s], Decompressed: 1101Downloaded: 6262 file(s) [attempted 6262/8908 = 70%, 137 KB/s], Decompressed: 1101Downloaded: 6331 file(s) [attempted 6331/8908 = 71%, 2439 KB/s], Decompressed: 1101Downloaded: 6456 file(s) [attempted 6456/8908 = 72%, 2830 KB/s], Decompressed: 1101Downloaded: 6568 file(s) [attempted 6568/8908 = 73%, 425 KB/s], Decompressed: 1101Downloaded: 6671 file(s) [attempted 6671/8908 = 74%, 2231 KB/s], Decompressed: 1101Downloaded: 6810 file(s) [attempted 6810/8908 = 76%, 1477 KB/s], Decompressed: 1101Downloaded: 6927 file(s) [attempted 6927/8908 = 77%, 125 KB/s], Decompressed: 1101Downloaded: 7039 file(s) [attempted 7039/8908 = 79%, 1249 KB/s], Decompressed: 1101Downloaded: 7206 file(s) [attempted 7206/8908 = 80%, 1252 KB/s], Decompressed: 1101Downloaded: 7304 file(s) [attempted 7304/8908 = 81%, 494 KB/s], Decompressed: 1101Downloaded: 7395 file(s) [attempted 7395/8908 = 83%, 282 KB/s], Decompressed: 1101Downloaded: 7464 file(s) [attempted 7464/8908 = 83%, 2983 KB/s], Decompressed: 1101Downloaded: 7617 file(s) [attempted 7617/8908 = 85%, 542 KB/s], Decompressed: 1101Downloaded: 7631 file(s) [attempted 7631/8908 = 85%, 2563 KB/s], Decompressed: 1101Downloaded: 7761 file(s) [attempted 7761/8908 = 87%, 291 KB/s], Decompressed: 1101Downloaded: 7898 file(s) [attempted 7898/8908 = 88%, 5489 KB/s], Decompressed: 1101Downloaded: 8029 file(s) [attempted 8029/8908 = 90%, 442 KB/s], Decompressed: 1101Downloaded: 8141 file(s) [attempted 8141/8908 = 91%, 1132 KB/s], Decompressed: 1101Downloaded: 8308 file(s) [attempted 8308/8908 = 93%, 2348 KB/s], Decompressed: 1101Downloaded: 8433 file(s) [attempted 8433/8908 = 94%, 4854 KB/s], Decompressed: 1101Downloaded: 8555 file(s) [attempted 8555/8908 = 96%, 2047 KB/s], Decompressed: 1101Downloaded: 8678 file(s) [attempted 8678/8908 = 97%, 5219 KB/s], Decompressed: 1101Downloaded: 8772 file(s) [attempted 8772/8908 = 98%, 654 KB/s], Decompressed: 1101Downloaded: 8879 file(s) [attempted 8879/8908 = 99%, 372 KB/s], Decompressed: 1101Downloaded: 8908 file(s) [attempted 8908/8908 = 100%, 372 KB/s], Decompressed: 1101
+Decompressed 8908 file(s)
+Already decompressed 8908 file(s)
+LEAN_PATH=/home/runner/work/goormaghtigh-lean/goormaghtigh-lean:/home/runner/mathlib4/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/proofwidgets/.lake/build/lib/lean
++ lean --version
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
++ /usr/bin/python3 -u /home/runner/work/goormaghtigh-lean/goormaghtigh-lean/drafts/impl_pronic_topo.py
+lean_version: Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+pin quad_ideal_bridge.lean sha256=cefd686a06213ecc389e24baa02b05b6644ba187ccda9a6665d93f086e117230
+pin hensel_split.lean sha256=8a53fc0dbf5c88859395991af503a6bf32a9f17664a61c19e34ea7e276243bab
+pin small_bases_3_4_7.lean sha256=e91e5b4c9ab8e178c1b7f883fca21ddd31fa26e3fed09271b8afb5adf5c90c76
+pin qadic_aligned_jay.lean sha256=55ef1fb97ff72b0f469a4fde4b46e406956c8a5f260bf8c7547cec2a1368772c
+pin h2_free_kills.lean sha256=8830797dc12b81d26ce5009e4a80f71fbe5af42b984e5b3f7bcfedbd63718ece
+pin h2_trackB_engine.lean sha256=86a1412487af47bd05e0c6be2d401eb9a16dda02bdf86c32fec8f3742bba7f85
+pin h2_trackB_ruleB.lean sha256=1b61dbddab732bb88c7ab6e176a23eea0894a916ddd22e8f83a352c0f37ab181
+pin h2_trackB_helpers.lean sha256=32965f8a8327c874eb0544a340bc7de997a2368096157d5316f2603e295143d0
+pin h2_trackB_closed.lean sha256=93d8f84d6f40af0c09d704798f82f24c404d44a27d115f64969d4972bb30d9c3
+BUILD start quad_ideal_bridge cap=900
+quad_ideal_bridge.lean:153:25: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+quad_ideal_bridge.lean:154:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+quad_ideal_bridge.lean:179:18: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+quad_ideal_bridge.lean:184:18: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+quad_ideal_bridge.lean:189:23: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+quad_ideal_bridge.lean:195:23: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+quad_ideal_bridge.lean:201:23: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+quad_ideal_bridge.lean:207:23: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+quad_ideal_bridge.lean:213:24: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+quad_ideal_bridge.lean:220:24: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+quad_ideal_bridge.lean:228:55: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+quad_ideal_bridge.lean:230:55: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+quad_ideal_bridge.lean:240:19: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+quad_ideal_bridge.lean:243:19: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+quad_ideal_bridge.lean:269:46: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+quad_ideal_bridge.lean:288:46: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+quad_ideal_bridge.lean:311:13: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+quad_ideal_bridge.lean:314:13: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+quad_ideal_bridge.lean:470:13: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+quad_ideal_bridge.lean:475:13: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+'GoormaghtighQuadBridge.disc_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighQuadBridge.gamma_identities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighQuadBridge.beta_norms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighQuadBridge.units' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighQuadBridge.nonprincipal_of_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighQuadBridge.aligned_yCoeff_eq_pm_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighQuadBridge.spikeJ_nonprincipal' depends on axioms: [propext, Classical.choice, Quot.sound]
+	Command being timed: "timeout 900 lean -j1 -s65536 -R . -o quad_ideal_bridge.olean quad_ideal_bridge.lean"
+	User time (seconds): 4.45
+	System time (seconds): 0.41
+	Percent of CPU this job got: 97%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:04.99
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1866876
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 41889
+	Voluntary context switches: 2993
+	Involuntary context switches: 35
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 4352
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+BUILD end quad_ideal_bridge rc=0 elapsed=5.0s
+BUILD start hensel_split cap=1800
+hensel_split.lean:116:49: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+hensel_split.lean:157:25: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+hensel_split.lean:158:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+hensel_split.lean:253:55: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+hensel_split.lean:257:55: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+'GoormaghtighHensel.hensel_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighHensel.hensel_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighHensel.gamma_split_at_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighHensel.isPrincipal_of_mem_and_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighHensel.crt_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighHensel.aligned_eq_of_prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighHensel.order_dvd_of_nonprincipal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighHensel.ruleA_kill_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighHensel.ruleA_kill_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighHensel.order_prime_pow_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighHensel.ruleB_collapse_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighHensel.ruleB_gcd_kill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighHensel.six_implies_aligned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighHensel.ruleB_kill_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighHensel.ruleB_kill_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+	Command being timed: "timeout 1800 lean -j1 -s65536 -R . -o hensel_split.olean hensel_split.lean"
+	User time (seconds): 14.33
+	System time (seconds): 0.45
+	Percent of CPU this job got: 100%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:14.73
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2115408
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 54327
+	Voluntary context switches: 4824
+	Involuntary context switches: 88
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 8496
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+BUILD end hensel_split rc=0 elapsed=14.7s
+BUILD start small_bases_3_4_7 cap=900
+small_bases_3_4_7.lean:308:86: warning: Unused tactic linter: `norm_num` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+small_bases_3_4_7.lean:308:86: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+small_bases_3_4_7.lean:333:86: warning: Unused tactic linter: `norm_num` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+small_bases_3_4_7.lean:333:86: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+small_bases_3_4_7.lean:357:86: warning: Unused tactic linter: `norm_num` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+small_bases_3_4_7.lean:357:86: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'GoormaghtighSmallBases.Mat2.mulVec_fst_ne_of_one_add_prime_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GoormaghtighSmallBases.seqC_three_ne_pm_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighSmallBases.seqC_four_ne_pm_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighSmallBases.seqC_seven_ne_pm_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+	Command being timed: "timeout 900 lean -j1 -s65536 -R . -o small_bases_3_4_7.olean small_bases_3_4_7.lean"
+	User time (seconds): 2.84
+	System time (seconds): 0.38
+	Percent of CPU this job got: 100%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:03.20
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1843336
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 41921
+	Voluntary context switches: 1956
+	Involuntary context switches: 18
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 2512
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+BUILD end small_bases_3_4_7 rc=0 elapsed=3.2s
+BUILD start qadic_aligned_jay cap=900
+qadic_aligned_jay.lean:272:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+qadic_aligned_jay.lean:280:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+qadic_aligned_jay.lean:287:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+qadic_aligned_jay.lean:386:35: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+qadic_aligned_jay.lean:387:24: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+qadic_aligned_jay.lean:489:6: error: unsolved goals
+case h.inr.inr.inr
+n : ℕ
+ih : ∀ m < n, 1 ≤ m → (∀ (q : ℕ), Nat.Prime q → 5 ≤ q → ¬q ∣ m) → ∃ r s, m = 2 ^ r * 3 ^ s
+hn : 1 ≤ n
+hno : ∀ (q : ℕ), Nat.Prime q → 5 ≤ q → ¬q ∣ n
+hn2 : 1 < n
+p : ℕ := n.minFac
+hp : Nat.Prime 4
+hlt5 : p < 5
+n' : ℕ
+hn'eq : n = p * n'
+hn'pos : 1 ≤ n'
+hn'lt : n' < n
+hno' : ∀ (q : ℕ), Nat.Prime q → 5 ≤ q → ¬q ∣ n'
+r s : ℕ
+hrs : n' = 2 ^ r * 3 ^ s
+hp2 : 2 ≤ p
+hp_eq : p = 4
+⊢ ∃ r s, n = 2 ^ r * 3 ^ s
+'GoormaghtighQAdic.seqC_ne_pm_one_all' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GoormaghtighQAdic.aligned_impossible' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GoormaghtighQAdic.prime_power_impossible' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GoormaghtighQAdic.six_impossible' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+Command exited with non-zero status 1
+	Command being timed: "timeout 900 lean -j1 -s65536 -R . -o qadic_aligned_jay.olean qadic_aligned_jay.lean"
+	User time (seconds): 4.04
+	System time (seconds): 0.40
+	Percent of CPU this job got: 100%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:04.41
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1940132
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 40938
+	Voluntary context switches: 2192
+	Involuntary context switches: 28
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1
+BUILD end qadic_aligned_jay rc=1 elapsed=4.4s
+RESULT pronic_topo upto=9 ok=3/9 fail=qadic_aligned_jay
+RESULT pronic_topo_dispatch mode=run_slot ok=0 fail=topo
+Command exited with non-zero status 1
+	Command being timed: "timeout 10800 python3 -u drafts/pronic_topo_dispatch.py --run-slot"
+	User time (seconds): 101.03
+	System time (seconds): 41.23
+	Percent of CPU this job got: 110%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:08.34
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2115408
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 463
+	Minor (reclaiming a frame) page faults: 5612399
+	Voluntary context switches: 334321
+	Involuntary context switches: 20859
+	Swaps: 0
+	File system inputs: 3944
+	File system outputs: 22768104
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1
+elapsed_seconds: 128
+EXIT:1

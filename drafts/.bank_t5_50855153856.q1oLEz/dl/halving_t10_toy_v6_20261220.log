@@ -1,0 +1,7 @@
+START t10 toy v6 2026-12-20T10:12:57Z pricing drafts/t10_halving_diag_pricing.md GRH-conditional
+82e9b5ec2851432616694f10a9c9dd0a21fc7c1c411751a17dca303e3390e7bd  drafts/stoll_halving.py
+339fa5af1a06b6b8608247f92d487afccbc076dedcc5f070a57484aa078ccdaf  drafts/t10_selmer_fast_v3.json
+stoll_q preflight t=10 s=2 kerDim=2 kerSigmaDim=0 rankSigma=2 sigmaD0_nonzero=1 mode=toy_batch cond2_tag=q_computed N=140 floor=48 reps=[]
+stoll_q trust_floor T=48 N=140 loss_budget=92 (repricing: C7 priced N=90/100, C13 per SS2.2 formula)
+RESULT stoll_q_toy t=10 s=2 mu1_zero=1 mu_minus_z_sigmaD0=1 newton_e=19 newton_f=1 nprimes=1 pass=1 runtime_seconds=2.786
+EXIT:0

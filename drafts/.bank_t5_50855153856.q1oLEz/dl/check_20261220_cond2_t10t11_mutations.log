@@ -1,0 +1,3 @@
+t11 excluded col1 [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, true, false, true, false, true, false]
+t10_sigmaCols10_col1_flip MUT_EXIT 1 ['/tmp/mut68.lean:1171:2: error: Tactic `decide` proved that the proposition']
+t11_qSet11_append_col1 MUT_EXIT 1 ['/tmp/mut68.lean:997:2: error: Tactic `decide` proved that the proposition', '/tmp/mut68.lean:1375:2: error: Tactic `decide` proved that the proposition']

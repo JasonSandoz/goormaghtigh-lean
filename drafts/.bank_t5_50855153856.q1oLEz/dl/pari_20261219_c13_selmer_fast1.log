@@ -1,0 +1,48 @@
+  ***   Warning: new stack size = 4000000000 (3814.697 Mbytes).
+fast idealstar structure_ms=244 cyc=[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+disc=5131276625031220962583755683685140497929601024 index=1101824 sign=[1, 12]
+disc ok
+index=1101824
+clgp=[1, [], []] fu_count=12 tu=[2, -1]
+GRH-conditional, certify skipped
+stage field+certify ms=1827 total_ms=1827
+dec 2 types=[[25, 1]]
+dec 3 types=[[1, 1], [1, 3], [1, 3], [1, 3], [1, 3], [1, 3], [1, 3], [1, 3], [1, 3]]
+dec 538073 types=[[1, 1], [1, 1], [2, 1], [1, 1], [1, 5], [1, 15]]
+dec 1167482317 types=[[1, 1], [2, 1], [1, 1], [1, 2], [1, 3], [1, 16]]
+dec 3456875449 types=[[2, 1], [1, 2], [1, 4], [1, 17]]
+dec 140841385373621 types=[[1, 1], [2, 1], [1, 1], [1, 3], [1, 6], [1, 12]]
+bnfsunit res5 S-classgroup=[1, [], []]
+stage S primes ms=-1280 total_ms=547
+principal gen a14 prime p=3 e=1 f=1 eexp=[]~
+principal gen a15 prime p=3 e=1 f=3 eexp=[]~
+principal gen a16 prime p=3 e=1 f=3 eexp=[]~
+principal gen a17 prime p=3 e=1 f=3 eexp=[]~
+principal gen a18 prime p=3 e=1 f=3 eexp=[]~
+principal gen a19 prime p=3 e=1 f=3 eexp=[]~
+principal gen a20 prime p=3 e=1 f=3 eexp=[]~
+principal gen a21 prime p=3 e=1 f=3 eexp=[]~
+principal gen a22 prime p=3 e=1 f=3 eexp=[]~
+principal gen a23 prime p=538073 e=1 f=1 eexp=[]~
+principal gen a24 prime p=538073 e=1 f=1 eexp=[]~
+principal gen a25 prime p=538073 e=2 f=1 eexp=[]~
+principal gen a26 prime p=538073 e=1 f=1 eexp=[]~
+principal gen a27 prime p=538073 e=1 f=5 eexp=[]~
+principal gen a28 prime p=538073 e=1 f=15 eexp=[]~
+principal gen a29 prime p=1167482317 e=1 f=1 eexp=[]~
+principal gen a30 prime p=1167482317 e=2 f=1 eexp=[]~
+principal gen a31 prime p=1167482317 e=1 f=1 eexp=[]~
+principal gen a32 prime p=1167482317 e=1 f=2 eexp=[]~
+principal gen a33 prime p=1167482317 e=1 f=3 eexp=[]~
+principal gen a34 prime p=1167482317 e=1 f=16 eexp=[]~
+principal gen a35 prime p=3456875449 e=2 f=1 eexp=[]~
+principal gen a36 prime p=3456875449 e=1 f=2 eexp=[]~
+principal gen a37 prime p=3456875449 e=1 f=4 eexp=[]~
+principal gen a38 prime p=3456875449 e=1 f=17 eexp=[]~
+principal gen a39 prime p=140841385373621 e=1 f=1 eexp=[]~
+principal gen a40 prime p=140841385373621 e=2 f=1 eexp=[]~
+principal gen a41 prime p=140841385373621 e=1 f=1 eexp=[]~
+principal gen a42 prime p=140841385373621 e=1 f=3 eexp=[]~
+principal gen a43 prime p=140841385373621 e=1 f=6 eexp=[]~
+principal gen a44 prime p=140841385373621 e=1 f=12 eexp=[]~
+stage ambient basis ms=-44 total_ms=503

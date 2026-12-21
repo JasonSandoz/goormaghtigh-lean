@@ -1,0 +1,7 @@
+#C8(F3) affine=5 disks=[{'y_mod_p': 0, 'W_mod_p': 1, 'ramified': False, 'known': True}, {'y_mod_p': 0, 'W_mod_p': 2, 'ramified': False, 'known': True}, {'y_mod_p': 1, 'W_mod_p': 1, 'ramified': False, 'known': False}, {'y_mod_p': 1, 'W_mod_p': 2, 'ramified': False, 'known': False}, {'y_mod_p': 2, 'W_mod_p': 0, 'ramified': True, 'known': False}]
+gate: {'alpha0_mod3': 1, 'primitive_mod3': True, 'mode': 'mod', 'K': 10, 'verdict': 'PASS_ALPHA0_UNIT', 'winner_e': 1, 'margin_at_m1': 1}
+D0-kernel hol rows=13 (not assumed = kerDim=3); combo search: {'found': True, 'coeffs_mod3': [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 'row_mod3': [1, 0, 0, 0, 0, 0, 0]}
+completeness: FULL_STAGE1_EXPORT shape (still not true-Ann)
+PASS: gate certified on named row; FULL_STAGE1_EXPORT shape (Stage-1 until membership promotion)
+EXIT:0
+3beb4c5723506620f5c45840b6d942197e48315f4bdc5e45d6969cb882a2c768  drafts/coleman_t8_p3_logD0_export_v2.json

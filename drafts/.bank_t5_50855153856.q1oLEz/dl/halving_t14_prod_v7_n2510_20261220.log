@@ -1,0 +1,32 @@
+START t14 prod v7 N2510 cap1800 gp-timeout600 2026-12-20T13:52:46Z IN-RUN main-held avail=479Mi memGate=PASS GRH-conditional cond1=true s=kerDim=6 isoUsed=0 Stage1-not-trueAnn diag=drafts/halving_t14_diag_v7_n2800_retry1_20261220.log Lmax2426 Np=ceil10(64+2426+15)=2510 loss-gate=benign-tolerance-Lmax_prod<=Lmax_diag+15-minprec>=64-Yequal
+               total        used        free      shared  buff/cache   available
+Mem:           7.8Gi       7.3Gi       286Mi       117Mi       567Mi       479Mi
+Swap:          1.0Gi       158Mi       865Mi
+5aacec3dc7600403d1a9bea6e8dc61b61d883af1568629fea246033e3f21a7f9  drafts/stoll_halving_v7.py
+a5143aeb506c4886165052a47919d44dd38332fb78fd14fa449747c9c4e6da07  drafts/stoll_halving_hilbert_fast.gp
+c98391f18d8e17e0efadddb762c130e90aa94416f91835960955a7a854dc022a  drafts/t14_selmer_fast_v3.json
+stoll_q preflight t=14 s=6 kerDim=6 kerSigmaDim=0 rankSigma=6 sigmaD0_nonzero=1 mode=tree cond2_tag=q_computed N=2510 floor=64 reps=[4, 8, 12, 16, 20, 24, 28, 32]
+stoll_q trust_floor T=64 N=2510 loss_budget=2446 (repricing: C7 priced N=90/100, C13 per SS2.2 formula)
+NODE stage=pairing rep=4 depth=0 path=calibration deg_a=1 min_abs_prec=2510 loss_from_N=0 coset=i(P_y0)
+NODE stage=pairing rep=4 depth=0 path=calibration deg_a=1 min_abs_prec=2542 loss_from_N=0 coset=D0
+NODE stage=pairing rep=4 depth=0 path=calibration deg_a=2 min_abs_prec=2509 loss_from_N=1 coset=i(P_y0)+D0
+NODE stage=pairing rep=4 depth=0 path=root deg_a=1 min_abs_prec=2510 loss_from_N=0 coset=0
+NODE stage=pairing rep=4 depth=0 path=root deg_a=2 min_abs_prec=2509 loss_from_N=1 coset=D0
+NODE stage=pairing rep=8 depth=0 path=root deg_a=1 min_abs_prec=2510 loss_from_N=0 coset=0
+NODE stage=pairing rep=8 depth=0 path=root deg_a=2 min_abs_prec=2509 loss_from_N=1 coset=D0
+NODE stage=pairing rep=12 depth=0 path=root deg_a=1 min_abs_prec=2510 loss_from_N=0 coset=0
+NODE stage=pairing rep=12 depth=0 path=root deg_a=2 min_abs_prec=2509 loss_from_N=1 coset=D0
+NODE stage=pairing rep=16 depth=0 path=root deg_a=1 min_abs_prec=2510 loss_from_N=0 coset=0
+NODE stage=pairing rep=16 depth=0 path=root deg_a=2 min_abs_prec=2509 loss_from_N=1 coset=D0
+NODE stage=pairing rep=20 depth=0 path=root deg_a=1 min_abs_prec=2510 loss_from_N=0 coset=0
+NODE stage=pairing rep=20 depth=0 path=root deg_a=2 min_abs_prec=2509 loss_from_N=1 coset=D0
+NODE stage=pairing rep=24 depth=0 path=root deg_a=1 min_abs_prec=2510 loss_from_N=0 coset=0
+NODE stage=pairing rep=24 depth=0 path=root deg_a=2 min_abs_prec=2509 loss_from_N=1 coset=D0
+NODE stage=pairing rep=28 depth=0 path=root deg_a=1 min_abs_prec=2510 loss_from_N=0 coset=0
+NODE stage=pairing rep=28 depth=0 path=root deg_a=2 min_abs_prec=2509 loss_from_N=1 coset=D0
+NODE stage=pairing rep=32 depth=0 path=root deg_a=1 min_abs_prec=2510 loss_from_N=0 coset=0
+NODE stage=pairing rep=32 depth=0 path=root deg_a=2 min_abs_prec=2509 loss_from_N=1 coset=D0
+NODE stage=pairing_result rep=4 depth=0 path=root deg_a=1 min_abs_prec=2510 loss_from_N=0 coset=0 vec=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 0, 0, 0, 1]
+NODE stage=pairing_result rep=4 depth=0 path=root deg_a=2 min_abs_prec=2509 loss_from_N=1 coset=D0 vec=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+NODE stage=halve rep=4 depth=0 path=root deg_a=2 min_abs_prec=2509 loss_from_N=1 coset=D0 role=input
+NOTE main 2026-12-20T13:56Z attempt1 DEAD no-EXIT: log stopped 13:53:20Z mid depth0 rep4 halve, no RESULT/export, no process at 13:54Z check (restart/parent-run death, cf t12 attempt deaths). Diag retry1 N2800 RESULT cond2=1 EXIT:0 verifier ok=1 stands; prod claim none. Relaunch retry1 same N2510/caps main-held foreground next log drafts/halving_t14_prod_v7_n2510_retry1_20261220.log; caps not extended.

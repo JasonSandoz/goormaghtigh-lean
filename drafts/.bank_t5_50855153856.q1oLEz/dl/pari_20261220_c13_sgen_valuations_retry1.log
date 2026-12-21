@@ -1,0 +1,12 @@
+START c13_slot_v_retry1 2026-12-20T15:17:17Z cap300 gp_path=/home/hatch/miniforge3/envs/sage/bin/gp note=attempt1 EXIT:124 script bug strsearch, fixed sha-prefix assert
+MemAvailable:     928380 kB
+  ***   Warning: new stack size = 2000000000 (1907.349 Mbytes).
+START c13_sgen_valuations gp_version=[2, 17, 4]
+export_sha256_line=b7140d9146aeb5c4212e2a4f5d2faf2af98e95d38ef09ae69006192fafd5967e  drafts/c13_selmer_export.json
+  ***   at top-level: main()
+  ***                 ^------
+  ***   in function main: ...56_line=",sha[1]);assert(sha[1][1..64]=="b7140
+  ***                                                 ^---------------------
+  *** _[_.._]: incorrect type in _[_.._] (t_STR).
+... skipping file 'drafts/c13_sgen_valuations.gp'
+EXIT:0

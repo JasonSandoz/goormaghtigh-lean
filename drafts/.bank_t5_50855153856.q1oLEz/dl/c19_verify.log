@@ -1,0 +1,10 @@
+af8a79385febcfdfe73fe8e2eebe74fed14ee5752e2b0828554928c2b70c3286  drafts/c19_selmer_export.json
+note: certify flag: GRH-CONDITIONAL (mode=0, result=0)
+note: t=19 ambientDim=52 rank(M)=46 kerDim=6 threshold=16
+note: witness families: point=27, quadpair=2, divpoly=14, iso=1
+warning: class/units GRH-CONDITIONAL: dim Sel conclusion stays conditional
+warning: fieldDisc has a large cofactor not resolved against S by trial division; check ramified support in the CAS log
+warning: 2 quadpair + 14 divpoly witness(es): square-in-extension certificate exporter-asserted (ideallog/Hensel); verifier recomputed shape + norm-square necessary condition (+ bounded Hensel re-search) only, beta in Im delta_v not independently rechecked
+warning: 1 iso witness(es): maximal-isotropic completion, ALGEBRAIC-B2a; quote kerDimUpper=kerDim+isoUsed, not bare kerDim
+drafts/c19_selmer_export.json: PASS (0 errors, 4 warnings)
+VERIFY_EXIT:0

@@ -1,0 +1,85 @@
+kind: gp
+target: drafts/t9_paircheck_ready.gp
+args: 
+head: 832c958e58fd7d58674bfa9cc044cea94506be76
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       1.5Gi        11Gi        45Mi       2.6Gi        14Gi
+[0;31m  ***   Warning: new stack size = 1000000000 (953.674 Mbytes).[0m
+PAIRCHECK t=9 s=4 kerDim=4 cond1=0 GRH=1 isoUsed=0 calls_planned=38
+STAGE start elapsed_ms=-15
+STAGE nfinit_begin elapsed_ms=-15
+STAGE nfinit_done elapsed_ms=3
+STAGE prime_above_2_ok e=17 f=1 elapsed_ms=-15
+STAGE coeffs_loaded A=32x17 GAM=19x17 elapsed_ms=-14
+STAGE alphas_built elapsed_ms=-14
+STAGE v_loop_begin elapsed_ms=-15
+HEARTBEAT stage=v j=1/19 calls=1/38 sign=1 elapsed_ms=-4
+HEARTBEAT stage=v j=2/19 calls=2/38 sign=1 elapsed_ms=-5
+HEARTBEAT stage=v j=3/19 calls=3/38 sign=1 elapsed_ms=-4
+HEARTBEAT stage=v j=4/19 calls=4/38 sign=1 elapsed_ms=-6
+HEARTBEAT stage=v j=5/19 calls=5/38 sign=1 elapsed_ms=-4
+HEARTBEAT stage=v j=6/19 calls=6/38 sign=1 elapsed_ms=-3
+HEARTBEAT stage=v j=7/19 calls=7/38 sign=1 elapsed_ms=-4
+HEARTBEAT stage=v j=8/19 calls=8/38 sign=1 elapsed_ms=-5
+HEARTBEAT stage=v j=9/19 calls=9/38 sign=1 elapsed_ms=-5
+HEARTBEAT stage=v j=10/19 calls=10/38 sign=1 elapsed_ms=-4
+HEARTBEAT stage=v j=11/19 calls=11/38 sign=1 elapsed_ms=-4
+HEARTBEAT stage=v j=12/19 calls=12/38 sign=1 elapsed_ms=1
+HEARTBEAT stage=v j=13/19 calls=13/38 sign=1 elapsed_ms=4
+HEARTBEAT stage=v j=14/19 calls=14/38 sign=1 elapsed_ms=0
+HEARTBEAT stage=v j=15/19 calls=15/38 sign=1 elapsed_ms=-3
+HEARTBEAT stage=v j=16/19 calls=16/38 sign=1 elapsed_ms=-4
+HEARTBEAT stage=v j=17/19 calls=17/38 sign=1 elapsed_ms=-5
+HEARTBEAT stage=v j=18/19 calls=18/38 sign=1 elapsed_ms=-4
+HEARTBEAT stage=v j=19/19 calls=19/38 sign=1 elapsed_ms=-4
+STAGE v_loop_done elapsed_ms=-15
+STAGE d0_loop_begin elapsed_ms=-15
+HEARTBEAT stage=d0 j=1/19 calls=20/38 sign=1 elapsed_ms=488
+HEARTBEAT stage=d0 j=2/19 calls=21/38 sign=1 elapsed_ms=11
+HEARTBEAT stage=d0 j=3/19 calls=22/38 sign=1 elapsed_ms=14
+HEARTBEAT stage=d0 j=4/19 calls=23/38 sign=1 elapsed_ms=137
+HEARTBEAT stage=d0 j=5/19 calls=24/38 sign=1 elapsed_ms=510
+HEARTBEAT stage=d0 j=6/19 calls=25/38 sign=1 elapsed_ms=10
+HEARTBEAT stage=d0 j=7/19 calls=26/38 sign=1 elapsed_ms=11
+HEARTBEAT stage=d0 j=8/19 calls=27/38 sign=1 elapsed_ms=16
+HEARTBEAT stage=d0 j=9/19 calls=28/38 sign=1 elapsed_ms=13
+HEARTBEAT stage=d0 j=10/19 calls=29/38 sign=1 elapsed_ms=12
+HEARTBEAT stage=d0 j=11/19 calls=30/38 sign=1 elapsed_ms=767
+HEARTBEAT stage=d0 j=12/19 calls=31/38 sign=-1 elapsed_ms=23
+HEARTBEAT stage=d0 j=13/19 calls=32/38 sign=-1 elapsed_ms=24
+HEARTBEAT stage=d0 j=14/19 calls=33/38 sign=1 elapsed_ms=13
+HEARTBEAT stage=d0 j=15/19 calls=34/38 sign=1 elapsed_ms=36
+HEARTBEAT stage=d0 j=16/19 calls=35/38 sign=1 elapsed_ms=120
+HEARTBEAT stage=d0 j=17/19 calls=36/38 sign=-1 elapsed_ms=93
+HEARTBEAT stage=d0 j=18/19 calls=37/38 sign=1 elapsed_ms=129
+HEARTBEAT stage=d0 j=19/19 calls=38/38 sign=-1 elapsed_ms=50
+STAGE d0_loop_done elapsed_ms=-15
+vsigns=[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] vbad=[]
+dsigns=[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, -1, -1, 1, 1, 1, -1, 1, -1] dbad=[]
+RESULT t9_cond1_paircheck v_all_plus=1 d0_pattern_ok=1 calls=38
+STAGE done elapsed_ms=-15
+	Command being timed: "gp -q drafts/t9_paircheck_ready.gp"
+	User time (seconds): 3.01
+	System time (seconds): 0.05
+	Percent of CPU this job got: 100%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:03.04
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 18000
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 6
+	Minor (reclaiming a frame) page faults: 4331
+	Voluntary context switches: 1531
+	Involuntary context switches: 348
+	Swaps: 0
+	File system inputs: 392
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+elapsed_seconds: 3
+EXIT:0

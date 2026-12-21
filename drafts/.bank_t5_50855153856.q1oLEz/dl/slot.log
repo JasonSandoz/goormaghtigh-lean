@@ -1,0 +1,38 @@
+kind: sage
+target: drafts/coleman_t5_export.py
+args: --prec 10 --guard-prec 15 --internal-guard 8 --out drafts/coleman_t5_p5_logD0_export_gha.json
+head: 10b5dbcf3bec665489db035311f4d4653f7b6d53
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       1.9Gi       6.6Gi        46Mi       7.5Gi        13Gi
+10.10
+sage_version: 10.10
+prec=10 kernel_dim=7 mv=-1
+guard_prec=15 kernel_dim=7
+wrote drafts/coleman_t5_p5_logD0_export_gha.json
+RESULT exit=1 schema=coleman_d0/v2 t=5 p=5 gate=alpha0-unit+c0-unit alpha0_mod5=-1 c0_mod5=-1,-1 GRH=0 kernel_dim=7 alpha0_pass_rows=1 prec=10 guard_prec=15 stable=0 ortho=1 elapsed=6.38
+Command exited with non-zero status 1
+	Command being timed: "timeout 900 micromamba run -n sage-env python3 -u drafts/coleman_t5_export.py --prec 10 --guard-prec 15 --internal-guard 8 --out drafts/coleman_t5_p5_logD0_export_gha.json"
+	User time (seconds): 8.66
+	System time (seconds): 0.58
+	Percent of CPU this job got: 119%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:07.72
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 279480
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 132108
+	Voluntary context switches: 2383
+	Involuntary context switches: 685
+	Swaps: 0
+	File system inputs: 8
+	File system outputs: 448
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1
+elapsed_seconds: 9
+EXIT:1

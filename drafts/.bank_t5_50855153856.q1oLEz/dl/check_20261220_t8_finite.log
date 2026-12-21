@@ -1,0 +1,8 @@
+START t8_finite 2026-12-20T17:29:16Z
+ba005bcd598581aa12cfbada8dbb5d255eb80e398e8753b0d4661e574ce23a78  drafts/h2_coleman_t8_finite.lean
+MemAvailable:    1817952 kB
+
+real	0m2.727s
+user	0m0.341s
+sys	0m0.673s
+EXIT:0

@@ -1,0 +1,6 @@
+sage_version: 10.10
+prec=10 kernel_dim=13 mv=-1 s=1
+guard_prec=15 kernel_dim=13
+wrote drafts/coleman_t8_p3_logD0_export_v2.json
+RESULT exit=0 schema=coleman_d0/v2 t=8 p=3 gate=alpha0_hol_mod3=1 kernel_dim=13 alpha0_pass_rows=1 prec=10 guard_prec=15 stable=1 ortho=1 elapsed=29.08
+EXIT:0

@@ -1,0 +1,17 @@
+START C19 toy v6 N500 cap900 2026-12-20T09:31:06Z memory-gate-amendment main-approved MemAvailable>=256MiB SwapFree>=512MiB
+               total        used        free      shared  buff/cache   available
+Mem:            7997        7633         133         101         586         364
+Swap:           1023         261         762
+MemAvailable:     373432 kB
+SwapFree:         780340 kB
+82e9b5ec2851432616694f10a9c9dd0a21fc7c1c411751a17dca303e3390e7bd  drafts/stoll_halving.py
+a5143aeb506c4886165052a47919d44dd38332fb78fd14fa449747c9c4e6da07  drafts/stoll_halving_hilbert_fast.gp
+af8a79385febcfdfe73fe8e2eebe74fed14ee5752e2b0828554928c2b70c3286  drafts/c19_selmer_export.json
+timeout: failed to run command '/usr/bin/time': No such file or directory
+EXIT:127
+RESTART 2026-12-20T09:31:17Z prior EXIT127 /usr/bin/time absent, no CAS ran; python RSS wrapper
+stoll_q preflight t=19 s=6 kerDim=6 kerSigmaDim=0 rankSigma=6 sigmaD0_nonzero=1 mode=toy_batch cond2_tag=q_computed N=500 floor=84 reps=[]
+stoll_q trust_floor T=84 N=500 loss_budget=416 (repricing: C7 priced N=90/100, C13 per SS2.2 formula)
+RESULT stoll_q_toy t=19 s=6 mu1_zero=1 mu_minus_z_sigmaD0=1 newton_e=37 newton_f=1 nprimes=1 pass=1 runtime_seconds=103.786
+RSS_WRAPPER elapsed=104.0s maxrss_kb=35372 child_exit=0
+EXIT:0

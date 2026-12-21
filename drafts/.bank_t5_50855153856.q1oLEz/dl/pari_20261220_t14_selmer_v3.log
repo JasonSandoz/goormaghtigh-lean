@@ -1,0 +1,194 @@
+START t14 v3 GRH export cap1800 2026-12-20T10:34:37Z cond1 unmeasured s=6
+5be058a09a84816c5269e46ad07f2e56b4d5c7c3511322422996cb8099baa42f  drafts/t14_selmer_fast_v3.gp
+  ***   Warning: new stack size = 4000000000 (3814.697 Mbytes).
+fast idealstar structure_ms=65 cyc=[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+disc=-57298553166803016815253723774659174284994319231943180288 index=8192 sign=[1, 13]
+disc ok
+index=8192
+sign=[1, 13]
+clgp=[1, [], []] fu_count=13 tu=[2, -1]
+fu=13 clgp=[1, [], []]
+certifyMode=0: GRH-CONDITIONAL, certify skipped
+stage field+certify ms=9932 total_ms=9932
+dec 2 types=[[27, 1]]
+dec 3 types=[[1, 1], [1, 2], [1, 6], [1, 6], [1, 6], [1, 6]]
+dec 487 types=[[1, 1], [2, 1], [1, 2], [1, 22]]
+dec 48779677 types=[[2, 1], [1, 1], [1, 3], [1, 9], [1, 12]]
+dec 172948729 types=[[2, 1], [1, 1], [1, 1], [1, 4], [1, 4], [1, 15]]
+dec 125247914016097 types=[[2, 1], [1, 2], [1, 23]]
+dec 1659235422904441 types=[[1, 1], [2, 1], [1, 1], [1, 2], [1, 3], [1, 5], [1, 6], [1, 7]]
+|SK|=33
+bnfsunit res5 S-classgroup=[1, [], []]
+stage S primes ms=-8603 total_ms=1329
+rest=32
+principal gen 15 p=3 e=1 f=1 eexp=[]~
+principal gen 16 p=3 e=1 f=2 eexp=[]~
+principal gen 17 p=3 e=1 f=6 eexp=[]~
+principal gen 18 p=3 e=1 f=6 eexp=[]~
+principal gen 19 p=3 e=1 f=6 eexp=[]~
+principal gen 20 p=3 e=1 f=6 eexp=[]~
+principal gen 21 p=487 e=1 f=1 eexp=[]~
+principal gen 22 p=487 e=2 f=1 eexp=[]~
+principal gen 23 p=487 e=1 f=2 eexp=[]~
+principal gen 24 p=487 e=1 f=22 eexp=[]~
+principal gen 25 p=48779677 e=2 f=1 eexp=[]~
+principal gen 26 p=48779677 e=1 f=1 eexp=[]~
+principal gen 27 p=48779677 e=1 f=3 eexp=[]~
+principal gen 28 p=48779677 e=1 f=9 eexp=[]~
+principal gen 29 p=48779677 e=1 f=12 eexp=[]~
+principal gen 30 p=172948729 e=2 f=1 eexp=[]~
+principal gen 31 p=172948729 e=1 f=1 eexp=[]~
+principal gen 32 p=172948729 e=1 f=1 eexp=[]~
+principal gen 33 p=172948729 e=1 f=4 eexp=[]~
+principal gen 34 p=172948729 e=1 f=4 eexp=[]~
+principal gen 35 p=172948729 e=1 f=15 eexp=[]~
+principal gen 36 p=125247914016097 e=2 f=1 eexp=[]~
+principal gen 37 p=125247914016097 e=1 f=2 eexp=[]~
+principal gen 38 p=125247914016097 e=1 f=23 eexp=[]~
+principal gen 39 p=1659235422904441 e=1 f=1 eexp=[]~
+principal gen 40 p=1659235422904441 e=2 f=1 eexp=[]~
+principal gen 41 p=1659235422904441 e=1 f=1 eexp=[]~
+principal gen 42 p=1659235422904441 e=1 f=2 eexp=[]~
+principal gen 43 p=1659235422904441 e=1 f=3 eexp=[]~
+principal gen 44 p=1659235422904441 e=1 f=5 eexp=[]~
+principal gen 45 p=1659235422904441 e=1 f=6 eexp=[]~
+principal gen 46 p=1659235422904441 e=1 f=7 eexp=[]~
+stage ambient basis ms=-8 total_ms=1321
+gram2 b idx=1 ng=56 ms=426
+gram2 b idx=2 ng=86 ms=765
+gram2 b idx=3 ng=56 ms=425
+gram2 b idx=4 ng=56 ms=427
+gram2 b idx=5 ng=56 ms=434
+gram2 b idx=6 ng=56 ms=435
+gram2 b idx=7 ng=56 ms=441
+gram2 b idx=8 ng=56 ms=448
+gram2 b idx=9 ng=56 ms=456
+gram2 b idx=10 ng=56 ms=500
+gram2 b idx=11 ng=56 ms=441
+gram2 b idx=12 ng=56 ms=446
+gram2 b idx=13 ng=56 ms=440
+gram2 b idx=14 ng=56 ms=503
+gram2 b idx=15 ng=56 ms=457
+gram2 b idx=16 ng=56 ms=479
+gram2 b idx=17 ng=56 ms=459
+gram2 b idx=18 ng=56 ms=483
+gram2 b idx=19 ng=56 ms=457
+gram2 b idx=20 ng=56 ms=482
+gram2 b idx=21 ng=56 ms=470
+gram2 b idx=22 ng=56 ms=535
+gram2 b idx=23 ng=56 ms=528
+gram2 b idx=24 ng=56 ms=521
+gram2 b idx=25 ng=56 ms=504
+gram2 b idx=26 ng=56 ms=593
+gram2 b idx=27 ng=56 ms=626
+gram2 b idx=28 ng=56 ms=655
+gram2 b idx=29 ng=56 ms=693
+fast place v=2 dim=29 setup_ms=17185 nfhilbert_calls=0
+fast place v=3 dim=12 setup_ms=2414 nfhilbert_calls=18
+fast place v=487 dim=8 setup_ms=1631 nfhilbert_calls=30
+fast place v=48779677 dim=10 setup_ms=5988 nfhilbert_calls=45
+fast place v=172948729 dim=12 setup_ms=6072 nfhilbert_calls=63
+fast place v=125247914016097 dim=6 setup_ms=1170 nfhilbert_calls=72
+fast place v=1659235422904441 dim=16 setup_ms=8728 nfhilbert_calls=96
+stage fast places ms=39779 total_ms=41100
+uD0 check Mod(-x, x^27 + 4*x^26 + 4*x^25 + 4*x^24 + 4*x^23 + 4*x^22 + 4*x^21 + 4*x^20 + 4*x^19 + 4*x^18 + 4*x^17 + 4*x^16 + 4*x^15 + 4*x^14 + 4*x^13 + 4*x^12 + 4*x^11 + 4*x^10 + 4*x^9 + 4*x^8 + 4*x^7 + 4*x^6 + 4*x^5 + 4*x^4 + 4*x^3 + 4*x^2 + 4*x + 4)
+bnfisunit(uD0)=[-2, 0, 3, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]~
+exps len 14
+d0=[0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+stage D0 ms=-41128 total_ms=-28
+norm matrix rank=8
+norm rows=8 (sign+7 places), rank reported not asserted
+stage norm matrix ms=14 total_ms=-14
+DEBUG v3 rowFast y0=0 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+DEBUG v3 rowDirect y0=0 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+DEBUG v2 rowFast y0=0 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 1, 1, 1, 0, 0, 0, 1, 0, 1, 1, 1]
+DEBUG coordGens ranks [29, 12, 8, 10, 12, 6, 16]
+v=2 beta y0=0 span=1/13
+v=2 beta y0=2 span=2/13
+v=2 beta y0=5/4 span=3/13
+v=2 quadpair d=5 a=-1/2 b=1/2 span=4/13
+v=2 quadpair d=5 a=1/2 b=1/2 span=5/13
+v=2 quadpair d=5 a=0 b=1 span=6/13
+v=2 quadpair d=5 a=-3/2 b=1/2 span=7/13
+v=2 quad d=5 tried=3240 normpass=1110 certpass=610 zerocoord=305 accepted=4 reserve=0 span=7/13
+v=2 quadpair d=-1 a=-1 b=1 span=8/13
+v=2 quad d=-1 tried=3240 normpass=1230 certpass=355 zerocoord=255 accepted=1 reserve=0 span=8/13
+v=2 quad d=-5 tried=3240 normpass=1220 certpass=360 zerocoord=255 accepted=0 reserve=0 span=8/13
+v=2 quad d=2 tried=3240 normpass=1210 certpass=360 zerocoord=305 accepted=0 reserve=0 span=8/13
+v=2 quad d=10 tried=3240 normpass=1210 certpass=360 zerocoord=305 accepted=0 reserve=0 span=8/13
+v=2 quad d=-2 tried=3240 normpass=1210 certpass=360 zerocoord=305 accepted=0 reserve=0 span=8/13
+v=2 quad d=-10 tried=3240 normpass=1210 certpass=360 zerocoord=305 accepted=0 reserve=0 span=8/13
+v=2 divpoly m=3 coeffs=[-2, -2, -2, 1] span=9/13
+v=2 divpoly m=3 tried=500 normpass=272 uncertifiedIndependent=0 accepted=1 reserve=0 span=9/13
+v=2 divpoly m=4 coeffs=[-1, -1, -1, -1, 1] span=10/13
+v=2 divpoly m=4 coeffs=[1, 15, 17, 7, 1] span=11/13
+v=2 divpoly m=4 coeffs=[-1, 1, -1, -1, 1] span=12/13
+v=2 divpoly m=4 coeffs=[-1, 0, 0, -1, 1] span=13/13
+v=2 divpoly m=4 tried=49 normpass=31 uncertifiedIndependent=6 accepted=4 reserve=0 span=13/13
+true-row search v=2 span=13/13 depUsed=0
+place v=2 span=13/13
+stage local v=2 ms=180843 total_ms=180829
+fast spot-check v=3 OK calls=114
+v=3 beta y0=1 span=1/5
+v=3 quadpair d=2 a=1 b=1 span=2/5
+v=3 quadpair d=2 a=-3 b=4 span=3/5
+v=3 quad d=2 tried=1830 normpass=948 certpass=94 zerocoord=43 accepted=2 reserve=0 span=3/5
+v=3 quad d=3 tried=1830 normpass=1356 certpass=746 zerocoord=746 accepted=0 reserve=0 span=3/5
+v=3 quad d=6 tried=1830 normpass=1356 certpass=749 zerocoord=749 accepted=0 reserve=0 span=3/5
+v=3 divpoly m=3 coeffs=[-5, 2, 4, 1] span=4/5
+v=3 divpoly m=3 coeffs=[-13, 18, -8, 1] span=5/5
+v=3 divpoly m=3 tried=7 normpass=3 uncertifiedIndependent=0 accepted=2 reserve=0 span=5/5
+true-row search v=3 span=5/5 depUsed=0
+place v=3 span=5/5
+stage local v=3 ms=-65292 total_ms=115537
+fast spot-check v=487 OK calls=126
+v=487 beta y0=0 span=1/3
+v=487 beta y0=-1 span=2/3
+v=487 beta y0=-3 span=3/3
+place v=487 span=3/3
+stage local v=487 ms=-114012 total_ms=1525
+fast spot-check v=48779677 OK calls=141
+v=48779677 beta y0=0 span=1/4
+v=48779677 beta y0=1 span=2/4
+v=48779677 beta y0=-1 span=3/4
+v=48779677 beta y0=3 span=4/4
+place v=48779677 span=4/4
+stage local v=48779677 ms=166 total_ms=1691
+fast spot-check v=172948729 OK calls=159
+v=172948729 beta y0=0 span=1/5
+v=172948729 beta y0=1 span=2/5
+v=172948729 beta y0=-1 span=3/5
+v=172948729 beta y0=-4 span=4/5
+v=172948729 beta y0=-6 span=5/5
+place v=172948729 span=5/5
+stage local v=172948729 ms=46 total_ms=1737
+fast spot-check v=125247914016097 OK calls=168
+v=125247914016097 beta y0=0 span=1/2
+v=125247914016097 beta y0=2 span=2/2
+place v=125247914016097 span=2/2
+stage local v=125247914016097 ms=-203 total_ms=1534
+fast spot-check v=1659235422904441 OK calls=192
+v=1659235422904441 beta y0=0 span=1/7
+v=1659235422904441 beta y0=-1 span=2/7
+v=1659235422904441 beta y0=-2 span=3/7
+v=1659235422904441 beta y0=3 span=4/7
+v=1659235422904441 beta y0=-3 span=5/7
+v=1659235422904441 beta y0=4 span=6/7
+v=1659235422904441 beta y0=-7 span=7/7
+place v=1659235422904441 span=7/7
+stage local v=1659235422904441 ms=139 total_ms=1673
+M rank=41 kerDim=6 threshold=11 slack=5 kerDimUpper=6
+ker=[Mod(0, 2), Mod(1, 2), Mod(1, 2), Mod(0, 2), Mod(0, 2), Mod(1, 2); Mod(1, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(1, 2), Mod(1, 2), Mod(0, 2); Mod(0, 2), Mod(1, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2); Mod(0, 2), Mod(0, 2), Mod(1, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(1, 2), Mod(0, 2), Mod(0, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(1, 2), Mod(0, 2), Mod(1, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(1, 2), Mod(1, 2), Mod(1, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(1, 2), Mod(1, 2), Mod(1, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(1, 2), Mod(1, 2), Mod(1, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(1, 2), Mod(0, 2), Mod(0, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(1, 2), Mod(1, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(1, 2), Mod(0, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(1, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2)]
+Md0=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+d0=[0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+M=[1, 0, 0, 1, 1, 0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 1, 0, 1, 1, 0, 1, 1, 1, 0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 1, 0, 1, 1, 0, 1, 1, 0, 1, 0, 1, 0, 0, 1; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 1, 1, 0, 1; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 1, 1, 1, 0, 0, 0, 1, 0, 1, 1, 1; 0, 0, 1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 1, 0, 1, 0, 0, 1, 1, 1, 1, 1, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0; 0, 0, 1, 0, 0, 0, 1, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 0, 1; 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 1, 0, 1, 1, 1, 1, 1, 1, 0, 1, 0, 0, 1, 0, 1, 1, 0, 0, 0; 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1, 1, 1, 1, 1; 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 0; 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 1, 1, 0, 1, 0, 1, 1, 0, 0; 0, 0, 0, 0, 0, 1, 1, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 1, 1, 0, 0, 1, 1, 0, 1, 0, 1, 0, 0, 1, 1, 0, 1, 0, 1, 1, 1, 1, 1; 0, 0, 1, 0, 0, 0, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 0, 1, 0, 0; 0, 0, 1, 0, 0, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 1, 0, 0, 0; 0, 0, 1, 0, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 1, 1, 1; 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 1, 0, 0, 0, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1, 0, 0, 1, 0, 1; 0, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 1, 0, 1, 0, 1, 1, 1, 0, 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 1, 0; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 1; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 1, 0, 1, 0; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 1, 1]
+witnesses=[[2, 0, 1], [2, 2, 1073741817], [2, 5/4, 37167334591699101201/4503599627370496], [2, "quadpair", 5, -1/2, 1/2], [2, "quadpair", 5, 1/2, 1/2], [2, "quadpair", 5, 0, 1], [2, "quadpair", 5, -3/2, 1/2], [2, "quadpair", -1, -1, 1], [2, "divpoly", [-2, -2, -2, 1]], [2, "divpoly", [-1, -1, -1, -1, 1]], [2, "divpoly", [1, 15, 17, 7, 1]], [2, "divpoly", [-1, 1, -1, -1, 1]], [2, "divpoly", [-1, 0, 0, -1, 1]], [3, 1, 109], [3, "quadpair", 2, 1, 1], [3, "quadpair", 2, -3, 4], [3, "divpoly", [-5, 2, 4, 1]], [3, "divpoly", [-13, 18, -8, 1]], [487, 0, 1], [487, -1, -3], [487, -3, -22876792454963], [48779677, 0, 1], [48779677, 1, 109], [48779677, -1, -3], [48779677, 3, 45753584909917], [172948729, 0, 1], [172948729, 1, 109], [172948729, -1, -3], [172948729, -4, -57646075230342351], [172948729, -6, -3509109836837037426983], [125247914016097, 0, 1], [125247914016097, 2, 1073741817], [1659235422904441, 0, 1], [1659235422904441, -1, -3], [1659235422904441, -2, -357913943], [1659235422904441, 3, 45753584909917], [1659235422904441, -3, -22876792454963], [1659235422904441, 4, 96076792050570577], [1659235422904441, -7, -229993268272369980488403]]
+sigmaFast rankAug=29/29 ambientCandRank=29 sel=29 kerSigmaDim=0 cond1=1 g0ok=1
+stage sigma pairing ms=1281 total_ms=2954
+ker gate threshold=11 kerDim=6 slack=5 kerDimUpper=6 Md0ok=1 kerEqD0=0 gate=PASS_threshold
+certifyMode=0 certifyResult=0 certFlag=GRH-CONDITIONAL (bnfinit uncertified; certify owed)
+modelBadPrimes=[2, 487, 48779677, 172948729, 125247914016097, 1659235422904441] omittedModelBadPrimes=[]
+minimalS size=41 rank=35 kerDim=6
+stage export ms=-2097 total_ms=857
+RESULT t14_selmer schemaVersion=2 rank=41 kerDim=6 threshold=11 slack=5 kerDimUpper=6 gate=PASS_threshold Md0ok=1 kerEqD0=0 certOk=1 certifyMode=0 certifyResult=0 sigma_rank=29/29 cond1=1 g0ok=1 isoUsed=0 depUsed=0 clgp=[1, [], []] json=drafts/t14_selmer_fast_v3.json
+EXIT:0

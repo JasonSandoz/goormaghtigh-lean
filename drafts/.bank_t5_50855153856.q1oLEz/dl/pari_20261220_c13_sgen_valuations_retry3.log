@@ -1,0 +1,11 @@
+START c13_slot_v_retry3 2026-12-20T15:17:26Z cap300 gp_path=/home/hatch/miniforge3/envs/sage/bin/gp note=retry2 strleft bug, cut fix
+  ***   Warning: new stack size = 2000000000 (1907.349 Mbytes).
+START c13_sgen_valuations gp_version=[2, 17, 4]
+export_sha256_line=b7140d9146aeb5c4212e2a4f5d2faf2af98e95d38ef09ae69006192fafd5967e
+  ***   at top-level: main()
+  ***                 ^------
+  ***   in function main: ...56_line=",sha[1]);assert(strleft(sha[1],64)=="
+  ***                                                 ^---------------------
+  ***   not a function in function call
+... skipping file 'drafts/c13_sgen_valuations.gp'
+EXIT:0

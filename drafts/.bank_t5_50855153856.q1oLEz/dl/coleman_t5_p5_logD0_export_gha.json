@@ -1,0 +1,300 @@
+{
+  "schema": "coleman_d0/v2",
+  "t": 5,
+  "p": 5,
+  "genus": 4,
+  "branch": "zone3-small-t",
+  "slice": "closed_small_t: y>2000, 4|y (no mod-5 restriction)",
+  "model": "W^2 = g_5(y) = 4*R_10(y)-3, W=2x+1",
+  "basis": "omega_j = y^j dy/W, j=0..7 full, holomorphic first 4",
+  "basis_factor": [
+    [
+      1,
+      128
+    ],
+    [
+      1,
+      32
+    ],
+    [
+      1,
+      8
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      8,
+      1
+    ],
+    [
+      32,
+      1
+    ],
+    [
+      128,
+      1
+    ]
+  ],
+  "known_points_yW": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      -1
+    ],
+    "inf"
+  ],
+  "disks": [
+    {
+      "y_mod_p": 0,
+      "W_mod_p": 1,
+      "ramified": false,
+      "known": true
+    },
+    {
+      "y_mod_p": 0,
+      "W_mod_p": 4,
+      "ramified": false,
+      "known": true
+    },
+    {
+      "y_mod_p": 2,
+      "W_mod_p": 2,
+      "ramified": false,
+      "known": false
+    },
+    {
+      "y_mod_p": 2,
+      "W_mod_p": 3,
+      "ramified": false,
+      "known": false
+    }
+  ],
+  "gate_disks": [
+    "known_y0_W1",
+    "known_y0_W-1",
+    "y2_W2",
+    "y2_W3"
+  ],
+  "gate_disks_reason": "slice gives no mod-5 restriction; all 4 affine disks gated, one row",
+  "c0_centres": {
+    "y2_W2": "P*=(2,sqrt(g_5(2))) in Q_5, sqrt==2 mod 5, g_5(2)=4089",
+    "y2_W3": "P*=(2,sqrt(g_5(2))) in Q_5, sqrt==3 mod 5, g_5(2)=4089"
+  },
+  "prec": 10,
+  "guard_prec": 15,
+  "internal_guard": 8,
+  "sage_version": "10.10",
+  "selmer": {
+    "kerDim": 2,
+    "threshold": 2,
+    "provenance": "unconditional (bnfcertify=1); kerDim=2 thr=2 slack=0 cond1=1 cond2=1 s=2 second-vector UNIDENTIFIED Stage-1 not true-Ann",
+    "log_pointer": "drafts/pari_20261220_t5_selmer_v3.log",
+    "certify_log_pointer": "drafts/pari_20261219_t5_certify.log"
+  },
+  "D0_log_row_mod": [
+    6087425,
+    3036200,
+    4257975,
+    3794850,
+    6225590,
+    7812715,
+    7102343,
+    2910471
+  ],
+  "D0_log_scaling_exponent": 1,
+  "D0_log_min_valuation": -1,
+  "kernel_basis_full_mod": [
+    [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      5391700
+    ],
+    [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1560300
+    ],
+    [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      4362775
+    ],
+    [
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      6000900
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      5337585
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      8442960
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      2575417
+    ]
+  ],
+  "kernel_basis_hol_mod": [
+    [
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "kernel_basis_c0_mod": {
+    "y2_W2": [
+      523375,
+      8286030,
+      9221060,
+      1139505,
+      0,
+      0,
+      0
+    ],
+    "y2_W3": [
+      8760405,
+      8077615,
+      794500,
+      1248805,
+      0,
+      0,
+      0
+    ]
+  },
+  "kernel_dim": 7,
+  "functionals_mod5_per_basis_row": [
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0
+    ]
+  ],
+  "alpha0_hol_pass_rows": 1,
+  "c0_pass_rows": {
+    "y2_W2": 0,
+    "y2_W3": 0
+  },
+  "gate": "alpha0-unit+c0-unit",
+  "ortho_mod_ok": true,
+  "named_gate_row": null,
+  "gate_status": "NOT_CERTIFIED_FUNCTIONAL_ZERO: one of alpha_0/c0+/c0- vanishes on D0 kernel mod 5; no all-disks row exists",
+  "guard_stable": false,
+  "membership": "Stage-1 D0-only until true-Ann promotion; gate pass necessary-not-sufficient; second kernel vector UNIDENTIFIED"
+}

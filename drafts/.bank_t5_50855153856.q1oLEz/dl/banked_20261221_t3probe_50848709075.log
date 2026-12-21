@@ -1,0 +1,43 @@
+kind: gp
+target: drafts/smallt_t3_probe_ready.gp
+args: 
+head: 832c958e58fd7d58674bfa9cc044cea94506be76
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       1.4Gi        11Gi        44Mi       2.6Gi        13Gi
+[0;31m  ***   Warning: new stack size = 2000000000 (1907.349 Mbytes).[0m
+START t3_field_probe gp=[2, 17, 3]
+HEARTBEAT stage=nfinit t_ms=10
+HEARTBEAT stage=nfinit_done t_ms=1
+disc=89424 zk=[1, x + 1, 1/2*x^4 + 3/2*x^3, 1/2*x^4 + 2*x^3 + 2*x^2 + 2*x + 2, 1/2*x^3 + x^2 - x]
+dec p=2 n=1 ef=[[5, 1]]
+dec p=3 n=2 ef=[[3, 1], [2, 1]]
+dec p=23 n=2 ef=[[2, 1], [1, 3]]
+HEARTBEAT stage=bnfinit t_ms=0
+HEARTBEAT stage=bnfinit_done t_ms=4
+clgp=[1, [], []] fu=[Mod(1/2*x^4 + 3/2*x^3 + x + 1, x^5 + 4*x^4 + 4*x^3 + 4*x^2 + 4*x + 4), Mod(x^4 + 5/2*x^3 - x^2 + 2*x + 1, x^5 + 4*x^4 + 4*x^3 + 4*x^2 + 4*x + 4)]
+RESULT t3_field_probe disc=89424 disc_ok=0 clgp_order=1 fu_count=2 n2=1 n3=2 n23=2 gp=[2, 17, 3]
+	Command being timed: "gp -q drafts/smallt_t3_probe_ready.gp"
+	User time (seconds): 0.01
+	System time (seconds): 0.00
+	Percent of CPU this job got: 85%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.02
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 18268
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 6
+	Minor (reclaiming a frame) page faults: 2860
+	Voluntary context switches: 121
+	Involuntary context switches: 13
+	Swaps: 0
+	File system inputs: 392
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+elapsed_seconds: 0
+EXIT:0
