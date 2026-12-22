@@ -118,7 +118,9 @@ jobs:
           set -ef
           mkdir -p slot-out
           exec > >(tee slot-out/repo-deps.log) 2>&1
+          set +f  # glob must expand for DEPS (set -f above broke it: smoke 51161470470 Batteries)
           DEPS=$(ls -d "$HOME"/mathlib4/.lake/packages/*/.lake/build/lib/lean 2>/dev/null | paste -sd: -)
+          set -f
           export LEAN_PATH="$GITHUB_WORKSPACE${OAI_LEAN_PATH:+:$OAI_LEAN_PATH}:$HOME/mathlib4/.lake/build/lib/lean${DEPS:+:$DEPS}"
           echo "LEAN_PATH: $LEAN_PATH"
           for src in $REPO_DEPS; do
