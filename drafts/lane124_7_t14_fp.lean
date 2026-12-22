@@ -57,7 +57,6 @@ theorem binAgg_append (l₁ l₂ : List Bin) :
       rw [ih, ih (0 + (b.count : ℤ) * b.coeff)]
       ring
   rw [h]
-  ring
 
 /-- Generic FP soundness: per-witness coefficient bounds sum to a
     bound on the scaled exact weight.  `term` is instantiated
