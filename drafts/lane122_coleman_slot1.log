@@ -1,0 +1,58 @@
+kind: lean
+target: drafts/lane122_coleman_gate.lean
+args: 
+head: 38a4e29a1e983077d9e389bfde0677e865dc92a6
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       1.4Gi       1.3Gi        47Mi        13Gi        14Gi
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+LEAN_PATH: /home/runner/work/goormaghtigh-lean/goormaghtigh-lean:/home/runner/mathlib4/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/proofwidgets/.lake/build/lib/lean
+drafts/lane122_coleman_gate.lean:437:31: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  a ≥ 0
+  1 ≤ a - 3*b ≤ 2
+where
+ a := ↑s.y
+ b := ↑s.y / 3
+drafts/lane122_coleman_gate.lean:448:34: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?a ^ ?b % ?n
+in the target expression
+  ((s.x ^ 2 + s.x) % 3 % 3 + 1 % 3 % 3) % 3 = 1
+
+case inr.inl
+s : SlicePoint8
+hy3 : s.y % 3 = 0
+hrep : repunit8 s.y 16 % 3 = 1
+heq3 : ((s.x ^ 2 + s.x) % 3 % 3 + 1 % 3 % 3) % 3 = 1
+h : s.x % 3 = 1
+⊢ False
+'GoormaghtighH2T8Promotion.labelDigests8_value' does not depend on any axioms
+'GoormaghtighH2T8Promotion.labelDigests8_length_keys' does not depend on any axioms
+'GoormaghtighH2T8Promotion.p0_gate_t8_alpha0_disjunct' depends on axioms: [propext]
+'GoormaghtighH2T8Promotion.row92_c3_shrink' depends on axioms: [propext, sorryAx, Quot.sound]
+'GoormaghtighH2T8Promotion.row96_length14_enforcement' does not depend on any axioms
+Command exited with non-zero status 1
+	Command being timed: "timeout 1800 lean -j1 -s65536 drafts/lane122_coleman_gate.lean"
+	User time (seconds): 1.47
+	System time (seconds): 0.29
+	Percent of CPU this job got: 95%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.84
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1817488
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 39281
+	Voluntary context switches: 6885
+	Involuntary context switches: 410
+	Swaps: 0
+	File system inputs: 8
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1
+elapsed_seconds: 2
+EXIT:1

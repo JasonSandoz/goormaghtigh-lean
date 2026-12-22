@@ -129,6 +129,7 @@ theorem p0_gate_t8_alpha0_disjunct :
     (C2) and exact lead signs remain labelled theory. -/
 theorem row92_c3_shrink (s : SlicePoint8) :
     3 ∣ s.y /\\ (s.x % 3 = 0 \\/ s.x % 3 = 2) := by
+  have hmod := s.hmod
   have hy3 : s.y % 3 = 0 := by omega
   have hrep : repunit8 s.y 16 % 3 = 1 := by
     show repunit8 s.y (15 + 1) % 3 = 1
@@ -140,8 +141,9 @@ theorem row92_c3_shrink (s : SlicePoint8) :
   rcases hx with h | h | h
   · exact Or.inl h
   · exfalso
-    rw [Nat.add_mod, Nat.add_mod, Nat.pow_mod, h] at heq3
-    norm_num at heq3
+    have h2 : s.x ^ 2 % 3 = 1 := by
+      rw [Nat.pow_mod, h]
+    omega
   · exact Or.inr h
 
 /-- Row 96 finite enforcement: full length-14 row mandatory;
