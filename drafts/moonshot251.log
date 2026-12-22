@@ -1,0 +1,8 @@
+t=19 kerDim=6 base_span=5/6 gap=c5plusc6 isoUsed=1 kerDimUpper=7 base_coords=[[1, 0, 1, 0, 0, 0], [1, 1, 0, 0, 1, 1], [0, 0, 0, 0, 1, 1], [0, 1, 1, 0, 0, 0], [1, 0, 1, 0, 0, 0], [1, 1, 0, 1, 0, 0], [1, 1, 1, 1, 1, 1]]
+[   10.6s] self_test phi_mod4_invariant=24 circuit_eq_phi=18 a_support=[20, 22, 23, 24] phi_i=[39, 43, 45, 47]
+[   23.9s] solve m=6 B=3 C=7 Q=64 phi=0 timeout=45000ms -> sat 13.3s u=[1, -1, 1, -1, 1, -1, 1] v=[1, 0, 2, 0, 2, 0]
+[   23.9s] control exact divides=1 phi=0
+[   70.8s] solve m=12 B=3 C=15 Q=64 phi=1 timeout=45000ms -> unknown 45.2s
+[  132.7s] solve m=18 B=3 C=15 Q=64 phi=1 timeout=60000ms -> unknown 60.3s
+RESULT moonshot251 verdict=KILLED_AT_BUDGET control_m6=sat control_exact=1 main_m12=unknown main_m18=unknown box=u[-3,3]_v[-15,15]_q[-64,64] phi_circuit=1 span=5/6->5/6 delta_paid=0 closes=0 grh=1
+EXIT:0 elapsed=132.7s

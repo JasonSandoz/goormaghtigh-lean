@@ -1,0 +1,56 @@
+[    3.2s] v space counts={'PULL3': 39366, 'A579D8': 39366, 'Y3D6': 1458, 'excluded_old': 0, 'union': 80190} shard=0/4 shard_size=20048 disjoint_239_241C5T_solve121_lane123=1
+t=19 kerDim=6 base_span=5/6 gap=c5plusc6 isoUsed=1 kerDimUpper=7 base_coords=[[1, 0, 1, 0, 0, 0], [1, 1, 0, 0, 1, 1], [0, 0, 0, 0, 1, 1], [0, 1, 1, 0, 0, 0], [1, 0, 1, 0, 0, 0], [1, 1, 0, 1, 0, 0], [1, 1, 1, 1, 1, 1]]
+[    6.2s] D0_recompute base_kernel=[[1, 0, 1, 0, 0, 0], [1, 1, 0, 0, 1, 1], [0, 0, 0, 0, 1, 1], [0, 1, 1, 0, 0, 0], [1, 0, 1, 0, 0, 0], [1, 1, 0, 1, 0, 0], [1, 1, 1, 1, 1, 1]] rank=5/6 d0=[1,0,1,0,0,0] phi_d0=0 annihilator=[[0, 0, 0, 0, 1, 1]]
+[    6.3s] self_test phi=c5+c6 base_phi0=1 known_hits_phi0_computed=1 mutation_killed=1
+[   12.3s] gp chunk 0..3999 nontriv_cum=3879
+[   19.1s] gp chunk 4000..7999 nontriv_cum=7761
+[   26.5s] gp chunk 8000..11999 nontriv_cum=9967
+[   49.9s] gp chunk 12000..15999 nontriv_cum=9967
+[   75.3s] gp chunk 16000..19999 nontriv_cum=9967
+[   75.9s] gp chunk 20000..20047 nontriv_cum=9967
+[  102.4s] scored distinct_u=20052 rel_checked=0 big_groups=19683 y3_factor_rows=736 sample_direct_ok=24
+[  102.5s] factor_deg_hist=[(1, 1), (4, 1), (6, 1), (7, 1), (24, 1), (31, 1), (32, 40), (33, 226), (34, 938), (35, 1579), (36, 7182), (37, 10081)]
+RESULT lane124_c19 shard=0/4 union=80190 shard_size=20048 PULL3=39366 A579D8=39366 Y3D6=1458 excluded_old=0 tested=20048 nontrivial=9967 distinct_u=20052 raising=0 span=5/6->5/6 verdict=KILLED isoUsed=0 kerDimUpper=6 delta_paid=0 closes=0 grh=1
+EXIT:0 elapsed=102.5s
+[   10.7s] v space counts={'PULL3': 39366, 'A579D8': 39366, 'Y3D6': 1458, 'excluded_old': 0, 'union': 80190} shard=1/4 shard_size=20048 disjoint_239_241C5T_solve121_lane123=1
+t=19 kerDim=6 base_span=5/6 gap=c5plusc6 isoUsed=1 kerDimUpper=7 base_coords=[[1, 0, 1, 0, 0, 0], [1, 1, 0, 0, 1, 1], [0, 0, 0, 0, 1, 1], [0, 1, 1, 0, 0, 0], [1, 0, 1, 0, 0, 0], [1, 1, 0, 1, 0, 0], [1, 1, 1, 1, 1, 1]]
+[   21.4s] D0_recompute base_kernel=[[1, 0, 1, 0, 0, 0], [1, 1, 0, 0, 1, 1], [0, 0, 0, 0, 1, 1], [0, 1, 1, 0, 0, 0], [1, 0, 1, 0, 0, 0], [1, 1, 0, 1, 0, 0], [1, 1, 1, 1, 1, 1]] rank=5/6 d0=[1,0,1,0,0,0] phi_d0=0 annihilator=[[0, 0, 0, 0, 1, 1]]
+[   21.7s] self_test phi=c5+c6 base_phi0=1 known_hits_phi0_computed=1 mutation_killed=1
+[   50.5s] gp chunk 0..3999 nontriv_cum=3879
+[   61.7s] gp chunk 4000..7999 nontriv_cum=7760
+[   70.3s] gp chunk 8000..11999 nontriv_cum=9966
+[   82.4s] gp chunk 12000..15999 nontriv_cum=9966
+[   94.3s] gp chunk 16000..19999 nontriv_cum=9966
+[   94.5s] gp chunk 20000..20047 nontriv_cum=9966
+[  106.0s] scored distinct_u=20051 rel_checked=0 big_groups=19684 y3_factor_rows=732 sample_direct_ok=23
+[  106.0s] factor_deg_hist=[(1, 1), (4, 1), (6, 1), (31, 2), (32, 40), (33, 224), (34, 941), (35, 1578), (36, 7181), (37, 10082)]
+RESULT lane124_c19 shard=1/4 union=80190 shard_size=20048 PULL3=39366 A579D8=39366 Y3D6=1458 excluded_old=0 tested=20048 nontrivial=9966 distinct_u=20051 raising=0 span=5/6->5/6 verdict=KILLED isoUsed=0 kerDimUpper=6 delta_paid=0 closes=0 grh=1
+EXIT:0 elapsed=106.0s
+[    5.0s] v space counts={'PULL3': 39366, 'A579D8': 39366, 'Y3D6': 1458, 'excluded_old': 0, 'union': 80190} shard=2/4 shard_size=20047 disjoint_239_241C5T_solve121_lane123=1
+t=19 kerDim=6 base_span=5/6 gap=c5plusc6 isoUsed=1 kerDimUpper=7 base_coords=[[1, 0, 1, 0, 0, 0], [1, 1, 0, 0, 1, 1], [0, 0, 0, 0, 1, 1], [0, 1, 1, 0, 0, 0], [1, 0, 1, 0, 0, 0], [1, 1, 0, 1, 0, 0], [1, 1, 1, 1, 1, 1]]
+[    9.3s] D0_recompute base_kernel=[[1, 0, 1, 0, 0, 0], [1, 1, 0, 0, 1, 1], [0, 0, 0, 0, 1, 1], [0, 1, 1, 0, 0, 0], [1, 0, 1, 0, 0, 0], [1, 1, 0, 1, 0, 0], [1, 1, 1, 1, 1, 1]] rank=5/6 d0=[1,0,1,0,0,0] phi_d0=0 annihilator=[[0, 0, 0, 0, 1, 1]]
+[    9.5s] self_test phi=c5+c6 base_phi0=1 known_hits_phi0_computed=1 mutation_killed=1
+[   21.5s] gp chunk 0..3999 nontriv_cum=3880
+[   34.0s] gp chunk 4000..7999 nontriv_cum=7759
+[   49.8s] gp chunk 8000..11999 nontriv_cum=9965
+[   60.1s] gp chunk 12000..15999 nontriv_cum=9965
+[   69.8s] gp chunk 16000..19999 nontriv_cum=9965
+[   70.0s] gp chunk 20000..20046 nontriv_cum=9965
+[   80.7s] scored distinct_u=20050 rel_checked=0 big_groups=19683 y3_factor_rows=733 sample_direct_ok=23
+[   80.7s] factor_deg_hist=[(1, 1), (4, 1), (6, 1), (29, 1), (31, 2), (32, 41), (33, 224), (34, 939), (35, 1576), (36, 7182), (37, 10082)]
+RESULT lane124_c19 shard=2/4 union=80190 shard_size=20047 PULL3=39366 A579D8=39366 Y3D6=1458 excluded_old=0 tested=20047 nontrivial=9965 distinct_u=20050 raising=0 span=5/6->5/6 verdict=KILLED isoUsed=0 kerDimUpper=6 delta_paid=0 closes=0 grh=1
+EXIT:0 elapsed=80.7s
+[    5.7s] v space counts={'PULL3': 39366, 'A579D8': 39366, 'Y3D6': 1458, 'excluded_old': 0, 'union': 80190} shard=3/4 shard_size=20047 disjoint_239_241C5T_solve121_lane123=1
+t=19 kerDim=6 base_span=5/6 gap=c5plusc6 isoUsed=1 kerDimUpper=7 base_coords=[[1, 0, 1, 0, 0, 0], [1, 1, 0, 0, 1, 1], [0, 0, 0, 0, 1, 1], [0, 1, 1, 0, 0, 0], [1, 0, 1, 0, 0, 0], [1, 1, 0, 1, 0, 0], [1, 1, 1, 1, 1, 1]]
+[    9.0s] D0_recompute base_kernel=[[1, 0, 1, 0, 0, 0], [1, 1, 0, 0, 1, 1], [0, 0, 0, 0, 1, 1], [0, 1, 1, 0, 0, 0], [1, 0, 1, 0, 0, 0], [1, 1, 0, 1, 0, 0], [1, 1, 1, 1, 1, 1]] rank=5/6 d0=[1,0,1,0,0,0] phi_d0=0 annihilator=[[0, 0, 0, 0, 1, 1]]
+[    9.1s] self_test phi=c5+c6 base_phi0=1 known_hits_phi0_computed=1 mutation_killed=1
+[   18.7s] gp chunk 0..3999 nontriv_cum=3881
+[   33.0s] gp chunk 4000..7999 nontriv_cum=7761
+[   47.4s] gp chunk 8000..11999 nontriv_cum=9967
+[   63.4s] gp chunk 12000..15999 nontriv_cum=9974
+[   81.6s] gp chunk 16000..19999 nontriv_cum=9974
+[   82.1s] gp chunk 20000..20046 nontriv_cum=9974
+[   99.2s] scored distinct_u=20051 rel_checked=0 big_groups=19682 y3_factor_rows=735 sample_direct_ok=24
+[   99.3s] factor_deg_hist=[(1, 1), (4, 1), (6, 2), (31, 3), (32, 41), (33, 231), (34, 938), (35, 1579), (36, 7182), (37, 10073)]
+RESULT lane124_c19 shard=3/4 union=80190 shard_size=20047 PULL3=39366 A579D8=39366 Y3D6=1458 excluded_old=0 tested=20047 nontrivial=9974 distinct_u=20051 raising=0 span=5/6->5/6 verdict=KILLED isoUsed=0 kerDimUpper=6 delta_paid=0 closes=0 grh=1
+EXIT:0 elapsed=99.3s

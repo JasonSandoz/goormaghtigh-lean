@@ -1,0 +1,24 @@
+y=72 d0=71 s=1 N0=217 clgp=1 ideals=4 gamma=4 log_eps=8.848 T0=2.200e+15 t_red<=11.21
+y=132 d0=131 s=1 N0=397 clgp=1 ideals=2 gamma=2 log_eps=9.963 T0=2.705e+15 t_red<=9.89
+y=156 d0=155 s=1 N0=469 clgp=2 ideals=4 gamma=4 log_eps=6.211 T0=1.588e+15 t_red<=9.62
+y=240 d0=239 s=1 N0=721 clgp=1 ideals=4 gamma=4 log_eps=16.332 T0=7.406e+15 t_red<=8.92
+y=272 d0=271 s=1 N0=817 clgp=1 ideals=4 gamma=4 log_eps=26.170 T0=1.348e+16 t_red<=8.65
+y=380 d0=379 s=1 N0=1141 clgp=1 ideals=4 gamma=4 log_eps=37.792 T0=1.903e+16 t_red<=8.26
+y=420 d0=419 s=1 N0=1261 clgp=1 ideals=4 gamma=4 log_eps=20.108 T0=7.839e+15 t_red<=8.06
+y=552 d0=551 s=1 N0=1657 clgp=2 ideals=2 gamma=2 log_eps=9.727 T0=3.147e+15 t_red<=7.76
+y=600 d0=599 s=1 N0=1801 clgp=1 ideals=2 gamma=2 log_eps=31.530 T0=1.064e+16 t_red<=7.57
+y=756 d0=755 s=1 N0=2269 clgp=2 ideals=2 gamma=2 log_eps=7.791 T0=2.450e+15 t_red<=7.32
+y=812 d0=811 s=1 N0=2437 clgp=1 ideals=2 gamma=2 log_eps=42.463 T0=1.493e+16 t_red<=7.29
+y=992 d0=991 s=1 N0=2977 clgp=1 ideals=4 gamma=4 log_eps=68.802 T0=7.966e+16 t_red<=7.09
+y=1056 d0=1055 s=1 N0=3169 clgp=2 ideals=2 gamma=2 log_eps=8.125 T0=2.657e+15 t_red<=7.04
+y=1260 d0=1259 s=1 N0=3781 clgp=1 ideals=4 gamma=4 log_eps=33.037 T0=2.442e+16 t_red<=6.91
+y=1332 d0=11 s=11 N0=3997 clgp=1 ideals=4 gamma=4 log_eps=2.993 T0=8.744e+14 t_red<=6.77
+y=1560 d0=1559 s=1 N0=4681 clgp=1 ideals=4 gamma=4 log_eps=35.985 T0=2.473e+16 t_red<=6.70
+y=1640 d0=1639 s=1 N0=4921 clgp=6 ideals=8 gamma=2 log_eps=14.847 T0=5.460e+15 t_red<=6.75
+y=1892 d0=1891 s=1 N0=5677 clgp=2 ideals=4 gamma=4 log_eps=41.940 T0=3.569e+16 t_red<=6.53
+y=1980 d0=1979 s=1 N0=5941 clgp=1 ideals=4 gamma=4 log_eps=33.607 T0=2.772e+16 t_red<=6.50
+RESULT pdf_matveev bases=19 gamma_total=62 certify_all=1 worst_T0=7.966e+16 worst_t_red=11.21 t_red_below_2521=1 matveev_external=1 lean_matveev_pin_mismatch=1 delta_paid=0 closes=0
+EXIT:0
+
+
+RESULT lane124_pronic fields=['hg', 'closed_small_assembly', 'pronic_large_t', 'closed_small_t', 'curve_A', 'curve_B'] pronic19_match=1 rawsol_match=1 ks=[8, 11, 12, 15, 16, 19, 20, 23, 24, 27, 28, 31, 32, 35, 36, 39, 40, 43, 44] bhv_Q_ne_zero=1 matveev_bases=19 gamma_total=62 worst_T0=7.966e+16 worst_t_red=11.21 pronic_large_t=LABELLED_UNDISCHARGED supplier_wired=0 delta_paid=0 closes=0
