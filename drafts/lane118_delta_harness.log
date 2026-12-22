@@ -1,0 +1,58 @@
+lane118_delta_harness verdict_first=H2_open closes=0 delta_paid=0 margin_ne_paid=1 poitou_owed=1 grh=1 caps_frozen=1 git=0 lean=0 magma=0 r3=0 weight_code=lane117_delta_harness_imported_unchanged
+MANIFEST path=drafts/lane118_delta_bank.log sha256=2b00793b1fd58ff2641092c077347450f5e859c89ec5ffaaf1f680aa186ddba3 bytes=31449
+MANIFEST path=drafts/lane118_delta_t15_records.txt sha256=2ee86c8ccaa0ecdf013965564c147c245d057887c7c8d0a14c58b2d03e821468 bytes=947841
+MANIFEST path=drafts/lane118_delta_t16_records.txt sha256=bbbea4eba492e4ffc015c15dcd8ae8d5ddb881c9add227528cefb7d7fbbd4db2 bytes=8182906
+MANIFEST path=drafts/lane117_delta_harness.py sha256=5634e9646d1a13ecd418b5826db86c62e9455066bcac36714cb15095961a46bf bytes=26294
+SHARD t=15 k=0 source=banked_bddf_t15_shard0.log run=banked records=6277 dupes=0 W=33.845155 cum_W=33.845155 exit_line=EXIT:0 complete=1 problems=none note=none
+SHARD t=15 k=1 source=banked_bddf_t15_shard1.log run=banked records=5526 dupes=0 W=2.738279 cum_W=36.583435 exit_line=na complete=1 problems=none note=banked_log_EXIT_line_absent
+SHARD t=15 k=2 source=banked_bddf_t15_shard2.log run=banked records=5218 dupes=0 W=1.581830 cum_W=38.165264 exit_line=EXIT:0 complete=1 problems=none note=none
+SHARD t=15 k=3 source=banked_bddf_t15_shard3.log run=banked records=5083 dupes=0 W=1.123544 cum_W=39.288808 exit_line=EXIT:0 complete=1 problems=none note=none
+SHARD t=15 k=4 source=banked_bddf_t15_shard4.log_partial+lane118_4tail_extract run=51127711832 records=5028 dupes=0 W=0.878496 cum_W=40.167304 exit_line=EXIT:0 complete=1 problems=none note=partial_plus_4tail_RESULT_EXIT
+SHARD t=15 k=5 source=lane118_extract run=51127717341 records=4851 dupes=0 W=0.704117 cum_W=40.871421 exit_line=EXIT:0 complete=1 problems=none note=none
+SHARD t=15 k=6 source=lane118_extract run=51127724488 records=4888 dupes=0 W=0.606364 cum_W=41.477786 exit_line=EXIT:0 complete=1 problems=none note=none
+SHARD t=15 k=7 source=lane118_extract run=51127733569 records=4750 dupes=0 W=0.515769 cum_W=41.993555 exit_line=EXIT:0 complete=1 problems=none note=none
+SHARD t=15 k=8 source=lane118_extract run=51127745538 records=4792 dupes=0 W=0.463733 cum_W=42.457288 exit_line=EXIT:0 complete=1 problems=none note=none
+SHARD t=15 k=9 source=lane118_extract run=51137987101 records=4591 dupes=0 W=0.400406 cum_W=42.857694 exit_line=EXIT:0 complete=1 problems=none note=none
+SHARD t=15 k=10 source=lane118_extract run=51127760394 records=4667 dupes=0 W=0.370672 cum_W=43.228366 exit_line=EXIT:0 complete=1 problems=none note=none
+SHARD t=15 k=11 source=lane118_extract run=51127768664 records=4497 dupes=0 W=0.328124 cum_W=43.556490 exit_line=EXIT:0 complete=1 problems=none note=none
+SHARD t=15 k=12 source=lane118_extract run=51138008003 records=4650 dupes=0 W=0.313780 cum_W=43.870269 exit_line=EXIT:0 complete=1 problems=none note=none
+SHARD t=15 k=13 source=lane118_extract run=51127782562 records=4617 dupes=0 W=0.289983 cum_W=44.160252 exit_line=EXIT:0 complete=1 problems=none note=none
+SHARD t=15 k=14 source=lane118_extract run=51127789602 records=4605 dupes=0 W=0.270722 cum_W=44.430974 exit_line=EXIT:0 complete=1 problems=none note=none
+SHARD t=15 k=15 source=lane118_extract run=51127797077 records=4450 dupes=0 W=0.245784 cum_W=44.676758 exit_line=EXIT:0 complete=1 problems=none note=none
+VERDICT t=15 shards_complete=16/16 records=78490 banked_records=78490 W_record_level=44.676758 banked_W=44.6768 W_diff_vs_banked=-0.000042 margin_record_level=+2.488271 banked_margin=2.4883 dupes=0 integrity=none record_level_accepted=1 alpha_reverified=0 alpha_bound_by_slotlog_sha256=1 delta_paid=0 poitou_owed=1 grh=1 closes=0
+SUBSET t=16 banked_partial_shard0 records=15552 exit=EXIT:124 in_full_extract=15552 subset_ok=1
+SHARD t=16 k=0 source=lane118_extract run=51136956686 records=16949 dupes=0 W=35.579827 cum_W=35.579827 exit_line=EXIT:0 complete=1 problems=none note=none
+SHARD t=16 k=1 source=lane118_extract run=51136973575 records=14865 dupes=0 W=2.689502 cum_W=38.269329 exit_line=EXIT:0 complete=1 problems=none note=none
+SHARD t=16 k=2 source=lane118_extract run=51136990329 records=14311 dupes=0 W=1.575461 cum_W=39.844789 exit_line=EXIT:0 complete=1 problems=none note=none
+SHARD t=16 k=3 source=lane118_extract run=51137004840 records=14087 dupes=0 W=1.126268 cum_W=40.971058 exit_line=EXIT:0 complete=1 problems=none note=none
+SHARD t=16 k=4 source=lane118_extract run=51137022820 records=13727 dupes=0 W=0.867020 cum_W=41.838078 exit_line=EXIT:0 complete=1 problems=none note=none
+SHARD t=16 k=5 source=lane118_extract run=51137039774 records=13548 dupes=0 W=0.708831 cum_W=42.546909 exit_line=EXIT:0 complete=1 problems=none note=none
+SHARD t=16 k=6 source=lane118_extract run=51137055408 records=13508 dupes=0 W=0.604659 cum_W=43.151567 exit_line=EXIT:0 complete=1 problems=none note=none
+SHARD t=16 k=7 source=lane118_extract run=51137070742 records=13114 dupes=0 W=0.513074 cum_W=43.664642 exit_line=EXIT:0 complete=1 problems=none note=none
+SHARD t=16 k=8 source=lane118_extract run=51137085129 records=12944 dupes=0 W=0.450522 cum_W=44.115164 exit_line=EXIT:0 complete=1 problems=none note=none
+SHARD t=16 k=9 source=lane118_extract run=51137102051 records=13272 dupes=0 W=0.416409 cum_W=44.531573 exit_line=EXIT:0 complete=1 problems=none note=none
+SHARD t=16 k=10 source=lane118_extract run=51137114904 records=13084 dupes=0 W=0.373778 cum_W=44.905351 exit_line=EXIT:0 complete=1 problems=none note=none
+SHARD t=16 k=11 source=lane118_extract run=51144986621 records=12842 dupes=0 W=0.336858 cum_W=45.242209 exit_line=EXIT:0 complete=1 problems=none note=none
+SHARD t=16 k=12 source=lane118_extract run=51137148356 records=12743 dupes=0 W=0.309270 cum_W=45.551479 exit_line=EXIT:0 complete=1 problems=none note=none
+SHARD t=16 k=13 source=lane118_extract run=51137166941 records=12707 dupes=0 W=0.286808 cum_W=45.838287 exit_line=EXIT:0 complete=1 problems=none note=none
+SHARD t=16 k=14 source=lane118_extract run=51137180466 records=12722 dupes=0 W=0.268630 cum_W=46.106918 exit_line=EXIT:0 complete=1 problems=none note=none
+SHARD t=16 k=15 source=lane118_extract run=51137196387 records=12481 dupes=0 W=0.247500 cum_W=46.354418 exit_line=EXIT:0 complete=1 problems=none note=none
+SHARD t=16 k=16 source=lane118_extract run=51137213773 records=12240 dupes=0 W=0.228903 cum_W=46.583320 exit_line=EXIT:0 complete=1 problems=none note=none
+SHARD t=16 k=17 source=lane118_extract run=51137230988 records=12357 dupes=0 W=0.218705 cum_W=46.802025 exit_line=EXIT:0 complete=1 problems=none note=none
+SHARD t=16 k=18 source=lane118_extract run=51137246934 records=12332 dupes=0 W=0.207194 cum_W=47.009220 exit_line=EXIT:0 complete=1 problems=none note=none
+SHARD t=16 k=19 source=lane118_extract run=51137260907 records=12381 dupes=0 W=0.197951 cum_W=47.207170 exit_line=EXIT:0 complete=1 problems=none note=none
+SHARD t=16 k=20 source=lane118_extract run=51137274310 records=12224 dupes=0 W=0.186481 cum_W=47.393651 exit_line=EXIT:0 complete=1 problems=none note=none
+SHARD t=16 k=21 source=lane118_extract run=51137288317 records=12345 dupes=0 W=0.180090 cum_W=47.573742 exit_line=EXIT:0 complete=1 problems=none note=none
+SHARD t=16 k=22 source=lane118_extract run=51137301461 records=12304 dupes=0 W=0.171996 cum_W=47.745737 exit_line=EXIT:0 complete=1 problems=none note=none
+SHARD t=16 k=23 source=lane118_extract run=51137313414 records=12263 dupes=0 W=0.164524 cum_W=47.910262 exit_line=EXIT:0 complete=1 problems=none note=none
+SHARD t=16 k=24 source=lane118_extract run=51137328894 records=12285 dupes=0 W=0.158507 cum_W=48.068768 exit_line=EXIT:0 complete=1 problems=none note=none
+SHARD t=16 k=25 source=lane118_extract run=51137345772 records=12172 dupes=0 W=0.151234 cum_W=48.220003 exit_line=EXIT:0 complete=1 problems=none note=none
+SHARD t=16 k=26 source=lane118_extract run=51137359698 records=12158 dupes=0 W=0.145738 cum_W=48.365741 exit_line=EXIT:0 complete=1 problems=none note=none
+SHARD t=16 k=27 source=lane118_extract run=51137371503 records=12240 dupes=0 W=0.141671 cum_W=48.507412 exit_line=EXIT:0 complete=1 problems=none note=none
+SHARD t=16 k=28 source=lane118_extract run=51137386744 records=12011 dupes=0 W=0.134434 cum_W=48.641846 exit_line=EXIT:0 complete=1 problems=none note=none
+SHARD t=16 k=29 source=lane118_extract run=51137401487 records=12134 dupes=0 W=0.131485 cum_W=48.773332 exit_line=EXIT:0 complete=1 problems=none note=none
+SHARD t=16 k=30 source=lane118_extract run=51137415758 records=12019 dupes=0 W=0.126227 cum_W=48.899558 exit_line=EXIT:0 complete=1 problems=none note=none
+SHARD t=16 k=31 source=lane118_extract run=51137426957 records=12068 dupes=0 W=0.122950 cum_W=49.022508 exit_line=EXIT:0 complete=1 problems=none note=none
+VERDICT t=16 shards_complete=32/32 records=412437 banked_records=412437 W_record_level=49.022508 banked_W=49.022508 W_diff_vs_banked=+0.000000 margin_record_level=+2.216737 banked_margin=2.216737 dupes=0 integrity=none record_level_accepted=1 alpha_reverified=0 alpha_bound_by_slotlog_sha256=1 delta_paid=0 poitou_owed=1 grh=1 closes=0
+RESULT lane118_delta_harness t15_complete=16/16 t15_records=78490 t15_W=44.676758 t15_margin_record_level=+2.488271 t16_complete=32/32 t16_records=412437 t16_W=49.022508 t16_margin_record_level=+2.216737 record_level_accepted_t15=1 record_level_accepted_t16=1 dupes=0 integrity_problems=0 alpha_reverified=0 delta_paid=0 poitou_owed=1 grh=1 closes=0
+EXIT:0

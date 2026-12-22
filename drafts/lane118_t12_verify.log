@@ -1,0 +1,81 @@
+PASS parse_40_hits parsed=40
+PASS distinct_u
+hit_degrees_sorted=[4, 6, 11, 12, 13, 13, 14, 14, 14, 14, 14, 14, 15, 15, 15, 15, 15, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 17, 17, 17, 17, 17, 18]
+two_smallest_by_degree=[([1, 2, 2, 1, 1], [-5, -4, 6, 14], [0, 1, 0, 0, 1, 0, 0], (1, 0)), ([1, -1, 1, -1, 1, -1, 1], [-1, 0, -2, 0, -2], [1, 0, 0, 0, 1, 1, 1], (1, 1))]
+PASS a_divides_all40 u|v^2-f integer quotient remainder0: 40/40
+PASS a_v_mod_u_all40 v mod u == claimed v and (v mod u)^2=f mod u: 40/40
+PASS a_separable_gcd_all40 gcd(u,u')=gcd(u,f)=gcd(u,v)=1: 40/40
+export t=12 kerDim=7 kerDimUpper=7 isoUsed=0 ambientDim=39 certifyResult=0
+PASS export_labels GRH-conditional kernel (certifyResult=0)
+PASS local_log_selftests basis reps {1+pi^i odd,5}, unit squares, (1+z)^2 all zero
+PASS sigma_eq_P_kernelBasis
+PASS kerAamb_subset_kerP dim ker(Aamb)=14
+PASS sigma_col_rank7 kernel coords unique if they exist
+D0 local=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 1, 1, 0, 1, 1, 1, 0] pairing=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 0, 0, 0, 1, 0, 0, 1, 0] coords=[0, 0, 0, 1, 0, 1, 0]
+PASS b_D0_recompute d0Coords=[0, 0, 0, 1, 0, 1, 0]
+PASS b_orbit_ds d=[3, 6, 7, 12, 21, 23, 24]
+orbit d=3 fams=['B', 'C'] Phi=[1, 1, 1] coords=[0, 1, 0, 0, 0, 0, 1]
+orbit d=6 fams=['C'] Phi=[1, -1, 1] coords=[1, 0, 0, 0, 0, 0, 0]
+orbit d=7 fams=['B'] Phi=[1, 1, 1, 1, 1, 1, 1] coords=[1, 0, 1, 1, 0, 1, 1]
+orbit d=12 fams=['C'] Phi=[1, 0, -1, 0, 1] coords=[0, 1, 0, 0, 0, 0, 0]
+orbit d=21 fams=['B'] Phi=[1, -1, 0, 1, -1, 0, 1, 0, -1, 1, 0, -1, 1] coords=[1, 1, 1, 0, 0, 0, 0]
+orbit d=23 fams=['A'] Phi=[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] coords=[0, 0, 0, 1, 0, 1, 0]
+orbit d=24 fams=['C'] Phi=[1, 0, 0, 0, -1, 0, 0, 0, 1] coords=[0, 0, 1, 0, 0, 0, 0]
+PASS b_orbit_divisors_exact Phi_d|v^2-f family checks=8
+PASS b_relations_AB sum_A coords = sum_B coords = d0Coords
+base_coords(D0+orbit)=[[0, 0, 0, 1, 0, 1, 0], [0, 1, 0, 0, 0, 0, 1], [1, 0, 0, 0, 0, 0, 0], [1, 0, 1, 1, 0, 1, 1], [0, 1, 0, 0, 0, 0, 0], [1, 1, 1, 0, 0, 0, 0], [0, 0, 0, 1, 0, 1, 0], [0, 0, 1, 0, 0, 0, 0]]
+PASS b_base_rank5 kernel rank=5 local rank=5 of 8 vectors
+PASS b_annihilator_basis annihilator nullspace=[[0, 0, 0, 0, 1, 0, 0], [0, 0, 0, 1, 0, 1, 0]]
+hit[0] deg=6 coords=[1, 0, 0, 0, 1, 1, 1] claimed=[1, 0, 0, 0, 1, 1, 1] phi=(1, 1) claimed_phi=(1, 1)
+hit[1] deg=16 coords=[1, 0, 0, 1, 1, 0, 1] claimed=[1, 0, 0, 1, 1, 0, 1] phi=(1, 1) claimed_phi=(1, 1)
+hit[2] deg=16 coords=[1, 0, 0, 1, 1, 0, 1] claimed=[1, 0, 0, 1, 1, 0, 1] phi=(1, 1) claimed_phi=(1, 1)
+hit[3] deg=16 coords=[1, 0, 0, 1, 1, 0, 1] claimed=[1, 0, 0, 1, 1, 0, 1] phi=(1, 1) claimed_phi=(1, 1)
+hit[4] deg=16 coords=[1, 0, 0, 1, 1, 0, 1] claimed=[1, 0, 0, 1, 1, 0, 1] phi=(1, 1) claimed_phi=(1, 1)
+hit[5] deg=14 coords=[1, 1, 0, 1, 1, 0, 0] claimed=[1, 1, 0, 1, 1, 0, 0] phi=(1, 1) claimed_phi=(1, 1)
+hit[6] deg=14 coords=[0, 0, 0, 1, 1, 0, 1] claimed=[0, 0, 0, 1, 1, 0, 1] phi=(1, 1) claimed_phi=(1, 1)
+hit[7] deg=16 coords=[1, 0, 0, 1, 1, 0, 1] claimed=[1, 0, 0, 1, 1, 0, 1] phi=(1, 1) claimed_phi=(1, 1)
+hit[8] deg=4 coords=[0, 1, 0, 0, 1, 0, 0] claimed=[0, 1, 0, 0, 1, 0, 0] phi=(1, 0) claimed_phi=(1, 0)
+hit[9] deg=16 coords=[0, 0, 0, 1, 1, 1, 1] claimed=[0, 0, 0, 1, 1, 1, 1] phi=(1, 0) claimed_phi=(1, 0)
+hit[10] deg=14 coords=[1, 1, 0, 1, 1, 0, 0] claimed=[1, 1, 0, 1, 1, 0, 0] phi=(1, 1) claimed_phi=(1, 1)
+hit[11] deg=16 coords=[1, 0, 0, 1, 1, 0, 1] claimed=[1, 0, 0, 1, 1, 0, 1] phi=(1, 1) claimed_phi=(1, 1)
+hit[12] deg=14 coords=[0, 0, 0, 1, 1, 1, 0] claimed=[0, 0, 0, 1, 1, 1, 0] phi=(1, 0) claimed_phi=(1, 0)
+hit[13] deg=16 coords=[1, 0, 0, 1, 1, 0, 1] claimed=[1, 0, 0, 1, 1, 0, 1] phi=(1, 1) claimed_phi=(1, 1)
+hit[14] deg=16 coords=[1, 1, 0, 1, 1, 1, 0] claimed=[1, 1, 0, 1, 1, 1, 0] phi=(1, 0) claimed_phi=(1, 0)
+hit[15] deg=16 coords=[1, 0, 0, 1, 1, 0, 1] claimed=[1, 0, 0, 1, 1, 0, 1] phi=(1, 1) claimed_phi=(1, 1)
+hit[16] deg=18 coords=[0, 1, 0, 1, 1, 1, 0] claimed=[0, 1, 0, 1, 1, 1, 0] phi=(1, 0) claimed_phi=(1, 0)
+hit[17] deg=16 coords=[1, 0, 0, 1, 1, 0, 1] claimed=[1, 0, 0, 1, 1, 0, 1] phi=(1, 1) claimed_phi=(1, 1)
+hit[18] deg=16 coords=[1, 0, 0, 1, 1, 0, 1] claimed=[1, 0, 0, 1, 1, 0, 1] phi=(1, 1) claimed_phi=(1, 1)
+hit[19] deg=12 coords=[0, 1, 0, 1, 1, 0, 0] claimed=[0, 1, 0, 1, 1, 0, 0] phi=(1, 1) claimed_phi=(1, 1)
+hit[20] deg=16 coords=[1, 0, 0, 1, 1, 0, 1] claimed=[1, 0, 0, 1, 1, 0, 1] phi=(1, 1) claimed_phi=(1, 1)
+hit[21] deg=16 coords=[1, 0, 0, 1, 1, 0, 1] claimed=[1, 0, 0, 1, 1, 0, 1] phi=(1, 1) claimed_phi=(1, 1)
+hit[22] deg=16 coords=[1, 0, 0, 1, 1, 0, 1] claimed=[1, 0, 0, 1, 1, 0, 1] phi=(1, 1) claimed_phi=(1, 1)
+hit[23] deg=13 coords=[1, 1, 0, 0, 1, 1, 0] claimed=[1, 1, 0, 0, 1, 1, 0] phi=(1, 1) claimed_phi=(1, 1)
+hit[24] deg=15 coords=[1, 0, 0, 0, 1, 1, 1] claimed=[1, 0, 0, 0, 1, 1, 1] phi=(1, 1) claimed_phi=(1, 1)
+hit[25] deg=16 coords=[0, 1, 0, 1, 1, 1, 0] claimed=[0, 1, 0, 1, 1, 1, 0] phi=(1, 0) claimed_phi=(1, 0)
+hit[26] deg=16 coords=[0, 1, 0, 1, 1, 1, 0] claimed=[0, 1, 0, 1, 1, 1, 0] phi=(1, 0) claimed_phi=(1, 0)
+hit[27] deg=14 coords=[1, 0, 0, 1, 1, 0, 1] claimed=[1, 0, 0, 1, 1, 0, 1] phi=(1, 1) claimed_phi=(1, 1)
+hit[28] deg=14 coords=[1, 0, 0, 1, 1, 0, 1] claimed=[1, 0, 0, 1, 1, 0, 1] phi=(1, 1) claimed_phi=(1, 1)
+hit[29] deg=11 coords=[0, 0, 0, 0, 1, 1, 1] claimed=[0, 0, 0, 0, 1, 1, 1] phi=(1, 1) claimed_phi=(1, 1)
+hit[30] deg=13 coords=[1, 0, 0, 0, 1, 0, 1] claimed=[1, 0, 0, 0, 1, 0, 1] phi=(1, 0) claimed_phi=(1, 0)
+hit[31] deg=15 coords=[0, 0, 0, 0, 1, 0, 1] claimed=[0, 0, 0, 0, 1, 0, 1] phi=(1, 0) claimed_phi=(1, 0)
+hit[32] deg=15 coords=[1, 0, 0, 0, 1, 1, 1] claimed=[1, 0, 0, 0, 1, 1, 1] phi=(1, 1) claimed_phi=(1, 1)
+hit[33] deg=17 coords=[0, 1, 0, 0, 1, 0, 0] claimed=[0, 1, 0, 0, 1, 0, 0] phi=(1, 0) claimed_phi=(1, 0)
+hit[34] deg=15 coords=[1, 0, 0, 0, 1, 1, 1] claimed=[1, 0, 0, 0, 1, 1, 1] phi=(1, 1) claimed_phi=(1, 1)
+hit[35] deg=17 coords=[1, 0, 0, 0, 1, 1, 1] claimed=[1, 0, 0, 0, 1, 1, 1] phi=(1, 1) claimed_phi=(1, 1)
+hit[36] deg=17 coords=[1, 0, 0, 0, 1, 1, 1] claimed=[1, 0, 0, 0, 1, 1, 1] phi=(1, 1) claimed_phi=(1, 1)
+hit[37] deg=17 coords=[1, 0, 0, 0, 1, 1, 1] claimed=[1, 0, 0, 0, 1, 1, 1] phi=(1, 1) claimed_phi=(1, 1)
+hit[38] deg=15 coords=[1, 1, 0, 0, 1, 1, 0] claimed=[1, 1, 0, 0, 1, 1, 0] phi=(1, 1) claimed_phi=(1, 1)
+hit[39] deg=17 coords=[1, 0, 0, 0, 1, 1, 1] claimed=[1, 0, 0, 0, 1, 1, 1] phi=(1, 1) claimed_phi=(1, 1)
+PASS c_coords_all40 independent coords == claimed: 40/40
+PASS c_phi_all40 phi == claimed: 40/40; counter={(1, 1): 30, (1, 0): 10}
+PASS c_phi_types_present (1,0)x10 (1,1)x30
+PASS c_smallest_two deg4 coords=[0, 1, 0, 0, 1, 0, 0] deg6 coords=[1, 0, 0, 0, 1, 1, 1]
+span ranks base=5 base+deg4=6 base+deg6=6 base+both=7 base+all40=7 local_base+all40=7 kerDim=7
+PASS d_span_5_to_7 base 5/7, each smallest alone 6/7, both/all 7/7
+PASS e_mutation_division v0+1 fails 40/40, u0+1 fails 40/40, u1+1 fails 40/40
+PASS e_mutation_beta_1pluspi beta*(1+pi) local coords differ: 40/40
+PASS e_square_invariance beta*(1+z)^2 local coords unchanged: 40/40
+PASS e_mutation_annihilator bit0-flipped annihilator does not annihilate base
+PASS canonical_Slice_crosscheck Slice(12) d0/orbit/span agree; hits local+kernel agree 40/40
+RESULT lane118_t12_verify verdict=LIVE hits=40 divides=40/40 v_mod_u=40/40 coords=40/40 phi=40/40 phi10=10 phi11=30 base_rank=5/7 base_plus_2smallest=7/7 base_plus_all40=7/7 kerDim=7 kerDimUpper=7 isoUsed=0 certifyResult=0 grh_conditional=1 delta_paid=0 closes=0 failures=[]
+EXIT:0 elapsed=2.5s

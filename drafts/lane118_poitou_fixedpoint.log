@@ -1,0 +1,32 @@
+sha256 lane117_poitou_t10.lean 39df3501df0d635821f2d9017242b07f26fc0106c05cdeab058a11ea4d179a26
+sha256 PoitouBDDFCert.lean 5e38d819018a87ae75f78c44d326fbdeb8b7a4f2cf33f7e994f5bce1c6935e68
+sha256 PoitouLinkage.lean 4490a81f3898e55bddca809ca1ce2b052c33069185ada2f207438be1f0450e36
+defect_text_pinned=PASS ceiling_omits=-n*(gamma+log4pi)-r1 aPin_has_term=1
+pole=1.578938 archUpper=0.133078 frozen_ceiling=83.417641 corrected_ceiling=23.365641 shift_nC_plus_r1=60.052000
+per_witness_term_max_digits num=194 den=197 (vs exact-sum den 304792, lane117)
+t10_fixedpoint S=2^20 entries=5934 W_fp=33816411 C_fp=24500652 W_fp/S=32.249842 C_fp/S=23.365642
+t10 margin_fp=8.884200 margin_exact=8.887011 loss_bound_(entries+1)/S=0.005660 check_corrected=PASS
+subset_p_le_20000 entries=1389 margin_fp=3.274245 check=PASS
+sensitivity n=17_in_ceiling check=True margin_fp=2.668200 (k1 cert.n=finrank is the guard, not the margin)
+mutation old_frozen_ceiling check=False must_fail=1
+mutation C_zero check=False must_fail=1
+mutation logDK_plus_10 check=False must_fail=1
+mutation witnesses_p_le_2000 check=False must_fail=1
+mutation mult_all_1 check=False must_fail=1
+mutations_rejected=5/5
+slice t10 n=19 banked_margin=+9.544615 [excl-S all-m plateau (cert m1 step +8.887011)] frozen_def_shift=60.057 frozen_def_margin_approx=-50.512 corrected_positive=1
+slice t11 n=21 banked_margin=+3.777349 [excl-S] frozen_def_shift=66.273 frozen_def_margin_approx=-62.496 corrected_positive=1
+slice t12 n=23 banked_margin=+2.183851 [incl-S_lb] frozen_def_shift=72.490 frozen_def_margin_approx=-70.306 corrected_positive=1
+slice t13 n=25 banked_margin=+8.647360 [C13 excl-S] frozen_def_shift=78.706 frozen_def_margin_approx=-70.059 corrected_positive=1
+slice t14 n=27 banked_margin=+2.144000 [incl-S (excl-S -0.8646)] frozen_def_shift=84.922 frozen_def_margin_approx=-82.778 corrected_positive=1
+slice t15 n=29 banked_margin=+2.488300 [incl-S] frozen_def_shift=91.139 frozen_def_margin_approx=-88.651 corrected_positive=1
+slice t16 n=31 banked_margin=+2.216737 [incl-all-S] frozen_def_shift=97.355 frozen_def_margin_approx=-95.139 corrected_positive=1
+slice t17 n=33 banked_margin=-18.270000 [incl-all-S est +-1.5 B0=1e6] frozen_def_shift=103.572 frozen_def_margin_approx=-121.842 corrected_positive=0
+slice t18 n=35 banked_margin=-25.590000 [incl-all-S est +-1.5 B0=1e6] frozen_def_shift=109.788 frozen_def_margin_approx=-135.378 corrected_positive=0
+slice t19 n=37 banked_margin=-30.350000 [C19 incl-all-S est +-1.5 B0=1e6] frozen_def_shift=116.005 frozen_def_margin_approx=-146.355 corrected_positive=0
+fp_headroom t12 records<=148991 loss_bound=0.142089 margin=2.183851 headroom_ok=1
+fp_headroom t14 records<=348145 loss_bound=0.332017 margin=2.144 headroom_ok=1
+fp_headroom t16 records<=412437 loss_bound=0.393331 margin=2.216737 headroom_ok=1
+elapsed_s=68.0
+RESULT lane118_poitou_fixedpoint t10_check_corrected_fp=1 margin_fp=8.884200 margin_exact=8.887011 loss_bound=0.005660 subset20000_check=1 mutations_rejected=5/5 old_ceiling_check=0 slices_corrected_positive=t10,t11,t12,C13,t14,t15,t16 slices_still_negative=t17,t18,C19 lean_checked=0 delta_paid=0 poitou_owed=1 grh=1 closes=0
+EXIT:0

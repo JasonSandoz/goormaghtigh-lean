@@ -1,0 +1,8 @@
+export sha256 ok kerDim=7 kerDimUpper=7 isoUsed=0 depUsed=0 omitted=[] certifyResult=0 GRH=1 localDim=25 kerSigmaDim=0 sigmaPrime=2
+base orbit+D0 coords match P4 pins, all e=(0,0), rank=5
+phi14_deg6 u=[1, -1, 1, -1, 1, -1, 1] v=[-1, 0, -2, 0, -2] v_mod_u=['-1', '0', '-2', '0', '-2'] u|v^2-f12 exact coords=[1, 0, 0, 0, 1, 1, 1] e=(1, 1)
+mumford_deg4 u=[1, 2, 2, 1, 1] v=[-5, -4, 6, 14] v_mod_u=['-5', '-4', '6', '14'] u|v^2-f12 exact coords=[0, 1, 0, 0, 1, 0, 0] e=(1, 0)
+basis=['D0', 'D3', 'D6', 'D7', 'D12', 'phi14_deg6', 'mumford_deg4'] rank 5->7, each hit load-bearing
+pi2_enlarged=128 im_sigma=128 equal=1 pi2_span6=64 pi2_D0=2
+RESULT lane118_t12_cond2 conditional_on_moonshot239=1 kerDim=7 span_base=5 span_enlarged=7 basis=D0,D3,D6,D7,D12,phi14_deg6,mumford_deg4 e_types=(1,1),(1,0) pi2_eq_im_sigma=1 enum=128 localDim=25 kerSigmaDim=0 isoUsed=0 GRH=1 cond2_tag_candidate=im_eq_pi2Gamma_enlarged sat_2=free_given_selmer_id sat_3_or_5=UNKNOWN delta_paid=0 closes=0 mutations=3
+EXIT:0 elapsed=3.1s
