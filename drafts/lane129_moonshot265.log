@@ -1,0 +1,50 @@
+detail p=5 fac_degs=[4, 12, 21] |mu|=4 lam_cols=[[1, 1, 0], [0, 0, 0], [0, 0, 0], [1, 0, 1], [0, 1, 1], [1, 0, 1]] missing_lam_in_mu=24/32
+detail p=7 fac_degs=[1, 2, 16, 18] |mu|=4 lam_cols=[[0, 0, 0, 0], [0, 1, 1, 0], [0, 1, 1, 0], [0, 1, 1, 0], [0, 0, 1, 1], [0, 0, 1, 1]] missing_lam_in_mu=0/32
+p=7 used=2 alive=0/32 elapsed=3.5s
+p=11 used=3 alive=0/32 elapsed=3.8s
+p=13 used=4 alive=0/32 elapsed=4.0s
+p=17 used=5 alive=0/32 elapsed=4.2s
+p=19 used=6 alive=0/32 elapsed=4.5s
+p=23 used=7 alive=0/32 elapsed=4.8s
+p=29 used=8 alive=0/32 elapsed=5.1s
+p=31 used=9 alive=0/32 elapsed=5.4s
+p=37 used=10 alive=0/32 elapsed=6.0s
+p=41 used=11 alive=0/32 elapsed=6.9s
+p=43 used=12 alive=0/32 elapsed=7.5s
+p=47 used=13 alive=0/32 elapsed=8.1s
+p=53 used=14 alive=0/32 elapsed=8.8s
+p=59 used=15 alive=0/32 elapsed=9.4s
+p=61 used=16 alive=0/32 elapsed=9.9s
+p=67 used=17 alive=0/32 elapsed=10.4s
+p=71 used=18 alive=0/32 elapsed=10.7s
+p=73 used=19 alive=0/32 elapsed=11.2s
+p=79 used=20 alive=0/32 elapsed=11.6s
+p=83 used=21 alive=0/32 elapsed=12.4s
+p=89 used=22 alive=0/32 elapsed=12.9s
+p=97 used=23 alive=0/32 elapsed=13.4s
+p=101 used=24 alive=0/32 elapsed=13.8s
+p=103 used=25 alive=0/32 elapsed=14.4s
+p=107 used=26 alive=0/32 elapsed=14.8s
+p=109 used=27 alive=0/32 elapsed=15.1s
+p=113 used=28 alive=0/32 elapsed=15.5s
+p=127 used=29 alive=0/32 elapsed=15.9s
+p=131 used=30 alive=0/32 elapsed=16.3s
+p=137 used=31 alive=0/32 elapsed=16.7s
+p=139 used=32 alive=0/32 elapsed=17.2s
+p=149 used=33 alive=0/32 elapsed=18.0s
+p=151 used=34 alive=0/32 elapsed=18.5s
+p=157 used=35 alive=0/32 elapsed=19.1s
+p=163 used=36 alive=0/32 elapsed=20.3s
+p=167 used=37 alive=0/32 elapsed=20.7s
+p=173 used=38 alive=0/32 elapsed=20.9s
+p=179 used=39 alive=0/32 elapsed=21.2s
+p=181 used=40 alive=0/32 elapsed=21.4s
+p=191 used=41 alive=0/32 elapsed=22.6s
+p=193 used=42 alive=0/32 elapsed=23.4s
+p=197 used=43 alive=0/32 elapsed=23.7s
+p=199 used=44 alive=0/32 elapsed=24.1s
+survivors=[]
+first_kill_primes={'[0, 0, 0, 0, 1, 0]': 5, '[1, 0, 0, 0, 1, 0]': 7, '[0, 1, 0, 0, 1, 0]': 5, '[1, 1, 0, 0, 1, 0]': 7, '[0, 0, 1, 0, 1, 0]': 5, '[1, 0, 1, 0, 1, 0]': 7, '[0, 1, 1, 0, 1, 0]': 5, '[1, 1, 1, 0, 1, 0]': 7, '[0, 0, 0, 1, 1, 0]': 7, '[1, 0, 0, 1, 1, 0]': 7, '[0, 1, 0, 1, 1, 0]': 7, '[1, 1, 0, 1, 1, 0]': 7, '[0, 0, 1, 1, 1, 0]': 7, '[1, 0, 1, 1, 1, 0]': 7, '[0, 1, 1, 1, 1, 0]': 7, '[1, 1, 1, 1, 1, 0]': 7, '[0, 0, 0, 0, 0, 1]': 7, '[1, 0, 0, 0, 0, 1]': 5, '[0, 1, 0, 0, 0, 1]': 7, '[1, 1, 0, 0, 0, 1]': 5, '[0, 0, 1, 0, 0, 1]': 7, '[1, 0, 1, 0, 0, 1]': 5, '[0, 1, 1, 0, 0, 1]': 7, '[1, 1, 1, 0, 0, 1]': 5, '[0, 0, 0, 1, 0, 1]': 7, '[1, 0, 0, 1, 0, 1]': 7, '[0, 1, 0, 1, 0, 1]': 7, '[1, 1, 0, 1, 0, 1]': 7, '[0, 0, 1, 1, 0, 1]': 7, '[1, 0, 1, 1, 0, 1]': 7, '[0, 1, 1, 1, 0, 1]': 7, '[1, 1, 1, 1, 0, 1]': 7}
+RESULT moonshot265 verdict=LIVE pmax=200 primes_used=44 primes_skipped=2 missing_coset=32 killed=32 survivors=[] calib_d0=44/44 span=5/6->5/6 delta_paid=0 closes=0 grh=1
+elapsed=24.1s
+EXIT:0

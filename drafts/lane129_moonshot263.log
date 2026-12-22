@@ -1,0 +1,9 @@
+[    0.0s] arm v=1+2c*y^k k=1..18 3<=|c|<=2000 expect=71928 shards=2 disjoint_height>=6
+t=19 kerDim=6 base_span=5/6 gap=c5plusc6 isoUsed=1 kerDimUpper=7 base_coords=[[1, 0, 1, 0, 0, 0], [1, 1, 0, 0, 1, 1], [0, 0, 0, 0, 1, 1], [0, 1, 1, 0, 0, 0], [1, 0, 1, 0, 0, 0], [1, 1, 0, 1, 0, 0], [1, 1, 1, 1, 1, 1]]
+[    9.1s] D0_recompute base_kernel=[[1, 0, 1, 0, 0, 0], [1, 1, 0, 0, 1, 1], [0, 0, 0, 0, 1, 1], [0, 1, 1, 0, 0, 0], [1, 0, 1, 0, 0, 0], [1, 1, 0, 1, 0, 0], [1, 1, 1, 1, 1, 1]] rank=5/6 d0=[1,0,1,0,0,0] phi_d0=0 annihilator=[[0, 0, 0, 0, 1, 1]]
+[    9.5s] negative_control known_hits_phi0_computed=1 mutation_killed=1 mutation_annihilator_binding=1
+[   80.7s] gp done tested=71928 nontrivial=0
+[   80.7s] scored distinct_u=0 small_u=0 direct_coords_ok=0
+[   80.7s] nontriv_factor_deg_hist=[]
+RESULT moonshot263 arm=monomial_v_sup1_height k=1..18 c_abs=3..2000 tested=71928 nontrivial=0 distinct_u=0 raising=0 span=5/6->5/6 verdict=KILLED isoUsed=0 kerDimUpper=6 delta_paid=0 closes=0 grh=1
+EXIT:0 elapsed=80.7s

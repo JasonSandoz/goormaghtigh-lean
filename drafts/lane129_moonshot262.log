@@ -1,0 +1,42 @@
+self_test alpha_calib=1 u_calib=1 gp_parse=1 ds=34 dmax=60 H=60
+t=19 kerDim=6 base_span=5/6 gap=c5plusc6 isoUsed=1 kerDimUpper=7 base_coords=[[1, 0, 1, 0, 0, 0], [1, 1, 0, 0, 1, 1], [0, 0, 0, 0, 1, 1], [0, 1, 1, 0, 0, 0], [1, 0, 1, 0, 0, 0], [1, 1, 0, 1, 0, 0], [1, 1, 1, 1, 1, 1]]
+base rank=5/6 annihilator=c5+c6 d0=[1, 0, 1, 0, 0, 0]
+d=3 phi=2 pairs=[(211, 196), (211, 14)]... survivors=38 cum_cands=38
+d=4 phi=2 pairs=[(229, 122), (229, 107)]... survivors=10 cum_cands=48
+d=5 phi=4 pairs=[(211, 107), (211, 55)]... survivors=36 cum_cands=84
+d=6 phi=2 pairs=[(211, 197), (211, 15)]... survivors=38 cum_cands=122
+d=7 phi=6 pairs=[(211, 171), (211, 123)]... survivors=69 cum_cands=191
+d=8 phi=4 pairs=[(233, 221), (233, 136)]... survivors=8 cum_cands=199
+d=9 phi=6 pairs=[(271, 258), (271, 169)]... survivors=6 cum_cands=205
+d=10 phi=4 pairs=[(211, 23), (211, 140)]... survivors=28 cum_cands=233
+d=11 phi=10 pairs=[(331, 270), (331, 80)]... survivors=14 cum_cands=247
+d=12 phi=4 pairs=[(229, 140), (229, 211)]... survivors=20 cum_cands=267
+d=13 phi=12 pairs=[(313, 103), (313, 280)]... survivors=5 cum_cands=272
+d=14 phi=6 pairs=[(211, 63), (211, 12)]... survivors=52 cum_cands=324
+d=15 phi=8 pairs=[(211, 137), (211, 201)]... survivors=68 cum_cands=392
+d=16 phi=8 pairs=[(241, 111), (241, 197)]... survivors=7 cum_cands=399
+d=17 phi=16 pairs=[(239, 132), (239, 216)]... survivors=6 cum_cands=405
+d=18 phi=6 pairs=[(271, 23), (271, 93)]... survivors=10 cum_cands=415
+d=19 phi=18 pairs=[(229, 203), (229, 218)]... survivors=83 cum_cands=498
+d=20 phi=8 pairs=[(241, 235), (241, 25)]... survivors=7 cum_cands=505
+d=21 phi=12 pairs=[(211, 180), (211, 117)]... survivors=129 cum_cands=634
+d=22 phi=10 pairs=[(331, 57), (331, 164)]... survivors=14 cum_cands=648
+d=24 phi=8 pairs=[(241, 113), (241, 121)]... survivors=13 cum_cands=661
+d=26 phi=12 pairs=[(313, 269), (313, 265)]... survivors=6 cum_cands=667
+d=27 phi=18 pairs=[(271, 211), (271, 77)]... survivors=10 cum_cands=677
+d=28 phi=12 pairs=[(281, 39), (281, 28)]... survivors=48 cum_cands=725
+d=30 phi=8 pairs=[(211, 128), (211, 192)]... survivors=80 cum_cands=805
+d=32 phi=16 pairs=[(257, 136), (257, 197)]... survivors=9 cum_cands=814
+d=34 phi=16 pairs=[(239, 188), (239, 233)]... survivors=7 cum_cands=821
+d=36 phi=12 pairs=[(397, 301), (397, 356)]... survivors=21 cum_cands=842
+d=38 phi=18 pairs=[(229, 64), (229, 168)]... survivors=90 cum_cands=932
+d=40 phi=16 pairs=[(241, 41), (241, 236)]... survivors=16 cum_cands=948
+d=42 phi=12 pairs=[(211, 32), (211, 157)]... survivors=122 cum_cands=1070
+d=48 phi=16 pairs=[(241, 178), (241, 11)]... survivors=14 cum_cands=1084
+d=54 phi=18 pairs=[(271, 188), (271, 183)]... survivors=6 cum_cands=1090
+d=60 phi=16 pairs=[(241, 232), (241, 158)]... survivors=12 cum_cands=1102
+HIT d=5 a=0 b=1 deg_u=4 u=[1, 1, 1, 1, 1] kernel_coords=[1, 1, 0, 0, 1, 1] phi=0
+HIT d=7 a=0 b=-1 deg_u=6 u=[1, -1, 1, -1, 1, -1, 1] kernel_coords=[1, 1, 0, 1, 0, 0] phi=0
+HIT d=7 a=0 b=1 deg_u=6 u=[1, 1, 1, 1, 1, 1, 1] kernel_coords=[0, 0, 0, 0, 1, 1] phi=0
+RESULT moonshot262 fields=34 H=60 tested=493680 sieve_survivors=1102 raw_hits=6 genuine_hits=3 phi1=0 span=5/6->5/6 verdict=KILLED isoUsed=0 kerDimUpper=6 delta_paid=0 closes=0 grh=1
+EXIT:0 elapsed=88.1s

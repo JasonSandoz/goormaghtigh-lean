@@ -1,0 +1,15 @@
+[    0.0s] control planted=1 mutation=1 norm=1 minpoly_u=[-8, 16, -4, -4, 1] v=[Fraction(-19, 1), Fraction(14, 1), Fraction(13, 2), Fraction(-2, 1)]
+[   72.5s] control sieve_no_false_neg_y0=1
+t=19 kerDim=6 base_span=5/6 gap=c5plusc6 isoUsed=1 kerDimUpper=7 base_coords=[[1, 0, 1, 0, 0, 0], [1, 1, 0, 0, 1, 1], [0, 0, 0, 0, 1, 1], [0, 1, 1, 0, 0, 0], [1, 0, 1, 0, 0, 0], [1, 1, 0, 1, 0, 0], [1, 1, 1, 1, 1, 1]]
+[   75.1s] base rank=5/6 annihilator=c5+c6 d0=[1, 0, 1, 0, 0, 0] phi_d0=0
+[   81.5s] field=(-3,-1) survivors=45961 exact_hits=2 subfield_cum=2 genuine_cum=0
+[   88.4s] field=(-3,2) survivors=44533 exact_hits=2 subfield_cum=4 genuine_cum=0
+[   97.3s] field=(-3,5) survivors=62113 exact_hits=2 subfield_cum=6 genuine_cum=0
+[  105.7s] field=(-3,149) survivors=53317 exact_hits=3 subfield_cum=9 genuine_cum=0
+[  112.4s] field=(-1,2) survivors=45181 exact_hits=1 subfield_cum=10 genuine_cum=0
+[  117.7s] field=(2,3) survivors=36517 exact_hits=1 subfield_cum=11 genuine_cum=0
+[  125.0s] field=(2,5) survivors=55761 exact_hits=1 subfield_cum=12 genuine_cum=0
+[  133.5s] field=(3,5) survivors=68405 exact_hits=1 subfield_cum=13 genuine_cum=0
+[  133.5s] calibration subfield_hits=13 sample=[((-3, -1), (-1, 0, 0, 0)), ((-3, -1), (0, 0, 0, 0)), ((-3, 2), (-1, 0, 0, 0)), ((-3, 2), (0, 0, 0, 0)), ((-3, 5), (-1, 0, 0, 0)), ((-3, 5), (0, 0, 0, 0)), ((-3, 149), (-1, 0, 0, 0)), ((-3, 149), (0, 0, 0, 0)), ((-3, 149), (1, 0, 0, 0)), ((-1, 2), (0, 0, 0, 0)), ((2, 3), (0, 0, 0, 0)), ((2, 5), (0, 0, 0, 0))]
+RESULT moonshot264 fields=8 H=32 tested=142805000 sieve_survivors=411788 subfield_hits=13 genuine_hits=0 genuine_phi1=0 span=5/6->5/6 verdict=KILLED isoUsed=0 kerDimUpper=6 delta_paid=0 closes=0 grh=1
+EXIT:0 elapsed=133.5s
