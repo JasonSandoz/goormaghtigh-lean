@@ -1,0 +1,86 @@
+{
+ "solve121_t18_c0_nodup_code.lean": {
+  "bytes": 77255,
+  "decide_kernel": 23,
+  "print_axioms": [
+   "nodup_pi_chunk0"
+  ],
+  "sha256": "8176424e5a59e130c5592995b044b26913793c131980579a158b42aa083fecc6",
+  "src": "lane122_t18_c0_nodup_code.lean"
+ },
+ "solve121_t18_c1_nodup_code.lean": {
+  "bytes": 76999,
+  "decide_kernel": 23,
+  "print_axioms": [
+   "nodup_pi_chunk1"
+  ],
+  "sha256": "43d27900b3806b444d81c6aac91657db141cef5b492d9cd79be50140ee30072e",
+  "src": "lane122_t18_c1_nodup_code.lean"
+ },
+ "solve121_t18_c2_nodup_code.lean": {
+  "bytes": 76999,
+  "decide_kernel": 23,
+  "print_axioms": [
+   "nodup_pi_chunk2"
+  ],
+  "sha256": "f37711c088a1ff1c1422abf5a72ec4b81ca5c40b12ccffc2b020488101b99031",
+  "src": "lane122_t18_c2_nodup_code.lean"
+ },
+ "solve121_t18_c3_nodup_code.lean": {
+  "bytes": 76743,
+  "decide_kernel": 23,
+  "print_axioms": [
+   "nodup_pi_chunk3"
+  ],
+  "sha256": "65902ce2b22312148fdd051805d6dbc49b5bce1ff8fe3ee0bcd1304c5b2cae2b",
+  "src": "lane122_t18_c3_nodup_code.lean"
+ },
+ "solve121_t18_c4_nodup_code.lean": {
+  "bytes": 76999,
+  "decide_kernel": 23,
+  "print_axioms": [
+   "nodup_pi_chunk4"
+  ],
+  "sha256": "51144c9e56f72d36db42e0896e4d2cf23c2f90c8499b12e2762dc94008c8b0e5",
+  "src": "lane122_t18_c4_nodup_code.lean"
+ },
+ "solve121_t18_c5_nodup_code.lean": {
+  "bytes": 76743,
+  "decide_kernel": 23,
+  "print_axioms": [
+   "nodup_pi_chunk5"
+  ],
+  "sha256": "67cf9a9d9b4335b965fa1b8997b4eb34b3ee39a2cc83fafaa6588b6e1b0e70b0",
+  "src": "lane122_t18_c5_nodup_code.lean"
+ },
+ "solve121_t18_c6_nodup_code.lean": {
+  "bytes": 76743,
+  "decide_kernel": 23,
+  "print_axioms": [
+   "nodup_pi_chunk6"
+  ],
+  "sha256": "dab6ababc4e6b343b1aad4e9c12949cc0b711885a633b20d203a50240a8e1485",
+  "src": "lane122_t18_c6_nodup_code.lean"
+ },
+ "solve121_t18_c7_nodup_code.lean": {
+  "bytes": 76487,
+  "decide_kernel": 23,
+  "print_axioms": [
+   "nodup_pi_chunk7"
+  ],
+  "sha256": "38ac2e4c247adf40a5cc8abea1730ef93dd27ed2e0f4c7c434df2139eed4efd4",
+  "src": "lane122_t18_c7_nodup_code.lean"
+ },
+ "solve121_t18_pilot.lean": {
+  "bytes": 6109,
+  "decide_kernel": 16,
+  "print_axioms": [
+   "nodup_append_of_pred",
+   "pilot_assembly",
+   "lane118_pilot_example",
+   "pilot_nested_assembly"
+  ],
+  "sha256": "32f9ad6a707abcd1fab1efa56e9c482fca3ccd6d0ef25beb0dcc3c85740d148c",
+  "src": "lane122_t18_code_pilot.lean"
+ }
+}
