@@ -1,0 +1,18 @@
+t10sub: scaled=1049078 margin=524539/524288 = 1.000478745 B=5 n=19
+t11sub: scaled=163114 margin=81557/524288 = 0.155557632 B=4 n=21
+c13sub: scaled=1051592 margin=131449/131072 = 1.002876282 B=8 n=25
+t14bin: scaled=726401 margin=726401/1048576 = 0.692749977 B=5 n=27
+t10 exact-FP loss=0.000379255 bound791/scale=0.000754356
+eps=1 absorbed at ['t10sub', 'c13sub']
+eps=1/2 absorbed at ['t10sub', 'c13sub', 't14bin']
+eps=1/10 absorbed at ['t10sub', 't11sub', 'c13sub', 't14bin']
+ceiling identity exact: 200 samples
+mutation eps_eq_m: broken=['heps']
+mutation eps_gt_m: broken=['heps']
+mutation drop_l5: broken=['l5']
+mutation drop_m1: broken=['m1']
+mutation drop_r4eps: broken=['r4eps']
+mutation drop_hMargin: broken=['hMargin']
+slice mutations rejected: dropS, ceiling+1, t11_eps_half, gamma_sign
+lean structural: imports=['Mathlib.Tactic.Linarith', 'Mathlib.Tactic.Ring'] axioms_prints=10 banned=0
+RESULT lane127_7_poitou verifier=EXIT0 margins=t10:1049078,t11:163114,c13:1051592,t14:726401 mutations_rejected=10 identity_samples=200

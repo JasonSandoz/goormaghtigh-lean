@@ -1,0 +1,15 @@
+ok 1: phi(div(X-(1))) = v(theta)^2/4 in K exact
+ok 2: phi(div(X-(y))) = v(theta)^2/4 in K exact
+ok 3: phi(div(X-(y**18))) = v(theta)^2/4 in K exact
+ok 4: phi(div(X-(y**19))) = v(theta)^2/1 in K exact
+ok 5: phi(div(X-(y**36))) = v(theta)^2/1 in K exact
+ok 6: phi(div(X-(2*y**20 + 3*y - 5))) = v(theta)^2/4 in K exact
+ok 7: phi(div(X-(y**36 - 2*y**7 + 1))) = v(theta)^2/1 in K exact
+ok 8: phi(div(X-(y**25/2 - y**3 + 4))) = v(theta)^2/1/4 in K exact
+ok 9: phi(div(X-1))=1/4 not in K^*3 (norm exponent -74 mod 3 = 1)
+ok 10: squaring automorphism of K^*/K^*3 (2 invertible mod 3)
+ok 11: monomial principal divisors hit all of <theta> in K^*/K^*3
+ok 12: p=7 good reduction for C19
+ok 13: #J19(F_7)=2271652832058032 = 2 mod 3, so J19(Q)[3]=0
+RESULT moonshot255 verdict=KILLED mechanism=stem_field_fake_3descent_C19 phi_principal=v(theta)^2_over_rational_square principal_image=all_Kstar_over_Kstar3 phi_div_Xminus1=1/4_not_cube JQ3torsion=0 span=5/6->5/6 delta_paid=0 closes=0 checks=13
+EXIT:0

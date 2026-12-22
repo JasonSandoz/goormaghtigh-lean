@@ -1,0 +1,11 @@
+fields6 1
+pronic19_match 1
+rawsol_match 1
+witnesses19 1
+zone3_shapes 1
+pronic_shape 1
+small_t_shape 1
+no_sorry 1
+axioms5 1
+RESULT lane125_8_pronic gate=1 fields=6 witnesses=19
+EXIT:0

@@ -1,0 +1,7 @@
+harvest run=51184199200 target=drafts/lane124_5_delta_t11.lean head=48e55d9 EXIT=0 axioms=6/6_standard errors=0 sorryAx=0 elapsed=566s maxRSS_kB=5331128 RESULT_line=ABSENT
+harvest run=51184330442 target=drafts/lane123_9_deltaconsume.lean head=41c8767 EXIT=0 axioms=13/13_standard errors=0 sorryAx=0 elapsed=87s maxRSS_kB=4484072 RESULT_line=ABSENT
+harvest t11 evals check=true W_fp=31590426 C_fp=31427312 len=2700 mult_sum=4229
+exact t11 ceiling=29.971420243 pole=3.014562991 archUpper=0.142774252 ceil_fp=31427312 scaled_margin=163114 margin=0.155557632
+exact gamma_split=577/1000+2531/1000=3108/1000 t11_term=21*3108/1000=16317/250 neg_control_3109_breaks_ceil_fp=1
+generated drafts/lane127_2_delta.lean lines=5337 sha256=9dfe9afa2511fec0345c068e3641340559afb210f021865766ae7ade314642f2 banned_grep=0 hgamma_hypothesis=0
+RESULT lane127_2_delta harvest_51184199200=EXIT0_axioms6/6_566s harvest_51184330442=EXIT0_axioms13/13_87s RESULT_line=ABSENT_both slice=t11 piece=r4_field_gamma_eliminated remaining=aPin_r1_arch_fPole lean_checked=pending_dispatch_not_on_ref delta_paid=t9_only closes=0

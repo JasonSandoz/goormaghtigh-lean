@@ -1,3 +1,45 @@
+**Lane124+125+126 fold 2026-12-22 (head `8ff14b7`; supersedes
+lane123 fold below and the unapplied lane126-10 patch where
+conflict). H2 OPEN, closes=0, nothing solved/uploadable,
+judgement unchanged ~86%/~60%, delta_paid t9 only, BridgeInputs
+fields=6, promotions=0.** Real: delta hC kernel-checked t11
+51180694468 EXIT:0 (805s, axioms std x8) and C13 51180700754
+EXIT:0 (harvest-md evidence; slot.logs unbanked) -- linkage
+gamma/arch/m1/l5/fDom/witnessData owed, delta_paid unmoved;
+r4 ingredient (ii) gamma+log4pi proof written lane126_2,
+Lean-UNCHECKED (off-ref), ingredient paid only on slot PASS.
+t14 wiring 51184330442 EXIT:0; t14 FP bin cert 51186168777
+@d2e1946 EXIT:0 (binAgg=46647789, scaled margin 726401, axioms
+std x4, sorryAx=0) -- hTerm/hAgg/hMargin-variant owed, no t14
+payment. Margins t15 +2.488271 / t16 +2.216737 record-level
+only, alpha_reverified=0, GRH=1. t18: A3 shape 51182627109
+EXIT:0 (conjuncts1-4, no RESULT/axioms), D 51183717631 EXIT:0
+28/28, AS wiring 51183946832 EXIT:0 under hypotheses, redundant
+row-bit D 51187581721 EXIT:1 RETIRED; merged AS shard lane125_6
++ S1c lane126_4 emitted Lean-NOT_RUN -- t18 cond2 not quotable
+until merged slot EXIT:0. Coleman: t8 cert 51180705836 EXIT:0,
+C13 gate 51187575726 EXIT:0 banked slot.log axioms std x4
+(shadow mod3^8, 10 labelled inputs), L2 finite/code audit C13
+PASS lane126_3, t8 sat3 extension + C13 second-method confirm
+lane126_6 RESULT+EXIT:0 (CAS, N-engine shared); promotions=0,
+true_ann=0, logD5 EXIT:1 x3 blocked. Poitou lemma 51183161395
+EXIT:0 projection-only, consumption=0. Pronic: BHV consumer +
+Matveev/BHV wiring 51188284797 @499dadd EXIT:0 axioms std
+(supersedes 51183150927/51183932807 EXIT:1/sorryAx) --
+pronic_large_t still LABELLED, seq bridge owed, supplier_wired=0;
+lane125_8 preferred shard Lean-unchecked off-ref. Assembly:
+closed_small target never ran; dep chain now dies at dep7
+h2_small_unit_and_squares (51188301572 @499dadd EXIT:1
+sub_dvd_pow_sub_pow/isCoprime; dep5/dep6 fixes verified EXIT:0);
+dep7b imports 8ff14b7, run 51189651898 unharvested at fold --
+fields stay 6, never quote 5 or dep7-fixed. C19 span 5/6 gap
+c5+c6=1, isoUsed=0 kerDimUpper=6 GRH=1; killed EXIT:0 arms
+80190/61024/52488/52434/47576/26244/118096 + deg17 box 72/72
+exhausted -- territory ledger drafts/lane127_10_status.md,
+do not re-run listed arms. Stale isoUsed=1/kerDimUpper=7
+banner tokens in crack33-importing logs superseded. Audit:
+drafts/lane127_10_status.md.**
+
 **Lane123 fold 2026-12-22: H2 OPEN closes=0 delta_paid t9 only ~86%/~60% judgement. Poitou hC 51171411826 EXIT:0 axioms11/11; delta t11/C13 EXIT:0 (hC/linkage owed); t18 ell5 sat 11/11 EXIT:0; bridge post-apply 51175063366 EXIT:0 fields=6; t18 A2 cond1 EXIT:0. C19 producer+moonshot250 killed EXIT:0 span5/6. Prep: closed_small_assembly/A3/t14 S-witness/Coleman C13 (shadow mod3^8, logD5 owed, promotions=0). Detail drafts/lane123_summary.md; supersedes below where conflict (Poitou not-redispatched, delta dispatched=0).**
 
 # Status — R1_H2

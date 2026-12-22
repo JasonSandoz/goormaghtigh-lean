@@ -1,0 +1,87 @@
+norm_Psi=1
+norm_Phi=1
+norm_Eta=1
+norm_Psi0=1
+psi_phi_y=1
+trace_Phi=1
+eta_alpha=1
+psi0_alpha2=1
+phi_C4_eta_eq_k4=1
+phi_C8_psi0_eq_neg_k9=1
+polyA_C4=1
+polyA_C8=1
+phi_half_eta_eq_y_sub_1=1
+phi_root0_eta_eq_k2=1
+phi_root0_psi0=1
+pronic19_ks=1
+r2_bases= [72, 272, 992]
+r2_bases_72_272_992=1
+coeffs_norm_eta_scale4=1
+norm_eta scale 4 : linear_combination (2*(pronicEta0 k).x + (k : ℤ)^3 + 2*(k : ℤ)^2 - (k : ℤ)) * hEtaX + ((k : ℤ)^2 - 2*(k : ℤ) + 1) * hsOf 
+coeffs_norm_psi0_scale4=1
+norm_psi0 scale 4 : linear_combination (2*(pronicPsi0 k).x + (k : ℤ)^4 - 3*(k : ℤ)^3 - (k : ℤ)^2 + (k : ℤ)) * hPsi0X + ((k : ℤ)^4 - 2*(k : ℤ)^2 + 1) * hsOf 
+coeffs_mul_psi_phi_y_scale2=1
+mul_psi_phi_y scale 2 : linear_combination (-2*(k : ℤ) - 1) * hPsiX + (1) * hPhiX 
+coeffs_trace_phi_scale1=1
+trace_phi scale 1 : linear_combination (1) * hPhiX 
+coeffs_norm_phi_form_scale4=1
+norm_phi_form scale 4 : linear_combination (2*(pronicPhi k).x - 2*(k : ℤ)^4 - 4*(k : ℤ)^3 + (k : ℤ)^2 + (k : ℤ)) * hPhiX + (4*(k : ℤ)^2 + 4*(k : ℤ) + 1) * hsOf 
+coeffs_phi_c4_eta_scale2=1
+phi_c4_eta scale 2 : linear_combination (1) * hEtaX + (1 - (k : ℤ)) * hroot 
+coeffs_phi_c8_psi0_scale2=1
+phi_c8_psi0 scale 2 : linear_combination (1) * hPsi0X + ((k : ℤ)^2 - 1) * hroot 
+coeffs_polyA_c4_scale4=1
+polyA_c4 scale 4 : linear_combination (2*root0 (k * (k + 1)) - 4*(k : ℤ)^3 - 3*(k : ℤ)^2 + (k : ℤ)) * hroot + (1) * hsOf 
+coeffs_polyA_c8_scale4=1
+polyA_c8 scale 4 : linear_combination (2*root0 (k * (k + 1)) - 4*(k : ℤ)^7 - 4*(k : ℤ)^5 - 4*(k : ℤ)^3 - 3*(k : ℤ)^2 + (k : ℤ)) * hroot + (1) * hsOf 
+coeffs_phi_half_eta_scale2=1
+phi_half_eta scale 2 : linear_combination (1) * hEtaX + (1 - (k : ℤ)) * hhalf 
+coeffs_smul_psi_x_scale4=1
+smul_psi_x scale 4 : linear_combination (2*(k : ℤ)^2) * hPsiX + (2 - 2*root0 (k * (k + 1))) * hEtaX + (-(k : ℤ)^3 - 2*(k : ℤ)^2 - (k : ℤ) + 2) * hroot + (1 - (k  ...
+coeffs_smul_psi_y_scale2=1
+smul_psi_y scale 2 : linear_combination (-1) * hEtaX + ((k : ℤ) - 1) * hroot 
+coeffs_smul_phi_x_scale8=1
+smul_phi_x scale 8 : linear_combination (4*(k : ℤ)^4) * hPhiX + (-4*root0 (k * (k + 1))^2 + 8*root0 (k * (k + 1)) + 4*sOf (k * (k + 1)) - 4) * hPsi0X + (-2*root0 ...
+coeffs_smul_phi_y_scale4=1
+smul_phi_y scale 4 : linear_combination (2 - 4*root0 (k * (k + 1))) * hPsi0X + (-2*root0 (k * (k + 1))*(k : ℤ)^2 + 2*root0 (k * (k + 1)) - 3*(k : ℤ)^4 + 5*(k : ℤ ...
+witness_Psi=1
+witness_Phi=1
+witness_Eta=1
+witness_Psi0=1
+witness_sOf=1
+witness_root0=1
+name_quad_ideal_bridge.lean:structure QuadElt=1
+name_quad_ideal_bridge.lean:def rOf=1
+name_quad_ideal_bridge.lean:def sOf=1
+name_quad_ideal_bridge.lean:def gammaElt=1
+name_quad_ideal_bridge.lean:def alphaBar=1
+name_quad_ideal_bridge.lean:def powElt=1
+name_quad_ideal_bridge.lean:theorem gammaElt_y=1
+name_quad_ideal_bridge.lean:theorem trace_gammaElt=1
+name_quad_ideal_bridge.lean:theorem units=1
+name_quad_ideal_bridge.lean:theorem mul_one_left=1
+name_quad_ideal_bridge.lean:theorem mul_neg_one_left=1
+name_hensel_split.lean:def polyA=1
+name_hensel_split.lean:def root0=1
+name_hensel_split.lean:def conjRoot=1
+name_hensel_split.lean:def phi=1
+name_hensel_split.lean:theorem alphaBar_y=1
+name_hensel_split.lean:def alphaElt=1
+name_hensel_split.lean:theorem hensel_lift=1
+name_h2_trackB_engine.lean:theorem norm_gammaElt_h2=1
+name_h2_trackB_ruleB.lean:theorem h2_ruleB_collapse_core=1
+name_h2_pronic_universal.lean:theorem h2_pronic_quadElt_non_wieferich=1
+name_h2_free_kills.lean:Nat.prime_three=1
+name_h2_pronic_complete_bhv.lean:structure BHVOddLehmerHyp=1
+name_mathlib_via_repo:Nat.even_or_odd=1
+name_mathlib_via_repo:Nat.even_mul_succ_self=1
+name_mathlib_via_repo:Int.mul_ediv_cancel'=1
+stale_bridge_bhv_comment_present=1
+stale_restatement_bhv_label_present=1
+lane125_not_on_ref=1
+free_kills96_fixed=1
+lean_emitted= /home/hatch/workspace/goormaghtigh-lean/drafts/lane127_8_pronic.lean bytes= 22961
+lean_no_sorry=1
+lean_axioms_prints_6=1
+mirror_symbolic=1 witnesses=1 coeffs=1 names=1
+RESULT lane127_8_pronic mirror EXIT:0 (Lean shard emitted, unchecked)

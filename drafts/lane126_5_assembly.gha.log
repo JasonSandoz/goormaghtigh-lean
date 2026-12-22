@@ -1,0 +1,1000 @@
+slot	Set up job	﻿2026-12-22T22:42:47.6178498Z Current runner version: '2.338.2'
+slot	Set up job	2026-12-22T22:42:47.6197493Z ##[group]Runner Image Provisioner
+slot	Set up job	2026-12-22T22:42:47.6198230Z Hosted Compute Agent
+slot	Set up job	2026-12-22T22:42:47.6198661Z Version: 20261207.648
+slot	Set up job	2026-12-22T22:42:47.6199161Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+slot	Set up job	2026-12-22T22:42:47.6199740Z Build Date: 2026-12-07T12:11:09Z
+slot	Set up job	2026-12-22T22:42:47.6200235Z Worker ID: {d4057f51-5dcb-4ddd-83b7-2be7d291d1b0}
+slot	Set up job	2026-12-22T22:42:47.6200921Z Region: us-east-1
+slot	Set up job	2026-12-22T22:42:47.6201335Z Cloud: AWS
+slot	Set up job	2026-12-22T22:42:47.6201752Z ##[endgroup]
+slot	Set up job	2026-12-22T22:42:47.6202921Z ##[group]Operating System
+slot	Set up job	2026-12-22T22:42:47.6203451Z Ubuntu
+slot	Set up job	2026-12-22T22:42:47.6204215Z 26.04.1
+slot	Set up job	2026-12-22T22:42:47.6204599Z LTS
+slot	Set up job	2026-12-22T22:42:47.6204975Z ##[endgroup]
+slot	Set up job	2026-12-22T22:42:47.6205402Z ##[group]Runner Image
+slot	Set up job	2026-12-22T22:42:47.6205814Z Image: ubuntu-26.04
+slot	Set up job	2026-12-22T22:42:47.6206278Z Version: 20261214.36.1
+slot	Set up job	2026-12-22T22:42:47.6207024Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+slot	Set up job	2026-12-22T22:42:47.6208282Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+slot	Set up job	2026-12-22T22:42:47.6208993Z ##[endgroup]
+slot	Set up job	2026-12-22T22:42:47.6209875Z ##[group]GITHUB_TOKEN Permissions
+slot	Set up job	2026-12-22T22:42:47.6211803Z Contents: read
+slot	Set up job	2026-12-22T22:42:47.6212223Z Metadata: read
+slot	Set up job	2026-12-22T22:42:47.6212635Z Packages: read
+slot	Set up job	2026-12-22T22:42:47.6213264Z ##[endgroup]
+slot	Set up job	2026-12-22T22:42:47.6214815Z Secret source: Actions
+slot	Set up job	2026-12-22T22:42:47.6215530Z Cache mode: write
+slot	Set up job	2026-12-22T22:42:47.6216125Z Prepare workflow directory
+slot	Set up job	2026-12-22T22:42:47.6444859Z Prepare all required actions
+slot	Set up job	2026-12-22T22:42:47.6481574Z Getting action download info
+slot	Set up job	2026-12-22T22:42:47.9014885Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+slot	Set up job	2026-12-22T22:42:49.2758650Z Download action repository 'mamba-org/setup-micromamba@v2' (SHA:add3a49764cedee8ee24e82dfde87f5bc2914462)
+slot	Set up job	2026-12-22T22:42:49.4125742Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+slot	Set up job	2026-12-22T22:42:49.7590189Z Complete job name: slot
+slot	Run actions/checkout@v4	﻿2026-12-22T22:42:49.8373546Z ##[group]Run actions/checkout@v4
+slot	Run actions/checkout@v4	2026-12-22T22:42:49.8374901Z with:
+slot	Run actions/checkout@v4	2026-12-22T22:42:49.8375739Z   repository: JasonSandoz/goormaghtigh-lean
+slot	Run actions/checkout@v4	2026-12-22T22:42:49.8383247Z   token: ***
+slot	Run actions/checkout@v4	2026-12-22T22:42:49.8384049Z   ssh-strict: true
+slot	Run actions/checkout@v4	2026-12-22T22:42:49.8384832Z   ssh-user: git
+slot	Run actions/checkout@v4	2026-12-22T22:42:49.8385644Z   persist-credentials: true
+slot	Run actions/checkout@v4	2026-12-22T22:42:49.8386495Z   clean: true
+slot	Run actions/checkout@v4	2026-12-22T22:42:49.8387301Z   sparse-checkout-cone-mode: true
+slot	Run actions/checkout@v4	2026-12-22T22:42:49.8388240Z   fetch-depth: 1
+slot	Run actions/checkout@v4	2026-12-22T22:42:49.8389002Z   fetch-tags: false
+slot	Run actions/checkout@v4	2026-12-22T22:42:49.8389815Z   show-progress: true
+slot	Run actions/checkout@v4	2026-12-22T22:42:49.8390625Z   lfs: false
+slot	Run actions/checkout@v4	2026-12-22T22:42:49.8391410Z   submodules: false
+slot	Run actions/checkout@v4	2026-12-22T22:42:49.8392251Z   set-safe-directory: true
+slot	Run actions/checkout@v4	2026-12-22T22:42:49.8393275Z   allow-unsafe-pr-checkout: false
+slot	Run actions/checkout@v4	2026-12-22T22:42:49.8394398Z ##[endgroup]
+slot	Run actions/checkout@v4	2026-12-22T22:42:49.9240645Z Syncing repository: JasonSandoz/goormaghtigh-lean
+slot	Run actions/checkout@v4	2026-12-22T22:42:49.9244941Z ##[group]Getting Git version info
+slot	Run actions/checkout@v4	2026-12-22T22:42:49.9246747Z Working directory is '/home/runner/work/goormaghtigh-lean/goormaghtigh-lean'
+slot	Run actions/checkout@v4	2026-12-22T22:42:49.9249116Z [command]/usr/bin/git version
+slot	Run actions/checkout@v4	2026-12-22T22:42:49.9250025Z git version 2.56.1
+slot	Run actions/checkout@v4	2026-12-22T22:42:49.9253379Z ##[endgroup]
+slot	Run actions/checkout@v4	2026-12-22T22:42:49.9259658Z Temporarily overriding HOME='/home/runner/work/_temp/cfd9ed18-aa0f-45d5-a703-af09255b17b3' before making global git config changes
+slot	Run actions/checkout@v4	2026-12-22T22:42:49.9261919Z Adding repository directory to the temporary git global config as a safe directory
+slot	Run actions/checkout@v4	2026-12-22T22:42:49.9264470Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/goormaghtigh-lean/goormaghtigh-lean
+slot	Run actions/checkout@v4	2026-12-22T22:42:49.9783267Z Deleting the contents of '/home/runner/work/goormaghtigh-lean/goormaghtigh-lean'
+slot	Run actions/checkout@v4	2026-12-22T22:42:49.9786281Z ##[group]Initializing the repository
+slot	Run actions/checkout@v4	2026-12-22T22:42:49.9787835Z [command]/usr/bin/git init /home/runner/work/goormaghtigh-lean/goormaghtigh-lean
+slot	Run actions/checkout@v4	2026-12-22T22:42:50.0582471Z hint: Using 'master' as the name for the initial branch. This default branch name
+slot	Run actions/checkout@v4	2026-12-22T22:42:50.0585221Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+slot	Run actions/checkout@v4	2026-12-22T22:42:50.0587111Z hint: to use in all of your new repositories, which will suppress this warning,
+slot	Run actions/checkout@v4	2026-12-22T22:42:50.0588524Z hint: call:
+slot	Run actions/checkout@v4	2026-12-22T22:42:50.0589375Z hint:
+slot	Run actions/checkout@v4	2026-12-22T22:42:50.0590437Z hint: 	git config --global init.defaultBranch <name>
+slot	Run actions/checkout@v4	2026-12-22T22:42:50.0591611Z hint:
+slot	Run actions/checkout@v4	2026-12-22T22:42:50.0592718Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+slot	Run actions/checkout@v4	2026-12-22T22:42:50.0594647Z hint: 'development'. The just-created branch can be renamed via this command:
+slot	Run actions/checkout@v4	2026-12-22T22:42:50.0596055Z hint:
+slot	Run actions/checkout@v4	2026-12-22T22:42:50.0596938Z hint: 	git branch -m <name>
+slot	Run actions/checkout@v4	2026-12-22T22:42:50.0597899Z hint:
+slot	Run actions/checkout@v4	2026-12-22T22:42:50.0599132Z hint: Disable this message with "git config set advice.defaultBranchName false"
+slot	Run actions/checkout@v4	2026-12-22T22:42:50.0603482Z Initialized empty Git repository in /home/runner/work/goormaghtigh-lean/goormaghtigh-lean/.git/
+slot	Run actions/checkout@v4	2026-12-22T22:42:50.0610841Z [command]/usr/bin/git remote add origin https://github.com/JasonSandoz/goormaghtigh-lean
+slot	Run actions/checkout@v4	2026-12-22T22:42:50.0675290Z ##[endgroup]
+slot	Run actions/checkout@v4	2026-12-22T22:42:50.0676799Z ##[group]Disabling automatic garbage collection
+slot	Run actions/checkout@v4	2026-12-22T22:42:50.0678005Z [command]/usr/bin/git config --local gc.auto 0
+slot	Run actions/checkout@v4	2026-12-22T22:42:50.0700035Z ##[endgroup]
+slot	Run actions/checkout@v4	2026-12-22T22:42:50.0701438Z ##[group]Setting up auth
+slot	Run actions/checkout@v4	2026-12-22T22:42:50.0704851Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+slot	Run actions/checkout@v4	2026-12-22T22:42:50.0727814Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+slot	Run actions/checkout@v4	2026-12-22T22:42:50.4449101Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+slot	Run actions/checkout@v4	2026-12-22T22:42:50.4478427Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+slot	Run actions/checkout@v4	2026-12-22T22:42:50.4680148Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+slot	Run actions/checkout@v4	2026-12-22T22:42:50.4708899Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+slot	Run actions/checkout@v4	2026-12-22T22:42:50.4899934Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+slot	Run actions/checkout@v4	2026-12-22T22:42:50.4925269Z ##[endgroup]
+slot	Run actions/checkout@v4	2026-12-22T22:42:50.4927123Z ##[group]Fetching the repository
+slot	Run actions/checkout@v4	2026-12-22T22:42:50.4934083Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +499dadd721d009dcc5d0d0a04d19812553134ab0:refs/remotes/origin/Goormaghtigh.goormaghtigh_conjecture.R1.H2
+slot	Run actions/checkout@v4	2026-12-22T22:42:53.0040877Z From https://github.com/JasonSandoz/goormaghtigh-lean
+slot	Run actions/checkout@v4	2026-12-22T22:42:53.0041730Z  * [new ref]         499dadd721d009dcc5d0d0a04d19812553134ab0 -> origin/Goormaghtigh.goormaghtigh_conjecture.R1.H2
+slot	Run actions/checkout@v4	2026-12-22T22:42:53.0044465Z ##[endgroup]
+slot	Run actions/checkout@v4	2026-12-22T22:42:53.0045212Z ##[group]Determining the checkout info
+slot	Run actions/checkout@v4	2026-12-22T22:42:53.0046220Z ##[endgroup]
+slot	Run actions/checkout@v4	2026-12-22T22:42:53.0051289Z [command]/usr/bin/git sparse-checkout disable
+slot	Run actions/checkout@v4	2026-12-22T22:42:53.0105933Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+slot	Run actions/checkout@v4	2026-12-22T22:42:53.0126380Z ##[group]Checking out the ref
+slot	Run actions/checkout@v4	2026-12-22T22:42:53.0128880Z [command]/usr/bin/git checkout --progress --force -B Goormaghtigh.goormaghtigh_conjecture.R1.H2 refs/remotes/origin/Goormaghtigh.goormaghtigh_conjecture.R1.H2
+slot	Run actions/checkout@v4	2026-12-22T22:42:54.0255711Z Updating files:  96% (3928/4070)
+slot	Run actions/checkout@v4	2026-12-22T22:42:54.0294307Z Updating files:  97% (3948/4070)
+slot	Run actions/checkout@v4	2026-12-22T22:42:54.0320278Z Updating files:  98% (3989/4070)
+slot	Run actions/checkout@v4	2026-12-22T22:42:54.0358737Z Updating files:  99% (4030/4070)
+slot	Run actions/checkout@v4	2026-12-22T22:42:54.0359180Z Updating files: 100% (4070/4070)
+slot	Run actions/checkout@v4	2026-12-22T22:42:54.0359920Z Updating files: 100% (4070/4070), done.
+slot	Run actions/checkout@v4	2026-12-22T22:42:54.0409104Z Switched to a new branch 'Goormaghtigh.goormaghtigh_conjecture.R1.H2'
+slot	Run actions/checkout@v4	2026-12-22T22:42:54.0418100Z branch 'Goormaghtigh.goormaghtigh_conjecture.R1.H2' set up to track 'origin/Goormaghtigh.goormaghtigh_conjecture.R1.H2'.
+slot	Run actions/checkout@v4	2026-12-22T22:42:54.0443084Z ##[endgroup]
+slot	Run actions/checkout@v4	2026-12-22T22:42:54.0493433Z [command]/usr/bin/git log -1 --format=%H
+slot	Run actions/checkout@v4	2026-12-22T22:42:54.0511499Z 499dadd721d009dcc5d0d0a04d19812553134ab0
+slot	Guard target exists (test -f)	﻿2026-12-22T22:42:54.0678666Z ##[group]Run case "$TARGET" in
+slot	Guard target exists (test -f)	2026-12-22T22:42:54.0679005Z ^[[36;1mcase "$TARGET" in^[[0m
+slot	Guard target exists (test -f)	2026-12-22T22:42:54.0679189Z ^[[36;1m  ""|/*|../*|*/../*|*/..)^[[0m
+slot	Guard target exists (test -f)	2026-12-22T22:42:54.0679488Z ^[[36;1m    echo "REFUSE target must be a non-empty repo-relative path: '$TARGET'"^[[0m
+slot	Guard target exists (test -f)	2026-12-22T22:42:54.0679770Z ^[[36;1m    exit 2^[[0m
+slot	Guard target exists (test -f)	2026-12-22T22:42:54.0679981Z ^[[36;1m    ;;^[[0m
+slot	Guard target exists (test -f)	2026-12-22T22:42:54.0680135Z ^[[36;1mesac^[[0m
+slot	Guard target exists (test -f)	2026-12-22T22:42:54.0680322Z ^[[36;1mif ! test -f "$TARGET"; then^[[0m
+slot	Guard target exists (test -f)	2026-12-22T22:42:54.0680601Z ^[[36;1m  echo "REFUSE target file not found on this ref: '$TARGET'"^[[0m
+slot	Guard target exists (test -f)	2026-12-22T22:42:54.0680895Z ^[[36;1m  echo "head: $(git rev-parse HEAD)"^[[0m
+slot	Guard target exists (test -f)	2026-12-22T22:42:54.0681125Z ^[[36;1m  exit 2^[[0m
+slot	Guard target exists (test -f)	2026-12-22T22:42:54.0681276Z ^[[36;1mfi^[[0m
+slot	Guard target exists (test -f)	2026-12-22T22:42:54.0681431Z ^[[36;1mecho "target ok: $TARGET"^[[0m
+slot	Guard target exists (test -f)	2026-12-22T22:42:54.5640600Z shell: /usr/bin/bash -e {0}
+slot	Guard target exists (test -f)	2026-12-22T22:42:54.5640861Z env:
+slot	Guard target exists (test -f)	2026-12-22T22:42:54.5641038Z   TARGET: drafts/lane123_7_assembly.lean
+slot	Guard target exists (test -f)	2026-12-22T22:42:54.5641244Z ##[endgroup]
+slot	Guard target exists (test -f)	2026-12-22T22:42:54.5714211Z target ok: drafts/lane123_7_assembly.lean
+slot	Machine report	﻿2026-12-22T22:42:54.5743516Z ##[group]Run date -Is; free -h; nproc; df -h . | tail -1
+slot	Machine report	2026-12-22T22:42:54.5743851Z ^[[36;1mdate -Is; free -h; nproc; df -h . | tail -1^[[0m
+slot	Machine report	2026-12-22T22:42:54.5744089Z ^[[36;1mgit rev-parse HEAD^[[0m
+slot	Machine report	2026-12-22T22:42:54.5769348Z shell: /usr/bin/bash -e {0}
+slot	Machine report	2026-12-22T22:42:54.5769576Z ##[endgroup]
+slot	Machine report	2026-12-22T22:42:54.5838655Z 2026-12-22T22:42:54+00:00
+slot	Machine report	2026-12-22T22:42:54.6266922Z                total        used        free      shared  buff/cache   available
+slot	Machine report	2026-12-22T22:42:54.6267510Z Mem:            15Gi       1.4Gi        12Gi        44Mi       2.0Gi        13Gi
+slot	Machine report	2026-12-22T22:42:54.6267844Z Swap:          3.0Gi          0B       3.0Gi
+slot	Machine report	2026-12-22T22:42:54.6301515Z 4
+slot	Machine report	2026-12-22T22:42:54.6322971Z /dev/mapper/cow-root  145G   56G   89G  39% /
+slot	Machine report	2026-12-22T22:42:54.6334538Z 499dadd721d009dcc5d0d0a04d19812553134ab0
+slot	Install Lean + Mathlib cache	﻿2026-12-22T22:42:54.6373605Z ##[group]Run curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.34.1
+slot	Install Lean + Mathlib cache	2026-12-22T22:42:54.6374383Z ^[[36;1mcurl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.34.1^[[0m
+slot	Install Lean + Mathlib cache	2026-12-22T22:42:54.6374844Z ^[[36;1mecho "$HOME/.elan/bin" >> "$GITHUB_PATH"^[[0m
+slot	Install Lean + Mathlib cache	2026-12-22T22:42:54.6375208Z ^[[36;1mgit clone --filter=blob:none https://github.com/leanprover-community/mathlib4 "$HOME/mathlib4"^[[0m
+slot	Install Lean + Mathlib cache	2026-12-22T22:42:54.6375637Z ^[[36;1mgit -C "$HOME/mathlib4" checkout d13f23b723b8a846827a245b89c10fc7d3f11612^[[0m
+slot	Install Lean + Mathlib cache	2026-12-22T22:42:54.6375975Z ^[[36;1mcd "$HOME/mathlib4" && "$HOME/.elan/bin/lake" exe cache get^[[0m
+slot	Install Lean + Mathlib cache	2026-12-22T22:42:54.6402715Z shell: /usr/bin/bash -e {0}
+slot	Install Lean + Mathlib cache	2026-12-22T22:42:54.6403335Z ##[endgroup]
+slot	Install Lean + Mathlib cache	2026-12-22T22:42:54.6710110Z info: downloading installer
+slot	Install Lean + Mathlib cache	2026-12-22T22:42:54.8011737Z info: default toolchain set to 'leanprover/lean4:v4.34.1'
+slot	Install Lean + Mathlib cache	2026-12-22T22:42:54.8074363Z Cloning into '/home/runner/mathlib4'...
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.3249453Z Updating files:   0% (1/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.3296154Z Updating files:   1% (96/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.3353233Z Updating files:   2% (192/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.3392132Z Updating files:   3% (288/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.3428701Z Updating files:   4% (384/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.3468028Z Updating files:   5% (480/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.3508576Z Updating files:   6% (576/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.3553411Z Updating files:   7% (671/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.3590516Z Updating files:   8% (767/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.3637937Z Updating files:   9% (863/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.3691335Z Updating files:  10% (959/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.3746639Z Updating files:  11% (1055/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.3789867Z Updating files:  12% (1151/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.3826084Z Updating files:  13% (1247/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.3862903Z Updating files:  14% (1342/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.3907362Z Updating files:  15% (1438/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.3949027Z Updating files:  16% (1534/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.4014261Z Updating files:  17% (1630/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.4065928Z Updating files:  18% (1726/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.4106200Z Updating files:  19% (1822/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.4165061Z Updating files:  20% (1917/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.4220451Z Updating files:  21% (2013/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.4272950Z Updating files:  22% (2109/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.4322270Z Updating files:  23% (2205/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.4376879Z Updating files:  24% (2301/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.4396528Z Updating files:  25% (2397/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.4437264Z Updating files:  25% (2425/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.4487402Z Updating files:  26% (2493/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.4538308Z Updating files:  27% (2588/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.4596276Z Updating files:  28% (2684/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.4642895Z Updating files:  29% (2780/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.4684396Z Updating files:  30% (2876/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.4722426Z Updating files:  31% (2972/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.4764788Z Updating files:  32% (3068/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.4806731Z Updating files:  33% (3164/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.4853549Z Updating files:  34% (3259/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.4896605Z Updating files:  35% (3355/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.4938166Z Updating files:  36% (3451/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.4982292Z Updating files:  37% (3547/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.5018652Z Updating files:  38% (3643/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.5062569Z Updating files:  39% (3739/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.5122624Z Updating files:  40% (3834/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.5160342Z Updating files:  41% (3930/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.5220906Z Updating files:  42% (4026/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.5282693Z Updating files:  43% (4122/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.5314636Z Updating files:  44% (4218/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.5358677Z Updating files:  45% (4314/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.5392668Z Updating files:  46% (4410/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.5434605Z Updating files:  47% (4505/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.5472025Z Updating files:  48% (4601/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.5512410Z Updating files:  49% (4697/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.5560621Z Updating files:  50% (4793/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.5608175Z Updating files:  51% (4889/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.5665129Z Updating files:  52% (4985/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.5726216Z Updating files:  53% (5081/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.5789885Z Updating files:  54% (5176/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.5843374Z Updating files:  55% (5272/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.5892460Z Updating files:  56% (5368/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.5942729Z Updating files:  57% (5464/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.5991166Z Updating files:  58% (5560/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.6042443Z Updating files:  59% (5656/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.6097862Z Updating files:  60% (5751/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.6152153Z Updating files:  61% (5847/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.6217841Z Updating files:  62% (5943/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.6280986Z Updating files:  63% (6039/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.6347261Z Updating files:  64% (6135/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.6406871Z Updating files:  65% (6231/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.6464442Z Updating files:  66% (6327/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.6525577Z Updating files:  67% (6422/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.6576196Z Updating files:  68% (6518/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.6675136Z Updating files:  69% (6614/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.6722635Z Updating files:  70% (6710/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.6766802Z Updating files:  71% (6806/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.6824230Z Updating files:  72% (6902/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.6877072Z Updating files:  73% (6998/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.6932103Z Updating files:  74% (7093/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.6979862Z Updating files:  75% (7189/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.7029511Z Updating files:  76% (7285/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.7082005Z Updating files:  77% (7381/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.7137163Z Updating files:  78% (7477/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.7179005Z Updating files:  79% (7573/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.7225705Z Updating files:  80% (7668/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.7280408Z Updating files:  81% (7764/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.7327445Z Updating files:  82% (7860/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.7363750Z Updating files:  83% (7956/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.7408723Z Updating files:  84% (8052/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.7453756Z Updating files:  85% (8148/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.7500247Z Updating files:  86% (8244/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.7549606Z Updating files:  87% (8339/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.7591993Z Updating files:  88% (8435/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.7648108Z Updating files:  89% (8531/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.7701965Z Updating files:  90% (8627/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.7755209Z Updating files:  91% (8723/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.7809937Z Updating files:  92% (8819/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.7862551Z Updating files:  93% (8915/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.7888308Z Updating files:  94% (9010/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.7913538Z Updating files:  95% (9106/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.7937542Z Updating files:  96% (9202/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.7962293Z Updating files:  97% (9298/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.7989663Z Updating files:  98% (9394/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.8047570Z Updating files:  99% (9490/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.8047915Z Updating files: 100% (9585/9585)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:08.8048201Z Updating files: 100% (9585/9585), done.
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:17.4915217Z Note: switching to 'd13f23b723b8a846827a245b89c10fc7d3f11612'.
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:17.4915625Z 
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:17.4915826Z You are in 'detached HEAD' state. You can look around, make experimental
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:17.4916306Z changes and commit them, and you can discard any commits you make in this
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:17.4916805Z state without impacting any branches by switching back to a branch.
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:17.4917059Z 
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:17.4917230Z If you want to create a new branch to retain commits you create, you may
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:17.4917637Z do so (now or later) by using -c with the switch command. Example:
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:17.4917864Z 
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:17.4917968Z   git switch -c <new-branch-name>
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:17.4918340Z 
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:17.4918436Z Or undo this operation with:
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:17.4918579Z 
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:17.4918651Z   git switch -
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:17.4918761Z 
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:17.4918941Z Turn off this advice by setting config variable advice.detachedHead to false
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:17.4919211Z 
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:17.4919337Z HEAD is now at d13f23b723 chore: bump toolchain to v4.34.1
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:17.9147541Z info: downloading https://releases.lean-lang.org/lean4/v4.34.1/lean-4.34.1-linux.tar.zst
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:22.8448663Z info: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.34.1
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:29.7873732Z info: plausible: cloning https://github.com/leanprover-community/plausible
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:30.0975690Z info: plausible: checking out revision '118aa17ee84656b8bd727fef7c458ee8c833385c'
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:30.1142174Z info: LeanSearchClient: cloning https://github.com/leanprover-community/LeanSearchClient
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:30.3424804Z info: LeanSearchClient: checking out revision 'ddf04cf3949fa556442341e87d47f9f6e6074707'
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:30.3558665Z info: importGraph: cloning https://github.com/leanprover-community/import-graph
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:30.7252231Z info: importGraph: checking out revision 'e928b72544873815af278d38681b31c0293588e3'
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:30.7439044Z info: proofwidgets: cloning https://github.com/leanprover-community/ProofWidgets4
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:31.1987454Z info: proofwidgets: checking out revision '106ff4fafc74ef4ac99d81dbf3ab399118f497a5'
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:31.7099034Z info: aesop: cloning https://github.com/leanprover-community/aesop
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:32.3724248Z info: aesop: checking out revision '355695d523e41d0554926416cba2a2b3544fbbc9'
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:32.3901114Z info: Qq: cloning https://github.com/leanprover-community/quote4
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:32.8889907Z info: Qq: checking out revision '6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259'
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:32.9117117Z info: batteries: cloning https://github.com/leanprover-community/batteries
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:35.4179240Z info: batteries: checking out revision 'f2effa3d803fda822b1f97b806c47cf2adfbcbc2'
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:35.4434731Z info: Cli: cloning https://github.com/leanprover/lean4-cli
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:35.6400639Z info: Cli: checking out revision 'e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204'
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:35.9534400Z ✔ [4/42] Built Cache.Cli (285ms)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:36.0554660Z ✔ [5/42] Built Cache.Lean (324ms)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:36.1526205Z ✔ [6/42] Built Cache.Cli:c.o (117ms)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:36.1526569Z ✔ [7/42] Built Cache.Lean:c.o (136ms)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:36.2528095Z ✔ [8/42] Built Cache.Env (365ms)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:36.3529983Z ✔ [9/42] Built Cache.Env:c.o (149ms)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:36.5531655Z ✔ [10/42] Built Cache.Infra (322ms)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:36.6533847Z ✔ [11/42] Built Batteries.Tactic.OpenPrivate (771ms)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:36.7535477Z ✔ [12/42] Built Cache.Infra:c.o (185ms)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:37.5545062Z ✔ [13/42] Built Batteries.Tactic.OpenPrivate:c.o (959ms)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:37.6545590Z ✔ [14/42] Built Cache.IO (1.0s)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:38.1554257Z ✔ [15/42] Built Cache.Hashing (544ms)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:38.5558756Z ✔ [16/42] Built Cache.Hashing:c.o (397ms)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:38.8563153Z ✔ [17/42] Built Cache.IO:c.o (1.2s)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:39.6570502Z ✔ [18/42] Built Cache.Requests (1.4s)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:40.0625730Z ✔ [19/42] Built Cache.Marker (413ms)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:40.1604438Z ✔ [20/42] Built Cache.Marker:c.o (114ms)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:40.6595229Z ✔ [21/42] Built Cache.Upload.Dest (567ms)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:40.7625050Z ✔ [22/42] Built Cache.Query (716ms)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:40.7665661Z ✔ [23/42] Built Cache.Upload.Dest:c.o (172ms)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:41.0607815Z ✔ [24/42] Built Cache.Query:c.o (312ms)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:41.3611623Z ✔ [25/42] Built Cache.Upload.Rclone (729ms)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:41.4634343Z ✔ [26/42] Built Cache.Upload.Curl (687ms)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:41.5694391Z ✔ [27/42] Built Cache.Upload.Rclone:c.o (203ms)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:41.6669324Z ✔ [28/42] Built Cache.Upload.Curl:c.o (233ms)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:41.8688509Z ✔ [29/42] Built Cache.Warning (768ms)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:42.1681650Z ✔ [30/42] Built Cache.Upload.Azure (658ms)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:42.1683622Z ✔ [31/42] Built Cache.Warning:c.o (265ms)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:42.3678790Z ✔ [32/42] Built Cache.Requests:c.o (2.7s)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:42.3679184Z ✔ [33/42] Built Cache.Upload.Azure:c.o (120ms)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:42.4678435Z ✔ [34/42] Built Cache.Upload.S3 (742ms)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:42.6683233Z ✔ [35/42] Built Cache.Upload.S3:c.o (233ms)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:42.8683109Z ✔ [36/42] Built Cache.Upload.Defs (395ms)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:42.9685129Z ✔ [37/42] Built Cache.Upload.Defs:c.o (105ms)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:43.1694822Z ✔ [38/42] Built Cache.Upload (367ms)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:43.2688032Z ✔ [39/42] Built Cache.Upload:c.o (80ms)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:43.9695415Z ✔ [40/42] Built Cache.Main (797ms)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:44.6705692Z ✔ [41/42] Built Cache.Main:c.o (665ms)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:45.2713803Z ✔ [42/42] Built cache:exe (625ms)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:46.6460610Z Current branch: HEAD
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:46.6461083Z Using cache from origin: (some leanprover-community/mathlib4)
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:46.6461566Z Attempting to download 8908 file(s) from leanprover-community/mathlib4 cache at https://cache.mathlib.org/mathlib4-master
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:46.7609283Z 
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:46.8634731Z Downloaded: 1 file(s) [attempted 1/8908 = 0%, 144 KB/s], Decompressed: 0
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:46.9714094Z Downloaded: 144 file(s) [attempted 144/8908 = 1%, 4151 KB/s], Decompressed: 2
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:47.1157958Z Downloaded: 300 file(s) [attempted 300/8908 = 3%, 6881 KB/s], Decompressed: 41
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:47.2160905Z Downloaded: 467 file(s) [attempted 467/8908 = 5%, 537 KB/s], Decompressed: 41
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:47.3162368Z Downloaded: 643 file(s) [attempted 643/8908 = 7%, 3691 KB/s], Decompressed: 41
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:47.4184248Z Downloaded: 810 file(s) [attempted 810/8908 = 9%, 4042 KB/s], Decompressed: 202
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:47.5444155Z Downloaded: 918 file(s) [attempted 918/8908 = 10%, 323 KB/s], Decompressed: 202
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:47.6494868Z Downloaded: 1067 file(s) [attempted 1067/8908 = 11%, 3313 KB/s], Decompressed: 202
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:47.7483289Z Downloaded: 1256 file(s) [attempted 1256/8908 = 14%, 4495 KB/s], Decompressed: 202
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:47.8541004Z Downloaded: 1428 file(s) [attempted 1428/8908 = 16%, 697 KB/s], Decompressed: 202
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:47.9521224Z Downloaded: 1589 file(s) [attempted 1589/8908 = 17%, 889 KB/s], Decompressed: 202
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:48.0644600Z Downloaded: 1747 file(s) [attempted 1747/8908 = 19%, 7134 KB/s], Decompressed: 202
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:48.1770887Z Downloaded: 1916 file(s) [attempted 1916/8908 = 21%, 1323 KB/s], Decompressed: 202
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:48.2794189Z Downloaded: 2042 file(s) [attempted 2042/8908 = 22%, 792 KB/s], Decompressed: 202
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:48.3813942Z Downloaded: 2141 file(s) [attempted 2141/8908 = 24%, 1260 KB/s], Decompressed: 202
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:48.4881581Z Downloaded: 2300 file(s) [attempted 2300/8908 = 25%, 197 KB/s], Decompressed: 202
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:48.6074056Z Downloaded: 2419 file(s) [attempted 2419/8908 = 27%, 717 KB/s], Decompressed: 202
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:48.7067041Z Downloaded: 2604 file(s) [attempted 2604/8908 = 29%, 1070 KB/s], Decompressed: 202
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:48.8073980Z Downloaded: 2780 file(s) [attempted 2780/8908 = 31%, 772 KB/s], Decompressed: 202
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:48.9055448Z Downloaded: 2967 file(s) [attempted 2967/8908 = 33%, 958 KB/s], Decompressed: 202
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:49.0085182Z Downloaded: 3150 file(s) [attempted 3150/8908 = 35%, 3207 KB/s], Decompressed: 810
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:49.1209527Z Downloaded: 3335 file(s) [attempted 3335/8908 = 37%, 589 KB/s], Decompressed: 810
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:49.2266899Z Downloaded: 3429 file(s) [attempted 3429/8908 = 38%, 3122 KB/s], Decompressed: 810
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:49.3307586Z Downloaded: 3550 file(s) [attempted 3550/8908 = 39%, 324 KB/s], Decompressed: 810
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:49.4350254Z Downloaded: 3657 file(s) [attempted 3657/8908 = 41%, 2488 KB/s], Decompressed: 810
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:49.5364191Z Downloaded: 3843 file(s) [attempted 3843/8908 = 43%, 952 KB/s], Decompressed: 810
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:49.6783636Z Downloaded: 4039 file(s) [attempted 4039/8908 = 45%, 2678 KB/s], Decompressed: 810
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:49.7849322Z Downloaded: 4226 file(s) [attempted 4226/8908 = 47%, 4200 KB/s], Decompressed: 810
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:49.8855952Z Downloaded: 4434 file(s) [attempted 4434/8908 = 49%, 2312 KB/s], Decompressed: 810
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:49.9964355Z Downloaded: 4599 file(s) [attempted 4599/8908 = 51%, 4280 KB/s], Decompressed: 810
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:50.1015935Z Downloaded: 4731 file(s) [attempted 4731/8908 = 53%, 648 KB/s], Decompressed: 810
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:50.2012396Z Downloaded: 4914 file(s) [attempted 4914/8908 = 55%, 1474 KB/s], Decompressed: 810
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:50.3018498Z Downloaded: 5099 file(s) [attempted 5099/8908 = 57%, 1087 KB/s], Decompressed: 810
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:50.4016073Z Downloaded: 5300 file(s) [attempted 5300/8908 = 59%, 1066 KB/s], Decompressed: 810
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:50.5041407Z Downloaded: 5454 file(s) [attempted 5454/8908 = 61%, 2069 KB/s], Decompressed: 810
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:50.6037244Z Downloaded: 5604 file(s) [attempted 5604/8908 = 62%, 181 KB/s], Decompressed: 810
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:50.7181606Z Downloaded: 5796 file(s) [attempted 5796/8908 = 65%, 3375 KB/s], Decompressed: 810
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:50.8144962Z Downloaded: 5961 file(s) [attempted 5961/8908 = 66%, 186 KB/s], Decompressed: 810
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:50.9148010Z Downloaded: 6093 file(s) [attempted 6093/8908 = 68%, 803 KB/s], Decompressed: 810
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:51.0147681Z Downloaded: 6274 file(s) [attempted 6274/8908 = 70%, 199 KB/s], Decompressed: 810
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:51.1164630Z Downloaded: 6470 file(s) [attempted 6470/8908 = 72%, 4216 KB/s], Decompressed: 810
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:51.2155473Z Downloaded: 6655 file(s) [attempted 6655/8908 = 74%, 2521 KB/s], Decompressed: 810
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:51.3282489Z Downloaded: 6763 file(s) [attempted 6763/8908 = 75%, 1156 KB/s], Decompressed: 810
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:51.4335560Z Downloaded: 6962 file(s) [attempted 6962/8908 = 78%, 519 KB/s], Decompressed: 810
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:51.5413669Z Downloaded: 7064 file(s) [attempted 7064/8908 = 79%, 2094 KB/s], Decompressed: 810
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:51.6672219Z Downloaded: 7229 file(s) [attempted 7229/8908 = 81%, 680 KB/s], Decompressed: 810
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:51.7758513Z Downloaded: 7327 file(s) [attempted 7327/8908 = 82%, 9242 KB/s], Decompressed: 810
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:51.8868630Z Downloaded: 7485 file(s) [attempted 7485/8908 = 84%, 2059 KB/s], Decompressed: 810
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:51.9853663Z Downloaded: 7611 file(s) [attempted 7611/8908 = 85%, 7133 KB/s], Decompressed: 810
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:52.0909801Z Downloaded: 7752 file(s) [attempted 7752/8908 = 87%, 3349 KB/s], Decompressed: 810
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:52.2167211Z Downloaded: 7837 file(s) [attempted 7837/8908 = 87%, 407 KB/s], Decompressed: 810
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:52.3284234Z Downloaded: 7921 file(s) [attempted 7921/8908 = 88%, 594 KB/s], Decompressed: 810
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:52.4324755Z Downloaded: 8052 file(s) [attempted 8052/8908 = 90%, 1058 KB/s], Decompressed: 810
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:52.5318767Z Downloaded: 8150 file(s) [attempted 8150/8908 = 91%, 1265 KB/s], Decompressed: 810
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:52.6380546Z Downloaded: 8230 file(s) [attempted 8230/8908 = 92%, 346 KB/s], Decompressed: 810
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:52.7453906Z Downloaded: 8314 file(s) [attempted 8314/8908 = 93%, 2148 KB/s], Decompressed: 810
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:52.8596492Z Downloaded: 8415 file(s) [attempted 8415/8908 = 94%, 1853 KB/s], Decompressed: 810
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:52.9699801Z Downloaded: 8479 file(s) [attempted 8479/8908 = 95%, 84 KB/s], Decompressed: 810
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:53.1000521Z Downloaded: 8538 file(s) [attempted 8538/8908 = 95%, 1332 KB/s], Decompressed: 810
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:53.2065577Z Downloaded: 8573 file(s) [attempted 8573/8908 = 96%, 385 KB/s], Decompressed: 810
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:53.3054303Z Downloaded: 8641 file(s) [attempted 8641/8908 = 97%, 718 KB/s], Decompressed: 810
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:53.4184312Z Downloaded: 8744 file(s) [attempted 8744/8908 = 98%, 116 KB/s], Decompressed: 810
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:53.5205865Z Downloaded: 8817 file(s) [attempted 8817/8908 = 98%, 585 KB/s], Decompressed: 810
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:53.5313970Z Downloaded: 8890 file(s) [attempted 8890/8908 = 99%, 613 KB/s], Decompressed: 810
+slot	Install Lean + Mathlib cache	2026-12-22T22:43:53.5329857Z Downloaded: 8908 file(s) [attempted 8908/8908 = 100%, 613 KB/s], Decompressed: 810
+slot	Install Lean + Mathlib cache	2026-12-22T22:44:14.4315206Z Decompressed 8908 file(s)
+slot	Install Lean + Mathlib cache	2026-12-22T22:44:14.4315544Z Already decompressed 8908 file(s)
+slot	Install OAI modules	﻿2026-12-22T22:44:14.5334342Z ##[group]Run set -e
+slot	Install OAI modules	2026-12-22T22:44:14.5334628Z ^[[36;1mset -e^[[0m
+slot	Install OAI modules	2026-12-22T22:44:14.5334794Z ^[[36;1mmkdir -p slot-out^[[0m
+slot	Install OAI modules	2026-12-22T22:44:14.5335022Z ^[[36;1mexec > >(tee slot-out/oai.log) 2>&1^[[0m
+slot	Install OAI modules	2026-12-22T22:44:14.5335313Z ^[[36;1m# Upstream layout is lean/OAI/... (local vendored copy strips^[[0m
+slot	Install OAI modules	2026-12-22T22:44:14.5335642Z ^[[36;1m# the lean/ prefix); sparse-materialize only the Beal subtree^[[0m
+slot	Install OAI modules	2026-12-22T22:44:14.5335941Z ^[[36;1m# at the pin instead of a full-tree partial checkout.^[[0m
+slot	Install OAI modules	2026-12-22T22:44:14.5336359Z ^[[36;1mgit clone --filter=blob:none --sparse --no-checkout https://github.com/openai/math "$HOME/oai-lean"^[[0m
+slot	Install OAI modules	2026-12-22T22:44:14.5336795Z ^[[36;1mgit -C "$HOME/oai-lean" sparse-checkout set lean/OAI/NumberTheory/Beal^[[0m
+slot	Install OAI modules	2026-12-22T22:44:14.5337160Z ^[[36;1mgit -C "$HOME/oai-lean" checkout d8a83e95f2784780115951f4e26343f0de305676^[[0m
+slot	Install OAI modules	2026-12-22T22:44:14.5337455Z ^[[36;1mgit -C "$HOME/oai-lean" rev-parse HEAD^[[0m
+slot	Install OAI modules	2026-12-22T22:44:14.5337672Z ^[[36;1mcd "$HOME/oai-lean/lean"^[[0m
+slot	Install OAI modules	2026-12-22T22:44:14.5338000Z ^[[36;1mls OAI/NumberTheory/Beal/Jets.lean OAI/NumberTheory/Beal/Cyclic/Cover.lean^[[0m
+slot	Install OAI modules	2026-12-22T22:44:14.5338401Z ^[[36;1mcat > /tmp/oai.sha256 <<'EOF'^[[0m
+slot	Install OAI modules	2026-12-22T22:44:14.5338762Z ^[[36;1m7a3d0a46c0c7d3a8402868dbeba7ad1b02c6d2ae244a6f21263ce026ecc01020  OAI/NumberTheory/Beal/Cyclic/Cover.lean^[[0m
+slot	Install OAI modules	2026-12-22T22:44:14.5339294Z ^[[36;1mce46f676335b66537c4f83f64feed6fdfa09cf5260a924aa48369f70df6c53a3  OAI/NumberTheory/Beal/Cyclic/Global.lean^[[0m
+slot	Install OAI modules	2026-12-22T22:44:14.5339902Z ^[[36;1m001fa74527532d9ce47412594d3c0bb537d4ecef4820ee58e16ec1f1275ab656  OAI/NumberTheory/Beal/Cyclic/Local.lean^[[0m
+slot	Install OAI modules	2026-12-22T22:44:14.5340423Z ^[[36;1m75af588feef213de2d06bacc78b1280598e0db8e388920cc1243d74e7fa46111  OAI/NumberTheory/Beal/Jets.lean^[[0m
+slot	Install OAI modules	2026-12-22T22:44:14.5340936Z ^[[36;1m87dc03ed000273cd0b98ee63f89e8f1382dfd56927c5a2aec058ad0743e2532f  OAI/NumberTheory/Beal/Jets/Algebra.lean^[[0m
+slot	Install OAI modules	2026-12-22T22:44:14.5341453Z ^[[36;1mc2673061a6b7f4d0a425c3e41a884663c55f51f4d62f3ae3fc65986477d2e925  OAI/NumberTheory/Beal/Jets/Cast.lean^[[0m
+slot	Install OAI modules	2026-12-22T22:44:14.5341988Z ^[[36;1mde840a830d066b0d44fffb408ddcfcfa147bfadcfd911693f4049e487d205a30  OAI/NumberTheory/Beal/Jets/Valuation.lean^[[0m
+slot	Install OAI modules	2026-12-22T22:44:14.5342353Z ^[[36;1mEOF^[[0m
+slot	Install OAI modules	2026-12-22T22:44:14.5342518Z ^[[36;1msha256sum -c /tmp/oai.sha256^[[0m
+slot	Install OAI modules	2026-12-22T22:44:14.5342982Z ^[[36;1mDEPS=$(ls -d "$HOME"/mathlib4/.lake/packages/*/.lake/build/lib/lean 2>/dev/null | paste -sd: -)^[[0m
+slot	Install OAI modules	2026-12-22T22:44:14.5343439Z ^[[36;1mexport LEAN_PATH="$HOME/oai-lean/lean:$HOME/mathlib4/.lake/build/lib/lean${DEPS:+:$DEPS}"^[[0m
+slot	Install OAI modules	2026-12-22T22:44:14.5343889Z ^[[36;1mfor m in Cyclic/Cover Cyclic/Global Jets Cyclic/Local Jets/Valuation Jets/Algebra Jets/Cast; do^[[0m
+slot	Install OAI modules	2026-12-22T22:44:14.5344274Z ^[[36;1m  src="$HOME/oai-lean/lean/OAI/NumberTheory/Beal/$m.lean"^[[0m
+slot	Install OAI modules	2026-12-22T22:44:14.5344530Z ^[[36;1m  echo "building OAI $m"^[[0m
+slot	Install OAI modules	2026-12-22T22:44:14.5344834Z ^[[36;1m  timeout 1800 lean -j1 -s65536 -DautoImplicit=false -R . -o "${src%.lean}.olean" "$src"^[[0m
+slot	Install OAI modules	2026-12-22T22:44:14.5345166Z ^[[36;1m  echo "OAI $m EXIT:0"^[[0m
+slot	Install OAI modules	2026-12-22T22:44:14.5345365Z ^[[36;1mdone^[[0m
+slot	Install OAI modules	2026-12-22T22:44:14.5345621Z ^[[36;1mecho "OAI_LEAN_PATH=$HOME/oai-lean/lean" >> "$GITHUB_ENV"^[[0m
+slot	Install OAI modules	2026-12-22T22:44:14.5345920Z ^[[36;1mecho "oai_rev: d8a83e95f2784780115951f4e26343f0de305676"^[[0m
+slot	Install OAI modules	2026-12-22T22:44:14.5379282Z shell: /usr/bin/bash -e {0}
+slot	Install OAI modules	2026-12-22T22:44:14.5379542Z ##[endgroup]
+slot	Install OAI modules	2026-12-22T22:44:14.5598198Z Cloning into '/home/runner/oai-lean'...
+slot	Install OAI modules	2026-12-22T22:44:16.0862451Z Note: switching to 'd8a83e95f2784780115951f4e26343f0de305676'.
+slot	Install OAI modules	2026-12-22T22:44:16.0862728Z 
+slot	Install OAI modules	2026-12-22T22:44:16.0863167Z You are in 'detached HEAD' state. You can look around, make experimental
+slot	Install OAI modules	2026-12-22T22:44:16.0863512Z changes and commit them, and you can discard any commits you make in this
+slot	Install OAI modules	2026-12-22T22:44:16.0863847Z state without impacting any branches by switching back to a branch.
+slot	Install OAI modules	2026-12-22T22:44:16.0864031Z 
+slot	Install OAI modules	2026-12-22T22:44:16.0864170Z If you want to create a new branch to retain commits you create, you may
+slot	Install OAI modules	2026-12-22T22:44:16.0864479Z do so (now or later) by using -c with the switch command. Example:
+slot	Install OAI modules	2026-12-22T22:44:16.0865004Z 
+slot	Install OAI modules	2026-12-22T22:44:16.0865086Z   git switch -c <new-branch-name>
+slot	Install OAI modules	2026-12-22T22:44:16.0865231Z 
+slot	Install OAI modules	2026-12-22T22:44:16.0865306Z Or undo this operation with:
+slot	Install OAI modules	2026-12-22T22:44:16.0865424Z 
+slot	Install OAI modules	2026-12-22T22:44:16.0865484Z   git switch -
+slot	Install OAI modules	2026-12-22T22:44:16.0865577Z 
+slot	Install OAI modules	2026-12-22T22:44:16.0865727Z Turn off this advice by setting config variable advice.detachedHead to false
+slot	Install OAI modules	2026-12-22T22:44:16.0865928Z 
+slot	Install OAI modules	2026-12-22T22:44:16.0866071Z HEAD is now at d8a83e9 Merge pull request #9 from openai/codex/update-12-14
+slot	Install OAI modules	2026-12-22T22:44:16.0899684Z d8a83e95f2784780115951f4e26343f0de305676
+slot	Install OAI modules	2026-12-22T22:44:16.0922496Z OAI/NumberTheory/Beal/Cyclic/Cover.lean
+slot	Install OAI modules	2026-12-22T22:44:16.0922944Z OAI/NumberTheory/Beal/Jets.lean
+slot	Install OAI modules	2026-12-22T22:44:16.0973033Z OAI/NumberTheory/Beal/Cyclic/Cover.lean: OK
+slot	Install OAI modules	2026-12-22T22:44:16.0973350Z OAI/NumberTheory/Beal/Cyclic/Global.lean: OK
+slot	Install OAI modules	2026-12-22T22:44:16.0973613Z OAI/NumberTheory/Beal/Cyclic/Local.lean: OK
+slot	Install OAI modules	2026-12-22T22:44:16.0973882Z OAI/NumberTheory/Beal/Jets.lean: OK
+slot	Install OAI modules	2026-12-22T22:44:16.0974121Z OAI/NumberTheory/Beal/Jets/Algebra.lean: OK
+slot	Install OAI modules	2026-12-22T22:44:16.0974677Z OAI/NumberTheory/Beal/Jets/Cast.lean: OK
+slot	Install OAI modules	2026-12-22T22:44:16.0974928Z OAI/NumberTheory/Beal/Jets/Valuation.lean: OK
+slot	Install OAI modules	2026-12-22T22:44:16.1011897Z building OAI Cyclic/Cover
+slot	Install OAI modules	2026-12-22T22:44:17.2264958Z OAI Cyclic/Cover EXIT:0
+slot	Install OAI modules	2026-12-22T22:44:17.2265302Z building OAI Cyclic/Global
+slot	Install OAI modules	2026-12-22T22:44:18.3283989Z OAI Cyclic/Global EXIT:0
+slot	Install OAI modules	2026-12-22T22:44:18.3284436Z building OAI Jets
+slot	Install OAI modules	2026-12-22T22:44:19.5888869Z OAI Jets EXIT:0
+slot	Install OAI modules	2026-12-22T22:44:19.5889173Z building OAI Cyclic/Local
+slot	Install OAI modules	2026-12-22T22:44:20.7650483Z OAI Cyclic/Local EXIT:0
+slot	Install OAI modules	2026-12-22T22:44:20.7650829Z building OAI Jets/Valuation
+slot	Install OAI modules	2026-12-22T22:44:22.5496185Z OAI Jets/Valuation EXIT:0
+slot	Install OAI modules	2026-12-22T22:44:22.5496552Z building OAI Jets/Algebra
+slot	Install OAI modules	2026-12-22T22:44:25.1214629Z OAI Jets/Algebra EXIT:0
+slot	Install OAI modules	2026-12-22T22:44:25.1215033Z building OAI Jets/Cast
+slot	Install OAI modules	2026-12-22T22:44:26.3789515Z OAI Jets/Cast EXIT:0
+slot	Install OAI modules	2026-12-22T22:44:26.3791240Z oai_rev: d8a83e95f2784780115951f4e26343f0de305676
+slot	Build repo deps	﻿2026-12-22T22:44:26.3839011Z ##[group]Run set -ef
+slot	Build repo deps	2026-12-22T22:44:26.3839255Z ^[[36;1mset -ef^[[0m
+slot	Build repo deps	2026-12-22T22:44:26.3839428Z ^[[36;1mmkdir -p slot-out^[[0m
+slot	Build repo deps	2026-12-22T22:44:26.3839636Z ^[[36;1mexec > >(tee slot-out/repo-deps.log) 2>&1^[[0m
+slot	Build repo deps	2026-12-22T22:44:26.3839972Z ^[[36;1mset +f  # glob must expand for DEPS (set -f above broke it: smoke 51161470470 Batteries)^[[0m
+slot	Build repo deps	2026-12-22T22:44:26.3840421Z ^[[36;1mDEPS=$(ls -d "$HOME"/mathlib4/.lake/packages/*/.lake/build/lib/lean 2>/dev/null | paste -sd: -)^[[0m
+slot	Build repo deps	2026-12-22T22:44:26.3840743Z ^[[36;1mset -f^[[0m
+slot	Build repo deps	2026-12-22T22:44:26.3841083Z ^[[36;1mexport LEAN_PATH="$GITHUB_WORKSPACE${OAI_LEAN_PATH:+:$OAI_LEAN_PATH}:$HOME/mathlib4/.lake/build/lib/lean${DEPS:+:$DEPS}"^[[0m
+slot	Build repo deps	2026-12-22T22:44:26.3841477Z ^[[36;1mecho "LEAN_PATH: $LEAN_PATH"^[[0m
+slot	Build repo deps	2026-12-22T22:44:26.3841676Z ^[[36;1mfor src in $REPO_DEPS; do^[[0m
+slot	Build repo deps	2026-12-22T22:44:26.3841868Z ^[[36;1m  case "$src" in^[[0m
+slot	Build repo deps	2026-12-22T22:44:26.3842052Z ^[[36;1m    /*|*..*|*[!A-Za-z0-9_./-]*)^[[0m
+slot	Build repo deps	2026-12-22T22:44:26.3842287Z ^[[36;1m      echo "REFUSE repo_dep path: '$src'"; exit 2 ;;^[[0m
+slot	Build repo deps	2026-12-22T22:44:26.3842659Z ^[[36;1m    *.lean) ;;^[[0m
+slot	Build repo deps	2026-12-22T22:44:26.3843070Z ^[[36;1m    *) echo "REFUSE repo_dep must end .lean: '$src'"; exit 2 ;;^[[0m
+slot	Build repo deps	2026-12-22T22:44:26.3843328Z ^[[36;1m  esac^[[0m
+slot	Build repo deps	2026-12-22T22:44:26.3843496Z ^[[36;1m  if ! test -f "$src"; then^[[0m
+slot	Build repo deps	2026-12-22T22:44:26.3843795Z ^[[36;1m    echo "REFUSE repo_dep not found on this ref: '$src'"; exit 2^[[0m
+slot	Build repo deps	2026-12-22T22:44:26.3844045Z ^[[36;1m  fi^[[0m
+slot	Build repo deps	2026-12-22T22:44:26.3844230Z ^[[36;1m  echo "building repo dep $src"^[[0m
+slot	Build repo deps	2026-12-22T22:44:26.3844502Z ^[[36;1m  sha256sum "$src"^[[0m
+slot	Build repo deps	2026-12-22T22:44:26.3844873Z ^[[36;1m  /usr/bin/time -v timeout 1800 lean -j1 -s65536 -o "${src%.lean}.olean" "$src"^[[0m
+slot	Build repo deps	2026-12-22T22:44:26.3845325Z ^[[36;1m  echo "REPO_DEP $src EXIT:0"^[[0m
+slot	Build repo deps	2026-12-22T22:44:26.3845627Z ^[[36;1m  ls -l "${src%.lean}.olean"^[[0m
+slot	Build repo deps	2026-12-22T22:44:26.3845938Z ^[[36;1m  sha256sum "${src%.lean}.olean"^[[0m
+slot	Build repo deps	2026-12-22T22:44:26.3846208Z ^[[36;1mdone^[[0m
+slot	Build repo deps	2026-12-22T22:44:26.3875449Z shell: /usr/bin/bash -e {0}
+slot	Build repo deps	2026-12-22T22:44:26.3875682Z env:
+slot	Build repo deps	2026-12-22T22:44:26.3875880Z   OAI_LEAN_PATH: /home/runner/oai-lean/lean
+slot	Build repo deps	2026-12-22T22:44:26.3876945Z   REPO_DEPS: h2_t20_t21_finite.lean h2_t22_y4096_ext.lean h2_y_mod4_eq2_kill.lean h2_spectral_bridge_full.lean h2_free_kills.lean h2_real_quad_theory1.lean h2_small_unit_and_squares.lean h2_zone5_cuts_and_nagell.lean h2_frontier_62_to_2000_rq.lean h2_closed_small_52.lean quad_ideal_bridge.lean hensel_split.lean h2_trackB_engine.lean small_bases_3_4_7.lean qadic_aligned_jay.lean h2_trackB_ruleB.lean h2_trackB_helpers.lean h2_trackB_closed.lean
+slot	Build repo deps	2026-12-22T22:44:26.3877960Z ##[endgroup]
+slot	Build repo deps	2026-12-22T22:44:26.4021310Z LEAN_PATH: /home/runner/work/goormaghtigh-lean/goormaghtigh-lean:/home/runner/oai-lean/lean:/home/runner/mathlib4/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/proofwidgets/.lake/build/lib/lean
+slot	Build repo deps	2026-12-22T22:44:26.4023477Z building repo dep h2_t20_t21_finite.lean
+slot	Build repo deps	2026-12-22T22:44:26.4036613Z 15395e74dc4212d8467c4bedd9ad9e2996cafb0ba56fc0bfa8f1ad4e6379dd17  h2_t20_t21_finite.lean
+slot	Build repo deps	2026-12-22T22:45:14.6510957Z 	Command being timed: "timeout 1800 lean -j1 -s65536 -o h2_t20_t21_finite.olean h2_t20_t21_finite.lean"
+slot	Build repo deps	2026-12-22T22:45:14.6511623Z 	User time (seconds): 47.93
+slot	Build repo deps	2026-12-22T22:45:14.6511892Z 	System time (seconds): 0.31
+slot	Build repo deps	2026-12-22T22:45:14.6512583Z 	Percent of CPU this job got: 100%
+slot	Build repo deps	2026-12-22T22:45:14.6513624Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:48.24
+slot	Build repo deps	2026-12-22T22:45:14.6514002Z 	Average shared text size (kbytes): 0
+slot	Build repo deps	2026-12-22T22:45:14.6514254Z 	Average unshared data size (kbytes): 0
+slot	Build repo deps	2026-12-22T22:45:14.6514504Z 	Average stack size (kbytes): 0
+slot	Build repo deps	2026-12-22T22:45:14.6515144Z 	Average total size (kbytes): 0
+slot	Build repo deps	2026-12-22T22:45:14.6515395Z 	Maximum resident set size (kbytes): 2436972
+slot	Build repo deps	2026-12-22T22:45:14.6515641Z 	Average resident set size (kbytes): 0
+slot	Build repo deps	2026-12-22T22:45:14.6515886Z 	Major (requiring I/O) page faults: 0
+slot	Build repo deps	2026-12-22T22:45:14.6516137Z 	Minor (reclaiming a frame) page faults: 69672
+slot	Build repo deps	2026-12-22T22:45:14.6516394Z 	Voluntary context switches: 489
+slot	Build repo deps	2026-12-22T22:45:14.6516622Z 	Involuntary context switches: 261
+slot	Build repo deps	2026-12-22T22:45:14.6516842Z 	Swaps: 0
+slot	Build repo deps	2026-12-22T22:45:14.6517012Z 	File system inputs: 0
+slot	Build repo deps	2026-12-22T22:45:14.6517219Z 	File system outputs: 22280
+slot	Build repo deps	2026-12-22T22:45:14.6517422Z 	Socket messages sent: 0
+slot	Build repo deps	2026-12-22T22:45:14.6517626Z 	Socket messages received: 0
+slot	Build repo deps	2026-12-22T22:45:14.6517828Z 	Signals delivered: 0
+slot	Build repo deps	2026-12-22T22:45:14.6518029Z 	Page size (bytes): 4096
+slot	Build repo deps	2026-12-22T22:45:14.6518219Z 	Exit status: 0
+slot	Build repo deps	2026-12-22T22:45:14.6523562Z REPO_DEP h2_t20_t21_finite.lean EXIT:0
+slot	Build repo deps	2026-12-22T22:45:14.6549876Z -rw-r--r-- 1 runner runner 11403896 Dec 22 22:45 h2_t20_t21_finite.olean
+slot	Build repo deps	2026-12-22T22:45:14.6644450Z 1a689fd47101cd86b193aa83e8b94bd8a4bfb843dc37c6b12b7927ba0576c3e3  h2_t20_t21_finite.olean
+slot	Build repo deps	2026-12-22T22:45:14.6647243Z building repo dep h2_t22_y4096_ext.lean
+slot	Build repo deps	2026-12-22T22:45:14.6665130Z 261ab2baff8586ff6cfed02c58b5b51e8fefdb175da849882d5374006449b4d8  h2_t22_y4096_ext.lean
+slot	Build repo deps	2026-12-22T22:45:16.6795620Z 	Command being timed: "timeout 1800 lean -j1 -s65536 -o h2_t22_y4096_ext.olean h2_t22_y4096_ext.lean"
+slot	Build repo deps	2026-12-22T22:45:16.6797117Z 	User time (seconds): 1.79
+slot	Build repo deps	2026-12-22T22:45:16.6797468Z 	System time (seconds): 0.21
+slot	Build repo deps	2026-12-22T22:45:16.6797726Z 	Percent of CPU this job got: 100%
+slot	Build repo deps	2026-12-22T22:45:16.6798028Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:02.01
+slot	Build repo deps	2026-12-22T22:45:16.6798315Z 	Average shared text size (kbytes): 0
+slot	Build repo deps	2026-12-22T22:45:16.6798596Z 	Average unshared data size (kbytes): 0
+slot	Build repo deps	2026-12-22T22:45:16.6798905Z 	Average stack size (kbytes): 0
+slot	Build repo deps	2026-12-22T22:45:16.6799140Z 	Average total size (kbytes): 0
+slot	Build repo deps	2026-12-22T22:45:16.6799411Z 	Maximum resident set size (kbytes): 2088752
+slot	Build repo deps	2026-12-22T22:45:16.6799670Z 	Average resident set size (kbytes): 0
+slot	Build repo deps	2026-12-22T22:45:16.6799903Z 	Major (requiring I/O) page faults: 0
+slot	Build repo deps	2026-12-22T22:45:16.6800122Z 	Minor (reclaiming a frame) page faults: 41847
+slot	Build repo deps	2026-12-22T22:45:16.6800343Z 	Voluntary context switches: 245
+slot	Build repo deps	2026-12-22T22:45:16.6800536Z 	Involuntary context switches: 12
+slot	Build repo deps	2026-12-22T22:45:16.6800717Z 	Swaps: 0
+slot	Build repo deps	2026-12-22T22:45:16.6800863Z 	File system inputs: 0
+slot	Build repo deps	2026-12-22T22:45:16.6801034Z 	File system outputs: 616
+slot	Build repo deps	2026-12-22T22:45:16.6801209Z 	Socket messages sent: 0
+slot	Build repo deps	2026-12-22T22:45:16.6801393Z 	Socket messages received: 0
+slot	Build repo deps	2026-12-22T22:45:16.6801566Z 	Signals delivered: 0
+slot	Build repo deps	2026-12-22T22:45:16.6801731Z 	Page size (bytes): 4096
+slot	Build repo deps	2026-12-22T22:45:16.6801894Z 	Exit status: 0
+slot	Build repo deps	2026-12-22T22:45:16.6802058Z REPO_DEP h2_t22_y4096_ext.lean EXIT:0
+slot	Build repo deps	2026-12-22T22:45:16.6827482Z -rw-r--r-- 1 runner runner 312288 Dec 22 22:45 h2_t22_y4096_ext.olean
+slot	Build repo deps	2026-12-22T22:45:16.6862929Z caec2c0b007b1d76d0de6d3f875545bf33b3edf7215e9ad5eca8100ebbd02d87  h2_t22_y4096_ext.olean
+slot	Build repo deps	2026-12-22T22:45:16.6864944Z building repo dep h2_y_mod4_eq2_kill.lean
+slot	Build repo deps	2026-12-22T22:45:16.6882948Z 7cd498116e8ee102042ea39a68797b80abf8a666cebfb1611228b153718e97a3  h2_y_mod4_eq2_kill.lean
+slot	Build repo deps	2026-12-22T22:45:47.6397184Z h2_y_mod4_eq2_kill.lean:368:39: warning: this tactic is never executed
+slot	Build repo deps	2026-12-22T22:45:47.6397500Z 
+slot	Build repo deps	2026-12-22T22:45:47.6397722Z Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+slot	Build repo deps	2026-12-22T22:45:47.6398095Z h2_y_mod4_eq2_kill.lean:368:39: warning: Unused tactic linter: `ring` does nothing
+slot	Build repo deps	2026-12-22T22:45:47.6398302Z 
+slot	Build repo deps	2026-12-22T22:45:47.6398445Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+slot	Build repo deps	2026-12-22T22:45:47.6401391Z h2_y_mod4_eq2_kill.lean:477:48: warning: Unused tactic linter: `push_cast at hnormα` does nothing
+slot	Build repo deps	2026-12-22T22:45:47.6401653Z 
+slot	Build repo deps	2026-12-22T22:45:47.6401809Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+slot	Build repo deps	2026-12-22T22:45:47.6402182Z h2_y_mod4_eq2_kill.lean:512:83: warning: this tactic is never executed
+slot	Build repo deps	2026-12-22T22:45:47.6402738Z 
+slot	Build repo deps	2026-12-22T22:45:47.6403092Z Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+slot	Build repo deps	2026-12-22T22:45:47.6403474Z h2_y_mod4_eq2_kill.lean:512:83: warning: Unused tactic linter: `ring` does nothing
+slot	Build repo deps	2026-12-22T22:45:47.6403682Z 
+slot	Build repo deps	2026-12-22T22:45:47.6403821Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+slot	Build repo deps	2026-12-22T22:45:47.6404195Z h2_y_mod4_eq2_kill.lean:617:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+slot	Build repo deps	2026-12-22T22:45:47.6404431Z 
+slot	Build repo deps	2026-12-22T22:45:47.6404596Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+slot	Build repo deps	2026-12-22T22:45:47.6404979Z h2_y_mod4_eq2_kill.lean:622:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+slot	Build repo deps	2026-12-22T22:45:47.6405202Z 
+slot	Build repo deps	2026-12-22T22:45:47.6405376Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+slot	Build repo deps	2026-12-22T22:45:47.6405745Z h2_y_mod4_eq2_kill.lean:626:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+slot	Build repo deps	2026-12-22T22:45:47.6405979Z 
+slot	Build repo deps	2026-12-22T22:45:47.6406134Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+slot	Build repo deps	2026-12-22T22:45:47.6406513Z h2_y_mod4_eq2_kill.lean:630:18: warning: Variable name `hsol` is not explicitly referenced.
+slot	Build repo deps	2026-12-22T22:45:47.6406743Z 
+slot	Build repo deps	2026-12-22T22:45:47.6407024Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+slot	Build repo deps	2026-12-22T22:45:47.6407430Z   [apply] _hsol
+slot	Build repo deps	2026-12-22T22:45:47.6407523Z 
+slot	Build repo deps	2026-12-22T22:45:47.6407681Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+slot	Build repo deps	2026-12-22T22:45:47.6408043Z h2_y_mod4_eq2_kill.lean:872:50: warning: This simp argument is unused:
+slot	Build repo deps	2026-12-22T22:45:47.6408282Z   h256z
+slot	Build repo deps	2026-12-22T22:45:47.6408366Z 
+slot	Build repo deps	2026-12-22T22:45:47.6408450Z Hint: Omit it from the simp argument list.
+slot	Build repo deps	2026-12-22T22:45:47.6408784Z   [apply] simp only [ZMod.natCast_mod, Nat.cast_mul, Nat.cast_add, Nat.cast_sub hsub5, Nat.cast_sub hsub1,
+slot	Build repo deps	2026-12-22T22:45:47.6409255Z     Nat.cast_sub hsub2, Nat.cast_sub hsub3, Nat.cast_sub hsub4, Nat.cast_ofNat, Nat.cast_one, h16z, h15z, hyt1sq_z]
+slot	Build repo deps	2026-12-22T22:45:47.6409517Z 
+slot	Build repo deps	2026-12-22T22:45:47.6409672Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+slot	Build repo deps	2026-12-22T22:45:47.6409997Z h2_y_mod4_eq2_kill.lean:883:50: warning: This simp argument is unused:
+slot	Build repo deps	2026-12-22T22:45:47.6410238Z   h256z
+slot	Build repo deps	2026-12-22T22:45:47.6410321Z 
+slot	Build repo deps	2026-12-22T22:45:47.6410400Z Hint: Omit it from the simp argument list.
+slot	Build repo deps	2026-12-22T22:45:47.6410723Z   [apply] simp only [ZMod.natCast_mod, Nat.cast_mul, Nat.cast_add, Nat.cast_sub hsub6, Nat.cast_sub hsub1,
+slot	Build repo deps	2026-12-22T22:45:47.6411176Z     Nat.cast_sub hsub2, Nat.cast_sub hsub3, Nat.cast_sub hsub4, Nat.cast_ofNat, Nat.cast_one, h16z, h15z, hyt1sq_z]
+slot	Build repo deps	2026-12-22T22:45:47.6411437Z 
+slot	Build repo deps	2026-12-22T22:45:47.6411593Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+slot	Build repo deps	2026-12-22T22:45:47.6411957Z h2_y_mod4_eq2_kill.lean:974:62: warning: Variable name `hx` is not explicitly referenced.
+slot	Build repo deps	2026-12-22T22:45:47.6412318Z 
+slot	Build repo deps	2026-12-22T22:45:47.6412600Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+slot	Build repo deps	2026-12-22T22:45:47.6413205Z   [apply] _hx
+slot	Build repo deps	2026-12-22T22:45:47.6413315Z 
+slot	Build repo deps	2026-12-22T22:45:47.6413464Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+slot	Build repo deps	2026-12-22T22:45:47.6413836Z h2_y_mod4_eq2_kill.lean:974:75: warning: Variable name `hy` is not explicitly referenced.
+slot	Build repo deps	2026-12-22T22:45:47.6414061Z 
+slot	Build repo deps	2026-12-22T22:45:47.6414321Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+slot	Build repo deps	2026-12-22T22:45:47.6414716Z   [apply] _hy
+slot	Build repo deps	2026-12-22T22:45:47.6414800Z 
+slot	Build repo deps	2026-12-22T22:45:47.6414954Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+slot	Build repo deps	2026-12-22T22:45:47.6415350Z h2_y_mod4_eq2_kill.lean:1531:25: warning: This simp argument is unused:
+slot	Build repo deps	2026-12-22T22:45:47.6415675Z   Eisen.conj_ω
+slot	Build repo deps	2026-12-22T22:45:47.6415771Z 
+slot	Build repo deps	2026-12-22T22:45:47.6415850Z Hint: Omit it from the simp argument list.
+slot	Build repo deps	2026-12-22T22:45:47.6416115Z   [apply] simp [Eisen.ω, Eisen.ofInt, sq]
+slot	Build repo deps	2026-12-22T22:45:47.6416287Z 
+slot	Build repo deps	2026-12-22T22:45:47.6416431Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+slot	Build repo deps	2026-12-22T22:45:47.6416763Z h2_y_mod4_eq2_kill.lean:1538:25: warning: This simp argument is unused:
+slot	Build repo deps	2026-12-22T22:45:47.6417015Z   Eisen.conj_ω
+slot	Build repo deps	2026-12-22T22:45:47.6417101Z 
+slot	Build repo deps	2026-12-22T22:45:47.6417191Z Hint: Omit it from the simp argument list.
+slot	Build repo deps	2026-12-22T22:45:47.6417434Z   [apply] simp [Eisen.ω, Eisen.ofInt, sq]
+slot	Build repo deps	2026-12-22T22:45:47.6417560Z 
+slot	Build repo deps	2026-12-22T22:45:47.6417712Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+slot	Build repo deps	2026-12-22T22:45:47.6418083Z h2_y_mod4_eq2_kill.lean:1511:41: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+slot	Build repo deps	2026-12-22T22:45:47.6418320Z 
+slot	Build repo deps	2026-12-22T22:45:47.6418481Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+slot	Build repo deps	2026-12-22T22:45:47.6418914Z 'GoormaghtighH2YMod4Eq2.h2_y_mod4_eq2_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+slot	Build repo deps	2026-12-22T22:45:47.7175621Z 	Command being timed: "timeout 1800 lean -j1 -s65536 -o h2_y_mod4_eq2_kill.olean h2_y_mod4_eq2_kill.lean"
+slot	Build repo deps	2026-12-22T22:45:47.7176432Z 	User time (seconds): 30.48
+slot	Build repo deps	2026-12-22T22:45:47.7176637Z 	System time (seconds): 0.57
+slot	Build repo deps	2026-12-22T22:45:47.7176852Z 	Percent of CPU this job got: 100%
+slot	Build repo deps	2026-12-22T22:45:47.7177103Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:31.02
+slot	Build repo deps	2026-12-22T22:45:47.7177384Z 	Average shared text size (kbytes): 0
+slot	Build repo deps	2026-12-22T22:45:47.7177641Z 	Average unshared data size (kbytes): 0
+slot	Build repo deps	2026-12-22T22:45:47.7178105Z 	Average stack size (kbytes): 0
+slot	Build repo deps	2026-12-22T22:45:47.7178337Z 	Average total size (kbytes): 0
+slot	Build repo deps	2026-12-22T22:45:47.7178583Z 	Maximum resident set size (kbytes): 4151220
+slot	Build repo deps	2026-12-22T22:45:47.7178899Z 	Average resident set size (kbytes): 0
+slot	Build repo deps	2026-12-22T22:45:47.7179187Z 	Major (requiring I/O) page faults: 0
+slot	Build repo deps	2026-12-22T22:45:47.7179721Z 	Minor (reclaiming a frame) page faults: 116492
+slot	Build repo deps	2026-12-22T22:45:47.7180060Z 	Voluntary context switches: 4420
+slot	Build repo deps	2026-12-22T22:45:47.7180350Z 	Involuntary context switches: 216
+slot	Build repo deps	2026-12-22T22:45:47.7180606Z 	Swaps: 0
+slot	Build repo deps	2026-12-22T22:45:47.7180896Z 	File system inputs: 0
+slot	Build repo deps	2026-12-22T22:45:47.7181130Z 	File system outputs: 16840
+slot	Build repo deps	2026-12-22T22:45:47.7181592Z 	Socket messages sent: 0
+slot	Build repo deps	2026-12-22T22:45:47.7181902Z 	Socket messages received: 0
+slot	Build repo deps	2026-12-22T22:45:47.7182277Z 	Signals delivered: 0
+slot	Build repo deps	2026-12-22T22:45:47.7182566Z 	Page size (bytes): 4096
+slot	Build repo deps	2026-12-22T22:45:47.7182997Z 	Exit status: 0
+slot	Build repo deps	2026-12-22T22:45:47.7183358Z REPO_DEP h2_y_mod4_eq2_kill.lean EXIT:0
+slot	Build repo deps	2026-12-22T22:45:47.7260332Z -rw-r--r-- 1 runner runner 8621200 Dec 22 22:45 h2_y_mod4_eq2_kill.olean
+slot	Build repo deps	2026-12-22T22:45:47.7337800Z e483666e7974309f7ba2b6abd6038c945421b5b6e1990c05f066e61a3935a214  h2_y_mod4_eq2_kill.olean
+slot	Build repo deps	2026-12-22T22:45:47.7340596Z building repo dep h2_spectral_bridge_full.lean
+slot	Build repo deps	2026-12-22T22:45:47.7359970Z 0f610e4ad27231f61b76573a06437a268b7bdfa10f6af503e6b18ed70632869f  h2_spectral_bridge_full.lean
+slot	Build repo deps	2026-12-22T22:46:23.6249393Z Try this:
+slot	Build repo deps	2026-12-22T22:46:23.6249730Z   [apply] ring_nf
+slot	Build repo deps	2026-12-22T22:46:23.6250480Z   
+slot	Build repo deps	2026-12-22T22:46:23.6251955Z   The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+slot	Build repo deps	2026-12-22T22:46:23.6252342Z     
+slot	Build repo deps	2026-12-22T22:46:23.6253172Z   Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+slot	Build repo deps	2026-12-22T22:46:23.6253902Z 'GoormaghtighH2Spectral.adapter_inputs_of_sol' depends on axioms: [propext, Classical.choice, Quot.sound]
+slot	Build repo deps	2026-12-22T22:46:23.6254521Z 'GoormaghtighH2Spectral.spectral_ineq' depends on axioms: [propext, Classical.choice, Quot.sound]
+slot	Build repo deps	2026-12-22T22:46:23.6255042Z 'GoormaghtighH2Spectral.t_le_22' depends on axioms: [propext, Classical.choice, Quot.sound]
+slot	Build repo deps	2026-12-22T22:46:23.6255871Z 'GoormaghtighH2Spectral.t_le_21' depends on axioms: [propext, Classical.choice, Quot.sound]
+slot	Build repo deps	2026-12-22T22:46:23.6256421Z 'GoormaghtighH2Spectral.spectral_ineq_branchA' depends on axioms: [propext, Classical.choice, Quot.sound]
+slot	Build repo deps	2026-12-22T22:46:23.6257004Z 'GoormaghtighH2Spectral.y_lt_1800000_of_t_eq_20_branchA' depends on axioms: [propext, Classical.choice, Quot.sound]
+slot	Build repo deps	2026-12-22T22:46:23.6257650Z 'GoormaghtighH2Spectral.y_lt_12800_of_t_eq_21_branchA' depends on axioms: [propext, Classical.choice, Quot.sound]
+slot	Build repo deps	2026-12-22T22:46:23.6258216Z 'GoormaghtighH2Spectral.spectral_ineq_of_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+slot	Build repo deps	2026-12-22T22:46:23.6258822Z 'GoormaghtighH2Spectral.t_le_22_of_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+slot	Build repo deps	2026-12-22T22:46:23.6259355Z 'GoormaghtighH2Spectral.t_le_21_of_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+slot	Build repo deps	2026-12-22T22:46:23.6259876Z 'GoormaghtighH2Spectral.log_y_of_sol' depends on axioms: [propext, Classical.choice, Quot.sound]
+slot	Build repo deps	2026-12-22T22:46:23.6260418Z 'GoormaghtighH2Spectral.gain_finite_of_sol' depends on axioms: [propext, Classical.choice, Quot.sound]
+slot	Build repo deps	2026-12-22T22:46:23.6260952Z 'GoormaghtighH2Spectral.envelope_of_sol' depends on axioms: [propext, Classical.choice, Quot.sound]
+slot	Build repo deps	2026-12-22T22:46:23.6261486Z 'GoormaghtighH2Spectral.arch_of_sol' depends on axioms: [propext, Classical.choice, Quot.sound]
+slot	Build repo deps	2026-12-22T22:46:23.6262059Z 'GoormaghtighH2Spectral.jexact_sigma_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+slot	Build repo deps	2026-12-22T22:46:23.6262592Z 'GoormaghtighH2Spectral.active_y_of_sol' depends on axioms: [propext, Classical.choice, Quot.sound]
+slot	Build repo deps	2026-12-22T22:46:23.6263286Z 'GoormaghtighH2Spectral.jexact_sigma_a1_b1' depends on axioms: [propext, Classical.choice, Quot.sound]
+slot	Build repo deps	2026-12-22T22:46:23.6263814Z 'GoormaghtighH2Spectral.three_X_of_sol' depends on axioms: [propext, Classical.choice, Quot.sound]
+slot	Build repo deps	2026-12-22T22:46:23.6264349Z 'GoormaghtighH2Spectral.other_of_sol' depends on axioms: [propext, Classical.choice, Quot.sound]
+slot	Build repo deps	2026-12-22T22:46:23.6264898Z 'GoormaghtighH2Spectral.inactive_N_of_sol' depends on axioms: [propext, Classical.choice, Quot.sound]
+slot	Build repo deps	2026-12-22T22:46:23.6265418Z 'GoormaghtighH2Spectral.light_D_of_sol' depends on axioms: [propext, Classical.choice, Quot.sound]
+slot	Build repo deps	2026-12-22T22:46:23.6265986Z 'GoormaghtighH2Spectral.primeSum_lower_of_sol' depends on axioms: [propext, Classical.choice, Quot.sound]
+slot	Build repo deps	2026-12-22T22:46:23.6266553Z 'GoormaghtighH2Spectral.adapter_inputs_of_sol' depends on axioms: [propext, Classical.choice, Quot.sound]
+slot	Build repo deps	2026-12-22T22:46:23.6267076Z 'GoormaghtighH2Spectral.t_le_22' depends on axioms: [propext, Classical.choice, Quot.sound]
+slot	Build repo deps	2026-12-22T22:46:23.6267622Z 'GoormaghtighH2Spectral.t_le_21' depends on axioms: [propext, Classical.choice, Quot.sound]
+slot	Build repo deps	2026-12-22T22:46:23.6268131Z h2_spectral_bridge_full.lean:3170:29: warning: Unused tactic linter: `ring` does nothing
+slot	Build repo deps	2026-12-22T22:46:23.6268391Z 
+slot	Build repo deps	2026-12-22T22:46:23.6268612Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+slot	Build repo deps	2026-12-22T22:46:23.6269153Z h2_spectral_bridge_full.lean:3170:29: warning: this tactic is never executed
+slot	Build repo deps	2026-12-22T22:46:23.6269373Z 
+slot	Build repo deps	2026-12-22T22:46:23.6269563Z Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+slot	Build repo deps	2026-12-22T22:46:23.6270022Z h2_spectral_bridge_full.lean:3255:29: warning: Unused tactic linter: `ring` does nothing
+slot	Build repo deps	2026-12-22T22:46:23.6270286Z 
+slot	Build repo deps	2026-12-22T22:46:23.6270446Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+slot	Build repo deps	2026-12-22T22:46:23.6270860Z h2_spectral_bridge_full.lean:3255:29: warning: this tactic is never executed
+slot	Build repo deps	2026-12-22T22:46:23.6271123Z 
+slot	Build repo deps	2026-12-22T22:46:23.6271297Z Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+slot	Build repo deps	2026-12-22T22:46:23.7061020Z 	Command being timed: "timeout 1800 lean -j1 -s65536 -o h2_spectral_bridge_full.olean h2_spectral_bridge_full.lean"
+slot	Build repo deps	2026-12-22T22:46:23.7062363Z 	User time (seconds): 35.41
+slot	Build repo deps	2026-12-22T22:46:23.7063215Z 	System time (seconds): 0.59
+slot	Build repo deps	2026-12-22T22:46:23.7063575Z 	Percent of CPU this job got: 100%
+slot	Build repo deps	2026-12-22T22:46:23.7063990Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:35.96
+slot	Build repo deps	2026-12-22T22:46:23.7064380Z 	Average shared text size (kbytes): 0
+slot	Build repo deps	2026-12-22T22:46:23.7064756Z 	Average unshared data size (kbytes): 0
+slot	Build repo deps	2026-12-22T22:46:23.7065129Z 	Average stack size (kbytes): 0
+slot	Build repo deps	2026-12-22T22:46:23.7065475Z 	Average total size (kbytes): 0
+slot	Build repo deps	2026-12-22T22:46:23.7065807Z 	Maximum resident set size (kbytes): 4464640
+slot	Build repo deps	2026-12-22T22:46:23.7066149Z 	Average resident set size (kbytes): 0
+slot	Build repo deps	2026-12-22T22:46:23.7066452Z 	Major (requiring I/O) page faults: 0
+slot	Build repo deps	2026-12-22T22:46:23.7066749Z 	Minor (reclaiming a frame) page faults: 91996
+slot	Build repo deps	2026-12-22T22:46:23.7067072Z 	Voluntary context switches: 6769
+slot	Build repo deps	2026-12-22T22:46:23.7067406Z 	Involuntary context switches: 243
+slot	Build repo deps	2026-12-22T22:46:23.7067711Z 	Swaps: 0
+slot	Build repo deps	2026-12-22T22:46:23.7068059Z 	File system inputs: 0
+slot	Build repo deps	2026-12-22T22:46:23.7068368Z 	File system outputs: 15864
+slot	Build repo deps	2026-12-22T22:46:23.7068701Z 	Socket messages sent: 0
+slot	Build repo deps	2026-12-22T22:46:23.7068950Z 	Socket messages received: 0
+slot	Build repo deps	2026-12-22T22:46:23.7069172Z 	Signals delivered: 0
+slot	Build repo deps	2026-12-22T22:46:23.7069505Z 	Page size (bytes): 4096
+slot	Build repo deps	2026-12-22T22:46:23.7069748Z 	Exit status: 0
+slot	Build repo deps	2026-12-22T22:46:23.7070001Z REPO_DEP h2_spectral_bridge_full.lean EXIT:0
+slot	Build repo deps	2026-12-22T22:46:23.7093853Z -rw-r--r-- 1 runner runner 8120952 Dec 22 22:46 h2_spectral_bridge_full.olean
+slot	Build repo deps	2026-12-22T22:46:23.7169337Z 41fd519e78615fceccb9ffb785f689a6296574c61d1c2088e8a9a8422416fa9e  h2_spectral_bridge_full.olean
+slot	Build repo deps	2026-12-22T22:46:23.7171473Z building repo dep h2_free_kills.lean
+slot	Build repo deps	2026-12-22T22:46:23.7189126Z a206c2ad71d04b54c9a641340e1bde758953e254a3b8b6cd1bf28490f4c10894  h2_free_kills.lean
+slot	Build repo deps	2026-12-22T22:46:26.3350517Z h2_free_kills.lean:83:2: warning: Try this: 
+slot	Build repo deps	2026-12-22T22:46:26.3351246Z   haveI̵
+slot	Build repo deps	2026-12-22T22:46:26.3351356Z 
+slot	Build repo deps	2026-12-22T22:46:26.3351528Z The goal is a proposition, so `have` is preferred over `haveI`.
+slot	Build repo deps	2026-12-22T22:46:26.3352004Z The difference between `have` and `haveI` is that `haveI` inlines the value.
+slot	Build repo deps	2026-12-22T22:46:26.3352419Z But this is not relevant for proofs because of proof irrelevance.
+slot	Build repo deps	2026-12-22T22:46:26.3352690Z 
+slot	Build repo deps	2026-12-22T22:46:26.3353113Z Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+slot	Build repo deps	2026-12-22T22:46:26.3353615Z 'GoormaghtighH2Free.repunit_even_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+slot	Build repo deps	2026-12-22T22:46:26.3354138Z 'GoormaghtighH2Free.h2_quad_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+slot	Build repo deps	2026-12-22T22:46:26.3354657Z 'GoormaghtighH2Free.h2_even_y' depends on axioms: [propext, Classical.choice, Quot.sound]
+slot	Build repo deps	2026-12-22T22:46:26.3355150Z 'GoormaghtighH2Free.h2_not_mod_three_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+slot	Build repo deps	2026-12-22T22:46:26.3355698Z 'GoormaghtighH2Free.h2_odd_t_of_mod_three_eq_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+slot	Build repo deps	2026-12-22T22:46:26.3356235Z 'GoormaghtighH2Free.h2_nine_not_dvd_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+slot	Build repo deps	2026-12-22T22:46:26.3356971Z 'GoormaghtighH2Free.h2_sub_one_not_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+slot	Build repo deps	2026-12-22T22:46:26.3798993Z 	Command being timed: "timeout 1800 lean -j1 -s65536 -o h2_free_kills.olean h2_free_kills.lean"
+slot	Build repo deps	2026-12-22T22:46:26.3799650Z 	User time (seconds): 2.42
+slot	Build repo deps	2026-12-22T22:46:26.3800144Z 	System time (seconds): 0.24
+slot	Build repo deps	2026-12-22T22:46:26.3800475Z 	Percent of CPU this job got: 100%
+slot	Build repo deps	2026-12-22T22:46:26.3800833Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:02.66
+slot	Build repo deps	2026-12-22T22:46:26.3801160Z 	Average shared text size (kbytes): 0
+slot	Build repo deps	2026-12-22T22:46:26.3801461Z 	Average unshared data size (kbytes): 0
+slot	Build repo deps	2026-12-22T22:46:26.3801754Z 	Average stack size (kbytes): 0
+slot	Build repo deps	2026-12-22T22:46:26.3802039Z 	Average total size (kbytes): 0
+slot	Build repo deps	2026-12-22T22:46:26.3802305Z 	Maximum resident set size (kbytes): 2117412
+slot	Build repo deps	2026-12-22T22:46:26.3802893Z 	Average resident set size (kbytes): 0
+slot	Build repo deps	2026-12-22T22:46:26.3803212Z 	Major (requiring I/O) page faults: 0
+slot	Build repo deps	2026-12-22T22:46:26.3803731Z 	Minor (reclaiming a frame) page faults: 44914
+slot	Build repo deps	2026-12-22T22:46:26.3804062Z 	Voluntary context switches: 1045
+slot	Build repo deps	2026-12-22T22:46:26.3804353Z 	Involuntary context switches: 18
+slot	Build repo deps	2026-12-22T22:46:26.3804600Z 	Swaps: 0
+slot	Build repo deps	2026-12-22T22:46:26.3804875Z 	File system inputs: 0
+slot	Build repo deps	2026-12-22T22:46:26.3805123Z 	File system outputs: 2160
+slot	Build repo deps	2026-12-22T22:46:26.3805377Z 	Socket messages sent: 0
+slot	Build repo deps	2026-12-22T22:46:26.3805673Z 	Socket messages received: 0
+slot	Build repo deps	2026-12-22T22:46:26.3805920Z 	Signals delivered: 0
+slot	Build repo deps	2026-12-22T22:46:26.3806176Z 	Page size (bytes): 4096
+slot	Build repo deps	2026-12-22T22:46:26.3806415Z 	Exit status: 0
+slot	Build repo deps	2026-12-22T22:46:26.3806662Z REPO_DEP h2_free_kills.lean EXIT:0
+slot	Build repo deps	2026-12-22T22:46:26.3830116Z -rw-r--r-- 1 runner runner 1103968 Dec 22 22:46 h2_free_kills.olean
+slot	Build repo deps	2026-12-22T22:46:26.3860309Z 9db40ced75b1dfdde9fe2d99e99b4903875725b1ee48943208487a91ab7f5e8c  h2_free_kills.olean
+slot	Build repo deps	2026-12-22T22:46:26.3863274Z building repo dep h2_real_quad_theory1.lean
+slot	Build repo deps	2026-12-22T22:46:26.3880332Z eba4ae3d81ab5c8d415e776fe18a16e623bd24aaa6746c5ba7241ed772286687  h2_real_quad_theory1.lean
+slot	Build repo deps	2026-12-22T22:46:32.2453075Z h2_real_quad_theory1.lean:97:58: warning: Unused tactic linter: `push_cast` does nothing
+slot	Build repo deps	2026-12-22T22:46:32.2453726Z 
+slot	Build repo deps	2026-12-22T22:46:32.2453956Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+slot	Build repo deps	2026-12-22T22:46:32.2454346Z h2_real_quad_theory1.lean:197:2: warning: Try this: 
+slot	Build repo deps	2026-12-22T22:46:32.2454901Z   haveI̵
+slot	Build repo deps	2026-12-22T22:46:32.2455052Z 
+slot	Build repo deps	2026-12-22T22:46:32.2455204Z The goal is a proposition, so `have` is preferred over `haveI`.
+slot	Build repo deps	2026-12-22T22:46:32.2455642Z The difference between `have` and `haveI` is that `haveI` inlines the value.
+slot	Build repo deps	2026-12-22T22:46:32.2456066Z But this is not relevant for proofs because of proof irrelevance.
+slot	Build repo deps	2026-12-22T22:46:32.2456303Z 
+slot	Build repo deps	2026-12-22T22:46:32.2456481Z Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+slot	Build repo deps	2026-12-22T22:46:32.2456977Z h2_real_quad_theory1.lean:542:61: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+slot	Build repo deps	2026-12-22T22:46:32.2457538Z h2_real_quad_theory1.lean:547:25: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+slot	Build repo deps	2026-12-22T22:46:32.2458047Z h2_real_quad_theory1.lean:549:27: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+slot	Build repo deps	2026-12-22T22:46:32.2458530Z h2_real_quad_theory1.lean:505:18: warning: Variable name `heven` is not explicitly referenced.
+slot	Build repo deps	2026-12-22T22:46:32.2458814Z 
+slot	Build repo deps	2026-12-22T22:46:32.2459119Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+slot	Build repo deps	2026-12-22T22:46:32.2459560Z   [apply] _heven
+slot	Build repo deps	2026-12-22T22:46:32.2459725Z 
+slot	Build repo deps	2026-12-22T22:46:32.2459940Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+slot	Build repo deps	2026-12-22T22:46:32.2460448Z 'GoormaghtighH2RealQuad.h2_square_plus_one_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+slot	Build repo deps	2026-12-22T22:46:32.2461048Z 'GoormaghtighH2RealQuad.realQuad_circle_period_kill' depends on axioms: [propext, Classical.choice, Quot.sound]
+slot	Build repo deps	2026-12-22T22:46:32.2461844Z 'GoormaghtighH2RealQuad.h2_square_base_odd_impossible' depends on axioms: [propext, Quot.sound]
+slot	Build repo deps	2026-12-22T22:46:32.2462382Z 'GoormaghtighH2RealQuad.h2_square_base_principal_pos_kill' depends on axioms: [propext, Classical.choice, Quot.sound]
+slot	Build repo deps	2026-12-22T22:46:32.2463175Z 'GoormaghtighH2RealQuad.h2_square_base_principal_neg_kill' depends on axioms: [propext, Classical.choice, Quot.sound]
+slot	Build repo deps	2026-12-22T22:46:32.2934386Z 	Command being timed: "timeout 1800 lean -j1 -s65536 -o h2_real_quad_theory1.olean h2_real_quad_theory1.lean"
+slot	Build repo deps	2026-12-22T22:46:32.2934977Z 	User time (seconds): 5.68
+slot	Build repo deps	2026-12-22T22:46:32.2935323Z 	System time (seconds): 0.23
+slot	Build repo deps	2026-12-22T22:46:32.2935690Z 	Percent of CPU this job got: 100%
+slot	Build repo deps	2026-12-22T22:46:32.2936048Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:05.90
+slot	Build repo deps	2026-12-22T22:46:32.2936552Z 	Average shared text size (kbytes): 0
+slot	Build repo deps	2026-12-22T22:46:32.2936969Z 	Average unshared data size (kbytes): 0
+slot	Build repo deps	2026-12-22T22:46:32.2937605Z 	Average stack size (kbytes): 0
+slot	Build repo deps	2026-12-22T22:46:32.2937950Z 	Average total size (kbytes): 0
+slot	Build repo deps	2026-12-22T22:46:32.2938263Z 	Maximum resident set size (kbytes): 2171832
+slot	Build repo deps	2026-12-22T22:46:32.2938625Z 	Average resident set size (kbytes): 0
+slot	Build repo deps	2026-12-22T22:46:32.2938958Z 	Major (requiring I/O) page faults: 0
+slot	Build repo deps	2026-12-22T22:46:32.2939319Z 	Minor (reclaiming a frame) page faults: 47978
+slot	Build repo deps	2026-12-22T22:46:32.2939705Z 	Voluntary context switches: 3083
+slot	Build repo deps	2026-12-22T22:46:32.2940031Z 	Involuntary context switches: 27
+slot	Build repo deps	2026-12-22T22:46:32.2940380Z 	Swaps: 0
+slot	Build repo deps	2026-12-22T22:46:32.2940639Z 	File system inputs: 0
+slot	Build repo deps	2026-12-22T22:46:32.2940905Z 	File system outputs: 6000
+slot	Build repo deps	2026-12-22T22:46:32.2941177Z 	Socket messages sent: 0
+slot	Build repo deps	2026-12-22T22:46:32.2941426Z 	Socket messages received: 0
+slot	Build repo deps	2026-12-22T22:46:32.2941685Z 	Signals delivered: 0
+slot	Build repo deps	2026-12-22T22:46:32.2941931Z 	Page size (bytes): 4096
+slot	Build repo deps	2026-12-22T22:46:32.2942145Z 	Exit status: 0
+slot	Build repo deps	2026-12-22T22:46:32.2942424Z REPO_DEP h2_real_quad_theory1.lean EXIT:0
+slot	Build repo deps	2026-12-22T22:46:32.2966545Z -rw-r--r-- 1 runner runner 3068128 Dec 22 22:46 h2_real_quad_theory1.olean
+slot	Build repo deps	2026-12-22T22:46:32.3008362Z 0edddc7b0df56ee957a3e5d897337c6d9abcbdd17547805256a16cbe3fc06898  h2_real_quad_theory1.olean
+slot	Build repo deps	2026-12-22T22:46:32.3010355Z building repo dep h2_small_unit_and_squares.lean
+slot	Build repo deps	2026-12-22T22:46:32.3028155Z e4b82ee83a5292e8cdb9018c52cb748de1bc0501894152b21d659d3fde6887af  h2_small_unit_and_squares.lean
+slot	Build repo deps	2026-12-22T22:46:57.0290918Z h2_small_unit_and_squares.lean:138:26: error(lean.unknownIdentifier): Unknown identifier `sub_dvd_pow_sub_pow`
+slot	Build repo deps	2026-12-22T22:46:57.0291961Z h2_small_unit_and_squares.lean:180:86: warning: Variable name `ht` is not explicitly referenced.
+slot	Build repo deps	2026-12-22T22:46:57.0292532Z 
+slot	Build repo deps	2026-12-22T22:46:57.0293137Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+slot	Build repo deps	2026-12-22T22:46:57.0293877Z   [apply] _ht
+slot	Build repo deps	2026-12-22T22:46:57.0294023Z 
+slot	Build repo deps	2026-12-22T22:46:57.0294341Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+slot	Build repo deps	2026-12-22T22:46:57.0295042Z h2_small_unit_and_squares.lean:269:59: warning: Variable name `hodd` is not explicitly referenced.
+slot	Build repo deps	2026-12-22T22:46:57.0295455Z 
+slot	Build repo deps	2026-12-22T22:46:57.0295943Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+slot	Build repo deps	2026-12-22T22:46:57.0296678Z   [apply] _hodd
+slot	Build repo deps	2026-12-22T22:46:57.0296883Z 
+slot	Build repo deps	2026-12-22T22:46:57.0297146Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+slot	Build repo deps	2026-12-22T22:46:57.0297940Z h2_small_unit_and_squares.lean:269:74: warning: Variable name `ht` is not explicitly referenced.
+slot	Build repo deps	2026-12-22T22:46:57.0298345Z 
+slot	Build repo deps	2026-12-22T22:46:57.0298882Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+slot	Build repo deps	2026-12-22T22:46:57.0299605Z   [apply] _ht
+slot	Build repo deps	2026-12-22T22:46:57.0299826Z 
+slot	Build repo deps	2026-12-22T22:46:57.0300091Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+slot	Build repo deps	2026-12-22T22:46:57.0301048Z h2_small_unit_and_squares.lean:338:59: warning: Variable name `heven` is not explicitly referenced.
+slot	Build repo deps	2026-12-22T22:46:57.0301487Z 
+slot	Build repo deps	2026-12-22T22:46:57.0301975Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+slot	Build repo deps	2026-12-22T22:46:57.0302698Z   [apply] _heven
+slot	Build repo deps	2026-12-22T22:46:57.0303002Z 
+slot	Build repo deps	2026-12-22T22:46:57.0303275Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+slot	Build repo deps	2026-12-22T22:46:57.0303907Z h2_small_unit_and_squares.lean:338:76: warning: Variable name `ht` is not explicitly referenced.
+slot	Build repo deps	2026-12-22T22:46:57.0304315Z 
+slot	Build repo deps	2026-12-22T22:46:57.0304678Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+slot	Build repo deps	2026-12-22T22:46:57.0305326Z   [apply] _ht
+slot	Build repo deps	2026-12-22T22:46:57.0305505Z 
+slot	Build repo deps	2026-12-22T22:46:57.0305768Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+slot	Build repo deps	2026-12-22T22:46:57.0306807Z h2_small_unit_and_squares.lean:349:49: warning: Unused tactic linter: `push_cast` does nothing
+slot	Build repo deps	2026-12-22T22:46:57.0307176Z 
+slot	Build repo deps	2026-12-22T22:46:57.0307430Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+slot	Build repo deps	2026-12-22T22:46:57.0308053Z h2_small_unit_and_squares.lean:350:53: warning: Unused tactic linter: `push_cast` does nothing
+slot	Build repo deps	2026-12-22T22:46:57.0308451Z 
+slot	Build repo deps	2026-12-22T22:46:57.0308697Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+slot	Build repo deps	2026-12-22T22:46:57.0309359Z h2_small_unit_and_squares.lean:406:61: warning: Variable name `hodd` is not explicitly referenced.
+slot	Build repo deps	2026-12-22T22:46:57.0309791Z 
+slot	Build repo deps	2026-12-22T22:46:57.0310280Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+slot	Build repo deps	2026-12-22T22:46:57.0310985Z   [apply] _hodd
+slot	Build repo deps	2026-12-22T22:46:57.0311129Z 
+slot	Build repo deps	2026-12-22T22:46:57.0311412Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+slot	Build repo deps	2026-12-22T22:46:57.0312067Z h2_small_unit_and_squares.lean:406:76: warning: Variable name `ht` is not explicitly referenced.
+slot	Build repo deps	2026-12-22T22:46:57.0312471Z 
+slot	Build repo deps	2026-12-22T22:46:57.0313066Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+slot	Build repo deps	2026-12-22T22:46:57.0313686Z   [apply] _ht
+slot	Build repo deps	2026-12-22T22:46:57.0313893Z 
+slot	Build repo deps	2026-12-22T22:46:57.0314157Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+slot	Build repo deps	2026-12-22T22:46:57.0314789Z h2_small_unit_and_squares.lean:417:49: warning: Unused tactic linter: `push_cast` does nothing
+slot	Build repo deps	2026-12-22T22:46:57.0315135Z 
+slot	Build repo deps	2026-12-22T22:46:57.0315437Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+slot	Build repo deps	2026-12-22T22:46:57.0316068Z h2_small_unit_and_squares.lean:418:53: warning: Unused tactic linter: `push_cast` does nothing
+slot	Build repo deps	2026-12-22T22:46:57.0316479Z 
+slot	Build repo deps	2026-12-22T22:46:57.0316699Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+slot	Build repo deps	2026-12-22T22:46:57.0317410Z h2_small_unit_and_squares.lean:495:67: warning: Variable name `ht` is not explicitly referenced.
+slot	Build repo deps	2026-12-22T22:46:57.0317864Z 
+slot	Build repo deps	2026-12-22T22:46:57.0318363Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+slot	Build repo deps	2026-12-22T22:46:57.0319084Z   [apply] _ht
+slot	Build repo deps	2026-12-22T22:46:57.0319243Z 
+slot	Build repo deps	2026-12-22T22:46:57.0319529Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+slot	Build repo deps	2026-12-22T22:46:57.0320493Z h2_small_unit_and_squares.lean:754:46: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+slot	Build repo deps	2026-12-22T22:46:57.0321240Z h2_small_unit_and_squares.lean:819:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+slot	Build repo deps	2026-12-22T22:46:57.0322545Z h2_small_unit_and_squares.lean:1010:26: error(lean.invalidField): Invalid field `isCoprime`: The environment does not contain `Eq.isCoprime`, so it is not possible to project the field `isCoprime` from an expression
+slot	Build repo deps	2026-12-22T22:46:57.0323900Z   hnat
+slot	Build repo deps	2026-12-22T22:46:57.0324207Z of type `(p ^ targ).gcd u = 1`
+slot	Build repo deps	2026-12-22T22:46:57.0324708Z h2_small_unit_and_squares.lean:1020:68: warning: Variable name `hs` is not explicitly referenced.
+slot	Build repo deps	2026-12-22T22:46:57.0325115Z 
+slot	Build repo deps	2026-12-22T22:46:58.8500222Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+slot	Build repo deps	2026-12-22T22:46:58.8500814Z   [apply] _hs
+slot	Build repo deps	2026-12-22T22:46:58.8500969Z 
+slot	Build repo deps	2026-12-22T22:46:58.8501192Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+slot	Build repo deps	2026-12-22T22:46:58.8501757Z 'GoormaghtighH2SmallUnit.nagell_dual_number_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+slot	Build repo deps	2026-12-22T22:46:58.8502397Z 'GoormaghtighH2SmallUnit.h2_small_unit_impossible' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+slot	Build repo deps	2026-12-22T22:46:58.8503207Z 'GoormaghtighH2SmallUnit.h2_m2_sub_one_impossible' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+slot	Build repo deps	2026-12-22T22:46:58.8504165Z 'GoormaghtighH2SmallUnit.h2_m2_add_two_impossible' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+slot	Build repo deps	2026-12-22T22:46:58.8504766Z 'GoormaghtighH2SmallUnit.h2_m2_add_three_impossible' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+slot	Build repo deps	2026-12-22T22:46:58.8505378Z 'GoormaghtighH2SmallUnit.h2_square_base_nonprincipal_elim' depends on axioms: [propext,
+slot	Build repo deps	2026-12-22T22:46:58.8505739Z  sorryAx,
+slot	Build repo deps	2026-12-22T22:46:58.8505956Z  Classical.choice,
+slot	Build repo deps	2026-12-22T22:46:58.8506192Z  Quot.sound]
+slot	Build repo deps	2026-12-22T22:46:58.8506572Z 'GoormaghtighH2SmallUnit.h2_square_base_level2_pos_squeeze' depends on axioms: [propext,
+slot	Build repo deps	2026-12-22T22:46:58.8506938Z  sorryAx,
+slot	Build repo deps	2026-12-22T22:46:58.8507156Z  Classical.choice,
+slot	Build repo deps	2026-12-22T22:46:58.8507358Z  Quot.sound]
+slot	Build repo deps	2026-12-22T22:46:58.8507718Z 'GoormaghtighH2SmallUnit.h2_square_base_level2_neg_squeeze' depends on axioms: [propext,
+slot	Build repo deps	2026-12-22T22:46:58.8508099Z  sorryAx,
+slot	Build repo deps	2026-12-22T22:46:58.8508330Z  Classical.choice,
+slot	Build repo deps	2026-12-22T22:46:58.8508539Z  Quot.sound]
+slot	Build repo deps	2026-12-22T22:46:58.8508893Z 'GoormaghtighH2SmallUnit.reduced_forms_count_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+slot	Build repo deps	2026-12-22T22:46:58.9010559Z Command exited with non-zero status 1
+slot	Build repo deps	2026-12-22T22:46:58.9011259Z 	Command being timed: "timeout 1800 lean -j1 -s65536 -o h2_small_unit_and_squares.olean h2_small_unit_and_squares.lean"
+slot	Build repo deps	2026-12-22T22:46:58.9012043Z 	User time (seconds): 26.27
+slot	Build repo deps	2026-12-22T22:46:58.9012431Z 	System time (seconds): 0.34
+slot	Build repo deps	2026-12-22T22:46:58.9012703Z 	Percent of CPU this job got: 100%
+slot	Build repo deps	2026-12-22T22:46:58.9013212Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:26.59
+slot	Build repo deps	2026-12-22T22:46:58.9013514Z 	Average shared text size (kbytes): 0
+slot	Build repo deps	2026-12-22T22:46:58.9013816Z 	Average unshared data size (kbytes): 0
+slot	Build repo deps	2026-12-22T22:46:58.9014079Z 	Average stack size (kbytes): 0
+slot	Build repo deps	2026-12-22T22:46:58.9014321Z 	Average total size (kbytes): 0
+slot	Build repo deps	2026-12-22T22:46:58.9014610Z 	Maximum resident set size (kbytes): 2400032
+slot	Build repo deps	2026-12-22T22:46:58.9014928Z 	Average resident set size (kbytes): 0
+slot	Build repo deps	2026-12-22T22:46:58.9015251Z 	Major (requiring I/O) page faults: 0
+slot	Build repo deps	2026-12-22T22:46:58.9015535Z 	Minor (reclaiming a frame) page faults: 68914
+slot	Build repo deps	2026-12-22T22:46:58.9015808Z 	Voluntary context switches: 3312
+slot	Build repo deps	2026-12-22T22:46:58.9016095Z 	Involuntary context switches: 194
+slot	Build repo deps	2026-12-22T22:46:58.9016342Z 	Swaps: 0
+slot	Build repo deps	2026-12-22T22:46:58.9016554Z 	File system inputs: 0
+slot	Build repo deps	2026-12-22T22:46:58.9016810Z 	File system outputs: 0
+slot	Build repo deps	2026-12-22T22:46:58.9017043Z 	Socket messages sent: 0
+slot	Build repo deps	2026-12-22T22:46:58.9017294Z 	Socket messages received: 0
+slot	Build repo deps	2026-12-22T22:46:58.9017532Z 	Signals delivered: 0
+slot	Build repo deps	2026-12-22T22:46:58.9017803Z 	Page size (bytes): 4096
+slot	Build repo deps	2026-12-22T22:46:58.9018088Z 	Exit status: 1
+slot	Build repo deps	2026-12-22T22:46:58.9036373Z ##[error]Process completed with exit code 1.
+slot	Upload log	﻿2026-12-22T22:46:58.9118969Z ##[group]Run actions/upload-artifact@v4
+slot	Upload log	2026-12-22T22:46:58.9119246Z with:
+slot	Upload log	2026-12-22T22:46:58.9119450Z   name: heavy-slot-log
+slot	Upload log	2026-12-22T22:46:58.9119716Z   path: slot-out/
+slot	Upload log	2026-12-22T22:46:58.9120038Z   if-no-files-found: warn
+slot	Upload log	2026-12-22T22:46:58.9120276Z   compression-level: 6
+slot	Upload log	2026-12-22T22:46:58.9120511Z   overwrite: false
+slot	Upload log	2026-12-22T22:46:58.9120732Z   include-hidden-files: false
+slot	Upload log	2026-12-22T22:46:58.9120987Z env:
+slot	Upload log	2026-12-22T22:46:58.9121210Z   OAI_LEAN_PATH: /home/runner/oai-lean/lean
+slot	Upload log	2026-12-22T22:46:58.9121503Z ##[endgroup]
+slot	Upload log	2026-12-22T22:46:59.0407496Z (node:3089) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+slot	Upload log	2026-12-22T22:46:59.0408100Z (Use `node --trace-deprecation ...` to show where the warning was created)
+slot	Upload log	2026-12-22T22:46:59.0463748Z With the provided path, there will be 2 files uploaded
+slot	Upload log	2026-12-22T22:46:59.0464644Z Artifact name is valid!
+slot	Upload log	2026-12-22T22:46:59.0465024Z Root directory input is valid!
+slot	Upload log	2026-12-22T22:46:59.2600168Z Beginning upload of artifact content to blob storage
+slot	Upload log	2026-12-22T22:46:59.2752538Z (node:3089) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+slot	Upload log	2026-12-22T22:46:59.3013175Z Uploaded bytes 4544
+slot	Upload log	2026-12-22T22:46:59.3185557Z Finished uploading artifact content to blob storage!
+slot	Upload log	2026-12-22T22:46:59.3186663Z SHA256 digest of uploaded artifact zip is 75e0c5eb15e824088c70e5d80739209e56f66f034beefdbdc38d1d43833bcdf7
+slot	Upload log	2026-12-22T22:46:59.3187420Z Finalizing artifact upload
+slot	Upload log	2026-12-22T22:46:59.6441659Z Artifact heavy-slot-log.zip successfully finalized. Artifact ID 17603990021
+slot	Upload log	2026-12-22T22:46:59.6442592Z Artifact heavy-slot-log has been successfully uploaded! Final size is 4544 bytes. Artifact ID is 17603990021
+slot	Upload log	2026-12-22T22:46:59.6448235Z Artifact download URL: https://github.com/JasonSandoz/goormaghtigh-lean/actions/runs/51188301572/artifacts/17603990021
+slot	Post Run actions/checkout@v4	﻿2026-12-22T22:46:59.6631144Z Post job cleanup.
+slot	Post Run actions/checkout@v4	2026-12-22T22:46:59.7306717Z [command]/usr/bin/git version
+slot	Post Run actions/checkout@v4	2026-12-22T22:46:59.7338405Z git version 2.56.1
+slot	Post Run actions/checkout@v4	2026-12-22T22:46:59.7363867Z Temporarily overriding HOME='/home/runner/work/_temp/2cac62dc-3a50-449a-abd7-3e5f0d8b1317' before making global git config changes
+slot	Post Run actions/checkout@v4	2026-12-22T22:46:59.7365131Z Adding repository directory to the temporary git global config as a safe directory
+slot	Post Run actions/checkout@v4	2026-12-22T22:46:59.7367053Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/goormaghtigh-lean/goormaghtigh-lean
+slot	Post Run actions/checkout@v4	2026-12-22T22:46:59.7400151Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+slot	Post Run actions/checkout@v4	2026-12-22T22:46:59.7426359Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+slot	Post Run actions/checkout@v4	2026-12-22T22:46:59.7640151Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+slot	Post Run actions/checkout@v4	2026-12-22T22:46:59.7666823Z http.https://github.com/.extraheader
+slot	Post Run actions/checkout@v4	2026-12-22T22:46:59.7680242Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+slot	Post Run actions/checkout@v4	2026-12-22T22:46:59.7702341Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+slot	Post Run actions/checkout@v4	2026-12-22T22:46:59.7913771Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+slot	Post Run actions/checkout@v4	2026-12-22T22:46:59.7938593Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+slot	Complete job	﻿2026-12-22T22:46:59.8261944Z Cleaning up orphan processes
+slot	Complete job	2026-12-22T22:46:59.8513940Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

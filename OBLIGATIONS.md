@@ -14,6 +14,25 @@ wiring/statement-match owed), OPEN, OPEN-PUBLISHED, VACUOUS
 (field assumes nothing; restate before discharge), DRAFT, SUPERSEDED.
 Owner is a suggested role; no owner is recorded in the repo.
 
+Dated delta 2026-12-22 (lane124+125+126 fold, head `8ff14b7`;
+supersedes lane123-1 delta and unapplied lane126-10 patch where
+conflict): H2 OPEN, closes=0, delta_paid t9 only, 86/60
+unchanged, fields=6, promotions=0. (i) Delta t11/C13 hC
+51180694468/51180700754 EXIT:0 (slot.logs unbanked, harvest-md
+provenance), t14 wiring+FP bin cert EXIT:0, r4(ii) proof
+written unchecked lane126_2 -- no delta row discharged;
+linkage owed, BDF08 waiver-vs-fetch Jason's; t15/t16 margins
+record-level alpha_reverified=0. (ii) t18 A3/D/AS-wiring
+EXIT:0, redundant D EXIT:1 retired, merged+S1c NOT_RUN, cond2
+row unmoved. (iii) Coleman C13 gate 51187575726 EXIT:0 banked,
+L2 audit C13 PASS finite/code, t8 sat3=1 extension; rows 87-97
+OPEN, promotions=0, logD5 blocked. (iv) Pronic wiring/BHV
+consumer 51188284797 EXIT:0 std; Matveev/BHV/seq-bridge labels
+whole. (v) Assembly target never ran, dep7 EXIT:1 at 499dadd,
+dep7b 8ff14b7 unharvested; fields=6. (vi) C19 span 5/6,
+isoUsed=0; killed-arm ledger drafts/lane127_10_status.md.
+Unchecked shards move no row.
+
 Dated delta 2026-12-22 (lane123-1 fold, solve121+moonshot244,
 head `88b7b30`; supersedes lane122 delta below where they
 conflict): H2 OPEN, closes=0, delta_paid t9 only, 86/60

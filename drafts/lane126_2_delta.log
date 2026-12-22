@@ -1,0 +1,7 @@
+head=499dadd
+H20=55835135/15519504 tail=0.023804523860
+exp_prod=21.000155484518 > 21
+gamma_bound=0.577014181003 slack_over_577_1000=1.418e-05
+negative_controls=no_tail_fail weaker_log_fail taylor2_fail as_expected
+RESULT lane126_2_delta gamma_ge=577/1000_le_gamma gammaLog4pi_ge=3108/1000_unconditional r4_ingredient_ii=1 r1_arch_fPole_m1_owed=1 delta_paid=t9_only closes=0
+EXIT:0

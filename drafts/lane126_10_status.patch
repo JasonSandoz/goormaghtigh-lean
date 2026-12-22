@@ -1,0 +1,73 @@
+--- a/STATUS.md
++++ b/STATUS.md
+@@ -1,3 +1,38 @@
++**Lane124+125 fold 2026-12-22 (head `a59798d`; supersedes lane123
++fold below where conflict). H2 OPEN, closes=0, nothing
++solved/uploadable, judgement unchanged ~86%/~60%, delta_paid t9
++only, BridgeInputs fields=6, promotions=0.** Real: delta hC
++kernel-checked t11 51180694468 EXIT:0 (805s, axioms std x8) and
++C13 51180700754 EXIT:0 -- linkage gamma/arch/m1 (+l5/fDom/
++witnessData) still owed, delta_paid does NOT move; t14 wiring
++51184330442 EXIT:0 after decide-freevar fix, and t14 FP bin cert
++51186168777 @d2e1946 EXIT:0 (binAgg=46647789, scaled margin
++726401, axioms std x4, sorryAx=0) -- hTerm/hAgg/hMargin-variant
++linkage owed, no t14 payment. t18: A3 shape 51182627109 EXIT:0
++(conjuncts1-4 only, no RESULT/axioms in slot.log), D disjointness
++51183717631 EXIT:0 (28/28), AS wiring 51183946832 EXIT:0
++(hypotheses at dispatch; merged chunks + S1c still owed -- t18
++cond2 not quotable until merged slot EXIT:0). Coleman t8 cert
++51180705836 EXIT:0 axioms std x8, promotions=0/true_ann=0;
++logD5 NOT obtained (51183863945/51184502318/51184970702 EXIT:1,
++Sage Coleman over extension unsupported; calib mod3^10 exact).
++Poitou lemma 51183161395 EXIT:0 projection-only, axioms_printed=0,
++consumption=0. Killed EXIT:0, C19 span 5/6 gap c5+c6=1 unchanged:
++lane124_c19 union80190, lane124_2 union52488, moonshot251
++reciprocal 26244 + SMT-at-budget, moonshot252 automorphisms all
++t=3..19. Prep/unchecked (gate EXIT:0 != Lean EXIT:0): lane125_5
++r4 log component, lane125_8 pronic shard, lane125_9 fusion shard,
++lane125_6 merged t18 shard, lane124_5/6 delta; pronic_large_t
++still LABELLED (GHA 51183150927/51183932807 EXIT:1, BHV
++complete_all_k sorryAx=1). closed_small_assembly target never
++ran (51182635182/51184339479 EXIT:1 in repo_deps; free_kills:96
+++ real_quad Ring-import fixes in tree, redispatch owed) --
++fields stay 6, never quote 5. Delta margins exact: t15
+++2.488271 / t16 +2.216737 record-level (p,r,e,W) only,
++alpha_reverified=0/sha-bound not in-repo, delta_paid=0, GRH=1
++(supersedes lane114-117 refused/4dp lines below). Audit flags
++F1-F6 + lane126-10: drafts/lane126_10_status.md.**
++
+ **Lane123 fold 2026-12-22: H2 OPEN closes=0 delta_paid t9 only ~86%/~60% judgement. Poitou hC 51171411826 EXIT:0 axioms11/11; delta t11/C13 EXIT:0 (hC/linkage owed); t18 ell5 sat 11/11 EXIT:0; bridge post-apply 51175063366 EXIT:0 fields=6; t18 A2 cond1 EXIT:0. C19 producer+moonshot250 killed EXIT:0 span5/6. Prep: closed_small_assembly/A3/t14 S-witness/Coleman C13 (shadow mod3^8, logD5 owed, promotions=0). Detail drafts/lane123_summary.md; supersedes below where conflict (Poitou not-redispatched, delta dispatched=0).**
+ 
+ # Status — R1_H2
+--- a/OBLIGATIONS.md
++++ b/OBLIGATIONS.md
+@@ -13,6 +13,29 @@
+ wiring/statement-match owed), OPEN, OPEN-PUBLISHED, VACUOUS
+ (field assumes nothing; restate before discharge), DRAFT, SUPERSEDED.
+ Owner is a suggested role; no owner is recorded in the repo.
++
++Dated delta 2026-12-22 (lane124+125 fold, head `a59798d`;
++supersedes lane123-1 delta where conflict): H2 OPEN, closes=0,
++delta_paid t9 only, 86/60 judgement unchanged, fields=6,
++promotions=0. (i) Delta: t11 hC 51180694468 + C13 hC
++51180700754 EXIT:0 axioms std, t14 wiring 51184330442 EXIT:0,
++t14 FP bin cert 51186168777 EXIT:0 (margin_of_binAgg hypotheses
++hTerm/hAgg owed) -- no delta row discharged; linkage
++gamma/arch/m1/l5/fDom/witnessData owed, BDF08 waiver-vs-fetch
++still Jason's. t15 +2.488271/t16 +2.216737 record-level only,
++alpha_reverified=0, supersedes refused-acceptance line below.
++(ii) t18 A3 51182627109 / D 51183717631 / AS-wiring 51183946832
++EXIT:0; merged chunks+S1c owed, cond2 row unmoved. (iii) Coleman
++t8 cert 51180705836 EXIT:0 std x8 discharges no S12 row
++(promotions=0, true_ann=0, rows 87-97 OPEN); logD5 EXIT:1 x3
++unsupported, calib mod3^10 only. (iv) Poitou lemma 51183161395
++EXIT:0 projection-only, consumption=0. (v) C19 producers killed
++EXIT:0 (80190/52488/26244/SMT-budget), span 5/6, isoUsed=0 --
++stale isoUsed=1/kerDimUpper=7 tokens in lane124_10/lane125_3
++logs are superseded, do not quote. (vi) closed_small target
++never ran (repo_dep EXIT:1 x2, fixes in tree, redispatch owed);
++pronic_large_t LABELLED, BHV sorryAx=1 on 51183932807 EXIT:1.
++Unchecked shards (lane125_5/6/8/9, lane124_5/6) move no row.
+ 
+ Dated delta 2026-12-22 (lane123-1 fold, solve121+moonshot244,
+ head `88b7b30`; supersedes lane122 delta below where they

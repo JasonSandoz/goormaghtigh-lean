@@ -1,0 +1,26 @@
+exact_division Z: D0 D3 D7 D9 ok
+row ell=3 p=5 N=603 k=2 m=67 W=201 e=(1, 0) witness_u=[4, 1, 1, 1, 1] witness_v=[1, 1, 2, 4]
+row ell=3 p=5 N=603 k=2 m=67 W=201 e=(1, 1) witness_u=[4, 1, 1, 1, 1] witness_v=[1, 1, 2, 4]
+row ell=3 p=5 N=603 k=2 m=67 W=201 e=(1, 2) witness_u=[4, 1, 1, 1, 1] witness_v=[1, 1, 2, 4]
+row ell=3 p=23 N=268200 k=2 m=29800 W=89400 e=(0, 1) witness_u=[8, 0, 9, 19, 1] witness_v=[1, 22, 18]
+row ell=5 p=17 N=68450 k=2 m=2738 W=13690 e=(1, 0) witness_u=[8, 15, 1, 16, 1] witness_v=[8, 4, 0, 6]
+row ell=5 p=17 N=68450 k=2 m=2738 W=13690 e=(0, 1) witness_u=[8, 15, 1, 16, 1] witness_v=[8, 4, 0, 6]
+row ell=5 p=17 N=68450 k=2 m=2738 W=13690 e=(1, 1) witness_u=[5, 4, 14, 0, 1] witness_v=[2, 4, 12, 8]
+row ell=5 p=17 N=68450 k=2 m=2738 W=13690 e=(1, 2) witness_u=[5, 4, 14, 0, 1] witness_v=[15, 13, 5, 9]
+row ell=5 p=17 N=68450 k=2 m=2738 W=13690 e=(1, 3) witness_u=[8, 15, 1, 16, 1] witness_v=[9, 13, 0, 11]
+row ell=5 p=23 N=268200 k=2 m=10728 W=53640 e=(1, 4) witness_u=[8, 14, 7, 20, 1] witness_v=[3, 11, 11]
+coverage ell=3 lines=[(0, 1), (1, 0), (1, 1), (1, 2)] complete
+coverage ell=5 lines=[(0, 1), (1, 0), (1, 1), (1, 2), (1, 3), (1, 4)] complete
+/home/hatch/miniforge3/envs/sage/lib/python3.12/site-packages/sage/schemes/generic/scheme.py:88: UserWarning: Resolving lazy import SchemeMorphism during startup
+  elif isinstance(X, SchemeMorphism):
+/home/hatch/miniforge3/envs/sage/lib/python3.12/site-packages/sage/categories/schemes.py:146: UserWarning: Resolving lazy import SchemeMorphism during startup
+  if isinstance(x, (SchemeMorphism, Scheme)):
+/home/hatch/miniforge3/envs/sage/lib/python3.12/site-packages/sage/categories/schemes.py:146: UserWarning: Resolving lazy import Scheme during startup
+  if isinstance(x, (SchemeMorphism, Scheme)):
+/home/hatch/miniforge3/envs/sage/lib/python3.12/site-packages/sage/schemes/hyperelliptic_curves/hyperelliptic_finite_field.py:1223: UserWarning: Resolving lazy import pari during startup
+  return ZZ["x"](pari([f, h]).hyperellcharpoly())
+sage_crosscheck witnesses verbatim + N agree
+mutations M1_Wplus1=1 M2_uncovered_line=1 M3_v_mut=1 M4_prime_or_banked_flip=1
+lean_emitted drafts/lane127_6_sat.lean rows=10 unchecked=1 decide_kernel=1 native_decide=0
+RESULT lane127_6_sat t5:s2,Gamma_D0_D3,sat3=1(p5,23,W201/89400),sat5=1(p17,23,W13690/53640),maximal_order_witness=1,H_enumeration=0,lean_cert_emitted_unchecked=1,sage_crosscheck=1,mutations=4/4_detected delta_paid=0 closes=0
+EXIT:0

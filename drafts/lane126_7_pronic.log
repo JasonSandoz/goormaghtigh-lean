@@ -1,0 +1,33 @@
+free_kills96_prime_three=1
+free_kills_no_normnum_prime3=1
+bhv_Q_ne_zero=1
+bhv_line29: `BHVOddLehmerHyp` for odd Lehmer indices `2ℓ + 1 ≥ 31` (`ℓ ≥ 15`), proves
+bhv_line208: structure BHVOddLehmerHyp : Prop where
+bhv_line209: odd_ne_pm_one : ∀ (R Q : ℤ) (ℓ : ℕ),
+bhv_line218: Modulo `BHVOddLehmerHyp` (for `ℓ ≥ 15`), for EVERY pronic base `y = k(k + 1)` (`k ≥ 1`)
+bhv_line220: theorem h2_pronic_complete_all_k (hBHV : BHVOddLehmerHyp) {k ℓ : ℕ} (hk : 1 ≤ k) (hℓ : 1 ≤ ℓ) :
+bhv_line232: have hL := hBHV.odd_ne_pm_one M (y ^ 2) ℓ
+bhv_line249: theorem h2_pronic_quadElt_complete_all_k (hBHV : BHVOddLehmerHyp) {k ℓ : ℕ} {s : ℤ}
+lane124_matveev_label=1
+lane124_bhv_route=1
+lane124_no_sorry=1
+lane124_axioms2=1
+bridge_pronic_field=1
+pronic19_len19=1
+pronic19_all_pronic=1
+pronic19= [72, 132, 156, 240, 272, 380, 420, 552, 600, 756, 812, 992, 1056, 1260, 1332, 1560, 1640, 1892, 1980]
+ks= [8, 11, 12, 15, 16, 19, 20, 23, 24, 27, 28, 31, 32, 35, 36, 39, 40, 43, 44]
+tracked_on_ref= ['drafts/lane124_pronic.lean']
+lane124_on_ref=1
+lane125_on_ref= 0
+head= 499dadd
+RESULT lane126_7_pronic gate_fails= 0 []
+EXIT: 0
+GHA run=51188284797 ref=Goormaghtigh.goormaghtigh_conjecture.R1.H2 head=499dadd conclusion=success
+target=drafts/lane124_pronic.lean repo_deps=quad_ideal_bridge,small_bases_3_4_7,h2_free_kills,hensel_split,qadic_aligned_jay,h2_trackB_engine,h2_trackB_ruleB,h2_pronic_universal,h2_pronic_complete_bhv
+REPO_DEP each EXIT:0 (incl h2_free_kills EXIT:0, h2_pronic_complete_bhv EXIT:0)
+h2_pronic_complete_all_k axioms=[propext,Classical.choice,Quot.sound]
+Lane124Pronic.pronic_large_t_of_matveev axioms=[propext,Quot.sound]
+Lane124Pronic.pronic_large_t_of_bhv axioms=[propext,Classical.choice,Quot.sound]
+slot EXIT:0 sorryAx=0
+artifact_download=FAILED_no_space_tmp_98pct (evidence via gh run view --log)

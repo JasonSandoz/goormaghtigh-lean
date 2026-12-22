@@ -1,0 +1,53 @@
+t=19 kerDim=6 base_span=5/6 gap=c5plusc6 isoUsed=1 kerDimUpper=7 base_coords=[[1, 0, 1, 0, 0, 0], [1, 1, 0, 0, 1, 1], [0, 0, 0, 0, 1, 1], [0, 1, 1, 0, 0, 0], [1, 0, 1, 0, 0, 0], [1, 1, 0, 1, 0, 0], [1, 1, 1, 1, 1, 1]]
+[    8.8s] controls phi=c5+c6 span=5/6 phi(y)=phi(D14)=phi(Phi37)=0
+[   44.7s] stage1 phi_mod4_lemma exhaustive_m23=576 amb_mod2=8 amb_mod4=0 random_invariance_pairs=40
+[  149.5s] stage2 patterns=512 steerable=265 blocked=247 phi_cache=618
+[  149.6s]   steerable w0=(0, 1, 0, 1, 1, 1, 1, 1) n_phi1_divpat=17 min_deg=4 ex=[(1, 1, 1, 3, 1), (1, 1, 3, 1, 1), (1, 3, 1, 3, 1)]
+[  149.6s]   steerable w0=(2, 1, 0, 2, 2, 2, 0, 1) n_phi1_divpat=11 min_deg=3 ex=[(1, 1, 0, 1), (1, 3, 0, 1), (3, 1, 2, 1)]
+[  149.6s]   steerable w0=(1, 0, 1, 0, 1, 0, 0, 1) n_phi1_divpat=10 min_deg=3 ex=[(1, 1, 1, 1, 3, 1, 1), (1, 1, 3, 3, 3, 3, 1), (3, 1, 1, 1, 1, 3, 1)]
+[  149.6s]   steerable w0=(2, 0, 0, 3, 2, 0, 0, 2) n_phi1_divpat=5 min_deg=3 ex=[(1, 0, 1, 0, 0, 2, 1), (1, 1, 0, 1), (1, 3, 0, 1)]
+[  149.6s]   steerable w0=(0, 0, 1, 1, 1, 1, 1, 0) n_phi1_divpat=4 min_deg=3 ex=[(3, 3, 0, 2, 1, 0, 0, 1, 0, 1), (3, 2, 3, 1), (3, 0, 3, 0, 0, 3, 2, 0, 1, 1)]
+[  149.6s]   steerable w0=(0, 1, 0, 0, 0, 0, 0, 0) n_phi1_divpat=4 min_deg=3 ex=[(3, 1, 2, 1), (3, 1, 0, 1, 1, 2, 0, 1), (3, 2, 3, 1)]
+[  149.6s] selected=[('steer', (0, 1, 0, 1, 1, 1, 1, 1), 17), ('steer', (0, 0, 1, 1, 1, 1, 1, 0), 4), ('steer', (0, 0, 3, 1, 3, 3, 3, 0), 4), ('steer', (2, 1, 0, 2, 2, 2, 0, 1), 11), ('blocked-control', (0, 0, 0, 0, 0, 0, 0, 0), 0)]
+[  149.6s] coset kind=A-steer w0=(0, 1, 0, 1, 1, 1, 1, 1) wb=(0, 1, 0, 1, 1, 1, 1, 1) v=2186 excluded_239=1
+[  149.6s] coset kind=A-steer w0=(0, 0, 1, 1, 1, 1, 1, 0) wb=(0, 0, 1, 1, 1, 1, 1, 0) v=2186 excluded_239=1
+[  149.6s] coset kind=A-steer w0=(0, 0, 3, 1, 3, 3, 3, 0) wb=(0, 0, 3, 1, 3, 3, 3, 0) v=2186 excluded_239=1
+[  149.6s] coset kind=A-steer w0=(2, 1, 0, 2, 2, 2, 0, 1) wb=(2, 1, 0, 2, 2, 2, 0, 1) v=2187 excluded_239=0
+[  149.7s] coset kind=A-blocked-control w0=(0, 0, 0, 0, 0, 0, 0, 0) wb=(0, 0, 0, 0, 0, 0, 0, 0) v=2186 excluded_239=1
+[  149.7s] coset kind=B-steer w0=(0, 1, 0, 1, 1, 1, 1, 1) wb=(0, 1, 0, 1, 1, 1, 1, 1) v=242 excluded_239=1
+[  149.7s] coset kind=B-steer w0=(0, 0, 1, 1, 1, 1, 1, 0) wb=(0, 0, 1, 1, 1, 1, 1, 0) v=242 excluded_239=1
+[  149.7s] coset kind=B-steer w0=(0, 0, 3, 1, 3, 3, 3, 0) wb=(0, 0, -1, 1, -1, -1, -1, 0) v=242 excluded_239=1
+[  149.7s] coset kind=B-steer w0=(0, 1, 0, 0, 0, 0, 0, 0) wb=(0, 1, 0, 0, 0, 0, 0, 0) v=242 excluded_239=1
+[  149.7s] coset kind=B-steer w0=(0, 1, 1, 1, 1, 0, 1, 0) wb=(0, 1, 1, 1, 1, 0, 1, 0) v=242 excluded_239=1
+[  149.7s] coset kind=B-steer w0=(0, 0, 1, 0, 0, 1, 0, 1) wb=(0, 0, 1, 0, 0, 1, 0, 1) v=242 excluded_239=1
+[  149.7s] coset kind=B-steer w0=(0, 1, 0, 0, 1, 0, 1, 0) wb=(0, 1, 0, 0, 1, 0, 1, 0) v=242 excluded_239=1
+[  149.7s] coset kind=B-steer w0=(0, 1, 0, 1, 0, 1, 1, 1) wb=(0, 1, 0, 1, 0, 1, 1, 1) v=242 excluded_239=1
+[  149.7s] coset kind=B-steer w0=(0, 2, 1, 2, 2, 1, 0, 1) wb=(0, -2, 1, -2, -2, 1, 0, 1) v=243 excluded_239=0
+[  149.7s] coset kind=B-steer w0=(0, 1, 1, 0, 0, 1, 0, 1) wb=(0, 1, 1, 0, 0, 1, 0, 1) v=242 excluded_239=1
+[  149.7s] coset kind=B-steer w0=(0, 0, 0, 0, 1, 0, 1, 0) wb=(0, 0, 0, 0, 1, 0, 1, 0) v=242 excluded_239=1
+[  149.7s] coset kind=B-steer w0=(0, 0, 0, 0, 1, 1, 1, 0) wb=(0, 0, 0, 0, 1, 1, 1, 0) v=242 excluded_239=1
+[  149.7s] coset kind=B-steer w0=(0, 0, 0, 1, 0, 0, 0, 1) wb=(0, 0, 0, 1, 0, 0, 0, 1) v=242 excluded_239=1
+[  149.7s] coset kind=B-steer w0=(0, 0, 0, 1, 0, 0, 1, 1) wb=(0, 0, 0, 1, 0, 0, 1, 1) v=242 excluded_239=1
+[  149.7s] coset kind=B-steer w0=(0, 0, 1, 0, 1, 0, 0, 1) wb=(0, 0, 1, 0, 1, 0, 0, 1) v=242 excluded_239=1
+[  149.7s] coset kind=B-steer w0=(0, 0, 1, 1, 0, 1, 0, 1) wb=(0, 0, 1, 1, 0, 1, 0, 1) v=242 excluded_239=1
+[  149.7s] coset kind=B-steer w0=(0, 0, 1, 1, 1, 1, 1, 1) wb=(0, 0, 1, 1, 1, 1, 1, 1) v=242 excluded_239=1
+[  149.7s] coset kind=B-steer w0=(0, 1, 0, 0, 1, 1, 0, 1) wb=(0, 1, 0, 0, 1, 1, 0, 1) v=242 excluded_239=1
+[  149.7s] coset kind=B-steer w0=(0, 1, 0, 1, 1, 1, 0, 0) wb=(0, 1, 0, 1, 1, 1, 0, 0) v=242 excluded_239=1
+[  149.7s] coset kind=B-steer w0=(0, 1, 0, 1, 1, 1, 0, 1) wb=(0, 1, 0, 1, 1, 1, 0, 1) v=242 excluded_239=1
+[  149.7s] coset kind=B-steer w0=(0, 1, 0, 3, 1, 1, 2, 0) wb=(0, 1, 0, -1, 1, 1, -2, 0) v=243 excluded_239=0
+[  149.7s] coset kind=B-steer w0=(0, 1, 1, 0, 0, 0, 1, 0) wb=(0, 1, 1, 0, 0, 0, 1, 0) v=242 excluded_239=1
+[  149.7s] coset kind=B-steer w0=(0, 1, 1, 1, 1, 0, 0, 0) wb=(0, 1, 1, 1, 1, 0, 0, 0) v=242 excluded_239=1
+[  149.7s] coset kind=B-steer w0=(0, 1, 1, 1, 1, 0, 0, 1) wb=(0, 1, 1, 1, 1, 0, 0, 1) v=242 excluded_239=1
+[  149.7s] coset kind=B-blocked-control w0=(0, 0, 0, 0, 0, 0, 0, 0) wb=(0, 0, 0, 0, 0, 0, 0, 0) v=242 excluded_239=1
+[  149.7s] coset kind=B-blocked-control w0=(0, 0, 0, 0, 0, 0, 0, 1) wb=(0, 0, 0, 0, 0, 0, 0, 1) v=242 excluded_239=1
+[  149.7s] coset kind=B-blocked-control w0=(0, 0, 0, 0, 0, 0, 1, 1) wb=(0, 0, 0, 0, 0, 0, 1, 1) v=242 excluded_239=1
+[  149.7s] coset kind=B-blocked-control w0=(0, 0, 0, 0, 1, 0, 0, 0) wb=(0, 0, 0, 0, 1, 0, 0, 0) v=242 excluded_239=1
+[  149.8s] coset union v=16876 duplicates_removed=833
+[  258.0s] gp tested=16876 nontrivial=16876 groups=16876
+[  264.8s] distinct_u=16877 small_deg_hist=[(4, 1)] rel_checked=16876 raising_small=0 phi1_big=0 blocked_small_phi1=0
+[  264.8s]   kind A-blocked-control small_distinct=0 raising=0
+[  264.8s]   kind A-steer small_distinct=0 raising=0
+[  264.8s]   kind B-blocked-control small_distinct=0 raising=0
+[  264.8s]   kind B-steer small_distinct=1 raising=0
+[  264.8s] RESULT lane125_10_moonshot252 patterns=512 steerable=265 blocked=247 cosets=33 tested=16876 nontrivial=16876 distinct_u=16877 raising=0 phi1_big=0 blocked_small_phi1=0 span=5/6->5/6 verdict=KILLED delta_paid=0 closes=0 grh=1
+[  264.8s] EXIT:0 elapsed=264.8s

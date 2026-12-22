@@ -1,0 +1,109 @@
+kind: lean
+target: drafts/lane124_t18_d.lean
+args: 
+head: a59798d43f4f14b96cde73244157d0b06932255a
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       1.4Gi       1.2Gi        45Mi        13Gi        14Gi
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+LEAN_PATH: /home/runner/work/goormaghtigh-lean/goormaghtigh-lean:/home/runner/mathlib4/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/proofwidgets/.lake/build/lib/lean
+drafts/lane124_t18_d.lean:53:42: error(lean.invalidField): Invalid field `get?`: The environment does not contain `List.get?`, so it is not possible to project the field `get?` from an expression
+  r
+of type `List Bool`
+drafts/lane124_t18_d.lean:55:42: error(lean.invalidField): Invalid field `get?`: The environment does not contain `List.get?`, so it is not possible to project the field `get?` from an expression
+  r
+of type `List Bool`
+drafts/lane124_t18_d.lean:57:42: error(lean.invalidField): Invalid field `get?`: The environment does not contain `List.get?`, so it is not possible to project the field `get?` from an expression
+  r
+of type `List Bool`
+drafts/lane124_t18_d.lean:59:44: error(lean.invalidField): Invalid field `get?`: The environment does not contain `List.get?`, so it is not possible to project the field `get?` from an expression
+  r
+of type `List Bool`
+drafts/lane124_t18_d.lean:61:42: error(lean.invalidField): Invalid field `get?`: The environment does not contain `List.get?`, so it is not possible to project the field `get?` from an expression
+  r
+of type `List Bool`
+drafts/lane124_t18_d.lean:63:42: error(lean.invalidField): Invalid field `get?`: The environment does not contain `List.get?`, so it is not possible to project the field `get?` from an expression
+  r
+of type `List Bool`
+drafts/lane124_t18_d.lean:65:42: error(lean.invalidField): Invalid field `get?`: The environment does not contain `List.get?`, so it is not possible to project the field `get?` from an expression
+  r
+of type `List Bool`
+drafts/lane124_t18_d.lean:67:44: error(lean.invalidField): Invalid field `get?`: The environment does not contain `List.get?`, so it is not possible to project the field `get?` from an expression
+  r
+of type `List Bool`
+drafts/lane124_t18_d.lean:69:42: error(lean.invalidField): Invalid field `get?`: The environment does not contain `List.get?`, so it is not possible to project the field `get?` from an expression
+  r
+of type `List Bool`
+drafts/lane124_t18_d.lean:71:44: error(lean.invalidField): Invalid field `get?`: The environment does not contain `List.get?`, so it is not possible to project the field `get?` from an expression
+  r
+of type `List Bool`
+drafts/lane124_t18_d.lean:73:44: error(lean.invalidField): Invalid field `get?`: The environment does not contain `List.get?`, so it is not possible to project the field `get?` from an expression
+  r
+of type `List Bool`
+drafts/lane124_t18_d.lean:75:42: error(lean.invalidField): Invalid field `get?`: The environment does not contain `List.get?`, so it is not possible to project the field `get?` from an expression
+  r
+of type `List Bool`
+drafts/lane124_t18_d.lean:77:42: error(lean.invalidField): Invalid field `get?`: The environment does not contain `List.get?`, so it is not possible to project the field `get?` from an expression
+  r
+of type `List Bool`
+drafts/lane124_t18_d.lean:79:42: error(lean.invalidField): Invalid field `get?`: The environment does not contain `List.get?`, so it is not possible to project the field `get?` from an expression
+  r
+of type `List Bool`
+drafts/lane124_t18_d.lean:81:44: error(lean.invalidField): Invalid field `get?`: The environment does not contain `List.get?`, so it is not possible to project the field `get?` from an expression
+  r
+of type `List Bool`
+drafts/lane124_t18_d.lean:83:44: error(lean.invalidField): Invalid field `get?`: The environment does not contain `List.get?`, so it is not possible to project the field `get?` from an expression
+  r
+of type `List Bool`
+drafts/lane124_t18_d.lean:85:42: error(lean.invalidField): Invalid field `get?`: The environment does not contain `List.get?`, so it is not possible to project the field `get?` from an expression
+  r
+of type `List Bool`
+drafts/lane124_t18_d.lean:87:44: error(lean.invalidField): Invalid field `get?`: The environment does not contain `List.get?`, so it is not possible to project the field `get?` from an expression
+  r
+of type `List Bool`
+drafts/lane124_t18_d.lean:89:42: error(lean.invalidField): Invalid field `get?`: The environment does not contain `List.get?`, so it is not possible to project the field `get?` from an expression
+  r
+of type `List Bool`
+drafts/lane124_t18_d.lean:91:44: error(lean.invalidField): Invalid field `get?`: The environment does not contain `List.get?`, so it is not possible to project the field `get?` from an expression
+  r
+of type `List Bool`
+drafts/lane124_t18_d.lean:93:44: error(lean.invalidField): Invalid field `get?`: The environment does not contain `List.get?`, so it is not possible to project the field `get?` from an expression
+  r
+of type `List Bool`
+drafts/lane124_t18_d.lean:95:44: error(lean.invalidField): Invalid field `get?`: The environment does not contain `List.get?`, so it is not possible to project the field `get?` from an expression
+  r
+of type `List Bool`
+drafts/lane124_t18_d.lean:97:44: error(lean.invalidField): Invalid field `get?`: The environment does not contain `List.get?`, so it is not possible to project the field `get?` from an expression
+  r
+of type `List Bool`
+drafts/lane124_t18_d.lean:99:44: error(lean.invalidField): Invalid field `get?`: The environment does not contain `List.get?`, so it is not possible to project the field `get?` from an expression
+  r
+of type `List Bool`
+drafts/lane124_t18_d.lean:102:8: warning: declaration uses `sorry`
+'lane124_nodup_pi_all_of_chunks' depends on axioms: [propext, sorryAx]
+'lane124_im_eq_pi_all' does not depend on any axioms
+Command exited with non-zero status 1
+	Command being timed: "timeout 720 lean -j1 -s65536 drafts/lane124_t18_d.lean"
+	User time (seconds): 2.53
+	System time (seconds): 0.21
+	Percent of CPU this job got: 102%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:02.69
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1035604
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 13937
+	Voluntary context switches: 6920
+	Involuntary context switches: 524
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1
+elapsed_seconds: 3
+EXIT:1

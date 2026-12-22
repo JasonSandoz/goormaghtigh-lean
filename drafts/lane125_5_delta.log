@@ -1,0 +1,7 @@
+head=a59798d
+exp1_taylor8=2.718281870040 <= 2.718282
+exp531_taylor7=1.700632261542 <= 1.700633
+product=12.566074226692 < 4*pi_d6=12.566368 slack=2.938e-04
+d4_negative_control=insufficient_as_expected
+RESULT lane125_5_delta log_component=2531/1000_le_log4pi gamma_component_577=still_owed hlog_discharged=1 delta_paid=t9_only closes=0
+EXIT:0
