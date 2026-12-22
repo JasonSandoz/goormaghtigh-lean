@@ -1,0 +1,11 @@
+lane119_t17 integration manifest (coordinator fold; exact-verifiable)
+branch Goormaghtigh.goormaghtigh_conjecture.R1.H2 brief_head e40beb8 (HEAD may advance; targets byte-identical f764d4b..HEAD verified)
+slots: 51154123260 drafts/lane116_t17_only.lean head f764d4b EXIT:0 elapsed2 RESULT_absent_lean_by_design logsha eb55874f1e37667fa6b3fe6279b9c79c3d91e4c50af4d634a8376edc80178dc2 tgtsha dfc7126cf6a13ae3d04b28ef480abe247f25cdbc0eaaa503d3427d4d273f252e
+slots: 51154130775 drafts/lane116_t17_only_axioms.lean head f764d4b EXIT:0 elapsed2 RESULT_absent_lean_by_design logsha 5fc8b13a57d994c7a3fae643bb049b5ff87488384b2f47147370dc4e73c38bd5 tgtsha 55e6f8f2b328f3dd7dba84d53833e15110cbae22fb67befec9b5907656b1c897
+theorems 4/4: shape_t17_enlarged(none) span_gamma_t17_enlarged_eq_univ(propext) cond1_t17_enlarged(propext) cond2_t17_im_eq_pi2Gamma_enlarged(none); standard 4/4, no sorry
+row_quotable_whole: t17 enlarged-Gamma cond2 finite Lean row LANDED vacuous enlarged-route tag=im_eq_pi2Gamma_enlarged pi2=im=32 q_computed=0 GRH=1 certifyMode=certifyResult=0 isoUsed=0 (discharged 51136831968) kerDim=kerDimUpper=5 s=5 span5/5 Stage-1 not true-annihilator; never bare t17 cond2=1; closes=0 delta_paid unchanged (t9 only)
+fold_replace STATUS.md: 'split owed' -> 'split LANDED 51154123260/51154130775 EXIT:0 (lane116_t17_only 187L + axioms 192L, head f764d4b, targets identical f764d4b..HEAD; axioms 2 none/2 propext)'
+fold_replace OBLIGATIONS.md: 'Lean row owed, split before redispatch' -> 'Lean row LANDED 51154123260/51154130775 EXIT:0, no redispatch; lane118 4-chunk set duplicate, do not dispatch'
+fold_replace README.md: 'Lean row owed' -> 'Lean row landed 51154123260/51154130775 EXIT:0 (vacuous enlarged-route, t17 not closed)'
+still_owed: S1a/S1c identification, Coleman logs of 5 basis generators, saturation, delta_class/GRH removal, Lean assembly consumption; cond2 production itself vacuous-complete (q=0, no halving run owed on enlarged route)
+dispatch_new=0 (no distinct deduped on-ref t17 target remains; 4-chunk set duplicate same theorems)
