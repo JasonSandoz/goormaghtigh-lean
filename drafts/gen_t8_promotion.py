@@ -9,21 +9,19 @@ drafts/t8_promotion_exec.md section 3.2, cond2-bridge style
 invocation, no git. Author did not run this script; main owns
 sequencing and the serialized Lean checks (exec section 4).
 
-Canonical use (once main supplies the step-3 label text):
+Canonical use (step-3 label text adopted 2026-12-22; presence only):
 
     python3 drafts/gen_t8_promotion.py --finite-only \
       --out drafts/h2_coleman_t8_promotion.lean
     python3 drafts/gen_t8_promotion.py --finite-only --check \
       --out drafts/h2_coleman_t8_promotion.lean   # diff, exit != 0 on drift
 
-Without --finite-only this skeleton REFUSES: the fused labelled field
-(exec 3.3) needs main-supplied label text (L1, L3, S1a, S1b, S1c,
-shape pins; L2 cited from audit), the B1/B2 disposition, the exact
-fused-field name/statement, and the build-mechanism decision
-(importable module vs standalone copy). No swarm agent fills a label
-value or picks the B1 option (audit_prep section 4). Fill MAIN_LABELS
-/ MAIN_DECISIONS below verbatim from main's pinned text, implement
-emit_fused(), and only then drop the refusal.
+Without --finite-only this skeleton REFUSES: MAIN_LABELS /
+MAIN_DECISIONS were adopted 2026-12-22 (OBLIGATIONS section 12 rows
+87-97, all OPEN; presence only), but emit_fused() still refuses
+unconditionally until fused emission is implemented. Adoption
+does not remove the refusal; implement emit_fused(), and only
+then drop it.
 
 Refuse-to-emit discipline: every assert below runs before anything is
 written; any failure exits 1 and leaves --out untouched (atomic write
@@ -140,27 +138,191 @@ GATE_REASON = ("slice y=0 mod 12 lands only in y=0 mod 3 disks; "
 LEAD_ZERO_ZERO = [0, 1]      # per-centre sign pin c1 = +1 (theory)
 LEAD_ZERO_NEG_ONE = [0, -1]  # per-centre sign pin c1 = -1 (theory)
 
-# Main-supplied step-3 text (exec section 2). None = not yet supplied;
-# the fused emission refuses while any entry is None. L2 is audited and
+# Main-supplied step-3 text (exec section 2), adopted 2026-12-22
+# (OBLIGATIONS §12 rows 87-97, all OPEN); presence only — fused
+# emission still unimplemented and refusing below. L2 is audited and
 # cited, not re-derived: exporter coleman_t8_export_fix.py L311-313
 # (factor once, log row only), L322-328 (kernel of that row, no
 # per-coordinate factor), L223-225 (alpha_full unweighted), L207-210
 # (plain dot); residual Sage-basis pin X^i dX/(2V), common factor-2
 # error cancels in c, travels in the fused field's doc comment.
 MAIN_LABELS = {
-    "L1": None,        # row = log D0, sign/basepoint, Gamma = <D0>
-    "L3": None,        # pairing form = plain dot in omega-coordinates
-    "S1a": None,       # sigma identification, unconditional, isoUsed=0
-    "S1b": None,       # halving completeness, depth 4<40, N=1280/1290
-    "S1c": None,       # Stoll Thm 2.1 + saturation => vanishing
-    "shape": None,     # C2/C3 shape pins, disk/sign/c0 pins
+    "L1": (
+        "L1 (t8): The pinned export row D0_log_row_mod (length 14, "
+        "prec 10/guard 15, scaling exponent 1, min valuation -1) is "
+        "the common-scalar-scaled reduction mod 3^10 of the exact "
+        "Coleman-log coordinates (L_0,...,L_13) in Q_3^14 of "
+        "D0 = [(0,0) - infinity] on C_8 in desk (x,y) coordinates "
+        "(equivalently [(1,0) - infinity] for X = 2x+1; the "
+        "Coleman gate centres are (y,W) = (0,1) and (0,-1), and "
+        "(0,1) must not be read as a desk (x,y) point), in the "
+        "basis dual to "
+        "omega_j = y^j dy/W, with F_alpha(P) = <alpha, log[P-infinity]> "
+        "and [P-infinity] = +/-D0 at the two known y=0 mod 3 centres. "
+        "The /2 halving and the common 3^s scaling are common scalars "
+        "applied to every coordinate. This D0 is the same divisor "
+        "class as the generator of Stoll's Gamma = <D0> on the Selmer "
+        "side (d0Coords [1,0,1]). Labelled theory: not discharged by "
+        "the finite shadow, the basis audit, or verifier ok=1."
+    ),
+    "L3": (
+        "L3 (t8): In the coordinates of L1, the Coleman pairing is "
+        "<sum a_j omega_j, log D0> = sum a_j L_j, the plain dot "
+        "product; no cup-product or residue matrix intervenes. "
+        "basis_factor (length 14, entries 2*4^(i+1-8), all 3-adic "
+        "units) was applied once, to the log row only, and is never "
+        "re-applied to alpha or kernel vectors (L2 audit cited: "
+        "exporter L311-313 / L322-328 / L207-210; residual "
+        "Sage-basis pin X^i dX/(2V), common-factor-2 cancels in c, "
+        "per-index discrepancy none indicated). Labelled theory "
+        "beyond the audited code trace."
+    ),
+    "S1a": (
+        "S1a (t8): The exported sigma coordinates are Stoll's sigma "
+        "coordinates (delta_2 identification; exported local rows "
+        "are the true local conditions at B2a-rows strength, absorbed "
+        "here per the B1/B2 disposition), and the computed ambient "
+        "is exhaustive: ambient >= Sel^(2)(J_8/Q), at B1-strong "
+        "strength, discharged unconditional at t8 via full "
+        "bnfcertify=1 per the B1/B2 disposition. isoUsed=0, "
+        "depUsed=0: no ISO-ROW-OPEN, GRH, or depUsed label applies. "
+        "Finite cond1 evidence cited by theorem name; the "
+        "identification itself is labelled theory, not discharged "
+        "by cond1 = 1 or verifier ok=1."
+    ),
+    "S1b": (
+        "S1b (t8): qSet >= q(i(X)+Gamma) for Gamma = <D0> and the "
+        "Stoll disk X (y=0 mod 4), by halving completeness "
+        "(depth 4 < 40), N=1280/1290 stability, and Cor 3.2 "
+        "constancy mod 4. Cond2 tag: q_computed, prod N=1280/1290, "
+        "verifier ok=1. The Q-verifier PASS does not check "
+        "constancy or residuals; cond2_t8 is the finite "
+        "intersection check Y cap im sigma <= {0, sigma(d0)} only. "
+        "Labelled theory: cond2 PASS does not imply vanishing."
+    ),
+    "S1c": (
+        "S1c (t8): By Stoll Thm 2.1 in its saturation form "
+        "(torsion-Gamma form inapplicable; Gamma = <D0> "
+        "non-torsion), cond1 + cond2 at t8 imply i(P) in Gamma-bar "
+        "for every rational slice point P (y=0 mod 12): exists "
+        "n != 0, m in Z, n*i(P) = m*D0. With F_alpha(P) = "
+        "<alpha, log[P-infinity]> (basepoint normalisation shared "
+        "with shape; [S-infinity] 2-torsion, log zero) and "
+        "<alpha, log D0> = 0 exactly, pairing gives n*F_alpha(P) = 0, "
+        "hence F_alpha(P) = 0. Labelled theory. This is C1-slice "
+        "vanishing on the named slice only: not alpha in Ann, not "
+        "vanishing on all of J(Q), not disk-empty, not i(P) in "
+        "Gamma on the nose."
+    ),
+    "shape": (
+        "Shape (t8, C2/C3 side): Stoll disk X: y=0 mod 4, slice "
+        "y=0 mod 12 subset X written out; Coleman disks exactly "
+        "the two known y=0 mod 3 disks known_y0_W1 / known_y0_W-1 "
+        "(y=1 pair and y=2 ramified disk slice-disjoint); one "
+        "alpha_0=1 unit row gates both disks; per-disk lead "
+        "c_1 = +1 at known_y0_W1 and c_1 = -1 at known_y0_W-1 "
+        "(finite check is sign-insensitive, lead_spec needs only "
+        "not 3|c_1; the sign pin is theory, asserted per centre); "
+        "c_0 = 0 exactly at both centres; C2 series_tail_bounds "
+        "tail = (y*3)*K and series identification labelled theory "
+        "(no Mathlib Coleman library; Sage numerics are not a "
+        "shape discharge); C3 diskOf_spec shrunk to proved lemma "
+        "if possible (y%12=0 => 3|y; x%3 in {0,2} from equation "
+        "mod 3), else labelled field -- either way an OBLIGATIONS "
+        "row. One normalisation a_0=1 shared by shape, vanishes, "
+        "and P0 gate; any rescale is a new sheet. Labelled theory."
+    ),
 }
 MAIN_DECISIONS = {
-    "b1_b2_disposition": None,   # named + OBLIGATIONS, or n/a + reason
-    "fused_field_name_statement": None,  # exec 3.3, main pins exact
-    "p0_gate_field_name": None,  # suggested p0_gate_t8 (audit_prep 3)
-    "build_mechanism": None,     # importable vs standalone copy (3.1)
-    "lead_spec_source": None,    # where lead_spec lives, if consumed
+    "b1_b2_disposition": (
+        "B1 disposition (t8): B1 not-owed for this leaf. Basis: "
+        "B1-strong (computed span is K(S,2), delta = 0, S = "
+        "exporter's S_fin as pinned in the header) discharged "
+        "unconditional at t8 via full bnfcertify=1 "
+        "(theory_fields_b1_design.md sections 3.1/5 + certify pin "
+        "in header). Sigma consumers still owe S1a/S1b/S1c + "
+        "Coleman labels. This record is for t8/S only; it "
+        "transfers to no other curve or enlarged S, and says "
+        "nothing about B1-weak consumers elsewhere. "
+        "B2a disposition (t8): B2a-rows at t8 is fully absorbed "
+        "by S1a as adopted above (isoUsed=0, no iso-row soundness "
+        "debt; rows_sound/rows_complete/omitted_complete for t8's "
+        "exported S are the identification S1a labels). No "
+        "separate B2a field or row for this leaf; B2a-ker "
+        "consumers elsewhere are unaffected and unrecorded here. "
+        "B2b disposition (t8 promotion leaf): not consumed by the "
+        "fused sigma/Coleman field; B2b-exact at t8 (kerPsiDim=0, "
+        "certify route, modulo B1/B2a) remains recorded for "
+        "rank-bound consumers. B3 disposition (t8 promotion "
+        "leaf): not consumed by this leaf (no rank bound "
+        "asserted); B3 remains OPEN globally, labelled-field "
+        "only. Neither N/A record discharges, weakens, or "
+        "transfers either field. Bare 'B2' is banned: B2 = "
+        "B2a + B2b + B3, disposed by parts above."
+    ),
+    "fused_field_name_statement": (
+        "Fused field name: annihilator_vanishes_of_stoll_t8. "
+        "Statement: exists exact alpha in H^1_dR(C_8) tensor Q_3, "
+        "alpha_hol = e_0 exactly, <alpha, log D0> = 0 exactly, "
+        "and F_alpha(P) = 0 for every rational P on the Branch A "
+        "slice y=0 mod 12 -- via c := -L_0/L_13 (unit pivot "
+        "44465; shadow c = 19980 mod 3^10, shadow only), "
+        "L1/L3/S1a/S1b/S1c/shape as adopted, Gamma = <D0>, "
+        "saturation=>vanishing per S1c, cond2 q_computed prod "
+        "N=1280/1290 verifier ok=1, unconditional-via-certify, "
+        "isoUsed=0/depUsed=0, B1/B2 disposition as adopted, P0 "
+        "gate via alpha_0-unit as adopted. Labelled "
+        "hypothesis/structure field: c in Q_3 asserted, not "
+        "constructed in-Lean from the shadow (no Mathlib Coleman "
+        "log); never a vacuous Prop, never sorry/axiom, never "
+        "asserting only the mod-3^10 congruence. Ceiling: C1-slice "
+        "vanishing at t8 modulo every cited label/disposition; "
+        "never 't8 closed', 'alpha in Ann', or 'true-Ann done' "
+        "without the label sentence attached."
+    ),
+    "p0_gate_field_name": (
+        "P0 gate field name: p0_gate_t8, carried in the fused "
+        "certificate alongside annihilator_vanishes_of_stoll_t8, "
+        "cited in its doc comment, own OBLIGATIONS row. "
+        "Discharged on the alpha_0-unit disjunct at t8: "
+        "alpha0_hol_mod3=1, unique pass row, gate disks "
+        "known_y0_W1 / known_y0_W-1, per-disk lead [0,1]/[0,-1], "
+        "c_0=0 exactly both centres, finite content alpha0_unit: "
+        "not 3|1 with alpha_0 read from the pinned export. c_e "
+        "Newton polygon not computed and not needed on this "
+        "disjunct; j0 criterion not used and insufficient alone; "
+        "no j0 constructor. P0 pass alone is not promotion, not "
+        "true-Ann, not 't8 closed'. Mutation alpha_0 1->3 must "
+        "bind (gate 6)."
+    ),
+    "build_mechanism": (
+        "Standalone copy, no cross-file import: the fused file "
+        "copies the cond2_t8 / cond2_t8_excluded bodies it "
+        "consumes (cond2 bridge is Prelude-only, namespace "
+        "GoormaghtighH2StollCond2, pinned sha in header) and "
+        "states so in its header; length-14 orthogonality shadow "
+        "as standalone theorems in the t8 file, consumed by the "
+        "fused field's doc comment. Forbidden: instantiating "
+        "ColemanLogCertA3.logs with the length-7 truncation "
+        "(dot 40554 != 0 mod 3^10) or genCount=0/empty vacuous "
+        "fill; full length-14 row mandatory everywhere. "
+        "Single-row fused cert (one alpha_0-unit row + vanishes "
+        "+ shape, reuse series_ne_zero_known3); no second kernel "
+        "row without its own C1; kerDim=3 never quoted as a rank "
+        "bound."
+    ),
+    "lead_spec_source": (
+        "lead_spec lives in h2_coleman_branchA_p3_bridge.lean "
+        "(series lead_spec field, per-disk c_0 = 0 and not 3|c_1, "
+        "consumed at Prime3DiskA.zeroZero / Prime3DiskA.zeroNegOne). "
+        "The fused file consumes that shape: finite side checks "
+        "only not 3|c_1 per disk; the exact signs c_1 = +1 / -1 "
+        "are the theory pin recorded in shape, not read off the "
+        "finite check. If the bridge file's lead_spec statement "
+        "changes, this decision and shape are re-issued together; "
+        "no silent re-pointing at another bridge's lead_spec "
+        "(p3/p5/exact3 spellings are different fields)."
+    ),
 }
 
 
@@ -543,11 +705,12 @@ def emit_finite():
 def emit_fused():
     """Exec 3.3 fused labelled field + assembly corollary.
 
-    TODO(main): supply MAIN_LABELS / MAIN_DECISIONS verbatim, pin the
-    fused field name/statement (suggested annihilator_vanishes_of_
-    stoll_t8, P0 field p0_gate_t8 alongside it, cited in its doc
-    comment, own OBLIGATIONS row if it asserts beyond the finite
-    layer), decide the build mechanism, then implement emission here.
+    TODO(main): MAIN_LABELS / MAIN_DECISIONS adopted 2026-12-22
+    (OBLIGATIONS §12 rows 87-97, all OPEN; presence only).
+    Implement emission here: fused field
+    annihilator_vanishes_of_stoll_t8, P0 field p0_gate_t8 alongside
+    it, cited in its doc comment; rKnown/coeffVal fold-in + row 98
+    owed at emission.
     Forbidden shapes: vacuous Prop, bare mod-3^10 congruence field,
     c_e-polygon or j0 claim, second normalisation, sorry/axiom.
     Doc comment must cite, in order: t8_exact_lift.md sections 2-4
@@ -557,11 +720,11 @@ def emit_fused():
     """
     missing = [k for k, v in MAIN_LABELS.items() if v is None]
     missing += [k for k, v in MAIN_DECISIONS.items() if v is None]
-    refuse("fused-not-staffed",
-           "main-supplied text/decisions owed: %s; no swarm agent "
-           "fills a label value or picks the B1 option. Use "
-           "--finite-only for the exec 3.2 finite layer."
-           % ", ".join(sorted(missing)))
+    refuse("fused-emission-not-implemented",
+           "labels/decisions adopted (OBLIGATIONS §12 rows 87-97 "
+           "OPEN, presence only); fused emission not yet "
+           "implemented. Use --finite-only for the exec 3.2 "
+           "finite layer.")
 
 
 def atomic_write(path, text):

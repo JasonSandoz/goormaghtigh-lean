@@ -40,17 +40,23 @@ Checked exactly (F2 bit arithmetic, Fraction rationals, no floats):
   2 / Legendre 1 at odd v), certificate text matched to the
   actual valuation; quadpair {d,a,b} / divpoly {coeffs} --
   exact shape (no y0/fY0: never fabricated), d nonsquare in
-  Q_v, b != 0, P monic separable integer deg 3..6 (<=4 at 2,
-  exporter Hensel cap), norm of f(a+b*sqrt(d)) resp. f mod P
-  recomputed exactly and required Q_v-square, divpoly Hensel
-  certificate re-searched when the search space is small
-  (8^m / v^m bounded); the square-in-extension certificate
-  itself stays exporter-asserted (ideallog/Hensel) and is
+  Q_v, b != 0, P monic separable integer deg 3..6 (<=4 at 2
+  under Hensel text, exporter Hensel cap; deg 3..6 at v=2
+  under exact-component ideallog text, v=2 only), norm of
+  f(a+b*sqrt(d)) resp. f mod P recomputed exactly and
+  required Q_v-square, divpoly Hensel certificate re-searched
+  when the search space is small (8^m / v^m bounded; skipped
+  for exact-component text); the square-in-extension
+  certificate itself stays exporter-asserted
+  (ideallog/Hensel/exact-component) and is
   warned about, never silently upgraded; iso {poolExponents,
   poolLabels} -- F2 exponents over unique pool labels, not
   all zero, ALGEBRAIC-B2a warning, isoUsed/kerDimUpper/
-  kerDimNoIsoRows/depUsed cross-checked when present (quote
-  kerDimUpper, not bare kerDim, when iso rows are used);
+  kerDimNoIsoRows/depUsed cross-checked when present, with
+  kerDimNoIsoRows recomputed as ambientDim - rank(localMatrix
+  minus iso-labelled rows), witnesses required in rowLabels
+  order for that mapping (quote kerDimUpper, not bare kerDim,
+  when iso rows are used);
   isotropyChecks all true; minimalS size/rank/kerDim consistent
   (and present exactly when 3 is an unramified anchor in S).
 
@@ -189,6 +195,34 @@ def add_f2(a, b):
 
 def zeros(nrows, ncols):
     return [[0] * ncols for _ in range(nrows)]
+
+
+def ker_dim_without_rows(mat, drop_idx, ambient):
+    """ambient - rank_F2(mat minus rows in drop_idx): the Step-0
+    kerDimNoIsoRows recomputation (swarm116_c19_iso_step0)."""
+    drop = set(drop_idx)
+    return ambient - rank_f2([row for i, row in enumerate(mat)
+                              if i not in drop])
+
+
+def sensitive_iso_flip_col(kernel_basis):
+    """First column j whose kernelBasis row is nonzero. Flipping
+    an iso row there is rank-sensitive when the iso row lies in
+    the non-iso row span (C19: col 0; cols 19..51 are vacuous
+    because kernelBasis rows there are zero). None if kerDim=0."""
+    return next((j for j, row in enumerate(kernel_basis)
+                 if any(row)), None)
+
+
+def first_essential_row(mat, drop_idx, ambient):
+    """First non-dropped row whose deletion drops rank (raises
+    ker_dim_without_rows by 1); deleting a redundant row is a
+    vacuous mutation (C19: only 14/51 non-iso rows essential)."""
+    base = ker_dim_without_rows(mat, drop_idx, ambient)
+    return next((i for i in range(len(mat)) if i not in drop_idx
+                 and ker_dim_without_rows(
+                     mat, list(drop_idx) + [i], ambient) == base + 1),
+                None)
 
 
 # ---------- number helpers ----------
@@ -891,9 +925,29 @@ def verify(data, canonical=False, allow_over_threshold=False,
                              f"be monic deg 3..6, got coeffs "
                              f"{coeffs!r:.80}"):
                 continue
-            rep.check(not (v == 2 and m > 4),
-                      f"localWitnesses[{i}] divpoly deg {m} at v=2: "
-                      "exporter Hensel cap is m<=4 there")
+            # Patch E (swarm122 sec.6): exact-component ideallog
+            # text opens m=5,6 at v=2 only, skips Hensel
+            # re-search, and must not claim Hensel; shape +
+            # norm-square below stay enforced. Honesty in kind
+            # unchanged: exporter-asserted like quadpair.
+            exact = "exact-component ideallog" in cert_text
+            if exact:
+                rep.check(v == 2,
+                          f"localWitnesses[{i}] divpoly exact-"
+                          f"component cert at v={v}: exact route "
+                          "is v=2 only")
+                rep.check("Q_v[y]/(P)" in cert_text
+                          and "exporter-asserted" in cert_text
+                          and "Hensel" not in cert_text,
+                          f"localWitnesses[{i}].squareCertificate "
+                          "must state Q_v[y]/(P) exact-component "
+                          "ideallog, exporter-asserted, and must "
+                          f"not claim Hensel, got {cert_text!r:.80}")
+            else:
+                rep.check(not (v == 2 and m > 4),
+                          f"localWitnesses[{i}] divpoly deg {m} "
+                          "at v=2: exporter Hensel cap is m<=4 "
+                          "there")
             deriv = [coeffs[k] * k for k in range(1, m + 1)]
             rep.check(poly_resultant(coeffs, deriv) != 0,
                       f"localWitnesses[{i}] divpoly P not separable")
@@ -903,17 +957,19 @@ def verify(data, canonical=False, allow_over_threshold=False,
             rep.check(is_square_qp(norm, v),
                       f"localWitnesses[{i}] (v={v}, coeffs="
                       f"{coeffs}): norm of f mod P is not a Q_{v} "
-                      "square; Hensel certificate cannot hold")
-            hensel = hensel_square_cert(coeffs, R, v)
-            rep.check(hensel is not False,
-                      f"localWitnesses[{i}] (v={v}, coeffs="
-                      f"{coeffs}): bounded Hensel re-search found "
-                      "no sqrt of f mod P (exporter cert fails)")
-            rep.check("Q_v[y]/(P)" in cert_text
-                      and "Hensel" in cert_text,
-                      f"localWitnesses[{i}].squareCertificate must "
-                      "state the Q_v[y]/(P) Hensel cert, got "
-                      f"{cert_text!r:.80}")
+                      "square; square certificate cannot hold")
+            if not exact:
+                hensel = hensel_square_cert(coeffs, R, v)
+                rep.check(hensel is not False,
+                          f"localWitnesses[{i}] (v={v}, coeffs="
+                          f"{coeffs}): bounded Hensel re-search "
+                          "found no sqrt of f mod P (exporter "
+                          "cert fails)")
+                rep.check("Q_v[y]/(P)" in cert_text
+                          and "Hensel" in cert_text,
+                          f"localWitnesses[{i}].squareCertificate "
+                          "must state the Q_v[y]/(P) Hensel cert, "
+                          f"got {cert_text!r:.80}")
         else:  # iso
             exps, labels = w.get("poolExponents"), w.get("poolLabels")
             ok_exps = isinstance(exps, list) and bool(exps) and \
@@ -953,7 +1009,8 @@ def verify(data, canonical=False, allow_over_threshold=False,
         rep.warn(f"{fam_counts['quadpair']} quadpair + "
                  f"{fam_counts['divpoly']} divpoly witness(es): "
                  "square-in-extension certificate exporter-asserted "
-                 "(ideallog/Hensel); verifier recomputed shape + "
+                 "(ideallog/Hensel/exact-component); verifier "
+                 "recomputed shape + "
                  "norm-square necessary condition (+ bounded Hensel "
                  "re-search) only, beta in Im delta_v not "
                  "independently rechecked")
@@ -988,6 +1045,42 @@ def verify(data, canonical=False, allow_over_threshold=False,
                   f"kerDimNoIsoRows must lie in [kerDim, "
                   f"kerDimUpper]=[{ker}, {ker_upper}], got "
                   f"{ker_no_iso!r}")
+    # Step-0 recomputation (swarm116_c19_iso_step0, landed
+    # swarm122): kerDimNoIsoRows is recomputed from localMatrix
+    # minus the iso-labelled witness rows, not just range-checked.
+    # Witness i maps to row (1+|S|)+i, which requires witnesses in
+    # rowLabels order (grouped by prime in descentPrimes order);
+    # fail closed if that mapping cannot be established. Exports
+    # with iso rows but no kerDimNoIsoRows field (t16/t17 v3) get
+    # the recomputed value as a note, not a new requirement.
+    if okM and (ker_no_iso is not None or fam_counts["iso"]):
+        want_v = [p for p in primes
+                  for _ in range(spans[str(p)])]
+        got_v = [w.get("v") if isinstance(w, dict) else None
+                 for w in wit]
+        if rep.check(got_v == want_v,
+                     "localWitnesses not in rowLabels order "
+                     "(grouped by descent prime): cannot map iso "
+                     "witnesses to localMatrix rows for "
+                     "kerDimNoIsoRows recomputation"):
+            n_norm = 1 + len(primes)
+            iso_rows = [n_norm + i for i, w in enumerate(wit)
+                        if isinstance(w, dict)
+                        and w.get("family") == "iso"]
+            recomputed = ker_dim_without_rows(M, iso_rows, ambient)
+            # NB: `labels` is shadowed by iso poolLabels above;
+            # want_labels is the validated rowLabels order
+            iso_labels = [want_labels[i] for i in iso_rows]
+            rep.note(f"kerDimNoIsoRows recomputed={recomputed} "
+                     f"(ambientDim {ambient} - rank(M minus iso "
+                     f"rows {iso_labels} "
+                     f"{ambient - recomputed}))")
+            if ker_no_iso is not None:
+                rep.check(recomputed == ker_no_iso,
+                          f"kerDimNoIsoRows: recomputed "
+                          f"ambientDim-rank(M minus iso rows)="
+                          f"{recomputed}, field says "
+                          f"{ker_no_iso!r}")
     dep_used = data.get("depUsed")
     if dep_used is not None:
         rep.check(is_int(dep_used) and dep_used >= 0,
@@ -1230,6 +1323,53 @@ def self_test():
     fam_mutated("divpoly cert text dropped",
                 lambda m: m["localWitnesses"][2].update(
                     squareCertificate="trust me"))
+    # Patch E exact-component branch (swarm122 sec.6): exact
+    # text accepted at m=3 and m=5 (v=2, norm Q_2 square,
+    # Hensel re-search skipped); the four text/place abuses
+    # below must reject. m5 fixture norm checked square above
+    # by the same necessary-condition path.
+    _exact_text = ("f mod P square in Q_v[y]/(P), "
+                   "exact-component ideallog, exporter-asserted")
+    _exact_m3 = copy.deepcopy(fam_export)
+    _exact_m3["localWitnesses"][2].update(
+        squareCertificate=_exact_text)
+    expect("divpoly exact-component m3 accepted",
+           not verify(_exact_m3).errors)
+    _exact_m5 = copy.deepcopy(fam_export)
+    _exact_m5["localWitnesses"][2].update(
+        coeffs=[-3, -3, -3, -2, -3, 1],
+        squareCertificate=_exact_text)
+    expect("divpoly exact-component m5 at v=2 accepted",
+           not verify(_exact_m5).errors)
+    fam_mutated("divpoly exact text missing exporter-asserted",
+                lambda m: m["localWitnesses"][2].update(
+                    squareCertificate=_exact_text.replace(
+                        ", exporter-asserted", "")))
+    fam_mutated("divpoly exact text claiming Hensel",
+                lambda m: m["localWitnesses"][2].update(
+                    squareCertificate=_exact_text + "; Hensel"))
+    fam_mutated("divpoly Hensel text at v=2,m=5",
+                lambda m: m["localWitnesses"][2].update(
+                    coeffs=[-3, -3, -3, -2, -3, 1]))
+    def _exact_at_v3(m):
+        # move exact witness to the v=3 slot (index 4, iso) and
+        # put a point witness in its v=2 slot, keeping spans /
+        # row order; iso bookkeeping must be neutralised so the
+        # only error source is exact-at-odd-v
+        m["localWitnesses"][2] = {
+            "v": 2, "family": "point", "y0": [0, 1],
+            "fY0": str(f_curve(Fraction(0), 5)),
+            "squareCertificate": "valuation 0 and unit 1 mod 8"}
+        m["localWitnesses"][4] = {
+            "v": 3, "family": "divpoly",
+            # coeffs chosen norm-Q_3-square so exact-at-odd-v
+            # is the sole rejection reason
+            "coeffs": [-3, -3, -3, 1],
+            "squareCertificate": _exact_text}
+        m.update(isoUsed=0, kerDimUpper=2, kerDimNoIsoRows=2)
+        m["provenance"]["flags"] = m["provenance"]["flags"].replace(
+            "; iso rows ALGEBRAIC-B2a, quote kerDimUpper", "")
+    fam_mutated("divpoly exact text at v=3", _exact_at_v3)
     fam_mutated("iso exponents all zero",
                 lambda m: m["localWitnesses"][4].update(
                     poolExponents=[0, 0, 0]))
@@ -1245,6 +1385,44 @@ def self_test():
                 lambda m: m.update(kerDimUpper=2))
     fam_mutated("kerDimNoIsoRows out of range",
                 lambda m: m.update(kerDimNoIsoRows=4))
+    # Step-0 recomputation (swarm122): in-range but wrong value
+    # (fixture recomputes 3) must be caught, not range-passed
+    fam_mutated("kerDimNoIsoRows in range but != recomputed",
+                lambda m: m.update(kerDimNoIsoRows=2))
+    expect("kerDimNoIsoRows recomputed note on iso fixture",
+           any("kerDimNoIsoRows recomputed=3" in n
+               for n in verify(fam_export).notes))
+    # sensitive-site mutations: flip iso row (row 7 = loc3_1) at
+    # first column with nonzero kernelBasis row (col 0); a flip
+    # at a zero-kernelBasis-row column can be vacuous (C19:
+    # 33/52 flips, 37/51 deletions undetectable, swarm116 step0)
+    _flip_col = sensitive_iso_flip_col(
+        fam_export["kernelCert"]["kernelBasis"])
+    expect("sensitive iso flip col = 0 on fixture", _flip_col == 0)
+    fam_mutated(
+        "flip iso row at sensitive col",
+        lambda m: m["kernelCert"]["localMatrix"][7].__setitem__(
+            _flip_col,
+            m["kernelCert"]["localMatrix"][7][_flip_col] ^ 1))
+    # dependent-iso regime (C19 shape: iso row in non-iso span,
+    # kerDimNoIsoRows == kerDim): sensitive flip raises full
+    # rank, deleting first essential non-iso row raises the
+    # recomputed kerDimNoIsoRows; both must move the value
+    _dep_M = [[1, 0, 0], [0, 1, 0], [1, 1, 0]]
+    _dep_B = [[0], [0], [1]]
+    _dep_col = sensitive_iso_flip_col(_dep_B)
+    _dep_flip = copy.deepcopy(_dep_M)
+    _dep_flip[2][_dep_col] ^= 1
+    expect("dependent iso: kerDimNoIsoRows recomputes 1",
+           ker_dim_without_rows(_dep_M, [2], 3) == 1)
+    expect("dependent iso: sensitive flip raises rank 2->3",
+           _dep_col == 2 and rank_f2(_dep_M) == 2
+           and rank_f2(_dep_flip) == 3)
+    _ess = first_essential_row(_dep_M, [2], 3)
+    expect("dependent iso: deleting first essential non-iso "
+           "row raises recomputed kerDimNoIsoRows 1->2",
+           _ess == 0 and ker_dim_without_rows(
+               _dep_M, [2, _ess], 3) == 2)
     fam_mutated("ALGEBRAIC-B2a flag dropped",
                 lambda m: m["provenance"].update(
                     flags=m["provenance"]["flags"].replace(

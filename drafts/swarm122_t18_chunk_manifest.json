@@ -1,0 +1,62 @@
+{
+ "source": "swarm111_h2_stoll_cond2_bridge_enlarged_t18.lean",
+ "chunk_rows": 256,
+ "chunks": [
+  {
+   "k": 0,
+   "rows": 256,
+   "pi_sha256": "106b5c13c5584948d46258f15e33c25772ab08a99bfb98797ee1a3d70e5b5272",
+   "im_sha256": "106b5c13c5584948d46258f15e33c25772ab08a99bfb98797ee1a3d70e5b5272",
+   "file": "swarm122_t18_chunk0.lean"
+  },
+  {
+   "k": 1,
+   "rows": 256,
+   "pi_sha256": "a1d5147bfb31f0d6e2ed7ad5c38c0aa64c2d0fac34705d36ce532673ab17253b",
+   "im_sha256": "a1d5147bfb31f0d6e2ed7ad5c38c0aa64c2d0fac34705d36ce532673ab17253b",
+   "file": "swarm122_t18_chunk1.lean"
+  },
+  {
+   "k": 2,
+   "rows": 256,
+   "pi_sha256": "a17d2d978a3126046f8c422b7584d4eb745937b3076eea61ca25082862d37f7f",
+   "im_sha256": "a17d2d978a3126046f8c422b7584d4eb745937b3076eea61ca25082862d37f7f",
+   "file": "swarm122_t18_chunk2.lean"
+  },
+  {
+   "k": 3,
+   "rows": 256,
+   "pi_sha256": "1334d9849c5352e6180c87afb5d12f797dd288242f74358e36e66fc4dfff1983",
+   "im_sha256": "1334d9849c5352e6180c87afb5d12f797dd288242f74358e36e66fc4dfff1983",
+   "file": "swarm122_t18_chunk3.lean"
+  },
+  {
+   "k": 4,
+   "rows": 256,
+   "pi_sha256": "ccc61008ae9506aca8e01036e723539786386cee9ea602805b033d1a8b8dc1a4",
+   "im_sha256": "ccc61008ae9506aca8e01036e723539786386cee9ea602805b033d1a8b8dc1a4",
+   "file": "swarm122_t18_chunk4.lean"
+  },
+  {
+   "k": 5,
+   "rows": 256,
+   "pi_sha256": "98a1f0987f16ac08cf796df8f733dbe0e190ec5431e15cb23dcba4c8def15674",
+   "im_sha256": "98a1f0987f16ac08cf796df8f733dbe0e190ec5431e15cb23dcba4c8def15674",
+   "file": "swarm122_t18_chunk5.lean"
+  },
+  {
+   "k": 6,
+   "rows": 256,
+   "pi_sha256": "113328fc7274063550481ef08e653eb7865d8bc72c50b89fa37995d8a29a5467",
+   "im_sha256": "113328fc7274063550481ef08e653eb7865d8bc72c50b89fa37995d8a29a5467",
+   "file": "swarm122_t18_chunk6.lean"
+  },
+  {
+   "k": 7,
+   "rows": 256,
+   "pi_sha256": "fa7b22592690f3fc8a5d97425a8263ba57f25cf9bced72e3fcb900cac8552f45",
+   "im_sha256": "fa7b22592690f3fc8a5d97425a8263ba57f25cf9bced72e3fcb900cac8552f45",
+   "file": "swarm122_t18_chunk7.lean"
+  }
+ ]
+}

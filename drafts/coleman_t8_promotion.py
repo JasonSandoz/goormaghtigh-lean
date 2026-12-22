@@ -10,13 +10,15 @@ design sheet and not a Lean emitter:
   + checked finite Lean layer at its pinned bytes
   => slice-true-Ann modulo the labelled theory fields.
 
-It deliberately does NOT claim the fused Lean promotion is ready:
-gen_t8_promotion.py still has MAIN_LABELS entries set to None
-(L1/L3/S1a/S1b/S1c/shape/B1-B2/fused-field/build picks are main-owned;
-no agent invents label text).  The RESULT therefore separates
+It deliberately does NOT claim the fused Lean promotion is done:
+gen_t8_promotion.py MAIN_LABELS / MAIN_DECISIONS were adopted
+2026-12-22 (OBLIGATIONS section 12 rows 87-97, all OPEN; presence
+only), but emit_fused() still refuses and fused emission is not
+yet implemented.  The RESULT therefore separates
 
   promoted_slice_modulo_theory=1   (finite conjunction verified)
-  lean_fused_ready=0               (label gate still closed)
+  lean_fused_ready=1               (labels adopted, presence only;
+                                    emission/Lean/axioms/mutations owed)
 
 Ceiling, quotable whole: t8 unconditional (bnfcertify=1; lends nothing
 to GRH neighbours), gate=alpha0-unit alpha0_hol_mod3=1, c_e Newton
@@ -37,11 +39,13 @@ Friction footer:
   t8 sheets said promotions=0 -- two different strengths (slice
   modulo theory vs fused Lean) shared one word.  Rule applied here:
   verdict fields name the strength separately, never bare "promoted".
-- Trouble: MAIN_LABELS=None is the sole fused-emission blocker and
-  agents must not fill it.  Rule: parse and count the Nones, report
-  lean_fused_ready=0, invent no label text.
-- Measure: next t8 artefact is main label text + fused Lean Check B
-  EXIT:0/axioms/mutations, not another promotion script/sheet.
+- Trouble: MAIN_LABELS=None was the label-presence blocker; labels
+  adopted 2026-12-22 flip presence only, not emission.  Rule: parse
+  and count the Nones, report lean_fused_ready=1 /
+  labels_missing=0 as presence only, never as promotion.
+- Measure: next t8 artefact is emit_fused() implementation +
+  serialized fused Lean check EXIT:0/axioms/mutations, not
+  another promotion script/sheet.
 """
 import argparse
 import ast
@@ -250,7 +254,9 @@ def verify(coleman, stoll, selmer, finite_text, finite_log):
                                "shape", "B1/B2 disposition"],
         "pins": PINS,
         "ceiling": ("slice-true-Ann modulo labelled theory fields; "
-                    "fused Lean promotion blocked on MAIN_LABELS; "
+                    "fused Lean promotion blocked on "
+                    "emit_fused() implementation (labels adopted, "
+                    "presence only); "
                     "closes no curve/leaf; H2 open; nothing uploadable"),
     }
 
@@ -273,8 +279,8 @@ def selftest():
     base = load_all()
     cert = verify(*base)
     checks = [("base_promoted_slice", cert["promoted_slice_modulo_theory"]),
-              ("lean_not_ready_labels", not cert["lean_fused_ready"]
-               and len(cert["main_labels_missing"]) >= 1)]
+              ("lean_ready_labels_adopted", cert["lean_fused_ready"]
+               and cert["main_labels_missing"] == [])]
 
     def mutated(fn):
         args = [copy.deepcopy(base[0]), copy.deepcopy(base[1]),

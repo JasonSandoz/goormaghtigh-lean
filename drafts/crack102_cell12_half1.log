@@ -1,0 +1,17 @@
+START 2026-12-22T11:38:23+00:00 cmd=timeout 300 python3 -u drafts/crack102.py 12 1
+price box_17_7_abs3=2110524416 partition_cells=36 20x62270208+16x54070016 executing cell12=(-1, -3) piece=half1 supports=4004 per_support=7776 count=31135104 deferred_count=2079389312
+t=19 kerDim=6 base_span=5/6 gap=c5plusc6 isoUsed=1 kerDimUpper=7 base_coords=[[1, 0, 1, 0, 0, 0], [1, 1, 0, 0, 1, 1], [0, 0, 0, 0, 1, 1], [0, 1, 1, 0, 0, 0], [1, 0, 1, 0, 0, 0], [1, 1, 0, 1, 0, 0], [1, 1, 1, 1, 1, 1]]
+self_test partition_exact=1 known_hits_survive=1 sparse_eq_brute=1 elapsed=8.5s
+  progress supports=500/4004 tested=3888000 root_survivors_so_far=378 elapsed=19.8s rate=196393/s
+  progress supports=1000/4004 tested=7776000 root_survivors_so_far=748 elapsed=30.8s rate=252654/s
+  progress supports=1500/4004 tested=11664000 root_survivors_so_far=1112 elapsed=41.1s rate=283765/s
+  progress supports=2000/4004 tested=15552000 root_survivors_so_far=1499 elapsed=50.8s rate=306285/s
+  progress supports=2500/4004 tested=19440000 root_survivors_so_far=1904 elapsed=62.4s rate=311583/s
+  progress supports=3000/4004 tested=23328000 root_survivors_so_far=2311 elapsed=74.1s rate=314900/s
+  progress supports=3500/4004 tested=27216000 root_survivors_so_far=2719 elapsed=84.1s rate=323722/s
+  progress supports=4000/4004 tested=31104000 root_survivors_so_far=3083 elapsed=94.1s rate=330549/s
+  progress supports=4004/4004 tested=31135104 root_survivors_so_far=3089 elapsed=94.2s rate=330571/s
+RESULT crack102 c19_deg17_w7_abs3 cell=12 piece=half1 c0=-1 c_top=-3 tested=31135104 hits=0 raising_hits=0 root_survivors=3089 norm_survivors=3 exact_norm_pass=0 ramified_square=0 ramified_other=0 deferred=2079389312 kill=1 t19_span=5/6->5/6 isoUsed=1 kerDimUpper=7 delta_paid=0 closes=0 grh=1
+EXIT:0 elapsed=94.9s
+EXIT:0
+END 2026-12-22T11:40:00+00:00 elapsed_wall_check

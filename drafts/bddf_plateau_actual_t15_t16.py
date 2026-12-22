@@ -79,6 +79,15 @@ vectorise f before raising B0).
 Usage: python3 drafts/bddf_plateau_actual_t15_t16.py [--t 15|16]
        python3 drafts/bddf_plateau_actual_t15_t16.py --self-test
        python3 drafts/bddf_plateau_actual_t15_t16.py --b0-15 N --b0-16 N
+Partial hardening (swarm122): RESULT ..._partial lines (flush=True)
+print at phase=start, every PARTIAL_EVERY_PRIMES primes / 
+PARTIAL_EVERY_S seconds during enumeration, and exactly at each
+checkpoint B0<target, all at fixed density_opt params (actual_opt
+is unknowable pre-enumeration); SIGTERM/SIGINT prints the last
+partial state and exits 124/130.  A cap900 timeout therefore
+yields a density-params slope, never a final/actual_opt margin:
+partial=1 final=0 on every such line.  Density RESULT prints
+before the actual_opt grid runs.
 No git/Lean/heavy CAS dispatch.  RESULT lines, summary last.
 Friction: density optimum sat on the (A,B_taper) grid edge at large
 d and density B0 was wildly optimistic at t9/t12; rule: actual-opt
@@ -86,7 +95,7 @@ grid must extend past the density edge, B0 quotes carry (A,B_taper,
 S-inclusion,rho_needed,W_all,ceiling,margin) whole, and ideal
 enumeration states its Dedekind/index exclusions per prime shape.
 """
-import argparse, json, math, os, shutil, subprocess, sys, time
+import argparse, json, math, os, shutil, signal, subprocess, sys, time
 from pathlib import Path
 
 import numpy as np
@@ -109,6 +118,35 @@ FIELDS = {
 A_DENS, BT_DENS = 32.5, 32.5   # density optimum, GRID EDGE, both t
 CHECKPOINTS = [100_000, 250_000, 500_000, 1_000_000, 2_000_000,
                3_000_000, 6_000_000]
+PARTIAL_EVERY_PRIMES = 20_000
+PARTIAL_EVERY_S = 120.0
+_PARTIAL_STATE = {}   # last partial fields, for the signal handler
+
+
+def _emit_partial(t, b0, ctx, phase, p_partial, n_primes, excl,
+                  deg1, with_w=True):
+    """One flushed partial RESULT at fixed density_opt params.
+    excl must be complete for prime ideals of norm<=p_partial
+    (true at checkpoint crossings and after each processed prime,
+    since enumeration is in increasing p).  Never a final margin."""
+    w = w_exact(terms(excl), A_DENS, BT_DENS) if (with_w and excl) \
+        else (0.0 if with_w else _PARTIAL_STATE.get("W", 0.0))
+    c = ctx["ceil"]
+    rho = f"{c / w:.4f}" if w > 0 else "none"
+    _PARTIAL_STATE.update(t=t, B0=b0, phase=phase,
+                          p_partial=p_partial, n_primes=n_primes,
+                          ideals=len(excl), deg1=deg1, W=w, ceil=c,
+                          t0=ctx["t0"])
+    print(f"RESULT bddf_plateau_actual_t15_t16_partial t={t} "
+          f"B={ctx['bslack']} d={ctx['d']} B0={b0} phase={phase} "
+          f"partial=1 final=0 p_partial={p_partial} "
+          f"primes_seen={n_primes} ideals_exclS={len(excl)} "
+          f"deg1={deg1} mode=density_opt_partial A={A_DENS:.3f} "
+          f"B_taper={BT_DENS:.3f} W_all_partial={w:.4f} "
+          f"ceil={c:.4f} margin_partial={w - c:.4f} "
+          f"rho_needed_partial={rho} S_excluded=1 "
+          f"elapsed_s={time.time() - ctx['t0']:.1f} "
+          f"certified=0 delta_paid=0 grh=1", flush=True)
 
 
 def gp_path():
@@ -146,13 +184,17 @@ def load_export(t):
     return logD, rd, bslack, 2 ** (bslack + 1)
 
 
-def ideals(t, b0):
+def ideals(t, b0, partial=None):
     """Stream hybrid GP enumeration, odd p<=b0.
 
     Returns (excl, s_odd, n_primes, deg1_excl, s_omitted): lists of
     (Q, logQ) prime ideals norm<=b0, headline excl-S and odd-S
     (p not dividing index) separately, excl-S degree-1 count, and
-    S primes <=b0 omitted from s_odd (p=2 or p|index)."""
+    S primes <=b0 omitted from s_odd (p=2 or p|index).
+    partial: optional ctx dict (bslack, d, ceil, t0, every_primes,
+    every_s); when given, flushed partial RESULTs print during
+    enumeration (checkpoint-exact + progress), so a timeout still
+    yields a density-params slope."""
     f = FIELDS[t]
     n, s_set = f["n"], set(f["s_fin"])
     lim = int(math.isqrt(b0))
@@ -170,6 +212,22 @@ def ideals(t, b0):
     excl, s_odd, n_primes, last_p, deg1_excl = [], [], 0, 0, 0
     s_omitted = [p for p in f["s_fin"]
                  if p <= b0 and (p == 2 or f["index"] % p == 0)]
+    if partial is not None:
+        _PARTIAL_STATE["_proc"] = proc
+        _PARTIAL_STATE["_excl"] = excl
+        _PARTIAL_STATE["_live"] = [0, 0, 0]  # last_p, n_primes, deg1
+    cps = [cp for cp in CHECKPOINTS if cp < b0]
+    cp_idx, last_emit = 0, time.time()
+
+    def maybe_progress():
+        nonlocal last_emit
+        if partial is None:
+            return
+        if (n_primes % partial["every_primes"] == 0
+                or time.time() - last_emit >= partial["every_s"]):
+            _emit_partial(t, b0, partial, "enumerating", last_p,
+                          n_primes, excl, deg1_excl)
+            last_emit = time.time()
     for line in proc.stdout:
         line = line.strip()
         if ":" not in line:
@@ -177,6 +235,13 @@ def ideals(t, b0):
         ps, rest = line.split(":", 1)
         p = int(ps)
         assert p > last_p, (p, last_p)
+        if partial is not None:
+            # excl is complete for norm<=cp once p>cp is seen
+            while cp_idx < len(cps) and cps[cp_idx] < p:
+                _emit_partial(t, b0, partial, "checkpoint",
+                              cps[cp_idx], n_primes, excl, deg1_excl)
+                cp_idx += 1
+                last_emit = time.time()
         last_p = p
         n_primes += 1
         lp = math.log(p)
@@ -191,6 +256,10 @@ def ideals(t, b0):
                 elif not in_s:
                     excl += [(p, lp)] * r_p
                     deg1_excl += r_p
+            if partial is not None:
+                _PARTIAL_STATE["_live"][:] = [last_p, n_primes,
+                                              deg1_excl]
+            maybe_progress()
             continue
         tot = 0
         for x in rest.strip().strip("[]").split(","):
@@ -206,6 +275,9 @@ def ideals(t, b0):
                     excl.append((q, fdeg * lp))
                     deg1_excl += (fdeg == 1)
         assert tot == n, (t, p, tot)
+        if partial is not None:
+            _PARTIAL_STATE["_live"][:] = [last_p, n_primes, deg1_excl]
+        maybe_progress()
     rc = proc.wait()
     assert rc == 0, rc
     expect = pi_count(b0) - 1            # odd primes only
@@ -397,17 +469,63 @@ def self_test():
     return 0
 
 
-def run_t(t, b0):
+def run_t(t, b0, every_primes=PARTIAL_EVERY_PRIMES,
+          every_s=PARTIAL_EVERY_S):
     t0 = time.time()
     f = FIELDS[t]
     logD, rd, bslack, d = load_export(t)
-    excl, s_odd, npr, deg1, s_omitted = ideals(t, b0)
+    ctx = dict(bslack=bslack, d=d, t0=t0, every_primes=every_primes,
+               every_s=every_s,
+               ceil=ceiling(t, logD, d, A_DENS, BT_DENS)[0])
+    _emit_partial(t, b0, ctx, "start", 0, 0, [], 0)
+
+    def _on_signal(signum, _frame):
+        proc = _PARTIAL_STATE.pop("_proc", None)
+        if proc is not None:
+            proc.terminate()
+        st = _PARTIAL_STATE
+        w, c = st.get("W", 0.0), st.get("ceil", ctx["ceil"])
+        live, excl_ref = st.get("_live"), st.get("_excl")
+        if live and excl_ref and live[0] > st.get("p_partial", 0):
+            try:  # fresher than last emit; excl complete to live[0]
+                w = w_exact(terms(excl_ref), A_DENS, BT_DENS)
+                st.update(p_partial=live[0], n_primes=live[1],
+                           ideals=len(excl_ref), deg1=live[2], W=w)
+            except Exception:
+                pass
+        rho = f"{c / w:.4f}" if w > 0 else "none"
+        print(f"RESULT bddf_plateau_actual_t15_t16_partial t={t} "
+              f"B={bslack} d={d} B0={b0} phase=signal "
+              f"signal={signum} partial=1 final=0 "
+              f"p_partial={st.get('p_partial', 0)} "
+              f"primes_seen={st.get('n_primes', 0)} "
+              f"ideals_exclS={st.get('ideals', 0)} "
+              f"deg1={st.get('deg1', 0)} "
+              f"mode=density_opt_partial A={A_DENS:.3f} "
+              f"B_taper={BT_DENS:.3f} W_all_partial={w:.4f} "
+              f"ceil={c:.4f} margin_partial={w - c:.4f} "
+              f"rho_needed_partial={rho} S_excluded=1 "
+              f"elapsed_s={time.time() - t0:.1f} "
+              f"certified=0 delta_paid=0 grh=1", flush=True)
+        raise SystemExit(124 if signum == signal.SIGTERM else 130)
+
+    old = {s: signal.signal(s, _on_signal)
+           for s in (signal.SIGTERM, signal.SIGINT)}
+    try:
+        excl, s_odd, npr, deg1, s_omitted = ideals(t, b0, partial=ctx)
+    finally:
+        for s, h in old.items():
+            signal.signal(s, h)
+        for k in ("_proc", "_excl", "_live"):
+            _PARTIAL_STATE.pop(k, None)
     t_gp = time.time() - t0
+    _emit_partial(t, b0, ctx, "enumerated", b0, npr, excl, deg1)
     trm = terms(excl)
     rows = {}
-    for name, (A, Bt) in [("density_opt", (A_DENS, BT_DENS)),
-                          ("actual_opt",
-                           optimise_actual(t, trm, logD, d))]:
+    # density RESULT first: actual_opt grid must not gate it
+    for name, params in [("density_opt", (A_DENS, BT_DENS)),
+                         ("actual_opt", None)]:
+        A, Bt = params or optimise_actual(t, trm, logD, d)
         w = w_exact(trm, A, Bt)
         c, D0, hint, pole = ceiling(t, logD, d, A, Bt)
         rows[name] = (A, Bt, w, c, w - c)
@@ -427,7 +545,8 @@ def run_t(t, b0):
           f"s_odd_ideals={len(s_odd)} s_omitted={s_omitted} "
           f"W_all={w_s:.4f} ceil={c:.4f} margin={w_s-c:.4f} "
           f"rho_needed={c/w_s:.4f} S_odd_gain_lb={w_s_gain:.4f} "
-          f"L_is_ClS_quotient=1 certified=0 delta_paid=0 grh=1")
+          f"L_is_ClS_quotient=1 certified=0 delta_paid=0 grh=1",
+          flush=True)
     cps = [cp for cp in CHECKPOINTS if cp < b0] + [b0]
     pw = checkpoint_w(trm, A, Bt, cps)
     cross = next((cp for cp in cps if pw[cp] >= c), None)
@@ -435,7 +554,7 @@ def run_t(t, b0):
         print(f"RESULT bddf_plateau_actual_t15_t16_checkpoint t={t} "
               f"B0={cp} A={A:.3f} B_taper={Bt:.3f} W_all={pw[cp]:.4f} "
               f"ceil={c:.4f} margin={pw[cp]-c:.4f} "
-              f"rho_needed={c/pw[cp]:.4f} delta_paid=0")
+              f"rho_needed={c/pw[cp]:.4f} delta_paid=0", flush=True)
     if len(cps) >= 2 and cps[-1] > cps[-2]:
         slope = (pw[cps[-1]] - pw[cps[-2]]) / math.log(cps[-1] / cps[-2])
     else:
@@ -484,14 +603,20 @@ def main():
     ap.add_argument("--b0-15", type=int, default=FIELDS[15]["b0"])
     ap.add_argument("--b0-16", type=int, default=FIELDS[16]["b0"])
     ap.add_argument("--self-test", action="store_true")
+    ap.add_argument("--partial-every-primes", type=int,
+                    default=PARTIAL_EVERY_PRIMES)
+    ap.add_argument("--partial-every-s", type=float,
+                    default=PARTIAL_EVERY_S)
     a = ap.parse_args()
+    assert a.partial_every_primes > 0 and a.partial_every_s > 0
     if a.self_test:
         return self_test()
     ts = [a.t] if a.t else [15, 16]
     b0s = {15: a.b0_15, 16: a.b0_16}
     out = {}
     for t in ts:
-        out[t] = run_t(t, b0s[t])
+        out[t] = run_t(t, b0s[t], a.partial_every_primes,
+                       a.partial_every_s)
     if len(ts) == 2:
         print(f"RESULT bddf_plateau_actual_t15_t16_all "
               f"t15_actual_margin={out[15][0]['actual_opt'][4]:.4f} "

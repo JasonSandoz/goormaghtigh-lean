@@ -64,10 +64,10 @@ t17 also iso-gated) and NO structurally at t16
 iso-then-halving lane). Span is not saturation, cond2,
 Coleman, or delta. (5) Coleman promotions still 0:
 swarm108 t8 audit — closest row, Stage-1 D0 + cond2
-finite layer banked, true_ann=0, lean_fused_ready=0,
-labels_missing=11 blocks fused promotion first, then
-m/rKnown pins, emission, serialized Lean, axiom gate,
-mutations. Phi t10: swarm108 per-row split spec only;
+finite layer banked, true_ann=0, lean_fused_ready=1,
+labels_missing=0 (presence only; §12 rows 87-97 OPEN);
+fused promotion blocked first by emission, then m/rKnown
+pins, serialized Lean, axiom gate, mutations. Phi t10: swarm108 per-row split spec only;
 prior shape EXIT:-9 OOM, do not retry same shape,
 Lean-unchecked. Assembly, pronic, LTS B1/B2/C1/C2,
 R3-held-last all stand. Next: main promotes enlarged
@@ -121,7 +121,7 @@ verifier PASS. (3) Theory B2/C2 statement files
 written, UNCHECKED, no instance constructed; Coleman
 validator v2 PASS on t8 export (Stage-1, true_ann=0);
 t8 promotion slice-true-Ann modulo theory only,
-lean_fused_ready=0, labels_missing=11; C13 prime-269
+lean_fused_ready=1, labels_missing=0 (presence only); C13 prime-269
 audit PASS, completeness PT269/enlarged-S still owed,
 [269]+GRH labels stay; assembly step6 apply script
 dry-run/self-test PASS (fields 10->9, not applied);

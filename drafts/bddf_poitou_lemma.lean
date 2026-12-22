@@ -13,27 +13,35 @@ import Mathlib.Tactic.Linarith
     bound are parameters supplied by a future discharge, never
     values asserted here.  Heuristic Step-0 numbers (bddf_step0.py)
     are not instances.
-  * BDF08 itself is GRH-conditional (small generators).  The
-    unconditional route is Miller / Hughes: apply the explicit
+  * GRH labelling is per-theorem, not blanket: the BDF08
+    small-generators results are GRH-conditional, while the
+    section 5 explicit-formula route (Thm 5.1 label) is the
+    unconditional Miller / Hughes route: apply the explicit
     formula to a putative unramified extension L/K of degree
     d = 2^(B+1), in which every certified prime ideal splits
     completely, and derive a contradiction from the ceiling below.
-    Quoting BDF08 as unconditional is a labelling error.
+    Quoting either label for the other theorem is an error.
+    Journal provenance: BDF08 author preprint 2005-12-05,
+    journal spot-checked pp.1185-1187 only, waiver-vs-fetch
+    for pp.1188-1197 pending Jason.
   * Honest slack B uses kerDimUpper, never kerDim: t9 B=2, t12 B=2
     (tightest, d=8), t16 B=8 (d=512), t17 B=7 (d=256).  Root
     discriminants are large (t9 rd=63.5, t12 rd=94.7, C19 rd=171.3);
     feasibility at any t is unproved until exact constants land.
   * The ceiling shape, after Hughes 2612.01388 Lemma (BDDF sec.5
-    eqs. 18/20/21): for split prime ideals of norm Q,
+    eqs. 18/20/21; zero-discard citation is eq.(18), not
+    eq.(19)): for split prime ideals of norm Q,
       W = sum_p sum_m 4 log Q / (Q^m + 1) * f(m log Q)
         <= log |D_K| - n (gamma + log 4pi) - c0
            + integral_0^inf (1 - f(x)) H(x) dx + pole / d,
       H(x) = n / sinh x + r1 / (1 + cosh x),
     f an autocorrelation test function, f(0)=1, compact support.
-    The constant c0 and every normalisation must be transcribed
-    from the primary source at discharge time; the Hughes value
-    is for signature (2,11) and does not transfer unchecked to
-    signature (1, t-1).  Here c0 is folded into archTerm.
+    Pin: c0 = r1 = 1 at our rows (swarm118), pole term
+    4 * integral f / d.  Every normalisation must still be
+    transcribed from the primary source at discharge time;
+    the Hughes value is for signature (2,11) and does not
+    transfer unchecked to signature (1, t-1).  Here c0 is
+    folded into archTerm.
   * Poitou explicit formula is absent from Mathlib at pin.
     Discharging the ceiling field is either a formalisation of
     that formula or one isolated named analytic lemma; until
