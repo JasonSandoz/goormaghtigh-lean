@@ -1,0 +1,26 @@
+t=17 deg=33 genus=16 f,f',4f-3 separable distinct_critical_values=32 max_crit_mult=1 resultant_factors(deg,mult)=[(32, 1)]
+  kind1 f=x^m side params=(1, 33, 2, 0) needs critvals<=1 -> EXCLUDED
+  kind1 f=a x^r p^m side params=(1, 2, 1, 16) needs critmult>=16 -> EXCLUDED
+  kind3 f=D_m side params=(1, 33, 2) needs critvals<=2 -> EXCLUDED
+  kind3 f=+-D_n side params=(1, 2, 33) needs critvals<=2 -> EXCLUDED
+  kind4 f=D_m side params=(1, 33, 2) needs critvals<=2 -> EXCLUDED
+  kind4 f=+-D_n side params=(1, 2, 33) needs critvals<=2 -> EXCLUDED
+  standard-pair forms compatible by degree: 6, all excluded
+t=18 deg=35 genus=17 f,f',4f-3 separable distinct_critical_values=34 max_crit_mult=1 resultant_factors(deg,mult)=[(34, 1)]
+  kind1 f=x^m side params=(1, 35, 2, 0) needs critvals<=1 -> EXCLUDED
+  kind1 f=a x^r p^m side params=(1, 2, 1, 17) needs critmult>=17 -> EXCLUDED
+  kind3 f=D_m side params=(1, 35, 2) needs critvals<=2 -> EXCLUDED
+  kind3 f=+-D_n side params=(1, 2, 35) needs critvals<=2 -> EXCLUDED
+  kind4 f=D_m side params=(1, 35, 2) needs critvals<=2 -> EXCLUDED
+  kind4 f=+-D_n side params=(1, 2, 35) needs critvals<=2 -> EXCLUDED
+  standard-pair forms compatible by degree: 6, all excluded
+t=19 deg=37 genus=18 f,f',4f-3 separable distinct_critical_values=36 max_crit_mult=1 resultant_factors(deg,mult)=[(36, 1)]
+  kind1 f=x^m side params=(1, 37, 2, 0) needs critvals<=1 -> EXCLUDED
+  kind1 f=a x^r p^m side params=(1, 2, 1, 18) needs critmult>=18 -> EXCLUDED
+  kind3 f=D_m side params=(1, 37, 2) needs critvals<=2 -> EXCLUDED
+  kind3 f=+-D_n side params=(1, 2, 37) needs critvals<=2 -> EXCLUDED
+  kind4 f=D_m side params=(1, 37, 2) needs critvals<=2 -> EXCLUDED
+  kind4 f=+-D_n side params=(1, 2, 37) needs critvals<=2 -> EXCLUDED
+  standard-pair forms compatible by degree: 6, all excluded
+RESULT moonshot244 bilu_tichy_standard_pair=none t=17,18,19 distinct_critvals=32,34,36 max_crit_mult=1 verdict=KILLED qualitative_finiteness_only delta_paid=0 closes=0
+EXIT:0
