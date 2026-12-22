@@ -1,7 +1,7 @@
 # solve121 delta consumption (Lane2)
 
 **Verdict: wiring fixed + exact-verified + dispatched; slot
-in_progress at writing (run 51168011512, head b0d15f3, ref
+CANCELLED as superseded (run 51168011512, head b0d15f3, ref
 Goormaghtigh.goormaghtigh_conjecture.R1.H2). H2 OPEN, closes=0,
 delta_paid=t9 only. Premise correction: Poitou subset Lean was
 NOT PASS (lane122 slot 51165860718 EXIT:1, hC sorryAx); margins
@@ -33,8 +33,13 @@ Dispatched once: gh workflow run heavy-slot.yml --ref
 Goormaghtigh.goormaghtigh_conjecture.R1.H2 kind=lean
 target=drafts/solve121_delta.lean inner7200 timeout180
 -> run 51168011512 headSha b0d15f3 (correct ref, guard passed).
-Run-slot elapsed >> prior 9s Lean EXIT:1: kernel decide is
-grinding (probes+790 Rat/FP terms). Acceptance on harvest:
+Run-slot elapsed >16min (prior EXIT:1 Lean 9s): monolithic
+decide+kernel probes+790 Rat/FP terms grinds. Parallel
+lane122-1b chunked decide+kernel discharged hC in 114s
+(slot 51170042640, check_certT10sub standard axioms, EXIT:1
+only from 2 direction bugs since corrected in-tree), so this
+run was cancelled as superseded/redundant; do not redispatch
+monolithic form. Acceptance on harvest:
 slot.log EXIT:0, #evals as above, 7 axiom lines standard
 [propext,Classical.choice,Quot.sound], no sorryAx/ofReduceBool;
 then hC discharged at certT10sub, delta_le_5/budget wiring
@@ -43,7 +48,7 @@ If kernel decide times out: next is List-mirror checker
 (autocorr/R0/poleTerm Finset sums -> List.foldl, proved equal,
 chunked per-100-witness lemmas), not native_decide.
 
-RESULT solve121_delta run=51168011512 head=b0d15f3 target=drafts/solve121_delta.lean EXIT=pending_in_progress margin_exact=+1.000858 fp_margin=1049078 delta_paid=0 closes=0
+RESULT solve121_delta run=51168011512 head=b0d15f3 target=drafts/solve121_delta.lean EXIT=cancelled_superseded_by_lane122_poitou_fix_hC_discharged margin_exact=+1.000858 fp_margin=1049078 delta_paid=0 closes=0
 
 ## Friction
 - Brief shorthand "Poitou PASS" conflated adapter PASS with
