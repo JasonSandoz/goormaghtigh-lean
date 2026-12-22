@@ -22,9 +22,13 @@ curve_A, curve_B) -- briefs saying "pending apply" or
 fields=7 (incl. pronic fold below) are superseded; post-apply
 bridge slot recheck still owed. (4) moonshot244 saturation
 LIVE 4/5 VERIFIED (`drafts/lane122_moonshot244_verify.md`,
-EXIT:0; earlier KILLED label was a mislabel): Coleman-prime
-saturation C13/t12/t15/t17 =1, t18 ell=5 rank 5/11 missing
-(saturation UNKNOWN, blocks only t18 Coleman primitivity).
+EXIT:0; earlier KILLED label was a mislabel: C13/t12/t15/t17
+Coleman-sat, t18 ell=5 then rank 5/11) and the missing 1/5
+then DISCHARGED by solve121_sat (EXIT:0): t18 ell5 scan to
+p=281 rank 11/11 sat5=1, so all five full-span slices
+C13/t12/t15/t17/t18 now Coleman-ell saturated; C19 known-5
+sat3=1 rank5/5 (full-Gamma claim still NA, span 5/6; its
+isoUsed=1 label superseded by (1)); F_{p^5} arm killed.
 Failures/fixes, not closures: Poitou hC slot 51170042640
 EXIT:1 with check_certT10sub standard axioms; 2 direction
 bugs (:898,:979) corrected in-tree commit 7b34ab4, NOT
@@ -40,10 +44,10 @@ structured-u KILLED EXIT:0 -- new C19 producer/route needed.
 Prep/checks only: Coleman slice_true_ann t7/t8/C13=1,
 promotions=0 (`solve121_coleman.md` EXIT:0); pronic/Matveev
 check EXIT:0, pronic_large_t still LABELLED; assembly smoke
-51167700181 EXIT:0, venue live, no re-apply; solve121_sat.py
-script only, no RESULT banked. Queue: redispatch Poitou fix;
-post-apply bridge slot; C19 closing generator; t18 ell5
-saturation scan + Coleman fusion; delta_class linkage.
+51167700181 EXIT:0, venue live, no re-apply. Queue:
+redispatch Poitou fix; post-apply bridge slot; C19 closing
+generator; Coleman fusion (saturation no longer conditional
+at full-span slices); delta_class linkage.
 Detail: `drafts/lane123_1_integrate.md`.
 
 **Lane10 solve121 pronic/Matveev 2026-12-22 (check execution,

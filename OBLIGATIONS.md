@@ -27,11 +27,12 @@ cond2 relabel-by-successor-spec remain. (ii) BridgeInputs
 axioms and applied c95ce64 (6 fields in tree); post-apply
 bridge recheck owed, no other field discharged. t18
 nodup_pi 8/8 EXIT:0 (propext+Quot), bridge integration owed.
-(iii) moonshot244 saturation LIVE 4/5 verified EXIT:0:
-Coleman-prime saturation discharged for C13/t12/t15/t17
-(basis-Gamma, CAS certificate; LTS transcription owed),
-t18 ell=5 rank5/11 UNKNOWN -- t18 Coleman rows stay
-conditional; promotions still 0, Coleman rows 87-97 OPEN,
+(iii) moonshot244 saturation LIVE 4/5 verified EXIT:0 plus
+solve121_sat EXIT:0 discharging t18 ell=5 (11/11): Coleman-
+prime saturation discharged for all full-span slices
+C13/t12/t15/t17/t18 (basis-Gamma, CAS certificate; LTS
+transcription owed); C19 known-5 sat3=1, full-Gamma NA
+span5/6. Promotions still 0, Coleman rows 87-97 OPEN,
 slice_true_ann t7/t8/C13=1 is not a promotion. (iv) Poitou
 hC 51170042640 EXIT:1 (check_certT10sub standard, 2 direction
 bugs corrected 7b34ab4, not redispatched) and delta monolith

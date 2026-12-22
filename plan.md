@@ -13,7 +13,10 @@ curve_B_small discharged 51168232789 EXIT:0 and applied
 c95ce64, BridgeInputs 7->6 in tree (post-apply bridge
 recheck owed; "pending apply"/fields=7 superseded);
 moonshot244 saturation LIVE 4/5 verified EXIT:0
-(C13/t12/t15/t17 Coleman-sat, t18 ell5 rank5/11 missing).
+(C13/t12/t15/t17 Coleman-sat, t18 ell5 then 5/11) + missing
+1/5 discharged solve121_sat EXIT:0 (t18 ell5 11/11 sat5=1,
+C19 known-5 sat3=1 full-Gamma NA span5/6): all full-span
+slices Coleman-ell saturated.
 Fixes undispatched: Poitou hC 51170042640 EXIT:1, 2
 direction bugs corrected 7b34ab4, redispatch next;
 delta monolith 51168011512 cancelled/superseded by chunked
@@ -22,8 +25,8 @@ route, never redispatch monolithic. Killed: C19 deg17
 (all EXIT:0, span 5/6). Prep: Coleman slice_true_ann
 t7/t8/C13=1 promotions=0; pronic check EXIT:0 labelled;
 assembly smoke 51167700181 EXIT:0. Queue: Poitou redispatch;
-bridge recheck; C19 new producer; t18 ell5 scan/Coleman
-fusion; delta linkage. Full fold: STATUS.md lane123-1.
+bridge recheck; C19 new producer; Coleman fusion;
+delta linkage. Full fold: STATUS.md lane123-1.
 
 ## Execution fold 2026-12-22 (lane122, regenerated from lane121 facts at head `0153376`; supersedes below where conflicts; `drafts/lane121_status.patch` STALE, do not apply)
 

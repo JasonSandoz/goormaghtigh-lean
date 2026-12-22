@@ -28,9 +28,11 @@ moot, GRH=1; span still 5/6, gap c5+c6=1); t18 nodup_pi
 owed); curve_B_small discharged (51168232789 EXIT:0) and
 applied (c95ce64), BridgeInputs 7->6 in tree, post-apply
 bridge recheck owed; moonshot244 saturation LIVE 4/5
-verified (`drafts/lane122_moonshot244_verify.md` EXIT:0:
-C13/t12/t15/t17 Coleman-saturated, t18 $\ell=5$ rank 5/11
-missing). Poitou hC slot 51170042640 EXIT:1, 2 direction
+verified (`drafts/lane122_moonshot244_verify.md` EXIT:0)
+and missing t18 $\ell=5$ discharged by solve121_sat
+(EXIT:0, rank 11/11): all five full-span slices
+C13/t12/t15/t17/t18 Coleman-$\ell$ saturated; C19 known-5
+sat3=1, full-$\Gamma$ still NA (span 5/6). Poitou hC slot 51170042640 EXIT:1, 2 direction
 bugs corrected in-tree (7b34ab4), not redispatched; delta
 monolith 51168011512 cancelled, superseded by chunked route.
 C19 deg17 72/72 exhausted, (16,8) $c_0>0$ half and

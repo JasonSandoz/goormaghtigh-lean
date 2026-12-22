@@ -1,0 +1,63 @@
+row C13 p=7 ell=3 k=1 r=1 trials=2 coords=[(2,), (0,)]
+row C13 p=19 ell=3 k=2 r=2 trials=4 coords=[(0, 1), (2, 1)]
+row C13 p=59 ell=5 k=2 r=1 trials=1 coords=[(1,), (2,)]
+row C13 p=67 ell=5 k=1 r=1 trials=1 coords=[(0,), (1,)]
+stage C13 ell=3 rank=2/2 expect=2 match=1
+stage C13 ell=5 rank=2/2 expect=2 match=1
+torsion C13 ell=3 pin_p=5 J(Q)[3]=0:1
+torsion C13 ell=5 pin_p=7 J(Q)[5]=0:1
+row t12 p=5 ell=3 k=1 r=1 trials=1 coords=[(2,), (2,), (1,), (2,), (0,), (2,), (1,)]
+row t12 p=11 ell=5 k=1 r=1 trials=1 coords=[(2,), (3,), (1,), (1,), (4,), (2,), (2,)]
+row t12 p=17 ell=3 k=1 r=1 trials=1 coords=[(1,), (1,), (1,), (1,), (2,), (0,), (0,)]
+row t12 p=17 ell=5 k=1 r=1 trials=1 coords=[(4,), (2,), (0,), (4,), (4,), (3,), (2,)]
+row t12 p=23 ell=5 k=1 r=1 trials=1 coords=[(1,), (1,), (3,), (0,), (3,), (4,), (3,)]
+row t12 p=29 ell=5 k=1 r=1 trials=1 coords=[(1,), (2,), (0,), (0,), (2,), (0,), (0,)]
+row t12 p=47 ell=3 k=1 r=1 trials=3 coords=[(2,), (0,), (0,), (1,), (2,), (0,), (0,)]
+row t12 p=53 ell=3 k=1 r=1 trials=2 coords=[(1,), (2,), (2,), (1,), (0,), (2,), (0,)]
+row t12 p=59 ell=3 k=3 r=1 trials=1 coords=[(1,), (2,), (1,), (1,), (1,), (2,), (2,)]
+row t12 p=61 ell=3 k=2 r=2 trials=2 coords=[(0, 0), (0, 0), (2, 0), (0, 2), (0, 2), (2, 1), (1, 0)]
+row t12 p=79 ell=3 k=1 r=1 trials=1 coords=[(0,), (1,), (2,), (1,), (1,), (1,), (0,)]
+row t12 p=79 ell=5 k=1 r=1 trials=1 coords=[(1,), (4,), (0,), (1,), (3,), (2,), (1,)]
+row t12 p=97 ell=5 k=1 r=1 trials=1 coords=[(4,), (1,), (3,), (1,), (0,), (2,), (0,)]
+row t12 p=109 ell=5 k=1 r=1 trials=2 coords=[(3,), (2,), (1,), (1,), (4,), (4,), (0,)]
+stage t12 ell=3 rank=7/7 expect=7 match=1
+stage t12 ell=5 rank=7/7 expect=7 match=1
+torsion t12 ell=3 pin_p=11 J(Q)[3]=0:1
+torsion t12 ell=5 pin_p=7 J(Q)[5]=0:1
+row t15 p=11 ell=3 k=1 r=1 trials=1 coords=[(1,), (1,), (2,), (1,), (0,)]
+row t15 p=19 ell=3 k=3 r=2 trials=2 coords=[(1, 0), (1, 1), (2, 1), (1, 1), (1, 1)]
+row t15 p=19 ell=5 k=1 r=1 trials=1 coords=[(3,), (2,), (4,), (3,), (2,)]
+row t15 p=23 ell=3 k=3 r=1 trials=1 coords=[(1,), (1,), (1,), (1,), (2,)]
+row t15 p=29 ell=5 k=1 r=1 trials=1 coords=[(4,), (1,), (4,), (4,), (2,)]
+row t15 p=37 ell=3 k=2 r=2 trials=3 coords=[(2, 1), (0, 0), (2, 0), (2, 0), (0, 0)]
+row t15 p=37 ell=5 k=1 r=1 trials=1 coords=[(1,), (1,), (4,), (1,), (4,)]
+row t15 p=47 ell=5 k=1 r=1 trials=1 coords=[(2,), (4,), (1,), (2,), (0,)]
+row t15 p=71 ell=5 k=1 r=1 trials=1 coords=[(3,), (3,), (0,), (2,), (1,)]
+stage t15 ell=3 rank=5/5 expect=5 match=1
+stage t15 ell=5 rank=5/5 expect=5 match=1
+torsion t15 ell=3 pin_p=5 J(Q)[3]=0:1
+torsion t15 ell=5 pin_p=7 J(Q)[5]=0:1
+row t17 p=5 ell=3 k=1 r=1 trials=1 coords=[(2,), (2,), (1,), (2,), (2,)]
+row t17 p=5 ell=5 k=2 r=1 trials=1 coords=[(0,), (4,), (2,), (2,), (0,)]
+row t17 p=19 ell=3 k=2 r=2 trials=2 coords=[(0, 1), (2, 2), (2, 2), (0, 0), (1, 0)]
+row t17 p=29 ell=3 k=1 r=1 trials=1 coords=[(1,), (1,), (1,), (0,), (1,)]
+row t17 p=31 ell=3 k=1 r=1 trials=1 coords=[(0,), (0,), (0,), (0,), (0,)]
+row t17 p=37 ell=3 k=2 r=1 trials=1 coords=[(1,), (2,), (2,), (1,), (2,)]
+row t17 p=47 ell=3 k=1 r=1 trials=1 coords=[(0,), (2,), (1,), (2,), (0,)]
+row t17 p=61 ell=5 k=1 r=1 trials=1 coords=[(1,), (1,), (0,), (1,), (0,)]
+row t17 p=83 ell=5 k=3 r=1 trials=1 coords=[(1,), (3,), (4,), (0,), (0,)]
+row t17 p=107 ell=5 k=1 r=1 trials=1 coords=[(1,), (2,), (3,), (4,), (4,)]
+row t17 p=109 ell=5 k=3 r=1 trials=1 coords=[(2,), (1,), (4,), (1,), (1,)]
+row t17 p=139 ell=5 k=1 r=1 trials=1 coords=[(4,), (1,), (1,), (0,), (3,)]
+row t17 p=167 ell=5 k=2 r=1 trials=1 coords=[(4,), (2,), (2,), (2,), (4,)]
+stage t17 ell=3 rank=5/5 expect=5 match=1
+stage t17 ell=5 rank=5/5 expect=5 match=1
+torsion t17 ell=3 pin_p=7 J(Q)[3]=0:1
+torsion t17 ell=5 pin_p=7 J(Q)[5]=0:1
+row t18 p=13 ell=3 k=2 r=1 trials=1 coords=[(1,), (1,), (1,), (0,), (2,), (1,), (1,), (0,), (0,), (1,), (0,)]
+row t18 p=17 ell=5 k=1 r=1 trials=1 coords=[(1,), (2,), (1,), (0,), (1,), (2,), (4,), (1,), (0,), (1,), (0,)]
+row t18 p=29 ell=3 k=1 r=1 trials=1 coords=[(0,), (0,), (0,), (0,), (2,), (0,), (0,), (2,), (2,), (2,), (0,)]
+row t18 p=31 ell=3 k=2 r=1 trials=4 coords=[(2,), (0,), (0,), (1,), (2,), (1,), (0,), (0,), (2,), (2,), (0,)]
+row t18 p=41 ell=3 k=1 r=1 trials=1 coords=[(0,), (2,), (0,), (1,), (0,), (2,), (2,), (1,), (0,), (0,), (2,)]
+row t18 p=43 ell=3 k=1 r=1 trials=2 coords=[(0,), (2,), (0,), (0,), (1,), (2,), (0,), (2,), (1,), (1,), (1,)]
+row t18 p=47 ell=5 k=1 r=1 trials=2 coords=[(1,), (3,), (4,), (4,), (0,), (1,), (1,), (1,), (1,), (1,), (3,)]
