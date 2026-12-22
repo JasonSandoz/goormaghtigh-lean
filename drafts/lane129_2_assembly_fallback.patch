@@ -1,0 +1,16 @@
+# UNCHECKED as a file, but proof body byte-identical to 51197619657
+# @b456dad which elaborated EXIT:1 sole parse error :81:55, axioms std,
+# sorryAx=0 (567s). Apply + redispatch same shape; expect EXIT:0.
+--- a/drafts/lane123_7_assembly.lean
++++ b/drafts/lane123_7_assembly.lean
+@@ -77,9 +77,9 @@
+         ∨ y ∈ smallBases)) = true := by
+   decide +kernel
+ 
++set_option maxRecDepth 10000 in
+ /-- `BridgeInputs.closed_small_assembly`, discharged
+ unconditionally modulo the imported pieces checking. -/
+-set_option maxRecDepth 10000 in
+ theorem closed_small_assembly_of_rawSol (s : RawSol)
+     (hy : s.y ≤ 2000) :
+     s.t % 2520 = 1 ∧ s.y ∈ pronic19 := by

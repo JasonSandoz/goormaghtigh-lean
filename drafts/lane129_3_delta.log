@@ -1,0 +1,4 @@
+mutations rejected 8/8: d_eq_256,factor2_not4,h_eq_1,plateau64,plateau66,pole_num_plus1,sum_plus1,trap_omit_last
+sum_g=8515 R0=461955 trapNat=72505225 trapValue=1115465/28428 poleTerm=1115465/3638784 pole_float=0.306548836
+lean_lines=244 theorems=12 axiom_prints=11 imports=7 repo_deps=0 sha256=6e8f522d1bb60107d014ba5afd3339069b66ad76cc29ca83693016cd3e6efe4d
+RESULT lane129_3_delta piece=fPole_C13 trapNat=72505225 trapValue=1115465/28428 poleTerm=1115465/3638784 fPole_modulo=hIdent+hAssembly mutations=8/8 verifier_EXIT=0 lean_checked=pending_dispatch delta_paid=t9_only closes=0

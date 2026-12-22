@@ -1,0 +1,49 @@
+both_sides_prime_power [(8, 72), (16, 272), (31, 992)]
+r2_exactly_both_pp=1
+factorizations=1
+r2_bases=1
+patterns4_no_mixed=1
+pronic_inj_numeric=1
+witnesses_r2=1
+y_mod3 [(72, 0), (272, 2), (992, 2)]
+mod3_split=1
+control_violations k=8 count=485/500
+control_violations k=16 count=496/500
+control_violations k=31 count=499/500
+crt_aligned_combine_numeric_M6=1
+t1_model_signs_ksplit=1
+control_norm_load_bearing=1
+fields6_present=1
+transitive_files ['drafts/lane125_8_pronic.lean', 'drafts/lane127_8_pronic.lean', 'drafts/lane128_8_pronic.lean', 'drafts/lane129_8_pronic.lean', 'h2_free_kills.lean', 'h2_pronic_universal.lean', 'h2_trackB_engine.lean', 'h2_trackB_ruleB.lean', 'hensel_split.lean', 'qadic_aligned_jay.lean', 'quad_ideal_bridge.lean', 'small_bases_3_4_7.lean']
+import_edges [('drafts/lane128_8_pronic.lean', 'drafts/lane129_8_pronic.lean'), ('drafts/lane125_8_pronic.lean', 'drafts/lane128_8_pronic.lean'), ('drafts/lane127_8_pronic.lean', 'drafts/lane128_8_pronic.lean'), ('h2_pronic_universal.lean', 'drafts/lane127_8_pronic.lean'), ('h2_trackB_engine.lean', 'drafts/lane127_8_pronic.lean'), ('quad_ideal_bridge.lean', 'h2_trackB_engine.lean'), ('hensel_split.lean', 'h2_trackB_engine.lean'), ('h2_free_kills.lean', 'h2_trackB_engine.lean'), ('quad_ideal_bridge.lean', 'hensel_split.lean'), ('quad_ideal_bridge.lean', 'h2_pronic_universal.lean'), ('h2_trackB_ruleB.lean', 'h2_pronic_universal.lean'), ('quad_ideal_bridge.lean', 'h2_trackB_ruleB.lean'), ('hensel_split.lean', 'h2_trackB_ruleB.lean'), ('qadic_aligned_jay.lean', 'h2_trackB_ruleB.lean'), ('h2_free_kills.lean', 'h2_trackB_ruleB.lean'), ('h2_trackB_engine.lean', 'h2_trackB_ruleB.lean'), ('small_bases_3_4_7.lean', 'qadic_aligned_jay.lean'), ('quad_ideal_bridge.lean', 'qadic_aligned_jay.lean'), ('hensel_split.lean', 'qadic_aligned_jay.lean'), ('h2_pronic_universal.lean', 'drafts/lane125_8_pronic.lean'), ('h2_free_kills.lean', 'drafts/lane125_8_pronic.lean')]
+deps_complete=1
+deps_topological_order=1
+deps_all_tracked_on_ref=1
+head dd21cc1
+missing_names []
+names_exist=1
+shard_no_sorry_native=1
+shard_imports_lane128_only=1
+axioms_prints 9
+shard_axioms_ge6=1
+shard_has_crt_combine_two_int=1
+shard_has_aligned_combine_false=1
+shard_has_side_split_prime_power=1
+shard_has_dispatch_prime_power_sides=1
+shard_has_pronic_inj=1
+shard_has_dispatch_r2=1
+shard_has_PronicOrientationDispatch16Hyp=1
+shard_has_dispatch_of_dispatch16=1
+shard_has_pronic_restated_of_dispatch16=1
+shard_has_pronic_r2_odd_false=1
+shard_has_pronic_272_992_false=1
+∀ CA0 : ℤ lane128 4 lane129 8
+shape_token_∀ CA0 : ℤ=1
+∀ CB0 : ℤ lane128 4 lane129 8
+shape_token_∀ CB0 : ℤ=1
+phi (conjRoot (k * (k + 1)) CB0) lane128 4 lane129 4
+shape_token_phi (conjRoo=1
+phi (conjRoot (k * (k + 1)) CA0) lane128 2 lane129 4
+shape_token_phi (conjRoo=1
+RESULT lane129_8_pronic mirror fails= []
+EXIT:0

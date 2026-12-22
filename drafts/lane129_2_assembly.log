@@ -1,0 +1,32 @@
+PASS fallback_anchor_unique
+PASS fallback_no_simp_smallBases
+PASS fallback_keeps_maxRecDepth
+PASS parsefix_anchor_unique
+PASS body_branches_323
+PASS body_no_BridgeInputs5
+PASS bridge_import_anchor_unique
+PASS bridge_field_anchor_unique
+PASS bridge_sec5_anchor_unique
+PASS bridge_use_anchor_unique
+PASS mirror_check_lane129_2_assembly_simpavoid.patch
+PASS mirror_apply_lane129_2_assembly_simpavoid.patch
+PASS mirror_check_lane129_2_assembly_apply.patch
+PASS mirror_apply_lane129_2_assembly_apply.patch
+PASS mirror_asm_no_simp_unfold
+PASS mirror_asm_branches_323
+PASS mirror_asm_rcases_323
+PASS mirror_asm_list_323
+mirror BridgeInputs fields: ['hg', 'pronic_large_t', 'closed_small_t', 'curve_A', 'curve_B']
+PASS mirror_bridge_fields_5
+PASS mirror_bridge_no_field_use
+PASS mirror_bridge_no_parse_bug
+PASS mirror_bridge_theorem_present
+PASS mirror_bridge_imports
+PASS no_cycle_h2_frontier_62_to_2000_rq
+PASS no_cycle_h2_closed_small_52
+PASS no_cycle_h2_trackB_closed
+PASS mirror_order
+PASS mirror_parsefix_order
+PASS mirror_parsefix_body_identical
+RESULT lane129_2_mirror fails=0 []
+EXIT:0

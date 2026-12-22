@@ -1,0 +1,9 @@
+lane128_bins_literals=925 match cache
+records=348145 entries=220153 mult_max=8 pmax=4999961
+per_bin_counts_match=925/925 count_sum=348145 fold_entries=fold_records=binAgg=46647789
+chunk_agg=[15896879, 5395188, 5045342, 4868374, 4932562, 4808483, 4699131, 1001830]
+chunk_counts=[218, 579, 1727, 5334, 17568, 56638, 185963, 80118]
+mutations_rejected=7/7 ['coeff_plus1', 'count_plus1', 'count_sum_off', 'drop_record', 'dup_record', 'swap_counts', 'wrong_bin']
+lean_lines=1238 sha256=3b835ac1f69a1c0b
+RESULT lane129_7_delta piece=hAgg_count_fold_identity bins=925 per_bin_counts=925/925 records=348145 entries=220153 count_sum=348145 binAgg=46647789 mutations_rejected=7 lean_lines=1238 sha256=3b835ac1 lean_checked=pending_dispatch delta_paid=t9_only closes=0
+EXIT:0

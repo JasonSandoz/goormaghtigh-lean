@@ -1,0 +1,52 @@
+check pin_sha 1
+check sibling_log_EXIT0_RESULT 1
+check rows_len24_mod3pow12 1
+check s5_mv_minus3 1
+check mod3pow10_rows_are_truncations 1
+check both_rows_primitive_min_v0 1
+check rows_equal_mod3 1
+check rows_not_equal_mod9_diff_min_v1 1
+check all_276_minors_v_ge_1_no_unit_minor 1
+minor v=1 pairs: [(16, 22), (16, 23), (17, 22), (17, 23), (18, 22), (18, 23), (19, 22), (19, 23), (20, 22), (20, 23), (21, 22), (21, 23)]
+check exactly_12_minors_v_eq_1_rest_ge_2 1
+check rank_mod3_rows_eq_1 1
+check rows_independent_over_Q_det_nonzero 1
+SNF_Z3_invariant_valuations: (0,1) i.e. diag(1,3) up to units
+check ann_dim_22 1
+check pivot_minor_16_22_v1 1
+check basis_exact_ortho_reps 1
+check basis_3integral_saturated 1
+check saturated_reduction_rank_mod3_22 1
+check mod3_kernel_dim23_strictly_larger 1
+gate A_hol per saturated basis row: [1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+gate A_full per saturated basis row: [1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 0, 0, 2, 0, 1]
+check gate_A_hol_passes_basis0_eq_1 1
+check gate_A_full_passes_basis0_eq_1 1
+check gate_hol_nonzero_on_12_of_22_basis_rows 1
+check basis0_free0_pivot_vals_ge_3 1
+s0 vs pin agreement v (capped 10): [10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 9, 9, 10, 9, 10, 10, 10]
+check s0_pin_agree_mod3pow9_disagree_mod3pow10_cols17_18_20 1
+check s0_agree_log_matches_recompute_capped 1
+check s0_mod3pow9_eq_pin_mod3pow9 1
+s5 scaled second-method agreement v (capped 12): [11, 9, 11, 12, 12, 10, 12, 10, 12, 12, 11, 11, 10, 12, 10, 12, 9, 9, 9, 12, 10, 10, 12, 12]
+check s5_scaled_agree_min_v9_cols1_16_17_18 1
+s0 scaled tracked prec (claim): [13, 11, 13, 13, 12, 12, 12, 12, 12, 13, 13, 13, 12, 11, 12, 12, 11, 11, 11, 11, 11, 11, 12, 12]
+s5 scaled tracked prec lower bound (claim): [11, 9, 11, 11, 10, 10, 11, 10, 10, 11, 11, 11, 10, 9, 10, 11, 9, 9, 9, 10, 10, 10, 11, 11]
+check tracked_prec_claims_exceed_corroborated_ceiling 1
+check conclusions_need_only_mod9_inside_ceiling_mod3pow9 1
+check pin_row_substitution_same_minor_and_gate 1
+check unit_only_search_returns_None_on_logged_rows 1
+mut control_unit_minor_found 1
+mut control_congruent_rows_None_min_v1 1
+mut s5_entry_plus1_creates_unit_minor 1
+mut unit_rescale_s5_x2_still_no_unit_minor 1
+mut nonprimitive_rescale_s5_x3_minors_v_ge_2 1
+mut diag_factor_4pow_i_minus12_preserves_no_unit_minor_min_v1_gate 1
+mut perturbations_mult_3pow2_and_3pow9_preserve_minor_gate 1
+mut s5_replaced_by_s0_destroys_v1_minor 1
+mut gate_basis_col12_A_hol_zero 1
+check lean_mirror_all_true 1
+lean mirror: {'rows_mod3_equal': True, 'no_unit_minor': True, 'minor_16_22_v1': True, 'basis_ortho_mod9': True, 'gate_basis0': True, 'basis_free_identity_mod3': True, 's0_eq_pin_mod3pow9': True, 'flip_creates_unit_minor': True}
+lean_shard sha256 ae1e1b2d8597172f717091367b761037527b38b47920d1cd397787c7ffcff58f lines 84
+RESULT lane129_4_coleman ann_dim=22 rank_mod3=1 rows_equal_mod3=1 primitive_both=1 unit_minor=0 min_minor_v=1 v1_pairs=12 snf_Z3=(1,3) saturated_basis=22 gate_A_hol_basis0=1 gate_A_full_basis0=1 gate_hol_nonzero_basis_rows=12of22 ceiling_s0_mod3pow9 ceiling_s5_scaled_mod3pow9 joint_mod3pow9 s0_pin_disagree_mod3pow10_cols=17,18,20 crash=genuine_no_unit_minor_code_assumed_unit_pivot lean_shard=UNCHECKED_shaae1e1b2d checks=31/31 mutations=9/9 promotions=0 true_ann=0 closes=0
+EXIT:0

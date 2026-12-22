@@ -77,9 +77,9 @@ theorem smallBases_cover :
         ∨ y ∈ smallBases)) = true := by
   decide +kernel
 
+set_option maxRecDepth 10000 in
 /-- `BridgeInputs.closed_small_assembly`, discharged
 unconditionally modulo the imported pieces checking. -/
-set_option maxRecDepth 10000 in
 theorem closed_small_assembly_of_rawSol (s : RawSol)
     (hy : s.y ≤ 2000) :
     s.t % 2520 = 1 ∧ s.y ∈ pronic19 := by

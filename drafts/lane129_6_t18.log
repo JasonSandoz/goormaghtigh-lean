@@ -1,0 +1,1 @@
+RESULT lane129_6_t18 mirror_binding=pi+im_set_eq_2048of2048 decides_mirrored=4of4_true tree_sorted=1 enum_list_ne_tree=1 first_diff_idx=1 mutations=10_rejected=6 survive_as_audited=4 imports_audited=4 lean_NOT_RUN closes=0 delta_paid=t9_only EXIT:0

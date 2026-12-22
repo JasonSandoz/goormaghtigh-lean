@@ -1,0 +1,21 @@
+# UNCHECKED speed variant (no Lean run by lane129_2). NOT first choice:
+# 51197619657 elaborated the simp proof clean (std axioms, sorryAx=0,
+# 567s); only use if 9.5min elaboration is unacceptable.
+--- a/drafts/lane123_7_assembly.lean
++++ b/drafts/lane123_7_assembly.lean
+@@ -98,8 +98,13 @@
+     rcases h with h | h
+     · exact absurd ⟨s.hy_even, by omega, hmod4, hmod12⟩ h
+     · exact h
+-  simp only [smallBases, List.mem_cons, List.not_mem_nil,
+-    or_false] at hmem
++  -- lane129_2 fallback (UNCHECKED): no simp-unfold of the
++  -- 323-entry list (51195960781 simp maxRecDepth + looping
++  -- smallBases.eq_1). Delta-unfold once, then rewrite one
++  -- List.mem_cons layer at a time; rcases shape unchanged.
++  unfold smallBases at hmem
++  repeat rw [List.mem_cons] at hmem
++  rw [List.not_mem_nil, or_false] at hmem
+   rcases hmem with h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h
+   · rw [h] at hsum ⊢
+     exact (GoormaghtighH2Frontier2000.h2_y68 (by have := s.ht; omega) hsum).elim
