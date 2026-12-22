@@ -1,0 +1,14 @@
+records=348145 entries=220153 mult_max=8 pmax=4999961 parse_s=4.6
+ceiling=46.009186 C_fp=48244128 S_fp=2322740 S_witnesses=[(3, 1, 1151178), (9, 1, 919103), (729, 4, 148034), (487, 2, 104223), (237169, 1, 202)]
+bins=1143 nonempty=925 binAgg=46647789 scaled_margin_bin=726401 margin_bin=0.692750
+  entries_done=50000 elapsed_s=34.5
+  entries_done=100000 elapsed_s=63.8
+  entries_done=150000 elapsed_s=90.4
+  entries_done=200000 elapsed_s=107.1
+W_fp_principal=46920558 full_scaled_margin=999170 bin_scaled_margin=726401 bin_loss=272769 min_slack=0.0163 at p=3768257 mult=2 viol=0
+guard_audit: entries_p_lt_2^20=51618 W_fp_smallp=41118636 smallp_scaled_margin=-4802752 (literal hC prefix pmax=3792809 >= 2^20: guard clause fails; p<2^20-only margin NEGATIVE)
+mutation_drop_S: scaled_margin=-1596339 rejected=True
+mutation_ceiling_plus_1: scaled_margin=-322175 rejected=True
+mutation_counts_zero: scaled_margin=-45921388 rejected=True
+RESULT lane124_7_t14_fp slice=t14 records=348145 entries=220153 bins=1143 nonempty_bins=925 binAgg=46647789 S_fp=2322740 C_fp=48244128 bin_scaled_margin=726401 bin_margin=0.692750 full_scaled_margin=999170 bin_loss=272769 pointwise_viol=0 entries_smallp=51618 smallp_scaled_margin=-4802752 alpha_reverified=0 delta_paid=0 closes=0 elapsed_s=111.7
+EXIT:0
