@@ -1,0 +1,57 @@
+diff --git a/.github/workflows/heavy-slot.yml b/.github/workflows/heavy-slot.yml
+--- a/.github/workflows/heavy-slot.yml
++++ b/.github/workflows/heavy-slot.yml
+@@ -3,6 +3,7 @@
+ # leaves ~1.8 GiB effective). Manual dispatch only; parallel per
+ # kind+target via concurrency group. Pins: Lean v4.34.1,
+ # Mathlib d13f23b7, Sage 10.10 (conda-forge), OAI d8a83e95 (oai=true only).
++# repo_deps=<files> builds repo oleans in-job (lean only, default empty).
+ on:
+   workflow_dispatch:
+     inputs:
+@@ -33,6 +34,10 @@
+         description: "Build OAI 7-module closure (lean only)"
+         required: false
+         default: "false"
++      repo_deps:
++        description: "Space-separated repo .lean files to build to .olean before target (lean only, in listed order)"
++        required: false
++        default: ""
+ concurrency:
+   group: heavy-slot-${{ inputs.kind }}-${{ inputs.target }}
+   cancel-in-progress: false
+@@ -105,6 +110,34 @@
+           done
+           echo "OAI_LEAN_PATH=$HOME/oai-lean/lean" >> "$GITHUB_ENV"
+           echo "oai_rev: d8a83e95f2784780115951f4e26343f0de305676"
++      - name: Build repo deps
++        if: inputs.kind == 'lean' && inputs.repo_deps != ''
++        env:
++          REPO_DEPS: ${{ inputs.repo_deps }}
++        run: |
++          set -ef
++          mkdir -p slot-out
++          exec > >(tee slot-out/repo-deps.log) 2>&1
++          DEPS=$(ls -d "$HOME"/mathlib4/.lake/packages/*/.lake/build/lib/lean 2>/dev/null | paste -sd: -)
++          export LEAN_PATH="$GITHUB_WORKSPACE${OAI_LEAN_PATH:+:$OAI_LEAN_PATH}:$HOME/mathlib4/.lake/build/lib/lean${DEPS:+:$DEPS}"
++          echo "LEAN_PATH: $LEAN_PATH"
++          for src in $REPO_DEPS; do
++            case "$src" in
++              /*|*..*|*[!A-Za-z0-9_./-]*)
++                echo "REFUSE repo_dep path: '$src'"; exit 2 ;;
++              *.lean) ;;
++              *) echo "REFUSE repo_dep must end .lean: '$src'"; exit 2 ;;
++            esac
++            if ! test -f "$src"; then
++              echo "REFUSE repo_dep not found on this ref: '$src'"; exit 2
++            fi
++            echo "building repo dep $src"
++            sha256sum "$src"
++            /usr/bin/time -v timeout 1800 lean -j1 -s65536 -o "${src%.lean}.olean" "$src"
++            echo "REPO_DEP $src EXIT:0"
++            ls -l "${src%.lean}.olean"
++            sha256sum "${src%.lean}.olean"
++          done
+       - name: Install PARI/GP
+         if: inputs.kind == 'gp' || inputs.kind == 'python'
+         run: |

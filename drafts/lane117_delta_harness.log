@@ -1,0 +1,125 @@
+lane117_delta_harness verdict_first=H2_open closes=0 delta_paid=0 margin_ne_paid=1 poitou_owed=1 grh=1 caps_frozen=1 git=0 lean=0 magma=0 r3=0
+arithmetic=Decimal_prec40+Fraction_plateau_coeffs tail_bound_per_record<1E-35 witness_exact_verify=not_rerun_banked_claim_only
+SLICE t=15 nshard=16 width=62500 cutoff=1000000 A=58 B_taper=60 ceiling=48.2885 W_S=6.1000125633 index=49152 banked_records=78490 banked_W=44.6768 banked_margin=2.4883
+SHARD t=15 k=0 status=complete records_present=6277 dupes=0 skips=0 W_present=33.845155 cum_W_present=33.845155 result_present=1 exit_line=EXIT:0 banked_records=na banked_W=na problems=none missing_fields=none
+SHARD t=15 k=1 status=complete records_present=5526 dupes=0 skips=0 W_present=2.738279 cum_W_present=36.583435 result_present=1 exit_line=na banked_records=na banked_W=na problems=none missing_fields=EXIT_line
+SHARD t=15 k=2 status=complete records_present=5218 dupes=0 skips=0 W_present=1.581830 cum_W_present=38.165264 result_present=1 exit_line=EXIT:0 banked_records=na banked_W=na problems=none missing_fields=none
+SHARD t=15 k=3 status=complete records_present=5083 dupes=0 skips=0 W_present=1.123544 cum_W_present=39.288808 result_present=1 exit_line=EXIT:0 banked_records=na banked_W=na problems=none missing_fields=none
+SHARD t=15 k=4 status=partial records_present=4772 dupes=0 skips=0 W_present=0.837873 cum_W_present=40.126681 result_present=0 exit_line=na banked_records=na banked_W=na problems=none missing_fields=RESULT,tail_records,EXIT_line
+SHARD t=15 k=5 status=missing_record_log records_present=0 W_present=0 cum_W_present=40.126681 result_present=0 exit_line=na banked_records=4851 banked_W=0.7041 missing_fields=PAIRED(p,r,e,alpha),RESULT,EXIT
+SHARD t=15 k=6 status=missing_record_log records_present=0 W_present=0 cum_W_present=40.126681 result_present=0 exit_line=na banked_records=4888 banked_W=0.6064 missing_fields=PAIRED(p,r,e,alpha),RESULT,EXIT
+SHARD t=15 k=7 status=missing_record_log records_present=0 W_present=0 cum_W_present=40.126681 result_present=0 exit_line=na banked_records=4750 banked_W=0.5158 missing_fields=PAIRED(p,r,e,alpha),RESULT,EXIT
+SHARD t=15 k=8 status=missing_record_log records_present=0 W_present=0 cum_W_present=40.126681 result_present=0 exit_line=na banked_records=4792 banked_W=0.4637 missing_fields=PAIRED(p,r,e,alpha),RESULT,EXIT
+SHARD t=15 k=9 status=missing_record_log records_present=0 W_present=0 cum_W_present=40.126681 result_present=0 exit_line=na banked_records=4591 banked_W=0.4004 missing_fields=PAIRED(p,r,e,alpha),RESULT,EXIT
+SHARD t=15 k=10 status=missing_record_log records_present=0 W_present=0 cum_W_present=40.126681 result_present=0 exit_line=na banked_records=4667 banked_W=0.3707 missing_fields=PAIRED(p,r,e,alpha),RESULT,EXIT
+SHARD t=15 k=11 status=missing_record_log records_present=0 W_present=0 cum_W_present=40.126681 result_present=0 exit_line=na banked_records=4497 banked_W=0.3281 missing_fields=PAIRED(p,r,e,alpha),RESULT,EXIT
+SHARD t=15 k=12 status=missing_record_log records_present=0 W_present=0 cum_W_present=40.126681 result_present=0 exit_line=na banked_records=4650 banked_W=0.3138 missing_fields=PAIRED(p,r,e,alpha),RESULT,EXIT
+SHARD t=15 k=13 status=missing_record_log records_present=0 W_present=0 cum_W_present=40.126681 result_present=0 exit_line=na banked_records=4617 banked_W=0.2900 missing_fields=PAIRED(p,r,e,alpha),RESULT,EXIT
+SHARD t=15 k=14 status=missing_record_log records_present=0 W_present=0 cum_W_present=40.126681 result_present=0 exit_line=na banked_records=4605 banked_W=0.2707 missing_fields=PAIRED(p,r,e,alpha),RESULT,EXIT
+SHARD t=15 k=15 status=missing_record_log records_present=0 W_present=0 cum_W_present=40.126681 result_present=0 exit_line=na banked_records=4450 banked_W=0.2458 missing_fields=PAIRED(p,r,e,alpha),RESULT,EXIT
+BANKED_RESULT t=15 source=lane114_t15_RESULT fields_match_cfg=1 records_total=78490 W=44.6768 margin_incl_S=+2.4883
+STATUS_SHEET t=15 lane116_status full16_78490_and_+2.4883_present=1 stale=0
+CUM t=15 entry=present_records_shards0-4partial records=26876 W=40.126681 cum_W=40.126681 cum_margin=-2.061806
+CUM t=15 entry=shard4tail records=256 W=0.040600 cum_W=40.167281 cum_margin=-2.021206
+CUM t=15 entry=shard5 records=4851 W=0.704100 cum_W=40.871381 cum_margin=-1.317106
+CUM t=15 entry=shard6 records=4888 W=0.606400 cum_W=41.477781 cum_margin=-0.710706
+CUM t=15 entry=shard7 records=4750 W=0.515800 cum_W=41.993581 cum_margin=-0.194906
+CUM t=15 entry=shard8 records=4792 W=0.463700 cum_W=42.457281 cum_margin=+0.268794
+CUM t=15 entry=shard9 records=4591 W=0.400400 cum_W=42.857681 cum_margin=+0.669194
+CUM t=15 entry=shard10 records=4667 W=0.370700 cum_W=43.228381 cum_margin=+1.039894
+CUM t=15 entry=shard11 records=4497 W=0.328100 cum_W=43.556481 cum_margin=+1.367994
+CUM t=15 entry=shard12 records=4650 W=0.313800 cum_W=43.870281 cum_margin=+1.681794
+CUM t=15 entry=shard13 records=4617 W=0.290000 cum_W=44.160281 cum_margin=+1.971794
+CUM t=15 entry=shard14 records=4605 W=0.270700 cum_W=44.430981 cum_margin=+2.242494
+CUM t=15 entry=shard15 records=4450 W=0.245800 cum_W=44.676781 cum_margin=+2.488294
+RECOMPUTE t=15 mode=hybrid_present_records_plus_banked_table entries=13 records_sum=78490 W_sum=44.676781 margin=+2.488294 banked_W=44.6768 W_diff_vs_banked=-0.000019 margin_diff_vs_banked=-0.000006 rounding_tol=0.0006005 discrepancy=none_beyond_rounding acceptance_ge_plus1_summary=1
+SUBSET t=15 shards0-4partial records_present=26876 banked_cumulative_records=26876 W_present=40.126681 banked_cumulative_W=40.1267 W_diff=-0.000019
+VERDICT t=15 shards_complete=4/16 complete=0,1,2,3 partial=4 missing_record_logs=5,6,7,8,9,10,11,12,13,14,15 present_records=26876 dupes=0 W_present=40.126681 result_lines_verified_in_repo=4 record_level_accepted=0 summary_level_accepted=1 margin_summary=+2.488294 delta_paid=0 poitou_owed=1 grh=1 closes=0
+SLICE t=16 nshard=32 width=187500 cutoff=6000000 A=65 B_taper=60 ceiling=55.9937 W_S=9.1879288114 index=32768 banked_records=412437 banked_W=49.022508 banked_margin=2.216737
+SHARD t=16 k=0 status=partial records_present=15552 dupes=0 skips=0 W_present=35.210506 cum_W_present=35.210506 result_present=0 exit_line=EXIT:124 banked_records=16949 banked_W=35.579827 problems=none missing_fields=RESULT,tail_records
+SHARD t=16 k=1 status=missing_record_log records_present=0 W_present=0 cum_W_present=35.210506 result_present=0 exit_line=na banked_records=14865 banked_W=2.689502 missing_fields=PAIRED(p,r,e,alpha),RESULT,EXIT
+SHARD t=16 k=2 status=missing_record_log records_present=0 W_present=0 cum_W_present=35.210506 result_present=0 exit_line=na banked_records=14311 banked_W=1.575461 missing_fields=PAIRED(p,r,e,alpha),RESULT,EXIT
+SHARD t=16 k=3 status=missing_record_log records_present=0 W_present=0 cum_W_present=35.210506 result_present=0 exit_line=na banked_records=14087 banked_W=1.126268 missing_fields=PAIRED(p,r,e,alpha),RESULT,EXIT
+SHARD t=16 k=4 status=missing_record_log records_present=0 W_present=0 cum_W_present=35.210506 result_present=0 exit_line=na banked_records=13727 banked_W=0.867020 missing_fields=PAIRED(p,r,e,alpha),RESULT,EXIT
+SHARD t=16 k=5 status=missing_record_log records_present=0 W_present=0 cum_W_present=35.210506 result_present=0 exit_line=na banked_records=13548 banked_W=0.708831 missing_fields=PAIRED(p,r,e,alpha),RESULT,EXIT
+SHARD t=16 k=6 status=missing_record_log records_present=0 W_present=0 cum_W_present=35.210506 result_present=0 exit_line=na banked_records=13508 banked_W=0.604659 missing_fields=PAIRED(p,r,e,alpha),RESULT,EXIT
+SHARD t=16 k=7 status=missing_record_log records_present=0 W_present=0 cum_W_present=35.210506 result_present=0 exit_line=na banked_records=13114 banked_W=0.513074 missing_fields=PAIRED(p,r,e,alpha),RESULT,EXIT
+SHARD t=16 k=8 status=missing_record_log records_present=0 W_present=0 cum_W_present=35.210506 result_present=0 exit_line=na banked_records=12944 banked_W=0.450522 missing_fields=PAIRED(p,r,e,alpha),RESULT,EXIT
+SHARD t=16 k=9 status=missing_record_log records_present=0 W_present=0 cum_W_present=35.210506 result_present=0 exit_line=na banked_records=13272 banked_W=0.416409 missing_fields=PAIRED(p,r,e,alpha),RESULT,EXIT
+SHARD t=16 k=10 status=missing_record_log records_present=0 W_present=0 cum_W_present=35.210506 result_present=0 exit_line=na banked_records=13084 banked_W=0.373778 missing_fields=PAIRED(p,r,e,alpha),RESULT,EXIT
+SHARD t=16 k=11 status=missing_record_log records_present=0 W_present=0 cum_W_present=35.210506 result_present=0 exit_line=na banked_records=12842 banked_W=0.336858 missing_fields=PAIRED(p,r,e,alpha),RESULT,EXIT
+SHARD t=16 k=12 status=missing_record_log records_present=0 W_present=0 cum_W_present=35.210506 result_present=0 exit_line=na banked_records=12743 banked_W=0.309270 missing_fields=PAIRED(p,r,e,alpha),RESULT,EXIT
+SHARD t=16 k=13 status=missing_record_log records_present=0 W_present=0 cum_W_present=35.210506 result_present=0 exit_line=na banked_records=12707 banked_W=0.286808 missing_fields=PAIRED(p,r,e,alpha),RESULT,EXIT
+SHARD t=16 k=14 status=missing_record_log records_present=0 W_present=0 cum_W_present=35.210506 result_present=0 exit_line=na banked_records=12722 banked_W=0.268630 missing_fields=PAIRED(p,r,e,alpha),RESULT,EXIT
+SHARD t=16 k=15 status=missing_record_log records_present=0 W_present=0 cum_W_present=35.210506 result_present=0 exit_line=na banked_records=12481 banked_W=0.247500 missing_fields=PAIRED(p,r,e,alpha),RESULT,EXIT
+SHARD t=16 k=16 status=missing_record_log records_present=0 W_present=0 cum_W_present=35.210506 result_present=0 exit_line=na banked_records=12240 banked_W=0.228903 missing_fields=PAIRED(p,r,e,alpha),RESULT,EXIT
+SHARD t=16 k=17 status=missing_record_log records_present=0 W_present=0 cum_W_present=35.210506 result_present=0 exit_line=na banked_records=12357 banked_W=0.218705 missing_fields=PAIRED(p,r,e,alpha),RESULT,EXIT
+SHARD t=16 k=18 status=missing_record_log records_present=0 W_present=0 cum_W_present=35.210506 result_present=0 exit_line=na banked_records=12332 banked_W=0.207194 missing_fields=PAIRED(p,r,e,alpha),RESULT,EXIT
+SHARD t=16 k=19 status=missing_record_log records_present=0 W_present=0 cum_W_present=35.210506 result_present=0 exit_line=na banked_records=12381 banked_W=0.197951 missing_fields=PAIRED(p,r,e,alpha),RESULT,EXIT
+SHARD t=16 k=20 status=missing_record_log records_present=0 W_present=0 cum_W_present=35.210506 result_present=0 exit_line=na banked_records=12224 banked_W=0.186481 missing_fields=PAIRED(p,r,e,alpha),RESULT,EXIT
+SHARD t=16 k=21 status=missing_record_log records_present=0 W_present=0 cum_W_present=35.210506 result_present=0 exit_line=na banked_records=12345 banked_W=0.180090 missing_fields=PAIRED(p,r,e,alpha),RESULT,EXIT
+SHARD t=16 k=22 status=missing_record_log records_present=0 W_present=0 cum_W_present=35.210506 result_present=0 exit_line=na banked_records=12304 banked_W=0.171996 missing_fields=PAIRED(p,r,e,alpha),RESULT,EXIT
+SHARD t=16 k=23 status=missing_record_log records_present=0 W_present=0 cum_W_present=35.210506 result_present=0 exit_line=na banked_records=12263 banked_W=0.164524 missing_fields=PAIRED(p,r,e,alpha),RESULT,EXIT
+SHARD t=16 k=24 status=missing_record_log records_present=0 W_present=0 cum_W_present=35.210506 result_present=0 exit_line=na banked_records=12285 banked_W=0.158507 missing_fields=PAIRED(p,r,e,alpha),RESULT,EXIT
+SHARD t=16 k=25 status=missing_record_log records_present=0 W_present=0 cum_W_present=35.210506 result_present=0 exit_line=na banked_records=12172 banked_W=0.151234 missing_fields=PAIRED(p,r,e,alpha),RESULT,EXIT
+SHARD t=16 k=26 status=missing_record_log records_present=0 W_present=0 cum_W_present=35.210506 result_present=0 exit_line=na banked_records=12158 banked_W=0.145738 missing_fields=PAIRED(p,r,e,alpha),RESULT,EXIT
+SHARD t=16 k=27 status=missing_record_log records_present=0 W_present=0 cum_W_present=35.210506 result_present=0 exit_line=na banked_records=12240 banked_W=0.141671 missing_fields=PAIRED(p,r,e,alpha),RESULT,EXIT
+SHARD t=16 k=28 status=missing_record_log records_present=0 W_present=0 cum_W_present=35.210506 result_present=0 exit_line=na banked_records=12011 banked_W=0.134434 missing_fields=PAIRED(p,r,e,alpha),RESULT,EXIT
+SHARD t=16 k=29 status=missing_record_log records_present=0 W_present=0 cum_W_present=35.210506 result_present=0 exit_line=na banked_records=12134 banked_W=0.131485 missing_fields=PAIRED(p,r,e,alpha),RESULT,EXIT
+SHARD t=16 k=30 status=missing_record_log records_present=0 W_present=0 cum_W_present=35.210506 result_present=0 exit_line=na banked_records=12019 banked_W=0.126227 missing_fields=PAIRED(p,r,e,alpha),RESULT,EXIT
+SHARD t=16 k=31 status=missing_record_log records_present=0 W_present=0 cum_W_present=35.210506 result_present=0 exit_line=na banked_records=12068 banked_W=0.122950 missing_fields=PAIRED(p,r,e,alpha),RESULT,EXIT
+BANKED_RESULT t=16 shard=11 source=lane116_t16_harvest.log verified=1 problems=none record_log=missing
+BANKED_RESULT t=16 source=lane116_t16.md fields_match_cfg=1 candidates=412437 W_verified32=49.022508 margin_incl_allS=+2.216737
+STATUS_SHEET t=16 lane116_status stale_31of32_+1.8799_present=1 superseded_by=lane116_t16_full32 used_in_recompute=0
+CUM t=16 entry=shard0 records=16949 W=35.579827 cum_W=35.579827 cum_margin=-11.225944
+CUM t=16 entry=shard1 records=14865 W=2.689502 cum_W=38.269329 cum_margin=-8.536442
+CUM t=16 entry=shard2 records=14311 W=1.575461 cum_W=39.844790 cum_margin=-6.960981
+CUM t=16 entry=shard3 records=14087 W=1.126268 cum_W=40.971058 cum_margin=-5.834713
+CUM t=16 entry=shard4 records=13727 W=0.867020 cum_W=41.838078 cum_margin=-4.967693
+CUM t=16 entry=shard5 records=13548 W=0.708831 cum_W=42.546909 cum_margin=-4.258862
+CUM t=16 entry=shard6 records=13508 W=0.604659 cum_W=43.151568 cum_margin=-3.654203
+CUM t=16 entry=shard7 records=13114 W=0.513074 cum_W=43.664642 cum_margin=-3.141129
+CUM t=16 entry=shard8 records=12944 W=0.450522 cum_W=44.115164 cum_margin=-2.690607
+CUM t=16 entry=shard9 records=13272 W=0.416409 cum_W=44.531573 cum_margin=-2.274198
+CUM t=16 entry=shard10 records=13084 W=0.373778 cum_W=44.905351 cum_margin=-1.900420
+CUM t=16 entry=shard11 records=12842 W=0.336858 cum_W=45.242209 cum_margin=-1.563562
+CUM t=16 entry=shard12 records=12743 W=0.309270 cum_W=45.551479 cum_margin=-1.254292
+CUM t=16 entry=shard13 records=12707 W=0.286808 cum_W=45.838287 cum_margin=-0.967484
+CUM t=16 entry=shard14 records=12722 W=0.268630 cum_W=46.106917 cum_margin=-0.698854
+CUM t=16 entry=shard15 records=12481 W=0.247500 cum_W=46.354417 cum_margin=-0.451354
+CUM t=16 entry=shard16 records=12240 W=0.228903 cum_W=46.583320 cum_margin=-0.222451
+CUM t=16 entry=shard17 records=12357 W=0.218705 cum_W=46.802025 cum_margin=-0.003746
+CUM t=16 entry=shard18 records=12332 W=0.207194 cum_W=47.009219 cum_margin=+0.203448
+CUM t=16 entry=shard19 records=12381 W=0.197951 cum_W=47.207170 cum_margin=+0.401399
+CUM t=16 entry=shard20 records=12224 W=0.186481 cum_W=47.393651 cum_margin=+0.587880
+CUM t=16 entry=shard21 records=12345 W=0.180090 cum_W=47.573741 cum_margin=+0.767970
+CUM t=16 entry=shard22 records=12304 W=0.171996 cum_W=47.745737 cum_margin=+0.939966
+CUM t=16 entry=shard23 records=12263 W=0.164524 cum_W=47.910261 cum_margin=+1.104490
+CUM t=16 entry=shard24 records=12285 W=0.158507 cum_W=48.068768 cum_margin=+1.262997
+CUM t=16 entry=shard25 records=12172 W=0.151234 cum_W=48.220002 cum_margin=+1.414231
+CUM t=16 entry=shard26 records=12158 W=0.145738 cum_W=48.365740 cum_margin=+1.559969
+CUM t=16 entry=shard27 records=12240 W=0.141671 cum_W=48.507411 cum_margin=+1.701640
+CUM t=16 entry=shard28 records=12011 W=0.134434 cum_W=48.641845 cum_margin=+1.836074
+CUM t=16 entry=shard29 records=12134 W=0.131485 cum_W=48.773330 cum_margin=+1.967559
+CUM t=16 entry=shard30 records=12019 W=0.126227 cum_W=48.899557 cum_margin=+2.093786
+CUM t=16 entry=shard31 records=12068 W=0.122950 cum_W=49.022507 cum_margin=+2.216736
+RECOMPUTE t=16 mode=banked_per_shard_summary_only entries=32 records_sum=412437 W_sum=49.022507 margin=+2.216736 banked_W=49.022508 W_diff_vs_banked=-0.000001 margin_diff_vs_banked=-0.000001 rounding_tol=0.0000165 discrepancy=none_beyond_rounding acceptance_ge_plus1_summary=1
+CONTROL t=16 CONTROL31 records_sum=399595 banked_records=399595 W_sum=48.685649 banked_W=48.685650 W_diff=-0.000001 margin_recompute=+1.879878 banked_margin=+1.879879
+CONTROL t=16 TOTAL32 records_sum=412437 banked_records=412437 W_sum=49.022507 banked_W=49.022508 W_diff=-0.000001 margin_recompute=+2.216736 banked_margin=+2.216737
+SUBSET t=16 shard0 records_present=15552 banked_full_records=16949 records_missing_in_log=1397 W_present=35.210506 banked_full_W=35.579827 W_gap=0.369321 subset_consistent=1
+VERDICT t=16 shards_complete=0/32 complete=none partial=0 missing_record_logs=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31 present_records=15552 dupes=0 W_present=35.210506 result_lines_verified_in_repo=1 record_level_accepted=0 summary_level_accepted=1 margin_summary=+2.216736 delta_paid=0 poitou_owed=1 grh=1 closes=0
+MANIFEST path=drafts/bddf_plateau.py sha256=1b34c350b4e9be3c4d6830efb0421a74af7dd11b995f8bc3d70cf30049225f02 bytes=11901 role=plateau_definition_reference
+MANIFEST path=drafts/bddf_t15_shard0.log sha256=a6d54d55e574fe9a78fed6c1e67b9a3446de8c5a9035667397ec9553e028aac5 bytes=4008608 role=t15_record_log
+MANIFEST path=drafts/bddf_t15_shard1.log sha256=fdaede81887f340dcfbcede76c97acfcb3e084c0f18b982d1b3f669aa0aeed5e bytes=3536078 role=t15_record_log
+MANIFEST path=drafts/bddf_t15_shard2.log sha256=5201d8f2603c12e49e6d40b9f1818f4a2b2ca723d74cca93f55016deccb4c8c7 bytes=3361156 role=t15_record_log
+MANIFEST path=drafts/bddf_t15_shard3.log sha256=53f1b003e72f03277933f2770dfe57d62427644f73e09f379676da200f4158a6 bytes=3273566 role=t15_record_log
+MANIFEST path=drafts/bddf_t15_shard4.log sha256=3e9ca1e0df60693fb9f6bc8c0cfe1c700dde2e539c270d5ab0400a1a37b76402 bytes=3073223 role=t15_record_log
+MANIFEST path=drafts/bddf_t16_shard0.log sha256=0aadacc59ee70ddae09712a18b43d7e3e9fa0a3fe2fded885a6017bb375fa2be bytes=10469093 role=t16_record_log
+MANIFEST path=drafts/lane114_t15.md sha256=177ce45575caf8cb4a535f1d856e3a711d46ed06f7c566216825be4785eca6c4 bytes=5721 role=t15_summary
+MANIFEST path=drafts/lane116_status.md sha256=6b9a9a209add80c8ac2b1ee22803d8e89942e68784ccf679e81bb3c9a0bbb3dc bytes=19141 role=t15_summary+t16_summary
+MANIFEST path=drafts/lane116_t16.md sha256=f0c0ebbc42ff529717c0ec843eaed70a4808260febba097ee7dbb9824aff29f0 bytes=5493 role=t16_summary
+MANIFEST path=drafts/lane116_t16_harvest.log sha256=ebb863c2f55f6095c636f33dbc4ce5c54af8008a77dadae6d6a39ce8333d229c bytes=905 role=t16_summary
+MANIFEST path=drafts/lane116_t16_score32.log sha256=64bbdef8f5c33d24d1c16af7df89b8cc9301a753b16d30aeca2a7624359fffc4 bytes=1446 role=t16_summary
+MANIFEST path=drafts/lane117_delta_harness.py sha256=5634e9646d1a13ecd418b5826db86c62e9455066bcac36714cb15095961a46bf bytes=26294 role=harness_itself
+RESULT lane117_delta_harness t15_complete=4/16 t15_partial=4 t15_missing_record_logs=5,6,7,8,9,10,11,12,13,14,15 t15_present_records=26876 t15_W_present=40.126681 t15_margin_hybrid=+2.488294 t15_W_diff_vs_banked=-0.000019 t16_complete=0/32 t16_partial=0 t16_missing_record_logs=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31 t16_present_records=15552 t16_W_present_partial_shard0=35.210506 t16_margin_summary=+2.216736 t16_W_diff_vs_banked=-0.000001 record_level_accepted_t15=0 record_level_accepted_t16=0 summary_level_accepted_t15=1 summary_level_accepted_t16=1 acceptance_ge_plus1_summary_both=1 discrepancies_beyond_rounding=0 integrity_problems=0 manifest_files=13 fallback=banked_RESULT_and_summary_lines_only_for_missing_shards delta_paid=0 poitou_owed=1 grh=1 closes=0
+EXIT:0

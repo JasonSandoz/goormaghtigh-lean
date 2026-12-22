@@ -1,0 +1,13 @@
+source_shas=PASS 4
+lane116_prefix_verbatim=PASS sorry_admit=0
+literal_fields=PASS {'n': 19, 'r1': 1, 'd': 64, 'B': 5, 'logDK_num': 81705625, 'logDK_den': 1000000, 'M': 131, 'h_num': 1, 'h_den': 2, 'logTerms': 8}
+witnesses=PASS entries=5934 mult_sum=9442 records=9442 distinct_pr=9442 prime=1 not_in_S=1 g_r_mod_p=0 valid=1 alpha_exact=swarm98_cited_not_redone
+R0=177485 sum_g=4235 pole=46585/29504=1.578938 archUpper=0.133078 f1=0.999690114
+logDKUpper=81.705625 logNatBracket=[81.705624,81.705624] bracket_width_lt=1e-5 soundness_owed=LogSound_L3.5
+certWeightLower=32.252653 exact_num_digits=304793 den_digits=304792
+poitouCeilingUpper_frozen=83.417641 gap_ceiling_minus_weight=51.164988
+correctedCeilingUpper=23.365641 margin_weight_minus_corrected=8.887011
+subset_p_le_20000 entries=1389 W=26.640547 margin_vs_corrected=3.274905
+checkBDDFMargin_frozen=False_exact corrected_margin_positive=1_exact
+RESULT lane117_poitou_t10 cert_literal=1 entries=5934 mult_sum=9442 W_m1=32.252653 frozen_ceiling=83.417641 frozen_gap=-51.164988 checkBDDFMargin=0 corrected_ceiling=23.365641 corrected_margin=+8.887011 subset20000_margin=+3.274905 lean_checked=0 delta_paid=0 poitou_owed=1 grh=1 closes=0
+EXIT:0

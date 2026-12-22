@@ -1,0 +1,86 @@
+=== run 51148214964 target=drafts/lane116_t17_bridge.lean ===
+2026-12-22T19:23:55.8324141Z ^[[36;1mecho "target ok: $TARGET"^[[0m
+2026-12-22T19:23:55.8427689Z target ok: drafts/lane116_t17_bridge.lean
+2026-12-22T19:25:44.5523174Z kind: lean
+2026-12-22T19:25:44.5523715Z target: drafts/lane116_t17_bridge.lean
+2026-12-22T19:25:44.5524608Z head: b314a9f0eae6c5510b9d923a23749f57119fcc8b
+2026-12-22T19:25:44.6175991Z Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+2026-12-22T19:28:10.5393639Z ##[error]Process completed with exit code 143.
+
+=== run 51148230432 target=drafts/lane116_t17_axioms.lean ===
+2026-12-22T19:23:55.9675376Z ^[[36;1mecho "target ok: $TARGET"^[[0m
+2026-12-22T19:23:55.9872063Z target ok: drafts/lane116_t17_axioms.lean
+2026-12-22T19:25:28.5336410Z kind: lean
+2026-12-22T19:25:28.5336647Z target: drafts/lane116_t17_axioms.lean
+2026-12-22T19:25:28.5337091Z head: b314a9f0eae6c5510b9d923a23749f57119fcc8b
+2026-12-22T19:25:28.5745410Z Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+2026-12-22T19:27:05.9294269Z ##[error]Process completed with exit code 143.
+
+=== run 51148246381 target=drafts/lane116_poitou.lean ===
+2026-12-22T19:24:03.1627907Z ^[[36;1mecho "target ok: $TARGET"^[[0m
+2026-12-22T19:24:03.1841463Z target ok: drafts/lane116_poitou.lean
+2026-12-22T19:25:35.9057408Z kind: lean
+2026-12-22T19:25:35.9058115Z target: drafts/lane116_poitou.lean
+2026-12-22T19:25:35.9059208Z head: b314a9f0eae6c5510b9d923a23749f57119fcc8b
+2026-12-22T19:25:35.9508472Z Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+2026-12-22T19:25:43.1019325Z elapsed_seconds: 8
+2026-12-22T19:25:43.1049937Z EXIT:0
+2026-12-22T19:25:43.1550113Z kind: lean
+2026-12-22T19:25:43.1550623Z target: drafts/lane116_poitou.lean
+2026-12-22T19:25:43.1551574Z head: b314a9f0eae6c5510b9d923a23749f57119fcc8b
+2026-12-22T19:25:43.1554047Z Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+2026-12-22T19:25:43.1566281Z 'PoitouLinkageNs.delta_class_le_of_linkage' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-22T19:25:43.1567366Z 'Lane116Poitou.linkage_to_bddfHyp' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-22T19:25:43.1568175Z 'Lane116Poitou.budget_of_linkage' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-22T19:25:43.1569957Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:07.11
+2026-12-22T19:25:43.1571401Z 	Maximum resident set size (kbytes): 3492000
+2026-12-22T19:25:43.1575511Z elapsed_seconds: 8
+2026-12-22T19:25:43.1575711Z EXIT:0
+
+=== artifact slot.log run 51148246381 (id 17583459885, zip sha256 14b69c65c7a4b6d6084ab962168505df167c7081816ab895e5dd98c8904d787d, slot.log sha256 feff80bed203a1b2d7c92dd7d25a7f49b532010a54f5cd6fc99523ee3c4766fc) ===
+kind: lean
+target: drafts/lane116_poitou.lean
+args: 
+head: b314a9f0eae6c5510b9d923a23749f57119fcc8b
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       1.4Gi       1.4Gi        46Mi        13Gi        14Gi
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+LEAN_PATH: /home/runner/work/goormaghtigh-lean/goormaghtigh-lean:/home/runner/mathlib4/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/proofwidgets/.lake/build/lib/lean
+drafts/lane116_poitou.lean:75:32: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+drafts/lane116_poitou.lean:76:8: warning: This simp argument is unused:
+  hi
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'PoitouLinkageNs.delta_class_le_of_linkage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lane116Poitou.linkage_to_bddfHyp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lane116Poitou.budget_of_linkage' depends on axioms: [propext, Classical.choice, Quot.sound]
+	Command being timed: "lean -j1 -s65536 drafts/lane116_poitou.lean"
+	User time (seconds): 6.40
+	System time (seconds): 0.72
+	Percent of CPU this job got: 100%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:07.11
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3492000
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 69031
+	Voluntary context switches: 4546
+	Involuntary context switches: 48
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+elapsed_seconds: 8
+EXIT:0
