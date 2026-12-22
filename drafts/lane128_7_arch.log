@@ -1,0 +1,10 @@
+t11 form=6296523/44101250=0.142774252 margin=0.155557632 k=2 (k-1)*form=0.142774252<m k*form=0.285548505>m tight=1
+C13 form=350017/4441875=0.078799381 margin=1.002876282 k=13 (k-1)*form=0.945592571<m k*form=1.024391952>m tight=1
+t14 form=1508887/17767500=0.084923990 margin=0.692749977 k=9 (k-1)*form=0.679391923<m k*form=0.764315914>m tight=1
+integrand_identity_samples=3 exact=1
+Hfun_pos_grid=1 xH_at_0=n (H~n/x, Hughes O(x) essential) pricing_only=1
+moment_constants true<upper<2*true pricing_only=1 slacks=[9.89e-05, 5.639e-06, 8.39e-07, 3.1866e-05]
+mutations_rejected=7/7 ['H_sign_flip', 'd_doubled', 'drop_margin', 'eps_eq_margin', 'factor10_t14', 'factor14_C13', 'factor3_t11']
+lean_lines=323 imports=['Mathlib.MeasureTheory.Integral.Bochner.Set', 'Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp', 'Mathlib.Tactic.Linarith', 'Mathlib.Tactic.NormNum'] banned_tokens=0 axiom_probes=7 sha256=fd8dce411e07
+RESULT lane128_7_arch piece=arch_integral_monotonicity_consumption step_b_discharged=1 slices=t11:k2,C13:k13,t14:k9 factor_tight=1 mutations_rejected=7 lean_lines=323 sha256=fd8dce41 lean_checked=pending_dispatch hHughes_integrability_moments_owed=1 delta_paid=t9_only closes=0 elapsed_s=0.1
+EXIT:0

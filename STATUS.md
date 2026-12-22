@@ -1,3 +1,22 @@
+**Lane127+128 fold 2026-12-22 (head `b456dad`; supersedes
+below where conflict). H2 OPEN, closes=0, nothing
+solved/uploadable, judgement ~86%/~60%, delta_paid t9 only,
+fields=6, promotions=0.** Real: t18 merged AS tree
+51192864282 EXIT:0 cond2_t18_tree no axioms (S1c lane127_4
+still NOT_RUN, bridge binding owed); t5 saturation cert
+51192351753 EXIT:0 banked, t8/C13 sat witness shards emitted
+UNCHECKED; assembly deps18/18 EXIT:0, closed_small target
+sole simp maxRecDepth error, fix b456dad slot 51197619657
+in flight (fields stay 6 until target EXIT:0 + apply).
+C19 span 5/6 gap c5+c6=1: sparse ternary sup5 w11-13 and
+sup<=4 high-deg arms KILLED EXIT:0, moonshots 251-256
+killed, 257 running. Delta C13 gamma-eliminated/gamma/
+arch + t14 hS/hCeil/hTerm shards UNCHECKED pending dispatch;
+aPin/r1/arch/fPole/m1 owed, Poitou journal Jason decision.
+Coleman logD5 rows computed lane128_4, Ann crash unresolved,
+promotions=0. Pronic dispatch decomposition UNCHECKED,
+pronic_large_t LABELLED. Detail drafts/lane128_*.md.**
+
 **Lane124+125+126 fold 2026-12-22 (head `8ff14b7`; supersedes
 lane123 fold below and the unapplied lane126-10 patch where
 conflict). H2 OPEN, closes=0, nothing solved/uploadable,

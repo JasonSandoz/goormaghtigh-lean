@@ -1,0 +1,80 @@
+check c13_export_sha ok
+check c13_shape ok
+check c13_kernel_rows_23_len24 ok
+check c13_kernel_ortho_mod3pow10_23of23 ok
+check c13_gate_is_row0_e0_plus_19476e23 ok
+check c13_gate_A2_unit ok
+check c13_gate_dot_760_3pow10_exact ok
+check c13_shadow_unique_mod3pow8_6354 ok
+check c13_shadow_19476_mod3pow8 ok
+check c13_shadow_ceiling_c_plus_3pow8_also_solves_reps ok
+check c13_pivot_true_unit_256 ok
+check c13_L2_double_shadow_mod3pow8_3141 ok
+check c13_L2_inverse_shadow_mod3pow8_1386 ok
+check c13_L2_shadows_distinct_mod3pow8 ok
+check c13_L2_double_plain_dot_nonzero ok
+check c13_L2_inverse_plain_dot_nonzero ok
+check c13_kernel_rank_mod3_15 ok
+check c13_imSigma_dim2_span4 ok
+check c13_cond2_intersection_eq_pi2Gamma_size2 ok
+check c13_GRH_269_labels_present_in_export ok
+check c13_gate_lean_sha ok
+check c13_label_presence_L1 ok
+check c13_label_presence_L2 ok
+check c13_label_presence_L3 ok
+check c13_label_presence_S1a ok
+check c13_label_presence_S1b ok
+check c13_label_presence_S1c ok
+check c13_label_presence_ShapeTheory ok
+check c13_slot_51187575726_EXIT0_noRESULT_sorryAx0 ok
+check c13_export_provenance_stage1_not_trueann ok
+check t8_export_sha ok
+check t8_plain_dot_0 ok
+check t8_hol_dot_40554 ok
+check t8_kernel_rows_dot0 ok
+check t8_shadow_unique_mod3pow10_19980 ok
+check t8_gate_alpha0_unit_stage1_only ok
+check exact_division_Z_D0 ok
+check exact_division_Z_D5 ok
+check gp_N_p3 ok
+check point_count_p3 ok
+check k_m_W_p3 ok
+check N_annihilates_random_p3 ok
+check N_annihilates_random_p3 ok
+check N_annihilates_random_p3 ok
+check N_annihilates_random_p3 ok
+check N_annihilates_random_p3 ok
+check witness_p3_e(0, 1) ok
+row ell=3 p=3 N=529152 k=1 m=176384 W=176384 e=(0, 1) witness_u=[1, 0, 2, 0, 0, 0, 1, 0, 1, 2, 1, 1, 1] witness_v=[0, 2, 0, 1, 2, 0, 0, 2, 0, 2, 0, 2]
+check witness_p3_e(1, 1) ok
+row ell=3 p=3 N=529152 k=1 m=176384 W=176384 e=(1, 1) witness_u=[1, 0, 2, 0, 0, 0, 1, 0, 1, 2, 1, 1, 1] witness_v=[0, 2, 0, 1, 2, 0, 0, 2, 0, 2, 0, 2]
+check witness_p3_e(1, 2) ok
+row ell=3 p=3 N=529152 k=1 m=176384 W=176384 e=(1, 2) witness_u=[1, 0, 2, 0, 0, 0, 1, 0, 1, 2, 1, 1, 1] witness_v=[0, 1, 0, 2, 1, 0, 0, 1, 0, 1, 0, 1]
+check gp_N_p7 ok
+check point_count_p7 ok
+check k_m_W_p7 ok
+check N_annihilates_random_p7 ok
+check N_annihilates_random_p7 ok
+check N_annihilates_random_p7 ok
+check N_annihilates_random_p7 ok
+check N_annihilates_random_p7 ok
+check witness_p7_e(1, 0) ok
+row ell=3 p=7 N=13322040702 k=1 m=4440680234 W=4440680234 e=(1, 0) witness_u=[1, 1, 4, 3, 1, 4, 0, 2, 1, 4, 0, 0, 1] witness_v=[0, 0, 3, 5, 4, 4, 5, 6, 3, 5, 0, 5]
+check coverage_ell3_all_lines ok
+/home/hatch/miniforge3/envs/sage/lib/python3.12/site-packages/sage/schemes/generic/scheme.py:88: UserWarning: Resolving lazy import SchemeMorphism during startup
+  elif isinstance(X, SchemeMorphism):
+/home/hatch/miniforge3/envs/sage/lib/python3.12/site-packages/sage/categories/schemes.py:146: UserWarning: Resolving lazy import SchemeMorphism during startup
+  if isinstance(x, (SchemeMorphism, Scheme)):
+/home/hatch/miniforge3/envs/sage/lib/python3.12/site-packages/sage/categories/schemes.py:146: UserWarning: Resolving lazy import Scheme during startup
+  if isinstance(x, (SchemeMorphism, Scheme)):
+/home/hatch/miniforge3/envs/sage/lib/python3.12/site-packages/sage/schemes/hyperelliptic_curves/hyperelliptic_finite_field.py:1223: UserWarning: Resolving lazy import pari during startup
+  return ZZ["x"](pari([f, h]).hyperellcharpoly())
+check sage_witnesses_verbatim_N_agree ok
+check mut_Wplus1_p3 ok
+check mut_uncovered_line10_at_p3 ok
+check mut_uncovered_line01_at_p7 ok
+check mut_gen_v_flip ok
+check mut_banked_flip ok
+lean_emitted drafts/lane128_9_fusion.lean rows=4 sha256=cc37271ae337d3141298162000b72e968ac5f04c7f25bf2c76679a4e41d50ec1 unchecked=1
+RESULT lane128_9_fusion checks=65/65 closest=C13_routeA c13_kernel_ortho=23of23 shadow=6354_mod3pow8_unique gate_dot=760_3pow10 L2_shadows=6354_3141_1386_distinct_mod3pow8 cond2_finite=PASS slot51187575726=EXIT0_axioms_std t8_plain_dot=0 shadow19980_unique_mod3pow10 step=C13_sat3_witness_form p3_lines01_11_12_W176384 p7_line10_W4440680234 sage_crosscheck=1 mutations=5/5 lean_shard=UNCHECKED_shacc37271a labels_discharged=0 logD5=0 promotions=0 true_ann=0 closes=0
+EXIT:0

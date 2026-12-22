@@ -1,0 +1,31 @@
+witnesses19=1
+pronic19_max_le_1980=1
+collapse_identities_19=1
+rawsol_quad_identity=1
+seq_l2_quadelt_19=1
+r_list [2, 3, 3, 3, 2, 3, 4, 3, 3, 3, 3, 2, 3, 4, 3, 4, 3, 3, 4] sum2r 172 mixed_excl_aligned_ksplit 96 r2_bases [72, 272, 992]
+pattern_census=1
+design_pattern_counts=1
+y_mod3_eq2_odd_t_forced [272, 380, 812, 992, 1640, 1892]
+y_mod3_eq0_even_t_not_forced [72, 132, 156, 240, 420, 552, 600, 756, 1056, 1260, 1332, 1560, 1980]
+even_t_split_6_13=1
+fields6_present=1
+zone3_shapes=1
+lane125_127_on_ref=1
+head 412cff3
+missing_names []
+names_exist=1
+shard_no_sorry_native=1
+shard_imports_on_ref=1
+axioms_prints 10
+shard_axioms_ge6=1
+shard_has_PronicOrientationDispatchHyp=1
+shard_has_PronicEvenTHyp=1
+shard_has_pronic_large_t_of_dispatch_even=1
+shard_has_pronic_restated_of_dispatch=1
+shard_has_seq_bridge_of_dispatch_even=1
+shard_has_collapse_pm_of_orientation=1
+shard_has_aligned_false=1
+shard_has_zone3_slice_equiv=1
+RESULT lane128_8_pronic mirror fails= []
+EXIT:0

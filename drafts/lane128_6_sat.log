@@ -1,0 +1,18 @@
+exact_division Z: D0 D3 D5 D13 D15 ok
+prime p=11 N=21561804 k=2 m=2395756 W=7187268 bitlenW=23 cov=9/13 assigned=[(0, 1, 0), (0, 1, 1), (0, 1, 2), (1, 0, 0), (1, 0, 1), (1, 0, 2), (1, 1, 0), (1, 1, 1), (1, 1, 2)] b=[([10, 8, 10, 1, 1, 3, 0, 1], [4, 1, 9, 2, 7, 8, 1]), ([10, 8, 10, 1, 1, 3, 0, 1], [4, 1, 9, 2, 7, 8, 1]), ([1], [])]
+prime p=19 N=1041527808 k=4 m=12858368 W=347175936 bitlenW=29 cov=9/13 assigned=[(0, 0, 1), (1, 2, 1), (1, 2, 2)] b=[([2, 14, 6, 12, 3, 14, 18, 1], [11, 4, 10, 7, 1, 0, 1]), ([2, 14, 6, 12, 3, 14, 18, 1], [11, 4, 10, 7, 1, 0, 1]), ([2, 14, 6, 12, 3, 14, 18, 1], [8, 15, 9, 12, 18, 0, 18])]
+prime p=37 N=100755096240 k=1 m=33585032080 W=33585032080 bitlenW=35 cov=9/13 assigned=[(1, 2, 0)] b=[([1], []), ([6, 35, 7, 28, 1, 16, 30, 1], [36, 29, 24, 14, 24, 12, 17]), ([6, 35, 7, 28, 1, 16, 30, 1], [36, 29, 24, 14, 24, 12, 17])]
+coverage lines=13/13 assigned_counts=[9, 3, 1]
+/home/hatch/miniforge3/envs/sage/lib/python3.12/site-packages/sage/schemes/generic/scheme.py:88: UserWarning: Resolving lazy import SchemeMorphism during startup
+  elif isinstance(X, SchemeMorphism):
+/home/hatch/miniforge3/envs/sage/lib/python3.12/site-packages/sage/categories/schemes.py:146: UserWarning: Resolving lazy import SchemeMorphism during startup
+  if isinstance(x, (SchemeMorphism, Scheme)):
+/home/hatch/miniforge3/envs/sage/lib/python3.12/site-packages/sage/categories/schemes.py:146: UserWarning: Resolving lazy import Scheme during startup
+  if isinstance(x, (SchemeMorphism, Scheme)):
+/home/hatch/miniforge3/envs/sage/lib/python3.12/site-packages/sage/schemes/hyperelliptic_curves/hyperelliptic_finite_field.py:1223: UserWarning: Resolving lazy import pari during startup
+  return ZZ["x"](pari([f, h]).hyperellcharpoly())
+sage_crosscheck b_i verbatim + N agree
+mutations M1_Wplus1=1 M2_uncovered_line=1 M3_v_mut=1 M4_banked_flip_or_k=1
+lean_emitted drafts/lane128_6_sat.lean theorems=13 big_smuls=9 unchecked=1 decide_kernel=1 native_decide=0
+RESULT lane128_6_sat t5_lean_harvest=51192351753_EXIT0_73s_axioms_propext_maxRSS12.5GB t8:s3,Gamma_D0_D3_D5,sat3_witness_13of13_lines(p11,19,37,shared_b,9_big_smuls),lean_cert_emitted_unchecked=1,sage_crosscheck=1,mutations=4/4_detected delta_paid=0 closes=0
+EXIT:0

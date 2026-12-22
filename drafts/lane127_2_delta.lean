@@ -2,7 +2,7 @@
 -- t11 delta consumption: r4 field shape at certT11sub with the
 -- gamma ingredient (ii) hypothesis eliminated.
 -- Composition: lane124_5_delta_t11.lean body verbatim (imports
--- plus Pi.Bounds + Data.Complex.Exponential added for the gamma
+-- plus Pi.Bounds + Analysis.Complex.Exponential added for the gamma
 -- block; trailing #eval block stripped) + lane126_2_delta.lean
 -- Lane126Delta namespace verbatim + Lane127Delta suffix
 -- (gammaLog4piLower_cast, hgamma_discharged, certT11sub_scalars,
@@ -40,7 +40,7 @@ import Mathlib.NumberTheory.NumberField.InfinitePlace.Basic
 import Mathlib.RingTheory.Ideal.Basic
 
 import Mathlib.Analysis.Real.Pi.Bounds
-import Mathlib.Data.Complex.Exponential
+import Mathlib.Analysis.Complex.Exponential
 
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0

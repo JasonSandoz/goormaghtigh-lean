@@ -68,7 +68,7 @@ def pronic19 : List ℕ :=
 theorem pronic19_witness {y : ℕ} (hy : y ∈ pronic19) :
     ∃ k p : ℕ, 2 ≤ k ∧ y = k * (k + 1) ∧ Nat.Prime p ∧
       p ∣ 2 * k + 1 ∧ ¬ p ^ 2 ∣ 2 ^ (p - 1) - 1 := by
-  simp only [pronic19, List.mem_cons, List.mem_singleton] at hy
+  simp only [pronic19, List.mem_cons, List.mem_singleton, List.not_mem_nil, or_false] at hy
   rcases hy with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
     rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
   · exact ⟨8, 17, by decide, by decide, by decide, by decide, by decide⟩
@@ -132,6 +132,7 @@ theorem pronic_large_t_of_seq_bridge (hB : PronicSeqBridgeHyp) :
 (the shape Zone-3 / free-kills consumers take). -/
 theorem rawsol_repunit (s : PronicRawSol) :
     s.x ^ 2 + s.x + 1 = GoormaghtighH2Free.repunit s.y (2 * s.t) := by
+  have hy := s.hy
   apply Nat.eq_of_mul_eq_mul_left (show 0 < s.y - 1 by omega)
   have h1 := GoormaghtighH2Free.sub_one_mul_repunit_add_one
     (show 1 ≤ s.y by omega) (2 * s.t)

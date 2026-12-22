@@ -254,7 +254,7 @@ theorem label_presence_shape :
              "b1_b2_disposition", "build_mechanism",
              "fused_field_name_statement", "lead_spec_source",
              "p0_gate_field_name"]
-      /\ (labelDigests8.map Prod.snd).eraseDup.length = 11
+      /\ (labelDigests8.map Prod.snd).eraseDups.length = 11
       /\ "S1a" ∈ labelDigests8.map Prod.fst
       /\ "S1b" ∈ labelDigests8.map Prod.fst
       /\ "S1c" ∈ labelDigests8.map Prod.fst

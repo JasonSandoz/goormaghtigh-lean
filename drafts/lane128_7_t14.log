@@ -1,0 +1,13 @@
+bins=925 cache_eq_lane124lean=1 pmax=5028780
+R0=461955 sumg=8515 fRatTab41_strictly_decreasing=1 autoc1=461890
+hCeil scaled=48244127.882742 slack=0.117258 tight=1
+hS floors=[1151178, 919103, 148034, 104223, 202] S_fp=2322740 scaled_slack=2.583706
+coeff_floor_exact=925/925 min_bound_minus_coeff=0.000669 at bin=(2780,2807) endpoint_mono_exact=1 logUB_le_17=1
+atanhUpper(1/3,8)=0.693147181 le_7/10=1
+chunk_agg=[15896879, 5395188, 5045342, 4868374, 4932562, 4808483, 4699131, 1001830] binAgg=46647789 margin=726401
+float_scan p=2..4999961 min_diff_logLB=2.000e-07 min_diff_logUB=2.000e-07 max_diff_fMin=-2.628e-09 max_logUB=15.424941
+mutations_rejected=6/6 ['ceiling_plus1', 'coeff_plus1_some_bin', 'counts_zero', 'drop_S', 'eps_eq_margin', 'tab_anti_break']
+lean_generated_data_emitted=0 (already present)
+lean_lines=1807 imports=['Mathlib.Tactic.Linarith', 'Mathlib.Tactic.Ring', 'Mathlib.Data.Rat.Floor'] sha256=b277a7299addbb57 banned_tokens=0
+RESULT lane128_7_t14 slice=t14 hS=1 hCeil_tight=1 coeff_bins=925 hTerm=assign_discharge hAgg=owed binAgg=46647789 S_fp=2322740 C_fp=48244128 bin_scaled_margin=726401 mutations_rejected=6 lean_checked=pending_dispatch delta_paid=0 closes=0 elapsed_s=4.8
+EXIT:0

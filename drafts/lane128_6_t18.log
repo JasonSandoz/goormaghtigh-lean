@@ -1,0 +1,8 @@
+RESULT lane128_6_t18 merged_slot=51192864282_EXIT0_cond2_no_axioms mirror_span=2048of2048 mirror_cond1_ker=1 mirror_cond2_chunks=8of8_eq mirror_pi_nodup=2048 s1c_bindings_ok decides_s1c=2 sha256_merged=d42da1c23179 closes=0 delta_paid=t9_only EXIT:0
+--- harvested 51192864282 (gh run view --log, head 6084dae)
+  TARGET: drafts/lane125_6_t18.lean
+'Lane1256T18.cond2_t18_tree' does not depend on any axioms
+'Lane1256T18.nodup_piTree' depends on axioms: [propext, Quot.sound]
+'Lane1256T18.shape_t18_enlarged_tree_rest' depends on axioms: [propext, Quot.sound]
+EXIT:0
+head: 6084dae3b400fbbbcaa1d264fb89d68bb596f0ad

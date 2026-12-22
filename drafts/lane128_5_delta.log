@@ -1,0 +1,16 @@
+gamma_lb=0.577014181003 slack_over_577/1000=1.418e-05 neg_controls=no_tail_fail,weaker_log_fail
+t11 n=21 h=1/4 1-fRat1=3/35281=0.0000850316 M1up=53.2038 M2up=91.6411 archUpper=0.142774252 margin=0.155557632 arch<=2*archUpper_suffices 3x_fails a=3.401e-04 b=1.361e-03 d1_tol=457.4 d2_tol=114.3 arch_suffices_below=0.298331885
+C13 n=25 h=1/2 1-fRat1=1/7107=0.0001407063 M1up=63.0738 M2up=108.4699 archUpper=0.078799381 margin=1.002876282 arch<=13*archUpper_suffices 14x_fails a=2.814e-04 b=5.628e-04 d1_tol=3563.7 d2_tol=1781.9 arch_suffices_below=1.081675663
+t14 n=27 h=1/2 1-fRat1=1/7107=0.0001407063 M1up=68.0088 M2up=116.8843 archUpper=0.084923990 margin=0.692749977 arch<=9*archUpper_suffices 10x_fails a=2.814e-04 b=5.628e-04 d1_tol=2461.7 d2_tol=1230.8 arch_suffices_below=0.777673968
+factor2_moment_loss_absorbed=all_slices (binding t11)
+pricing moment int x/sinh=pi^2/4 c_slack=9.89e-5
+pricing moment int x/(1+cosh)=2ln2 c_slack=5.64e-6
+pricing moment int x^2/sinh=7zeta3/2 c_slack=8.39e-7
+pricing moment int x^2/(1+cosh)=pi^2/3 c_slack=3.19e-5
+pricing t11 true_arch=0.121622735 archUpper-true=0.021151518 ratio_au/true=1.1739
+pricing C13 true_arch=0.061858014 archUpper-true=0.016941367 ratio_au/true=1.2739
+pricing t14 true_arch=0.066661566 archUpper-true=0.018262424 ratio_au/true=1.2740
+joint_budget samples ok boundary_eps_eq_m_fails=1
+lean lines=269 axioms_prints=10 sha256=72d9da46cd461f2f
+RESULT lane128_5_delta gamma_ge=577/1000_standalone arch_factor_suffices=t11:2,C13:13,t14:9 moment_factor2_absorbed=1 joint_m1_arch_budget=1 arch_discharged=0 m1_discharged=0 journal_decided=0 lean_checked=pending_dispatch delta_paid=t9_only closes=0
+EXIT:0

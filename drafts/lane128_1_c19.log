@@ -1,0 +1,49 @@
+[   18.8s] v space counts={'SPARSE_TERNARY_SUP5_raw': 49280, 'excluded_251A': 0, 'excluded_pullback': 32, 'excluded_old': 32, 'union': 49248} shard=0/4 shard_size=12312 disjoint_all_old_unions=1
+t=19 kerDim=6 base_span=5/6 gap=c5plusc6 isoUsed=1 kerDimUpper=7 base_coords=[[1, 0, 1, 0, 0, 0], [1, 1, 0, 0, 1, 1], [0, 0, 0, 0, 1, 1], [0, 1, 1, 0, 0, 0], [1, 0, 1, 0, 0, 0], [1, 1, 0, 1, 0, 0], [1, 1, 1, 1, 1, 1]]
+[   36.6s] D0_recompute base_kernel=[[1, 0, 1, 0, 0, 0], [1, 1, 0, 0, 1, 1], [0, 0, 0, 0, 1, 1], [0, 1, 1, 0, 0, 0], [1, 0, 1, 0, 0, 0], [1, 1, 0, 1, 0, 0], [1, 1, 1, 1, 1, 1]] rank=5/6 d0=[1,0,1,0,0,0] phi_d0=0 annihilator=[[0, 0, 0, 0, 1, 1]]
+[   37.0s] negative_control self_test phi=c5+c6 base_phi0=1 known_hits_phi0_computed=1 mutation_killed=1 mutation_annihilator_binding=1
+[   66.7s] gp chunk 0..3999 nontriv_cum=4000
+[   99.5s] gp chunk 4000..7999 nontriv_cum=8000
+[  125.0s] gp chunk 8000..11999 nontriv_cum=12000
+[  128.1s] gp chunk 12000..12311 nontriv_cum=12312
+[  138.6s] scored distinct_u=12316 rel_checked=0 big_groups=12312 y3_factor_rows=0 sample_direct_ok=24
+[  138.6s] factor_deg_hist=[(1, 1), (4, 1), (6, 2), (27, 2), (28, 11), (29, 11), (30, 63), (31, 13), (32, 109), (33, 185), (34, 1221), (35, 527), (36, 10170)]
+RESULT lane128_1_c19 shard=0/4 union=49248 shard_size=12312 SPARSE_TERNARY_SUP5_raw=49280 excluded_251A=0 excluded_pullback=32 excluded_old=32 tested=12312 nontrivial=12312 distinct_u=12316 raising=0 span=5/6->5/6 verdict=KILLED isoUsed=0 kerDimUpper=6 delta_paid=0 closes=0 grh=1
+EXIT:0 elapsed=138.6s
+[   19.0s] v space counts={'SPARSE_TERNARY_SUP5_raw': 49280, 'excluded_251A': 0, 'excluded_pullback': 32, 'excluded_old': 32, 'union': 49248} shard=1/4 shard_size=12312 disjoint_all_old_unions=1
+t=19 kerDim=6 base_span=5/6 gap=c5plusc6 isoUsed=1 kerDimUpper=7 base_coords=[[1, 0, 1, 0, 0, 0], [1, 1, 0, 0, 1, 1], [0, 0, 0, 0, 1, 1], [0, 1, 1, 0, 0, 0], [1, 0, 1, 0, 0, 0], [1, 1, 0, 1, 0, 0], [1, 1, 1, 1, 1, 1]]
+[   36.7s] D0_recompute base_kernel=[[1, 0, 1, 0, 0, 0], [1, 1, 0, 0, 1, 1], [0, 0, 0, 0, 1, 1], [0, 1, 1, 0, 0, 0], [1, 0, 1, 0, 0, 0], [1, 1, 0, 1, 0, 0], [1, 1, 1, 1, 1, 1]] rank=5/6 d0=[1,0,1,0,0,0] phi_d0=0 annihilator=[[0, 0, 0, 0, 1, 1]]
+[   37.1s] negative_control self_test phi=c5+c6 base_phi0=1 known_hits_phi0_computed=1 mutation_killed=1 mutation_annihilator_binding=1
+[   71.0s] gp chunk 0..3999 nontriv_cum=4000
+[  104.7s] gp chunk 4000..7999 nontriv_cum=8000
+[  138.0s] gp chunk 8000..11999 nontriv_cum=12000
+[  142.4s] gp chunk 12000..12311 nontriv_cum=12312
+[  146.3s] scored distinct_u=12316 rel_checked=0 big_groups=12312 y3_factor_rows=0 sample_direct_ok=24
+[  146.3s] factor_deg_hist=[(1, 1), (4, 1), (6, 2), (25, 1), (27, 1), (28, 12), (29, 10), (30, 56), (31, 13), (32, 138), (33, 185), (34, 1222), (35, 528), (36, 10146)]
+RESULT lane128_1_c19 shard=1/4 union=49248 shard_size=12312 SPARSE_TERNARY_SUP5_raw=49280 excluded_251A=0 excluded_pullback=32 excluded_old=32 tested=12312 nontrivial=12312 distinct_u=12316 raising=0 span=5/6->5/6 verdict=KILLED isoUsed=0 kerDimUpper=6 delta_paid=0 closes=0 grh=1
+EXIT:0 elapsed=146.3s
+[   11.2s] v space counts={'SPARSE_TERNARY_SUP5_raw': 49280, 'excluded_251A': 0, 'excluded_pullback': 32, 'excluded_old': 32, 'union': 49248} shard=2/4 shard_size=12312 disjoint_all_old_unions=1
+t=19 kerDim=6 base_span=5/6 gap=c5plusc6 isoUsed=1 kerDimUpper=7 base_coords=[[1, 0, 1, 0, 0, 0], [1, 1, 0, 0, 1, 1], [0, 0, 0, 0, 1, 1], [0, 1, 1, 0, 0, 0], [1, 0, 1, 0, 0, 0], [1, 1, 0, 1, 0, 0], [1, 1, 1, 1, 1, 1]]
+[   27.4s] D0_recompute base_kernel=[[1, 0, 1, 0, 0, 0], [1, 1, 0, 0, 1, 1], [0, 0, 0, 0, 1, 1], [0, 1, 1, 0, 0, 0], [1, 0, 1, 0, 0, 0], [1, 1, 0, 1, 0, 0], [1, 1, 1, 1, 1, 1]] rank=5/6 d0=[1,0,1,0,0,0] phi_d0=0 annihilator=[[0, 0, 0, 0, 1, 1]]
+[   27.8s] negative_control self_test phi=c5+c6 base_phi0=1 known_hits_phi0_computed=1 mutation_killed=1 mutation_annihilator_binding=1
+[   68.2s] gp chunk 0..3999 nontriv_cum=4000
+[   91.5s] gp chunk 4000..7999 nontriv_cum=8000
+[  135.2s] gp chunk 8000..11999 nontriv_cum=12000
+[  139.2s] gp chunk 12000..12311 nontriv_cum=12312
+[  146.6s] scored distinct_u=12316 rel_checked=0 big_groups=12312 y3_factor_rows=0 sample_direct_ok=24
+[  146.6s] factor_deg_hist=[(1, 1), (4, 1), (6, 2), (25, 1), (27, 6), (28, 11), (29, 5), (30, 54), (31, 14), (32, 132), (33, 186), (34, 1218), (35, 526), (36, 10159)]
+RESULT lane128_1_c19 shard=2/4 union=49248 shard_size=12312 SPARSE_TERNARY_SUP5_raw=49280 excluded_251A=0 excluded_pullback=32 excluded_old=32 tested=12312 nontrivial=12312 distinct_u=12316 raising=0 span=5/6->5/6 verdict=KILLED isoUsed=0 kerDimUpper=6 delta_paid=0 closes=0 grh=1
+EXIT:0 elapsed=146.6s
+[   16.7s] v space counts={'SPARSE_TERNARY_SUP5_raw': 49280, 'excluded_251A': 0, 'excluded_pullback': 32, 'excluded_old': 32, 'union': 49248} shard=3/4 shard_size=12312 disjoint_all_old_unions=1
+t=19 kerDim=6 base_span=5/6 gap=c5plusc6 isoUsed=1 kerDimUpper=7 base_coords=[[1, 0, 1, 0, 0, 0], [1, 1, 0, 0, 1, 1], [0, 0, 0, 0, 1, 1], [0, 1, 1, 0, 0, 0], [1, 0, 1, 0, 0, 0], [1, 1, 0, 1, 0, 0], [1, 1, 1, 1, 1, 1]]
+[   27.7s] D0_recompute base_kernel=[[1, 0, 1, 0, 0, 0], [1, 1, 0, 0, 1, 1], [0, 0, 0, 0, 1, 1], [0, 1, 1, 0, 0, 0], [1, 0, 1, 0, 0, 0], [1, 1, 0, 1, 0, 0], [1, 1, 1, 1, 1, 1]] rank=5/6 d0=[1,0,1,0,0,0] phi_d0=0 annihilator=[[0, 0, 0, 0, 1, 1]]
+[   28.2s] negative_control self_test phi=c5+c6 base_phi0=1 known_hits_phi0_computed=1 mutation_killed=1 mutation_annihilator_binding=1
+[   70.1s] gp chunk 0..3999 nontriv_cum=4000
+[   95.9s] gp chunk 4000..7999 nontriv_cum=8000
+[  133.8s] gp chunk 8000..11999 nontriv_cum=12000
+[  138.0s] gp chunk 12000..12311 nontriv_cum=12312
+[  143.6s] scored distinct_u=12316 rel_checked=0 big_groups=12312 y3_factor_rows=0 sample_direct_ok=24
+[  143.6s] factor_deg_hist=[(1, 1), (4, 1), (6, 2), (27, 4), (28, 8), (29, 9), (30, 55), (31, 16), (32, 161), (33, 184), (34, 1218), (35, 525), (36, 10132)]
+RESULT lane128_1_c19 shard=3/4 union=49248 shard_size=12312 SPARSE_TERNARY_SUP5_raw=49280 excluded_251A=0 excluded_pullback=32 excluded_old=32 tested=12312 nontrivial=12312 distinct_u=12316 raising=0 span=5/6->5/6 verdict=KILLED isoUsed=0 kerDimUpper=6 delta_paid=0 closes=0 grh=1
+EXIT:0 elapsed=143.6s
+INDEPENDENT_CHECK shards=4 tested=49248 union=49248 raw_minus_excluded=49248 base_rank=5/6 phi_annihilates_base=1 raising=0 OK

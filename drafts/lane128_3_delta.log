@@ -1,0 +1,10 @@
+harvest run=51180694468 target=drafts/lane_next_delta_t11.lean head=444f73d EXIT=0 axioms=8/8_standard errors=0 sorryAx=0 elapsed=805s maxRSS_kB=5382212 RESULT_line=ABSENT sha256=c3a128fc053f1b47
+harvest run=51180700754 target=drafts/lane_next_delta_c13.lean head=444f73d EXIT=0 axioms=8/8_standard errors=0 sorryAx=0 elapsed=237s maxRSS_kB=4920724 RESULT_line=ABSENT sha256=2d47de564251d3f4
+harvest run=51192368392 target=drafts/lane127_2_delta.lean EXIT=1 sole_error=wrong_import_Data.Complex.Exponential axioms_printed=0 gamma_UNCHECKED
+harvest run=51192858165 target=drafts/lane125_5_delta.lean EXIT=1 sole_error=wrong_import_Data.Complex.Exponential axioms_printed=0 gamma_UNCHECKED
+import_fix present_locally=4/4 committed=0 (HEAD 412cff3 lacks it)
+exact c13 ceiling=26.937032217 pole=0.306548836 archUpper=0.078799381 ceil_fp=28245526 W_fp=29297118 scaled_margin=1051592 margin=1.002876282
+exact gamma_split=577/1000+2531/1000=3108/1000 c13_term=25*3108/1000=777/10 neg_control_3109_breaks_ceil_fp=1
+generated drafts/lane128_3_delta.lean lines=3333 sha256=0a59bf8c52f9c0dd48d46522946dfc00eeac9db27b15ba9eae19a6afa9447171
+RESULT lane128_3_delta harvest_t11_51180694468=EXIT0_axioms8/8_805s harvest_c13_51180700754=EXIT0_axioms8/8_237s slotlogs_banked=2 gamma_slots_51192368392_51192858165=EXIT1_wrong_import slice=C13 piece=r4_field_gamma_eliminated remaining=aPin_r1_arch_fPole lean_checked=pending_dispatch delta_paid=t9_only closes=0
+EXIT:0

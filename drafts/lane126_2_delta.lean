@@ -36,7 +36,7 @@
 -- Standalone: Mathlib imports only, no repo_deps.
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Data.Complex.Exponential
+import Mathlib.Analysis.Complex.Exponential
 import Mathlib.NumberTheory.Harmonic.EulerMascheroni
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
