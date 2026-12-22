@@ -1,0 +1,85 @@
+check pin_sha 1
+check exact_form_primitives_basis0_prim_values 1
+col 0 dH0_v 2 dHz_minv 1 elapsed 3
+col 1 dH0_v 2 dHz_minv 1 elapsed 4
+col 2 dH0_v 2 dHz_minv 1 elapsed 6
+col 3 dH0_v 2 dHz_minv 1 elapsed 7
+col 4 dH0_v 2 dHz_minv 1 elapsed 9
+col 5 dH0_v 2 dHz_minv 1 elapsed 11
+col 6 dH0_v 2 dHz_minv 1 elapsed 12
+col 7 dH0_v 1 dHz_minv 1 elapsed 14
+col 8 dH0_v 2 dHz_minv 1 elapsed 17
+col 9 dH0_v 2 dHz_minv 1 elapsed 19
+col 10 dH0_v 2 dHz_minv 1 elapsed 22
+col 11 dH0_v 2 dHz_minv 1 elapsed 25
+col 12 dH0_v 2 dHz_minv 1 elapsed 29
+col 13 dH0_v 3 dHz_minv 1 elapsed 32
+col 14 dH0_v 2 dHz_minv 1 elapsed 36
+col 15 dH0_v 1 dHz_minv 1 elapsed 40
+col 16 dH0_v -2 dHz_minv -2 elapsed 43
+col 17 dH0_v -2 dHz_minv -2 elapsed 47
+col 18 dH0_v -2 dHz_minv -2 elapsed 50
+col 19 dH0_v -2 dHz_minv -2 elapsed 53
+col 20 dH0_v -2 dHz_minv -2 elapsed 56
+col 21 dH0_v -2 dHz_minv -2 elapsed 60
+col 22 dH0_v -1 dHz_minv -1 elapsed 63
+col 23 dH0_v -1 dHz_minv -1 elapsed 67
+per-k prim tail min vals over cols: {13: 11, 14: 14, 15: 14, 16: 15}
+dH0 vals: [2, 2, 2, 2, 2, 2, 2, 1, 2, 2, 2, 2, 2, 3, 2, 1, -2, -2, -2, -2, -2, -2, -1, -1]
+dHz min vals: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, -2, -2, -2, -2, -2, -2, -1, -1]
+F scaled mod9*3^10 sha256 0f21206c6cd6dc9cffc60ec208aed59463d2def9eae71b437a4ff8a003302c04
+check F_matches_lane125_4_sha_mod3pow10 1
+C13 k 1 #C 4 TrFk_exact 0 match_mod3pow 14 1
+C13 k 2 #C 10 TrFk_exact 0 match_mod3pow 12 1
+C13 k 3 #C 28 TrFk_exact 0 match_mod3pow 10 1
+C13 k 4 #C 82 TrFk_exact 0 match_mod3pow 8 1
+check traces_match_point_counts 1
+stability col 0 1
+stability col 12 1
+stability col 16 1
+stability col 23 1
+check stability_N16_K19_cols_0_12_16_23 1
+solve_padic n 24 col 24
+D0 I vals: [2, 2, 2, 1, 1, 2, 1, 1, 4, 2, 2, 1, 0, -1, -1, -1, -2, -2, -2, -2, -2, -2, 0, 0]
+D0 I prec: [11, 9, 11, 11, 10, 10, 10, 10, 10, 11, 11, 11, 10, 9, 10, 10, 9, 9, 9, 9, 9, 9, 10, 10]
+D0 scaled row mod3^12: [299781, 83430, 312336, 84267, 112401, 123768, 18927, 155790, 278478, 406863, 248670, 480789, 213183, 308760, 338703, 500073, 18704, 286883, 23627, 67120, 52102, 301993, 481104, 2304]
+pin scaled row mod3^10: [4536, 24381, 17091, 25218, 53352, 5670, 18927, 37692, 42282, 52569, 12474, 8397, 36036, 13515, 43458, 27681, 18704, 11321, 3944, 8071, 12736, 6748, 8712, 2304]
+agreement v3(scaled0-pin) per entry: [10, 10, 10, 10, 10, 10, 99, 10, 10, 11, 10, 10, 11, 10, 10, 10, 99, 9, 9, 10, 9, 10, 10, 99]
+check D0_scaled_row_matches_pin_mod3pow8 1
+check D0_scaled_row_matches_pin_v_ge_9 1
+D0 residual min v: 7
+check D0_residual_v_ge_7_prec9_minus_Fval2 1
+solve_padic n 96 col 24
+solve_padic n 96 col 48
+solve_padic n 96 col 72
+solve_padic n 96 col 96
+D5 I min vals: [1, 1, 1, 0, 0, 1, 0, 0, 1, 1, 1, 0, -1, -2, -2, -2, -3, -3, -3, -3, -3, -3, -2, -2]
+D5 I prec (min over coords): [8, 6, 8, 8, 7, 7, 8, 7, 7, 8, 8, 8, 7, 6, 7, 8, 6, 6, 6, 7, 7, 7, 8, 8]
+logD5 vals: [1, 2, 1, 0, 0, 2, 0, 1, 1, 1, 1, 0, -1, -2, -2, -2, -3, -3, -3, -3, -3, -3, -2, -2] mv5 -3
+logD5 scaled row (divide 3^-3) mod3^12: [184761, 9963, 158274, 434106, 497610, 80433, 178821, 216432, 272241, 157059, 149364, 103896, 52128, 271923, 59514, 260448, 260414, 17996, 272015, 48340, 1498, 44020, 426954, 474996]
+D5 residual min v: 4
+check D5_residual_v_ge_4_prec6_minus_Fval2 1
+solve_padic n 24 col 24
+second-method logD5 agreement v per entry: [8, 6, 8, 9, 9, 7, 9, 7, 99, 10, 8, 8, 7, 99, 7, 9, 6, 6, 6, 99, 7, 7, 9, 9]
+check logD5_second_method_agrees_v_ge_6_prec_limit 1
+ann dim 22 unit minor cols (16, 22) det mod3 0
+ortho_ok 1 gate_vals [1, 1, 2, 2, 1, 2, 2, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] gate_idx 0 minor_nonhol (16, 22, 14766)
+check ann_intersection_dim22_ortho 1
+check A2_gate_status_recorded 1
+check minor_det_v_eq_1_no_unit_minor 1
+mut exact_form_perturbation_nonzero 1
+solve_padic n 24 col 24
+mut sign_flip_DeltaH0_breaks_D0_calib 1
+mut lane127_assembly_factor_breaks_second_method 1
+solve_padic n 96 col 24
+solve_padic n 96 col 48
+solve_padic n 96 col 72
+solve_padic n 96 col 96
+wrong_sigma trace agree min v 6 coord diff min v -2
+mut wrong_sigma_zeta2_breaks_coords 1
+mut F_entry_plus1_breaks_trace 1
+mut logD5_flip_breaks_ortho 1
+RESULT lane128_4_coleman curve=C13 genus=12 p=3 disc_constants=DeltaH0_DeltaHz_from_primitives F_prec_abs=3^14 K=16 F_sha_mod3pow10_match=1 D0_calib_mod3pow8=1 D0_calib_mod3pow10=0 D0_I_prec_min=9 logD5=1 logD5_mv=-3 logD5_prec_min=6 second_method_agree_min_v=6 ann_dim=22 gate_idx=0 gate_A2_mod3=1 minor_nonhol=(16, 22) minor_det_v=1 unit_minor=0 checks=13/13 mutations=6/6 promotions=0 true_ann=0 closes=0 elapsed=87.5
+logD5_scaled_row_mod3pow10 [7614, 9963, 40176, 20763, 25218, 21384, 1674, 39285, 36045, 38961, 31266, 44847, 52128, 35727, 465, 24252, 24218, 17996, 35819, 48340, 1498, 44020, 13611, 2604]
+logD0_scaled_row_mod3pow10 [4536, 24381, 17091, 25218, 53352, 5670, 18927, 37692, 42282, 52569, 12474, 8397, 36036, 13515, 43458, 27681, 18704, 50687, 23627, 8071, 52102, 6748, 8712, 2304]
+EXIT:0
