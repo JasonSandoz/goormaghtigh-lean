@@ -1,0 +1,7 @@
+[    0.2s] v space counts={'A': 19683, 'B': 6561, 'union': 26244} reciprocal_identity=1
+t=19 kerDim=6 base_span=5/6 gap=c5plusc6 isoUsed=1 kerDimUpper=7 base_coords=[[1, 0, 1, 0, 0, 0], [1, 1, 0, 0, 1, 1], [0, 0, 0, 0, 1, 1], [0, 1, 1, 0, 0, 0], [1, 0, 1, 0, 0, 0], [1, 1, 0, 1, 0, 0], [1, 1, 1, 1, 1, 1]]
+[    7.2s] self_test phi=c5+c6 base_span=5/6 controls=1 fast_eq_slice=1
+[   74.5s] gp tested=26244 nontrivial=19727 groups=19727
+[   77.4s] distinct_u=19732 factor_deg_hist=[(1, 1), (4, 1), (6, 2), (7, 1), (29, 3), (30, 50), (31, 10), (32, 162), (33, 34), (36, 19468)] raising=0 rel_checked=0 span=5/6->5/6
+RESULT moonshot251 armA=19683 armB=6561 union=26244 tested=26244 nontrivial=19727 distinct_u=19732 raising=0 span=5/6->5/6 verdict=KILLED isoUsed=1 kerDimUpper19=7 delta_paid=0 closes=0 grh=1
+EXIT:0 elapsed=77.4s
