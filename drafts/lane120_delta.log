@@ -1,0 +1,11 @@
+lane120-6 delta Lean rows t11/c13
+head_local=caec247c901a57c73b04a1f36966b25ceb76c2c0
+head_remote_R1.H2=caec247c901a57c73b04a1f36966b25ceb76c2c0
+mathlib_pin=d13f23b723b8a846827a245b89c10fc7d3f11612
+t11 lines=7140 bytes=570608 sha256=53063b8e9ba73c9053204a115354e0200cdfb7212d99dab61a9e2a09130548e4 imports=23/23 sorry=0 admit=0 axiom=0 native_decide=0 on_ref=0
+c13 lines=7390 bytes=592496 sha256=0fdbc2e709a34bf382956669849e3c6cdad7116581b313a685090f5627f7d0c3 imports=23/23 sorry=0 admit=0 axiom=0 native_decide=0 on_ref=0
+git_ls_tree_HEAD_lane119_delta=empty status=untracked
+dispatched=0 reason=not_on_ref_guard_would_REFUSE_exit2
+RESULT lane120_delta imports=23/23x2 sorry=0x2 on_ref=0 dispatched=0 lean_checked=0 delta_paid=0 poitou_owed=1 grh=1 closes=0
+EXIT:0
+friction: generated-untracked files cannot dispatch same round; commit must precede dispatch lane. per-import git cat-file in mathlib4 slow (>10s, backgrounded); batch ls-tree instead.

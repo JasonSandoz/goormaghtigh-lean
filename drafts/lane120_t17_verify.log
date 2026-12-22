@@ -1,0 +1,39 @@
+PASS 51154123260 banked log sha == fresh artifact slot.log sha
+PASS 51154123260 kind lean
+PASS 51154123260 target exact
+PASS 51154123260 head f764d4b
+PASS 51154123260 EXIT:0 once,last
+PASS 51154123260 Exit status 0 + elapsed 2
+PASS 51154123260 RESULT absent (lean by design)
+PASS 51154123260 no sorry/error
+PASS drafts/lane116_t17_only.lean sha
+PASS drafts/lane116_t17_only.lean identical f764d4b..HEAD
+PASS 51154130775 banked log sha == fresh artifact slot.log sha
+PASS 51154130775 kind lean
+PASS 51154130775 target exact
+PASS 51154130775 head f764d4b
+PASS 51154130775 EXIT:0 once,last
+PASS 51154130775 Exit status 0 + elapsed 2
+PASS 51154130775 RESULT absent (lean by design)
+PASS 51154130775 no sorry/error
+PASS drafts/lane116_t17_only_axioms.lean sha
+PASS drafts/lane116_t17_only_axioms.lean identical f764d4b..HEAD
+PASS axiom shape_t17_enlarged none
+PASS axiom span_gamma_t17_enlarged_eq_univ propext
+PASS axiom cond1_t17_enlarged propext
+PASS axiom cond2_t17_im_eq_pi2Gamma_enlarged none
+PASS no nonstandard axiom
+PASS theorem shape_t17_enlarged in target
+PASS theorem span_gamma_t17_enlarged_eq_univ in target
+PASS theorem cond1_t17_enlarged in target
+PASS theorem cond2_t17_im_eq_pi2Gamma_enlarged in target
+PASS no sorry in target
+PASS STATUS stale 'split owed'
+PASS OBLIGATIONS stale 'Lean row owed'
+PASS README stale 'Lean row owed'
+PASS lane119_status.patch carries t17 fix
+PASS lane119_t17.md tracked fold sheet
+PASS banked slot logs untracked
+theorem refs: ['drafts/lane116_t17_axioms.lean', 'drafts/lane116_t17_bridge.lean', 'drafts/lane116_t17_only.lean', 'drafts/lane116_t17_only_axioms.lean', 'drafts/lane118_t17_04_cond2.lean']
+PASS refs only lane116/lane118 t17 sets
+RESULT lane120_t17 slots=2/2 fresh_artifact_eq_banked=2/2 exit0=2/2 result_token_absent_lean=2/2 axioms_none=2 propext_only=2 theorems=4/4 cond2_row=LANDED_vacuous_enlarged_route GRH=1 q_computed=0 isoUsed=0 kerDim=kerDimUpper=5 span=5/5 status_fold=OWED_coordinator_patch_ready banked_logs_untracked=2 assembly_consumption=OWED dispatch_new=0 closes=0 fails=0 EXIT:0

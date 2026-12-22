@@ -1,0 +1,14 @@
+price box_17_7_abs3=2110524416 partition_cells=36 20x62270208+16x54070016 executing cell30=(3, -3) piece=half0 supports=4004 per_support=7776 count=31135104 deferred_count=2079389312
+t=19 kerDim=6 base_span=5/6 gap=c5plusc6 isoUsed=1 kerDimUpper=7 base_coords=[[1, 0, 1, 0, 0, 0], [1, 1, 0, 0, 1, 1], [0, 0, 0, 0, 1, 1], [0, 1, 1, 0, 0, 0], [1, 0, 1, 0, 0, 0], [1, 1, 0, 1, 0, 0], [1, 1, 1, 1, 1, 1]]
+self_test partition_exact=1 known_hits_survive=1 sparse_eq_brute=1 elapsed=8.6s
+  progress supports=500/4004 tested=3888000 root_survivors_so_far=314 elapsed=18.4s rate=211525/s
+  progress supports=1000/4004 tested=7776000 root_survivors_so_far=621 elapsed=28.0s rate=277724/s
+  progress supports=1500/4004 tested=11664000 root_survivors_so_far=960 elapsed=36.3s rate=321131/s
+  progress supports=2000/4004 tested=15552000 root_survivors_so_far=1286 elapsed=43.1s rate=360741/s
+  progress supports=2500/4004 tested=19440000 root_survivors_so_far=1597 elapsed=50.5s rate=385101/s
+  progress supports=3000/4004 tested=23328000 root_survivors_so_far=1919 elapsed=58.5s rate=398811/s
+  progress supports=3500/4004 tested=27216000 root_survivors_so_far=2240 elapsed=66.0s rate=412343/s
+  progress supports=4000/4004 tested=31104000 root_survivors_so_far=2554 elapsed=73.4s rate=423843/s
+  progress supports=4004/4004 tested=31135104 root_survivors_so_far=2555 elapsed=73.4s rate=424123/s
+RESULT crack102 c19_deg17_w7_abs3 cell=30 piece=half0 c0=3 c_top=-3 tested=31135104 hits=0 raising_hits=0 root_survivors=2555 norm_survivors=4 exact_norm_pass=0 ramified_square=0 ramified_other=0 deferred=2079389312 kill=1 t19_span=5/6->5/6 isoUsed=1 kerDimUpper=7 delta_paid=0 closes=0 grh=1
+EXIT:0 elapsed=73.9s

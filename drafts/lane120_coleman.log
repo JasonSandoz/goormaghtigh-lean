@@ -1,0 +1,18 @@
+BASE len14/7/prefix=1 ortho=1 pivot_unit=1 alpha0_bound=1 leads=1 hol_dot=1 cond2=1 digests11=1
+MUT alpha0_1to3_ortho predicate=0 expected=0
+MUT alpha0_1to3_bound_head predicate=0 expected=0
+MUT alpha0_1to3_literal_alpha0_unit predicate=1 expected=1
+MUT c_19980to19981_ortho predicate=0 expected=0
+MUT pivot_44465to44466_unit predicate=0 expected=0
+MUT lead_c1_1to3 predicate=0 expected=0
+MUT lead_c1_neg1to_neg3 predicate=0 expected=0
+MUT truncate_hol_ortho predicate=0 expected=0
+MUT cond2_adjoin_excluded predicate=0 expected=0
+MUT cond2_flip_sigmaD0_bit0 predicate=0 expected=0
+MUT digest_value_flip_any_theorem predicate=1 expected=1
+MUT shape_tail3to1_counterexample predicate=1 expected=1
+MUT shape_tail3_orig_no_witness_mod3 predicate=0 expected=0
+MUT shape_c1_1to3_counterexample predicate=1 expected=1
+GATE cert_instances=0 rows87_97_open=11/11 row98=0 labels=11/11_presence_only
+AXIOMS file=drafts/lane120_coleman_axioms.lean theorems=19 prefix_byte_identical=1 sha256=5c903a4cfb7bd53c28c10bd068a58597173b6fd6c8850c0c1b8c16b626511cf6 dispatched=0_not_on_ref
+RESULT lane120_coleman fused_sha256=cdf94c9457b6fac19fe0c7a0fe4f37cd5aa04273d9e684313b11b095169ae51b base=8/8 mutations=14/14 nonbinding=2(alpha0_literal,digest_value) tail3_loadbearing=1 c1unit_loadbearing=1 cond2_mutations=2/2 axioms_scratch_theorems=19 axioms_sha256=5c903a4cfb7bd53c28c10bd068a58597173b6fd6c8850c0c1b8c16b626511cf6 gha_dispatch=NOT-RUN_not_committed cert_instances=0 rows87_97_open=11/11 row98=0 labels=11/11_presence_only promotions=0 true_ann=0 closes=0 EXIT:0
