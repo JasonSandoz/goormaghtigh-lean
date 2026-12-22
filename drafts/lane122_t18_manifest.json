@@ -1,0 +1,13 @@
+{
+ "lane122_t18_code_pilot.lean": {
+  "bytes": 4349,
+  "decide_kernel": 6,
+  "print_axioms": [
+   "nodup_append_of_pred",
+   "pilot_assembly",
+   "lane118_pilot_example"
+  ],
+  "sha256": "b2367d409955b46b1b424330672242d54487ac5729538847b365f473582802dc",
+  "src": "lane120_t18_code_pilot.lean"
+ }
+}
