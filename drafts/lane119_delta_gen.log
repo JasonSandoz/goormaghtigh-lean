@@ -1,0 +1,6 @@
+source_shas=PASS 5
+prefix=patched_lane116_via_lane118_subset_truncation PASS
+t11 entries=5864 mult_sum=9322 K=3375 p_sub_max=53987 mult_sub=5320 ceiling=29.971420 C_fp=31427312 W_fp=34626715 sub_W_fp=32475945 fp_margin=3.051188 sub_fp_margin=1.000054 logDK_num=93082083 file=lane119_delta_t11.lean sha256=53063b8e9ba73c9053204a115354e0200cdfb7212d99dab61a9e2a09130548e4
+c13 entries=6114 mult_sum=9778 K=1187 p_sub_max=16073 mult_sub=1870 ceiling=26.937032 C_fp=28245526 W_fp=36761328 sub_W_fp=29297118 fp_margin=8.121301 sub_fp_margin=1.002876 logDK_num=105251684 file=lane119_delta_c13.lean sha256=0fdbc2e709a34bf382956669849e3c6cdad7116581b313a685090f5627f7d0c3
+RESULT lane119_delta_gen slices=t11,c13 lean_checked=0 delta_paid=0 poitou_owed=1 grh=1 closes=0
+EXIT:0
