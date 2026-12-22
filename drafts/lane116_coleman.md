@@ -135,3 +135,52 @@ RESULT lane116_coleman audit_of=lane115 defects_found=6 defects_fixed_in_scope_c
   behaviour, digest table acceptable to main as label binding.
   Not verified: Lean, label mathematics, alpha0-disjunct
   sufficiency, package layer, row 98.
+
+## lane118-lane4 dispatch update (2026-12-22 11:40 PST)
+
+Canonical `drafts/h2_coleman_t8_promotion.lean` still absent, but
+byte-identical fused `drafts/lane117_coleman_t8_promotion.lean`
+(378 lines, sha256 `cdf94c9457b6fac19fe0c7a0fe4f37cd5aa04273d9e684313b11b095169ae51b`)
+is on pushed ref `40163f3bccb1e35587e27d4f14aafc05dc0815ea`
+(`git ls-tree HEAD` blob `a48f2d2`). Dispatched:
+
+```
+gh workflow run heavy-slot.yml --ref Goormaghtigh.goormaghtigh_conjecture.R1.H2 -f kind=lean -f target=drafts/lane117_coleman_t8_promotion.lean -f inner_timeout_seconds=1800 -f timeout_minutes=60
+```
+
+Run `51151868211`
+(https://github.com/JasonSandoz/goormaghtigh-lean/actions/runs/51151868211),
+headBranch `Goormaghtigh.goormaghtigh_conjecture.R1.H2`,
+headSha `40163f3bccb1e35587e27d4f14aafc05dc0815ea`, created
+`2026-12-22T19:40:49Z`. **COMPLETED success** (job 1m48s).
+Harvested artifact `slot.log` (to /tmp, not repo): `kind: lean`,
+`target: drafts/lane117_coleman_t8_promotion.lean`,
+`head: 40163f3bccb1e35587e27d4f14aafc05dc0815ea`,
+Lean 4.34.1, `elapsed_seconds: 1`, wall 0:01.72, max RSS
+1801556 kB, `EXIT:0`, no sorry/error tokens in slot.log. Lean
+kind emits no RESULT line; none quoted. So fused Check B is
+**PASS at sha256 cdf94c94…ae51b** — the lane116 calc fix,
+omega/decide+kernel/mul_eq_zero risks all discharged by this run.
+Ceiling otherwise unchanged: H2 OPEN, promotions=0, true_ann=0,
+closes=0; labels 11/11 presence/digest only, row 98 + package
+terms + label discharge still owed. Next per lane116/117: axioms
+scratch (`#print axioms`, not in emitted file) + exec §4.2
+mutations 1–6 (+gateE/vKnownDim/deltaR/sign-swap), each mutation
+target committed before its own dispatch; canonical rename to
+`drafts/h2_coleman_t8_promotion.lean` still a main commit decision
+(byte-identical, header says lane116 scope copy).
+
+RESULT lane118_lane4_coleman_dispatch run=51151868211 ref=Goormaghtigh.goormaghtigh_conjecture.R1.H2 head=40163f3 target=drafts/lane117_coleman_t8_promotion.lean sha256=cdf94c9457b6fac19fe0c7a0fe4f37cd5aa04273d9e684313b11b095169ae51b kind=lean status=completed conclusion=success slot_EXIT=0 elapsed_seconds=1 lean_checked_fused=1 canonical_on_ref=0 promotions=0 true_ann=0 closes=0 EXIT:0
+
+## Friction footer (lane118-lane4)
+- Trouble: brief said write `drafts/lane116_coleman.md` only for a
+  lane4/lane118 dispatch whose target was the lane117 file; naming
+  lag invites overwriting the lane116 audit. Rule: append a dated
+  dispatch section, never overwrite a prior lane report to record a
+  later run. Measure: lane116 body preserved, section appended.
+- Trouble: artifact downloads nest under `heavy-slot-log/`; grepping
+  `<dir>/slot.log` failed first try. Rule: harvest path is
+  `<dir>/heavy-slot-log/slot.log`.
+- Guessed: lane117-named target acceptable for Check B (canonical
+  absent). Not verified: axioms, mutations, label mathematics,
+  package layer, row 98.

@@ -1,5 +1,29 @@
 # Plan — R1.H2 (even length)
 
+## Execution fold 2026-12-22 (lane114+lane115+lane116+lane117, head `40163f3`; supersedes below where conflicts)
+
+H2 OPEN, closes=0, nothing solved/uploadable; judgement
+unchanged ~86% unconditional / ~60% LTS-submittable. Caps
+frozen; R3/cap raises/BDF08 waiver-vs-fetch Jason decisions.
+Done since 2026-12-21 fold: t17 iso discharged + enlarged-
+Gamma cond2 vacuous (bridge slots SIGTERM no verdict -- split,
+protected redispatch, Lean row owed); t12 span 7/7 via
+moonshot239 v-first (bank generators, cond2-vacuity dispatch,
+saturation owed); C19 56/72 half-lanes (canonical fold script,
+then 26+33, gap c5+c6=1, iso owed); t15 +2.4883 / t16
+full-32 +2.2167 margins (margins != paid, delta_paid=0
+outside t9; bank shard logs, Poitou ceiling/checker fix, t10
+cert-literal Lean check); Coleman emit_fused scope-copy only
+(main landing + Lean check owed, promotions=0); t18 wave 1
+19/19 EXIT:0, nodup_pi 0/8 SIGTERM (split + integration
+owed); assembly venue/step4 patches apply-ready, unapplied,
+fields 8; moonshots 228-238 killed, 239 live t12. Queue:
+identify ~90s slot canceller; t17 bridge split; t12 banking/
+cond2; C19 fold+26+33+iso; Poitou checker; Coleman landing;
+t18 nodup_pi split; assembly venue/smoke/step4; saturation/
+Coleman fusion; delta formalisation; LTS packaging. Full
+fold: STATUS.md headline 2026-12-22.
+
 ## Execution fold 2026-12-21 ~09:06 PST (supersedes below where conflicts)
 
 H2 OPEN ~81% unconditional / ~55% LTS (judgement), leaf

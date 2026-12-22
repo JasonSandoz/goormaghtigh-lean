@@ -15,6 +15,36 @@ material additionally credits **OpenAI** (formalized cyclic spectral
 inequality, `openai/math` @ `d8a83e95f278`) and **Tariolle**
 (arXiv:2612.26449).
 
+## Status delta 2026-12-22 (lane114+lane115+lane116+lane117 fold, head `40163f3`)
+
+H2 remains **OPEN**, closes=0, nothing solved/uploadable;
+estimate ~86% unconditional / ~60% LTS-submittable (judgement
+only, unchanged; supersedes the 2026-12-21 delta below where
+they conflict). Since then: t17 iso discharged (GHA
+51136831968 RESULT+EXIT:0; kerDim=kerDimUpper=5, isoUsed=0,
+GRH=1, cap400 not load-bearing) and enlarged-$\Gamma$ cond2
+shown vacuous ($\pi_2(\Gamma)=\mathrm{im}(\sigma)$, 32=32,
+$q$=0, mutations 111/111; bridge slots SIGTERMed, no verdict,
+Lean row owed, never bare "cond2=1", t17 not closed). Orbit
+spans t17 5/5, t18 11/11, C19 5/6 (gap 1; crack102 56/72
+half-lanes banked, next 26+33), t12 7/7 (moonshot239 v-first,
+40 raising factors, exact-verified, GRH-conditional kernel;
+banking/saturation/cond2 row owed); span closes nothing.
+$\delta_{\mathrm{class}}$ paid at t9 only: t14 margin +2.144
+incl-S, t15 full-16 +2.4883 and t16 full-32/32 +2.2167 are
+numeric margins, not payments -- Poitou formalisation/Lean
+consumption and shard-log banking owed, delta_paid=0 there.
+Poitou import-fix copy and adapter Lean PASSED (EXIT:0,
+standard axioms; wiring only); t10 cert literal emitted but
+frozen ceiling defect found (corrected margin +8.887, checker
+fix owed, Lean-unchecked). Coleman t8 labels 11/11 present
+(presence only; true_ann=0, promotions=0, rows 87-97 OPEN;
+fused emission scope-copy, Lean-unchecked). t18 bridge wave 1
+19/19 EXIT:0, nodup_pi wave 2 0/8 SIGTERM no verdict.
+Assembly fields still 8 (patches apply-ready, unapplied).
+Phi checked in pieces only. Moonshots 228-238 killed, 239
+live at t12. See `STATUS.md` for the full fold.
+
 ## Status delta 2026-12-21 ~09:05 PST
 
 H2 remains **OPEN**; estimate ~81% unconditional / ~55% LTS-submittable

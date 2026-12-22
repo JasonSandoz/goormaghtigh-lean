@@ -14,6 +14,43 @@ wiring/statement-match owed), OPEN, OPEN-PUBLISHED, VACUOUS
 (field assumes nothing; restate before discharge), DRAFT, SUPERSEDED.
 Owner is a suggested role; no owner is recorded in the repo.
 
+Dated delta 2026-12-22 (lane114+lane115+lane116+lane117 fold,
+head `40163f3`): no row discharged by this fold; H2 open,
+closes=0, nothing uploadable. (i) §12 rows 87-97 unchanged in
+status (OPEN; 91 OPEN-PUBLISHED; 93/96/97 OPEN records):
+labels 11/11 verbatim, labels_missing=0 presence only,
+true_ann=0, promotions=0, row 98 still owed. Gen pins clean
+(any "pin-drift/--apply-main owed" note superseded).
+`emit_fused` + 6 audit fixes in scope copy only; fused 378
+lines sha256 cdf94c94..., emit+check EXIT:0, verify 74/74,
+Lean UNCHECKED, canonical target not on ref, dispatch NOT-RUN,
+cert layer only (package_terms=0); main landing + Lean check
++ axioms + mutations owed before any promotion language.
+Stale §12 citations corrected in this fold (see below).
+(ii) t17 iso discharged at finite layer (51136831968
+RESULT+EXIT:0, kerDim=kerDimUpper=5, isoUsed=0, GRH=1) and
+enlarged-Gamma cond2 vacuous (pi2=im(sigma) 32=32, q=0,
+mutations 111/111); bridge slots 51148214964/51148230432
+SIGTERM 143, no verdict, not a FAIL -- Lean row owed, split
+before redispatch. Any row citing t17 isoUsed=2 /
+kerDimUpper=7 / exclusion halving as current is superseded;
+delta_class, saturation, Coleman fusion owed, no closure,
+never bare "cond2=1". (iii) Delta margins are not payments:
+t15 +2.4883, t16 full-32/32 +2.2167, t14 +2.144 incl-S leave
+delta_paid=0 outside t9; lane117 harness summary-level only,
+record-level acceptance refused (shard logs unbanked).
+Poitou import-fix + adapter Lean PASSED EXIT:0 as wiring
+only; t10 cert literal emitted, frozen-ceiling defect
+(corrected margin +8.887), checker fix + Lean check owed;
+linkage fields (m1 BDF08-gated) + assembly consumption owed,
+poitou_owed=1. (iv) Spans discharge no row: t18 11/11 (wave 1
+19/19 EXIT:0, nodup_pi 0/8 SIGTERM no verdict, integration
+owed), C19 5/6 (56/72 half-lanes, next 26+33, iso owed),
+t12 7/7 via moonshot239 (GRH-conditional kernel; banking,
+saturation, cond2 row, Coleman, delta owed). (v) Assembly
+fields still 8; venue/step4 patches apply-ready, unapplied,
+steps 6/7 log absent -- no assembly row moves.
+
 Dated delta 2026-12-22: §12 rows 87-97 added at head `3204691`
 (Coleman t8 fused promotion labels adopted; 87-90, 92, 94, 95
 OPEN, 91 OPEN-PUBLISHED, 93/96/97 OPEN records; header
@@ -3464,7 +3501,7 @@ numbered row wholesale; sub-gates are annotated in place.
 
 One row per labelled field of the t8 fused certificate; exact
 label texts are the adopted entries in
-`drafts/gen_t8_promotion.py:150-164` (`MAIN_LABELS` / `MAIN_DECISIONS`;
+`drafts/gen_t8_promotion.py:149-326` (`MAIN_LABELS` / `MAIN_DECISIONS`;
 rows 94/95 cite gen keys `fused_field_name_statement` /
 `p0_gate_field_name` respectively),
 drafted in `drafts/swarm117_coleman_labels.md` §1. Finite
@@ -3486,10 +3523,10 @@ here is deferral, not coverage.
 | 91 | `S1c` (t8): Stoll Thm 2.1 saturation form (torsion-Gamma form inapplicable, Gamma = <D0> non-torsion): cond1 + cond2 at t8 imply i(P) in Gamma-bar for every rational slice point P (y=0 mod 12), hence F_alpha(P) = 0 given <alpha, log D0> = 0 exactly | hypothesis (published: Stoll Thm 2.1) | formalise Stoll Thm 2.1 saturation form or cite-route per LTS theory-field rules | finite-curves | OPEN-PUBLISHED — labelled theory; C1-slice vanishing on the named slice only: not alpha in Ann, not vanishing on all of J(Q), not disk-empty, not i(P) in Gamma on the nose; edit-both-or-neither with row 94 |
 | 92 | `shape` (t8, C2/C3 side): Stoll disk X: y=0 mod 4, slice y=0 mod 12 subset X; Coleman disks exactly known_y0_W1 / known_y0_W-1 (y=1 pair and y=2 ramified disk slice-disjoint); one alpha_0=1 unit row gates both disks; per-disk lead c_1 = +1 / -1 (sign pin is theory; finite check needs only not 3\|c_1); c_0 = 0 exactly both centres; C2 series_tail_bounds tail = (y*3)*K and series identification labelled; C3 diskOf_spec shrunk to proved lemma if possible, else labelled field; one normalisation a_0=1 shared by shape, vanishes, P0 gate | hypothesis (Coleman) | C3 shrink-to-lemma (y%12=0 => 3\|y; x%3 in {0,2} mod 3) discharges that part only; C2 series identification needs formalised Coleman series (no Mathlib Coleman library; Sage numerics are not a shape discharge) | finite-curves | OPEN — labelled theory; any rescale of a_0=1 is a new sheet; partners rows 95, 97 |
 | 93 | `b1_b2_disposition` (t8): B1 not-owed for this leaf (B1-strong finite gate discharged unconditional at t8 via full bnfcertify=1; disposition OPEN, theory_fields_b1_design.md §§3.1/5 + certify pin); B2a-rows fully absorbed by S1a (row 89), no separate B2a field/row for this leaf; B2b not consumed by the fused field (B2b-exact at t8, kerPsiDim=0, certify route modulo B1/B2a, remains for rank-bound consumers); B3 not consumed, remains OPEN globally, labelled-field only; bare "B2" banned (B2 = B2a + B2b + B3) | disposition record | n/a — records scope; discharges nothing beyond the stated t8/S scope | main | OPEN — record: t8/S only, transfers to no other curve or enlarged S, says nothing about B1-weak or B2a-ker consumers elsewhere; neither N/A record discharges, weakens, or transfers B2b/B3; edit-both-or-neither with row 89 |
-| 94 | `annihilator_vanishes_of_stoll_t8` (fused field; gen key `fused_field_name_statement`, `drafts/gen_t8_promotion.py:158-164`): exists exact alpha in H^1_dR(C_8) tensor Q_3, alpha_hol = e_0 exactly, <alpha, log D0> = 0 exactly, F_alpha(P) = 0 for every rational P on slice y=0 mod 12, via c := -L_0/L_13 (unit pivot 44465; shadow c = 19980 mod 3^10, shadow only), rows 87-93, 95 as adopted, Gamma = <D0>, cond2 q_computed prod N=1280/1290 verifier ok=1, unconditional-via-certify, isoUsed=0/depUsed=0 | hypothesis (fused labelled field) | discharge of rows 87-92 and 95 finite side (row 93 is a cited disposition, intentionally excluded from discharge) plus in-Lean construction of c; until then labelled hypothesis/structure field only | finite-curves | OPEN — c in Q_3 asserted, not constructed in-Lean from the shadow; never a vacuous Prop, never sorry/axiom, never asserting only the mod-3^10 congruence; ceiling C1-slice vanishing at t8 modulo every cited label/disposition; edit-both-or-neither with row 91 |
-| 95 | `p0_gate_t8` (P0 gate field; gen key `p0_gate_field_name`, `drafts/gen_t8_promotion.py:158-164`, carried in the fused certificate alongside row 94, cited in its doc comment): finite side satisfied on the alpha_0-unit disjunct at t8; row remains OPEN — alpha0_hol_mod3=1, unique pass row, gate disks known_y0_W1 / known_y0_W-1, per-disk lead [0,1]/[0,-1], c_0=0 exactly both centres, finite content alpha0_unit: not 3\|1 with alpha_0 read from the pinned export; c_e Newton polygon not computed/not needed on this disjunct; j0 criterion not used, insufficient alone, no j0 constructor | hypothesis (Coleman) + finite check | finite side: alpha0_unit check on pinned export + mutation alpha_0 1->3 must bind (gate 6); exact c_0=0 / lead signs remain theory via row 92 | finite-curves | OPEN — P0 pass alone is not promotion, not true-Ann, not "t8 closed"; partner row 92 (a_0=1 normalisation) |
-| 96 | `build_mechanism` (t8 fused file): standalone copy, no cross-file import — copies cond2_t8 / cond2_t8_excluded bodies it consumes (cond2 bridge Prelude-only, namespace GoormaghtighH2StollCond2, pinned sha in header, stated in header); length-14 orthogonality shadow as standalone theorems consumed by row 94 doc comment; single-row fused cert (one alpha_0-unit row + vanishes + shape, reuse series_ne_zero_known3); no second kernel row without its own C1; kerDim=3 never quoted as a rank bound | decision record | n/a — enforced at emission/review: forbidden ColemanLogCertA3.logs length-7 truncation instantiation (dot 40554 != 0 mod 3^10) and genCount=0/empty vacuous fill; full length-14 row mandatory everywhere | main | OPEN — record: droppable to decisions-only at adoption (see placement note); constraint binds regardless |
-| 97 | `lead_spec_source` (t8): lead_spec lives in h2_coleman_branchA_p3_bridge.lean (series lead_spec field, per-disk c_0 = 0 and not 3\|c_1, consumed at Prime3DiskA.zeroZero / Prime3DiskA.zeroNegOne; anchor :235-241); finite side checks only not 3\|c_1 per disk, exact signs c_1 = +1 / -1 are the theory pin in row 92, not read off the finite check | decision record | n/a — if the bridge file's lead_spec statement changes, this row and row 92 are re-issued together | main | OPEN — record: no silent re-pointing at another bridge's lead_spec (p3/p5/exact3 spellings are different fields); droppable to decisions-only at adoption, partner row 92 |
+| 94 | `annihilator_vanishes_of_stoll_t8` (fused field; gen key `fused_field_name_statement`, adopted block `drafts/gen_t8_promotion.py:149-326` (key subrange not re-pinned)): exists exact alpha in H^1_dR(C_8) tensor Q_3, alpha_hol = e_0 exactly, <alpha, log D0> = 0 exactly, F_alpha(P) = 0 for every rational P on slice y=0 mod 12, via c := -L_0/L_13 (unit pivot 44465; shadow c = 19980 mod 3^10, shadow only), rows 87-93, 95 as adopted, Gamma = <D0>, cond2 q_computed prod N=1280/1290 verifier ok=1, unconditional-via-certify, isoUsed=0/depUsed=0 | hypothesis (fused labelled field) | discharge of rows 87-92 and 95 finite side (row 93 is a cited disposition, intentionally excluded from discharge) plus in-Lean construction of c; until then labelled hypothesis/structure field only | finite-curves | OPEN — c in Q_3 asserted, not constructed in-Lean from the shadow; never a vacuous Prop, never sorry/axiom, never asserting only the mod-3^10 congruence; ceiling C1-slice vanishing at t8 modulo every cited label/disposition; edit-both-or-neither with row 91 |
+| 95 | `p0_gate_t8` (P0 gate field; gen key `p0_gate_field_name`, adopted block `drafts/gen_t8_promotion.py:149-326` (key subrange not re-pinned), carried in the fused certificate alongside row 94, cited in its doc comment): finite side satisfied on the alpha_0-unit disjunct at t8; row remains OPEN — alpha0_hol_mod3=1, unique pass row, gate disks known_y0_W1 / known_y0_W-1, per-disk lead [0,1]/[0,-1], c_0=0 exactly both centres, finite content alpha0_unit: not 3\|1 with alpha_0 read from the pinned export; c_e Newton polygon not computed/not needed on this disjunct; j0 criterion not used, insufficient alone, no j0 constructor | hypothesis (Coleman) + finite check | finite side: alpha0_unit check on pinned export + mutation alpha_0 1->3 must bind (gate 6); exact c_0=0 / lead signs remain theory via row 92 | finite-curves | OPEN — P0 pass alone is not promotion, not true-Ann, not "t8 closed"; partner row 92 (a_0=1 normalisation) |
+| 96 | `build_mechanism` (t8 fused file): standalone copy, no cross-file import — copies cond2_t8 / cond2_t8_excluded bodies it consumes (cond2 bridge Prelude-only, namespace GoormaghtighH2StollCond2, pinned sha in header, stated in header); length-14 orthogonality shadow as standalone theorems consumed by row 94 doc comment; single-row fused cert (one alpha_0-unit row + vanishes + shape, reuse series_ne_zero_known3); no second kernel row without its own C1; kerDim=3 never quoted as a rank bound | decision record | n/a — enforced at emission/review: forbidden ColemanLogCertA3.logs length-7 truncation instantiation (dot 40554 != 0 mod 3^10) and genCount=0/empty vacuous fill; full length-14 row mandatory everywhere | main | OPEN — record: kept as a ledger row under the adopted default combo (not dropped); constraint binds regardless |
+| 97 | `lead_spec_source` (t8): lead_spec lives in h2_coleman_branchA_p3_bridge.lean (series lead_spec field, per-disk c_0 = 0 and not 3\|c_1, consumed at Prime3DiskA.zeroZero / Prime3DiskA.zeroNegOne; anchor :235-241); finite side checks only not 3\|c_1 per disk, exact signs c_1 = +1 / -1 are the theory pin in row 92, not read off the finite check | decision record | n/a — if the bridge file's lead_spec statement changes, this row and row 92 are re-issued together | main | OPEN — record: no silent re-pointing at another bridge's lead_spec (p3/p5/exact3 spellings are different fields); kept as a ledger row under the adopted default combo (not dropped), partner row 92 |
 
 ## Friction footer (swarm52 5/10, OBLIGATIONS.md only)
 

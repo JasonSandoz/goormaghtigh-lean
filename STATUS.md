@@ -5,6 +5,100 @@ link here and never contradict it. Working rules: `agents.md`.
 Labelled hypotheses: `OBLIGATIONS.md`. External references:
 `REFERENCES.md`.
 
+**As of 2026-12-22 (lane114+lane115+lane116+lane117 fold at
+head `40163f3`; supersedes the 2026-12-21 ~12:15 headline below
+where they conflict, all other labels/ceilings stand; the
+unapplied `drafts/lane115_status.md`, `drafts/lane116_status.md`
+and `drafts/lane117_status.md` drafts are superseded wholesale
+by this fold -- do not fold them again). H2 OPEN, closes=0,
+nothing solved, nothing uploadable. Judgement estimate only
+(not a measured count, unchanged): ~86% unconditional / ~60%
+LTS-submittable. Landed/changed, ceilings whole: (1) t17: iso
+DISCHARGED (GHA 51136831968, RESULT+EXIT:0): kerDim=
+kerDimUpper=5, isoUsed 2->0, depUsed=0, exactTests=72, cap400
+set but NOT load-bearing (72 < old cap 120), cond1=1, sigma
+35/35, GRH=1. Enlarged-Gamma cond2 VACUOUS: pi2(Gamma)=
+im(sigma) (32=32, index 1, exclusions empty), q_computed=0,
+verifier EXIT:0, artefact
+`drafts/lane115_t17_enlarged_verify.json`, mutations 111/111.
+Bridge row apply-ready scope-copy but slots 51148214964
+(bridge) / 51148230432 (axioms) SIGTERM exit 143, no
+RESULT/EXIT, no Lean error -- NO VERDICT, not a math FAIL;
+do not retry same shape (6146-line monolith), split owed.
+Quotable only whole: cond2 vacuous enlarged-route, GRH=1,
+Stage-1 not true-Ann -- never bare "t17 cond2=1"; delta_class/
+Coleman/saturation owed, no closure. (2) Orbit spans: t17 5/5,
+t18 11/11 (cond2 vacuous pending bridge integration), C19 5/6
+gap c5+c6=1, t12 7/7 (moonshot239 v-first, below); span alone
+closes nothing. C19 crack102 deg17 cells 25+32 killed, 4/4
+half-lanes EXIT:0, hits=0; banked 56/72 half-lanes (28/36
+cells), tested 1,636,963,328/2,110,524,416, remaining 16
+half-lanes / 8 cells (0,26,27,28,30,33,34,35; corners 0/30/35
+G4-held), next batch 26+33; isoUsed=1, kerDimUpper=7, GRH=1;
+canonical-log fold script apply-ready
+(`drafts/lane117_c19_canonical_fold.sh`, lane116+117 logs
+missing from canonical names), not yet run. t12: moonshot239
+v-first/pullback hunt LIVE -- 26,996 v factored, 40 raising
+factors, annihilator types (1,0)+(1,1) both present, span
+5/7->7/7 full in the computed GRH-conditional kernel
+(exact-verified, EXIT:0, `drafts/moonshot239.md`; smallest hits
+Phi_14 and u=[1,2,2,1,1]); C19 arm of same space KILLED
+(0 raising / 20,484 distinct u). Still owed at t12: generator
+banking, saturation of enlarged Gamma, enlarged-Gamma cond2
+row (vacuity candidate), Coleman fusion, delta_class. The
+lane117 t12 d=+/-10 ring screen (89 killed, union 1,297,
+span then 5/7) is superseded as producer route; P2 pilot
+still sign-off gated (signed=0). (3) Delta_class: PAID at t9
+only. t14 margin +2.144 incl-S is a numeric margin, not
+payment. t15 full-16 margin_incl_S=+2.4883 (78,490 records,
+exact-verified, acceptance >=+1 met numerically); t16 full
+32/32 margin_incl_allS=+2.2167 (412,437 records
+GP-exact-verified; canonical-python shard1 full + shard0
+partial only). Lane117 single-harness scorer EXIT:0 reproduces
+both margins summary-level (t15 +2.488294 hybrid, t16
++2.216736) but record-level acceptance refused both -- shard
+record logs not banked in-repo; banking owed. delta_paid=0
+outside t9, poitou_owed=1, GRH=1. (4) Poitou: import-fix copy
+Lean PASSED (51140578411, slot EXIT:0, no RESULT token,
+standard axioms) and consumption adapter
+`drafts/lane116_poitou.lean` Lean PASSED (51148246381, EXIT:0,
+axioms standard three x3) -- wiring only, consumption into
+assembly=0. Lane117 t10 BDDFCertData literal emitted (5,934
+entries, exact verify EXIT:0) but frozen checkBDDFMargin=False
+by 51.165: frozen ceiling omits -n(gamma+log4pi)-r1 term;
+corrected margin +8.887; ceiling fix + fixed-point checker
+redesign owed, literal Lean-unchecked, dispatch not run.
+Linkage fields (m1 BDF08 waiver-vs-fetch gated) owed,
+delta_paid=0. (5) Coleman t8: labels 11/11 verbatim,
+labels_missing=0 presence only, rows 87-97 OPEN (91
+OPEN-PUBLISHED), row 98 owed, true_ann=0, promotions=0. Pins
+clean; `emit_fused` implemented + 6 audit defects fixed in
+scope copy; fused emission 378 lines sha256 cdf94c94...,
+emit+check byte-identical EXIT:0, verify 74/74, Lean
+UNCHECKED, canonical target not on pushed ref, dispatch
+NOT-RUN, package_terms=0 (cert layer only). Main landing +
+Lean check + axioms + mutations owed; no promotion claim.
+(6) t18 enlarged bridge wave 1: 19/19 slots EXIT:0 (B1-B7,
+C0-C7 shape, A1 x4 incl. assembly; B0 earlier PASS 8s). Wave 2
+C0-C7 nodup_pi: 0/8, all SIGTERM 143 (~61-154s, no slot.log)
+-- NO VERDICT, cost unmeasured, no same-shape redispatch;
+bridge not integrated/quoted as one theorem, delta_paid=0.
+(7) Assembly: fields still 8, step4 NOT applied; venue+step4
+split patches apply-ready (apply-check EXIT:0, concat =
+lane116 combined patch), venue unlanded so smoke NOT
+dispatched; steps 6/7 green brief-only (log absent). Wiring
+moves no %, closes=0. (8) Phi checked in pieces only -- no
+integrated/monolith claim. (9) Moonshots: 228, 229,
+lane116-230 (Aurifeuillean) and 230-238 KILLED; 239 LIVE at
+t12 (above), KILLED at C19 in its space. Next: t17 bridge
+split/redispatch (protected slot, identify ~90s canceller);
+C19 canonical fold then 26+33 + last gap + iso; t12 generator
+bank + cond2-vacuity dispatch; delta shard-log banking +
+Poitou ceiling/checker fix + cert-literal check; Coleman main
+landing; t18 nodup_pi split + bridge integration; assembly
+venue commit + smoke + step4; saturation/Coleman fusion,
+delta formalisation, LTS packaging all still owed.**
+
 **As of 2026-12-21 ~12:15 PST (swarm109 headline fold of
 `drafts/swarm108_status_fold_draft.md`, updated with the
 swarm108 result sheets; supersedes the 09:11 headline

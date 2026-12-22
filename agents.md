@@ -713,6 +713,27 @@ Main agent reads every footer and runs steps 2-4 on anything real.
 Speed is a metric, not a vibe: prefer rules that cut check time,
 agent rounds, or integration rework, and say by how much when known.
 
+## Status-fold and slot-outcome rule (2026-12-22, lane115/116/117 friction)
+
+- A status-fold patch states up front whether it supersedes or
+  stacks on any unapplied predecessor fold at the same anchor;
+  main applies-or-kills fold drafts same-turn. Three live fold
+  drafts at one anchor (lane115/116/117_status) each went stale
+  within a lane; the 2026-12-22 fold applied the cumulative
+  text once and superseded all three.
+- "Dispatched" is not an outcome: before folding any slot,
+  record run id + target + conclusion from the run itself
+  (guard-line target, slot.log RESULT/EXIT). SIGTERM 143 with
+  no RESULT/EXIT and no Lean error is NO VERDICT, never a math
+  FAIL and never a PASS (t17 bridge/axioms, t18 nodup_pi x8).
+  Protected pilot/bridge slots are not cancelled ~90-150s in;
+  a canceller leaves run id/target/reason in the lane sheet.
+- Fold numbers at their measured strength with units inline
+  (half-lanes vs cells, GP-exact vs python-exact, margin vs
+  paid, span vs closed, summary-level vs record-level);
+  interpolated/priced figures are labelled as such or not
+  folded. Bank shard/record logs same turn as margin claims.
+
 ## Minimal imports rule (Jason, 2026-12-19)
 
 - When writing Lean, import only what is needed from Mathlib.
