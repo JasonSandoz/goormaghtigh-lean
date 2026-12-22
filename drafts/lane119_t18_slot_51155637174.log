@@ -1,0 +1,62 @@
+kind: lean
+target: drafts/lane118_t18_code_pilot.lean
+args: 
+head: e40beb827ce988caec5b20d101250a4e95c045bb
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       1.4Gi       1.4Gi        46Mi        13Gi        14Gi
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+LEAN_PATH: /home/runner/work/goormaghtigh-lean/goormaghtigh-lean:/home/runner/mathlib4/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/proofwidgets/.lake/build/lib/lean
+drafts/lane118_t18_code_pilot.lean:86:30: error: Function expected at
+  List.mem_cons_self
+but this term has type
+  ?m.72 ∈ ?m.72 :: ?m.73
+
+Note: Expected a function because this term is being applied to the argument
+  a
+drafts/lane118_t18_code_pilot.lean:90:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  @Membership.mem ?m.96 (List ?m.96) List.instMembership (?m.98 ++ ?m.99) ?m.97
+in the target expression
+  @Membership.mem Nat (List Nat) List.instMembership (l.append l2) a
+
+case cons
+p : Nat → Prop
+l2 : List Nat
+h2 : ∀ (b : Nat), b ∈ l2 → ¬p b
+n2 : l2.Nodup
+a : Nat
+l : List Nat
+ih : (∀ (a : Nat), a ∈ l → p a) → l.Nodup → (l ++ l2).Nodup
+h1 : ∀ (a_1 : Nat), a_1 ∈ a :: l → p a_1
+n1 : (a :: l).Nodup
+ha : ∀ (a' : Nat), a' ∈ l → a ≠ a'
+hl : List.Pairwise (fun x1 x2 => x1 ≠ x2) l
+h1' : ∀ (x : Nat), x ∈ l → p x
+hpa : p a
+hx : a ∈ l.append l2
+⊢ False
+Command exited with non-zero status 1
+	Command being timed: "timeout 720 lean -j1 -s65536 drafts/lane118_t18_code_pilot.lean"
+	User time (seconds): 0.35
+	System time (seconds): 0.13
+	Percent of CPU this job got: 104%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.46
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 505372
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 13143
+	Voluntary context switches: 1851
+	Involuntary context switches: 79
+	Swaps: 0
+	File system inputs: 8
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1
+elapsed_seconds: 1
+EXIT:1
