@@ -1,0 +1,9 @@
+run: 51183946832
+url: https://github.com/JasonSandoz/goormaghtigh-lean/actions/runs/51183946832
+target: drafts/lane124_9_t18_as.lean
+head: e4cf5f7cfba6fe83a237890d69633f49e03e1c28
+'Lane1249T18AS.nodup_tree' depends on axioms: [propext]
+'Lane1249T18AS.cond2_tree' does not depend on any axioms
+'Lane1249T18AS.t18_as_bundle' depends on axioms: [propext]
+elapsed_seconds: 1
+EXIT:0

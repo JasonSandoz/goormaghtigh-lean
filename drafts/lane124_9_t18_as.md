@@ -60,9 +60,14 @@ markers, referenced artefacts exist).
 
 ## Slot
 
-PENDING at commit time; updated below after harvest. Lean kind
-emits no RESULT token; acceptance = slot.log target + head +
-EXIT:0 + axioms ⊆ {propext, Quot.sound} (sorryAx = fail).
+Run 51183946832, head e4cf5f7, target drafts/lane124_9_t18_as.lean,
+elapsed 1s, EXIT:0; axioms nodup_tree [propext], cond2_tree none,
+t18_as_bundle [propext] (slot excerpt
+drafts/lane124_9_t18_as.slot.log). Lean kind emits no RESULT token;
+acceptance target+head+EXIT:0 satisfied. This banks the wiring
+lemma only — A3/D hypotheses remain undischarged, closes=0.
+
+RESULT lane124_9_t18_as slot=51183946832_EXIT0_1s axioms=propext,none,propext A3=pending_lane124_1 D_bounds=24_owed merged_chunks=owed sat=11of11_external cond2_vacuous=S1c_only closes=0 delta_paid=t9_only EXIT:0
 
 ## Exact blockers to a true AS discharge (in order)
 
