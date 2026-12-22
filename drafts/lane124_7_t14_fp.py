@@ -254,6 +254,7 @@ def emit_lean(cache):
     chunks = [table[i:i + CHUNK] for i in range(0, len(table), CHUNK)]
     out = []
     out.append("""import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
 
 /-!
   lane124_7_t14_fp.lean -- t14 non-literal FP/interval certificate.
