@@ -2800,11 +2800,15 @@ def certT14WithS (principal : List BDDFWitness) : BDDFCertData :=
     witnesses := sWitnessesT14 ++ principal }
 
 example (principal : List BDDFWitness) :
-    6 + (certT14WithS principal).B ≤ 14 - 3 := by decide
+    6 + (certT14WithS principal).B ≤ 14 - 3 := by
+  show 6 + 5 ≤ 14 - 3
+  decide
 
 example (principal : List BDDFWitness) :
     (certT14WithS principal).d =
-      2 ^ ((certT14WithS principal).B + 1) := by decide
+      2 ^ ((certT14WithS principal).B + 1) := by
+  show (64 : ℕ) = 2 ^ (5 + 1)
+  decide
 
 /-- Consumption at t14: linkage term at certT14WithS principal
     plus checker hypothesis hC yields deltaClass <= B = 5.

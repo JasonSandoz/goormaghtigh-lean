@@ -93,7 +93,7 @@ theorem not_prime_mod_three_eq_two_dvd_quad {p x : ℕ} (hp : Nat.Prime p) (hp2 
     have h3 : p ∣ 3 := (ZMod.natCast_eq_zero_iff 3 p).mp (by
       push_cast
       linear_combination hzeq)
-    have hp_eq : p = 3 := (Nat.prime_dvd_prime_iff_eq hp (by norm_num)).mp h3
+    have hp_eq : p = 3 := (Nat.prime_dvd_prime_iff_eq hp Nat.prime_three).mp h3
     omega
   have hz3 : z ^ 3 = 1 := by
     have h : z ^ 3 - 1 = (z - 1) * (z ^ 2 + z + 1) := by ring
