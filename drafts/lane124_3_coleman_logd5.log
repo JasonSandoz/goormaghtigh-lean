@@ -1,0 +1,15 @@
+kind: sage
+target: drafts/lane124_3_coleman_logd5.py
+head: e2736f89e34dd99e2e416cd0efe4758be15e6bed
+sage_version: 10.10
+calib D0 done elapsed=47.7
+calib vals0: [2, 2, 2, 1, 1, 2, 1, 1, 4, 2, 2, 1, 0, -1, -1, -1, -2, -2, -2, -2, -2, -2, 0, 0] mv0: -2 match_mod3pow8: True match_mod3pow10: True
+Qq gen: a^16==1: False a^80==1: False
+K attempt qq Qq(81)/Phi5root zeta order check: True True
+points on curve OK, Coleman P'->P ...
+attempt failed: qq:ValueError:((z^3 + 2*z^2 + 2*z) + (2*z^3 + z^2 + 2)*3 + (z^3 + 2*z^2 + z)*3^2 + (z^3 + z)*3^3 + (2*z^3 + 2*z^2 + z + 1)*3^4 + (2*z^3 + 2*z^2 + z + 2)*3^5 + (2*z^2 + 2)*3^6 + (2*z^3 + 2*z^2 + 2*z + 2)*3
+K attempt ext Qp.extension(Phi5) zeta order check: True True
+points on curve OK, Coleman P'->P ...
+FAIL coleman_over_extension_unsupported
+RESULT lane124_3_coleman_logd5 logD5=0 promotions=0 closes=0 reason=coleman_over_extension_unsupported elapsed=47.9
+EXIT:1
