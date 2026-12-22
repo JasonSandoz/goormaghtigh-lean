@@ -1,0 +1,310 @@
+kind: python
+target: drafts/bddf_t14_verify_shard0.py
+args: 
+head: 1c5e4f336a34103990509976239e358eac50fcef
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       1.6Gi        11Gi        46Mi       2.8Gi        14Gi
+PROGRESS parse file=1/1 recs_so_far=14165 elapsed_s=1.1
+PROGRESS verify_start logs=1 records=14165 dupes_dropped=0
+PROGRESS verify done=10/14165 verified=10 rejected=0 unverified=0 elapsed_s=2.9 ms_per_rec=287.74 eta_s=4072.9
+PROGRESS verify done=20/14165 verified=20 rejected=0 unverified=0 elapsed_s=5.7 ms_per_rec=285.55 eta_s=4039.1
+PROGRESS verify done=30/14165 verified=30 rejected=0 unverified=0 elapsed_s=8.8 ms_per_rec=292.52 eta_s=4134.8
+PROGRESS verify done=40/14165 verified=40 rejected=0 unverified=0 elapsed_s=12.1 ms_per_rec=303.75 eta_s=4290.5
+PROGRESS verify done=50/14165 verified=50 rejected=0 unverified=0 elapsed_s=15.4 ms_per_rec=307.45 eta_s=4339.7
+PROGRESS verify done=60/14165 verified=60 rejected=0 unverified=0 elapsed_s=18.3 ms_per_rec=304.33 eta_s=4292.5
+PROGRESS verify done=70/14165 verified=70 rejected=0 unverified=0 elapsed_s=21.1 ms_per_rec=301.21 eta_s=4245.5
+PROGRESS verify done=80/14165 verified=80 rejected=0 unverified=0 elapsed_s=24.2 ms_per_rec=302.74 eta_s=4264.1
+PROGRESS verify done=90/14165 verified=90 rejected=0 unverified=0 elapsed_s=27.5 ms_per_rec=305.70 eta_s=4302.8
+PROGRESS verify done=100/14165 verified=100 rejected=0 unverified=0 elapsed_s=30.7 ms_per_rec=307.00 eta_s=4318.0
+PROGRESS verify done=110/14165 verified=110 rejected=0 unverified=0 elapsed_s=33.9 ms_per_rec=308.22 eta_s=4332.0
+PROGRESS verify done=120/14165 verified=120 rejected=0 unverified=0 elapsed_s=37.1 ms_per_rec=309.47 eta_s=4346.5
+PROGRESS verify done=130/14165 verified=130 rejected=0 unverified=0 elapsed_s=40.3 ms_per_rec=310.37 eta_s=4356.1
+PROGRESS verify done=140/14165 verified=140 rejected=0 unverified=0 elapsed_s=43.6 ms_per_rec=311.35 eta_s=4366.7
+PROGRESS verify done=150/14165 verified=150 rejected=0 unverified=0 elapsed_s=46.8 ms_per_rec=312.07 eta_s=4373.7
+PROGRESS verify done=160/14165 verified=160 rejected=0 unverified=0 elapsed_s=50.0 ms_per_rec=312.79 eta_s=4380.6
+PROGRESS verify done=170/14165 verified=170 rejected=0 unverified=0 elapsed_s=53.3 ms_per_rec=313.59 eta_s=4388.7
+PROGRESS verify done=180/14165 verified=180 rejected=0 unverified=0 elapsed_s=56.6 ms_per_rec=314.23 eta_s=4394.5
+PROGRESS verify done=190/14165 verified=190 rejected=0 unverified=0 elapsed_s=59.8 ms_per_rec=314.90 eta_s=4400.7
+PROGRESS verify done=200/14165 verified=200 rejected=0 unverified=0 elapsed_s=63.1 ms_per_rec=315.37 eta_s=4404.2
+PROGRESS verify done=210/14165 verified=210 rejected=0 unverified=0 elapsed_s=66.3 ms_per_rec=315.55 eta_s=4403.5
+PROGRESS verify done=220/14165 verified=220 rejected=0 unverified=0 elapsed_s=69.5 ms_per_rec=315.83 eta_s=4404.2
+PROGRESS verify done=230/14165 verified=230 rejected=0 unverified=0 elapsed_s=72.7 ms_per_rec=316.24 eta_s=4406.9
+PROGRESS verify done=240/14165 verified=240 rejected=0 unverified=0 elapsed_s=76.0 ms_per_rec=316.77 eta_s=4411.0
+PROGRESS verify done=250/14165 verified=250 rejected=0 unverified=0 elapsed_s=79.3 ms_per_rec=317.06 eta_s=4411.9
+PROGRESS verify done=260/14165 verified=260 rejected=0 unverified=0 elapsed_s=82.5 ms_per_rec=317.26 eta_s=4411.5
+PROGRESS verify done=270/14165 verified=270 rejected=0 unverified=0 elapsed_s=85.7 ms_per_rec=317.46 eta_s=4411.1
+PROGRESS verify done=280/14165 verified=280 rejected=0 unverified=0 elapsed_s=88.9 ms_per_rec=317.50 eta_s=4408.4
+PROGRESS verify done=290/14165 verified=290 rejected=0 unverified=0 elapsed_s=92.1 ms_per_rec=317.62 eta_s=4407.0
+PROGRESS verify done=300/14165 verified=300 rejected=0 unverified=0 elapsed_s=95.3 ms_per_rec=317.64 eta_s=4404.0
+PROGRESS verify done=310/14165 verified=310 rejected=0 unverified=0 elapsed_s=98.5 ms_per_rec=317.83 eta_s=4403.5
+PROGRESS verify done=320/14165 verified=320 rejected=0 unverified=0 elapsed_s=101.8 ms_per_rec=317.99 eta_s=4402.5
+PROGRESS verify done=330/14165 verified=330 rejected=0 unverified=0 elapsed_s=105.0 ms_per_rec=318.15 eta_s=4401.6
+PROGRESS verify done=340/14165 verified=340 rejected=0 unverified=0 elapsed_s=108.3 ms_per_rec=318.41 eta_s=4402.0
+PROGRESS verify done=350/14165 verified=350 rejected=0 unverified=0 elapsed_s=111.5 ms_per_rec=318.44 eta_s=4399.3
+PROGRESS verify done=360/14165 verified=360 rejected=0 unverified=0 elapsed_s=114.7 ms_per_rec=318.66 eta_s=4399.1
+PROGRESS verify done=370/14165 verified=370 rejected=0 unverified=0 elapsed_s=117.9 ms_per_rec=318.77 eta_s=4397.4
+PROGRESS verify done=380/14165 verified=380 rejected=0 unverified=0 elapsed_s=121.1 ms_per_rec=318.80 eta_s=4394.7
+PROGRESS verify done=390/14165 verified=390 rejected=0 unverified=0 elapsed_s=124.3 ms_per_rec=318.80 eta_s=4391.5
+PROGRESS verify done=400/14165 verified=400 rejected=0 unverified=0 elapsed_s=127.6 ms_per_rec=318.88 eta_s=4389.3
+PROGRESS verify done=410/14165 verified=410 rejected=0 unverified=0 elapsed_s=130.7 ms_per_rec=318.86 eta_s=4385.9
+PROGRESS verify done=420/14165 verified=420 rejected=0 unverified=0 elapsed_s=133.9 ms_per_rec=318.83 eta_s=4382.3
+PROGRESS verify done=430/14165 verified=430 rejected=0 unverified=0 elapsed_s=137.1 ms_per_rec=318.78 eta_s=4378.4
+PROGRESS verify done=440/14165 verified=440 rejected=0 unverified=0 elapsed_s=140.3 ms_per_rec=318.81 eta_s=4375.7
+PROGRESS verify done=450/14165 verified=450 rejected=0 unverified=0 elapsed_s=143.5 ms_per_rec=318.78 eta_s=4372.1
+PROGRESS verify done=460/14165 verified=460 rejected=0 unverified=0 elapsed_s=146.7 ms_per_rec=318.88 eta_s=4370.2
+PROGRESS verify done=470/14165 verified=470 rejected=0 unverified=0 elapsed_s=150.0 ms_per_rec=319.07 eta_s=4369.6
+PROGRESS verify done=480/14165 verified=480 rejected=0 unverified=0 elapsed_s=153.3 ms_per_rec=319.38 eta_s=4370.7
+PROGRESS verify done=490/14165 verified=490 rejected=0 unverified=0 elapsed_s=156.5 ms_per_rec=319.42 eta_s=4368.1
+PROGRESS verify done=500/14165 verified=500 rejected=0 unverified=0 elapsed_s=159.7 ms_per_rec=319.50 eta_s=4365.9
+PROGRESS verify done=510/14165 verified=510 rejected=0 unverified=0 elapsed_s=163.2 ms_per_rec=319.95 eta_s=4368.9
+PROGRESS verify done=520/14165 verified=520 rejected=0 unverified=0 elapsed_s=166.6 ms_per_rec=320.45 eta_s=4372.5
+PROGRESS verify done=530/14165 verified=530 rejected=0 unverified=0 elapsed_s=170.1 ms_per_rec=320.99 eta_s=4376.6
+PROGRESS verify done=540/14165 verified=540 rejected=0 unverified=0 elapsed_s=173.4 ms_per_rec=321.04 eta_s=4374.1
+PROGRESS verify done=550/14165 verified=550 rejected=0 unverified=0 elapsed_s=176.6 ms_per_rec=321.06 eta_s=4371.3
+PROGRESS verify done=560/14165 verified=560 rejected=0 unverified=0 elapsed_s=179.9 ms_per_rec=321.23 eta_s=4370.4
+PROGRESS verify done=570/14165 verified=570 rejected=0 unverified=0 elapsed_s=183.1 ms_per_rec=321.25 eta_s=4367.4
+PROGRESS verify done=580/14165 verified=580 rejected=0 unverified=0 elapsed_s=186.4 ms_per_rec=321.32 eta_s=4365.2
+PROGRESS verify done=590/14165 verified=590 rejected=0 unverified=0 elapsed_s=189.7 ms_per_rec=321.46 eta_s=4363.9
+PROGRESS verify done=600/14165 verified=600 rejected=0 unverified=0 elapsed_s=192.9 ms_per_rec=321.51 eta_s=4361.2
+PROGRESS verify done=610/14165 verified=610 rejected=0 unverified=0 elapsed_s=196.2 ms_per_rec=321.72 eta_s=4360.9
+PROGRESS verify done=620/14165 verified=620 rejected=0 unverified=0 elapsed_s=199.6 ms_per_rec=321.93 eta_s=4360.6
+PROGRESS verify done=630/14165 verified=630 rejected=0 unverified=0 elapsed_s=202.9 ms_per_rec=321.99 eta_s=4358.1
+PROGRESS verify done=640/14165 verified=640 rejected=0 unverified=0 elapsed_s=206.2 ms_per_rec=322.20 eta_s=4357.8
+PROGRESS verify done=650/14165 verified=650 rejected=0 unverified=0 elapsed_s=209.5 ms_per_rec=322.36 eta_s=4356.7
+PROGRESS verify done=660/14165 verified=660 rejected=0 unverified=0 elapsed_s=212.8 ms_per_rec=322.45 eta_s=4354.6
+PROGRESS verify done=670/14165 verified=670 rejected=0 unverified=0 elapsed_s=216.0 ms_per_rec=322.45 eta_s=4351.4
+PROGRESS verify done=680/14165 verified=680 rejected=0 unverified=0 elapsed_s=219.3 ms_per_rec=322.50 eta_s=4348.9
+PROGRESS verify done=690/14165 verified=690 rejected=0 unverified=0 elapsed_s=222.6 ms_per_rec=322.59 eta_s=4346.9
+PROGRESS verify done=700/14165 verified=700 rejected=0 unverified=0 elapsed_s=226.0 ms_per_rec=322.82 eta_s=4346.8
+PROGRESS verify done=710/14165 verified=710 rejected=0 unverified=0 elapsed_s=229.3 ms_per_rec=322.95 eta_s=4345.3
+PROGRESS verify done=720/14165 verified=720 rejected=0 unverified=0 elapsed_s=232.5 ms_per_rec=322.98 eta_s=4342.4
+PROGRESS verify done=730/14165 verified=730 rejected=0 unverified=0 elapsed_s=235.8 ms_per_rec=323.08 eta_s=4340.5
+PROGRESS verify done=740/14165 verified=740 rejected=0 unverified=0 elapsed_s=239.1 ms_per_rec=323.14 eta_s=4338.2
+PROGRESS verify done=750/14165 verified=750 rejected=0 unverified=0 elapsed_s=242.4 ms_per_rec=323.19 eta_s=4335.6
+PROGRESS verify done=760/14165 verified=760 rejected=0 unverified=0 elapsed_s=245.7 ms_per_rec=323.25 eta_s=4333.2
+PROGRESS verify done=770/14165 verified=770 rejected=0 unverified=0 elapsed_s=248.9 ms_per_rec=323.30 eta_s=4330.6
+PROGRESS verify done=780/14165 verified=780 rejected=0 unverified=0 elapsed_s=252.4 ms_per_rec=323.61 eta_s=4331.5
+PROGRESS verify done=790/14165 verified=790 rejected=0 unverified=0 elapsed_s=256.1 ms_per_rec=324.17 eta_s=4335.8
+PROGRESS verify done=800/14165 verified=800 rejected=0 unverified=0 elapsed_s=259.3 ms_per_rec=324.16 eta_s=4332.4
+PROGRESS verify done=810/14165 verified=810 rejected=0 unverified=0 elapsed_s=262.7 ms_per_rec=324.29 eta_s=4330.9
+PROGRESS verify done=820/14165 verified=820 rejected=0 unverified=0 elapsed_s=266.0 ms_per_rec=324.40 eta_s=4329.1
+PROGRESS verify done=830/14165 verified=830 rejected=0 unverified=0 elapsed_s=269.2 ms_per_rec=324.37 eta_s=4325.4
+PROGRESS verify done=840/14165 verified=840 rejected=0 unverified=0 elapsed_s=272.6 ms_per_rec=324.54 eta_s=4324.5
+PROGRESS verify done=850/14165 verified=850 rejected=0 unverified=0 elapsed_s=276.0 ms_per_rec=324.73 eta_s=4323.7
+PROGRESS verify done=860/14165 verified=860 rejected=0 unverified=0 elapsed_s=279.5 ms_per_rec=324.95 eta_s=4323.4
+PROGRESS verify done=870/14165 verified=870 rejected=0 unverified=0 elapsed_s=282.9 ms_per_rec=325.19 eta_s=4323.4
+PROGRESS verify done=880/14165 verified=880 rejected=0 unverified=0 elapsed_s=286.3 ms_per_rec=325.34 eta_s=4322.1
+PROGRESS verify done=890/14165 verified=890 rejected=0 unverified=0 elapsed_s=289.6 ms_per_rec=325.37 eta_s=4319.3
+PROGRESS verify done=900/14165 verified=900 rejected=0 unverified=0 elapsed_s=292.9 ms_per_rec=325.48 eta_s=4317.5
+PROGRESS verify done=910/14165 verified=910 rejected=0 unverified=0 elapsed_s=296.2 ms_per_rec=325.52 eta_s=4314.7
+PROGRESS verify done=920/14165 verified=920 rejected=0 unverified=0 elapsed_s=299.5 ms_per_rec=325.53 eta_s=4311.7
+PROGRESS verify done=930/14165 verified=930 rejected=0 unverified=0 elapsed_s=302.8 ms_per_rec=325.57 eta_s=4308.9
+PROGRESS verify done=940/14165 verified=940 rejected=0 unverified=0 elapsed_s=306.0 ms_per_rec=325.57 eta_s=4305.7
+PROGRESS verify done=950/14165 verified=950 rejected=0 unverified=0 elapsed_s=309.3 ms_per_rec=325.56 eta_s=4302.3
+PROGRESS verify done=960/14165 verified=960 rejected=0 unverified=0 elapsed_s=312.5 ms_per_rec=325.51 eta_s=4298.4
+PROGRESS verify done=970/14165 verified=970 rejected=0 unverified=0 elapsed_s=315.7 ms_per_rec=325.49 eta_s=4294.9
+PROGRESS verify done=980/14165 verified=980 rejected=0 unverified=0 elapsed_s=319.0 ms_per_rec=325.47 eta_s=4291.3
+PROGRESS verify done=990/14165 verified=990 rejected=0 unverified=0 elapsed_s=322.1 ms_per_rec=325.39 eta_s=4287.0
+PROGRESS verify done=1000/14165 verified=1000 rejected=0 unverified=0 elapsed_s=325.4 ms_per_rec=325.43 eta_s=4284.3
+PROGRESS verify done=1010/14165 verified=1010 rejected=0 unverified=0 elapsed_s=328.6 ms_per_rec=325.39 eta_s=4280.5
+PROGRESS verify done=1020/14165 verified=1020 rejected=0 unverified=0 elapsed_s=331.9 ms_per_rec=325.35 eta_s=4276.7
+PROGRESS verify done=1030/14165 verified=1030 rejected=0 unverified=0 elapsed_s=335.3 ms_per_rec=325.49 eta_s=4275.3
+PROGRESS verify done=1040/14165 verified=1040 rejected=0 unverified=0 elapsed_s=338.6 ms_per_rec=325.54 eta_s=4272.8
+PROGRESS verify done=1050/14165 verified=1050 rejected=0 unverified=0 elapsed_s=341.8 ms_per_rec=325.50 eta_s=4268.9
+PROGRESS verify done=1060/14165 verified=1060 rejected=0 unverified=0 elapsed_s=345.0 ms_per_rec=325.45 eta_s=4265.0
+PROGRESS verify done=1070/14165 verified=1070 rejected=0 unverified=0 elapsed_s=348.2 ms_per_rec=325.39 eta_s=4261.0
+PROGRESS verify done=1080/14165 verified=1080 rejected=0 unverified=0 elapsed_s=351.7 ms_per_rec=325.68 eta_s=4261.5
+PROGRESS verify done=1090/14165 verified=1090 rejected=0 unverified=0 elapsed_s=355.0 ms_per_rec=325.65 eta_s=4257.8
+PROGRESS verify done=1100/14165 verified=1100 rejected=0 unverified=0 elapsed_s=358.2 ms_per_rec=325.60 eta_s=4254.0
+PROGRESS verify done=1110/14165 verified=1110 rejected=0 unverified=0 elapsed_s=361.3 ms_per_rec=325.52 eta_s=4249.6
+PROGRESS verify done=1120/14165 verified=1120 rejected=0 unverified=0 elapsed_s=364.6 ms_per_rec=325.51 eta_s=4246.3
+PROGRESS verify done=1130/14165 verified=1130 rejected=0 unverified=0 elapsed_s=367.8 ms_per_rec=325.50 eta_s=4242.9
+PROGRESS verify done=1140/14165 verified=1140 rejected=0 unverified=0 elapsed_s=370.9 ms_per_rec=325.38 eta_s=4238.0
+PROGRESS verify done=1150/14165 verified=1150 rejected=0 unverified=0 elapsed_s=374.2 ms_per_rec=325.38 eta_s=4234.9
+PROGRESS verify done=1160/14165 verified=1160 rejected=0 unverified=0 elapsed_s=377.4 ms_per_rec=325.32 eta_s=4230.7
+PROGRESS verify done=1170/14165 verified=1170 rejected=0 unverified=0 elapsed_s=380.6 ms_per_rec=325.30 eta_s=4227.3
+PROGRESS verify done=1180/14165 verified=1180 rejected=0 unverified=0 elapsed_s=383.8 ms_per_rec=325.28 eta_s=4223.8
+PROGRESS verify done=1190/14165 verified=1190 rejected=0 unverified=0 elapsed_s=387.1 ms_per_rec=325.26 eta_s=4220.2
+PROGRESS verify done=1200/14165 verified=1200 rejected=0 unverified=0 elapsed_s=390.3 ms_per_rec=325.21 eta_s=4216.4
+PROGRESS verify done=1210/14165 verified=1210 rejected=0 unverified=0 elapsed_s=393.4 ms_per_rec=325.16 eta_s=4212.4
+PROGRESS verify done=1220/14165 verified=1220 rejected=0 unverified=0 elapsed_s=396.7 ms_per_rec=325.18 eta_s=4209.4
+PROGRESS verify done=1230/14165 verified=1230 rejected=0 unverified=0 elapsed_s=399.9 ms_per_rec=325.14 eta_s=4205.7
+PROGRESS verify done=1240/14165 verified=1240 rejected=0 unverified=0 elapsed_s=403.1 ms_per_rec=325.09 eta_s=4201.7
+PROGRESS verify done=1250/14165 verified=1250 rejected=0 unverified=0 elapsed_s=406.3 ms_per_rec=325.07 eta_s=4198.3
+PROGRESS verify done=1260/14165 verified=1260 rejected=0 unverified=0 elapsed_s=409.6 ms_per_rec=325.08 eta_s=4195.2
+PROGRESS verify done=1270/14165 verified=1270 rejected=0 unverified=0 elapsed_s=412.8 ms_per_rec=325.05 eta_s=4191.5
+PROGRESS verify done=1280/14165 verified=1280 rejected=0 unverified=0 elapsed_s=416.0 ms_per_rec=324.99 eta_s=4187.5
+PROGRESS verify done=1290/14165 verified=1290 rejected=0 unverified=0 elapsed_s=419.2 ms_per_rec=324.98 eta_s=4184.1
+PROGRESS verify done=1300/14165 verified=1300 rejected=0 unverified=0 elapsed_s=422.5 ms_per_rec=325.03 eta_s=4181.5
+PROGRESS verify done=1310/14165 verified=1310 rejected=0 unverified=0 elapsed_s=426.0 ms_per_rec=325.22 eta_s=4180.8
+PROGRESS verify done=1320/14165 verified=1320 rejected=0 unverified=0 elapsed_s=429.3 ms_per_rec=325.26 eta_s=4178.0
+PROGRESS verify done=1330/14165 verified=1330 rejected=0 unverified=0 elapsed_s=432.5 ms_per_rec=325.19 eta_s=4173.9
+PROGRESS verify done=1340/14165 verified=1340 rejected=0 unverified=0 elapsed_s=435.7 ms_per_rec=325.19 eta_s=4170.5
+PROGRESS verify done=1350/14165 verified=1350 rejected=0 unverified=0 elapsed_s=439.0 ms_per_rec=325.19 eta_s=4167.3
+PROGRESS verify done=1360/14165 verified=1360 rejected=0 unverified=0 elapsed_s=442.2 ms_per_rec=325.17 eta_s=4163.8
+PROGRESS verify done=1370/14165 verified=1370 rejected=0 unverified=0 elapsed_s=445.5 ms_per_rec=325.17 eta_s=4160.5
+PROGRESS verify done=1380/14165 verified=1380 rejected=0 unverified=0 elapsed_s=448.7 ms_per_rec=325.15 eta_s=4157.0
+PROGRESS verify done=1390/14165 verified=1390 rejected=0 unverified=0 elapsed_s=451.9 ms_per_rec=325.13 eta_s=4153.6
+PROGRESS verify done=1400/14165 verified=1400 rejected=0 unverified=0 elapsed_s=455.2 ms_per_rec=325.13 eta_s=4150.2
+PROGRESS verify done=1410/14165 verified=1410 rejected=0 unverified=0 elapsed_s=458.4 ms_per_rec=325.11 eta_s=4146.7
+PROGRESS verify done=1420/14165 verified=1420 rejected=0 unverified=0 elapsed_s=461.6 ms_per_rec=325.06 eta_s=4142.8
+PROGRESS verify done=1430/14165 verified=1430 rejected=0 unverified=0 elapsed_s=464.8 ms_per_rec=325.01 eta_s=4139.1
+PROGRESS verify done=1440/14165 verified=1440 rejected=0 unverified=0 elapsed_s=468.1 ms_per_rec=325.04 eta_s=4136.2
+PROGRESS verify done=1450/14165 verified=1450 rejected=0 unverified=0 elapsed_s=471.2 ms_per_rec=325.00 eta_s=4132.4
+PROGRESS verify done=1460/14165 verified=1460 rejected=0 unverified=0 elapsed_s=474.4 ms_per_rec=324.95 eta_s=4128.5
+PROGRESS verify done=1470/14165 verified=1470 rejected=0 unverified=0 elapsed_s=477.7 ms_per_rec=324.97 eta_s=4125.4
+PROGRESS verify done=1480/14165 verified=1480 rejected=0 unverified=0 elapsed_s=480.9 ms_per_rec=324.94 eta_s=4121.9
+PROGRESS verify done=1490/14165 verified=1490 rejected=0 unverified=0 elapsed_s=484.1 ms_per_rec=324.91 eta_s=4118.2
+PROGRESS verify done=1500/14165 verified=1500 rejected=0 unverified=0 elapsed_s=487.3 ms_per_rec=324.89 eta_s=4114.7
+PROGRESS verify done=1510/14165 verified=1510 rejected=0 unverified=0 elapsed_s=490.7 ms_per_rec=324.99 eta_s=4112.7
+PROGRESS verify done=1520/14165 verified=1520 rejected=0 unverified=0 elapsed_s=493.9 ms_per_rec=324.94 eta_s=4108.8
+PROGRESS verify done=1530/14165 verified=1530 rejected=0 unverified=0 elapsed_s=497.2 ms_per_rec=324.98 eta_s=4106.1
+PROGRESS verify done=1540/14165 verified=1540 rejected=0 unverified=0 elapsed_s=500.5 ms_per_rec=325.00 eta_s=4103.1
+PROGRESS verify done=1550/14165 verified=1550 rejected=0 unverified=0 elapsed_s=503.9 ms_per_rec=325.08 eta_s=4100.9
+PROGRESS verify done=1560/14165 verified=1560 rejected=0 unverified=0 elapsed_s=507.2 ms_per_rec=325.11 eta_s=4098.0
+PROGRESS verify done=1570/14165 verified=1570 rejected=0 unverified=0 elapsed_s=510.4 ms_per_rec=325.09 eta_s=4094.5
+PROGRESS verify done=1580/14165 verified=1580 rejected=0 unverified=0 elapsed_s=513.6 ms_per_rec=325.09 eta_s=4091.3
+PROGRESS verify done=1590/14165 verified=1590 rejected=0 unverified=0 elapsed_s=516.9 ms_per_rec=325.07 eta_s=4087.8
+PROGRESS verify done=1600/14165 verified=1600 rejected=0 unverified=0 elapsed_s=520.1 ms_per_rec=325.07 eta_s=4084.5
+PROGRESS verify done=1610/14165 verified=1610 rejected=0 unverified=0 elapsed_s=523.4 ms_per_rec=325.08 eta_s=4081.3
+PROGRESS verify done=1620/14165 verified=1620 rejected=0 unverified=0 elapsed_s=526.7 ms_per_rec=325.15 eta_s=4079.0
+PROGRESS verify done=1630/14165 verified=1630 rejected=0 unverified=0 elapsed_s=530.2 ms_per_rec=325.26 eta_s=4077.1
+PROGRESS verify done=1640/14165 verified=1640 rejected=0 unverified=0 elapsed_s=533.4 ms_per_rec=325.23 eta_s=4073.6
+PROGRESS verify done=1650/14165 verified=1650 rejected=0 unverified=0 elapsed_s=536.6 ms_per_rec=325.21 eta_s=4070.0
+PROGRESS verify done=1660/14165 verified=1660 rejected=0 unverified=0 elapsed_s=539.9 ms_per_rec=325.21 eta_s=4066.8
+PROGRESS verify done=1670/14165 verified=1670 rejected=0 unverified=0 elapsed_s=543.1 ms_per_rec=325.24 eta_s=4063.8
+PROGRESS verify done=1680/14165 verified=1680 rejected=0 unverified=0 elapsed_s=546.4 ms_per_rec=325.22 eta_s=4060.3
+PROGRESS verify done=1690/14165 verified=1690 rejected=0 unverified=0 elapsed_s=549.5 ms_per_rec=325.17 eta_s=4056.5
+PROGRESS verify done=1700/14165 verified=1700 rejected=0 unverified=0 elapsed_s=552.8 ms_per_rec=325.15 eta_s=4053.0
+PROGRESS verify done=1710/14165 verified=1710 rejected=0 unverified=0 elapsed_s=556.0 ms_per_rec=325.14 eta_s=4049.6
+PROGRESS verify done=1720/14165 verified=1720 rejected=0 unverified=0 elapsed_s=559.1 ms_per_rec=325.06 eta_s=4045.4
+PROGRESS verify done=1730/14165 verified=1730 rejected=0 unverified=0 elapsed_s=562.3 ms_per_rec=325.04 eta_s=4041.9
+PROGRESS verify done=1740/14165 verified=1740 rejected=0 unverified=0 elapsed_s=565.6 ms_per_rec=325.04 eta_s=4038.6
+PROGRESS verify done=1750/14165 verified=1750 rejected=0 unverified=0 elapsed_s=568.8 ms_per_rec=325.06 eta_s=4035.6
+PROGRESS verify done=1760/14165 verified=1760 rejected=0 unverified=0 elapsed_s=572.1 ms_per_rec=325.04 eta_s=4032.1
+PROGRESS verify done=1770/14165 verified=1770 rejected=0 unverified=0 elapsed_s=575.3 ms_per_rec=325.02 eta_s=4028.6
+PROGRESS verify done=1780/14165 verified=1780 rejected=0 unverified=0 elapsed_s=578.5 ms_per_rec=325.00 eta_s=4025.1
+PROGRESS verify done=1790/14165 verified=1790 rejected=0 unverified=0 elapsed_s=581.7 ms_per_rec=325.00 eta_s=4021.8
+PROGRESS verify done=1800/14165 verified=1800 rejected=0 unverified=0 elapsed_s=584.9 ms_per_rec=324.96 eta_s=4018.1
+PROGRESS verify done=1810/14165 verified=1810 rejected=0 unverified=0 elapsed_s=588.2 ms_per_rec=324.98 eta_s=4015.1
+PROGRESS verify done=1820/14165 verified=1820 rejected=0 unverified=0 elapsed_s=591.5 ms_per_rec=325.01 eta_s=4012.2
+PROGRESS verify done=1830/14165 verified=1830 rejected=0 unverified=0 elapsed_s=594.7 ms_per_rec=324.98 eta_s=4008.7
+PROGRESS verify done=1840/14165 verified=1840 rejected=0 unverified=0 elapsed_s=597.9 ms_per_rec=324.96 eta_s=4005.1
+PROGRESS verify done=1850/14165 verified=1850 rejected=0 unverified=0 elapsed_s=601.2 ms_per_rec=324.96 eta_s=4001.9
+PROGRESS verify done=1860/14165 verified=1860 rejected=0 unverified=0 elapsed_s=604.6 ms_per_rec=325.08 eta_s=4000.1
+PROGRESS verify done=1870/14165 verified=1870 rejected=0 unverified=0 elapsed_s=607.8 ms_per_rec=325.04 eta_s=3996.4
+PROGRESS verify done=1880/14165 verified=1880 rejected=0 unverified=0 elapsed_s=611.2 ms_per_rec=325.13 eta_s=3994.3
+PROGRESS verify done=1890/14165 verified=1890 rejected=0 unverified=0 elapsed_s=614.7 ms_per_rec=325.26 eta_s=3992.6
+PROGRESS verify done=1900/14165 verified=1900 rejected=0 unverified=0 elapsed_s=618.1 ms_per_rec=325.34 eta_s=3990.3
+PROGRESS verify done=1910/14165 verified=1910 rejected=0 unverified=0 elapsed_s=621.2 ms_per_rec=325.22 eta_s=3985.6
+PROGRESS verify done=1920/14165 verified=1920 rejected=0 unverified=0 elapsed_s=624.6 ms_per_rec=325.29 eta_s=3983.2
+PROGRESS verify done=1930/14165 verified=1930 rejected=0 unverified=0 elapsed_s=627.9 ms_per_rec=325.35 eta_s=3980.6
+PROGRESS verify done=1940/14165 verified=1940 rejected=0 unverified=0 elapsed_s=631.2 ms_per_rec=325.37 eta_s=3977.7
+PROGRESS verify done=1950/14165 verified=1950 rejected=0 unverified=0 elapsed_s=634.5 ms_per_rec=325.41 eta_s=3974.9
+PROGRESS verify done=1960/14165 verified=1960 rejected=0 unverified=0 elapsed_s=637.9 ms_per_rec=325.48 eta_s=3972.4
+PROGRESS verify done=1970/14165 verified=1970 rejected=0 unverified=0 elapsed_s=641.2 ms_per_rec=325.51 eta_s=3969.5
+PROGRESS verify done=1980/14165 verified=1980 rejected=0 unverified=0 elapsed_s=644.5 ms_per_rec=325.52 eta_s=3966.4
+PROGRESS verify done=1990/14165 verified=1990 rejected=0 unverified=0 elapsed_s=648.0 ms_per_rec=325.63 eta_s=3964.5
+PROGRESS verify done=2000/14165 verified=2000 rejected=0 unverified=0 elapsed_s=651.3 ms_per_rec=325.64 eta_s=3961.5
+PROGRESS verify done=2010/14165 verified=2010 rejected=0 unverified=0 elapsed_s=654.5 ms_per_rec=325.63 eta_s=3958.0
+PROGRESS verify done=2020/14165 verified=2020 rejected=0 unverified=0 elapsed_s=657.8 ms_per_rec=325.64 eta_s=3954.9
+PROGRESS verify done=2030/14165 verified=2030 rejected=0 unverified=0 elapsed_s=661.1 ms_per_rec=325.64 eta_s=3951.7
+PROGRESS verify done=2040/14165 verified=2040 rejected=0 unverified=0 elapsed_s=664.4 ms_per_rec=325.69 eta_s=3949.0
+PROGRESS verify done=2050/14165 verified=2050 rejected=0 unverified=0 elapsed_s=667.7 ms_per_rec=325.69 eta_s=3945.7
+PROGRESS verify done=2060/14165 verified=2060 rejected=0 unverified=0 elapsed_s=671.0 ms_per_rec=325.72 eta_s=3942.9
+PROGRESS verify done=2070/14165 verified=2070 rejected=0 unverified=0 elapsed_s=674.2 ms_per_rec=325.71 eta_s=3939.4
+PROGRESS verify done=2080/14165 verified=2080 rejected=0 unverified=0 elapsed_s=677.5 ms_per_rec=325.71 eta_s=3936.2
+PROGRESS verify done=2090/14165 verified=2090 rejected=0 unverified=0 elapsed_s=680.7 ms_per_rec=325.69 eta_s=3932.7
+PROGRESS verify done=2100/14165 verified=2100 rejected=0 unverified=0 elapsed_s=683.9 ms_per_rec=325.67 eta_s=3929.3
+PROGRESS verify done=2110/14165 verified=2110 rejected=0 unverified=0 elapsed_s=687.2 ms_per_rec=325.70 eta_s=3926.4
+PROGRESS verify done=2120/14165 verified=2120 rejected=0 unverified=0 elapsed_s=690.5 ms_per_rec=325.71 eta_s=3923.1
+PROGRESS verify done=2130/14165 verified=2130 rejected=0 unverified=0 elapsed_s=693.7 ms_per_rec=325.68 eta_s=3919.5
+PROGRESS verify done=2140/14165 verified=2140 rejected=0 unverified=0 elapsed_s=697.0 ms_per_rec=325.68 eta_s=3916.3
+PROGRESS verify done=2150/14165 verified=2150 rejected=0 unverified=0 elapsed_s=700.4 ms_per_rec=325.78 eta_s=3914.3
+PROGRESS verify done=2160/14165 verified=2160 rejected=0 unverified=0 elapsed_s=703.9 ms_per_rec=325.86 eta_s=3912.0
+PROGRESS verify done=2170/14165 verified=2170 rejected=0 unverified=0 elapsed_s=707.2 ms_per_rec=325.88 eta_s=3908.9
+PROGRESS verify done=2180/14165 verified=2180 rejected=0 unverified=0 elapsed_s=710.5 ms_per_rec=325.91 eta_s=3906.0
+PROGRESS verify done=2190/14165 verified=2190 rejected=0 unverified=0 elapsed_s=713.8 ms_per_rec=325.94 eta_s=3903.1
+PROGRESS verify done=2200/14165 verified=2200 rejected=0 unverified=0 elapsed_s=717.2 ms_per_rec=326.02 eta_s=3900.8
+PROGRESS verify done=2210/14165 verified=2210 rejected=0 unverified=0 elapsed_s=720.6 ms_per_rec=326.05 eta_s=3897.9
+PROGRESS verify done=2220/14165 verified=2220 rejected=0 unverified=0 elapsed_s=723.8 ms_per_rec=326.02 eta_s=3894.3
+PROGRESS verify done=2230/14165 verified=2230 rejected=0 unverified=0 elapsed_s=727.0 ms_per_rec=326.00 eta_s=3890.9
+PROGRESS verify done=2240/14165 verified=2240 rejected=0 unverified=0 elapsed_s=730.4 ms_per_rec=326.08 eta_s=3888.5
+PROGRESS verify done=2250/14165 verified=2250 rejected=0 unverified=0 elapsed_s=733.7 ms_per_rec=326.09 eta_s=3885.3
+PROGRESS verify done=2260/14165 verified=2260 rejected=0 unverified=0 elapsed_s=736.9 ms_per_rec=326.07 eta_s=3881.8
+PROGRESS verify done=2270/14165 verified=2270 rejected=0 unverified=0 elapsed_s=740.1 ms_per_rec=326.04 eta_s=3878.2
+PROGRESS verify done=2280/14165 verified=2280 rejected=0 unverified=0 elapsed_s=743.4 ms_per_rec=326.04 eta_s=3875.0
+PROGRESS verify done=2290/14165 verified=2290 rejected=0 unverified=0 elapsed_s=746.6 ms_per_rec=326.04 eta_s=3871.7
+PROGRESS verify done=2300/14165 verified=2300 rejected=0 unverified=0 elapsed_s=749.9 ms_per_rec=326.03 eta_s=3868.3
+PROGRESS verify done=2310/14165 verified=2310 rejected=0 unverified=0 elapsed_s=753.1 ms_per_rec=326.02 eta_s=3865.0
+PROGRESS verify done=2320/14165 verified=2320 rejected=0 unverified=0 elapsed_s=756.4 ms_per_rec=326.05 eta_s=3862.1
+PROGRESS verify done=2330/14165 verified=2330 rejected=0 unverified=0 elapsed_s=759.8 ms_per_rec=326.08 eta_s=3859.2
+PROGRESS verify done=2340/14165 verified=2340 rejected=0 unverified=0 elapsed_s=763.2 ms_per_rec=326.15 eta_s=3856.7
+PROGRESS verify done=2350/14165 verified=2350 rejected=0 unverified=0 elapsed_s=766.6 ms_per_rec=326.20 eta_s=3854.1
+PROGRESS verify done=2360/14165 verified=2360 rejected=0 unverified=0 elapsed_s=769.9 ms_per_rec=326.21 eta_s=3850.9
+PROGRESS verify done=2370/14165 verified=2370 rejected=0 unverified=0 elapsed_s=773.2 ms_per_rec=326.26 eta_s=3848.2
+PROGRESS verify done=2380/14165 verified=2380 rejected=0 unverified=0 elapsed_s=776.7 ms_per_rec=326.35 eta_s=3846.1
+PROGRESS verify done=2390/14165 verified=2390 rejected=0 unverified=0 elapsed_s=780.0 ms_per_rec=326.34 eta_s=3842.7
+PROGRESS verify done=2400/14165 verified=2400 rejected=0 unverified=0 elapsed_s=783.2 ms_per_rec=326.34 eta_s=3839.4
+PROGRESS verify done=2410/14165 verified=2410 rejected=0 unverified=0 elapsed_s=786.5 ms_per_rec=326.35 eta_s=3836.2
+PROGRESS verify done=2420/14165 verified=2420 rejected=0 unverified=0 elapsed_s=789.7 ms_per_rec=326.34 eta_s=3832.9
+PROGRESS verify done=2430/14165 verified=2430 rejected=0 unverified=0 elapsed_s=793.0 ms_per_rec=326.35 eta_s=3829.7
+PROGRESS verify done=2440/14165 verified=2440 rejected=0 unverified=0 elapsed_s=796.2 ms_per_rec=326.32 eta_s=3826.1
+PROGRESS verify done=2450/14165 verified=2450 rejected=0 unverified=0 elapsed_s=799.5 ms_per_rec=326.34 eta_s=3823.0
+PROGRESS verify done=2460/14165 verified=2460 rejected=0 unverified=0 elapsed_s=802.7 ms_per_rec=326.30 eta_s=3819.3
+PROGRESS verify done=2470/14165 verified=2470 rejected=0 unverified=0 elapsed_s=806.0 ms_per_rec=326.31 eta_s=3816.2
+PROGRESS verify done=2480/14165 verified=2480 rejected=0 unverified=0 elapsed_s=809.3 ms_per_rec=326.32 eta_s=3813.1
+PROGRESS verify done=2490/14165 verified=2490 rejected=0 unverified=0 elapsed_s=812.5 ms_per_rec=326.29 eta_s=3809.5
+PROGRESS verify done=2500/14165 verified=2500 rejected=0 unverified=0 elapsed_s=815.7 ms_per_rec=326.28 eta_s=3806.0
+PROGRESS verify done=2510/14165 verified=2510 rejected=0 unverified=0 elapsed_s=818.9 ms_per_rec=326.25 eta_s=3802.5
+PROGRESS verify done=2520/14165 verified=2520 rejected=0 unverified=0 elapsed_s=822.1 ms_per_rec=326.21 eta_s=3798.7
+PROGRESS verify done=2530/14165 verified=2530 rejected=0 unverified=0 elapsed_s=825.3 ms_per_rec=326.19 eta_s=3795.2
+PROGRESS verify done=2540/14165 verified=2540 rejected=0 unverified=0 elapsed_s=828.5 ms_per_rec=326.17 eta_s=3791.7
+PROGRESS verify done=2550/14165 verified=2550 rejected=0 unverified=0 elapsed_s=831.7 ms_per_rec=326.17 eta_s=3788.5
+PROGRESS verify done=2560/14165 verified=2560 rejected=0 unverified=0 elapsed_s=835.2 ms_per_rec=326.23 eta_s=3785.9
+PROGRESS verify done=2570/14165 verified=2570 rejected=0 unverified=0 elapsed_s=838.4 ms_per_rec=326.21 eta_s=3782.4
+PROGRESS verify done=2580/14165 verified=2580 rejected=0 unverified=0 elapsed_s=841.5 ms_per_rec=326.18 eta_s=3778.8
+PROGRESS verify done=2590/14165 verified=2590 rejected=0 unverified=0 elapsed_s=844.9 ms_per_rec=326.20 eta_s=3775.7
+PROGRESS verify done=2600/14165 verified=2600 rejected=0 unverified=0 elapsed_s=848.1 ms_per_rec=326.18 eta_s=3772.3
+PROGRESS verify done=2610/14165 verified=2610 rejected=0 unverified=0 elapsed_s=851.3 ms_per_rec=326.16 eta_s=3768.8
+PROGRESS verify done=2620/14165 verified=2620 rejected=0 unverified=0 elapsed_s=854.5 ms_per_rec=326.15 eta_s=3765.4
+PROGRESS verify done=2630/14165 verified=2630 rejected=0 unverified=0 elapsed_s=857.8 ms_per_rec=326.17 eta_s=3762.4
+PROGRESS verify done=2640/14165 verified=2640 rejected=0 unverified=0 elapsed_s=861.0 ms_per_rec=326.14 eta_s=3758.7
+PROGRESS verify done=2650/14165 verified=2650 rejected=0 unverified=0 elapsed_s=864.3 ms_per_rec=326.13 eta_s=3755.4
+PROGRESS verify done=2660/14165 verified=2660 rejected=0 unverified=0 elapsed_s=867.6 ms_per_rec=326.18 eta_s=3752.7
+PROGRESS verify done=2670/14165 verified=2670 rejected=0 unverified=0 elapsed_s=870.9 ms_per_rec=326.18 eta_s=3749.5
+PROGRESS verify done=2680/14165 verified=2680 rejected=0 unverified=0 elapsed_s=874.2 ms_per_rec=326.18 eta_s=3746.2
+PROGRESS verify done=2690/14165 verified=2690 rejected=0 unverified=0 elapsed_s=877.3 ms_per_rec=326.15 eta_s=3742.6
+PROGRESS verify done=2700/14165 verified=2700 rejected=0 unverified=0 elapsed_s=880.7 ms_per_rec=326.18 eta_s=3739.6
+PROGRESS verify done=2710/14165 verified=2710 rejected=0 unverified=0 elapsed_s=884.0 ms_per_rec=326.19 eta_s=3736.5
+PROGRESS verify done=2720/14165 verified=2720 rejected=0 unverified=0 elapsed_s=887.4 ms_per_rec=326.23 eta_s=3733.7
+PROGRESS verify done=2730/14165 verified=2730 rejected=0 unverified=0 elapsed_s=890.8 ms_per_rec=326.30 eta_s=3731.2
+PROGRESS verify done=2740/14165 verified=2740 rejected=0 unverified=0 elapsed_s=894.1 ms_per_rec=326.30 eta_s=3727.9
+PROGRESS verify done=2750/14165 verified=2750 rejected=0 unverified=0 elapsed_s=897.3 ms_per_rec=326.29 eta_s=3724.6
+Command exited with non-zero status 124
+	Command being timed: "timeout 900 python3 -u drafts/bddf_t14_verify_shard0.py"
+	User time (seconds): 899.85
+	System time (seconds): 0.08
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 15:00.00
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 69832
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 19895
+	Voluntary context switches: 7
+	Involuntary context switches: 7377
+	Swaps: 0
+	File system inputs: 8
+	File system outputs: 408
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 124
+elapsed_seconds: 900
+EXIT:124
+RESULT bddf_t14_verify_shard0 branch=B run=50969538513 head=1c5e4f336a34103990509976239e358eac50fcef records=14165 done=2750 verified=2750 rejected=0 unverified=0 ms_per_rec=326.30 projected_total_s=4620 delta_paid=0 poitou_owed=1 grh=1 closes=0 EXIT:124
