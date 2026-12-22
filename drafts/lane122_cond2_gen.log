@@ -1,0 +1,9 @@
+lane122_cond2_prelude.lean lines=84 sha256=cd15d8115672fc046ef0c2f968a4d19eabed9d8fb876b3515bebdac8fca236fa
+lane122_cond2_t12.lean lines=351 sha256=5acdabc010943518c4449b6bbff6773fac30fe489ad30a3812a1d6b3a325decb
+lane122_cond2_t17.lean lines=163 sha256=46f887206aed7b15b3828d22daf9be17a8aacb120849d80ccd52e1a6958aacc4
+t12 {'lines': 351, 'new_names': ['gammaCoords12Enlarged', 'pi2Gamma12Enlarged', 'imSigma12', 'shape_t12_enlarged', 'span_gamma_t12_enlarged_eq_univ', 'cond1_t12_enlarged', 'cond2_t12_im_eq_pi2Gamma_enlarged'], 'collisions_venue': [], 'collisions_prelude': [], 'dup_names': [], 'sorry': 0, 'imports': ['import drafts.lane122_cond2_prelude'], 'axiom_prints': 4}
+t17 {'lines': 163, 'new_names': ['zero35', 'sigmaCols17', 'sigmaD0_17', 'gammaCoords17Enlarged', 'pi2Gamma17Enlarged', 'imSigma17', 'shape_t17_enlarged', 'span_gamma_t17_enlarged_eq_univ', 'cond1_t17_enlarged', 'cond2_t17_im_eq_pi2Gamma_enlarged'], 'collisions_venue': [], 'collisions_prelude': [], 'dup_names': [], 'sorry': 0, 'imports': ['import drafts.lane122_cond2_prelude'], 'axiom_prints': 4}
+prelude_names=['xorVec', 'combo', 'allCoeffs', 'zero15', 'zero27', 'zero13', 'zero17', 'zero11', 'zero39', 'zero25', 'zero29', 'zero21', 'zero23', 'zero9', 'zero31', 'zero37', 'sigmaCols12', 'sigmaD0_12'] subset_venue=1
+patched_reconstruct_sha=d6d23a0a02133354c236e555c74c057c0efa85a2f32c438d682b07345daa5a73 patched_lines=6442
+RESULT lane122_cond2_gen split=t12_alone+t17_alone shape=prelude_slice+repo_deps_import venue_monolith_recheck=0 t12_names=7 t17_names=10 collisions=0 sorry=0 partition_eq_lane121_patch=1 bridgeinputs_fields_changed=0 closes=0
+EXIT:0
