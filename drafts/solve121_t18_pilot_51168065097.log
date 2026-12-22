@@ -1,0 +1,12 @@
+target: drafts/solve121_t18_pilot.lean
+head: a0f6af1351f5eff729de10ca925c8cf680597b09
+elapsed_seconds: 1
+EXIT:0
+target: drafts/solve121_t18_pilot.lean
+head: a0f6af1351f5eff729de10ca925c8cf680597b09
+'nodup_append_of_pred' depends on axioms: [propext]
+'pilot_assembly' depends on axioms: [propext]
+'lane118_pilot_example' depends on axioms: [propext, Quot.sound]
+'pilot_nested_assembly' depends on axioms: [propext]
+elapsed_seconds: 1
+EXIT:0

@@ -1,0 +1,48 @@
+== run 51168542452
+status=completed conclusion=success head=b6a4b7dd578515a7fdf42cc12fac41334e44c0da
+'nodup_pi_chunk0' depends on axioms: [propext, Quot.sound]
+EXIT:0
+elapsed_seconds: 4
+target: drafts/solve121_t18_c0_nodup_code.lean
+== run 51168565263
+status=completed conclusion=success head=b6a4b7dd578515a7fdf42cc12fac41334e44c0da
+'nodup_pi_chunk1' depends on axioms: [propext, Quot.sound]
+EXIT:0
+elapsed_seconds: 5
+target: drafts/solve121_t18_c1_nodup_code.lean
+== run 51168582099
+status=completed conclusion=success head=b6a4b7dd578515a7fdf42cc12fac41334e44c0da
+'nodup_pi_chunk2' depends on axioms: [propext, Quot.sound]
+EXIT:0
+elapsed_seconds: 4
+target: drafts/solve121_t18_c2_nodup_code.lean
+== run 51168604065
+status=completed conclusion=success head=b6a4b7dd578515a7fdf42cc12fac41334e44c0da
+'nodup_pi_chunk3' depends on axioms: [propext, Quot.sound]
+EXIT:0
+elapsed_seconds: 3
+target: drafts/solve121_t18_c3_nodup_code.lean
+== run 51168624649
+status=completed conclusion=success head=b6a4b7dd578515a7fdf42cc12fac41334e44c0da
+'nodup_pi_chunk4' depends on axioms: [propext, Quot.sound]
+EXIT:0
+elapsed_seconds: 3
+target: drafts/solve121_t18_c4_nodup_code.lean
+== run 51168642294
+status=completed conclusion=success head=b6a4b7dd578515a7fdf42cc12fac41334e44c0da
+'nodup_pi_chunk5' depends on axioms: [propext, Quot.sound]
+EXIT:0
+elapsed_seconds: 3
+target: drafts/solve121_t18_c5_nodup_code.lean
+== run 51168663781
+status=completed conclusion=success head=b6a4b7dd578515a7fdf42cc12fac41334e44c0da
+'nodup_pi_chunk6' depends on axioms: [propext, Quot.sound]
+EXIT:0
+elapsed_seconds: 5
+target: drafts/solve121_t18_c6_nodup_code.lean
+== run 51168683341
+status=completed conclusion=success head=b6a4b7dd578515a7fdf42cc12fac41334e44c0da
+'nodup_pi_chunk7' depends on axioms: [propext, Quot.sound]
+EXIT:0
+elapsed_seconds: 4
+target: drafts/solve121_t18_c7_nodup_code.lean
