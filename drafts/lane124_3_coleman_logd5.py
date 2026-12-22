@@ -145,12 +145,26 @@ def main():
     def try_qq():
         K = Qq(Integer(3) ** 4, prec=prec_int, names="z")  # plain int rejected (run 51183863945)
         a = K.gen()
-        # find element of exact order 5 (residue F81, 5 | 80)
-        cands = [a ** 16, (1 + a) ** 16, (1 + a + a ** 2) ** 16,
-                 (2 + a) ** 16, (1 + 2 * a) ** 16]
-        for c in cands:
+        print("Qq gen: a^16==1:", a ** 16 == 1, "a^80==1:", a ** 80 == 1)
+        # roots of Phi5 in K first
+        Ry = PolynomialRing(K, "y"); y = Ry.gen()
+        try:
+            for r, _m in (y ** 4 + y ** 3 + y ** 2 + y + 1).roots():
+                if r != 1 and r ** 5 == 1:
+                    return K, r, "Qq(81)/Phi5root"
+        except Exception as e:
+            print("Phi5 roots failed:", type(e).__name__, e)
+        # broad search: (sum c_i a^i)^16, c_i in 0..2 (residue F81)
+        import itertools
+        for coeffs in itertools.product(range(3), repeat=4):
+            if not any(coeffs):
+                continue
+            el = sum(K(c) * a ** i for i, c in enumerate(coeffs))
+            if el.valuation() != 0:
+                continue
+            c = el ** 16
             if c != 1 and c ** 5 == 1:
-                return K, c, "Qq(81)"
+                return K, c, "Qq(81)/search%s" % (coeffs,)
         raise RuntimeError("no order-5 element found")
     def try_ext():
         Rx = PolynomialRing(Q0 := Qp(P, prec_int), "z")
