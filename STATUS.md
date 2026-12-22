@@ -1,5 +1,51 @@
 # Status — R1_H2
 
+**Lane123-1 fold 2026-12-22 (solve121 + moonshot244 verify,
+head `88b7b30`; supersedes lane122 fold below where they
+conflict, incl. its C19-iso-cap400 decision-owed and
+moonshot244-as-claim lines). Verdict: H2 OPEN, closes=0,
+nothing solved/uploadable; judgement unchanged ~86%
+unconditional / ~60% LTS; delta_paid at t9 only.** Real
+progress: (1) C19 iso DISCHARGED (`drafts/solve121_c19iso.md`):
+toy 51167788804 + full 51168049992 RESULT+EXIT:0, isoUsed
+1->0, kerDimUpper 7->6=kerDim, s=6 exact GRH=1,
+exactTests=105 < frozen cap120, capHit=0 -- cap400 not used
+and now moot, no Jason decision owed; verifier PASS 0err/3warn,
+cond2 pins unchanged (relabel by successor spec only). Span
+still 5/6, gap c5+c6=1. (2) t18 nodup_pi DISCHARGED 8/8:
+solve121 chunks c0-c7 EXIT:0, axioms propext+Quot.sound
+(ad8b226/86233d2); bridge integration still owed. (3)
+curve_B_small discharged (slot 51168232789 EXIT:0, standard
+axioms) and APPLIED c95ce64: BridgeInputs 7->6 in tree (hg,
+closed_small_assembly, pronic_large_t, closed_small_t,
+curve_A, curve_B) -- briefs saying "pending apply" or
+fields=7 (incl. pronic fold below) are superseded; post-apply
+bridge slot recheck still owed. (4) moonshot244 saturation
+LIVE 4/5 VERIFIED (`drafts/lane122_moonshot244_verify.md`,
+EXIT:0; earlier KILLED label was a mislabel): Coleman-prime
+saturation C13/t12/t15/t17 =1, t18 ell=5 rank 5/11 missing
+(saturation UNKNOWN, blocks only t18 Coleman primitivity).
+Failures/fixes, not closures: Poitou hC slot 51170042640
+EXIT:1 with check_certT10sub standard axioms; 2 direction
+bugs (:898,:979) corrected in-tree commit 7b34ab4, NOT
+redispatched -- next Poitou step is that one redispatch,
+delta_paid still 0 (gamma/arch/m1/linkage owed). Delta
+monolith 51168011512 CANCELLED, superseded by chunked hC
+route; do not redispatch monolithic form. Poitou x/sinh
+moment 51170253391 EXIT:0 (R3.1 1/4, already committed).
+Killed, span unchanged 5/6 gap c5+c6=1: C19 deg17 box 72/72
+exhausted, (16,8)|2| c0>0 half killed (1ba5da4, hits=0),
+solve121_c19 union 47,576 KILLED EXIT:0, solve121_moon
+structured-u KILLED EXIT:0 -- new C19 producer/route needed.
+Prep/checks only: Coleman slice_true_ann t7/t8/C13=1,
+promotions=0 (`solve121_coleman.md` EXIT:0); pronic/Matveev
+check EXIT:0, pronic_large_t still LABELLED; assembly smoke
+51167700181 EXIT:0, venue live, no re-apply; solve121_sat.py
+script only, no RESULT banked. Queue: redispatch Poitou fix;
+post-apply bridge slot; C19 closing generator; t18 ell5
+saturation scan + Coleman fusion; delta_class linkage.
+Detail: `drafts/lane123_1_integrate.md`.
+
 **Lane10 solve121 pronic/Matveev 2026-12-22 (check execution,
 supersedes nothing below; H2 OPEN, closes=0, delta_paid t9
 only, judgement ~86%/~60% unchanged).** `drafts/pdf_matveev.py`

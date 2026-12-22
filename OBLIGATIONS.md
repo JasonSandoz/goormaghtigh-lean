@@ -14,6 +14,31 @@ wiring/statement-match owed), OPEN, OPEN-PUBLISHED, VACUOUS
 (field assumes nothing; restate before discharge), DRAFT, SUPERSEDED.
 Owner is a suggested role; no owner is recorded in the repo.
 
+Dated delta 2026-12-22 (lane123-1 fold, solve121+moonshot244,
+head `88b7b30`; supersedes lane122 delta below where they
+conflict): H2 OPEN, closes=0, delta_paid t9 only, 86/60
+judgement unchanged. (i) C19 iso DISCHARGED at finite layer
+(solve121_c19iso 51168049992 RESULT+EXIT:0, isoUsed 1->0,
+kerDimUpper 7->6=kerDim, exactTests105<cap120, cap400 moot,
+GRH=1): any row citing C19 isoUsed=1/kerDimUpper=7 or a
+cap400 decision owed is superseded; span 5/6 gap c5+c6=1 and
+cond2 relabel-by-successor-spec remain. (ii) BridgeInputs
+7->6: curve_B_small discharged 51168232789 EXIT:0 standard
+axioms and applied c95ce64 (6 fields in tree); post-apply
+bridge recheck owed, no other field discharged. t18
+nodup_pi 8/8 EXIT:0 (propext+Quot), bridge integration owed.
+(iii) moonshot244 saturation LIVE 4/5 verified EXIT:0:
+Coleman-prime saturation discharged for C13/t12/t15/t17
+(basis-Gamma, CAS certificate; LTS transcription owed),
+t18 ell=5 rank5/11 UNKNOWN -- t18 Coleman rows stay
+conditional; promotions still 0, Coleman rows 87-97 OPEN,
+slice_true_ann t7/t8/C13=1 is not a promotion. (iv) Poitou
+hC 51170042640 EXIT:1 (check_certT10sub standard, 2 direction
+bugs corrected 7b34ab4, not redispatched) and delta monolith
+51168011512 cancelled/superseded move no delta row;
+delta_paid=0 outside t9. C19 producers deg17 72/72, (16,8)
+c0>0 half, solve121_c19 and solve121_moon killed EXIT:0.
+
 Dated delta 2026-12-22 (lane122 fold, regenerated from
 lane121 facts at head `0153376`; `drafts/lane121_status.patch`
 stale, not applied): H2 OPEN, closes=0, delta_paid t9 only,

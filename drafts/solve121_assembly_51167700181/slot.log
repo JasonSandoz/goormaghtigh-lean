@@ -1,0 +1,77 @@
+kind: lean
+target: h2_eisenstein_inert_locks.lean
+args: 
+head: 20a83e2cd45e736041bd2c22ff10d4c6e3de4340
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       1.3Gi       1.3Gi        46Mi        13Gi        14Gi
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+LEAN_PATH: /home/runner/work/goormaghtigh-lean/goormaghtigh-lean:/home/runner/mathlib4/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/proofwidgets/.lake/build/lib/lean
+h2_eisenstein_inert_locks.lean:163:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+h2_eisenstein_inert_locks.lean:164:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+h2_eisenstein_inert_locks.lean:174:22: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+h2_eisenstein_inert_locks.lean:186:47: warning: Variable name `hy` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hy
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+h2_eisenstein_inert_locks.lean:251:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+h2_eisenstein_inert_locks.lean:243:5: warning: Variable name `hy` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hy
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'GoormaghtighH2InertLocks.EisenMod.pow_prime_eq_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2InertLocks.EisenMod.pow_prime_add_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2InertLocks.h2_eisenstein_inert_lock_y_sub_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2InertLocks.h2_eisenstein_inert_lock_y' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2InertLocks.h2_eisenstein_inert_combined' depends on axioms: [propext, Classical.choice, Quot.sound]
+	Command being timed: "timeout 3600 lean -j1 -s65536 h2_eisenstein_inert_locks.lean"
+	User time (seconds): 3.33
+	System time (seconds): 0.31
+	Percent of CPU this job got: 101%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:03.60
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3419592
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 67244
+	Voluntary context switches: 1801
+	Involuntary context switches: 16
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+elapsed_seconds: 4
+EXIT:0

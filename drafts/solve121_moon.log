@@ -1,0 +1,27 @@
+[    0.0s] control t18 Phi3 v=2y+1 exact=1 mutation_rejected=1
+[    1.9s] control sieve_sound r=0 c<=2000 exact_norm_square=[] alive=0 norm_mod_p_eq_exact=1
+[    7.4s] slice kerDim=6 orbit_span=3 phi_base_all0=1
+[   54.1s] HIT arm=A tag=binomial k=5 c=1 u=['1', '1', '1', '1', '1'] v=['1', '2', '0', '0'] kernel=[1, 1, 0, 0, 1, 1] phi=0
+[   54.1s] HIT arm=A tag=binomial k=5 c=1 u=['1', '1', '1', '1', '1'] v=['-1', '-2', '0', '0'] kernel=[1, 1, 0, 0, 1, 1] phi=0
+[  179.5s] HIT arm=A tag=binomial k=7 c=-1 u=['1', '-1', '1', '-1', '1', '-1', '1'] v=['-1', '0', '-2', '0', '-2', '0'] kernel=[1, 1, 0, 1, 0, 0] phi=0
+[  179.5s] HIT arm=A tag=binomial k=7 c=-1 u=['1', '-1', '1', '-1', '1', '-1', '1'] v=['1', '0', '2', '0', '2', '0'] kernel=[1, 1, 0, 1, 0, 0] phi=0
+[  179.6s] HIT arm=A tag=binomial k=7 c=1 u=['1', '1', '1', '1', '1', '1', '1'] v=['1', '2', '0', '0', '0', '0'] kernel=[0, 0, 0, 0, 1, 1] phi=0
+[  179.6s] HIT arm=A tag=binomial k=7 c=1 u=['1', '1', '1', '1', '1', '1', '1'] v=['-1', '-2', '0', '0', '0', '0'] kernel=[0, 0, 0, 0, 1, 1] phi=0
+[  183.0s] armA candidates=478 norm_pass=6 hits_so_far=6
+[  183.0s] control armA orbit Phi5/Phi7 hits=4 phi0=1
+[  183.5s] armB r=-3 alive=0 hits_so_far=6
+[  184.2s] armB r=-2 alive=1 hits_so_far=6
+[  184.6s] armB r=-1 alive=1 hits_so_far=6
+[  185.0s] armB r=0 alive=1 hits_so_far=6
+[  185.4s] armB r=1 alive=0 hits_so_far=6
+[  185.7s] armB r=2 alive=0 hits_so_far=6
+[  186.1s] armB r=3 alive=0 hits_so_far=6
+[  186.3s] armC tested=199906 alive=0 norm_pass=0 hits_so_far=6
+hit ('A', ['1', '1', '1', '1', '1'], ['1', '2', '0', '0'], 0, [1, 1, 0, 0, 1, 1], 'binomial k=5 c=1')
+hit ('A', ['1', '1', '1', '1', '1'], ['-1', '-2', '0', '0'], 0, [1, 1, 0, 0, 1, 1], 'binomial k=5 c=1')
+hit ('A', ['1', '-1', '1', '-1', '1', '-1', '1'], ['-1', '0', '-2', '0', '-2', '0'], 0, [1, 1, 0, 1, 0, 0], 'binomial k=7 c=-1')
+hit ('A', ['1', '-1', '1', '-1', '1', '-1', '1'], ['1', '0', '2', '0', '2', '0'], 0, [1, 1, 0, 1, 0, 0], 'binomial k=7 c=-1')
+hit ('A', ['1', '1', '1', '1', '1', '1', '1'], ['1', '2', '0', '0', '0', '0'], 0, [0, 0, 0, 0, 1, 1], 'binomial k=7 c=1')
+hit ('A', ['1', '1', '1', '1', '1', '1', '1'], ['-1', '-2', '0', '0', '0', '0'], 0, [0, 0, 0, 0, 1, 1], 'binomial k=7 c=1')
+RESULT solve121_moon armA_candidates=478 armA_norm_pass=6 armB_tested=6993000 armB_alive=3 armB_norm_pass=0 armC_alive=0 armC_norm_pass=0 hits=6 raising=0 anomalies_outside_ambient=0 c19_span=5/6->5/6 isoUsed=1 kerDimUpper=7 delta_paid=0 closes=0 grh=1 verdict=KILLED
+EXIT:0 elapsed=186.3s

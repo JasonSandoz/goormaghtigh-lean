@@ -1,0 +1,8 @@
+kind: gp
+target: drafts/lane121_c19iso_exporter_v4.gp
+head: 20a83e2cd45e736041bd2c22ff10d4c6e3de4340
+env: C19V4_TOY=1
+RESULT c19_v4_toy pass=1 r=[1, 0, 1, 0, 1, 1] tests=6 prec=40 issquareQp0=0 exactTests=6
+EXIT:0
+run: 51167788804 (extracted via gh run view --log; /tmp 99% full, artifact not downloaded)
+note: first GP run of exporter graft (lane121 owed step); RESULT identical to fast-v4 toy 51161922372

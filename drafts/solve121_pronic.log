@@ -1,0 +1,45 @@
+wiring fields=7 ['hg', 'closed_small_assembly', 'pronic_large_t', 'closed_small_t', 'curve_A', 'curve_B', 'curve_B_small']
+wiring pronic19=[72, 132, 156, 240, 272, 380, 420, 552, 600, 756, 812, 992, 1056, 1260, 1332, 1560, 1640, 1892, 1980] bhv_Q_ne_zero_count=2 supplier_wired=0 use_site=1
+base y=72 k=8 2k+1=17 nonwieferich_p=17
+base y=132 k=11 2k+1=23 nonwieferich_p=23
+base y=156 k=12 2k+1=25 nonwieferich_p=5
+base y=240 k=15 2k+1=31 nonwieferich_p=31
+base y=272 k=16 2k+1=33 nonwieferich_p=3
+base y=380 k=19 2k+1=39 nonwieferich_p=3
+base y=420 k=20 2k+1=41 nonwieferich_p=41
+base y=552 k=23 2k+1=47 nonwieferich_p=47
+base y=600 k=24 2k+1=49 nonwieferich_p=7
+base y=756 k=27 2k+1=55 nonwieferich_p=5
+base y=812 k=28 2k+1=57 nonwieferich_p=3
+base y=992 k=31 2k+1=63 nonwieferich_p=3
+base y=1056 k=32 2k+1=65 nonwieferich_p=5
+base y=1260 k=35 2k+1=71 nonwieferich_p=71
+base y=1332 k=36 2k+1=73 nonwieferich_p=73
+base y=1560 k=39 2k+1=79 nonwieferich_p=79
+base y=1640 k=40 2k+1=81 nonwieferich_p=3
+base y=1892 k=43 2k+1=87 nonwieferich_p=3
+base y=1980 k=44 2k+1=89 nonwieferich_p=89
+mutations nonpronic73_rejected=1 wieferich1093_detected=1
+y=72 d0=71 s=1 N0=217 clgp=1 ideals=4 gamma=4 log_eps=8.848 T0=2.200e+15 t_red<=11.21
+y=132 d0=131 s=1 N0=397 clgp=1 ideals=2 gamma=2 log_eps=9.963 T0=2.705e+15 t_red<=9.89
+y=156 d0=155 s=1 N0=469 clgp=2 ideals=4 gamma=4 log_eps=6.211 T0=1.588e+15 t_red<=9.62
+y=240 d0=239 s=1 N0=721 clgp=1 ideals=4 gamma=4 log_eps=16.332 T0=7.406e+15 t_red<=8.92
+y=272 d0=271 s=1 N0=817 clgp=1 ideals=4 gamma=4 log_eps=26.170 T0=1.348e+16 t_red<=8.65
+y=380 d0=379 s=1 N0=1141 clgp=1 ideals=4 gamma=4 log_eps=37.792 T0=1.903e+16 t_red<=8.26
+y=420 d0=419 s=1 N0=1261 clgp=1 ideals=4 gamma=4 log_eps=20.108 T0=7.839e+15 t_red<=8.06
+y=552 d0=551 s=1 N0=1657 clgp=2 ideals=2 gamma=2 log_eps=9.727 T0=3.147e+15 t_red<=7.76
+y=600 d0=599 s=1 N0=1801 clgp=1 ideals=2 gamma=2 log_eps=31.530 T0=1.064e+16 t_red<=7.57
+y=756 d0=755 s=1 N0=2269 clgp=2 ideals=2 gamma=2 log_eps=7.791 T0=2.450e+15 t_red<=7.32
+y=812 d0=811 s=1 N0=2437 clgp=1 ideals=2 gamma=2 log_eps=42.463 T0=1.493e+16 t_red<=7.29
+y=992 d0=991 s=1 N0=2977 clgp=1 ideals=4 gamma=4 log_eps=68.802 T0=7.966e+16 t_red<=7.09
+y=1056 d0=1055 s=1 N0=3169 clgp=2 ideals=2 gamma=2 log_eps=8.125 T0=2.657e+15 t_red<=7.04
+y=1260 d0=1259 s=1 N0=3781 clgp=1 ideals=4 gamma=4 log_eps=33.037 T0=2.442e+16 t_red<=6.91
+y=1332 d0=11 s=11 N0=3997 clgp=1 ideals=4 gamma=4 log_eps=2.993 T0=8.744e+14 t_red<=6.77
+y=1560 d0=1559 s=1 N0=4681 clgp=1 ideals=4 gamma=4 log_eps=35.985 T0=2.473e+16 t_red<=6.70
+y=1640 d0=1639 s=1 N0=4921 clgp=6 ideals=8 gamma=2 log_eps=14.847 T0=5.460e+15 t_red<=6.75
+y=1892 d0=1891 s=1 N0=5677 clgp=2 ideals=4 gamma=4 log_eps=41.940 T0=3.569e+16 t_red<=6.53
+y=1980 d0=1979 s=1 N0=5941 clgp=1 ideals=4 gamma=4 log_eps=33.607 T0=2.772e+16 t_red<=6.50
+RESULT pdf_matveev bases=19 gamma_total=62 certify_all=1 worst_T0=7.966e+16 worst_t_red=11.21 t_red_below_2521=1 matveev_external=1 lean_matveev_pin_mismatch=1 delta_paid=0 closes=0
+EXIT:0
+RESULT solve121_pronic fields=7 pronic_large_t=LABELLED_UNDISCHARGED bases=19 nonwieferich_all=1 p_max=89 matveev_gamma_total=62 certify_all=1 worst_T0=7.966e+16 worst_t_red=11.21 t_red_below_2521=1 matveev_external=1 lean_matveev_on_pin=0 supplier_wired=0 bhv_Q_ne_zero=2 delta_paid=0 closes=0
+EXIT:0

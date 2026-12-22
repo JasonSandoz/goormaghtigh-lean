@@ -1,0 +1,96 @@
+Solve121 saturation extension run log (Lane4). Commands:
+$ timeout 1200 python3 -u drafts/solve121_sat.py C19
+$ timeout 1800 python3 -u drafts/solve121_sat.py t18 --pmax 307 --budget 1500
+Both EXIT:0. Independent rank recheck from coords below: C19 ell3
+7 rows rank5/5, ell5 3 rows rank3/5, t18 ell5 11 rows rank11/11.
+Probe (killed after p=53 row, superseded): GP resultant(L,x^5-1)
+t18 p=17,47,53 k=1 k5=2; crack20 v from nfeltissquare/nfbasistoalg.
+--- C19 run ---
+stage C19 t=19 s=5 known5 coleman_ell=3 gens=['D0', 'D5', 'D7', 'D14', 'crack20'] calib_p=11 relations_AB=0 exact_division=1
+gp C19 p=3 elapsed=1.1s hit35=1
+row C19 p=3 ell=3 k=1 r=1 trials=1 rank=1/5 coords=[(2,), (2,), (1,), (2,), (0,)]
+gp C19 p=5 elapsed=3.3s hit35=1
+gp C19 p=7 elapsed=5.3s hit35=0
+gp C19 p=11 elapsed=11.2s hit35=0
+gp C19 p=13 elapsed=12.1s hit35=0
+gp C19 p=17 elapsed=8.4s hit35=1
+row C19 p=17 ell=3 k=1 r=1 trials=1 rank=2/5 coords=[(1,), (2,), (1,), (1,), (0,)]
+gp C19 p=19 elapsed=12.5s hit35=1
+row C19 p=19 ell=3 k=1 r=1 trials=2 rank=3/5 coords=[(0,), (0,), (1,), (1,), (0,)]
+gp C19 p=23 elapsed=15.8s hit35=0
+gp C19 p=29 elapsed=17.5s hit35=1
+row C19 p=29 ell=3 k=3 r=1 trials=1 rank=3/5 coords=[(2,), (0,), (1,), (0,), (0,)]
+gp C19 p=31 elapsed=22.1s hit35=0
+gp C19 p=37 elapsed=22.7s hit35=0
+gp C19 p=41 elapsed=21.3s hit35=1
+row C19 p=41 ell=5 k=1 r=1 trials=1 rank=1/5 coords=[(4,), (0,), (4,), (3,), (3,)]
+gp C19 p=43 elapsed=23.5s hit35=1
+row C19 p=43 ell=5 k=1 r=1 trials=1 rank=2/5 coords=[(2,), (1,), (3,), (3,), (4,)]
+gp C19 p=47 elapsed=26.2s hit35=0
+gp C19 p=53 elapsed=28.4s hit35=0
+gp C19 p=59 elapsed=30.5s hit35=0
+gp C19 p=61 elapsed=29.1s hit35=0
+gp C19 p=67 elapsed=26.8s hit35=1
+row C19 p=67 ell=3 k=1 r=1 trials=1 rank=4/5 coords=[(2,), (2,), (0,), (2,), (1,)]
+gp C19 p=71 elapsed=25.4s hit35=0
+gp C19 p=73 elapsed=27.7s hit35=1
+row C19 p=73 ell=3 k=3 r=1 trials=1 rank=4/5 coords=[(1,), (1,), (0,), (0,), (1,)]
+row C19 p=73 ell=5 k=1 r=1 trials=1 rank=3/5 coords=[(2,), (1,), (1,), (4,), (3,)]
+gp C19 p=79 elapsed=28.0s hit35=0
+gp C19 p=83 elapsed=31.7s hit35=1
+row C19 p=83 ell=3 k=2 r=1 trials=2 rank=5/5 coords=[(1,), (1,), (1,), (1,), (0,)]
+stage C19 FINAL s=5 ell3_rank=5/5 sat3=1 primes3=[3, 17, 19, 29, 67, 73, 83] ell5_rank=3/5 sat5=0 primes5=[41, 43, 73] skipped=['5:u_nonsep', '7:u_nonsep', '11:u_nonsep']
+RESULT solve121_sat C19known5:s5,sat3=1,sat5=0,coleman_ell=3,coleman_sat_known5=1,fullGamma_claimC=NA_span5of6_isoUsed1 elapsed=612.3s delta_paid=0 closes=0 GRH_selmer_id=unchanged
+EXIT:0
+--- t18 run ---
+stage t18 t=18 s=11 coleman_ell=5 gens=['D0', 'D3', 'D5', 'D6', 'D7', 'D9', 'D11', 'D12', 'D18', 'crack21', 'crack24'] calib_p=13 relations_AB=0 exact_division=1
+gp t18 seed p=17 elapsed=5.1s
+row t18 p=17 ell=5 k=1 r=1 trials=1 rank=1/11 coords=[(1,), (2,), (1,), (0,), (1,), (2,), (4,), (1,), (0,), (1,), (0,)]
+gp t18 seed p=47 elapsed=14.2s
+row t18 p=47 ell=5 k=1 r=1 trials=1 rank=2/11 coords=[(1,), (3,), (4,), (4,), (0,), (1,), (1,), (1,), (1,), (1,), (3,)]
+gp t18 seed p=53 elapsed=15.4s
+row t18 p=53 ell=5 k=1 r=1 trials=1 rank=3/11 coords=[(0,), (0,), (1,), (1,), (3,), (0,), (3,), (4,), (1,), (0,), (2,)]
+gp t18 seed p=61 elapsed=18.4s
+row t18 p=61 ell=5 k=1 r=1 trials=3 rank=4/11 coords=[(1,), (3,), (3,), (4,), (1,), (4,), (2,), (0,), (1,), (2,), (0,)]
+gp t18 seed p=79 elapsed=15.1s
+row t18 p=79 ell=5 k=1 r=1 trials=1 rank=5/11 coords=[(3,), (0,), (0,), (1,), (0,), (3,), (0,), (1,), (1,), (4,), (0,)]
+stage t18 SEED rank5=5/11 expect5 match=1
+gp t18 p=131 elapsed=49.9s hit5=0
+gp t18 p=137 elapsed=53.0s hit5=0
+gp t18 p=139 elapsed=54.7s hit5=0
+gp t18 p=149 elapsed=52.7s hit5=0
+gp t18 p=151 elapsed=51.2s hit5=0
+gp t18 p=157 elapsed=53.2s hit5=1
+row t18 p=157 ell=5 k=2 r=1 trials=1 rank=6/11 coords=[(3,), (0,), (1,), (0,), (0,), (1,), (1,), (3,), (1,), (1,), (4,)]
+gp t18 p=163 elapsed=55.9s hit5=0
+gp t18 p=167 elapsed=57.4s hit5=0
+gp t18 p=173 elapsed=68.3s hit5=0
+gp t18 p=179 elapsed=0.1s hit5=0
+gp t18 p=181 elapsed=66.9s hit5=1
+row t18 p=181 ell=5 k=1 r=1 trials=1 rank=7/11 coords=[(1,), (0,), (0,), (4,), (2,), (1,), (4,), (4,), (0,), (3,), (2,)]
+gp t18 p=191 elapsed=52.2s hit5=0
+gp t18 p=193 elapsed=72.8s hit5=0
+gp t18 p=197 elapsed=77.1s hit5=1
+row t18 p=197 ell=5 k=2 r=1 trials=1 rank=8/11 coords=[(1,), (0,), (0,), (3,), (4,), (0,), (2,), (1,), (2,), (1,), (1,)]
+gp t18 p=199 elapsed=76.0s hit5=1
+row t18 p=199 ell=5 k=1 r=1 trials=1 rank=9/11 coords=[(0,), (2,), (1,), (2,), (3,), (0,), (3,), (0,), (4,), (2,), (2,)]
+gp t18 p=211 elapsed=80.9s hit5=0
+gp t18 p=223 elapsed=69.1s hit5=0
+gp t18 p=227 elapsed=66.3s hit5=0
+gp t18 p=229 elapsed=64.0s hit5=0
+gp t18 p=233 elapsed=65.6s hit5=0
+gp t18 p=239 elapsed=56.3s hit5=0
+gp t18 p=241 elapsed=56.9s hit5=0
+gp t18 p=251 elapsed=45.9s hit5=0
+gp t18 p=257 elapsed=46.4s hit5=0
+gp t18 p=263 elapsed=47.8s hit5=1
+row t18 p=263 ell=5 k=1 r=1 trials=1 rank=10/11 coords=[(3,), (3,), (0,), (2,), (4,), (2,), (3,), (3,), (0,), (2,), (4,)]
+gp t18 p=269 elapsed=49.7s hit5=0
+gp t18 p=271 elapsed=58.3s hit5=0
+gp t18 p=277 elapsed=61.0s hit5=0
+gp t18 p=281 elapsed=62.1s hit5=1
+row t18 p=281 ell=5 k=3 r=1 trials=1 rank=11/11 coords=[(0,), (2,), (2,), (4,), (0,), (2,), (0,), (4,), (1,), (1,), (0,)]
+gp t18 p=283 elapsed=63.4s hit5=1
+stage t18 FINAL s=11 ell5_rank=11/11 sat5=1 primes5=[17, 47, 53, 61, 79, 157, 181, 197, 199, 263, 281] skipped=['179:bad']
+RESULT solve121_sat t18:s11,sat3=1_m244,sat5=1(rank11/11),coleman_ell=5,coleman_sat=1 elapsed=1237.6s delta_paid=0 closes=0 GRH_selmer_id=unchanged
+EXIT:0

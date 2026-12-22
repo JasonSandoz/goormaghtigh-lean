@@ -15,6 +15,28 @@ material additionally credits **OpenAI** (formalized cyclic spectral
 inequality, `openai/math` @ `d8a83e95f278`) and **Tariolle**
 (arXiv:2612.26449).
 
+## Status delta 2026-12-22 (lane123-1 fold, solve121+moonshot244, head `88b7b30`)
+
+H2 remains **OPEN**, closes=0, nothing solved/uploadable;
+estimate ~86% unconditional / ~60% LTS (judgement, unchanged);
+$\delta_{\mathrm{class}}$ paid at t9 only. Real progress:
+C19 iso DISCHARGED (`drafts/solve121_c19iso.md`, runs
+51167788804+51168049992 RESULT+EXIT:0, isoUsed 1->0,
+kerDimUpper 7->6=kerDim, exactTests105<cap120 so cap400 is
+moot, GRH=1; span still 5/6, gap c5+c6=1); t18 nodup_pi
+8/8 EXIT:0 (axioms propext+Quot.sound, bridge integration
+owed); curve_B_small discharged (51168232789 EXIT:0) and
+applied (c95ce64), BridgeInputs 7->6 in tree, post-apply
+bridge recheck owed; moonshot244 saturation LIVE 4/5
+verified (`drafts/lane122_moonshot244_verify.md` EXIT:0:
+C13/t12/t15/t17 Coleman-saturated, t18 $\ell=5$ rank 5/11
+missing). Poitou hC slot 51170042640 EXIT:1, 2 direction
+bugs corrected in-tree (7b34ab4), not redispatched; delta
+monolith 51168011512 cancelled, superseded by chunked route.
+C19 deg17 72/72 exhausted, (16,8) $c_0>0$ half and
+solve121_c19/solve121_moon unions killed (EXIT:0). See
+STATUS.md lane123-1 headline.
+
 ## Status delta 2026-12-22 (lane122 fold, regenerated from lane121 facts at head `0153376`; `drafts/lane121_status.patch` stale, not applied)
 
 H2 remains **OPEN**, closes=0, nothing solved/uploadable;

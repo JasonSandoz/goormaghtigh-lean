@@ -1,0 +1,9 @@
+RESULT solve121_coleman t=7 genus=6 prec=10 kernel_dim=11 rows=11 ortho=1 gate=A2:1 gate_pass_rows=6 s=1 cond1=1 cond2=1 pi2=1 claimed=1 inter=2 slice_true_ann=1 grh=False
+  mutations_killed=gate:1,ortho:1,claimed:1,pi2:1
+RESULT solve121_coleman t=8 genus=7 prec=10 kernel_dim=13 rows=13 ortho=1 gate=alpha0:1 gate_pass_rows=1 s=3 cond1=1 cond2=1 pi2=1 claimed=1 inter=2 slice_true_ann=1 grh=None
+  mutations_killed=gate:1,ortho:1,claimed:1,cond2_Y:1
+RESULT solve121_coleman t=13 genus=12 prec=10 kernel_dim=23 rows=23 ortho=1 gate=A2:1 gate_pass_rows=12 s=2 cond1=1 cond2=1 pi2=1 claimed=1 inter=2 slice_true_ann=1 grh=True
+  mutations_killed=gate:1,ortho:1,claimed:1,cond2_Y:1
+RESULT solve121_coleman slice_true_ann_t7_t8_C13=1 mutations=12/12 fused_sha_ok=1 fused_pass_gha=51151868211 labels=11/11_presence_only rows87_97_open=11/11 row98=0 cert_instances=0 promotions=0 true_ann_fused=0 closes=0 EXIT:0
+ceiling: slice-true-Ann modulo Stoll/Coleman theory fields + GRH(C13); t7 VALIDATION-ONLY label travels; no curve/leaf closed, nothing uploadable
+EXIT:0

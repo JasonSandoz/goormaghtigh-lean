@@ -6,6 +6,22 @@ Target: step H2 of reduction R1 of the Goormaghtigh conjecture,
 Exact statement: see `README.md`. Current state: see `STATUS.md`
 (single source of truth; README/plan.md link there and never contradict it).
 
+## Lane123-1 integration note (2026-12-22)
+
+- Brief state goes stale within one swarm cycle: lane123-1's
+  brief said curve_B_small "pending apply" and C19 cap400
+  decision-owed after c95ce64 had applied BridgeInputs 7->6
+  and solve121_c19iso had discharged iso at cap120. Rule:
+  integrators verify field counts / isoUsed / cap state in
+  tree+logs before folding, and fold the correction
+  explicitly ("superseded") rather than copying the brief;
+  measure: next fold quotes no stale pending-apply/cap item.
+- Exclusions are by size+scope, named in the integrate
+  report: __pycache__, bulk shard/crack logs, shard logs
+  whose RESULTs are in a combined log, and other lanes'
+  in-progress lane123_* files are never swept by the sole
+  committer; stage explicit paths, never `git add -A`.
+
 ## Focus rule (Jason, 2026-12-19)
 
 - Focus all efforts on closing H2. Critical path only: Branch B

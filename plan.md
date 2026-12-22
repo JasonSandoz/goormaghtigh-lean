@@ -1,5 +1,30 @@
 # Plan — R1.H2 (even length)
 
+## Execution fold 2026-12-22 (lane123-1, solve121+moonshot244, head `88b7b30`; supersedes below where conflicts)
+
+Verdict: H2 OPEN, closes=0, nothing solved/uploadable;
+judgement unchanged ~86% unconditional / ~60% LTS;
+delta_paid t9 only. Real: C19 iso DISCHARGED
+(solve121_c19iso, 51167788804+51168049992 RESULT+EXIT:0,
+isoUsed 1->0, kerDimUpper 7->6=kerDim, exactTests105<cap120,
+cap400 moot, GRH=1; span 5/6 gap c5+c6=1); t18 nodup_pi
+8/8 EXIT:0 axioms propext+Quot (bridge integration owed);
+curve_B_small discharged 51168232789 EXIT:0 and applied
+c95ce64, BridgeInputs 7->6 in tree (post-apply bridge
+recheck owed; "pending apply"/fields=7 superseded);
+moonshot244 saturation LIVE 4/5 verified EXIT:0
+(C13/t12/t15/t17 Coleman-sat, t18 ell5 rank5/11 missing).
+Fixes undispatched: Poitou hC 51170042640 EXIT:1, 2
+direction bugs corrected 7b34ab4, redispatch next;
+delta monolith 51168011512 cancelled/superseded by chunked
+route, never redispatch monolithic. Killed: C19 deg17
+72/72, (16,8) c0>0 half, solve121_c19 union, solve121_moon
+(all EXIT:0, span 5/6). Prep: Coleman slice_true_ann
+t7/t8/C13=1 promotions=0; pronic check EXIT:0 labelled;
+assembly smoke 51167700181 EXIT:0. Queue: Poitou redispatch;
+bridge recheck; C19 new producer; t18 ell5 scan/Coleman
+fusion; delta linkage. Full fold: STATUS.md lane123-1.
+
 ## Execution fold 2026-12-22 (lane122, regenerated from lane121 facts at head `0153376`; supersedes below where conflicts; `drafts/lane121_status.patch` STALE, do not apply)
 
 Verdict: H2 OPEN, closes=0, nothing solved/uploadable;

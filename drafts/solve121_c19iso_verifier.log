@@ -1,0 +1,10 @@
+note: certify flag: GRH-CONDITIONAL (mode=0, result=0)
+note: stollSigma sigmaCols=6 kerDim=6 s=6
+note: t=19 ambientDim=52 rank(M)=46 kerDim=6 threshold=16
+note: witness families: point=27, quadpair=2, divpoly=15
+note: kerDimNoIsoRows recomputed=6 (ambientDim 52 - rank(M minus iso rows [] 46))
+warning: class/units GRH-CONDITIONAL: dim Sel conclusion stays conditional
+warning: fieldDisc has a large cofactor not resolved against S by trial division; check ramified support in the CAS log
+warning: 2 quadpair + 15 divpoly witness(es): square-in-extension certificate exporter-asserted (ideallog/Hensel/exact-component); verifier recomputed shape + norm-square necessary condition (+ bounded Hensel re-search) only, beta in Im delta_v not independently rechecked
+drafts/solve121_c19iso_export.json: PASS (0 errors, 3 warnings)
+VERIFY_EXIT:0

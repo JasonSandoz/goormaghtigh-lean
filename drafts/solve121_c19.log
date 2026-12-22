@@ -1,0 +1,33 @@
+[    1.9s] v space counts={'DENSE': 14896, 'PULL': 6480, 'A79': 13122, 'A3D8': 13122, 'excluded_old': 44, 'union': 47576, 'overlap_raw_minus_union': 44} shard=0/3 shard_size=15859 disjoint_239_241C5T=1
+t=19 kerDim=6 base_span=5/6 gap=c5plusc6 isoUsed=1 kerDimUpper=7 base_coords=[[1, 0, 1, 0, 0, 0], [1, 1, 0, 0, 1, 1], [0, 0, 0, 0, 1, 1], [0, 1, 1, 0, 0, 0], [1, 0, 1, 0, 0, 0], [1, 1, 0, 1, 0, 0], [1, 1, 1, 1, 1, 1]]
+[   18.2s] self_test phi=c5+c6 base_phi0=1 known_hits_phi0=1 mutation_killed=1
+[   41.3s] gp chunk 0..3999 nontriv_cum=4000
+[   67.8s] gp chunk 4000..7999 nontriv_cum=7111
+[   90.2s] gp chunk 8000..11999 nontriv_cum=7127
+[  113.8s] gp chunk 12000..15858 nontriv_cum=7127
+[  119.1s] scored distinct_u=7131 rel_checked=0 big_groups=7127 sample_direct_ok=30
+[  119.2s] factor_deg_hist=[(1, 1), (4, 1), (6, 2), (30, 3), (31, 4), (32, 24), (33, 85), (34, 412), (35, 1064), (36, 5535)]
+RESULT solve121_c19 shard=0/3 union=47576 shard_size=15859 DENSE=14896 PULL=6480 A79=13122 A3D8=13122 tested=15859 nontrivial=7127 distinct_u=7131 raising=0 span=5/6->5/6 verdict=KILLED isoUsed=1 kerDimUpper=7 delta_paid=0 closes=0 grh=1
+EXIT:0 elapsed=119.2s
+[    1.8s] v space counts={'DENSE': 14896, 'PULL': 6480, 'A79': 13122, 'A3D8': 13122, 'excluded_old': 44, 'union': 47576, 'overlap_raw_minus_union': 44} shard=1/3 shard_size=15859 disjoint_239_241C5T=1
+t=19 kerDim=6 base_span=5/6 gap=c5plusc6 isoUsed=1 kerDimUpper=7 base_coords=[[1, 0, 1, 0, 0, 0], [1, 1, 0, 0, 1, 1], [0, 0, 0, 0, 1, 1], [0, 1, 1, 0, 0, 0], [1, 0, 1, 0, 0, 0], [1, 1, 0, 1, 0, 0], [1, 1, 1, 1, 1, 1]]
+[   16.2s] self_test phi=c5+c6 base_phi0=1 known_hits_phi0=1 mutation_killed=1
+[   39.9s] gp chunk 0..3999 nontriv_cum=4000
+[   57.6s] gp chunk 4000..7999 nontriv_cum=7113
+[   77.0s] gp chunk 8000..11999 nontriv_cum=7140
+[   94.7s] gp chunk 12000..15858 nontriv_cum=7140
+[   98.7s] scored distinct_u=7144 rel_checked=0 big_groups=7140 sample_direct_ok=30
+[   98.7s] factor_deg_hist=[(1, 1), (4, 1), (6, 2), (30, 3), (31, 9), (32, 21), (33, 94), (34, 411), (35, 1064), (36, 5538)]
+RESULT solve121_c19 shard=1/3 union=47576 shard_size=15859 DENSE=14896 PULL=6480 A79=13122 A3D8=13122 tested=15859 nontrivial=7140 distinct_u=7144 raising=0 span=5/6->5/6 verdict=KILLED isoUsed=1 kerDimUpper=7 delta_paid=0 closes=0 grh=1
+EXIT:0 elapsed=98.7s
+[    1.1s] v space counts={'DENSE': 14896, 'PULL': 6480, 'A79': 13122, 'A3D8': 13122, 'excluded_old': 44, 'union': 47576, 'overlap_raw_minus_union': 44} shard=2/3 shard_size=15858 disjoint_239_241C5T=1
+t=19 kerDim=6 base_span=5/6 gap=c5plusc6 isoUsed=1 kerDimUpper=7 base_coords=[[1, 0, 1, 0, 0, 0], [1, 1, 0, 0, 1, 1], [0, 0, 0, 0, 1, 1], [0, 1, 1, 0, 0, 0], [1, 0, 1, 0, 0, 0], [1, 1, 0, 1, 0, 0], [1, 1, 1, 1, 1, 1]]
+[    9.6s] self_test phi=c5+c6 base_phi0=1 known_hits_phi0=1 mutation_killed=1
+[   26.4s] gp chunk 0..3999 nontriv_cum=4000
+[   43.6s] gp chunk 4000..7999 nontriv_cum=7112
+[   61.7s] gp chunk 8000..11999 nontriv_cum=7134
+[   83.8s] gp chunk 12000..15857 nontriv_cum=7134
+[   86.8s] scored distinct_u=7138 rel_checked=0 big_groups=7134 sample_direct_ok=30
+[   86.8s] factor_deg_hist=[(1, 1), (4, 1), (6, 2), (31, 5), (32, 20), (33, 93), (34, 414), (35, 1063), (36, 5539)]
+RESULT solve121_c19 shard=2/3 union=47576 shard_size=15858 DENSE=14896 PULL=6480 A79=13122 A3D8=13122 tested=15858 nontrivial=7134 distinct_u=7138 raising=0 span=5/6->5/6 verdict=KILLED isoUsed=1 kerDimUpper=7 delta_paid=0 closes=0 grh=1
+EXIT:0 elapsed=86.8s

@@ -1,0 +1,31 @@
+PASS toy_result 
+PASS toy_exit0 
+PASS toy_run 
+PASS full_result_parse 
+INFO rank=46 kerDim=6 sigma=39/39 cond1=1 isoUsed=0 depUsed=0 exactCertAccepted=1 exactTests=105 exactMs=6940 controls=12/12 exactErrors=0 exactCap=120 exactCapHit=0
+PASS cap120_frozen cap=120
+PASS controls_12of12 12/12
+PASS exact_errors0 
+PASS sigma39_cond1_g0 
+PASS ker6 
+PASS iso0_accept>=1 
+PASS iso0_no_caphit 
+PASS full_exit0 
+PASS full_run 
+INFO export sha256 28e615b4996fa87dc9c8abbbd7ad5e2afdea4849b7876a1270aa3b3da025b229 bytes 132511
+INFO export isoUsed 0 kerDimUpper 6 kerDim 6
+PASS drift_same_stollSigma 
+PASS drift_same_testCoeffs 
+PASS drift_same_testLabels 
+PASS drift_same_d0 
+PASS drift_same_d0Coords 
+PASS drift_same_kerDim 
+PASS drift_same_ambientDim 
+PASS drift_iso_1to0 
+PASS drift_kerUpper_7to6 
+PASS drift_localMatrix_only_row25 [25]
+PASS drift_kernelBasis_same 
+PASS drift_witness_only_idx17 [17]
+PASS wit17_iso_to_exact_m5 
+RESULT solve121_c19iso_verify fails=0 [] state=discharged
+EXIT:0
