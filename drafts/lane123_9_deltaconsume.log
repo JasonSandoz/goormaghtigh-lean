@@ -1,0 +1,16 @@
+records=348145 entries=220153 dupes=0 pmax=4999961 shard0=14165 parse_s=3.3
+logDK_num=128387871 ceiling=46.009186 C_fp=48244128 pole=2.452391 arch=0.084924
+S_witnesses=[(3, 1, 1151178), (9, 1, 919103), (729, 4, 148034), (487, 2, 104223), (237169, 1, 202)] S_fp=2322740 S_margin=2.215137
+  entries_done=50000 cum_fp=40987990 elapsed_s=24.0
+  entries_done=100000 cum_fp=43802156 elapsed_s=58.4
+  entries_done=150000 cum_fp=45412700 elapsed_s=101.6
+  entries_done=200000 cum_fp=46546934 elapsed_s=148.1
+W_fp_principal=46920558 (44.746931) total_fp=49243298 (46.962069) fp_margin=0.952883 scaled_margin=999170
+excl_S_fp_margin=-1.262255 (must be <0: S load-bearing)
+prefix_margin>0: entries=170496 p_max=3792809 principal_fp=45921402 scaled_margin=14
+prefix_margin>1: UNREACHABLE full_scaled_margin=999170
+mutation_drop_S: scaled_margin=-1323570 rejected=True
+mutation_ceiling_plus_2: scaled_margin=-1097982 rejected=True
+mutation_S_mult_collapsed: scaled_margin=836032 rejected=False
+RESULT lane123_9_deltaconsume slice=t14 records=348145 entries=220153 dupes=0 ceiling=46.009186 C_fp=48244128 W_fp_principal=46920558 S_fp=2322740 fp_margin=0.952883 scaled_margin=999170 excl_S_fp_margin=-1.262255 prefix_gt0_entries=170496 prefix_gt0_pmax=3792809 prefix_gt1_entries=0 prefix_gt1_pmax=0 logDK_num=128387871 alpha_reverified=0 delta_paid=0 poitou_owed=1 grh=1 closes=0 elapsed_s=163.0
+EXIT:0

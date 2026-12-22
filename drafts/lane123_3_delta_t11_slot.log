@@ -1,0 +1,110 @@
+##[group]Run set +e
+^[[36;1mset +e^[[0m
+^[[36;1mmkdir -p slot-out^[[0m
+^[[36;1mLOG="slot-out/slot.log"^[[0m
+^[[36;1m{^[[0m
+^[[36;1m  echo "kind: lean"^[[0m
+^[[36;1m  echo "target: drafts/lane122_delta2_t11.lean"^[[0m
+^[[36;1m  echo "args: "^[[0m
+^[[36;1m  echo "head: $(git rev-parse HEAD)"^[[0m
+^[[36;1m  free -h | head -2^[[0m
+^[[36;1m} | tee "$LOG"^[[0m
+^[[36;1mfor kv in ; do export "$kv"; echo "env: $kv" | tee -a "$LOG"; done^[[0m
+^[[36;1mexport GP_BIN="$(command -v gp || true)"^[[0m
+^[[36;1mTO=""^[[0m
+^[[36;1mif [ "7200" != "0" ]; then TO="timeout 7200"; fi^[[0m
+^[[36;1mstart=$(date +%s)^[[0m
+^[[36;1mcase "lean" in^[[0m
+^[[36;1m  lean)^[[0m
+^[[36;1m    lean --version | tee -a "$LOG"^[[0m
+^[[36;1m    DEPS=$(ls -d "$HOME"/mathlib4/.lake/packages/*/.lake/build/lib/lean 2>/dev/null | paste -sd: -)^[[0m
+^[[36;1m    export LEAN_PATH="$GITHUB_WORKSPACE${OAI_LEAN_PATH:+:$OAI_LEAN_PATH}:$HOME/mathlib4/.lake/build/lib/lean${DEPS:+:$DEPS}"^[[0m
+^[[36;1m    echo "LEAN_PATH: $LEAN_PATH" | tee -a "$LOG"^[[0m
+^[[36;1m    /usr/bin/time -v $TO lean -j1 -s65536 "drafts/lane122_delta2_t11.lean" >>"$LOG" 2>&1^[[0m
+^[[36;1m    ec=$?^[[0m
+^[[36;1m    ;;^[[0m
+^[[36;1m  gp)^[[0m
+^[[36;1m    /usr/bin/time -v $TO gp -q "drafts/lane122_delta2_t11.lean"  >>"$LOG" 2>&1^[[0m
+^[[36;1m    ec=$?^[[0m
+^[[36;1m    ;;^[[0m
+^[[36;1m  python)^[[0m
+^[[36;1m    /usr/bin/time -v $TO python3 -u "drafts/lane122_delta2_t11.lean"  >>"$LOG" 2>&1^[[0m
+^[[36;1m    ec=$?^[[0m
+^[[36;1m    ;;^[[0m
+^[[36;1m  sage)^[[0m
+^[[36;1m    micromamba run -n sage-env sage --version | tee -a "$LOG"^[[0m
+^[[36;1m    /usr/bin/time -v $TO micromamba run -n sage-env python3 -u "drafts/lane122_delta2_t11.lean"  >>"$LOG" 2>&1^[[0m
+^[[36;1m    ec=$?^[[0m
+^[[36;1m    ;;^[[0m
+^[[36;1m  *)^[[0m
+^[[36;1m    echo "unknown kind" | tee -a "$LOG"; ec=2^[[0m
+^[[36;1m    ;;^[[0m
+^[[36;1mesac^[[0m
+^[[36;1mecho "elapsed_seconds: $(( $(date +%s) - start ))" | tee -a "$LOG"^[[0m
+^[[36;1mecho "EXIT:$ec" | tee -a "$LOG"^[[0m
+^[[36;1mcp drafts/*.log slot-out/ 2>/dev/null || true^[[0m
+^[[36;1mcp drafts/*.json slot-out/ 2>/dev/null || true^[[0m
+^[[36;1mtail -50 "$LOG"^[[0m
+^[[36;1mexit "$ec"^[[0m
+shell: /usr/bin/bash -e {0}
+##[endgroup]
+kind: lean
+target: drafts/lane122_delta2_t11.lean
+args: 
+head: b058306a3151f451ffe0c5a12a4e3b7682f2a4a6
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       1.3Gi       1.1Gi        46Mi        13Gi        14Gi
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+LEAN_PATH: /home/runner/work/goormaghtigh-lean/goormaghtigh-lean:/home/runner/mathlib4/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/proofwidgets/.lake/build/lib/lean
+elapsed_seconds: 43
+EXIT:0
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       1.3Gi       1.1Gi        46Mi        13Gi        14Gi
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+LEAN_PATH: /home/runner/work/goormaghtigh-lean/goormaghtigh-lean:/home/runner/mathlib4/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/proofwidgets/.lake/build/lib/lean
+drafts/lane122_delta2_t11.lean:83:32: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+drafts/lane122_delta2_t11.lean:84:8: warning: This simp argument is unused:
+  hi
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'PoitouBDDF.checkBDDFMargin_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoitouLinkageNs.delta_class_le_of_linkage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lane116Poitou.linkage_to_bddfHyp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lane116Poitou.budget_of_linkage' depends on axioms: [propext, Classical.choice, Quot.sound]
+true
+true
+34626715
+32475945
+31427312
+5864
+9322
+	Command being timed: "timeout 7200 lean -j1 -s65536 drafts/lane122_delta2_t11.lean"
+	User time (seconds): 42.73
+	System time (seconds): 0.48
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:43.36
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 4054340
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 91205
+	Voluntary context switches: 4833
+	Involuntary context switches: 271
+	Swaps: 0
+	File system inputs: 8
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+elapsed_seconds: 43
+EXIT:0

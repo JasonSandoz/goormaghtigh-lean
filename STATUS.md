@@ -1,3 +1,5 @@
+**Lane123 fold 2026-12-22: H2 OPEN closes=0 delta_paid t9 only ~86%/~60% judgement. Poitou hC 51171411826 EXIT:0 axioms11/11; delta t11/C13 EXIT:0 (hC/linkage owed); t18 ell5 sat 11/11 EXIT:0; bridge post-apply 51175063366 EXIT:0 fields=6; t18 A2 cond1 EXIT:0. C19 producer+moonshot250 killed EXIT:0 span5/6. Prep: closed_small_assembly/A3/t14 S-witness/Coleman C13 (shadow mod3^8, logD5 owed, promotions=0). Detail drafts/lane123_summary.md; supersedes below where conflict (Poitou not-redispatched, delta dispatched=0).**
+
 # Status — R1_H2
 
 **Lane123-1 fold 2026-12-22 (solve121 + moonshot244 verify,

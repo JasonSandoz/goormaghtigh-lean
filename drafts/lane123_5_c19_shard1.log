@@ -1,0 +1,13 @@
+[    1.9s] v space counts={'A1D9': 39366, 'PULL2': 13122, 'excluded_old': 54, 'union': 52434, 'overlap_raw_minus_union': 54} shard=1/3 shard_size=17478 disjoint_239_241C5T_solve121=1
+t=19 kerDim=6 base_span=5/6 gap=c5plusc6 isoUsed=1 kerDimUpper=7 base_coords=[[1, 0, 1, 0, 0, 0], [1, 1, 0, 0, 1, 1], [0, 0, 0, 0, 1, 1], [0, 1, 1, 0, 0, 0], [1, 0, 1, 0, 0, 0], [1, 1, 0, 1, 0, 0], [1, 1, 1, 1, 1, 1]]
+[    5.7s] D0_recompute base_kernel=[[1, 0, 1, 0, 0, 0], [1, 1, 0, 0, 1, 1], [0, 0, 0, 0, 1, 1], [0, 1, 1, 0, 0, 0], [1, 0, 1, 0, 0, 0], [1, 1, 0, 1, 0, 0], [1, 1, 1, 1, 1, 1]] rank=5/6 d0=[1,0,1,0,0,0] phi_d0=0 annihilator=[[0, 0, 0, 0, 1, 1]]
+[    5.8s] self_test phi=c5+c6 base_phi0=1 known_hits_phi0=1 mutation_killed=1
+[   14.9s] gp chunk 0..3999 nontriv_cum=4000
+[   22.8s] gp chunk 4000..7999 nontriv_cum=8000
+[   30.1s] gp chunk 8000..11999 nontriv_cum=12000
+[   38.2s] gp chunk 12000..15999 nontriv_cum=16000
+[   40.8s] gp chunk 16000..17477 nontriv_cum=17478
+[   42.5s] scored distinct_u=17482 rel_checked=0 big_groups=17478 sample_direct_ok=30
+[   42.5s] factor_deg_hist=[(1, 1), (4, 1), (6, 2), (27, 1), (28, 5), (29, 3), (30, 17), (31, 19), (32, 228), (33, 422), (34, 1385), (35, 3543), (36, 11855)]
+RESULT lane123_5_c19 shard=1/3 union=52434 shard_size=17478 A1D9=39366 PULL2=13122 excluded_old=54 tested=17478 nontrivial=17478 distinct_u=17482 raising=0 span=5/6->5/6 verdict=KILLED isoUsed=0 kerDimUpper=6 delta_paid=0 closes=0 grh=1
+EXIT:0 elapsed=42.5s

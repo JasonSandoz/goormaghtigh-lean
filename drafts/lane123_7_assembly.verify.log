@@ -1,0 +1,16 @@
+CHECK frontier538=1
+CHECK closed52_52=1
+CHECK bases323=1
+CHECK bases_decomp=1
+CHECK coverage_exact=1
+CHECK rem647=1
+CHECK branches323=1
+CHECK frontier_branch_order=1
+CHECK closed52_branches52=1
+CHECK prime_power2=1
+CHECK smallBases_list=1
+CHECK bridge_fields6=1
+CHECK curve_B_small_no_field=1
+fields ['hg', 'closed_small_assembly', 'pronic_large_t', 'closed_small_t', 'curve_A', 'curve_B']
+RESULT lane123_7_verify coverage=1 branches=323 frontier=538 closed52=52 rem=647
+EXIT:0

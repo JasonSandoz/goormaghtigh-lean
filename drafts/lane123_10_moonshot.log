@@ -1,0 +1,13 @@
+stage t18 gens=['D0', 'D3', 'D5', 'D6', 'D7', 'D9', 'D11', 'D12', 'D18', 'crack21', 'crack24'] exact_division_Z=1 primes=[17, 47, 53, 61, 79]
+row p=17 r=1 k=1 dim_H/5H=1 trials=1 coords=[(1,), (2,), (1,), (0,), (1,), (2,), (4,), (1,), (0,), (1,), (0,)] rank_r1=1 rank_r5=0 rank_combined=1/11
+row p=17 r=5 k=2 dim_H/5H=1 trials=1 coords=[(0,), (0,), (0,), (0,), (0,), (0,), (0,), (0,), (0,), (0,), (0,)] rank_r1=1 rank_r5=0 rank_combined=1/11
+row p=47 r=1 k=1 dim_H/5H=1 trials=2 coords=[(3,), (4,), (2,), (2,), (0,), (3,), (3,), (3,), (3,), (3,), (4,)] rank_r1=2 rank_r5=0 rank_combined=2/11
+row p=47 r=5 k=2 dim_H/5H=1 trials=1 coords=[(0,), (0,), (0,), (0,), (0,), (0,), (0,), (0,), (0,), (0,), (0,)] rank_r1=2 rank_r5=0 rank_combined=2/11
+row p=53 r=1 k=1 dim_H/5H=1 trials=1 coords=[(0,), (0,), (2,), (2,), (1,), (0,), (1,), (3,), (2,), (0,), (4,)] rank_r1=3 rank_r5=0 rank_combined=3/11
+row p=53 r=5 k=2 dim_H/5H=1 trials=2 coords=[(0,), (0,), (0,), (0,), (0,), (0,), (0,), (0,), (0,), (0,), (0,)] rank_r1=3 rank_r5=0 rank_combined=3/11
+row p=61 r=1 k=1 dim_H/5H=1 trials=1 coords=[(1,), (3,), (3,), (4,), (1,), (4,), (2,), (0,), (1,), (2,), (0,)] rank_r1=4 rank_r5=0 rank_combined=4/11
+row p=61 r=5 k=3 dim_H/5H=2 trials=2 coords=[(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0)] rank_r1=4 rank_r5=0 rank_combined=4/11
+row p=79 r=1 k=1 dim_H/5H=1 trials=1 coords=[(1,), (0,), (0,), (2,), (0,), (1,), (0,), (2,), (2,), (3,), (0,)] rank_r1=5 rank_r5=0 rank_combined=5/11
+row p=79 r=5 k=2 dim_H/5H=1 trials=1 coords=[(0,), (0,), (0,), (0,), (0,), (0,), (0,), (0,), (0,), (0,), (0,)] rank_r1=5 rank_r5=0 rank_combined=5/11
+RESULT moonshot250 verdict=KILLED t18_sat5_rank=5/11 rank_r1=5 rank_r5=0 gain_over_244=0 detail=p17r1:k1,dim1,rank0->1 p17r5:k2,dim1,rank1->1 p47r1:k1,dim1,rank1->2 p47r5:k2,dim1,rank2->2 p53r1:k1,dim1,rank2->3 p53r5:k2,dim1,rank3->3 p61r1:k1,dim1,rank3->4 p61r5:k3,dim2,rank4->4 p79r1:k1,dim1,rank4->5 p79r5:k2,dim1,rank5->5 elapsed=188.9s delta_paid=0 closes=0
+EXIT:0
