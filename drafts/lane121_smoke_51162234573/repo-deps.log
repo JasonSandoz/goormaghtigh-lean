@@ -1,0 +1,105 @@
+LEAN_PATH: /home/runner/work/goormaghtigh-lean/goormaghtigh-lean:/home/runner/mathlib4/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/proofwidgets/.lake/build/lib/lean
+building repo dep h2_y_mod4_eq2_kill.lean
+7cd498116e8ee102042ea39a68797b80abf8a666cebfb1611228b153718e97a3  h2_y_mod4_eq2_kill.lean
+h2_y_mod4_eq2_kill.lean:368:39: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+h2_y_mod4_eq2_kill.lean:368:39: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+h2_y_mod4_eq2_kill.lean:477:48: warning: Unused tactic linter: `push_cast at hnormα` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+h2_y_mod4_eq2_kill.lean:512:83: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+h2_y_mod4_eq2_kill.lean:512:83: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+h2_y_mod4_eq2_kill.lean:617:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+h2_y_mod4_eq2_kill.lean:622:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+h2_y_mod4_eq2_kill.lean:626:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+h2_y_mod4_eq2_kill.lean:630:18: warning: Variable name `hsol` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hsol
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+h2_y_mod4_eq2_kill.lean:872:50: warning: This simp argument is unused:
+  h256z
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ZMod.natCast_mod, Nat.cast_mul, Nat.cast_add, Nat.cast_sub hsub5, Nat.cast_sub hsub1,
+    Nat.cast_sub hsub2, Nat.cast_sub hsub3, Nat.cast_sub hsub4, Nat.cast_ofNat, Nat.cast_one, h16z, h15z, hyt1sq_z]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+h2_y_mod4_eq2_kill.lean:883:50: warning: This simp argument is unused:
+  h256z
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ZMod.natCast_mod, Nat.cast_mul, Nat.cast_add, Nat.cast_sub hsub6, Nat.cast_sub hsub1,
+    Nat.cast_sub hsub2, Nat.cast_sub hsub3, Nat.cast_sub hsub4, Nat.cast_ofNat, Nat.cast_one, h16z, h15z, hyt1sq_z]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+h2_y_mod4_eq2_kill.lean:974:62: warning: Variable name `hx` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hx
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+h2_y_mod4_eq2_kill.lean:974:75: warning: Variable name `hy` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hy
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+h2_y_mod4_eq2_kill.lean:1531:25: warning: This simp argument is unused:
+  Eisen.conj_ω
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Eisen.ω, Eisen.ofInt, sq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+h2_y_mod4_eq2_kill.lean:1538:25: warning: This simp argument is unused:
+  Eisen.conj_ω
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Eisen.ω, Eisen.ofInt, sq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+h2_y_mod4_eq2_kill.lean:1511:41: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'GoormaghtighH2YMod4Eq2.h2_y_mod4_eq2_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+	Command being timed: "timeout 1800 lean -j1 -s65536 -o h2_y_mod4_eq2_kill.olean h2_y_mod4_eq2_kill.lean"
+	User time (seconds): 40.25
+	System time (seconds): 0.90
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:41.27
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 4153612
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 109687
+	Voluntary context switches: 5880
+	Involuntary context switches: 277
+	Swaps: 0
+	File system inputs: 8
+	File system outputs: 16840
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+REPO_DEP h2_y_mod4_eq2_kill.lean EXIT:0
+-rw-r--r-- 1 runner runner 8621200 Dec 22 20:32 h2_y_mod4_eq2_kill.olean
+e483666e7974309f7ba2b6abd6038c945421b5b6e1990c05f066e61a3935a214  h2_y_mod4_eq2_kill.olean
