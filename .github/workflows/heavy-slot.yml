@@ -108,8 +108,9 @@ jobs:
       - name: Install PARI/GP
         if: inputs.kind == 'gp' || inputs.kind == 'python'
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq pari-gp
+          sudo apt-get update -qq && sudo apt-get install -y -qq pari-gp python3-numpy
           gp --version | head -1
+          python3 -c "import numpy; print(numpy.__version__)"
       - name: Install Sage (micromamba, pinned)
         if: inputs.kind == 'sage'
         uses: mamba-org/setup-micromamba@v2
