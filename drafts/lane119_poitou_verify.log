@@ -1,0 +1,16 @@
+head=10d819a branch=Goormaghtigh.goormaghtigh_conjecture.R1.H2
+origin_matches_head=1 10d819a
+canonical_defect_present=1
+canonical_sha_pinned=1
+lane119_patch_eq_lane118=1
+patch_apply_check_clean=1
+patch_files=drafts/PoitouBDDFCert.lean,drafts/PoitouLinkage.lean patch_hunks=4
+patch_scope_exact=1
+subset_on_ref=0 lane118_patch_on_ref=1 subset_status='?? drafts/lane118_poitou_subset.lean'
+dispatch_blocked_subset_not_on_ref=1
+subset_sha_and_clean=1 lines=2124
+subset_exact_verify_banked=1
+ceiling_defs=PoitouBDDFCert.lean:571,lane114_poitou.lean:590,lane116_poitou.lean:590,lane117_poitou_t10.lean:590,lane118_poitou_subset.lean:605
+monolith_copies_enumerated=1
+RESULT lane119_poitou head=10d819a patch_files=2 patch_hunks=4 apply_check=1 canonical_patched=0 subset_on_ref=0 dispatch=NOT-RUN_subset_not_on_ref subset_entries=790 margin_exact=+1.000858 fp_scaled_margin=1049078 t10_full_margin_fp=+8.884200 delta_paid=0 poitou_owed=1 grh=1 closes=0
+EXIT:0

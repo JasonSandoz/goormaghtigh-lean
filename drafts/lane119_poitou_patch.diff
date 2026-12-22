@@ -1,0 +1,172 @@
+--- a/drafts/PoitouBDDFCert.lean
++++ b/drafts/PoitouBDDFCert.lean
+@@ -566,13 +566,81 @@
+ def certWeightLower (cert : BDDFCertData) : ℚ :=
+   cert.witnesses.foldl (fun acc w => acc + witnessTermLower cert w) 0
+ 
++/-- Rational lower bound on gamma + log (4 * pi) = 3.1082399118...,
++    gamma the Euler-Mascheroni constant. Same status as the
++    c_x_*_upper archimedean constants above: the value is pinned
++    here, its soundness (3108/1000 <= gamma + log (4*pi) over R)
++    is an owed ingredient of linkage field r4, to be proved where
++    Real.eulerMascheroniConstant and Real.pi are available.
++    Slack at this value: n * 0.0002399118..., negligible against
++    every banked margin (>= 2.14 at t10-t16). -/
++def gammaLog4piLower : ℚ := 3108 / 1000
++
+ /-- Poitou-BDDF upper ceiling over Q:
+-    log|D_K| + poleTerm + archUpper. -/
++    log|D_K| - n * (gamma + log 4pi) - r1 + poleTerm + archUpper,
++    with gamma + log 4pi replaced by its rational lower bound
++    gammaLog4piLower (subtracting a lower bound keeps this an
++    upper bound on the analytic ceiling A of linkage aPin).
++    The -n*(gamma+log 4pi) - r1 term is BDF08 eq.(16)/(20)
++    (repo notes swarm106, swarm110) and every Python scorer
++    ceiling; omitting it (the pre-lane118 definition) raised the
++    ceiling by n * 3.108 + r1 (60.052 at t10) and made
++    checkBDDFMargin honestly unprovable at every slice. -/
+ def poitouCeilingUpper (cert : BDDFCertData) : ℚ :=
+   cert.logDKUpper
++    - (cert.n : ℚ) * gammaLog4piLower
++    - (cert.r1 : ℚ)
+     + poleTerm cert.M cert.g cert.stepH cert.d
+     + archUpper cert.M cert.g cert.stepH cert.n cert.r1
+ 
++/-- Fixed-point scale for the margin checker: 2^20. The exact
++    rational certWeightLower has a 304792-digit denominator at
++    t10 (5934 witnesses, lane117), so kernel decide on the Rat
++    foldl is not viable. Flooring each witness term to the
++    1/marginScale grid BEFORE summing keeps every intermediate
++    a single-witness term (<= 197-digit numerator/denominator
++    at t10) and the sum a small integer. Completeness loss is
++    explicit and bounded: the fixed-point check passes whenever
++    the exact margin exceeds (witnesses.length + 1) / marginScale
++    (0.00566 at t10; <= 0.40 even unaggregated at t16). -/
++def marginScale : ℤ := 1048576
++
++/-- Fixed-point lower bound on certWeightLower, scaled by
++    marginScale: sum of per-witness floors. Sound for any sign
++    of the terms, since floor x <= x termwise. -/
++def certWeightLowerFP (cert : BDDFCertData) : ℤ :=
++  cert.witnesses.foldl
++    (fun acc w => acc + ⌊(marginScale : ℚ) * witnessTermLower cert w⌋) 0
++
++/-- Fixed-point upper bound on poitouCeilingUpper, scaled by
++    marginScale: a single ceiling. Sound since x <= ceil x. -/
++def poitouCeilingUpperFP (cert : BDDFCertData) : ℤ :=
++  ⌈(marginScale : ℚ) * poitouCeilingUpper cert⌉
++
++theorem foldl_floor_le (cert : BDDFCertData) :
++    ∀ (l : List BDDFWitness) (accI : ℤ) (accQ : ℚ),
++      (accI : ℚ) ≤ (marginScale : ℚ) * accQ →
++      ((l.foldl
++          (fun a w => a + ⌊(marginScale : ℚ) * witnessTermLower cert w⌋)
++          accI : ℤ) : ℚ) ≤
++        (marginScale : ℚ) *
++          l.foldl (fun a w => a + witnessTermLower cert w) accQ := by
++  intro l
++  induction l with
++  | nil => intro accI accQ h; simpa using h
++  | cons w l ih =>
++    intro accI accQ h
++    simp only [List.foldl_cons]
++    apply ih
++    have hf : ((⌊(marginScale : ℚ) * witnessTermLower cert w⌋ : ℤ) : ℚ) ≤
++        (marginScale : ℚ) * witnessTermLower cert w := Int.floor_le _
++    have hexp : (marginScale : ℚ) * (accQ + witnessTermLower cert w) =
++        (marginScale : ℚ) * accQ +
++          (marginScale : ℚ) * witnessTermLower cert w := by ring
++    rw [hexp]
++    push_cast
++    linarith
++
+ /-- Decidable check that a witness satisfies norm equations and positivity. -/
+ def checkWitnessValid (w : BDDFWitness) : Bool :=
+   decide (2 ≤ w.p ∧ 1 ≤ w.m ∧ 1 ≤ w.mult) &&
+@@ -581,20 +649,40 @@
+     | WitnessKind.sPaired qN => decide (2 ≤ qN ∧ w.alphaNorm * qN = w.p)
+ 
+ /-- Master kernel-friendly Bool checker for the Poitou-BDDF certificate.
+-    Proves W_cert > ceiling purely over Q via kernel reduction. -/
++    The margin clause is the fixed-point integer comparison
++    poitouCeilingUpperFP < certWeightLowerFP; checkBDDFMargin_spec
++    below recovers the exact rational inequality
++    poitouCeilingUpper < certWeightLower from it, so every
++    downstream statement (PoitouBDDFHyp, linkage r4/l5) is
++    unchanged. -/
+ def checkBDDFMargin (cert : BDDFCertData) : Bool :=
+   decide (0 < cert.M ∧ 0 < R0 cert.M cert.g ∧ 0 < cert.d ∧
+           0 < cert.h_num ∧ 0 < cert.h_den ∧ 0 < cert.logDK_den ∧
+           1 ≤ cert.logTerms)
+     && cert.witnesses.all checkWitnessValid
+-    && decide (poitouCeilingUpper cert < certWeightLower cert)
++    && decide (poitouCeilingUpperFP cert < certWeightLowerFP cert)
+ 
+ theorem checkBDDFMargin_spec (cert : BDDFCertData)
+     (hC : checkBDDFMargin cert = true) :
+     poitouCeilingUpper cert < certWeightLower cert := by
+   unfold checkBDDFMargin at hC
+   simp only [Bool.and_eq_true, decide_eq_true_eq] at hC
+-  exact hC.2
++  have hlt : poitouCeilingUpperFP cert < certWeightLowerFP cert := hC.2
++  have hscale : (0 : ℚ) < (marginScale : ℚ) := by
++    norm_num [marginScale]
++  have hceil : (marginScale : ℚ) * poitouCeilingUpper cert ≤
++      (poitouCeilingUpperFP cert : ℚ) := by
++    unfold poitouCeilingUpperFP
++    exact Int.le_ceil _
++  have hweight : (certWeightLowerFP cert : ℚ) ≤
++      (marginScale : ℚ) * certWeightLower cert := by
++    unfold certWeightLowerFP certWeightLower
++    exact foldl_floor_le cert cert.witnesses 0 0 (by simp)
++  have hmul : (marginScale : ℚ) * poitouCeilingUpper cert <
++      (marginScale : ℚ) * certWeightLower cert :=
++    lt_of_le_of_lt hceil
++      (lt_of_lt_of_le (by exact_mod_cast hlt) hweight)
++  exact (mul_lt_mul_left hscale).mp hmul
+ 
+ /-! === Part 3: Isolated Analytic Boundary (Pure Prop) and Endgame Theorem -/
+ 
+--- a/drafts/PoitouLinkage.lean
++++ b/drafts/PoitouLinkage.lean
+@@ -236,16 +236,21 @@
+       this placeholder.) -/
+   m2pin : True
+   /-- A pinning (a): A is exactly
+-      log|D_K| - n (gamma + log 4pi) - 1
++      log|D_K| - n (gamma + log 4pi) - r1
+         + archIntegralOf fAnalytic cert.n cert.r1
+         + 4 * poleIntegral / d
+       with gamma = Real.eulerMascheroniConstant and
+-      pi = Real.pi written out (swarm131). Matching this
+-      shape against the M1 candidate is owed step 10; the
+-      terms themselves are no longer free parameters. -/
++      pi = Real.pi written out (swarm131). The constant is
++      -r1 (BDF08 eq.(16)/(20), swarm106/swarm110), written
++      -1 before lane118; k2 pins cert.r1 = 1, so no numeric
++      change at any slice, but poitouCeilingUpper now
++      subtracts (cert.r1 : Q) and aPin must match it
++      term-for-term for r4. Matching this shape against the
++      M1 candidate is owed step 10; the terms themselves are
++      no longer free parameters. -/
+   aPin : A = Real.log |(discK : ℝ)| -
+       (cert.n : ℝ) * (Real.eulerMascheroniConstant +
+-        Real.log (4 * Real.pi)) - 1 +
++        Real.log (4 * Real.pi)) - (cert.r1 : ℝ) +
+       archIntegralOf fAnalytic cert.n cert.r1 +
+       4 * poleIntegral / (cert.d : ℝ)
+   /-- L5 (c): certified weight lower-bounds P (foldl =
+@@ -254,7 +259,12 @@
+       Conditional on B < deltaClass via L. -/
+   l5 : B < deltaClass → (certWeightLower cert : ℝ) ≤ P
+   /-- R4 (c): analytic ceiling A is at most the certified
+-      ceiling (R1 + F-pole + archimedean moment bounds).
++      ceiling. Discharge ingredients, term-for-term against
++      aPin: r1 (log|discK| <= logDKUpper), the owed lemma
++      (gammaLog4piLower : R) <= eulerMascheroniConstant +
++      log (4 * pi) (lane118; subtracting the lower bound is
++      the sound direction), archIntegralOf <= archUpper
++      (Hughes bound + moment constants), and fPole.
+       Owed step 8/9. Conditional on B < deltaClass. -/
+   r4 : B < deltaClass → A ≤ (poitouCeilingUpper cert : ℝ)
+ 
