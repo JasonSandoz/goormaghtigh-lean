@@ -14,6 +14,25 @@ wiring/statement-match owed), OPEN, OPEN-PUBLISHED, VACUOUS
 (field assumes nothing; restate before discharge), DRAFT, SUPERSEDED.
 Owner is a suggested role; no owner is recorded in the repo.
 
+Dated delta 2026-12-22 (lane122 fold, regenerated from
+lane121 facts at head `0153376`; `drafts/lane121_status.patch`
+stale, not applied): H2 OPEN, closes=0, delta_paid t9 only,
+86/60 judgement unchanged. (i) Assembly: venue+step4 landed,
+bridge 51164128146 EXIT:0, closed_mod4 discharged,
+BridgeInputs 8->7 -- the only field discharged; 7 remain.
+(ii) Coleman axioms 51161531698 EXIT:0 (19 thms, sorryAx=0)
+discharges no §12 row: promotions=0, true_ann=0, rows 87-97
+unchanged. (iii) C19 deg17 box exhausted 72/72, span 5/6
+gap c5+c6=1; iso toy 51161922372 EXIT:0, isoUsed=1,
+kerDimUpper=7 unchanged; C19 iso cap400 is a Jason decision
+owed, not authorised by t17 cap400. (iv) t18 pilot
+51161778531, Poitou 51161778678, delta t11/C13
+51161626870/51161646300 all EXIT:1 with fixes ready
+undispatched -- no row moves. cond2consume patch prep only.
+(v) Moonshot247 KILLED, 248 audit PASS; moonshot244
+saturation LIVE 4/5 is a CLAIM (af96c94) under lane122-7
+verification -- no saturation row moves on a claim.
+
 Dated delta 2026-12-22 (lane114+lane115+lane116+lane117 fold,
 head `40163f3`): no row discharged by this fold; H2 open,
 closes=0, nothing uploadable. (i) §12 rows 87-97 unchanged in

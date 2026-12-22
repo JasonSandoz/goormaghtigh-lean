@@ -15,6 +15,25 @@ material additionally credits **OpenAI** (formalized cyclic spectral
 inequality, `openai/math` @ `d8a83e95f278`) and **Tariolle**
 (arXiv:2612.26449).
 
+## Status delta 2026-12-22 (lane122 fold, regenerated from lane121 facts at head `0153376`; `drafts/lane121_status.patch` stale, not applied)
+
+H2 remains **OPEN**, closes=0, nothing solved/uploadable;
+estimate ~86% unconditional / ~60% LTS-submittable
+(judgement only, unchanged); $\delta_{\mathrm{class}}$ paid
+at t9 only. Real progress: C19 deg17 producer box exhausted
+72/72 (cell35 hits=0; span 5/6, gap c5+c6=1, new producer
+needed); assembly venue+step4 landed (bridge GHA
+51164128146 EXIT:0, closed_mod4 discharged, BridgeInputs
+8->7); Coleman axioms clean (51161531698 EXIT:0,
+promotions=0); C19 iso toy PASS (51161922372 EXIT:0,
+isoUsed=1 unchanged). Prep, not progress: t18/Poitou/delta
+slot fixes ready but undispatched (EXIT:1 runs 51161778531,
+51161778678, 51161626870/51161646300); cond2consume patch
+undispatched. Moonshot247 KILLED, 248 audit PASS;
+moonshot244 saturation LIVE 4/5 is a claim (af96c94) under
+lane122-7 verification. C19 iso cap400 is a Jason decision
+owed, not authorised. See `STATUS.md` lane122 headline.
+
 ## Status delta 2026-12-22 (lane114+lane115+lane116+lane117 fold, head `40163f3`)
 
 H2 remains **OPEN**, closes=0, nothing solved/uploadable;

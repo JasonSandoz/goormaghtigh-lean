@@ -1,5 +1,28 @@
 # Plan — R1.H2 (even length)
 
+## Execution fold 2026-12-22 (lane122, regenerated from lane121 facts at head `0153376`; supersedes below where conflicts; `drafts/lane121_status.patch` STALE, do not apply)
+
+Verdict: H2 OPEN, closes=0, nothing solved/uploadable;
+judgement unchanged ~86% unconditional / ~60% LTS;
+delta_paid t9 only. Real: C19 deg17 box exhausted 72/72
+(cell35 hits=0, span 5/6 gap c5+c6=1, new producer needed);
+assembly venue+step4 landed, bridge 51164128146 EXIT:0,
+closed_mod4 discharged, BridgeInputs 8->7; Coleman axioms
+51161531698 EXIT:0, promotions=0; C19 iso toy 51161922372
+EXIT:0, isoUsed=1 unchanged. Fixes ready, undispatched
+(prep, not progress): t18 pilot regen (51161778531 EXIT:1),
+Poitou maxRecDepth fix on ref (51161778678 EXIT:1), delta
+t11/C13 fix (51161626870/51161646300 EXIT:1); cond2consume
++474L patch undispatched, split first. Moonshots 247
+KILLED, 248 audit PASS; 244 saturation LIVE 4/5 is a CLAIM
+(af96c94) under lane122-7 verification, quote as claim.
+Jason decisions owed: C19 iso cap400 (not authorised by t17
+cap400), Poitou BDF08 waiver-vs-fetch; R3 held, caps frozen.
+Queue: dispatch Poitou/t18/delta fixes; C19 new producer;
+cond2consume split; saturation/Coleman fusion; delta_class
+formalisation; assembly remaining 7 fields. Full fold:
+STATUS.md lane122 headline.
+
 ## Execution fold 2026-12-22 (lane114+lane115+lane116+lane117, head `40163f3`; supersedes below where conflicts)
 
 H2 OPEN, closes=0, nothing solved/uploadable; judgement

@@ -1,6 +1,57 @@
 # Status — R1_H2
 
-**Lane121 supersession 2026-12-22:** H2 OPEN closes=0 delta_paid t9 only, 86/60 judgement unchanged. C19 deg17 box exhausted 72/72 (cell35 hits=0, span 5/6 gap c5+c6=1, new producer needed); assembly venue+step4 landed, bridge GHA 51164128146 EXIT:0, closed_mod4 discharged BridgeInputs 8->7; Coleman axioms 51161531698 EXIT:0 promotions=0; t18 pilot/Poitou/delta slots EXIT:1 with fixes ready (see drafts/lane121_integration.md). lane121_status.patch is stale, do not apply; canonical fold regeneration owed. Moonshot244 LIVE correction af96c94 supersedes KILLED label.
+**Lane10 solve121 pronic/Matveev 2026-12-22 (check execution,
+supersedes nothing below; H2 OPEN, closes=0, delta_paid t9
+only, judgement ~86%/~60% unchanged).** `drafts/pdf_matveev.py`
+(written 2026-12-21, previously no banked log/STATUS fold) now
+EXECUTED via gate `drafts/solve121_pronic.py` ->
+`drafts/solve121_pronic.log` RESULT+EXIT:0: all 19 pronic bases,
+gamma_total=62, bnfcertify=1 everywhere, Matveev worst
+T0=7.966e16, lattice reduction worst t_red<=11.21 << 2521.
+Ceiling whole: Matveev EXTERNAL/labelled, no Lean Matveev on
+pin, `pronic_large_t` still LABELLED/undischarged (BridgeInputs
+7 fields, no supplier wired) — pronic slice closed modulo
+labels only, never quote as discharged. Sequence route also
+re-verified: every base y=k(k+1) has non-Wieferich p|(2k+1),
+p<=89, so formalised universal kill applies at sequence level;
+m=1 RawSol->pronicSeq=+-1 bridge still owed. BHV `Q != 0`
+repair now present in file (supersedes "ready, not applied"
+sheets); BHV stays OPEN-PUBLISHED. Detail:
+`drafts/solve121_pronic.md`.
+
+**Lane122 canonical fold 2026-12-22 (regenerated from lane121
+facts at head `0153376`; supersedes the lane114-117 fold below
+where they conflict; `drafts/lane121_status.patch` is STALE,
+pre-assembly/pre-C19-72 -- do NOT apply it, nothing from it is
+folded here). Verdict: H2 OPEN, closes=0, nothing solved or
+uploadable; judgement unchanged ~86% unconditional / ~60%
+LTS-submittable; delta_paid at t9 only.** Real progress:
+(1) C19 deg17 producer box EXHAUSTED 72/72 (cell35 hits=0);
+span still 5/6, gap c5+c6=1 -- that box/route is done, a new
+producer or route is needed, span closes nothing. (2) Assembly
+venue+step4 landed; bridge GHA 51164128146 EXIT:0,
+closed_mod4 discharged, BridgeInputs 8->7 fields. (3) Coleman
+axioms GHA 51161531698 EXIT:0 (19 thms, sorryAx=0),
+promotions=0, true_ann=0 -- axioms-clean is not promotion.
+(4) C19 iso toy GHA 51161922372 RESULT+EXIT:0, isoUsed=1
+unchanged, kerDimUpper=7. Failures with fixes ready, not yet
+redispatched (not progress): t18 pilot 51161778531 EXIT:1
+unknown x93/94 (regen ha/h2); Poitou 51161778678 EXIT:1
+maxRecDepth (fix `drafts/lane121_poitou.lean` on ref); delta
+t11 51161626870 / C13 51161646300 EXIT:1 maxRecDepth +
+MulRightStrictMono sorryAx. Prep only: cond2consume patch
++474L (venue sha d6d23a0a) undispatched, monolith risk, split
+before dispatch. Moonshots: 247 KILLED, 248 audit PASS;
+244 saturation LIVE 4/5 is a CLAIM (af96c94, supersedes the
+KILLED label in 972a2b3) under verification in lane122-7 --
+quote as claim, not fact, until that lands. Decisions owed
+by Jason: C19 iso exact cap400 (NOT authorised by the t17
+cap400 approval; do not dispatch), Poitou BDF08
+waiver-vs-fetch, R3 held, all other caps frozen. Next queue:
+dispatch Poitou fix, t18 regen pilot, delta fix; C19 new
+producer; cond2consume split dispatch; saturation/Coleman
+fusion; delta_class formalisation. Detail:
+`drafts/lane121_integration.md`.
 
 Single source of truth. Update on every material change; README/plan.md
 link here and never contradict it. Working rules: `agents.md`.

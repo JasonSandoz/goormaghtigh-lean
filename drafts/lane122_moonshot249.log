@@ -1,0 +1,74 @@
+controls=PASS
+t=12 p=3 BAD
+t=12 p=5 #C=3 c1=-3 roots_mod3=[1, 2]
+t=12 p=7 #C=15 c1=7 roots_mod3=[1] roots_mod5=[]
+t=12 p=11 #C=11 c1=-1 roots_mod3=[] roots_mod5=[1, 2, 3]
+t=12 p=13 #C=25 c1=11 roots_mod3=[2] roots_mod5=[]
+t=12 p=17 #C=13 c1=-5 roots_mod3=[1, 2] roots_mod5=[1, 3]
+t=12 p=19 #C=21 c1=1 roots_mod3=[] roots_mod5=[]
+t=12 p=23 #C=26 c1=2 roots_mod3=[] roots_mod5=[1, 2]
+t=12 p=29 #C=36 c1=6 roots_mod3=[] roots_mod5=[1, 4]
+t=12 p=31 #C=37 c1=5 roots_mod3=[] roots_mod5=[]
+t=12 ell=3 witness_no_root_p=11
+t=12 ell=5 witness_no_root_p=7
+t=13 p=3 #C=4 c1=0 roots_mod5=[]
+t=13 p=5 #C=7 c1=1 roots_mod3=[]
+t=13 p=7 #C=8 c1=0 roots_mod3=[1, 2] roots_mod5=[]
+t=13 p=11 #C=13 c1=1 roots_mod3=[] roots_mod5=[4]
+t=13 p=13 #C=16 c1=2 roots_mod3=[] roots_mod5=[3, 4]
+t=13 p=17 #C=16 c1=-2 roots_mod3=[] roots_mod5=[]
+t=13 p=19 #C=22 c1=2 roots_mod3=[1, 2] roots_mod5=[3]
+t=13 p=23 #C=24 c1=0 roots_mod3=[] roots_mod5=[3, 4]
+t=13 p=29 #C=31 c1=1 roots_mod3=[1, 2] roots_mod5=[3]
+t=13 p=31 #C=40 c1=8 roots_mod3=[] roots_mod5=[2, 3]
+t=13 ell=3 witness_no_root_p=5
+t=13 ell=5 witness_no_root_p=3
+t=15 p=3 BAD
+t=15 p=5 #C=5 c1=-1 roots_mod3=[]
+t=15 p=7 #C=13 c1=5 roots_mod3=[] roots_mod5=[]
+t=15 p=11 #C=3 c1=-9 roots_mod3=[1, 2] roots_mod5=[]
+t=15 p=13 #C=17 c1=3 roots_mod3=[] roots_mod5=[]
+t=15 p=17 #C=21 c1=3 roots_mod3=[] roots_mod5=[]
+t=15 p=19 #C=28 c1=8 roots_mod3=[1] roots_mod5=[1, 4]
+t=15 p=23 #C=27 c1=3 roots_mod3=[1, 2] roots_mod5=[3, 4]
+t=15 p=29 #C=30 c1=0 roots_mod3=[] roots_mod5=[1, 4]
+t=15 p=31 #C=61 c1=29 roots_mod3=[] roots_mod5=[2, 3, 4]
+t=15 ell=3 witness_no_root_p=5
+t=15 ell=5 witness_no_root_p=7
+t=17 p=3 #C=6 c1=2 roots_mod5=[3, 4]
+t=17 p=5 #C=5 c1=-1 roots_mod3=[1, 2]
+t=17 p=7 #C=10 c1=2 roots_mod3=[2] roots_mod5=[]
+t=17 p=11 #C=11 c1=-1 roots_mod3=[1, 2] roots_mod5=[]
+t=17 p=13 #C=15 c1=1 roots_mod3=[] roots_mod5=[]
+t=17 p=17 #C=18 c1=0 roots_mod3=[] roots_mod5=[]
+t=17 p=19 #C=22 c1=2 roots_mod3=[1] roots_mod5=[]
+t=17 p=23 #C=35 c1=11 roots_mod3=[] roots_mod5=[]
+t=17 p=29 #C=28 c1=-2 roots_mod3=[1, 2] roots_mod5=[]
+t=17 p=31 #C=38 c1=6 roots_mod3=[1, 2] roots_mod5=[]
+t=17 ell=3 witness_no_root_p=13
+t=17 ell=5 witness_no_root_p=7
+t=18 p=3 BAD
+t=18 p=5 #C=5 c1=-1 roots_mod3=[]
+t=18 p=7 #C=15 c1=7 roots_mod3=[1, 2] roots_mod5=[2, 4]
+t=18 p=11 #C=15 c1=3 roots_mod3=[1, 2] roots_mod5=[]
+t=18 p=13 #C=25 c1=11 roots_mod3=[1] roots_mod5=[]
+t=18 p=17 #C=19 c1=1 roots_mod3=[] roots_mod5=[1, 3]
+t=18 p=19 #C=37 c1=17 roots_mod3=[2] roots_mod5=[]
+t=18 p=23 #C=31 c1=7 roots_mod3=[] roots_mod5=[]
+t=18 p=29 #C=34 c1=4 roots_mod3=[1, 2] roots_mod5=[]
+t=18 p=31 #C=35 c1=3 roots_mod3=[1, 2] roots_mod5=[]
+t=18 ell=3 witness_no_root_p=5
+t=18 ell=5 witness_no_root_p=11
+t=19 p=3 #C=4 c1=0 roots_mod5=[]
+t=19 p=5 #C=7 c1=1 roots_mod3=[1, 2]
+t=19 p=7 #C=10 c1=2 roots_mod3=[] roots_mod5=[2, 4]
+t=19 p=11 #C=14 c1=2 roots_mod3=[] roots_mod5=[]
+t=19 p=13 #C=14 c1=0 roots_mod3=[] roots_mod5=[3, 4]
+t=19 p=17 #C=19 c1=1 roots_mod3=[1, 2] roots_mod5=[]
+t=19 p=19 #C=20 c1=0 roots_mod3=[1, 2] roots_mod5=[]
+t=19 p=23 #C=25 c1=1 roots_mod3=[] roots_mod5=[]
+t=19 p=29 #C=43 c1=13 roots_mod3=[1, 2] roots_mod5=[]
+t=19 p=31 #C=37 c1=5 roots_mod3=[] roots_mod5=[]
+t=19 ell=3 witness_no_root_p=7
+t=19 ell=5 witness_no_root_p=3
+RESULT moonshot249 verdict=KILLED live=[] witnesses={'t12_ell3': 11, 't12_ell5': 7, 't13_ell3': 5, 't13_ell5': 3, 't15_ell3': 5, 't15_ell5': 7, 't17_ell3': 13, 't17_ell5': 7, 't18_ell3': 5, 't18_ell5': 11, 't19_ell3': 7, 't19_ell5': 3} slices=[12, 13, 15, 17, 18, 19] ells=[3, 5] pmax=31 delta_paid=0 closes=0 secs=248.8

@@ -734,6 +734,24 @@ agent rounds, or integration rework, and say by how much when known.
   interpolated/priced figures are labelled as such or not
   folded. Bank shard/record logs same turn as margin claims.
 
+## Lane121 friction rule (2026-12-22: /tmp, decide size, head churn)
+
+- Every lane sets `TMPDIR=~/workspace` (or a workspace subdir)
+  before downloads/builds and fetches slot logs via
+  `gh run view --log` first; /tmp at 99% full broke artifact
+  download (ENOSPC) in lane121. Measure: zero ENOSPC lane
+  failures.
+- No `decide` over >100-entry lists/tables in a dispatched
+  slot without `set_option maxRecDepth` raised in-file and a
+  split/pilot first; lane121 Poitou (790 entries) and delta
+  t11/C13 slots died EXIT:1 maxRecDepth exactly this way.
+- Briefs pin head + target blob sha, and lanes re-check
+  `git rev-parse HEAD` against the brief before dispatching
+  or folding; head moved twice mid-lane121 and staled
+  `lane121_status.patch` (regenerated, never applied).
+  A fold patch whose base head is not current is regenerated
+  from facts, not rebased/applied.
+
 ## Minimal imports rule (Jason, 2026-12-19)
 
 - When writing Lean, import only what is needed from Mathlib.
