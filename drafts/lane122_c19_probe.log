@@ -1,0 +1,18 @@
+price box16_8_abs2=420076800 c0pos_half=210038400 probe=c0pos1_q0 supports=1609/6435 per_support=16256 tested=26155904 deferred_c0pos=183882496
+t=19 kerDim=6 base_span=5/6 gap=c5plusc6 isoUsed=1 kerDimUpper=7 base_coords=[[1, 0, 1, 0, 0, 0], [1, 1, 0, 0, 1, 1], [0, 0, 0, 0, 1, 1], [0, 1, 1, 0, 0, 0], [1, 0, 1, 0, 0, 0], [1, 1, 0, 1, 0, 0], [1, 1, 1, 1, 1, 1]]
+self_test partition_exact=1 known_hits_survive=1 sparse_eq_brute=1 elapsed=2.9s
+  progress supports=400/1609 tested=6502400 elapsed=8.1s
+  progress supports=800/1609 tested=13004800 elapsed=13.8s
+  progress supports=1200/1609 tested=19507200 elapsed=19.5s
+  progress supports=1600/1609 tested=26009600 elapsed=25.0s
+    ramified_square u=[1, -2, -1, 2, 1, 0, 0, 0, 2, -2, -2, 0, 0, 0, 0, 0, 1] kernel=[0, 0, 0, 0, 0, 0]
+    ramified_square u=[1, 2, -1, -2, 1, 0, 0, 0, 2, 2, -2, 0, 0, 0, 0, 0, 1] kernel=[0, 0, 0, 0, 0, 0]
+    ramified_square u=[1, 2, -1, -2, 1, 0, 0, 0, -2, -2, 2, 0, 0, 0, 0, 0, 1] kernel=[0, 0, 0, 0, 0, 0]
+    ramified_square u=[1, -2, -1, 2, 1, 0, 0, 0, -2, 2, 2, 0, 0, 0, 0, 0, 1] kernel=[0, 0, 0, 0, 0, 0]
+    ramified_square u=[1, 2, 1, 0, 2, 2, 0, 0, -1, -2, 0, 0, -2, 0, 0, 0, 1] kernel=[0, 0, 0, 0, 0, 0]
+    ramified_square u=[1, -2, 1, 0, 2, -2, 0, 0, -1, 2, 0, 0, -2, 0, 0, 0, 1] kernel=[0, 0, 0, 0, 0, 0]
+    ramified_square u=[1, 2, 1, 0, -2, -2, 0, 0, -1, -2, 0, 0, 2, 0, 0, 0, 1] kernel=[0, 0, 0, 0, 0, 0]
+    ramified_square u=[1, -2, 1, 0, -2, 2, 0, 0, -1, 2, 0, 0, 2, 0, 0, 0, 1] kernel=[0, 0, 0, 0, 0, 0]
+RESULT lane122_c19_probe c19_deg16_w8_abs2 piece=c0pos1_q0 supports=1609/6435 tested=26155904 hits=0 raising_hits=0 root_survivors=3251 norm_survivors=11 exact_norm_pass=8 ramified_square=8 ramified_other=0 deferred_c0pos=183882496 kill=1 t19_span=5/6->5/6 isoUsed=1 kerDimUpper=7 delta_paid=0 closes=0 grh=1
+EXIT:0 elapsed=25.6s
+shell_exit=0
