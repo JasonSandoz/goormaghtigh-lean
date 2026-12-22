@@ -894,8 +894,8 @@ theorem foldl_floor_le_K (cert : BDDFCertData) :
       exact hmem x (List.mem_cons_of_mem w hx)
     · have hf : ((⌊(marginScale : ℚ) * witnessTermLowerK cert w⌋ : ℤ) : ℚ) ≤
           (marginScale : ℚ) * witnessTermLower cert w := by
-        have hfloor := Int.floor_le ((marginScale : ℚ) * witnessTermLowerK cert w)
-        rwa [witnessTermLowerK_eq cert w (hmem w (by simp))] at hfloor
+        rw [witnessTermLowerK_eq cert w (hmem w (by simp))]
+        exact Int.floor_le _
       have hexp : (marginScale : ℚ) * (accQ + witnessTermLower cert w) =
           (marginScale : ℚ) * accQ +
             (marginScale : ℚ) * witnessTermLower cert w := by ring
@@ -973,8 +973,12 @@ theorem checkBDDFMargin_spec (cert : BDDFCertData)
       (lt_of_lt_of_le (by exact_mod_cast hlt) hweight)
   by_contra hnot
   push_neg at hnot
+  -- hnot : certWeightLower cert ≤ poitouCeilingUpper cert, so
+  -- the ceiling-minus-weight difference is nonnegative. (The
+  -- lane122 c13 copy has this difference reversed; it was
+  -- never dispatched, and as written it does not typecheck.)
   have hprod : (0 : ℚ) ≤
-      (certWeightLower cert - poitouCeilingUpper cert) *
+      (poitouCeilingUpper cert - certWeightLower cert) *
         (marginScale : ℚ) :=
     mul_nonneg (sub_nonneg.mpr hnot) (le_of_lt hscale)
   nlinarith [hprod, hmul]

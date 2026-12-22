@@ -1,0 +1,87 @@
+kind: lean
+target: drafts/lane122_poitou_fix.lean
+args: 
+head: 3d373370feb338ffa4edb19643b15f8a9d3de977
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       1.4Gi       1.3Gi        46Mi        13Gi        14Gi
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+LEAN_PATH: /home/runner/work/goormaghtigh-lean/goormaghtigh-lean:/home/runner/mathlib4/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/proofwidgets/.lake/build/lib/lean
+drafts/lane122_poitou_fix.lean:119:32: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+drafts/lane122_poitou_fix.lean:120:8: warning: This simp argument is unused:
+  hi
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+drafts/lane122_poitou_fix.lean:898:8: error: Tactic `assumption` failed
+
+cert : BDDFCertData
+w : BDDFWitness
+l : List BDDFWitness
+ih :
+  ∀ (accI : ℤ) (accQ : ℚ),
+    (∀ w ∈ l, w.p < 1048576) →
+      ↑accI ≤ ↑marginScale * accQ →
+        ↑(List.foldl (fun a w => a + ⌊↑marginScale * witnessTermLowerK cert w⌋) accI l) ≤
+          ↑marginScale * List.foldl (fun a w => a + witnessTermLower cert w) accQ l
+accI : ℤ
+accQ : ℚ
+hmem : ∀ w_1 ∈ w :: l, w_1.p < 1048576
+h : ↑accI ≤ ↑marginScale * accQ
+hfloor : ↑⌊↑marginScale * witnessTermLower cert w⌋ ≤ ↑marginScale * witnessTermLower cert w
+⊢ ↑⌊↑marginScale * witnessTermLowerK cert w⌋ ≤ ↑marginScale * witnessTermLower cert w
+drafts/lane122_poitou_fix.lean:975:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+drafts/lane122_poitou_fix.lean:979:31: error: Application type mismatch: The argument
+  hnot
+has type
+  certWeightLower cert ≤ poitouCeilingUpper cert
+but is expected to have type
+  poitouCeilingUpper cert ≤ certWeightLower cert
+in the application
+  sub_nonneg.mpr hnot
+'PoitouLinkageNs.delta_class_le_of_linkage' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Lane116Poitou.linkage_to_bddfHyp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lane116Poitou.budget_of_linkage' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Lane120Poitou.gammaLog4piLower_le_of_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lane120Poitou.r4_of_ingredients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lane120Poitou.r4_field_t10sub_of_ingredients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lane118PoitouSubset.check_certT10sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoitouBDDF.checkBDDFMargin_spec' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Lane118PoitouSubset.margin_certT10sub' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Lane118PoitouSubset.delta_le_5_of_linkage_t10sub' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Lane118PoitouSubset.budget_t10sub' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+Command exited with non-zero status 1
+	Command being timed: "timeout 7200 lean -j1 -s65536 drafts/lane122_poitou_fix.lean"
+	User time (seconds): 111.49
+	System time (seconds): 2.06
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:53.74
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 4481744
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 167562
+	Voluntary context switches: 18222
+	Involuntary context switches: 1527
+	Swaps: 0
+	File system inputs: 8
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1
+elapsed_seconds: 114
+EXIT:1
