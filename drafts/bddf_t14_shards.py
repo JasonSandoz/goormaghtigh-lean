@@ -62,7 +62,7 @@ misprices the lane by 3.0; rule: every t14 margin quote carries
 (A,B_taper,B0,S-inclusion) and shard RESULTs never sum to a
 margin without verifier + W_S scorer.
 """
-import argparse, hashlib, json, math, os, re, shutil, subprocess, sys
+import argparse, hashlib, json, math, os, re, shutil, subprocess, sys, time
 import tempfile
 from fractions import Fraction
 from pathlib import Path
@@ -173,23 +173,45 @@ def verify_record(p, r, e, coeffs, b0):
     return wit.verify(T, p, r, coeffs, INDEX)
 
 
-def verify_logs(paths, b0):
-    recs = [rec for path in paths for rec in records_from_log(path)]
+def verify_logs(paths, b0, progress_every=1000):
+    t_parse = time.monotonic()
+    recs = []
+    for i, path in enumerate(paths, 1):
+        recs.extend(records_from_log(path))
+        print(f"PROGRESS parse file={i}/{len(paths)} "
+              f"recs_so_far={len(recs)} "
+              f"elapsed_s={time.monotonic() - t_parse:.1f}",
+              flush=True)
     seen, uniq = set(), []
     for rec in recs:
         key = (rec[0], rec[1] % rec[0])
         if key not in seen:
             seen.add(key)
             uniq.append(rec)
+    print(f"PROGRESS verify_start logs={len(paths)} "
+          f"records={len(uniq)} "
+          f"dupes_dropped={len(recs) - len(uniq)}", flush=True)
     counts = {"VERIFIED": 0, "REJECTED": 0, "UNVERIFIED": 0}
     w = 0.0
-    for p, r, e, coeffs in uniq:
+    t_verify = time.monotonic()
+    for done, (p, r, e, coeffs) in enumerate(uniq, 1):
         status, why = verify_record(p, r, e, coeffs, b0)
         counts[status] += 1
         if status == "VERIFIED":
             w += plateau_weight(p)
         else:
-            print(f"{status} p={p} r={r % p} e={e} why={why}")
+            print(f"{status} p={p} r={r % p} e={e} why={why}",
+                  flush=True)
+        if progress_every and done % progress_every == 0:
+            elapsed = time.monotonic() - t_verify
+            print(f"PROGRESS verify done={done}/{len(uniq)} "
+                  f"verified={counts['VERIFIED']} "
+                  f"rejected={counts['REJECTED']} "
+                  f"unverified={counts['UNVERIFIED']} "
+                  f"elapsed_s={elapsed:.1f} "
+                  f"ms_per_rec={elapsed * 1000 / done:.2f} "
+                  f"eta_s={(len(uniq) - done) * elapsed / done:.1f}",
+                  flush=True)
     ok = counts["VERIFIED"] == len(uniq) and uniq
     print(f"RESULT bddf_t14_shards_verify logs={len(paths)} "
           f"records={len(uniq)} dupes_dropped={len(recs) - len(uniq)} "
@@ -197,7 +219,7 @@ def verify_logs(paths, b0):
           f"unverified={counts['UNVERIFIED']} "
           f"W_paired_plateau={w:.4f} A={A_PLAT} B_taper={BT_PLAT} "
           f"ceiling={CEILING} B0={b0} pass={int(bool(ok))} "
-          f"W_S_and_scorer_owed=1 delta_paid=0 grh=1")
+          f"W_S_and_scorer_owed=1 delta_paid=0 grh=1", flush=True)
     return 0 if ok else 1
 
 
@@ -255,18 +277,23 @@ def self_test():
 
 
 def main():
+    try:
+        sys.stdout.reconfigure(line_buffering=True)
+    except (AttributeError, ValueError):
+        pass
     ap = argparse.ArgumentParser()
     ap.add_argument("--b0", type=int, default=DEFAULT_B0)
     ap.add_argument("--nshard", type=int, default=NSHARD)
     ap.add_argument("--emit-dir", type=Path)
     ap.add_argument("--verify-log", type=Path, nargs="+")
+    ap.add_argument("--progress-every", type=int, default=1000)
     ap.add_argument("--self-test", action="store_true")
     a = ap.parse_args()
     load_export()
     if a.self_test:
         return self_test()
     if a.verify_log:
-        return verify_logs(a.verify_log, a.b0)
+        return verify_logs(a.verify_log, a.b0, a.progress_every)
     outdir = a.emit_dir or (ROOT / "drafts")
     paths, bounds, shas = emit_shards(outdir, a.b0, a.nshard)
     for k, ((lo, hi), p, sha) in enumerate(zip(bounds, paths, shas)):

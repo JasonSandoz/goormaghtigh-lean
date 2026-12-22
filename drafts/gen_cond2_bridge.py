@@ -52,12 +52,18 @@ The C7/C13 data/theorem sections reproduce the pre-extension file
 byte-identically; only the header (which now names this generator) and
 any new t6/t8 sections differ (design section 1).
 
-Enlarged-Gamma extension (drafts/swarm105_orbit_cond2_lean_bridge_spec.md,
-tag im_eq_pi2Gamma_enlarged, C13 basis D0,D5 and t15 basis
-D0,D3,D6,D9,D15 only): pass BOTH --c13-enlarged-selmer +
---c13-enlarged-orbit and/or --t15-enlarged-selmer + --t15-enlarged-orbit
-(orbit artefact = drafts/swarm105_orbit_cond2_verify.json, the
-independent verifier output; Selmer files sha256-pinned in ENLARGED
+Enlarged-Gamma extension (drafts/swarm105_orbit_cond2_lean_bridge_spec.md
++ drafts/swarm111_t18_cond2_lean_spec.md, tag
+im_eq_pi2Gamma_enlarged, C13 basis D0,D5, t15 basis D0,D3,D6,D9,D15,
+t18 basis D0,D3,D5,D6,D7,D9,D11,D12,D18,crack21_deg14,crack24_deg14):
+pass BOTH --c13-enlarged-selmer + --c13-enlarged-orbit and/or
+--t15-enlarged-selmer + --t15-enlarged-orbit and/or
+--t18-enlarged-selmer + --t18-enlarged-orbit (C13/t15 orbit artefact =
+drafts/swarm105_orbit_cond2_verify.json, the independent verifier
+output; t18 artefact = drafts/swarm111_t18_orbit_cond2_verify.json,
+schema swarm111_t18_enlarged_verify/v1, generated from
+drafts/swarm111_t18_enlarged_recompute.py -- independent verifier
+still OWED, header says so; Selmer files sha256-pinned in ENLARGED
 below and passed in, never transcribed pins) alongside the canonical
 q curves.  q is not computed for this route: a supplied
 --*-enlarged-q, or a qSet/Y/q_computed field in either enlarged
@@ -222,10 +228,16 @@ CURVES = {
 ORDER = ["c7", "c13", "t6", "t8", "t5", "c19", "t12", "t14", "t10", "t11", "t4"]
 CERTIFY_BACKED = {"t5", "t6", "t8"}
 
-# Enlarged-Gamma specs (swarm105 spec sections 0-2).  Exactly two
-# slices; no silent generalisation to t16/t17/t18.  basis_coords pins
-# every basis vector except t15 D0, which is read from the Selmer
-# export d0Coords and pinned in the header at emit (spec section 1).
+# Enlarged-Gamma specs (swarm105 spec sections 0-2; t18 per swarm111
+# spec sections 0-2).  Exactly three slices; no silent generalisation
+# to t16/t17/C19.  Every basis generator is kind-tagged in
+# `generators` (kind D0/orbit/mumford) and generator code branches on
+# kind, never on name shape.  basis_coords pins every basis vector
+# except t15 D0, which is read from the Selmer export d0Coords and
+# pinned in the header at emit (swarm105 spec section 1); t18 D0 is
+# pinned explicitly.  Non-orbit (Mumford) generators live in
+# `mumford_meta` with exact (u, v) pins; they never enter the orbit
+# block or relations A/B.
 ENLARGED = {
     "c13": dict(
         key="c13", display="C13", suffix="13", infix="c13", t=13,
@@ -238,6 +250,8 @@ ENLARGED = {
         expected_ker_dim_upper=2,
         expected_certify_mode=0, expected_certify_result=0,
         basis=["D0", "D5"],
+        generators=[dict(name="D0", kind="D0"),
+                    dict(name="D5", kind="orbit", d=5)],
         basis_coords={"D0": [1, 1], "D5": [1, 0]},
         nonbasis_coords={"D23": [1, 1], "D25": [0, 1]},
         orbit_meta={"5": (["A"], 4), "23": (["B"], 22),
@@ -255,6 +269,11 @@ ENLARGED = {
         expected_ker_dim_upper=5,
         expected_certify_mode=0, expected_certify_result=0,
         basis=["D0", "D3", "D6", "D9", "D15"],
+        generators=[dict(name="D0", kind="D0"),
+                    dict(name="D3", kind="orbit", d=3),
+                    dict(name="D6", kind="orbit", d=6),
+                    dict(name="D9", kind="orbit", d=9),
+                    dict(name="D15", kind="orbit", d=15)],
         basis_coords={"D3": [0, 1, 1, 1, 0], "D6": [1, 0, 0, 0, 0],
                       "D9": [0, 0, 0, 1, 1], "D15": [0, 0, 1, 0, 0]},
         nonbasis_coords={"D27": [0, 0, 0, 1, 0],
@@ -266,8 +285,77 @@ ENLARGED = {
                     "30": (["C"], 8)},
         reuse_sigma=False,
     ),
+    "t18": dict(
+        key="t18", display="t18", suffix="18", infix="t18", t=18,
+        branch="A", local_dim=37, expected_ker_dim=11,
+        tag="im_eq_pi2Gamma_enlarged",
+        expected_selmer_sha256=(
+            "4ae025ab3243c7e11f51ff1558e214041cb7b72a3ac57c5e2ef02b3"
+            "ae0c40850"),
+        expected_omitted=[], expected_iso_used=0, expected_dep_used=0,
+        expected_ker_dim_upper=11,
+        expected_certify_mode=0, expected_certify_result=0,
+        expected_artefact_schema="swarm111_t18_enlarged_verify/v1",
+        verifier_citation=(
+            "drafts/swarm111_t18_enlarged_recompute.py (artefact "
+            "generated from recompute; independent verifier OWED)"),
+        basis=["D0", "D3", "D5", "D6", "D7", "D9", "D11", "D12",
+               "D18", "crack21_deg14", "crack24_deg14"],
+        generators=[dict(name="D0", kind="D0"),
+                    dict(name="D3", kind="orbit", d=3),
+                    dict(name="D5", kind="orbit", d=5),
+                    dict(name="D6", kind="orbit", d=6),
+                    dict(name="D7", kind="orbit", d=7),
+                    dict(name="D9", kind="orbit", d=9),
+                    dict(name="D11", kind="orbit", d=11),
+                    dict(name="D12", kind="orbit", d=12),
+                    dict(name="D18", kind="orbit", d=18),
+                    dict(name="crack21_deg14", kind="mumford",
+                         degree=14),
+                    dict(name="crack24_deg14", kind="mumford",
+                         degree=14)],
+        basis_coords={
+            "D0": [1, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0],
+            "D3": [1, 1, 1, 0, 0, 1, 1, 0, 1, 0, 0],
+            "D5": [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+            "D6": [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0],
+            "D7": [1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+            "D9": [1, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0],
+            "D11": [0, 0, 1, 1, 1, 0, 0, 1, 1, 0, 0],
+            "D12": [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
+            "D18": [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0],
+            "crack21_deg14": [1, 0, 0, 1, 0, 1, 1, 1, 0, 1, 0],
+            "crack24_deg14": [1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1]},
+        nonbasis_coords={
+            "D33": [0, 0, 1, 0, 1, 1, 1, 0, 0, 0, 0],
+            "D35": [1, 0, 1, 1, 0, 0, 0, 1, 0, 0, 0],
+            "D36": [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0],
+            "crack21_deg15": [0, 1, 0, 0, 0, 1, 1, 1, 0, 1, 0]},
+        orbit_meta={"3": (["B", "C"], 2), "5": (["A"], 4),
+                    "6": (["C"], 2), "7": (["A"], 6),
+                    "9": (["C"], 6), "11": (["B"], 10),
+                    "12": (["C"], 4), "18": (["C"], 6),
+                    "33": (["B"], 20), "35": (["A"], 24),
+                    "36": (["C"], 12)},
+        mumford_meta={
+            "crack21_deg14": dict(
+                degree=14, basis=True,
+                u=[1, 1, 0, 1, 0, 0, 1, -1, 0, 0, 0, 1, 0, 0, 1],
+                v=[-1, 0, -2, -4, 0, -2, 0, 0, -2, 0, 0, 0, 2, -2]),
+            "crack24_deg14": dict(
+                degree=14, basis=True,
+                u=[1, 0, 0, 0, 0, 0, 2, 0, 1, 0, -1, -1, 1, -1, 1],
+                v=[7, 6, 2, 0, 2, 2, 12, 8, 8, 4, -2, -8, 0, -2]),
+            "crack21_deg15": dict(
+                degree=15, basis=False,
+                u=[-1, 1, 0, 1, -1, 0, 0, -1, 1, -1, 1, 0, 1, 1,
+                   0, 1],
+                v=[-1, 0, -4, 0, -2, 4, -2, 0, -2, 0, 0, -2, 0,
+                   -2, 2])},
+        reuse_sigma=False,
+    ),
 }
-ENLARGED_ORDER = ["c13", "t15"]
+ENLARGED_ORDER = ["c13", "t15", "t18"]
 
 
 # --------------------------------------------------------------------------
@@ -782,6 +870,10 @@ def _refuse_q_fields(obj, what, path=""):
                     f"E2 {what}: qSet/Y field present at {path}{k} -- "
                     "enlarged route computes no q; S1b must stay "
                     "not-applicable, refusing")
+            if k == "q_computed" and v != 0:
+                raise Refuse(
+                    f"E2 {what}: q_computed={v!r} at {path}{k} -- "
+                    "enlarged route computes no q, refusing")
             if k == "cond2_tag" and v == "q_computed":
                 raise Refuse(
                     f"E2 {what}: cond2_tag=q_computed at {path}{k} -- "
@@ -790,6 +882,24 @@ def _refuse_q_fields(obj, what, path=""):
     elif isinstance(obj, list):
         for i, v in enumerate(obj):
             _refuse_q_fields(v, what, f"{path}[{i}].")
+
+
+def _poly_mul(a, b):
+    out = [0] * (len(a) + len(b) - 1)
+    for i, x in enumerate(a):
+        for j, y in enumerate(b):
+            out[i + j] += x * y
+    return out
+
+
+def _contains_vector(obj, vec):
+    if obj == vec:
+        return True
+    if isinstance(obj, dict):
+        return any(_contains_vector(v, vec) for v in obj.values())
+    if isinstance(obj, list):
+        return any(_contains_vector(v, vec) for v in obj)
+    return False
 
 
 def validate_enlarged(key, selmer_path, orbit_path, warnings):
@@ -828,7 +938,9 @@ def validate_enlarged(key, selmer_path, orbit_path, warnings):
 
     orbit = load_json(orbit_path, f"{name} orbit artefact", warnings)
     _refuse_q_fields(orbit, f"{name}-enlarged orbit {orbit_path}")
-    if orbit.get("schema") != "swarm105_orbit_cond2_verify/v1" or \
+    if orbit.get("schema") != spec.get(
+            "expected_artefact_schema",
+            "swarm105_orbit_cond2_verify/v1") or \
             orbit.get("imports_orbit_coords_or_cond2") != 0 or \
             not (type(orbit.get("mutations_rejected")) is int
                  and orbit["mutations_rejected"] >= 1):
@@ -862,10 +974,24 @@ def validate_enlarged(key, selmer_path, orbit_path, warnings):
         raise Refuse(f"E2 {name}-enlarged: basis {sl.get('basis')!r} "
                      f"!= spec basis {spec['basis']!r} (name/order; "
                      "non-basis orbit divisors are never promoted)")
+    generators = spec.get("generators") or []
+    if [g.get("name") for g in generators] != spec["basis"] or \
+            any(g.get("kind") not in ("D0", "orbit", "mumford")
+                for g in generators) or \
+            any(g["kind"] == "orbit"
+                and str(g.get("d")) not in spec["orbit_meta"]
+                for g in generators) or \
+            any(g["kind"] == "mumford"
+                and g["name"] not in (spec.get("mumford_meta") or {})
+                for g in generators):
+        raise Refuse(f"E2 {name}-enlarged: kind-tagged generators "
+                     f"{generators!r} do not match basis/kinds "
+                     f"{spec['basis']!r}")
     gamma = []
-    for bname in spec["basis"]:
-        want = selmer["d0_coords"] if bname == "D0" and \
-            "D0" not in spec["basis_coords"] else \
+    for gen in generators:
+        bname = gen["name"]
+        want = selmer["d0_coords"] if gen["kind"] == "D0" and \
+            bname not in spec["basis_coords"] else \
             spec["basis_coords"][bname]
         got = (sl.get("basis_coords") or {}).get(bname)
         if got != want or (sl.get("coords") or {}).get(bname) != want:
@@ -896,7 +1022,51 @@ def validate_enlarged(key, selmer_path, orbit_path, warnings):
                          "d/families/phi/coords/pairing disagrees "
                          "with spec table / sigma*coords "
                          f"({fams}, phi={phi}, {want_coords})")
+    mumford_meta = spec.get("mumford_meta") or {}
+    mumford = sl.get("mumford") or {}
+    if set(mumford) != set(mumford_meta):
+        raise Refuse(f"E1 {name}-enlarged: mumford generator set "
+                     f"{sorted(mumford)} != {sorted(mumford_meta)} "
+                     "(Mumford generator in orbit block / orbit "
+                     "divisor in mumford block / non-basis promotion "
+                     "all refuse here)")
+    for mname, meta in mumford_meta.items():
+        entry = mumford[mname]
+        want_coords = (spec["basis_coords"].get(mname)
+                       or spec["nonbasis_coords"].get(mname))
+        u, v, q = meta["u"], meta["v"], entry.get("q")
+        # Exact division re-checked from pins alone by integer
+        # convolution: v^2 - f_t = u*q, f_t coeffs [1] + [4]*(2t-1).
+        # Coords are not re-derived here (no local log in the
+        # generator); provenance is the artefact, cross-checked
+        # against the registry pins.
+        exact = (isinstance(q, list)
+                 and all(type(c) is int for c in q)
+                 and len(u) == meta["degree"] + 1 and u[-1] == 1
+                 and len(v) == meta["degree"] and v[-1] != 0
+                 and _poly_mul(u, q) == [
+                     a - b for a, b in zip(
+                         _poly_mul(v, v) + [0] * (2 * spec["t"]
+                                                  - len(_poly_mul(v, v))),
+                         [1] + [4] * (2 * spec["t"] - 1))])
+        if entry.get("u") != u or entry.get("v") != v or \
+                entry.get("coords") != want_coords or \
+                entry.get("pairing") != combo(selmer["cols"],
+                                              want_coords) or \
+                not exact:
+            raise Refuse(f"E1 {name}-enlarged: mumford {mname} "
+                         "u/v/coords/pairing/exact-division disagrees "
+                         f"with mumford_meta pins (deg {meta['degree']}, "
+                         f"coords {want_coords}); v sign flip and "
+                         "u/v drift refuse, never silently accept")
+    if "crack21_deg15" in mumford_meta and _contains_vector(
+            orbit, [0, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0]):
+        raise Refuse(f"E2 {name}-enlarged: crack21_deg15 wrong "
+                     "header coords [0, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0] "
+                     "present in artefact (swarm109 adjudicated "
+                     "vector is [0, 1, 0, 0, 0, 1, 1, 1, 0, 1, 0])")
     # Relations A/B in coords: sum over each family = d0Coords.
+    # Orbit divisors only -- Mumford generators never enter either sum.
     for fam in ("A", "B"):
         acc = [0] * s
         for dstr, (fams, _phi) in spec["orbit_meta"].items():
@@ -1255,11 +1425,15 @@ def enlarged_section(row):
     spec, sfx, s, d = row["spec"], row["spec"]["suffix"], row["s"], \
         row["spec"]["local_dim"]
     infix = spec["infix"]
-    fams = ", ".join(
-        b if b == "D0" else
-        f"{b} ({'/'.join(spec['orbit_meta'][b[1:]][0])}, "
-        f"phi={spec['orbit_meta'][b[1:]][1]})"
-        for b in spec["basis"])
+    def _annotate(gen):
+        if gen["kind"] == "D0":
+            return gen["name"]
+        if gen["kind"] == "orbit":
+            fams_, phi = spec["orbit_meta"][str(gen["d"])]
+            return f"{gen['name']} ({'/'.join(fams_)}, phi={phi})"
+        return (f"{gen['name']} (Mumford deg {gen['degree']}, "
+                f"u|v^2-f_{spec['t']} exact)")
+    fams = ", ".join(_annotate(g) for g in spec["generators"])
     out = [f"/-! ## Enlarged Gamma: {spec['display']} "
            f"(localDim {d}, s = {s}, kerSigmaDim = 0)\n"
            "    tag = im_eq_pi2Gamma_enlarged, q_computed = 0; "
@@ -1267,9 +1441,12 @@ def enlarged_section(row):
            "    Stage-1 not true-annihilator (see header ceilings). "
            "Basis-only\n"
            f"    Gamma_enlarged = <{', '.join(spec['basis'])}>; "
-           "non-basis orbit\n"
-           "    divisors are relation/calibration checks, not "
-           "generators. -/"]
+           + ("non-basis D33,D35,D36,crack21_deg15 are\n"
+              "    relation/calibration checks, not generators. -/"
+              if spec.get("mumford_meta") else
+              "non-basis orbit\n"
+              "    divisors are relation/calibration checks, not "
+              "generators. -/")]
     if not spec["reuse_sigma"]:
         out += ["", f"/-- Columns of \u03c3 at {spec['display']} "
                 "(enlarged row; no q export). -/",
@@ -1575,7 +1752,7 @@ def header_text(curves, warnings, enlarged=()):
         lines.append(f"    orbit verifier artefact sha256 = "
                      f"{r['orbit_sha256']} ({r['orbit_path']}; "
                      "independent verifier")
-        lines.append(f"    drafts/swarm105_orbit_cond2_verify.py, "
+        lines.append(f"    {spec.get('verifier_citation', 'drafts/swarm105_orbit_cond2_verify.py')}, "
                      f"mutations_rejected = {r['mutations_rejected']}),")
         lines.append("    tag = im_eq_pi2Gamma_enlarged, q_computed "
                      "= 0 (no q export,")
@@ -1609,6 +1786,26 @@ def header_text(curves, warnings, enlarged=()):
             lines.append("    cond2 halving fork retired for cond2 "
                          "(swarm103); do not quote the subset-diag")
             lines.append("    EXIT:4 as cond2 evidence either way.")
+        if spec.get("mumford_meta"):
+            lines.append("    depUsed = 0, certifyMode = "
+                         "certifyResult = 0, kerDim = kerDimUpper "
+                         "= 11,")
+            lines.append("    Basis D0,D3,D5,D6,D7,D9,D11,D12,D18 "
+                         "(orbit) + crack21_deg14 +")
+            lines.append("    crack24_deg14 (Mumford deg 14, "
+                         "u|v^2-f_18 exact); non-basis")
+            lines.append("    D33,D35,D36,crack21_deg15 are "
+                         "relation/calibration checks, not")
+            lines.append("    generators. verifier: OWED -- "
+                         "artefact generated from")
+            lines.append("    swarm111 recompute (producer "
+                         "self-checked only), row not quotable")
+            lines.append("    as PASS until independent verifier "
+                         "+ serialized Lean check land.")
+            lines.append("    Halving/diag lane retired for cond2 "
+                         "only if those gates pass;")
+            lines.append("    its caps/decisions are not altered "
+                         "by this row.")
     if warnings:
         lines.append("")
         lines.append("  GENERATOR WARNINGS (flagged, not silently "
@@ -1725,8 +1922,12 @@ def header_text(curves, warnings, enlarged=()):
                      "Coleman labelled;")
         lines.append("     closes nothing.")
         gate += 1
-    if enlarged:
-        _en = "/".join(r["spec"]["display"] for r in enlarged)
+    _en_plain = [r for r in enlarged
+                 if not r["spec"].get("mumford_meta")]
+    _en_mumford = [r for r in enlarged
+                   if r["spec"].get("mumford_meta")]
+    if _en_plain:
+        _en = "/".join(r["spec"]["display"] for r in _en_plain)
         lines.append(f"  {gate}. Enlarged {_en}: independent "
                      "verifier discharged")
         lines.append("     (drafts/swarm105_orbit_cond2_verify.py, "
@@ -1749,6 +1950,34 @@ def header_text(curves, warnings, enlarged=()):
                      "row after the serialized")
         lines.append("     Lean check + axioms gate on the enlarged "
                      "theorems.")
+        gate += 1
+    for r in _en_mumford:
+        lines.append(f"  {gate}. Enlarged {r['spec']['display']}: "
+                     "artefact generated from swarm111 recompute;")
+        lines.append("     independent verifier OWED (producer "
+                     "self-checked only), so this row")
+        lines.append("     is not quotable as PASS. Quotable form "
+                     "only, once verifier +")
+        lines.append("     serialized Lean check land: tag="
+                     "im_eq_pi2Gamma_enlarged, GRH=1,")
+        lines.append("     Stage-1. S1c Gamma_enlarged restatement "
+                     "(basis-only: t18")
+        lines.append("     <D0, D3, D5, D6, D7, D9, D11, D12, D18, "
+                     "crack21_deg14,")
+        lines.append("     crack24_deg14>; D33,D35,D36,"
+                     "crack21_deg15 are relation/calibration")
+        lines.append("     checks, not generators) and S1a remain "
+                     "labelled obligations;")
+        lines.append("     Coleman logs of the 11 basis generators, "
+                     "saturation beyond")
+        lines.append("     span-full, and delta_class/GRH removal "
+                     "are separate owed lanes.")
+        lines.append("     Size risk: 2048x37 enumerations; if the "
+                     "decide +kernel check")
+        lines.append("     OOMs/times out, split per-theorem/per-row "
+                     "or use a GHA heavy")
+        lines.append("     slot (main's call, caps frozen) -- do "
+                     "not retry the same shape.")
         gate += 1
     lines.append("  Until the gates clear, this file is a checked-shape "
                  "finite layer")
@@ -1850,6 +2079,26 @@ def render(curves, warnings, enlarged=()):
                     r["sigma_d0"] != base["sigma_d0"]:
                 raise Refuse(f"E3 {r['spec']['display']}-enlarged: sigmaCols/"
                              "sigmaD0 not byte-identical to landed row")
+    _existing_defs = set()
+    for c in curves:
+        _existing_defs |= {
+            f"sigmaCols{c['spec']['suffix']}",
+            f"sigmaD0_{c['spec']['suffix']}",
+            f"zero{c['spec']['local_dim']}",
+            f"pi2Gamma{c['spec']['suffix']}",
+            f"qSet{c['spec']['suffix']}",
+            f"testLabels{c['spec']['suffix']}"}
+    for r in enlarged:
+        if not r["spec"]["reuse_sigma"]:
+            _fresh = {f"sigmaCols{r['spec']['suffix']}",
+                      f"sigmaD0_{r['spec']['suffix']}",
+                      f"zero{r['spec']['local_dim']}"}
+            if _fresh & _existing_defs:
+                raise Refuse(
+                    f"E3 {r['spec']['display']}-enlarged: fresh defs "
+                    f"{sorted(_fresh & _existing_defs)} collide with "
+                    "an existing def in the same emit")
+            _existing_defs |= _fresh
     max_s = max([c["s"] for c in curves]
                 + [r["s"] for r in enlarged])
     parts = [header_text(curves, warnings, enlarged), ""]

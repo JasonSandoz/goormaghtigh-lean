@@ -1,0 +1,9 @@
+swarm112 C13 enlarged binding verifier (spec drafts/swarm112_c13_binding_audit.md section 3)
+independence: binding_only=1 imports_producer=0 math_verifier=drafts/swarm105_orbit_cond2_verify.py
+pins: math_verifier=5b123233684f math_artefact=fc476b7bc7db selmer_export=b7140d9146ae producer=1775a3f2d078 lean_bridge=afa126388405
+canonicalisation: sha256(newline-joined sorted 0/1 strings); reproduces swarm105 pi2/im_sigma hash 58a1840868d165dcb78c6b47db992480f91a05dd789f9bb3bbb7bfd3d023b900
+slice13: basis=D0,D5 span=2/2 pi2=4 im_sigma=4 pi2_eq_im=1 negative_control pi2_D0=2 extra_old=2 old_pi2Gamma13={0,sigmaD0}
+lean_binding=1 gamma_rows=2 sigma_cols=2 pi2_rows=4 im_rows=4 lean=drafts/swarm111_h2_stoll_cond2_bridge_enlarged_t18.lean
+wrote drafts/swarm112_c13_enlarged_binding_verify.json mutations_rejected=37
+Friction footer: C13 was left behind by a standard it helped set - t15 addendum left shared swarm105 slice 13 package-incomparable; this binds only, no coord re-derivation (copy would be common-mode). Rule: spec/land binding for every slice of a shared verifier in same round or name owed slices in RESULT. Ceilings GRH=1 Stage-1 omitted=[269] q_computed=0 delta_paid=0 closes=0; quotable only jointly with swarm105 EXIT:0 and Lean EXIT:0 + axioms gate; does not decide C13 primary/qSet row.
+RESULT swarm112_c13_enlarged_binding_verify span=2/2 basis=D0,D5 pi2=4 im_sigma=4 pi2_eq_im=1 lean_binding=1 mutations=37/37 GRH=1 stage1=1 omitted269=1 q_computed=0 delta_paid=0 closes=0 EXIT:0

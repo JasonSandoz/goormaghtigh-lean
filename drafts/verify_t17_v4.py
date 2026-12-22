@@ -3,8 +3,14 @@
 
 Exact divpoly rows (cert text contains "exact-component ideallog")
 require "Q_v[y]/(P)" + "exporter-asserted", must not claim Hensel,
-and skip Hensel re-search; shape/monic/separable/m<=4-at-2 and
-norm-square checks unchanged. Exactness stays exporter-asserted.
+and skip Hensel re-search; shape/monic/separable and norm-square
+checks unchanged. Route B (swarm112): v=2, m=5/6 allowed ONLY
+with that exact-component cert text; a Hensel cert at v=2, m>4
+is explicitly rejected and never falls through to the bounded
+Hensel re-search (its cap returns None at 8^6, which the
+`hensel is not False` check would pass vacuously; m5 Hensel is
+rejected too -- no exporter emits it). Exactness stays
+exporter-asserted.
 t17 ceiling: GRH-conditional, kerDim=5, isoUsed=2, quote
 kerDimUpper=7 (threshold 14, slack 9) until a v4 slot returns
 RESULT+JSON+this verifier PASS with isoUsed dropping; this
@@ -51,8 +57,9 @@ Checked exactly (F2 bit arithmetic, Fraction rationals, no floats):
   2 / Legendre 1 at odd v), certificate text matched to the
   actual valuation; quadpair {d,a,b} / divpoly {coeffs} --
   exact shape (no y0/fY0: never fabricated), d nonsquare in
-  Q_v, b != 0, P monic separable integer deg 3..6 (<=4 at 2,
-  exporter Hensel cap), norm of f(a+b*sqrt(d)) resp. f mod P
+  Q_v, b != 0, P monic separable integer deg 3..6 (at v=2,
+  m=5/6 exact-component cert only, Hensel cap m<=4 there),
+  norm of f(a+b*sqrt(d)) resp. f mod P
   recomputed exactly and required Q_v-square, divpoly Hensel
   certificate re-searched when the search space is small
   (8^m / v^m bounded); the square-in-extension certificate
@@ -902,9 +909,20 @@ def verify(data, canonical=False, allow_over_threshold=False,
                              f"be monic deg 3..6, got coeffs "
                              f"{coeffs!r:.80}"):
                 continue
-            rep.check(not (v == 2 and m > 4),
-                      f"localWitnesses[{i}] divpoly deg {m} at v=2: "
-                      "exporter Hensel cap is m<=4 there")
+            exact_cert = ("exact-component ideallog" in cert_text
+                          and "Q_v[y]/(P)" in cert_text
+                          and "exporter-asserted" in cert_text
+                          and "Hensel" not in cert_text)
+            if v == 2 and m > 4:
+                # Route B: exact-only at m5/6. Explicit reject for
+                # any other cert text (incl. Hensel): must not fall
+                # through to hensel_square_cert, whose cap returns
+                # None at 8^6 and would pass `is not False`.
+                rep.check(exact_cert,
+                          f"localWitnesses[{i}] divpoly deg {m} at "
+                          "v=2: exact-component cert only "
+                          "(exporter Hensel cap is m<=4 there; "
+                          "Hensel cert explicitly rejected)")
             deriv = [coeffs[k] * k for k in range(1, m + 1)]
             rep.check(poly_resultant(coeffs, deriv) != 0,
                       f"localWitnesses[{i}] divpoly P not separable")
@@ -914,7 +932,7 @@ def verify(data, canonical=False, allow_over_threshold=False,
             rep.check(is_square_qp(norm, v),
                       f"localWitnesses[{i}] (v={v}, coeffs="
                       f"{coeffs}): norm of f mod P is not a Q_{v} "
-                      "square; Hensel certificate cannot hold")
+                      "square; square certificate cannot hold")
             if "exact-component ideallog" in cert_text:
                 rep.check("Q_v[y]/(P)" in cert_text
                           and "exporter-asserted" in cert_text
@@ -923,6 +941,9 @@ def verify(data, canonical=False, allow_over_threshold=False,
                           "exact-component cert must state "
                           "Q_v[y]/(P) + exporter-asserted and must "
                           f"not claim Hensel, got {cert_text!r:.80}")
+            elif v == 2 and m > 4:
+                pass  # explicit exact-only gate above already errored;
+                # no Hensel re-search fall-through (None vacuity)
             else:
                 hensel = hensel_square_cert(coeffs, R, v)
                 rep.check(hensel is not False,
@@ -1272,6 +1293,59 @@ def self_test():
         "Hensel; exporter-asserted")
     exact_mutated("exact cert missing Q_v[y]/(P) rejected",
         "exact-component ideallog, exporter-asserted")
+    # Route B m5/m6 at v=2 (t=5 fixture f): coeffs constructed and
+    # norm-square verified here in exact arithmetic before pinning
+    # (m5 norm 257, m6 norm 7769, both 1 mod 8 Q_2 squares).
+    routeb_coeffs = {5: [0, 1, 0, 0, 0, 1],
+                     6: [1, 0, 0, 0, 0, 0, 1]}
+    routeb_norms = {5: 257, 6: 7769}
+    for m_rb, coeffs_rb in routeb_coeffs.items():
+        R_rb = poly_mod([1] + [4] * (2 * 5 - 1), coeffs_rb)
+        expect(f"routeb m{m_rb} fixture norm {routeb_norms[m_rb]} "
+               "is Q_2 square, P separable",
+               poly_resultant(coeffs_rb, R_rb) == routeb_norms[m_rb]
+               and is_square_qp(routeb_norms[m_rb], 2)
+               and poly_resultant(
+                   coeffs_rb,
+                   [coeffs_rb[k] * k
+                    for k in range(1, m_rb + 1)]) != 0)
+    # m6 bounded Hensel re-search returns None (8^6 > cap): the
+    # vacuity the explicit gate must not let through
+    R_m6 = poly_mod([1] + [4] * (2 * 5 - 1), routeb_coeffs[6])
+    expect("routeb m6 hensel_square_cert is None (cap vacuity)",
+           hensel_square_cert(routeb_coeffs[6], R_m6, 2) is None)
+
+    def routeb_export(m_rb, text):
+        mut = copy.deepcopy(fam_export)
+        mut["localWitnesses"][2] = {
+            "v": 2, "family": "divpoly",
+            "coeffs": routeb_coeffs[m_rb],
+            "squareCertificate": text}
+        return mut
+
+    exact_text = ("f mod P square in Q_v[y]/(P), "
+                  "exact-component ideallog, exporter-asserted")
+    hensel_text = ("f mod P square in Q_v[y]/(P), "
+                   "Hensel; exporter-asserted")
+    expect("routeb m5 exact accepted",
+           not verify(routeb_export(5, exact_text)).errors)
+    expect("routeb m6 exact accepted",
+           not verify(routeb_export(6, exact_text)).errors)
+    for m_rb in (5, 6):
+        rep_rb = verify(routeb_export(m_rb, hensel_text))
+        expect(f"routeb m{m_rb} Hensel rejected (explicit gate)",
+               bool(rep_rb.errors)
+               and any("exact-component cert only" in e
+                       for e in rep_rb.errors))
+    expect("routeb m5 exact missing exporter-asserted rejected",
+           bool(verify(routeb_export(
+               5, "f mod P square in Q_v[y]/(P), "
+                  "exact-component ideallog")).errors))
+    expect("routeb m6 exact claiming Hensel rejected",
+           bool(verify(routeb_export(
+               6, "f mod P square in Q_v[y]/(P), "
+                  "exact-component ideallog, "
+                  "Hensel; exporter-asserted")).errors))
     fam_mutated("iso exponents all zero",
                 lambda m: m["localWitnesses"][4].update(
                     poolExponents=[0, 0, 0]))

@@ -1,0 +1,13 @@
+swarm112 t18 enlarged independent verifier (spec drafts/swarm112_t18_verifier_spec.md)
+independence: ast_guard=1 imports_producer=0 imported_modules=ast,copy,fractions,hashlib,json,os,sys
+pins: selmer=4ae025ab3243 producer=bfc8839c707b lean=afa126388405
+canonicalisation: sha256(json.dumps(sorted enumeration, default separators).encode utf-8); reproduces producer pi2/im_sigma hash a5bacb3458c1620a5bb47fb7a76067bb5b1cd99cc802c46c080ac9691c37d71b
+ambient: amb_dim=48 rank_Aamb=37 ambiguity_dim=11 ker_Aamb_subset_ker_P=1 pairing_well_defined=1
+local_log_selftests=1 basis_reps=36 unit_squares=8 multiplicativity=4 (1+z)^2=0
+orbit_exact=11/11 relations_A_B=1 local_sensitivity=11/11
+mumford_exact=3/3 separable=3/3 norm_square=3/3 crack24_norm=11677227265391080761=3417195819^2 crack24_c11=1
+span_enlarged=11/11 span_without_crack24=10 pi2=2048 im_sigma=2048 pi2_eq_im=1 cond1=1 negative_controls pi2_D0=2 pi2_span10=1024
+coords_recomputed=15/15 D0_calibration=1 ambiguity_dim=11 lean_binding=1 gamma_rows=11 sigma_cols=11 pi2_rows=2048 im_rows=2048
+wrote drafts/swarm112_t18_enlarged_independent_verify.json mutations_rejected=136
+Friction footer: producer artefact carries everything except independence; guard is coords recomputed from pinned (u,v)/orbit data with disjoint implementations, artefact values only as claims, AST import guard in-code, Lean-literal binding so the claim attaches to the bridge file, not JSON. Ceilings GRH=1 Stage-1 q_computed=0 delta_paid=0 closes=0; quotable only jointly with Lean EXIT:0 + axioms gate.
+RESULT swarm112_t18_enlarged_independent_verify basis=11 span=11/11 span_without_crack24=10 crack24_c11=1 mumford_exact=3/3 orbit_exact=11/11 coords_recomputed=15/15 pi2=2048 im_sigma=2048 pi2_eq_im=1 cond1=1 lean_binding=1 imports_producer=0 mutations=136/136 GRH=1 stage1=1 q_computed=0 delta_paid=0 closes=0 EXIT:0

@@ -8,8 +8,8 @@ State quotable whole: t17 Branch A GRH-conditional, kerDim=5,
 kerDimUpper=7, isoUsed=2, threshold=14, slack=9 (honest B=7
 vs kerDimUpper), cond1=1, delta_class<=7 open. v4 exporter
 (drafts/t17_selmer_fast_v4.gp, exact-component ideallog cert,
-Hensel first pass, exact only p=2 Hensel-fail, cap 120 exact
-tests) toy PASS; production not run, no v4 JSON.
+Hensel first pass, exact p=2 Hensel-fail + m5/6 exact-only
+Route B, exact cap env default 120) toy PASS.
 
 GATE (fail closed): drafts/verify_t17_v4.py landed with the
 exact-component branch; its sha256 is pinned below
@@ -50,6 +50,37 @@ genuine_routeA_closed (controls 7/7, exactCertAccepted=0) /
 bug_localised_production_shape (any control rejects) /
 unexpected_exact_accept. Dispatch: same heavy-slot command with
 args="--run-diag-slot" (caps unchanged 120/900/300, inner1500).
+NOTE post-Route-B exporter: diag mode now also enters the m5
+pool at cap120 (truncates, exactCapHit=1), so the diag verdict
+semantics above describe the pre-Route-B pin that produced the
+precondition verdict; do not re-run diag to re-derive it.
+
+Route B (swarm112 prep, precondition diag verdict
+genuine_routeA_closed ONLY): exporter p=2 m5/6 exact-only (no
+Hensel there), controls + exactDiag logging permanent in every
+mode, exact error containment (sentinel -1, exactErrors token).
+Exact cap env T17V4_EXACT_CAP default 120 NOT raised by prep;
+--run-slot/--run-diag-slot scrub it (=>120), --run-routeb-slot
+sets T17V4_EXACT_CAP=400 in the driver (single source, no env
+inheritance). Dispatching Route B at 400 is the explicit
+Jason/main decision; this file authorises no dispatch.
+accept() (all modes) requires controls 7/7, exactDiag lines ==
+exactTests, exactCap token == mode cap, exactCapHit/exactErrors
+tokens present. Route B ok=1 only on routeb_discharged
+(isoUsed=0, kerDimUpper=kerDim, gate=PASS_threshold, span
+16/16, exactCertAccepted>=1 quoted, exactTests<=400,
+verifier PASS 0 errors no ALGEBRAIC-B2a, fresh JSON, no iso
+keys/witnesses, exact witness shape); otherwise ok=0 with
+finding= routeb_exhausted_lt2 (capHit=0, exactErrors=0,
+controls 7/7, m5 tried=972 + m6 tried=2916, <2 accepts; only
+this triggers kill) / routeb_truncated_cap (capHit=1, proves
+nothing beyond truncation) / routeb_partial1 (isoUsed=1,
+kerDimUpper=6; re-price, no auto tranche) / routeb_incomplete
+(exactErrors>0, controls !=7/7, diag mismatch, verifier fail,
+or unclassified acceptance failure). Frozen otherwise:
+toy120/exporter900/verifier300, inner1500, timeout60, ref
+Goormaghtigh.goormaghtigh_conjecture.R1.H2, RESULT+EXIT in
+slot.log or vacuous. --print-routeb prints the dispatch line.
 
 Exit: 0 ok, 2 refusal, 1 slot failure. RESULT last always.
 """
@@ -69,10 +100,10 @@ ROOT = Path(__file__).resolve().parent.parent
 EXPORTER = ROOT / "drafts" / "t17_selmer_fast_v4.gp"
 VERIFIER = ROOT / "drafts" / "verify_t17_v4.py"
 OUT = ROOT / "drafts" / "t17_selmer_fast_v4.json"
-EXPORTER_PIN = ("d54c274906f47c57b9205fa7c9f7ece5d2034010"
-                "7bbdfc283fbd7ac18605a1d6")
-VERIFIER_PIN = ("a4d4c2c73ddbb0ffa1f1f0f292646a2e759fc3df"
-                "69248dfdbc8ec4dffee84ddb")
+EXPORTER_PIN = ("6bd5c2972a333101e56754bd05c7f6b4f9354a99"
+                "75de603f8aa9ac775174b046")
+VERIFIER_PIN = ("39665be95cf2561bd7619ce4f9d17d42b327c7b6"
+                "66bddf18cd320ee537e6ecb4")
 TOY_CAP, EXPORTER_CAP, VERIFIER_CAP = 120, 900, 300
 
 
@@ -107,7 +138,14 @@ def gate():
 
 
 def run(cmd, cap, env=None):
-    e = dict(os.environ, **(env or {}))
+    # env value None deletes the key: driver is the single source
+    # for T17V4_* (no inheritance from workflow/shell env)
+    e = dict(os.environ)
+    for k, v in (env or {}).items():
+        if v is None:
+            e.pop(k, None)
+        else:
+            e[k] = v
     p = subprocess.run(cmd, cwd=ROOT, env=e, timeout=cap,
                        stdin=subprocess.DEVNULL,
                        capture_output=True, text=True)
@@ -130,10 +168,11 @@ def iget(f, k):
         return None
 
 
-def accept(f, data, exp_out, ver_out):
+def accept(f, data, exp_out, ver_out, cap=120):
     """Return list of acceptance failures ([] = isoUsed=0 success).
     f: parsed exporter RESULT dict; data: parsed v4 JSON;
-    exp_out/ver_out: exporter/verifier stdout."""
+    exp_out/ver_out: exporter/verifier stdout; cap: exact cap the
+    mode set (120 default/run-slot, 400 Route B)."""
     bad = []
     def req(cond, msg):
         if not cond:
@@ -159,9 +198,23 @@ def accept(f, data, exp_out, ver_out):
     req(iget(f, "depUsed") is not None
         and iget(f, "depUsed") >= 0, "depUsed absent")
     req(iget(f, "exactTests") is not None
-        and 1 <= iget(f, "exactTests") <= 120, "exactTests")
+        and 1 <= iget(f, "exactTests") <= cap, "exactTests")
     req(iget(f, "exactMs") is not None
         and iget(f, "exactMs") >= 0, "exactMs absent")
+    req(iget(f, "exactCap") == cap,
+        f"exactCap token !={cap}")
+    req(iget(f, "exactCapHit") in (0, 1),
+        "exactCapHit token absent")
+    req(iget(f, "exactErrors") is not None
+        and iget(f, "exactErrors") >= 0,
+        "exactErrors token absent")
+    req(iget(f, "exactControlTests") == 7
+        and iget(f, "exactControlAccepted") == 7,
+        "controls !=7/7")
+    diag_lines = sum(1 for ln in exp_out.splitlines()
+                     if ln.startswith("exactDiag "))
+    req(diag_lines == iget(f, "exactTests"),
+        f"exactDiag lines {diag_lines}!=exactTests")
     req(f.get("json") == "drafts/t17_selmer_fast_v4.json",
         "json path")
     req("iso-completing" not in exp_out, "iso-completing line")
@@ -207,60 +260,82 @@ def accept(f, data, exp_out, ver_out):
     return bad
 
 
-def run_slot():
+def _slot(mode, exporter_env, finish):
+    """Toy gate + exporter + fresh JSON + verifier, then
+    finish(f, data, exp_out, ver_out) -> (ok, fail, extra).
+    exporter_env is the ONLY T17V4_* source (None scrubs)."""
     bad = gate()
     if bad:
-        result("run-slot", 0, bad)
+        result(mode, 0, bad)
         return 2
     gp = shutil.which("gp")
     if not gp:
-        result("run-slot", 0, "gp not on PATH")
+        result(mode, 0, "gp not on PATH")
         return 2
     rc, out = run([gp, "-q", str(EXPORTER.relative_to(ROOT))],
-                  TOY_CAP, {"T17V4_TOY": "1"})
+                  TOY_CAP, {"T17V4_TOY": "1",
+                            "T17V4_DIAG": None,
+                            "T17V4_EXACT_CAP": None})
     if rc != 0 or "RESULT t17_v4_toy pass=1" not in out \
             or "stage " in out:
-        result("run-slot", 0, f"toy gate rc={rc}")
+        result(mode, 0, f"toy gate rc={rc}")
         return 1
     if OUT.exists():
         OUT.unlink()  # exporter rm -f's too; stale JSON must not pass
     rc, out = run([gp, "-q", str(EXPORTER.relative_to(ROOT))],
-                  EXPORTER_CAP)
+                  EXPORTER_CAP, exporter_env)
     f = parse_result(out)
     if rc != 0 or f is None:
-        result("run-slot", 0, f"exporter rc={rc} result={bool(f)}")
+        result(mode, 0, f"exporter rc={rc} result={bool(f)}")
         return 1
     if not OUT.exists():
-        result("run-slot", 0, "JSON absent")
+        result(mode, 0, "JSON absent")
         return 1
     print(f"json sha256={sha256(OUT)}", flush=True)
     try:
         data = json.loads(OUT.read_text())
     except (OSError, ValueError) as e:
-        result("run-slot", 0, f"JSON unparsable {e}")
+        result(mode, 0, f"JSON unparsable {e}")
+        return 1
+    if data.get("t") != 17:
+        result(mode, 0, "json t!=17")
         return 1
     rc, vout = run([sys.executable,
                     str(VERIFIER.relative_to(ROOT)),
                     str(OUT.relative_to(ROOT))], VERIFIER_CAP)
     if rc != 0:
-        result("run-slot", 0, f"verifier rc={rc}")
+        result(mode, 0, f"verifier rc={rc}")
         return 1
-    bad = accept(f, data, out, vout)
-    if bad:
-        result("run-slot", 0, "acceptance " + ";".join(bad))
-        return 1
-    exact_rows = sum(
-        1 for w in data.get("localWitnesses", [])
-        if "exact-component ideallog"
-        in str(w.get("squareCertificate", "")))
-    result("run-slot", 1,
-           extra=f" kerDim={f['kerDim']} isoUsed=0"
-                 f" exactCertAccepted={f['exactCertAccepted']}"
-                 f" exactRows={exact_rows}"
-                 f" exactTests={f['exactTests']}"
-                 f" exactMs={f['exactMs']}"
-                 f" depUsed={f['depUsed']} GRH=1")
-    return 0
+    ok, fail, extra = finish(f, data, out, vout)
+    result(mode, ok, fail, extra=extra)
+    return 0 if ok else 1
+
+
+def _exact_rows(data):
+    return sum(1 for w in data.get("localWitnesses", [])
+               if "exact-component ideallog"
+               in str(w.get("squareCertificate", "")))
+
+
+def run_slot():
+    def finish(f, data, out, vout):
+        bad = accept(f, data, out, vout, cap=120)
+        if bad:
+            return 0, "acceptance " + ";".join(bad), ""
+        return 1, "none", (
+            f" kerDim={f['kerDim']} isoUsed=0"
+            f" exactCertAccepted={f['exactCertAccepted']}"
+            f" exactRows={_exact_rows(data)}"
+            f" exactTests={f['exactTests']}"
+            f" exactMs={f['exactMs']}"
+            f" exactCap={f['exactCap']}"
+            f" exactCapHit={f['exactCapHit']}"
+            f" exactErrors={f['exactErrors']}"
+            f" control={f['exactControlAccepted']}/7"
+            f" depUsed={f['depUsed']} GRH=1")
+    return _slot("run-slot",
+                 {"T17V4_TOY": None, "T17V4_DIAG": None,
+                  "T17V4_EXACT_CAP": None}, finish)
 
 
 def diag_accept(f, exp_out, ver_out):
@@ -276,6 +351,12 @@ def diag_accept(f, exp_out, ver_out):
     acc = iget(f, "exactCertAccepted")
     req(tests is not None and 1 <= tests <= 120, "exactTests")
     req(ms is not None and ms >= 0, "exactMs<0/absent")
+    req(iget(f, "exactCap") == 120, "exactCap token !=120")
+    req(iget(f, "exactCapHit") in (0, 1),
+        "exactCapHit token absent")
+    req(iget(f, "exactErrors") is not None
+        and iget(f, "exactErrors") >= 0,
+        "exactErrors token absent")
     req(ctl == 7, f"exactControlTests={ctl}!=7")
     req(ctl_ok is not None and 0 <= ctl_ok <= 7,
         "exactControlAccepted absent")
@@ -307,62 +388,89 @@ def diag_accept(f, exp_out, ver_out):
 
 
 def run_diag_slot():
-    bad = gate()
-    if bad:
-        result("run-diag-slot", 0, bad)
-        return 2
-    gp = shutil.which("gp")
-    if not gp:
-        result("run-diag-slot", 0, "gp not on PATH")
-        return 2
-    rc, out = run([gp, "-q", str(EXPORTER.relative_to(ROOT))],
-                  TOY_CAP, {"T17V4_TOY": "1"})
-    if rc != 0 or "RESULT t17_v4_toy pass=1" not in out \
-            or "stage " in out:
-        result("run-diag-slot", 0, f"toy gate rc={rc}")
-        return 1
-    if OUT.exists():
-        OUT.unlink()
-    rc, out = run([gp, "-q", str(EXPORTER.relative_to(ROOT))],
-                  EXPORTER_CAP, {"T17V4_DIAG": "1"})
-    f = parse_result(out)
-    if rc != 0 or f is None:
-        result("run-diag-slot", 0,
-               f"exporter rc={rc} result={bool(f)}")
-        return 1
-    if not OUT.exists():
-        result("run-diag-slot", 0, "JSON absent")
-        return 1
-    print(f"json sha256={sha256(OUT)}", flush=True)
-    try:
-        data = json.loads(OUT.read_text())
-    except (OSError, ValueError) as e:
-        result("run-diag-slot", 0, f"JSON unparsable {e}")
-        return 1
-    if data.get("t") != 17:
-        result("run-diag-slot", 0, "json t!=17")
-        return 1
-    rc, vout = run([sys.executable,
-                    str(VERIFIER.relative_to(ROOT)),
-                    str(OUT.relative_to(ROOT))], VERIFIER_CAP)
-    if rc != 0:
-        result("run-diag-slot", 0, f"verifier rc={rc}")
-        return 1
-    bad, verdict, reasons = diag_accept(f, out, vout)
-    if bad:
-        result("run-diag-slot", 0, "diag " + ";".join(bad))
-        return 1
-    result("run-diag-slot", 1,
-           extra=f" verdict={verdict}"
+    def finish(f, data, out, vout):
+        bad, verdict, reasons = diag_accept(f, out, vout)
+        if bad:
+            return 0, "diag " + ";".join(bad), ""
+        return 1, "none", (
+            f" verdict={verdict}"
+            f" kerDim={f.get('kerDim')}"
+            f" kerDimUpper={f.get('kerDimUpper')}"
+            f" isoUsed={f.get('isoUsed')}"
+            f" exactCertAccepted={f['exactCertAccepted']}"
+            f" exactTests={f['exactTests']}"
+            f" exactMs={f['exactMs']}"
+            f" exactCap={f['exactCap']}"
+            f" exactCapHit={f['exactCapHit']}"
+            f" exactErrors={f['exactErrors']}"
+            f" control={f['exactControlAccepted']}/7"
+            f" reasons={reasons} GRH=1 closes=0")
+    return _slot("run-diag-slot",
+                 {"T17V4_TOY": None, "T17V4_DIAG": "1",
+                  "T17V4_EXACT_CAP": None}, finish)
+
+
+def routeb_classify(f, data, exp_out, ver_out):
+    """(finding, acceptance failures). ok iff discharged.
+    Precedence: discharged > incomplete (errors/controls/diag/
+    verifier) > partial1 > truncated_cap > exhausted_lt2 >
+    incomplete fallback. Only exhausted_lt2 triggers kill."""
+    bad = accept(f, data, exp_out, ver_out, cap=400)
+    if not bad:
+        return "routeb_discharged", bad
+    tests = iget(f, "exactTests")
+    diag_lines = sum(1 for ln in exp_out.splitlines()
+                     if ln.startswith("exactDiag "))
+    incomplete = (
+        (iget(f, "exactErrors") or 0) > 0
+        or iget(f, "exactControlTests") != 7
+        or iget(f, "exactControlAccepted") != 7
+        or diag_lines != tests
+        or re.search(r": PASS \(0 errors, \d+ warnings\)",
+                     ver_out) is None
+        or "ERROR:" in ver_out)
+    if incomplete:
+        return "routeb_incomplete", bad
+    if iget(f, "isoUsed") == 1 and iget(f, "kerDimUpper") == 6:
+        return "routeb_partial1", bad
+    if iget(f, "exactCapHit") == 1:
+        return "routeb_truncated_cap", bad
+    if (iget(f, "exactCapHit") == 0
+            and iget(f, "exactErrors") == 0
+            and (iget(f, "exactCertAccepted") or 0) < 2
+            and re.search(r"v=2 divpoly m=5 tried=972\b",
+                          exp_out)
+            and re.search(r"v=2 divpoly m=6 tried=2916\b",
+                          exp_out)):
+        return "routeb_exhausted_lt2", bad
+    return "routeb_incomplete", bad
+
+
+def run_routeb_slot():
+    def finish(f, data, out, vout):
+        finding, bad = routeb_classify(f, data, out, vout)
+        ok = 1 if finding == "routeb_discharged" else 0
+        extra = (f" finding={finding}"
                  f" kerDim={f.get('kerDim')}"
                  f" kerDimUpper={f.get('kerDimUpper')}"
                  f" isoUsed={f.get('isoUsed')}"
-                 f" exactCertAccepted={f['exactCertAccepted']}"
-                 f" exactTests={f['exactTests']}"
-                 f" exactMs={f['exactMs']}"
-                 f" control={f['exactControlAccepted']}/7"
-                 f" reasons={reasons} GRH=1 closes=0")
-    return 0
+                 f" exactCertAccepted={f.get('exactCertAccepted')}"
+                 f" exactRows={_exact_rows(data)}"
+                 f" exactTests={f.get('exactTests')}"
+                 f" exactMs={f.get('exactMs')}"
+                 f" exactCap={f.get('exactCap')}"
+                 f" exactCapHit={f.get('exactCapHit')}"
+                 f" exactErrors={f.get('exactErrors')}"
+                 f" control={f.get('exactControlAccepted')}/7"
+                 f" depUsed={f.get('depUsed')}"
+                 + ("" if ok else
+                    " acceptance=" + ";".join(bad))
+                 + " GRH=1 closes=0")
+        return ok, "none" if ok else finding, extra
+    # cap 400 set here only; dispatch itself is Jason/main's call
+    return _slot("run-routeb-slot",
+                 {"T17V4_TOY": None, "T17V4_DIAG": None,
+                  "T17V4_EXACT_CAP": "400"}, finish)
 
 
 def self_test():
@@ -378,7 +486,9 @@ def self_test():
             "certOk=1 certifyMode=0 certifyResult=0 "
             "sigma_rank=35/35 cond1=1 g0ok=1 isoUsed=0 "
             "depUsed=0 exactCertAccepted=2 exactTests=40 "
-            "exactMs=123 json=drafts/t17_selmer_fast_v4.json\n")
+            "exactMs=123 exactControlTests=7 "
+            "exactControlAccepted=7 exactErrors=0 exactCap=120 "
+            "exactCapHit=0 json=drafts/t17_selmer_fast_v4.json\n")
     f = parse_result(fake)
     data = {"t": 17, "isoUsed": 0, "kerDim": 5,
             "kerDimUpper": 5, "depUsed": 0,
@@ -392,7 +502,9 @@ def self_test():
                     "f mod P square in Q_v[y]/(P), "
                     "exact-component ideallog, "
                     "exporter-asserted"}]}
-    exp = "place v=2 span=16/16\n" + fake
+    exp = ("place v=2 span=16/16\n"
+           + "exactDiag tag=control m=3 out=1 reason=accept "
+             "comps=[] v2NormA=0 ms=1\n" * 40 + fake)
     ver = "drafts/t17_selmer_fast_v4.json: PASS (0 errors, 2 warnings)\n"
     assert accept(f, data, exp, ver) == []
     muts = [
@@ -403,6 +515,9 @@ def self_test():
         (f, data, exp + "iso-completing\n", ver),
         (f, data, exp, ver + "warning: ALGEBRAIC-B2a\n"),
         (f, data, exp, ver.replace("0 errors", "1 errors")),
+        (dict(f, exactControlAccepted="6"), data, exp, ver),
+        (dict(f, exactCap="400"), data, exp, ver),
+        (f, data, exp.replace("exactDiag", "x", 1), ver),
     ]
     for mf, md, me, mv in muts:
         assert accept(mf, md, me, mv), "mutation accepted"
@@ -434,9 +549,56 @@ def self_test():
                      (dict(df, exactMs="-1"), diag_lines),
                      (df, diag_lines.replace("exactDiag", "x", 1))):
         assert diag_accept(mf, mout, ver)[0], "diag mutation ok"
+    # Route B: discharged fixture + finding classification
+    def rb_exp(tests, extra=""):
+        return ("place v=2 span=16/16\n" + extra
+                + "exactDiag tag=routeb_m5 m=5 out=0 "
+                  "reason=unit_class comps=[] v2NormA=0 ms=1\n"
+                * tests)
+    rf = dict(f, exactCap="400", exactTests="330")
+    rexp = rb_exp(330)
+    assert accept(rf, data, rexp, ver, cap=400) == []
+    assert routeb_classify(rf, data, rexp, ver)[0] == \
+        "routeb_discharged"
+    # mutations: exactTests=401 / exactCap=120 / controls 6/7
+    mf = dict(rf, exactTests="401")
+    assert accept(mf, data, rb_exp(401), ver, cap=400)
+    assert routeb_classify(mf, data, rb_exp(401), ver)[0] != \
+        "routeb_discharged"
+    mf = dict(rf, exactCap="120")
+    assert accept(mf, data, rexp, ver, cap=400)
+    assert routeb_classify(mf, data, rexp, ver)[0] != \
+        "routeb_discharged"
+    mf = dict(rf, exactControlAccepted="6")
+    assert accept(mf, data, rexp, ver, cap=400)
+    assert routeb_classify(mf, data, rexp, ver)[0] == \
+        "routeb_incomplete"
+    # findings: truncated / incomplete(errors) / partial / exhausted
+    tried = ("v=2 divpoly m=5 tried=972 normpass=80\n"
+             "v=2 divpoly m=6 tried=2916 normpass=200\n")
+    ff = dict(rf, isoUsed="2", kerDimUpper="7",
+              exactCertAccepted="1", exactCapHit="1")
+    assert routeb_classify(ff, data, rb_exp(330, tried),
+                           ver)[0] == "routeb_truncated_cap"
+    assert routeb_classify(dict(ff, exactErrors="1"), data,
+                           rb_exp(330, tried), ver)[0] == \
+        "routeb_incomplete"
+    assert routeb_classify(
+        dict(ff, isoUsed="1", kerDimUpper="6",
+             exactCapHit="0"), data, rb_exp(330), ver)[0] == \
+        "routeb_partial1"
+    assert routeb_classify(
+        dict(ff, exactCapHit="0", exactCertAccepted="1"),
+        data, rb_exp(330, tried), ver)[0] == \
+        "routeb_exhausted_lt2"
+    # exhausted needs both tried lines: m6 short => not exhausted
+    assert routeb_classify(
+        dict(ff, exactCapHit="0", exactCertAccepted="0"),
+        data, rb_exp(330, tried.replace("2916", "2000")),
+        ver)[0] != "routeb_exhausted_lt2"
     result("self-test", 1,
            extra=f" mutations={2 + len(muts) + 1} gate_checked=1"
-                 f" diag_fixtures=5")
+                 f" diag_fixtures=5 routeb_fixtures=9")
     return 0
 
 def main():
@@ -446,7 +608,9 @@ def main():
     ap.add_argument("--self-test", action="store_true")
     ap.add_argument("--run-slot", action="store_true")
     ap.add_argument("--run-diag-slot", action="store_true")
+    ap.add_argument("--run-routeb-slot", action="store_true")
     ap.add_argument("--print-diag", action="store_true")
+    ap.add_argument("--print-routeb", action="store_true")
     a = ap.parse_args()
     if a.self_test:
         return self_test()
@@ -454,14 +618,19 @@ def main():
         return run_slot()
     if a.run_diag_slot:
         return run_diag_slot()
-    mode = ("print-diag" if a.print_diag else
+    if a.run_routeb_slot:
+        return run_routeb_slot()
+    mode = ("print-routeb" if a.print_routeb else
+            "print-diag" if a.print_diag else
             "print" if a.print_ else "check")
     bad = gate()
     if bad:
         result(mode, 0, bad)
         return 2
-    if a.print_ or a.print_diag:
-        slot_args = "--run-diag-slot" if a.print_diag else "--run-slot"
+    if a.print_ or a.print_diag or a.print_routeb:
+        slot_args = ("--run-routeb-slot" if a.print_routeb else
+                     "--run-diag-slot" if a.print_diag
+                     else "--run-slot")
         print("gh workflow run heavy-slot.yml \\\n"
               "  --ref Goormaghtigh.goormaghtigh_conjecture.R1.H2 \\\n"
               "  -f kind=python -f target=drafts/t17_v4_dispatch.py \\\n"
@@ -483,3 +652,10 @@ if __name__ == "__main__":
 #   refuses; acceptance fields parsed from RESULT, never EXIT.
 # - Measure: next artefact = verify_t17_v4.py + pin + slot
 #   RESULT isoUsed=0, 0 new t17 dispatch sheets.
+# - Friction (2026-12-21 swarm112 Route B prep): cap400 must
+#   exist as a mode without pre-empting Jason's dispatch call,
+#   so cap is driver-set env (default 120 scrubbed in other
+#   modes) and finding classes separate truncated/incomplete
+#   from exhausted -- only exhausted_lt2 may trigger kill.
+#   GP top-level error() does not stop file reading, hence
+#   exporter invalid-cap RESULT FAIL + quit(1).
