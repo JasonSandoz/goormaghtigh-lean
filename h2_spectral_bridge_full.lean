@@ -3141,13 +3141,6 @@ structure BridgeInputs where
   curve_B : ∀ s : RawSol, s.y % 12 = 8 →
     82 / 10 ≤ Real.log s.y →
     (s.t = 7 ∨ s.t = 13 ∨ s.t = 19) → False
-  /-- Branch B, bounded y: y ≡ 8 (mod 12), log y < 8.2
-  (so y ≲ 3641), 7 ≤ t ≤ 21, t ≡ 1 (mod 6) from leaf H2.
-  Finite base range; discharge by frontier-style computation
-  extended to ~3641 or by curve_B with a sharper tail. -/
-  curve_B_small : ∀ s : RawSol, s.y % 12 = 8 →
-    Real.log s.y < 82 / 10 → 7 ≤ s.t → s.t ≤ 21 →
-    s.t % 6 = 1 → False
 
 /-! ## 2. y % 12 = 4 exclusion (proved here, modulo inputs)
 
@@ -3291,6 +3284,76 @@ theorem log_ge_of_gt_4096 (s : RawSol) (hy : 4096 < s.y) :
     Real.log_le_log (by norm_num) (by exact_mod_cast hy.le)
   linarith
 
+/-- `geomMod y p n = (1 + y + … + y^(n-1)) % p`, computed by
+append-recursion so the kernel `decide` below stays in `ℕ`. -/
+def geomMod (y p : ℕ) : ℕ → ℕ
+  | 0 => 0
+  | n + 1 => (geomMod y p n + y ^ n) % p
+
+theorem geomMod_modEq (y p n : ℕ) :
+    geomMod y p n ≡ ∑ i ∈ Finset.range n, y ^ i [MOD p] := by
+  induction n with
+  | zero =>
+    simp only [geomMod, Finset.range_zero, Finset.sum_empty]
+    exact Nat.ModEq.refl 0
+  | succ n ih =>
+    have h : geomMod y p (n + 1) ≡ geomMod y p n + y ^ n [MOD p] :=
+      Nat.mod_modEq _ _
+    rw [Finset.sum_range_succ]
+    exact h.trans (ih.add_right _)
+
+set_option maxRecDepth 100000 in
+/-- Finite kill: every `y = 12k + 8 ≤ 4088`, `t ∈ {7, 13, 19}` is
+killed modulo some prime `p ∈ {5, 7, 11, 13, 17, 19, 23, 29, 31,
+37, 43}`: `4 * R_{2t}(y)` is never `r^2 + 3` mod `p`. -/
+theorem finite_kill_curve_B_small :
+    ∀ k < 341, ∀ t ∈ [7, 13, 19],
+      ∃ p ∈ [5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 43],
+        ∀ r < p,
+          (r * r + 3) % p ≠ (4 * geomMod (12 * k + 8) p (2 * t)) % p := by
+  decide +kernel
+
+/-- `curve_B_small` discharged unconditionally (lane122-9):
+`log_ge_of_gt_4096` bounds `y ≤ 4096`, `t ∈ {7, 13, 19}`, and
+`finite_kill_curve_B_small` kills every case modulo a prime
+`p ≤ 43`, since the equation forces `4 * R_{2t}(y) = (2x+1)^2 + 3`.
+Formerly a `BridgeInputs` field; no field remains for this slice. -/
+theorem curve_B_small_of_rawSol (s : RawSol) (h8 : s.y % 12 = 8)
+    (hlog : Real.log s.y < 82 / 10) (ht7 : 7 ≤ s.t)
+    (ht21 : s.t ≤ 21) (ht6 : s.t % 6 = 1) : False := by
+  have hy4096 : s.y ≤ 4096 := by
+    by_contra h
+    push Not at h
+    have hlog' := log_ge_of_gt_4096 s h
+    linarith
+  have htmem : s.t ∈ [7, 13, 19] := by
+    simp only [List.mem_cons, List.not_mem_nil, or_false]
+    omega
+  have hy_eq : s.y = 12 * (s.y / 12) + 8 := by omega
+  obtain ⟨p, hp, hkill⟩ :=
+    finite_kill_curve_B_small (s.y / 12) (by omega) s.t htmem
+  rw [← hy_eq] at hkill
+  have hp5 : 5 ≤ p := by
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+    omega
+  have hsum := repunit_sum_eq_of_rawSol s (2 * s.t) rfl
+  have hmod : 4 * geomMod s.y p (2 * s.t)
+      ≡ (2 * s.x + 1) ^ 2 + 3 [MOD p] := by
+    have h1 := (geomMod_modEq s.y p (2 * s.t)).mul_left 4
+    rw [← hsum] at h1
+    have heq4 : 4 * (s.x ^ 2 + s.x + 1) = (2 * s.x + 1) ^ 2 + 3 := by
+      ring
+    rw [heq4] at h1
+    exact h1
+  refine hkill ((2 * s.x + 1) % p)
+    (Nat.mod_lt _ (by omega)) ?_
+  have h2 : ((2 * s.x + 1) % p) * ((2 * s.x + 1) % p) + 3
+      ≡ (2 * s.x + 1) ^ 2 + 3 [MOD p] := by
+    have hpow := (Nat.mod_modEq (2 * s.x + 1) p).pow 2
+    rw [pow_two] at hpow
+    exact hpow.add_right 3
+  exact h2.trans hmod.symm
+
 /-- t=20 Branch A, discharged in dispatch: height (`hg`,
 constA=202/100, `y < 1800000`) + finite certificate. No field. -/
 theorem no_t20_of_rawSol (H : BridgeInputs) (s : RawSol)
@@ -3415,8 +3478,8 @@ theorem no_rawSol (H : BridgeInputs) (s : RawSol)
       -- t ≥ 6, t ≤ 21, t % 6 = 1 ⇒ t ∈ {7,13,19} (t=1 excluded)
       exact H.curve_B s h8 hlog (by omega)
     · push Not at hlog
-      exact H.curve_B_small s h8 hlog (by omega) (by omega)
-        (ht6 h8)
+      exact curve_B_small_of_rawSol s h8 hlog (by omega)
+        (by omega) (ht6 h8)
 
 /-! ## 6. 31 / 8191 identification
 
