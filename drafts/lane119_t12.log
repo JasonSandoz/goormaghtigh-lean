@@ -1,0 +1,15 @@
+drafts/lane119_t12.lean bytes=53043 sha256=0dcf20cc2871cc11aa968972da5859584ece8421a21e4aa0c593eeb210ffd694
+drafts/lane119_t12_row.txt bytes=47669 sha256=9dccd0ad19651cf0500f84a540eb1a62860b12d62b77e2880050b3a10da243e4
+drafts/lane119_t12_verify.json bytes=61777 sha256=1e3411bbb94727e01b0653203ddc6432f8c5388c9de0fde7d272d65f931ec90b
+mutations_rejected=drop_phi14_deg6_pi2_64,drop_mumford_deg4_pi2_64,gamma_bit_flip_pairing,sigma_bit_flip_d0_calibration,u_coeff_plus1_division,v_sign_flip_pin,old_pi2_D0_substitution,label_flip_GRH
+RESULT lane119_t12_gen basis=D0,D3,D6,D7,D12,phi14_deg6,mumford_deg4 span=7/7 pi2=128 im_sigma=128 pi2_eq_im_sigma=1 localDim=25 kerDim=kerDimUpper=7 isoUsed=depUsed=0 certify=0/0 GRH=1 q_computed=0 tag=im_eq_pi2Gamma_enlarged reuse_sigma=1 landed_bridge_match=1 relations_AB=1 exact_division=2/2 mutations_rejected=8/8 lean_checked=0 gha_dispatched=0 delta_paid=0 closes=0
+EXIT:0
+gen_exit=0
+CHECK PASS byte-identical regeneration
+drafts/lane119_t12.lean bytes=53043 sha256=0dcf20cc2871cc11aa968972da5859584ece8421a21e4aa0c593eeb210ffd694
+drafts/lane119_t12_row.txt bytes=47669 sha256=9dccd0ad19651cf0500f84a540eb1a62860b12d62b77e2880050b3a10da243e4
+drafts/lane119_t12_verify.json bytes=61777 sha256=1e3411bbb94727e01b0653203ddc6432f8c5388c9de0fde7d272d65f931ec90b
+mutations_rejected=drop_phi14_deg6_pi2_64,drop_mumford_deg4_pi2_64,gamma_bit_flip_pairing,sigma_bit_flip_d0_calibration,u_coeff_plus1_division,v_sign_flip_pin,old_pi2_D0_substitution,label_flip_GRH
+RESULT lane119_t12_gen basis=D0,D3,D6,D7,D12,phi14_deg6,mumford_deg4 span=7/7 pi2=128 im_sigma=128 pi2_eq_im_sigma=1 localDim=25 kerDim=kerDimUpper=7 isoUsed=depUsed=0 certify=0/0 GRH=1 q_computed=0 tag=im_eq_pi2Gamma_enlarged reuse_sigma=1 landed_bridge_match=1 relations_AB=1 exact_division=2/2 mutations_rejected=8/8 lean_checked=0 gha_dispatched=0 delta_paid=0 closes=0
+EXIT:0
+check_exit=0
