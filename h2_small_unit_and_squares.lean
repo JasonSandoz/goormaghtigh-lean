@@ -22,6 +22,9 @@ import Mathlib.Data.Int.GCD
 import Mathlib.RingTheory.Coprime.Basic
 import Mathlib.RingTheory.Coprime.Lemmas
 import Mathlib.Algebra.Order.GroupWithZero.Basic
+import Mathlib.Algebra.Ring.Parity
+import Mathlib.Algebra.Divisibility.Basic
+import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Positivity
