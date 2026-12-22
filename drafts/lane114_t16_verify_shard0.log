@@ -1,0 +1,19 @@
+PROGRESS parse file=1/1 recs_so_far=15552 elapsed_s=4.1
+PROGRESS verify_start logs=1 records=15552 dupes_dropped=0
+PROGRESS verify done=1000/15552 verified=1000 rejected=0 unverified=0 elapsed_s=21.6 ms_per_rec=21.65 eta_s=315.0
+PROGRESS verify done=2000/15552 verified=2000 rejected=0 unverified=0 elapsed_s=75.7 ms_per_rec=37.87 eta_s=513.3
+PROGRESS verify done=3000/15552 verified=3000 rejected=0 unverified=0 elapsed_s=147.0 ms_per_rec=49.01 eta_s=615.2
+PROGRESS verify done=4000/15552 verified=4000 rejected=0 unverified=0 elapsed_s=226.4 ms_per_rec=56.59 eta_s=653.7
+PROGRESS verify done=5000/15552 verified=5000 rejected=0 unverified=0 elapsed_s=304.2 ms_per_rec=60.85 eta_s=642.1
+PROGRESS verify done=6000/15552 verified=6000 rejected=0 unverified=0 elapsed_s=361.6 ms_per_rec=60.26 eta_s=575.6
+PROGRESS verify done=7000/15552 verified=7000 rejected=0 unverified=0 elapsed_s=422.2 ms_per_rec=60.32 eta_s=515.9
+PROGRESS verify done=8000/15552 verified=8000 rejected=0 unverified=0 elapsed_s=494.8 ms_per_rec=61.86 eta_s=467.1
+PROGRESS verify done=9000/15552 verified=9000 rejected=0 unverified=0 elapsed_s=547.4 ms_per_rec=60.83 eta_s=398.5
+PROGRESS verify done=10000/15552 verified=10000 rejected=0 unverified=0 elapsed_s=616.8 ms_per_rec=61.68 eta_s=342.4
+PROGRESS verify done=11000/15552 verified=11000 rejected=0 unverified=0 elapsed_s=637.4 ms_per_rec=57.94 eta_s=263.8
+PROGRESS verify done=12000/15552 verified=12000 rejected=0 unverified=0 elapsed_s=661.7 ms_per_rec=55.14 eta_s=195.9
+PROGRESS verify done=13000/15552 verified=13000 rejected=0 unverified=0 elapsed_s=723.9 ms_per_rec=55.68 eta_s=142.1
+PROGRESS verify done=14000/15552 verified=14000 rejected=0 unverified=0 elapsed_s=772.9 ms_per_rec=55.20 eta_s=85.7
+PROGRESS verify done=15000/15552 verified=15000 rejected=0 unverified=0 elapsed_s=808.9 ms_per_rec=53.92 eta_s=29.8
+RESULT bddf_t16_shards_verify t=16 index=32768 logs=1 records=15552 dupes_dropped=0 verified=15552 rejected=0 unverified=0 W_paired=35.2105 A=65 B_taper=60 W_S=9.1879288114 ceiling=55.9937 need_nonS=46.8058 margin_incl_S=-11.5953 margin_ge_1=0 lo=0 cutoff=6000000 pass=1 poitou_owed=1 delta_paid=0 grh=1
+EXIT:0

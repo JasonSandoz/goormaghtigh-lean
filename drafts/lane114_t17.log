@@ -1,0 +1,12 @@
+run=51136831968 head=d1b629de9f7d71c49535006f0246b9b35290a6d0 slot.log sha256=45c3b66bf673b1a587f142f2b4c12b6618d5caf1a24548d0601ace5a0e5c8690 bytes=26471
+fast place v=2 dim=35 setup_ms=33538 nfhilbert_calls=0
+exactDiag tag=routeb_m5 m=5 coeffs=[-1, 0, -1, -1, -1, 1] out=1 reason=accept comps=[[5, 1, 5, 0, [0, 0, 0, 0, 0, 0]~]] v2NormA=0 ms=6
+v=2 divpoly m=5 coeffs=[-1, 0, -1, -1, -1, 1] span=15/16
+exactDiag tag=routeb_m5 m=5 coeffs=[5, 35, 50, 31, 9, 1] out=1 reason=accept comps=[[5, 1, 5, 0, [0, 0, 0, 0, 0, 0]~]] v2NormA=0 ms=3
+v=2 divpoly m=5 coeffs=[5, 35, 50, 31, 9, 1] span=16/16
+v=2 divpoly m=5 tried=38 normpass=16 uncertifiedIndependent=0 exactCertAccepted=2 exactTests=72 exactMs=5657 accepted=2 reserve=0 span=16/16
+true-row search v=2 span=16/16 depUsed=0
+place v=2 span=16/16
+RESULT t17_selmer cert=exact-component-v4 schemaVersion=2 rank=26 kerDim=5 threshold=14 slack=9 kerDimUpper=5 gate=PASS_threshold Md0ok=1 kerEqD0=0 certOk=1 certifyMode=0 certifyResult=0 sigma_rank=35/35 cond1=1 g0ok=1 isoUsed=0 depUsed=0 exactCertAccepted=2 exactTests=72 exactMs=5657 exactControlTests=7 exactControlAccepted=7 exactErrors=0 exactCap=400 exactCapHit=0 clgp=[1, [], []] json=drafts/t17_selmer_fast_v4.json
+RESULT t17_v4_dispatch mode=run-routeb-slot ok=1 fail=none finding=routeb_discharged kerDim=5 kerDimUpper=5 isoUsed=0 exactCertAccepted=2 exactRows=2 exactTests=72 exactMs=5657 exactCap=400 exactCapHit=0 exactErrors=0 control=7/7 depUsed=0 GRH=1 closes=0
+EXIT:0

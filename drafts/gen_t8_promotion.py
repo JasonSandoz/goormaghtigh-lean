@@ -76,7 +76,7 @@ PINS = {
     "drafts/coleman_t8_p3_logD0_export_v2.json":
         "3beb4c5723506620f5c45840b6d942197e48315f4bdc5e45d6969cb882a2c768",
     "drafts/coleman_t8_export_fix.py":
-        "340da9239418ea9017cb301328b0defe181bee9367c2b5d135563e9e8de669ad",
+        "9c0d9c6a6a4f7e502d2cce3b8f80cca42594b568056c215a8ce759f90813847b",
     "drafts/coleman_t8_p3_validator.py":
         "8fa0dc6a7baa02f1a1f3fd78e4c296637e42d29793c7b9534aef876fc24b7f63",
     "drafts/t8_selmer_fast_v3.json":
@@ -86,7 +86,7 @@ PINS = {
     "drafts/h2_stoll_cond2_bridge.lean":
         "0bc6d5d3301e2249be89bfe5f67d83b640273588199d528ea82171f6b778279a",
     "drafts/gen_cond2_bridge.py":
-        "b31c30b4c8a2d77dd06302a9e915c02e3aedfebd6e4bafb9fb5f1499b8a68395",
+        "445129f936c1a6a62e0c459bd8d4e748129d815cbd725cb3bb75187fd4d79b83",
     "h2_coleman_branchA_p3_bridge.lean":
         "1cefcc076f4cf4f0f7b8dafac2af95bd166f6d05ac06a37527f618b796045f41",
     "drafts/t8_promotion_queue_exact.md":

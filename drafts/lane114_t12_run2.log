@@ -1,0 +1,83 @@
+PROGRESS idx=0 coeff=(3,) tested=1
+PROGRESS idx=1 coeff=(4,) tested=2
+PROGRESS idx=2 coeff=(-2, 0, 0, 0, 1) tested=3
+PROGRESS idx=3 coeff=(-2, 0, 0, 0, 2) tested=4
+PROGRESS idx=4 coeff=(-1, 0, 0, 0, 1) tested=5
+PROGRESS idx=5 coeff=(-1, 0, 0, 0, 2) tested=6
+PROGRESS idx=6 coeff=(0, 0, 0, 0, 1) tested=7
+PROGRESS idx=7 coeff=(0, 0, 0, 0, 2) tested=8
+PROGRESS idx=8 coeff=(1, 0, 0, 0, 1) tested=9
+PROGRESS idx=9 coeff=(1, 0, 0, 0, 2) tested=10
+PROGRESS idx=10 coeff=(2, 0, 0, 0, 1) tested=11
+PROGRESS idx=11 coeff=(2, 0, 0, 0, 2) tested=12
+PROGRESS idx=12 coeff=(-2, 0, 0, 0, 0, 1) tested=13
+PROGRESS idx=13 coeff=(-2, 0, 0, 0, 0, 2) tested=14
+PROGRESS idx=14 coeff=(-1, 0, 0, 0, 0, 1) tested=15
+PROGRESS idx=15 coeff=(-1, 0, 0, 0, 0, 2) tested=16
+PROGRESS idx=16 coeff=(0, 0, 0, 0, 0, 1) tested=17
+PROGRESS idx=17 coeff=(0, 0, 0, 0, 0, 2) tested=18
+PROGRESS idx=18 coeff=(1, 0, 0, 0, 0, 1) tested=19
+PROGRESS idx=19 coeff=(1, 0, 0, 0, 0, 2) tested=20
+PROGRESS idx=20 coeff=(2, 0, 0, 0, 0, 1) tested=21
+PROGRESS idx=21 coeff=(2, 0, 0, 0, 0, 2) tested=22
+PROGRESS idx=22 coeff=(-2, 0, 0, 0, 0, 0, 1) tested=23
+PROGRESS idx=23 coeff=(-2, 0, 0, 0, 0, 0, 2) tested=24
+PROGRESS idx=24 coeff=(-1, 0, 0, 0, 0, 0, 1) tested=25
+PROGRESS idx=25 coeff=(-1, 0, 0, 0, 0, 0, 2) tested=26
+PROGRESS idx=26 coeff=(0, 0, 0, 0, 0, 0, 1) tested=27
+PROGRESS idx=27 coeff=(0, 0, 0, 0, 0, 0, 2) tested=28
+PROGRESS idx=28 coeff=(1, 0, 0, 0, 0, 0, 1) tested=29
+PROGRESS idx=29 coeff=(1, 0, 0, 0, 0, 0, 2) tested=30
+PROGRESS idx=30 coeff=(2, 0, 0, 0, 0, 0, 1) tested=31
+PROGRESS idx=31 coeff=(2, 0, 0, 0, 0, 0, 2) tested=32
+PROGRESS idx=32 coeff=(-2, 0, 0, 0, 0, 0, 0, 1) tested=33
+PROGRESS idx=33 coeff=(-2, 0, 0, 0, 0, 0, 0, 2) tested=34
+PROGRESS idx=34 coeff=(-1, 0, 0, 0, 0, 0, 0, 1) tested=35
+PROGRESS idx=35 coeff=(-1, 0, 0, 0, 0, 0, 0, 2) tested=36
+PROGRESS idx=36 coeff=(0, 0, 0, 0, 0, 0, 0, 1) tested=37
+PROGRESS idx=37 coeff=(0, 0, 0, 0, 0, 0, 0, 2) tested=38
+PROGRESS idx=38 coeff=(1, 0, 0, 0, 0, 0, 0, 1) tested=39
+PROGRESS idx=39 coeff=(1, 0, 0, 0, 0, 0, 0, 2) tested=40
+PROGRESS idx=40 coeff=(2, 0, 0, 0, 0, 0, 0, 1) tested=41
+PROGRESS idx=41 coeff=(2, 0, 0, 0, 0, 0, 0, 2) tested=42
+PROGRESS idx=42 coeff=(-2, 0, 0, 0, 0, 0, 0, 0, 1) tested=43
+PROGRESS idx=43 coeff=(-2, 0, 0, 0, 0, 0, 0, 0, 2) tested=44
+PROGRESS idx=44 coeff=(-1, 0, 0, 0, 0, 0, 0, 0, 1) tested=45
+PROGRESS idx=45 coeff=(-1, 0, 0, 0, 0, 0, 0, 0, 2) tested=46
+PROGRESS idx=46 coeff=(0, 0, 0, 0, 0, 0, 0, 0, 1) tested=47
+PROGRESS idx=47 coeff=(0, 0, 0, 0, 0, 0, 0, 0, 2) tested=48
+PROGRESS idx=48 coeff=(1, 0, 0, 0, 0, 0, 0, 0, 1) tested=49
+PROGRESS idx=49 coeff=(1, 0, 0, 0, 0, 0, 0, 0, 2) tested=50
+PROGRESS idx=50 coeff=(2, 0, 0, 0, 0, 0, 0, 0, 1) tested=51
+PROGRESS idx=51 coeff=(2, 0, 0, 0, 0, 0, 0, 0, 2) tested=52
+PROGRESS idx=52 coeff=(-2, 0, 0, 0, 0, 0, 0, 0, 0, 1) tested=53
+PROGRESS idx=53 coeff=(-2, 0, 0, 0, 0, 0, 0, 0, 0, 2) tested=54
+PROGRESS idx=54 coeff=(-1, 0, 0, 0, 0, 0, 0, 0, 0, 1) tested=55
+PROGRESS idx=55 coeff=(-1, 0, 0, 0, 0, 0, 0, 0, 0, 2) tested=56
+PROGRESS idx=56 coeff=(0, 0, 0, 0, 0, 0, 0, 0, 0, 1) tested=57
+PROGRESS idx=57 coeff=(0, 0, 0, 0, 0, 0, 0, 0, 0, 2) tested=58
+PROGRESS idx=58 coeff=(1, 0, 0, 0, 0, 0, 0, 0, 0, 1) tested=59
+PROGRESS idx=59 coeff=(1, 0, 0, 0, 0, 0, 0, 0, 0, 2) tested=60
+PROGRESS idx=60 coeff=(2, 0, 0, 0, 0, 0, 0, 0, 0, 1) tested=61
+PROGRESS idx=61 coeff=(2, 0, 0, 0, 0, 0, 0, 0, 0, 2) tested=62
+PROGRESS idx=62 coeff=(-2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1) tested=63
+PROGRESS idx=63 coeff=(-2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2) tested=64
+PROGRESS idx=64 coeff=(-1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1) tested=65
+PROGRESS idx=65 coeff=(-1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2) tested=66
+PROGRESS idx=66 coeff=(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1) tested=67
+PROGRESS idx=67 coeff=(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2) tested=68
+PROGRESS idx=68 coeff=(1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1) tested=69
+PROGRESS idx=69 coeff=(1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2) tested=70
+PROGRESS idx=70 coeff=(2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1) tested=71
+PROGRESS idx=71 coeff=(2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2) tested=72
+PROGRESS idx=72 coeff=(-2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1) tested=73
+PROGRESS idx=73 coeff=(-2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2) tested=74
+PROGRESS idx=74 coeff=(-1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1) tested=75
+PROGRESS idx=75 coeff=(-1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2) tested=76
+PROGRESS idx=76 coeff=(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1) tested=77
+PROGRESS idx=77 coeff=(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2) tested=78
+PROGRESS idx=78 coeff=(1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1) tested=79
+PROGRESS idx=79 coeff=(1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2) tested=80
+PROGRESS idx=80 coeff=(2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1) tested=81
+PROGRESS idx=81 coeff=(2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2) tested=82
+RESULT lane114_t12 cell=small_sparse_remainder82_disjoint_P4_959 tested=82 factors=131 local_raising_v=0 subsets_scored=0 outside_ambient_subsets=0 raising_candidates=0 candidate_e_types=[] ramified_v=[] incomplete=[] complete=1 span=5/7 gap=2 screen=e=(c4,c3xor_c5) sha256=b5efe3fdce4bffca7ee11592c438222ec41a0c42123e195261d9915a1c21fb01 elapsed_s=9.6 GRH=1 delta_paid=0 closes=0 EXIT:0
