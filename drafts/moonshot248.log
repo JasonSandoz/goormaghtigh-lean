@@ -1,0 +1,44 @@
+PASS c19_cell0_half0 
+PASS c19_cell0_half1 
+PASS c19_cell30_half0 
+PASS c19_cell30_half1 
+PASS c19_batch_tested 124540416
+PASS c19_total_arith 
+PASS c19_verify_70_72 
+PASS c19_md_matches 
+PASS t17_cond2_landed 
+PASS t18_gen_verify 
+PASS t18_files_exist 
+PASS t18_undispatched 
+PASS t18_not_on_ref_at_caec247 
+PASS t18_SUPERSEDED_now_on_ref dispatch still gated pilot-first per lane120 sheet
+PASS c19_logs_now_on_ref 
+PASS poitou_now_on_ref 
+PASS coleman_mut14_prom0 
+PASS poitou_margin_unchecked 
+PASS delta_log 
+PASS delta_t11.lean imports=23
+PASS delta_c13.lean imports=23
+PASS assembly_wt_modified 
+PASS assembly_venue_not_on_ref_at_caec247 
+PASS assembly_venue_SUPERSEDED_now_on_ref venue landed post-caec247; step4 bridge still WT-modified
+PASS delta_SUPERSEDED_now_on_ref 
+PASS coleman_axioms_SUPERSEDED_now_on_ref 
+PASS assembly_md 
+PASS moon245_killed 
+PASS moon246_killed 
+PASS canonical_clean_STATUS.md 
+PASS canonical_clean_README.md 
+PASS canonical_clean_OBLIGATIONS.md 
+PASS canonical_clean_plan.md 
+PASS canonical_clean_agents.md 
+PASS caec247_ancestor 9444783
+PASS no_close_lane120_c19 
+PASS no_close_lane120_t17 
+PASS no_close_lane120_t18 
+PASS no_close_lane120_coleman 
+PASS no_close_lane120_poitou 
+PASS no_close_lane120_delta 
+PASS no_close_lane120_assembly 
+RESULT moonshot248 audit=lane120_claims_vs_logs checks=42 fails=0 c19=70/72_cell35_left t17_cond2=LANDED_GRH t18_nodup=on_ref_undispatched_pilot_gated coleman_mut=14/14_nonbinding2_prom0 poitou_margin=+1.000858_lean_unchecked_on_ref delta_imports=23/23x2_on_ref assembly=venue_landed_post_caec247_step4_uncommitted delta_coleman_axioms_now_on_ref moon245_246=KILLED delta_paid=t9_only closes=0 verdict=AUDIT_PASS
+EXIT:0

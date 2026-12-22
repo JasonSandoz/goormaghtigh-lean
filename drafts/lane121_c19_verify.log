@@ -1,0 +1,2 @@
+RESULT lane121_c19_verify batch_cell=35 halves=2/2 hits=0 raising=0 kill=1 banked=72/72_half-lanes cells_killed=36/36 tested_batch=62270208 tested_total=2110524416/2110524416 remaining_cells=[] volume_remaining=0 box_exhausted=1 span=5/6 gap=c5+c6=1 closes=0
+EXIT:0

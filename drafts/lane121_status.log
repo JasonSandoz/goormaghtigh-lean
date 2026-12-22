@@ -1,0 +1,2 @@
+RESULT lane121_status head=9444783 base=caec247 combined_patch=drafts/lane121_status.patch files=5 hunks=9 replacements=19 includes_lane120_patch=1 apply_check=temp_PASS canonical_edited=0 committed=0 c19=70/72_cell35 t17_cond2=LANDED_GRH t18=on_ref_undispatched coleman_mut14_prom0 poitou=+1.000858_unchecked delta_imports23 assembly=venue_landed_step4_uncommitted moon245_246=KILLED audit=moonshot248_PASS delta_paid=t9_only closes=0 judgement=86/60_unchanged
+EXIT:0

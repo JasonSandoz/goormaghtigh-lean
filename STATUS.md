@@ -1,5 +1,7 @@
 # Status — R1_H2
 
+**Lane121 supersession 2026-12-22:** H2 OPEN closes=0 delta_paid t9 only, 86/60 judgement unchanged. C19 deg17 box exhausted 72/72 (cell35 hits=0, span 5/6 gap c5+c6=1, new producer needed); assembly venue+step4 landed, bridge GHA 51164128146 EXIT:0, closed_mod4 discharged BridgeInputs 8->7; Coleman axioms 51161531698 EXIT:0 promotions=0; t18 pilot/Poitou/delta slots EXIT:1 with fixes ready (see drafts/lane121_integration.md). lane121_status.patch is stale, do not apply; canonical fold regeneration owed. Moonshot244 LIVE correction af96c94 supersedes KILLED label.
+
 Single source of truth. Update on every material change; README/plan.md
 link here and never contradict it. Working rules: `agents.md`.
 Labelled hypotheses: `OBLIGATIONS.md`. External references:

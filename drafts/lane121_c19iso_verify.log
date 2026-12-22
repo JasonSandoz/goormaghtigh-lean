@@ -1,0 +1,29 @@
+PASS sha af8a79385febcfdfe73fe8e2eebe74fed14ee5752e2b0828554928c2b70c3286
+PASS dims (52, 6, 7, 6, 1)
+PASS d0 
+PASS sigma39x6 39
+PASS wits44 44
+PASS iso1 [17]
+PASS controls n=12 m3=9 m4=3 [(-3, 3, 4, 1), (-2, -2, -2, 1), (-1, -2, -1, 1), (-1, -1, -2, 1), (-1, -1, -1, -1, 1), (-1, 0, -1, 1), (-1, 1, -2, 1), (-1, 6, 5, 1), (1, -2, -1, 1), (1, -1, -2, 1), (1, -1, -1, -1, 1), (1, 15, 17, 7, 1)]
+PASS M52 
+PASS iso_row25 loc2_18
+PASS rank_full46 46
+PASS rank_noiso46_ker6 
+PASS mut_flip_col0_rank47 47
+PASS mut_delete_norm_sign_ker7 
+PASS MK0 
+PASS gp_sha 
+PASS gp_cap_default120 
+PASS gp_no_cap400_code ['\\\\ Exact cap: env C19V4_EXACT_CAP, DEFAULT 120; cap400 only if set', 'default(parisize, 4000000000);']
+PASS gp_callsites3 calls=3 total_mentions=10
+PASS gp_toy 
+PASS gp_no_json_emit_trap1 
+PASS verifier_patchE 
+PASS verifier_step0 
+PASS exp_sha 
+PASS exp_single_defs 
+PASS exp_exact_calls3 
+PASS exp_witjson_exact 
+PASS exp_output_redirected 
+PASS exp_cap120 
+RESULT lane121_c19iso_verify fails=0 [] isoUsed=1 kerDimUpper=7 s_in_5_6 span=5/6

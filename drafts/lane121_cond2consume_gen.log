@@ -1,0 +1,17 @@
+venue_sha=afa126388405bcdbc9bcb253f4dd8698e39f162912af2ccbe99466fbce8c6d7e
+patched_sha256=d6d23a0a02133354c236e555c74c057c0efa85a2f32c438d682b07345daa5a73
+venue_lines=5968
+patched_lines=6442
+inserted_lines=474
+new_names=17
+collisions_in_venue=[]
+duplicate_def_thm_names=[]
+sorry=0
+native_decide=1
+imports=0
+axiom_prints_added=0
+t17_fragment_verbatim=True
+t12_fragment_verbatim=True
+deletions=0
+RESULT lane121_cond2consume_gen rows=t12_enlarged+t17_enlarged venue=swarm111 insert_before_line=5911 inserted_lines=474 new_names=17 collisions=0 duplicate_names=0 sorry=0 imports=0 native_decide_in_patch=0 deletions=0 t12_s_kerDim=7 t17_s_kerDim=5 GRH=1/1 q_computed=0/0 Stage1=1/1 closes=0
+EXIT:0

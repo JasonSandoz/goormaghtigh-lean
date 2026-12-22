@@ -1,0 +1,15 @@
+brute S6 sigma_checked=120 S8 sigma_checked=5040 exists_tau_iff_odd_cycle_condition=1
+synthetic centraliser_pass+mutation_fail slices=6
+t=12 genus=11 Q_factors=1 good_ell_scanned=1 witness=(5, [11, 9, 3, 1])
+t=13 genus=12 Q_factors=1 good_ell_scanned=2 witness=(5, [10, 10, 5, 1])
+t=15 genus=14 Q_factors=1 good_ell_scanned=1 witness=(5, [29, 1])
+t=17 genus=16 Q_factors=1 good_ell_scanned=2 witness=(5, [20, 10, 3, 1])
+t=18 genus=17 Q_factors=1 good_ell_scanned=1 witness=(5, [15, 14, 6, 1])
+t=19 genus=18 Q_factors=1 good_ell_scanned=2 witness=(5, [21, 12, 4, 1])
+t=10 genus=9 Q_factors=1 good_ell_scanned=2 witness=(5, [15, 2, 2, 1])
+t=11 genus=10 Q_factors=1 good_ell_scanned=2 witness=(5, [11, 4, 3, 2, 1, 1])
+t=14 genus=13 Q_factors=1 good_ell_scanned=2 witness=(5, [24, 3, 1])
+t=16 genus=15 Q_factors=1 good_ell_scanned=2 witness=(5, [19, 5, 4, 2, 1, 1])
+crosscheck pari_vs_sympy t=17,19 ell=7,11,13 ok=1
+RESULT moonshot247 verdict=KILLED main_killed=6/6 witness_ell={12: 5, 13: 5, 15: 5, 17: 5, 18: 5, 19: 5} extra_killed=4/4 bound=500 delta_paid=0 closes=0 grh=1
+EXIT:0 elapsed=6.0s

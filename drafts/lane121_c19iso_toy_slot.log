@@ -1,0 +1,7 @@
+kind: gp
+target: drafts/c19_selmer_fast_v4.gp
+head: 972a2b355cf003088427556e3125b2689386ad82
+env: C19V4_TOY=1
+RESULT c19_v4_toy pass=1 r=[1, 0, 1, 0, 1, 1] tests=6 prec=40 issquareQp0=0 exactTests=6
+EXIT:0
+run: 51161922372 (extracted via gh run view --log; artifact download failed /tmp 99% full)

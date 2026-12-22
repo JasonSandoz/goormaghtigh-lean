@@ -1,0 +1,106 @@
+self-test: F2 / number primitives
+  ok: rank identity
+  ok: matmul
+  ok: is_prime 30337082355658157
+  ok: is_prime composite
+  ok: f(0)=1 square everywhere
+  ok: f(1) not Q2 square
+  ok: f_quad keeps top term 4y^(2t-1)
+  ok: C13 v=3 divpoly [-1,0,0,-1,1] norm Q3 square + Hensel
+self-test: synthetic schema-v2 exports pass
+  ok: t=4 ker=1 canonical: no errors
+  ok: t=5 ker=2 canonical: no errors
+  ok: t=8 ker=5: no errors
+  ok: GRH-conditional warns, passes: no errors
+  ok: exploratory threshold=99 warns, passes: no errors
+  ok: GRH export carries warning
+  ok: exploratory fails --canonical
+self-test: stollSigma sigmaCols/kerDim/s note line
+  ok: stollSigma s=kerDim passes, note sigmaCols=2 kerDim=2 s=2
+  ok: stollSigma s=1<kerDim fails, note sigmaCols=1 kerDim=2 s=1
+self-test: family witnesses (C13 shapes, t=5 fixture)
+  ok: quadpair/divpoly/iso fixture: no errors
+  ok: exporter-asserted + ALGEBRAIC-B2a warnings present
+  ok: iso without squareCertificate (C7 shape) passes
+  ok: isoUsed=0 bookkeeping passes
+  ok: quadpair with fabricated y0
+  ok: quadpair d a Q_v square
+  ok: quadpair b=0
+  ok: quadpair a unreduced
+  ok: quadpair norm not Q_v square
+  ok: quadpair cert text dropped
+  ok: divpoly non-monic
+  ok: divpoly deg 2
+  ok: divpoly coeffs changed (norm/Hensel fails)
+  ok: divpoly cert text dropped
+  ok: divpoly exact-component m3 accepted
+  ok: divpoly exact-component m5 at v=2 accepted
+  ok: divpoly exact text missing exporter-asserted
+  ok: divpoly exact text claiming Hensel
+  ok: divpoly Hensel text at v=2,m=5
+  ok: divpoly exact text at v=3
+  ok: iso exponents all zero
+  ok: iso label/exponent length mismatch
+  ok: iso duplicate pool labels
+  ok: isoUsed mismatch
+  ok: kerDimUpper mismatch
+  ok: kerDimNoIsoRows out of range
+  ok: kerDimNoIsoRows in range but != recomputed
+  ok: kerDimNoIsoRows recomputed note on iso fixture
+  ok: sensitive iso flip col = 0 on fixture
+  ok: flip iso row at sensitive col
+  ok: dependent iso: kerDimNoIsoRows recomputes 1
+  ok: dependent iso: sensitive flip raises rank 2->3
+  ok: dependent iso: deleting first essential non-iso row raises recomputed kerDimNoIsoRows 1->2
+  ok: ALGEBRAIC-B2a flag dropped
+  ok: unknown family
+  ok: point cert text vs valuation mismatch
+self-test: mutations are caught
+  ok: schemaVersion 1
+  ok: flip localMatrix entry
+  ok: flip kernelBasis entry
+  ok: flip basisLeftInv entry
+  ok: flip projComplement entry
+  ok: flip d0 coordinate
+  ok: d0 S-coordinate nonzero
+  ok: d0 = 0
+  ok: flip d0Coords
+  ok: leftKernelBasis not left kernel
+  ok: kerDim misstated
+  ok: fakeDim != kerDim
+  ok: rank value exported
+  ok: expectedKerDim mismatch
+  ok: kerDim over threshold
+  ok: rowLabel renamed
+  ok: betaSpanDims at 2 wrong
+  ok: isotropy false
+  ok: witness y0 changed (fY0 stale)
+  ok: witness fY0 changed
+  ok: witness not a local square
+  ok: witness dropped
+  ok: coeff zero denominator
+  ok: coeff unreduced
+  ok: a0 != -1
+  ok: omitted model-bad hidden
+  ok: descent prime composite
+  ok: minimalS kerDim mismatch
+  ok: minimalS missing with anchor
+  ok: CERTIFIED flag on GRH export
+  ok: B2a label dropped
+  ok: normalisation dropped
+  ok: expect-t mismatch caught
+  ok: expect-primes mismatch caught
+  ok: over-threshold allowed only when flagged
+self-test: PASS
+SELFTEST_EXIT:0
+note: certify flag: GRH-CONDITIONAL (mode=0, result=0)
+note: stollSigma sigmaCols=6 kerDim=6 s=6
+note: t=19 ambientDim=52 rank(M)=46 kerDim=6 threshold=16
+note: witness families: point=27, quadpair=2, divpoly=14, iso=1
+note: kerDimNoIsoRows recomputed=6 (ambientDim 52 - rank(M minus iso rows ['loc2_18'] 46))
+warning: class/units GRH-CONDITIONAL: dim Sel conclusion stays conditional
+warning: fieldDisc has a large cofactor not resolved against S by trial division; check ramified support in the CAS log
+warning: 2 quadpair + 14 divpoly witness(es): square-in-extension certificate exporter-asserted (ideallog/Hensel/exact-component); verifier recomputed shape + norm-square necessary condition (+ bounded Hensel re-search) only, beta in Im delta_v not independently rechecked
+warning: 1 iso witness(es): maximal-isotropic completion, ALGEBRAIC-B2a; quote kerDimUpper=kerDim+isoUsed, not bare kerDim
+drafts/c19_selmer_export.json: PASS (0 errors, 4 warnings)
+PINNED_EXIT:0
