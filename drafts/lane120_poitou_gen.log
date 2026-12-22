@@ -1,0 +1,4 @@
+prefix_lines=2108 total_lines=2229
+sha256=8dd4e5458b7167710a60fdc6dd45aec12b86d8987282ab278a2f126bac7e7f2c
+RESULT lane120_poitou_gen theorems=3 sorry=0 lean_checked=0 delta_paid=0 poitou_owed=1 grh=1 closes=0
+EXIT:0

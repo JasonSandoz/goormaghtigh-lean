@@ -1,0 +1,8 @@
+head=caec247
+subset_on_ref=0 lane120_on_ref=0 canonical_patched=0
+structural prefix_byte_equal=1 theorems_new=3 sorry=0 lines=2229 sha256=8dd4e5458b7167710a60fdc6dd45aec12b86d8987282ab278a2f126bac7e7f2c
+identity_exact samples=7 mutations_rejected=2/2 coeffs r1=+1 gamma=+n arch=+1 pole=+1
+gamma_split_exact=1 slack_total=0.000239911870824 slack_gamma=0.000215664901533 slack_log=2.42469692908e-5 n19_slack=0.00455832554565
+patch_apply_check=1 subset_margin=+1.000858 fp_scaled_margin=1049078
+RESULT lane120_poitou head=caec247 r4_ingredients=4 theorems_new=3 prefix_byte_equal=1 identity_exact=1 gamma_split=577+2531=3108 slack=0.000239911871 subset_on_ref=0 lane120_on_ref=0 canonical_patched=0 patch_apply_check=1 dispatch=NOT-RUN_target_not_on_ref lean_checked=0 subset_entries=790 margin_exact=+1.000858 fp_scaled_margin=1049078 delta_paid=0 poitou_owed=1 grh=1 closes=0
+EXIT:0

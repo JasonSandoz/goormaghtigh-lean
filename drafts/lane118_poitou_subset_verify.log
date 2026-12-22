@@ -1,0 +1,19 @@
+sha256 lane116_poitou.lean dd6a8c143ae118ebaff9433cb642399e5381c84bb3a81ad38e1664e45f86c7cd
+sha256 lane117_poitou_t10.lean 39df3501df0d635821f2d9017242b07f26fc0106c05cdeab058a11ea4d179a26
+sha256 lane118_poitou_subset.lean af63137f6ce911ddb915cf1426b2cd586e79e4886fdc487fa84873b2fbd44234
+structural subset_byte_prefix=790 transforms=9/9 sorry=0 admit=0 native_decide=0 lines=2124
+pole=1.578938 arch=0.133078 ceiling_old=83.417641 ceiling_corrected=23.365641
+subset entries=790 p_max=10091 mult_sum=1222 W=24.366500 margin_exact=1.000858
+minimal_prefix margin_gt_1_first=790 margin_gt_0_first=614 margin_at_789=0.994234
+fp scale=2^20 W_fp=25549730 C_fp=24500652 scaled_margin=1049078 margin_fp=1.000478 check=True loss_bound=0.000754
+probe take100 check=False margin_exact=-7.829202
+probe take200 check=False margin_exact=-4.764226
+probe take400 check=False margin_exact=-1.766111
+mutation old_ceiling check=False must_fail=1
+mutation C0_zero check=False must_fail=1
+mutation logDK_plus_2 check=False must_fail=1
+mutation take613 check=False must_fail=1
+mutation mult_all_1 check=False must_fail=1
+mutations_rejected=5/5
+RESULT lane118_poitou_subset_verify entries=790 p_max=10091 mult_sum=1222 margin_exact=+1.000858 fp_scaled_margin=1049078 W_fp=25549730 C_fp=24500652 check=1 probes_false=100,200,400 mutations_rejected=5/5 subset_byte_prefix=1 sorry=0 lean_checked=0 delta_paid=0 poitou_owed=1 grh=1 closes=0
+EXIT:0
