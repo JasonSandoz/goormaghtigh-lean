@@ -38,5 +38,24 @@ lane, no prior dispatch possible; concurrency group is per-target.
 Slot1 51166991232 @c30542b EXIT:1 (5s): finite_kill decide PASS
 axioms [propext], repo_deps 4/4 EXIT:0; 4 glue errors (zero-case
 ModEq, set_option after doc comment, hp omega mem_nil tail,
-Nat.ModEq.of_eq unknown). Fixes applied; slot2 dispatched.
-RESULT pending slot2
+Nat.ModEq.of_eq unknown). Fixes in 0240ebc.
+Slot2 51168232789 @0240ebc EXIT:0 elapsed=6s repo_deps 4/4 EXIT:0;
+axioms finite_kill [propext], curve_B_small_of_rawSol and
+no_rawSol6 [propext, Classical.choice, Quot.sound], sorryAx=0.
+Log: drafts/lane122_assembly_slot/slot.log. Patch
+drafts/lane122_assembly.patch git-apply --check OK at head;
+applying it (coordinator, canonical bridge out of this lane's
+scope) deletes the field + inlines the discharge: 7→6 fields
+(hg, closed_small_assembly, pronic_large_t, closed_small_t,
+curve_A, curve_B). Docs 7→6 owed on apply.
+RESULT lane122_assembly verdict=curve_B_small_DISCHARGED_unconditional slot=51168232789 EXIT:0 axioms=standard sorryAx=0 fields=7->6_on_patch_apply closes=0 delta_paid=t9_only H2_open
+EXIT:0
+## Friction footer
+- Trouble: set_option-in after doc comment parse error; simp
+  mem_cons tail p∈[] invisible to omega; Nat.ModEq.of_eq absent;
+  shared-WT head churn (0153376→0240ebc+ during lane).
+- Rule: set_option-in goes before the doc comment; list-membership
+  simp sets need List.not_mem_nil+or_false before omega; ModEq from
+  equality via rw of the ring equality.
+- Measure: patch apply + bridge slot EXIT:0 next; re-deriving the
+  finite kill = failure.
