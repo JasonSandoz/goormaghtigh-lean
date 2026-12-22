@@ -86,7 +86,7 @@ theorem summable_integral_norm_term :
     funext k
     rw [← term_integral k]
     refine setIntegral_congr_fun measurableSet_Ioi (fun x hx => ?_)
-    exact norm_of_nonneg (term_nonneg k hx.le)
+    rw [Real.norm_eq_abs, abs_of_nonneg (term_nonneg k hx.le)]
   rw [heq]
   have hshift : Summable fun k : ℕ => 1 / (((k + 1 : ℕ) : ℝ)) ^ 2 := by
     have h := (summable_nat_add_iff (f := fun n : ℕ => 1 / (n : ℝ) ^ 2) 1).mpr
