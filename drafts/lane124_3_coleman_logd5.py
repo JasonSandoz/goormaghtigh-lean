@@ -105,7 +105,7 @@ def main():
     pin_row = pin["log_matrix_mod"][0]
     assert pin["prec"] == PREC and pin["log_scaling_exponents"] == [-2]
     try:
-        from sage.all import (HyperellipticCurve, Matrix,
+        from sage.all import (HyperellipticCurve, Integer, Matrix,
                               PolynomialRing, QQ, Qp, Qq)
         from sage.version import version as sage_version
     except Exception as e:
@@ -143,7 +143,7 @@ def main():
     # --- K = Q3(zeta5): try Qq unramified first, then extension ---
     attempts = []
     def try_qq():
-        K = Qq(3 ** 4, prec=prec_int, names="z")
+        K = Qq(Integer(3) ** 4, prec=prec_int, names="z")  # plain int rejected (run 51183863945)
         a = K.gen()
         # find element of exact order 5 (residue F81, 5 | 80)
         cands = [a ** 16, (1 + a) ** 16, (1 + a + a ** 2) ** 16,
