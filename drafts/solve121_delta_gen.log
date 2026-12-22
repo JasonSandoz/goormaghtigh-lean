@@ -1,0 +1,4 @@
+src_sha256=37c3e16c70a5f0fb8dc96bc7d880ce188e5b981d7f0bd2f053833b3511ac3680
+out_lines=2246 sha256=7de3b5275c0baab80fed955d716812a9c6d12afca2f1cbc1d31ef1135b0b1bf2
+RESULT solve121_delta_gen transforms=5 decide_kernel=6 sorry=0 delta_paid=0 closes=0
+EXIT:0

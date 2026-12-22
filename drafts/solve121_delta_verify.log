@@ -1,0 +1,5 @@
+W=24.366500 ceil=23.365642 margin=1.000858
+W_fp=25549730 C_fp=24500652 fp_margin=1049078
+mutation_take613_Wfp=24498799 rejected=1
+RESULT solve121_delta_verify entries=790 margin_exact=+1.000858 W_fp=25549730 C_fp=24500652 fp_margin=1049078 mutations=1/1 delta_paid=0 closes=0
+EXIT:0
