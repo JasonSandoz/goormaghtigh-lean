@@ -1,0 +1,4 @@
+exact_pi2_over_4=2.467401100272 frozen=2.4675 slack=9.890e-05
+odd_partial_N=200000 2.467398600272 tail_hi=2.500e-06
+RESULT solve121_poitou_verify numeric=1 static=1 slack=9.890e-05 delta_paid=0 closes=0
+EXIT:0
