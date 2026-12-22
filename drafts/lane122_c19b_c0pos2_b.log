@@ -1,0 +1,10 @@
+price box16_8_abs2=420076800 c0pos_half=210038400 piece=c0pos2_b c0=+2 supports=3218..6434 nsupports=3217/6435 per_support=16384 tested=52707328
+t=19 kerDim=6 base_span=5/6 gap=c5plusc6 isoUsed=1 kerDimUpper=7 base_coords=[[1, 0, 1, 0, 0, 0], [1, 1, 0, 0, 1, 1], [0, 0, 0, 0, 1, 1], [0, 1, 1, 0, 0, 0], [1, 0, 1, 0, 0, 0], [1, 1, 0, 1, 0, 0], [1, 1, 1, 1, 1, 1]]
+self_test partition_exact=1 known_hits_survive=1 sparse_eq_brute=1 elapsed=14.6s
+  progress supports=800/3217 tested=13107200 elapsed=54.4s
+  progress supports=1600/3217 tested=26214400 elapsed=87.0s
+  progress supports=2400/3217 tested=39321600 elapsed=121.9s
+  progress supports=3200/3217 tested=52428800 elapsed=166.3s
+RESULT lane122_c19b c19_deg16_w8_abs2 piece=c0pos2_b supports=3217/6435 support_range=3218..6434 tested=52707328 hits=0 raising_hits=0 root_survivors=6081 norm_survivors=3 exact_norm_pass=0 ramified_square=0 ramified_other=0 kill=1 t19_span=5/6->5/6 isoUsed=1 kerDimUpper=7 delta_paid=0 closes=0 grh=1
+EXIT:0 elapsed=170.3s
+shell_exit=0

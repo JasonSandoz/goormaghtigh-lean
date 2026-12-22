@@ -1,0 +1,40 @@
+price box16_8_abs2=420076800 c0pos_half=210038400 piece=c0pos1_rest c0=+1 supports=1609..6434 nsupports=4826/6435 per_support=16256 tested=78451456
+t=19 kerDim=6 base_span=5/6 gap=c5plusc6 isoUsed=1 kerDimUpper=7 base_coords=[[1, 0, 1, 0, 0, 0], [1, 1, 0, 0, 1, 1], [0, 0, 0, 0, 1, 1], [0, 1, 1, 0, 0, 0], [1, 0, 1, 0, 0, 0], [1, 1, 0, 1, 0, 0], [1, 1, 1, 1, 1, 1]]
+self_test partition_exact=1 known_hits_survive=1 sparse_eq_brute=1 elapsed=3.0s
+  progress supports=800/4826 tested=13004800 elapsed=14.3s
+  progress supports=1600/4826 tested=26009600 elapsed=25.5s
+  progress supports=2400/4826 tested=39014400 elapsed=36.1s
+  progress supports=3200/4826 tested=52019200 elapsed=50.5s
+  progress supports=4000/4826 tested=65024000 elapsed=64.4s
+  progress supports=4800/4826 tested=78028800 elapsed=76.2s
+    ramified_other u=[1, 2, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, -2, 1]
+    ramified_other u=[1, -2, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 2, 1]
+    ramified_square u=[1, 0, 2, 0, 1, 2, 0, 2, -2, 0, -1, 0, 0, -2, 0, 0, 1] kernel=[0, 0, 0, 0, 0, 0]
+    ramified_square u=[1, 0, -2, 0, 1, -2, 0, 2, 2, 0, -1, 0, 0, -2, 0, 0, 1] kernel=[0, 0, 0, 0, 0, 0]
+    ramified_square u=[1, 0, 2, 0, 1, -2, 0, -2, -2, 0, -1, 0, 0, 2, 0, 0, 1] kernel=[0, 0, 0, 0, 0, 0]
+    ramified_square u=[1, 0, -2, 0, 1, 2, 0, -2, 2, 0, -1, 0, 0, 2, 0, 0, 1] kernel=[0, 0, 0, 0, 0, 0]
+    ramified_square u=[1, 0, 0, 2, 2, 0, 1, 2, -1, 0, 0, -2, -2, 0, 0, 0, 1] kernel=[0, 0, 0, 0, 0, 0]
+    ramified_square u=[1, 0, 0, -2, 2, 0, 1, -2, -1, 0, 0, 2, -2, 0, 0, 0, 1] kernel=[0, 0, 0, 0, 0, 0]
+    ramified_square u=[1, 0, 0, 2, -2, 0, 1, -2, -1, 0, 0, -2, 2, 0, 0, 0, 1] kernel=[0, 0, 0, 0, 0, 0]
+    ramified_square u=[1, 0, 0, -2, -2, 0, 1, 2, -1, 0, 0, 2, 2, 0, 0, 0, 1] kernel=[0, 0, 0, 0, 0, 0]
+    ramified_square u=[1, 0, 0, -2, 0, 0, -1, 0, 2, 2, 0, -2, 1, 0, -2, 0, 1] kernel=[0, 0, 0, 0, 0, 0]
+    ramified_square u=[1, 0, 0, 2, 0, 0, -1, 0, 2, -2, 0, 2, 1, 0, -2, 0, 1] kernel=[0, 0, 0, 0, 0, 0]
+    ramified_square u=[1, 0, 0, 2, 0, 0, -1, 0, -2, -2, 0, -2, 1, 0, 2, 0, 1] kernel=[0, 0, 0, 0, 0, 0]
+    ramified_square u=[1, 0, 0, -2, 0, 0, -1, 0, -2, 2, 0, 2, 1, 0, 2, 0, 1] kernel=[0, 0, 0, 0, 0, 0]
+    ramified_square u=[1, 0, 0, 0, 2, 2, 0, 0, -1, 2, 1, 0, -2, -2, 0, 0, 1] kernel=[0, 0, 0, 0, 0, 0]
+    ramified_square u=[1, 0, 0, 0, -2, 2, 0, 0, -1, -2, 1, 0, 2, -2, 0, 0, 1] kernel=[0, 0, 0, 0, 0, 0]
+    ramified_square u=[1, 0, 0, 0, 2, -2, 0, 0, -1, -2, 1, 0, -2, 2, 0, 0, 1] kernel=[0, 0, 0, 0, 0, 0]
+    ramified_square u=[1, 0, 0, 0, -2, -2, 0, 0, -1, 2, 1, 0, 2, 2, 0, 0, 1] kernel=[0, 0, 0, 0, 0, 0]
+    ramified_square u=[1, 0, 0, 0, 2, 0, 0, 2, -1, 0, 0, 2, -2, 0, 1, -2, 1] kernel=[0, 0, 0, 0, 0, 0]
+    ramified_square u=[1, 0, 0, 0, -2, 0, 0, 2, -1, 0, 0, -2, 2, 0, 1, -2, 1] kernel=[0, 0, 0, 0, 0, 0]
+    ramified_square u=[1, 0, 0, 0, 2, 0, 0, -2, -1, 0, 0, -2, -2, 0, 1, 2, 1] kernel=[0, 0, 0, 0, 0, 0]
+    ramified_square u=[1, 0, 0, 0, -2, 0, 0, -2, -1, 0, 0, 2, 2, 0, 1, 2, 1] kernel=[0, 0, 0, 0, 0, 0]
+    ramified_square u=[1, 0, 0, 0, 0, 0, 2, 2, -2, 0, 0, 0, 1, 2, -1, -2, 1] kernel=[0, 0, 0, 0, 0, 0]
+    ramified_square u=[1, 0, 0, 0, 0, 0, -2, -2, 2, 0, 0, 0, 1, 2, -1, -2, 1] kernel=[0, 0, 0, 0, 0, 0]
+    ramified_square u=[1, 0, 0, 0, 0, 0, 2, -2, -2, 0, 0, 0, 1, -2, -1, 2, 1] kernel=[0, 0, 0, 0, 0, 0]
+    ramified_square u=[1, 0, 0, 0, 0, 0, -2, 2, 2, 0, 0, 0, 1, -2, -1, 2, 1] kernel=[0, 0, 0, 0, 0, 0]
+RAMIFIED_OTHER u=[1, 2, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, -2, 1]
+RAMIFIED_OTHER u=[1, -2, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 2, 1]
+RESULT lane122_c19b c19_deg16_w8_abs2 piece=c0pos1_rest supports=4826/6435 support_range=1609..6434 tested=78451456 hits=0 raising_hits=0 root_survivors=9908 norm_survivors=39 exact_norm_pass=26 ramified_square=24 ramified_other=2 kill=1 t19_span=5/6->5/6 isoUsed=1 kerDimUpper=7 delta_paid=0 closes=0 grh=1
+EXIT:0 elapsed=77.8s
+shell_exit=0
