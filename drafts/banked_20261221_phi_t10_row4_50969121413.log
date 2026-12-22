@@ -1,0 +1,7 @@
+kind: lean
+target: drafts/phi_t10_split/row4.lean
+head: acb792abf7a683c12f85bda88d98048f481df59e
+run: 50969121413
+started: 2026-12-22T04:08:58Z
+ended: 2026-12-22T04:12:05Z process exit code 143 (SIGTERM), no artifact, no EXIT line in slot.log (void/unbanked as PASS)
+RESULT phi_t10_row4 FAIL run=50969121413 head=acb792abf7a683c12f85bda88d98048f481df59e file_sha=6b701ab67c85795a39264a876c3b857b847e0c9d0852bdd242e319041a5e8a5d rss_kb=unknown EXIT:143
