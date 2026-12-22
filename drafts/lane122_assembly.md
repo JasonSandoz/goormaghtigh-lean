@@ -35,4 +35,8 @@ repo_deps="h2_t20_t21_finite.lean h2_t22_y4096_ext.lean
 h2_y_mod4_eq2_kill.lean h2_spectral_bridge_full.lean"
 target=drafts/lane122_assembly.lean. Dedupe: target file new this
 lane, no prior dispatch possible; concurrency group is per-target.
-RESULT pending
+Slot1 51166991232 @c30542b EXIT:1 (5s): finite_kill decide PASS
+axioms [propext], repo_deps 4/4 EXIT:0; 4 glue errors (zero-case
+ModEq, set_option after doc comment, hp omega mem_nil tail,
+Nat.ModEq.of_eq unknown). Fixes applied; slot2 dispatched.
+RESULT pending slot2
