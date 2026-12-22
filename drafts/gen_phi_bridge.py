@@ -68,9 +68,17 @@ Usage:
       --log drafts/delta_unit_legendre_t10_20261220.log \
       --selmer drafts/t10_selmer_fast_v3.json \
       --out drafts/h2_phi_t10_bridge.lean [--check]
+  python3 drafts/gen_phi_bridge.py --row4split [--check]
+      [--row4split-dir drafts/phi_t10_split/row4split]
 
 --check regenerates in memory and byte-compares against the
-out file; it never writes.
+out file; it never writes.  --row4split is the sole writer
+of drafts/phi_t10_split/row4split/ (20 files + manifest,
+swarm119 spec); run it from the repo root.  It reads only
+the sha-pinned drafts/phi_t10_split/row4.lean (and asserts
+the parent MANIFEST.sha256 pin), recomputes every emitted
+literal from those pinned bytes, and never writes row4.lean
+or the parent manifest.
 """
 
 from __future__ import annotations
@@ -1515,14 +1523,630 @@ def check_emitted_text(text: str, row_count: int) -> None:
     )
 
 
+# ------------------------------------------------- row4 re-split (swarm119)
+# Sole writer of drafts/phi_t10_split/row4split/: 20 standalone
+# import-free files + MANIFEST.sha256, per
+# drafts/swarm119_phi_row4_resplit.md.  The original row4.lean
+# (single decide +kernel over the degree-17 row, SIGTERM in GHA
+# run 50969121413) is sha-pinned and byte-untouched; each new
+# slot is strictly smaller (<=1 symbol powMod, or <=1 irred
+# step+gcd, or 0 decides in assembly4).  Every literal below
+# (cur_i, symbol bits, coeffs rows, h, p, mask) is recomputed
+# or parsed from the pinned row4.lean bytes, never transcribed
+# from the spec note: a wrong literal would fail its own
+# decide, and --check byte-compares the whole re-derivation.
+#
+# One deliberate deviation from swarm119 section 3d: the spec's
+# List.Forall₂ is not in the import-free Init prelude (it is a
+# Batteries/Mathlib inductive), so assembly4 defines a local
+# SymbolBits inductive with the same nil/cons shape and the
+# same induction proof.  Nothing else in the spec changes.
+
+ROW4SPLIT_SOURCE = "drafts/phi_t10_split/row4.lean"
+ROW4SPLIT_SOURCE_SHA256 = (
+    "6b701ab67c85795a39264a876c3b857b847e0c9d0852bdd242e"
+    "319041a5e8a5d"
+)
+ROW4SPLIT_PARENT_MANIFEST = "drafts/phi_t10_split/MANIFEST.sha256"
+ROW4SPLIT_PARENT_MANIFEST_SHA256 = (
+    "eae67f516f17d4e24188b3e7cf3b43ee9771872def418339ad3"
+    "56fb014d42a6b"
+)
+ROW4SPLIT_DIR = "drafts/phi_t10_split/row4split"
+# Prefix classes: verbatim head -n N of row4.lean (swarm119 §3).
+ROW4SPLIT_PREFIX_PINS = {
+    262: (
+        "299f8b27fd31ac8ec1f40203fe4123b8e7afbd3361ae81d1"
+        "1560dfa417c9a679"
+    ),
+    284: (
+        "094b29eaa328bf946f183abd156f12b548d14ecc0c372d11"
+        "290f3fbedba1d30a"
+    ),
+    321: (
+        "5fe3e009eb25aa3a44252a72449d281b596b41fe07cba9aea"
+        "5fe438c18dae8b6"
+    ),
+}
+ROW4SPLIT_ORDER = (
+    ["shape_div.lean"]
+    + [f"irred{i}.lean" for i in range(1, 9)]
+    + [f"symbol{i}.lean" for i in range(10)]
+    + ["assembly4.lean"]
+)
+ROW4SPLIT_PREFIX_LINES = {
+    **{"shape_div.lean": 321, "assembly4.lean": 321},
+    **{f"irred{i}.lean": 262 for i in range(1, 9)},
+    **{f"symbol{i}.lean": 284 for i in range(10)},
+}
+# decide +kernel census per file (swarm119 §4 item 3).  The
+# verbatim prefixes contain no decide +kernel, so the census
+# counts exactly the emitted body theorems.
+ROW4SPLIT_CENSUS = {
+    **{"shape_div.lean": 2, "assembly4.lean": 0, "irred1.lean": 3},
+    **{f"irred{i}.lean": 2 for i in range(2, 9)},
+    **{f"symbol{i}.lean": 1 for i in range(10)},
+}
+
+
+def _nat_lit(xs: list[int]) -> str:
+    return "[" + ", ".join(str(x) for x in xs) + "]"
+
+
+def _row4_chain(p: str, h: str) -> str:
+    """Conjuncts 1-9 of rowOk (row4.lean lines 307-317) with
+    p/h substituted.  && is infixl:35 in Init, so the chain is
+    left-nested and this whole text is a subterm of the full
+    rowOk chain; assembly4 rewrites it as one subterm."""
+    return (
+        f"decide ({p} ≤ 2000)\n"
+        f"      && ({p} % 2 == 1)\n"
+        f"      && !(t10index % {p} == 0)\n"
+        f"      && !(t10Sfin.contains {p})\n"
+        f"      && decide (2 ≤ {h}.length)\n"
+        f"      && decide ({h}.length ≤ 19)\n"
+        f"      && (lastOrZero {h} == 1)\n"
+        f"      && ({h}.all fun c => decide (c < {p}))\n"
+        f"      && (modPoly {p}\n"
+        f"            (trim (List.replicate 19 (4 % {p})\n"
+        f"              ++ [1 % {p}])) {h} == [])"
+    )
+
+
+def build_row4split_files() -> tuple[dict[str, bytes], bytes]:
+    """Re-derive all 20 row4split files + manifest in memory
+    from the pinned row4.lean.  Refuses (Refusal) on any pin
+    drift or failed recomputation; writes nothing."""
+    try:
+        src_bytes = Path(ROW4SPLIT_SOURCE).read_bytes()
+        parent_manifest = Path(ROW4SPLIT_PARENT_MANIFEST).read_bytes()
+    except OSError as exc:
+        raise Refusal(f"row4split input unreadable: {exc}") from exc
+    refuse_assert(
+        hashlib.sha256(src_bytes).hexdigest()
+        == ROW4SPLIT_SOURCE_SHA256,
+        "row4split: row4.lean sha256 drift from pin "
+        f"{ROW4SPLIT_SOURCE_SHA256}",
+    )
+    refuse_assert(
+        hashlib.sha256(parent_manifest).hexdigest()
+        == ROW4SPLIT_PARENT_MANIFEST_SHA256,
+        "row4split: parent MANIFEST.sha256 drift from pin "
+        f"{ROW4SPLIT_PARENT_MANIFEST_SHA256}",
+    )
+    src_lines = src_bytes.splitlines(keepends=True)
+    refuse_assert(
+        len(src_lines) == 584,
+        f"row4split: row4.lean has {len(src_lines)} lines, "
+        "expected 584",
+    )
+    prefixes: dict[int, str] = {}
+    for n, pin in ROW4SPLIT_PREFIX_PINS.items():
+        prefix = b"".join(src_lines[:n])
+        refuse_assert(
+            hashlib.sha256(prefix).hexdigest() == pin,
+            f"row4split: prefix head -n {n} sha256 drift",
+        )
+        prefixes[n] = prefix.decode("utf-8")
+    text = src_bytes.decode("utf-8")
+    lines = text.splitlines()
+
+    # Row 4 tuple, parsed from its theorem statement (line 581).
+    m = re.fullmatch(
+        r"theorem row_ok_4 : rowOk \((\d+), (\[[0-9, ]*\]), "
+        r"(\d+)\) = true := by",
+        lines[580],
+    )
+    refuse_assert(m is not None, "row4split: row_ok_4 line drift")
+    p = int(m.group(1))
+    h = [int(x) for x in m.group(2).strip("[]").split(", ")]
+    mask = int(m.group(3))
+    refuse_assert(
+        (p, len(h), mask) == (7, 18, 637),
+        f"row4split: parsed row (p={p}, len h={len(h)}, "
+        f"mask={mask}), expected (7, 18, 637)",
+    )
+    h_lit = _nat_lit(h)
+    refuse_assert(
+        m.group(2) == h_lit, "row4split: h literal not canonical"
+    )
+    fuel = (len(h) - 1) // 2
+    refuse_assert(fuel == 8, f"row4split: irred fuel {fuel} != 8")
+
+    # unitCoeffs2 rows, verbatim literals (lines 86-95).
+    coeffs: list[list[int]] = []
+    coeffs_lits: list[str] = []
+    in_coeffs = False
+    for line in lines:
+        if line.startswith("def unitCoeffs2"):
+            in_coeffs = True
+            continue
+        if in_coeffs:
+            stripped = line.strip()
+            if stripped == "]":
+                break
+            if stripped == "[":
+                continue
+            if stripped.startswith("["):
+                lit = stripped.rstrip(",")
+                row = [int(x) for x in re.findall(r"-?\d+", lit)]
+                refuse_assert(
+                    lit == _nat_lit(row),
+                    f"row4split: coeffs literal not canonical: {lit}",
+                )
+                coeffs.append(row)
+                coeffs_lits.append(lit)
+    refuse_assert(
+        len(coeffs) == 10 and all(len(r) == 19 for r in coeffs),
+        "row4split: unitCoeffs2 is not 10 rows of length 19",
+    )
+
+    # t10index / t10Sfin, parsed for the shape recomputation.
+    index_m = re.search(r"^def t10index : Nat := (\d+)$", text, re.M)
+    sfin_m = re.search(
+        r"^def t10Sfin : List Nat := (\[[0-9, ]*\])$", text, re.M
+    )
+    refuse_assert(
+        index_m is not None and sfin_m is not None,
+        "row4split: t10index/t10Sfin lines drift",
+    )
+    t10index = int(index_m.group(1))
+    t10sfin = [int(x) for x in re.findall(r"\d+", sfin_m.group(1))]
+
+    # Recompute conjuncts 1-9, the irred chain, and the symbol
+    # bits with the Python Fp mirror.  Sanity only: soundness
+    # comes from the emitted decide theorems themselves.
+    g = fp_trim([4 % p] * 19 + [1 % p], p)
+    refuse_assert(
+        p <= 2000 and p % 2 == 1 and t10index % p != 0
+        and p not in t10sfin and 2 <= len(h) <= 19
+        and h[-1] == 1 and all(c < p for c in h)
+        and fp_mod(g, h, p) == [],
+        "row4split: shape/divisibility recomputation failed",
+    )
+    refuse_assert(
+        p ** (len(h) - 1) <= 18446744073709551616,
+        "row4split: pow bound recomputation failed",
+    )
+    cur = [fp_mod([0, 1], h, p)]
+    refuse_assert(
+        cur[0] == [0, 1], "row4split: cur0 recomputation failed"
+    )
+    for i in range(1, fuel + 1):
+        cur.append(fp_powmod(cur[-1], p, h, p))
+        refuse_assert(
+            fp_gcd(fp_sub(cur[i], [0, 1], p), h, p) == [1],
+            f"row4split: irred gcd {i} recomputation != [1]",
+        )
+    bits: list[int] = []
+    for i, row in enumerate(coeffs):
+        # Lean symbolBit exactly: scale by (p+1)/2, reduce,
+        # raise to (p^(len h - 1) - 1)/2, classify +-1.
+        scaled = [((c % p) * ((p + 1) // 2)) % p for c in row]
+        r = fp_mod(scaled, h, p)
+        refuse_assert(
+            bool(r), f"row4split: symbol{i} zero residue"
+        )
+        s = fp_powmod(r, (p ** (len(h) - 1) - 1) // 2, h, p)
+        if s == [1]:
+            bits.append(0)
+        elif s == [p - 1]:
+            bits.append(1)
+        else:
+            raise Refusal(
+                f"row4split: symbol{i} value {s} is not +-1"
+            )
+    refuse_assert(
+        sum(b << i for i, b in enumerate(bits)) == mask,
+        "row4split: recomputed mask != row mask",
+    )
+
+    chain_concrete = _row4_chain(str(p), h_lit)
+    chain_abstract = _row4_chain("p", "h")
+    bodies: dict[str, str] = {}
+
+    bodies["shape_div.lean"] = (
+        "/-- Row4 re-split piece: rowOk conjuncts 1-9 and the\n"
+        "pow bound, isolated from the irreducibility and\n"
+        "symbol loads.  Generator emitted; see\n"
+        "drafts/swarm119_phi_row4_resplit.md. -/\n"
+        "theorem row4_shape_div :\n"
+        f"    ({chain_concrete}) = true := by\n"
+        "  decide +kernel\n"
+        "\n"
+        "theorem row4_pow_bound :\n"
+        f"    decide (powNat {p} ({h_lit}.length - 1)\n"
+        "      ≤ 18446744073709551616) = true := by\n"
+        "  decide +kernel\n"
+    )
+
+    for i in range(1, fuel + 1):
+        body = (
+            f"/-- Row4 re-split piece: irreducibility step {i}\n"
+            f"of {fuel} only (one exponent-{p} powMod, one gcd).\n"
+            "Generator emitted; see\n"
+            "drafts/swarm119_phi_row4_resplit.md. -/\n"
+        )
+        if i == 1:
+            body += (
+                f"theorem row4_cur0 : modPoly {p} [0, 1] {h_lit}"
+                " = [0, 1] := by\n"
+                "  decide +kernel\n"
+                "\n"
+            )
+        body += (
+            f"theorem row4_irred_step_{i} :\n"
+            f"    powMod {p} {_nat_lit(cur[i - 1])} {p} {h_lit}"
+            f" = {_nat_lit(cur[i])} := by\n"
+            "  decide +kernel\n"
+            "\n"
+            f"theorem row4_irred_gcd_{i} :\n"
+            f"    (gcdPoly {p} (subMod {p} {_nat_lit(cur[i])}"
+            f" [0, 1]) {h_lit} == [1]) = true := by\n"
+            "  decide +kernel\n"
+        )
+        bodies[f"irred{i}.lean"] = body
+
+    for i in range(len(coeffs)):
+        bodies[f"symbol{i}.lean"] = (
+            f"/-- Row4 re-split piece: symbol bit {i} only (one\n"
+            "47-bit-exponent powMod at degree 17).  Generator\n"
+            "emitted; see drafts/swarm119_phi_row4_resplit.md. -/\n"
+            f"theorem row4_symbol_bit_{i} :\n"
+            f"    symbolBit {p} {h_lit} {coeffs_lits[i]}"
+            f" = some {bits[i]} := by\n"
+            "  decide +kernel\n"
+        )
+
+    irred_hyps = [f"(row4_cur0 : modPoly {p} [0, 1] {h_lit} = [0, 1])"]
+    irred_hyps += [
+        f"(row4_irred_step_{i} : powMod {p} {_nat_lit(cur[i - 1])}"
+        f" {p} {h_lit} = {_nat_lit(cur[i])})"
+        for i in range(1, fuel + 1)
+    ]
+    irred_hyps += [
+        f"(row4_irred_gcd_{i} :\n"
+        f"      (gcdPoly {p} (subMod {p} {_nat_lit(cur[i])}"
+        f" [0, 1]) {h_lit} == [1]) = true)"
+        for i in range(1, fuel + 1)
+    ]
+    irred_proof = (
+        "  unfold irreducible\n"
+        f"  rw [show ({h_lit}.length - 1) / 2 = {fuel} from rfl,"
+        " row4_cur0,\n"
+        "    irredFuel_succ_eq, row4_irred_step_1,"
+        " row4_irred_gcd_1]\n"
+        "  simp only [Bool.true_and]\n"
+    )
+    for i in range(2, fuel + 1):
+        irred_proof += (
+            f"  rw [irredFuel_succ_eq, row4_irred_step_{i},"
+            f" row4_irred_gcd_{i}]\n"
+            "  simp only [Bool.true_and]\n"
+        )
+    irred_proof += "  rfl\n"
+
+    symbol_hyps = [
+        f"(row4_symbol_bit_{i} : symbolBit {p} {h_lit}"
+        f" {coeffs_lits[i]} = some {bits[i]})"
+        for i in range(len(coeffs))
+    ]
+
+    def cons_expr(i: int, indent: str) -> str:
+        if i == len(coeffs):
+            return "SymbolBits.nil"
+        return (
+            f"(SymbolBits.cons row4_symbol_bit_{i}\n"
+            f"{indent}  {cons_expr(i + 1, indent + '  ')})"
+        )
+
+    rows_lit = (
+        "[\n"
+        + ",\n".join(f"        {lit}" for lit in coeffs_lits)
+        + "]"
+    )
+    bodies["assembly4.lean"] = (
+        "/-- Row4 re-split assembly piece: implication only,\n"
+        "no kernel computation.  The hypothesis types are\n"
+        "exactly the decide pieces' conclusions; row4 counts\n"
+        "as proved only when all 20 pieces pass and this\n"
+        "chain is cited (swarm119 section 5).  Generator\n"
+        "emitted; see drafts/swarm119_phi_row4_resplit.md. -/\n"
+        "def bitsValue : List Nat -> Nat -> Nat\n"
+        "  | [], _ => 0\n"
+        "  | b :: bs, bit => b * bit + bitsValue bs (bit * 2)\n"
+        "\n"
+        "/-- Local nil/cons relation between coefficient rows\n"
+        "and symbol bits.  List.Forall₂ is not in the\n"
+        "import-free Init prelude, so it is not used here. -/\n"
+        "inductive SymbolBits (p : Nat) (h : List Nat) :\n"
+        "    List (List Int) -> List Nat -> Prop\n"
+        "  | nil : SymbolBits p h [] []\n"
+        "  | cons {c : List Int} {b : Nat}\n"
+        "      {rows : List (List Int)} {bits : List Nat} :\n"
+        "      symbolBit p h c = some b\n"
+        "        -> SymbolBits p h rows bits\n"
+        "        -> SymbolBits p h (c :: rows) (b :: bits)\n"
+        "\n"
+        "theorem symbolMaskAux_of_symbolBits {p : Nat}"
+        " {h : List Nat}\n"
+        "    {rows : List (List Int)} {bits : List Nat}\n"
+        "    (H : SymbolBits p h rows bits) (bit : Nat) :\n"
+        "    symbolMaskAux p h rows bit\n"
+        "      = some (bitsValue bits bit) := by\n"
+        "  induction H generalizing bit with\n"
+        "  | nil => rfl\n"
+        "  | cons hc _ ih =>"
+        " simp [symbolMaskAux, bitsValue, hc, ih]\n"
+        "\n"
+        "theorem irredFuel_succ_eq (n p : Nat)"
+        " (cur h : List Nat) :\n"
+        "    irredFuel (n + 1) p cur h =\n"
+        "      ((gcdPoly p (subMod p (powMod p cur p h) [0, 1]) h\n"
+        "          == [1])\n"
+        "        && irredFuel n p (powMod p cur p h) h) := rfl\n"
+        "\n"
+        "theorem rowOk_of_parts {p : Nat} {h : List Nat}"
+        " {mask : Nat}\n"
+        f"    (hA : ({chain_abstract}) = true)\n"
+        "    (hI : irreducible p h = true)\n"
+        "    (hP : decide (powNat p (h.length - 1)\n"
+        "            ≤ 18446744073709551616) = true)\n"
+        "    (hS : (symbolMask p h == some mask) = true) :\n"
+        "    rowOk (p, h, mask) = true := by\n"
+        f"  show ({chain_abstract}\n"
+        "      && irreducible p h\n"
+        "      && decide (powNat p (h.length - 1)\n"
+        "            ≤ 18446744073709551616)\n"
+        "      && (symbolMask p h == some mask)) = true\n"
+        "  simp only [hA, hI, hP, hS, Bool.true_and]\n"
+        "\n"
+        "theorem row4_irreducible_of\n"
+        "    " + "\n    ".join(irred_hyps) + " :\n"
+        f"    irreducible {p} {h_lit} = true := by\n"
+        + irred_proof
+        + "\n"
+        "theorem row4_symbolMask_of\n"
+        "    " + "\n    ".join(symbol_hyps) + " :\n"
+        f"    symbolMask {p} {h_lit} = some {mask} := by\n"
+        "  unfold symbolMask\n"
+        f"  show symbolMaskAux {p} {h_lit}\n"
+        f"      {rows_lit} 1 = some {mask}\n"
+        "  exact symbolMaskAux_of_symbolBits\n"
+        f"    {cons_expr(0, '    ')} 1\n"
+        "\n"
+        "theorem row_ok_4_of\n"
+        f"    (row4_shape_div : ({chain_concrete}) = true)\n"
+        "    (row4_pow_bound :\n"
+        f"      decide (powNat {p} ({h_lit}.length - 1)\n"
+        "        ≤ 18446744073709551616) = true)\n"
+        f"    (row4_irreducible : irreducible {p} {h_lit}"
+        " = true)\n"
+        f"    (row4_symbolMask : symbolMask {p} {h_lit}"
+        f" = some {mask}) :\n"
+        f"    rowOk ({p}, {h_lit}, {mask}) = true := by\n"
+        "  exact rowOk_of_parts row4_shape_div"
+        " row4_irreducible\n"
+        "    row4_pow_bound (by simp [row4_symbolMask])\n"
+    )
+
+    refuse_assert(
+        sorted(bodies) == sorted(ROW4SPLIT_ORDER),
+        "row4split: body set != 20-file order set",
+    )
+    files: dict[str, bytes] = {}
+    for name in ROW4SPLIT_ORDER:
+        text_out = (
+            prefixes[ROW4SPLIT_PREFIX_LINES[name]]
+            + "\n"
+            + bodies[name]
+            + "\nend GoormaghtighH2PhiT10\n"
+        )
+        files[name] = text_out.encode("utf-8")
+    manifest = "".join(
+        f"{hashlib.sha256(files[name]).hexdigest()}"
+        f"  {ROW4SPLIT_DIR}/{name}\n"
+        for name in ROW4SPLIT_ORDER
+    ).encode("utf-8")
+    check_row4split_files(files, manifest, h_lit)
+    return files, manifest
+
+
+def check_row4split_files(
+    files: dict[str, bytes], manifest: bytes, h_lit: str
+) -> None:
+    """Structural assertions over the re-derived bytes
+    (swarm119 §4 item 3): prefix pins, decide census, h
+    literal in every piece, theorem names unique across the
+    20 files, no imports, manifest binds every file."""
+    refuse_assert(
+        sorted(files) == sorted(ROW4SPLIT_ORDER)
+        and len(files) == 20,
+        "row4split check: file set is not the 20 pieces",
+    )
+    theorem_names: list[str] = []
+    for name in ROW4SPLIT_ORDER:
+        data = files[name]
+        text = data.decode("utf-8")
+        n = ROW4SPLIT_PREFIX_LINES[name]
+        head = b"".join(data.splitlines(keepends=True)[:n])
+        refuse_assert(
+            hashlib.sha256(head).hexdigest()
+            == ROW4SPLIT_PREFIX_PINS[n],
+            f"row4split check: {name} prefix pin drift",
+        )
+        refuse_assert(
+            text.count("decide +kernel") == ROW4SPLIT_CENSUS[name],
+            f"row4split check: {name} decide census "
+            f"{text.count('decide +kernel')} != "
+            f"{ROW4SPLIT_CENSUS[name]}",
+        )
+        refuse_assert(
+            h_lit in text,
+            f"row4split check: {name} lacks the h literal",
+        )
+        refuse_assert(
+            re.search(r"^import ", text, re.M) is None,
+            f"row4split check: {name} has an import line",
+        )
+        refuse_assert(
+            text.count("\nend GoormaghtighH2PhiT10\n") == 1
+            and text.endswith("end GoormaghtighH2PhiT10\n"),
+            f"row4split check: {name} namespace end drift",
+        )
+        for word in FORBIDDEN_WORDS:
+            refuse_assert(
+                re.search(r"\b" + re.escape(word) + r"\b", text)
+                is None,
+                f"row4split check: {name} has forbidden {word}",
+            )
+        theorem_names += re.findall(
+            r"^theorem ([A-Za-z0-9_]+)", text, re.M
+        )
+    refuse_assert(
+        len(theorem_names) == len(set(theorem_names)),
+        f"row4split check: theorem names not unique: "
+        f"{theorem_names}",
+    )
+    expected_manifest = "".join(
+        f"{hashlib.sha256(files[name]).hexdigest()}"
+        f"  {ROW4SPLIT_DIR}/{name}\n"
+        for name in ROW4SPLIT_ORDER
+    ).encode("utf-8")
+    refuse_assert(
+        manifest == expected_manifest,
+        "row4split check: manifest does not bind the 20 files",
+    )
+
+
+def row4split_main(check: bool, out_dir: Path) -> int:
+    try:
+        files, manifest = build_row4split_files()
+    except Refusal as exc:
+        print(f"REFUSE {exc}", file=sys.stderr)
+        print("RESULT phi_t10_row4split FAIL")
+        return 2
+    expected = {**files, "MANIFEST.sha256": manifest}
+    if check:
+        ok = True
+        on_disk = (
+            sorted(p.name for p in out_dir.iterdir() if p.is_file())
+            if out_dir.is_dir()
+            else []
+        )
+        if on_disk != sorted(expected):
+            ok = False
+            print(
+                f"DRIFT file set on disk {on_disk} != "
+                f"{sorted(expected)}"
+            )
+        for name in ROW4SPLIT_ORDER + ["MANIFEST.sha256"]:
+            path = out_dir / name
+            got = path.read_bytes() if path.is_file() else b""
+            match = got == expected[name]
+            ok = ok and match
+            print(
+                f"{'OK' if match else 'DRIFT'} {name} "
+                f"bytes={len(got)} "
+                f"lines={got.decode(errors='replace').count(chr(10))} "
+                f"sha256={hashlib.sha256(got).hexdigest()}"
+            )
+        print(
+            "RESULT phi_t10_row4split_check "
+            + ("PASS" if ok else "FAIL")
+        )
+        return 0 if ok else 2
+    # Emit: sole writer.  Refuse unexpected files in the target
+    # directory; write each file via tmp + os.replace.
+    try:
+        out_dir.mkdir(parents=True, exist_ok=True)
+        extra = sorted(
+            p.name
+            for p in out_dir.iterdir()
+            if p.is_file() and p.name not in expected
+        )
+        if extra:
+            print(
+                f"REFUSE row4split emit: unexpected files in "
+                f"{out_dir}: {extra}",
+                file=sys.stderr,
+            )
+            print("RESULT phi_t10_row4split_emit FAIL")
+            return 2
+        for name in ROW4SPLIT_ORDER + ["MANIFEST.sha256"]:
+            tmp_path = out_dir / (name + ".tmp")
+            tmp_path.write_bytes(expected[name])
+            os.replace(tmp_path, out_dir / name)
+    except OSError as exc:
+        print(f"REFUSE row4split emit failed: {exc}", file=sys.stderr)
+        print("RESULT phi_t10_row4split_emit FAIL")
+        return 2
+    # The pinned inputs must be byte-untouched by the emit.
+    for path, pin in (
+        (ROW4SPLIT_SOURCE, ROW4SPLIT_SOURCE_SHA256),
+        (
+            ROW4SPLIT_PARENT_MANIFEST,
+            ROW4SPLIT_PARENT_MANIFEST_SHA256,
+        ),
+    ):
+        digest = hashlib.sha256(Path(path).read_bytes()).hexdigest()
+        if digest != pin:
+            print(
+                f"REFUSE row4split emit: {path} changed",
+                file=sys.stderr,
+            )
+            print("RESULT phi_t10_row4split_emit FAIL")
+            return 2
+    for name in ROW4SPLIT_ORDER + ["MANIFEST.sha256"]:
+        data = expected[name]
+        print(
+            f"EMITTED {out_dir}/{name} bytes={len(data)} "
+            f"lines={data.decode().count(chr(10))} "
+            f"sha256={hashlib.sha256(data).hexdigest()}"
+        )
+    print("RESULT phi_t10_row4split_emit PASS")
+    return 0
+
+
 # --------------------------------------------------------------------- main
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description="Emit the t10 phi finite-layer Lean bridge."
     )
-    parser.add_argument("--curve", required=True,
+    parser.add_argument("--curve", required=False,
                         help="curve selector; prototype supports t10 only")
+    parser.add_argument(
+        "--row4split",
+        action="store_true",
+        help="emit the row4 re-split (20 files + manifest) "
+        "instead of the bridge; run from repo root",
+    )
+    parser.add_argument(
+        "--row4split-dir",
+        default=ROW4SPLIT_DIR,
+        help="row4 re-split output directory",
+    )
     parser.add_argument(
         "--log",
         default="drafts/delta_unit_legendre_t10_20261220.log",
@@ -1545,6 +2169,8 @@ def main(argv: list[str] | None = None) -> int:
     )
     args = parser.parse_args(argv)
 
+    if args.row4split:
+        return row4split_main(args.check, Path(args.row4split_dir))
     if args.curve not in REGISTRY:
         print(
             f"REFUSE curve selector {args.curve!r} not in registry "
@@ -1692,3 +2318,18 @@ if __name__ == "__main__":
 # not run by this agent per scope; py_compile only, so a
 # false refuse at main emit is the first test -- loud,
 # named, and out-file-untouched by construction.
+# Addendum (swarm120): row4 re-split mode (--row4split) added
+# per swarm119.  Trouble: the spec's assembly lemma used
+# List.Forall₂, which is not in the import-free Init prelude
+# (Batteries/Mathlib), so the spec as written would not
+# elaborate in a standalone file.  Rule: in import-free
+# pieces, verify every non-prefix name against the Init
+# sources before emitting; where a spec names a library
+# inductive, emit a local nil/cons inductive with the same
+# shape (SymbolBits) and record the deviation in the file
+# and the report, never silently.  Also verified from Init
+# sources: && is infixl:35 (left-nested chain, so conjuncts
+# 1-9 are one subterm) and Bool.true_and / BEq.rfl are core
+# simp lemmas.  Lean not run by this agent per scope; the
+# 20 GHA slots are the first test of the assembly proof
+# scripts, each decide piece is self-binding.
