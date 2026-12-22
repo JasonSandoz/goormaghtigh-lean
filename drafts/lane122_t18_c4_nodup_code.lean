@@ -438,7 +438,7 @@ def codes18_4_7 : List Nat :=
    194331017216, 254460559360, 162118762496, 222248304640]
 
 theorem codes_eq_chunk4 :
-    pi18_4.map code18 = ((codes18_4_0 ++ codes18_4_1) ++ (codes18_4_2 ++ codes18_4_3)) := by
+    pi18_4.map code18 = (((codes18_4_0 ++ codes18_4_1) ++ (codes18_4_2 ++ codes18_4_3)) ++ ((codes18_4_4 ++ codes18_4_5) ++ (codes18_4_6 ++ codes18_4_7))) := by
   decide +kernel
 
 theorem codes_nodup_chunk4_seg0 : codes18_4_0.Nodup := by

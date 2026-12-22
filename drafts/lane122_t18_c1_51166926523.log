@@ -1,0 +1,72 @@
+kind: lean
+target: drafts/lane122_t18_c1_nodup_code.lean
+args: 
+head: 52d8f7a8b7c130efd162138bc3a2286d6f0adaff
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       1.4Gi       1.4Gi        47Mi        13Gi        14Gi
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+LEAN_PATH: /home/runner/work/goormaghtigh-lean/goormaghtigh-lean:/home/runner/mathlib4/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/proofwidgets/.lake/build/lib/lean
+drafts/lane122_t18_c1_nodup_code.lean:442:2: error: Tactic `decide` proved that the proposition
+  List.map code18 pi18_1 = codes18_1_0 ++ codes18_1_1 ++ (codes18_1_2 ++ codes18_1_3)
+is false
+drafts/lane122_t18_c1_nodup_code.lean:492:30: error: Application type mismatch: The argument
+  bound_chunk1_top_l
+has type
+  ∀ (a : Nat), a ∈ codes18_1_0 ++ codes18_1_1 ++ (codes18_1_2 ++ codes18_1_3) → a / 16777216 % 2 < 1
+but is expected to have type
+  ∀ (a : Nat), a ∈ codes18_1_0 ++ codes18_1_1 → ?m.6 a
+in the application
+  nodup_append_of_pred bound_chunk1_top_l
+drafts/lane122_t18_c1_nodup_code.lean:493:28: error: Application type mismatch: The argument
+  bound_chunk1_quad0_l
+has type
+  ∀ (a : Nat), a ∈ codes18_1_0 ++ codes18_1_1 → a / 33554432 % 2 < 1
+but is expected to have type
+  ∀ (a : Nat), a ∈ codes18_1_0 → ?m.11 a
+in the application
+  nodup_append_of_pred bound_chunk1_quad0_l
+drafts/lane122_t18_c1_nodup_code.lean:494:49: error: Application type mismatch: The argument
+  bound_chunk1_pair0_r
+has type
+  ∀ (a : Nat), a ∈ codes18_1_1 → ¬a / 67108864 % 2 < 1
+but is expected to have type
+  ∀ (b : Nat), b ∈ [] → ¬b / 67108864 % 2 < 1
+in the application
+  nodup_append_of_pred bound_chunk1_pair0_l bound_chunk1_pair0_r
+drafts/lane122_t18_c1_nodup_code.lean:500:28: error: Application type mismatch: The argument
+  bound_chunk1_quad1_l
+has type
+  ∀ (a : Nat), a ∈ codes18_1_4 ++ codes18_1_5 → a / 33554432 % 2 < 1
+but is expected to have type
+  ∀ (a : Nat), a ∈ codes18_1_2 → ?m.23 a
+in the application
+  nodup_append_of_pred bound_chunk1_quad1_l
+drafts/lane122_t18_c1_nodup_code.lean:490:58: error: unsolved goals
+⊢ (codes18_1_0 ++ codes18_1_1 ++ (codes18_1_2 ++ codes18_1_3)).Nodup
+'nodup_pi_chunk1' depends on axioms: [propext, sorryAx, Quot.sound]
+Command exited with non-zero status 1
+	Command being timed: "timeout 720 lean -j1 -s65536 drafts/lane122_t18_c1_nodup_code.lean"
+	User time (seconds): 4.39
+	System time (seconds): 0.19
+	Percent of CPU this job got: 106%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:04.29
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 725880
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 19726
+	Voluntary context switches: 13075
+	Involuntary context switches: 770
+	Swaps: 0
+	File system inputs: 8
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1
+elapsed_seconds: 5
+EXIT:1

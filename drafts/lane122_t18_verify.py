@@ -2,8 +2,12 @@
 """lane122-2 t18 verifier (Python only, no Lean): each generated
 lane122 file must equal its lane120 source modulo exactly
  (1) ha x -> ha a and h2 x -> h2 a in nodup_append_of_pred,
- (2) first header provenance token,
- (3) trailing #print axioms lines.
+ (2) chunks: codes_eq_chunk{k} RHS extended from left 4 segments
+     (128 codes, false) to all 8 segments (256 codes),
+ (3) first header provenance token,
+ (4) trailing #print axioms lines.
+Chunk data rechecked in Python: 256 pi rows, map code18 equals the
+8 code segments concatenated, all codes distinct.
 Also: theorem/def name sets identical, decide+kernel count identical,
 no sorry/native_decide code (comment mentions excluded), no import,
 manifest sha256/bytes match. Usage: [--pilot|--chunks|--all]
@@ -42,6 +46,37 @@ for src, dst in PAIRS:
     # undo the two sanctioned edits, then require byte equality
     assert core.count(NEW) == 1, dst
     core = core.replace(NEW, OLD)
+    km = re.fullmatch(r"lane122_t18_c(\d)_nodup_code\.lean", dst)
+    if km:
+        k = int(km.group(1))
+        sg = [f"codes18_{k}_{i}" for i in range(8)]
+        new_eq = (f"pi18_{k}.map code18 = "
+                  f"((({sg[0]} ++ {sg[1]}) ++ ({sg[2]} ++ {sg[3]})) ++ "
+                  f"(({sg[4]} ++ {sg[5]}) ++ ({sg[6]} ++ {sg[7]})))")
+        old_eq = (f"pi18_{k}.map code18 = "
+                  f"(({sg[0]} ++ {sg[1]}) ++ ({sg[2]} ++ {sg[3]}))")
+        assert core.count(new_eq) == 1, (dst, "codes_eq full RHS")
+        core = core.replace(new_eq, old_eq)
+        # data check: map code18 pi rows == 8 segments, nodup
+        pi = re.search(rf"def pi18_{k} : List \(List Bool\) :=\n"
+                       rf"  \[(.*?)\n  \]", d, re.S)
+        rows = [[x == "true" for x in row.split(", ")]
+                for row in re.findall(
+                    r"\[((?:true|false)(?:, (?:true|false))*)\]",
+                    pi.group(1))]
+        def code18(r):
+            c = 1
+            for b in reversed(r):
+                c = (1 if b else 0) + 2 * c
+            return c
+        flat = []
+        for i in range(8):
+            seg = re.search(rf"def codes18_{k}_{i} : List Nat :=\n"
+                            rf"  \[(.*?)\]", d, re.S)
+            flat += [int(x) for x in re.findall(r"\d+", seg.group(1))]
+        mapped = [code18(r) for r in rows]
+        assert len(rows) == 256 and mapped == flat, (dst, "map!=segs")
+        assert len(set(mapped)) == 256, (dst, "codes not nodup")
     core = core.replace("lane122 t18 (lane120, ha a/h2 a subst fix)",
                         "lane120 t18", 1)
     core = core.replace("lane122 t18 (lane120/lane118 resplit, "
