@@ -1,0 +1,104 @@
+# lane120_status manifest snapshot head=caec247 uncommitted_nonpycache=86 pycache_excluded=63
+# Re-run drafts/lane120_status.py before committing; exact paths only, never git add -A.
+
+## A modified canonical -- SPLIT exact-path commits only, smoke between pushes, never sweep  [2 files, 147495 bytes]
+ M .github/workflows/heavy-slot.yml
+ M h2_spectral_bridge_full.lean
+
+## B bulk logs -- EXCLUDE from commit (banked/streamed elsewhere; >100KB .log)  [6 files, 27721724 bytes]
+?? drafts/bddf_t15_shard0.log
+?? drafts/bddf_t15_shard1.log
+?? drafts/bddf_t15_shard2.log
+?? drafts/bddf_t15_shard3.log
+?? drafts/bddf_t15_shard4.log
+?? drafts/bddf_t16_shard0.log
+
+## C lane118 untracked evidence -- commit exact paths (c19 27/34 logs bank 66/72; poitou subset must be on ref before dispatch; t12_bridge superseded by committed lane119_t12, keep as provenance or drop by coordinator choice)  [28 files, 398493 bytes]
+?? drafts/lane118_assembly_head_f764.md
+?? drafts/lane118_c19_cell27_half0.log
+?? drafts/lane118_c19_cell27_half1.log
+?? drafts/lane118_c19_cell34_half0.log
+?? drafts/lane118_c19_cell34_half1.log
+?? drafts/lane118_c19_verify.log
+?? drafts/lane118_c19_verify.py
+?? drafts/lane118_coleman_gate.log
+?? drafts/lane118_coleman_gate.md
+?? drafts/lane118_coleman_gate.py
+?? drafts/lane118_coleman_t8_cert.json
+?? drafts/lane118_poitou_subset.lean
+?? drafts/lane118_poitou_subset.md
+?? drafts/lane118_poitou_subset_gen.log
+?? drafts/lane118_poitou_subset_gen.py
+?? drafts/lane118_poitou_subset_verify.log
+?? drafts/lane118_poitou_subset_verify.py
+?? drafts/lane118_t12_bridge.lean
+?? drafts/lane118_t12_bridge.log
+?? drafts/lane118_t12_bridge.md
+?? drafts/lane118_t12_bridge_gen.py
+?? drafts/lane118_t12_bridge_row.txt
+?? drafts/lane118_t12_bridge_verify.json
+?? drafts/lane118_t17_harvest.log
+?? drafts/lane118_t17_harvest.md
+?? drafts/lane118_t17_harvest.py
+?? drafts/lane118_t17_slot_51154123260.log
+?? drafts/lane118_t17_slot_51154130775.log
+
+## D lane119 untracked -- commit exact paths (delta t11/C13 literals must be on ref before any dispatch)  [4 files, 1176278 bytes]
+?? drafts/lane119_delta_c13.lean
+?? drafts/lane119_delta_gen.log
+?? drafts/lane119_delta_gen.py
+?? drafts/lane119_delta_t11.lean
+
+## E moonshot untracked -- commit exact paths (243 killed; 244 .py, .md committed caec247)  [3 files, 34310 bytes]
+?? drafts/moonshot243.md
+?? drafts/moonshot243.py
+?? drafts/moonshot244.py
+
+## F lane120 in-flight -- NOT folded, owner lanes commit exact paths when banked  [35 files, 836361 bytes]
+?? drafts/lane120_assembly.md
+?? drafts/lane120_c19_cell0_half0.log
+?? drafts/lane120_c19_cell0_half1.log
+?? drafts/lane120_c19_cell30_half0.log
+?? drafts/lane120_c19_cell30_half1.log
+?? drafts/lane120_coleman.log
+?? drafts/lane120_coleman.md
+?? drafts/lane120_coleman.py
+?? drafts/lane120_coleman_axioms.lean
+?? drafts/lane120_delta.log
+?? drafts/lane120_delta.md
+?? drafts/lane120_poitou.lean
+?? drafts/lane120_poitou.md
+?? drafts/lane120_poitou_gen.log
+?? drafts/lane120_poitou_gen.py
+?? drafts/lane120_poitou_verify.log
+?? drafts/lane120_poitou_verify.py
+?? drafts/lane120_t17.md
+?? drafts/lane120_t17_verify.log
+?? drafts/lane120_t17_verify.py
+?? drafts/lane120_t18.md
+?? drafts/lane120_t18_c0_nodup_code.lean
+?? drafts/lane120_t18_c1_nodup_code.lean
+?? drafts/lane120_t18_c2_nodup_code.lean
+?? drafts/lane120_t18_c3_nodup_code.lean
+?? drafts/lane120_t18_c4_nodup_code.lean
+?? drafts/lane120_t18_c5_nodup_code.lean
+?? drafts/lane120_t18_c6_nodup_code.lean
+?? drafts/lane120_t18_c7_nodup_code.lean
+?? drafts/lane120_t18_code_pilot.lean
+?? drafts/lane120_t18_gen.log
+?? drafts/lane120_t18_gen.py
+?? drafts/lane120_t18_manifest.json
+?? drafts/lane120_t18_verify.log
+?? drafts/lane120_t18_verify.py
+
+## G lane120_status deliverables -- this lane  [5 files, 48720 bytes]
+?? drafts/lane120_status.log
+?? drafts/lane120_status.manifest.txt
+?? drafts/lane120_status.md
+?? drafts/lane120_status.patch
+?? drafts/lane120_status.py
+
+## H other uncommitted -- coordinator triage  [3 files, 42759 bytes]
+?? drafts/crack105.log
+?? drafts/crack106.log
+?? drafts/crack109.log

@@ -1,0 +1,9 @@
+[    7.5s] pairs raw=45927 gcd_skipped=0 kept=45927
+t=19 kerDim=6 base_span=5/6 gap=c5plusc6 isoUsed=1 kerDimUpper=7 base_coords=[[1, 0, 1, 0, 0, 0], [1, 1, 0, 0, 1, 1], [0, 0, 0, 0, 1, 1], [0, 1, 1, 0, 0, 0], [1, 0, 1, 0, 0, 0], [1, 1, 0, 1, 0, 0], [1, 1, 1, 1, 1, 1]]
+[   14.4s] phi=c5+c6 func_derived=1 phi2=1
+[   14.4s] self_test control_u14_divides=1 mutation_killed=1
+[  169.3s] gp factored pairs=45927
+[  169.7s] distinct_U=45928 deg_hist=[(1, 1), (38, 4374), (39, 3645), (40, 11664), (41, 6561), (43, 19683)] small_pairs=0 sole_big_pairs=45927 multi_pairs=0 rel_bad=0 phi1=0
+[  171.7s] self_test fast_phi_eq_slice_sample=30
+RESULT moonshot245 pairs=45927 raw=45927 gcd_skipped=0 distinct_U=45928 small_pairs=0 sole_big=45927 multi=0 rel_bad=0 phi1_hits=0 span=5/6->5/6 verdict=KILLED isoUsed=1 kerDimUpper19=7 delta_paid=0 closes=0 grh=1
+[  171.7s] done

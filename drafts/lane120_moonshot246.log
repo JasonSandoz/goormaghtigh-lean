@@ -1,0 +1,8 @@
+t=12 q=5 r=7 #J(F_q)=42361572 factor={2: 2, 3: 1, 11: 1, 61: 1, 5261: 1} v_q=0 dim_obstruction=7 blind_aux_ell=[7, 13]
+t=15 q=5 r=5 #J(F_q)=5476562435 factor={5: 1, 47: 1, 877: 1, 26573: 1} v_q=1 dim_obstruction=4 blind_aux_ell=[7, 11, 13]
+t=17 q=3 r=5 #J(F_q)=89350304 factor={2: 5, 89: 1, 137: 1, 229: 1} v_q=0 dim_obstruction=5 blind_aux_ell=[7, 13]
+t=18 q=5 r=11 #J(F_q)=753482121592 factor={2: 3, 19: 1, 331: 1, 14976191: 1} v_q=0 dim_obstruction=11 blind_aux_ell=[7, 11, 13]
+t=13 q=3 r=2 #J(F_q)=529152 factor={2: 8, 3: 1, 13: 1, 53: 1} v_q=1 dim_obstruction=1 blind_aux_ell=[11, 13]
+t=19 q=3 r=6 #J(F_q)=343770288 factor={2: 4, 3: 1, 283: 1, 25307: 1} v_q=1 dim_obstruction=5 blind_aux_ell=[7, 11, 13]
+RESULT moonshot246 verdict=KILLED slices_obstructed=6/6 max_vq=1 blind_aux_all=1 q_purity=UNKNOWN delta_paid=0 closes=0 grh=1
+EXIT:0 elapsed=49.4s

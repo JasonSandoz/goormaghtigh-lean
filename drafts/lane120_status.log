@@ -1,0 +1,2 @@
+RESULT lane120_status head=caec247 combined_patch=drafts/lane120_status.patch files=4 hunks=8 lane120_replacements=14 includes_lane119_patch=1 apply_check=temp_PASS canonical_edited=0 uncommitted_nonpycache=86 pycache_excluded=63 groups=2,6,28,4,3,35,5,3 c19=66/72_27_34_logs_untracked t12_cond2=51156480742_EXIT0_GRH_Stage1 t18_pilot=51155637174_EXIT1_c0c7_held poitou_subset_on_ref=0 coleman_promotions=0 assembly_venue_on_ref=0 smoke=0 moonshots243_244=KILLED delta_paid=0 closes=0 judgement=86/60_unchanged
+EXIT:0
