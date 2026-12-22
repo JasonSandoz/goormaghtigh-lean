@@ -369,7 +369,7 @@ def gp_N(t, p):
     """(N, c) with N=#J(F_p), c=coeff_{2g-1} of Frobenius charpoly
     (so #X(F_p)=p+1+c), or None if bad reduction at p."""
     script = (
-        "default(parisize, 64000000);\n"
+        "default(parisize, 268435456);\n"
         "scan(t,p)={\n"
         "  my(f=1+4*sum(i=1,2*t-1,y^i));\n"
         "  my(fm=Mod(f,p));\n"
@@ -390,7 +390,7 @@ def gp_stream(t, pmax):
     """Yield (p, N, c) or (p, None, None) for primes 3<=p<=pmax,
     one GP process, terminated by caller closing the generator."""
     script = (
-        "default(parisize, 64000000);\n"
+        "default(parisize, 268435456);\n"
         "scan(t,pmax)={\n"
         "  my(f=1+4*sum(i=1,2*t-1,y^i));\n"
         "  forprime(p=3,pmax,\n"
@@ -416,15 +416,6 @@ def gp_stream(t, pmax):
         proc.terminate()
 
 
-def primes_upto(n):
-    sieve = [True] * (n + 1)
-    out = []
-    for i in range(2, n + 1):
-        if sieve[i]:
-            out.append(i)
-            for j in range(i * i, n + 1, i):
-                sieve[j] = False
-    return out
 
 def reduce_gen(J, u, v):
     """Basis generator mod p, or None if u not separable mod p."""
@@ -585,7 +576,7 @@ def main(argv):
             f"{name}:s{s},"
             + ",".join(f"sat{ell}={int(ranks[ell] == s)}" for ell in ells)
             + f",coleman_ell={coleman_ell},"
-            f"coleman_sat={int(ranks.get(coleman_ell, 0) == s)}")
+            f"coleman_sat={int(ranks[coleman_ell] == s) if coleman_ell in ranks else 'NA' }")
     print(f"RESULT moonshot244 {' '.join(summary)} "
           f"pmax={pmax} elapsed={time.time() - t0:.1f}s "
           f"delta_paid=0 closes=0 GRH_selmer_id=unchanged")

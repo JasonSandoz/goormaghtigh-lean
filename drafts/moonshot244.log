@@ -1,0 +1,20 @@
+Moonshot244 run log (summary; full row/coords output is deterministic
+and reproduced by rerunning the commands below; random seeds are
+pinned in-script, H generation is certified by |H|=ell^k)
+
+$ timeout 600 python3 -u drafts/moonshot244.py C13 t15 --pmax 127
+stage C13 FINAL s=2 ell3_rank=2/2 sat3=1 primes3=[7, 19] ell5_rank=2/2 sat5=1 primes5=[59, 67] skipped=['3:ell3_Hgen_1/3', '5:u_nonsep']
+stage t15 FINAL s=5 ell3_rank=5/5 sat3=1 primes3=[11, 19, 23, 37] ell5_rank=5/5 sat5=1 primes5=[19, 29, 37, 47, 71] skipped=['3:bad', '5:u_nonsep']
+RESULT moonshot244 C13:s2,sat3=1,sat5=1,coleman_ell=3,coleman_sat=1 t15:s5,sat3=1,sat5=1,coleman_ell=5,coleman_sat=1 pmax=127 elapsed=117.2s delta_paid=0 closes=0 GRH_selmer_id=unchanged
+EXIT:0
+
+$ timeout 900 python3 -u drafts/moonshot244.py t12 t17 t18 --pmax 127
+stage t12 FINAL s=7 ell3_rank=7/7 sat3=1 primes3=[5, 17, 47, 53, 59, 61, 79] ell5_rank=7/7 sat5=1 primes5=[11, 17, 23, 29, 79, 97, 109] skipped=['3:bad', '7:u_nonsep', '13:u_nonsep']
+stage t17 FINAL s=5 ell3_rank=5/5 sat3=1 primes3=[5, 19, 29, 31, 37, 47] ell5_rank=4/5 sat5=0 primes5=[5, 61, 83, 107, 109] skipped=['3:u_nonsep', '11:u_nonsep', '41:u_nonsep', '67:u_nonsep', '101:u_nonsep']
+stage t18 FINAL s=11 ell3_rank=11/11 sat3=1 primes3=[13, 29, 31, 41, 43, 53, 59, 67, 71, 79, 83, 89] ell5_rank=5/11 sat5=0 primes5=[17, 47, 53, 61, 79] skipped=['3:bad', '5:u_nonsep', '7:u_nonsep', '11:u_nonsep', '23:u_nonsep']
+RESULT moonshot244 t12:s7,sat3=1,sat5=1,coleman_ell=5,coleman_sat=1 t17:s5,sat3=1,sat5=0,coleman_ell=3,coleman_sat=1 t18:s11,sat3=1,sat5=0,coleman_ell=5,coleman_sat=0 pmax=127 elapsed=834.0s delta_paid=0 closes=0 GRH_selmer_id=unchanged
+EXIT:0
+
+$ timeout 900 python3 -u drafts/moonshot244.py t17 --ells 5 --pmax 211
+stage t17 FINAL s=5 ell5_rank=5/5 sat5=1 primes5=[5, 61, 83, 107, 109, 139, 167] skipped=['3:u_nonsep', '11:u_nonsep', '41:u_nonsep', '67:u_nonsep', '101:u_nonsep']
+elapsed=408.2s EXIT:0
