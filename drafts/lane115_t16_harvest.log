@@ -1,0 +1,62 @@
+0 ok 11419036
+1 ok 10026511
+2 ok 9642596
+3 ok 9516980
+4 ok 9268931
+5 ok 9174647
+6 ok 9144356
+7 ok 8877484
+8 ok 8779319
+9 ok 8982143
+10 ok 8857122
+12 ok 8645753
+13 ok 8614668
+14 ok 8628183
+15 ok 8432892
+16 ok 8297605
+17 ok 8371903
+18 ok 8340267
+19 ok 8401881
+21 ok 8386888
+22 ok 8353384
+23 ok 8324752
+24 ok 8338281
+25 ok 8245234
+26 ok 8255380
+27 ok 8302371
+28 ok 8156765
+29 ok 8228313
+30 ok 8163338
+31 ok 8191962
+download_s 51.8
+shard=0 run=51136956686 kind=gp target=drafts/bddf_t16_shard0.gp head=d1b629d result_lines=1 exit=EXIT:0 paired_lines=16949 skip_lines=0 W_producer=35.5798 | RESULT bddf_t16_pairing_gp shard=0 lo=0 hi=187500 primes=16959 candidates=16949 paired=16949 skipped=0 cutoff=6000000 A=65 B_taper=60 ceiling=55.9937 index=32768 elapsed_ms=338162 delta_paid=0 grh=1
+shard=1 run=51136973575 kind=gp target=drafts/bddf_t16_shard1.gp head=d1b629d result_lines=1 exit=EXIT:0 paired_lines=14865 skip_lines=0 W_producer=2.6895 | RESULT bddf_t16_pairing_gp shard=1 lo=187500 hi=375000 primes=14940 candidates=14865 paired=14865 skipped=0 cutoff=6000000 A=65 B_taper=60 ceiling=55.9937 index=32768 elapsed_ms=302074 delta_paid=0 grh=1
+shard=2 run=51136990329 kind=gp target=drafts/bddf_t16_shard2.gp head=d1b629d result_lines=1 exit=EXIT:0 paired_lines=14311 skip_lines=0 W_producer=1.5755 | RESULT bddf_t16_pairing_gp shard=2 lo=375000 hi=562500 primes=14353 candidates=14311 paired=14311 skipped=0 cutoff=6000000 A=65 B_taper=60 ceiling=55.9937 index=32768 elapsed_ms=348686 delta_paid=0 grh=1
+shard=3 run=51137004840 kind=gp target=drafts/bddf_t16_shard3.gp head=d1b629d result_lines=1 exit=EXIT:0 paired_lines=14087 skip_lines=0 W_producer=1.1263 | RESULT bddf_t16_pairing_gp shard=3 lo=562500 hi=750000 primes=13981 candidates=14087 paired=14087 skipped=0 cutoff=6000000 A=65 B_taper=60 ceiling=55.9937 index=32768 elapsed_ms=355265 delta_paid=0 grh=1
+shard=4 run=51137022820 kind=gp target=drafts/bddf_t16_shard4.gp head=d1b629d result_lines=1 exit=EXIT:0 paired_lines=13727 skip_lines=0 W_producer=0.8670 | RESULT bddf_t16_pairing_gp shard=4 lo=750000 hi=937500 primes=13768 candidates=13727 paired=13727 skipped=0 cutoff=6000000 A=65 B_taper=60 ceiling=55.9937 index=32768 elapsed_ms=318452 delta_paid=0 grh=1
+shard=5 run=51137039774 kind=gp target=drafts/bddf_t16_shard5.gp head=d1b629d result_lines=1 exit=EXIT:0 paired_lines=13548 skip_lines=0 W_producer=0.7088 | RESULT bddf_t16_pairing_gp shard=5 lo=937500 hi=1125000 primes=13513 candidates=13548 paired=13548 skipped=0 cutoff=6000000 A=65 B_taper=60 ceiling=55.9937 index=32768 elapsed_ms=439193 delta_paid=0 grh=1
+shard=6 run=51137055408 kind=gp target=drafts/bddf_t16_shard6.gp head=d1b629d result_lines=1 exit=EXIT:0 paired_lines=13508 skip_lines=0 W_producer=0.6047 | RESULT bddf_t16_pairing_gp shard=6 lo=1125000 hi=1312500 primes=13390 candidates=13508 paired=13508 skipped=0 cutoff=6000000 A=65 B_taper=60 ceiling=55.9937 index=32768 elapsed_ms=387759 delta_paid=0 grh=1
+shard=7 run=51137070742 kind=gp target=drafts/bddf_t16_shard7.gp head=d1b629d result_lines=1 exit=EXIT:0 paired_lines=13114 skip_lines=0 W_producer=0.5131 | RESULT bddf_t16_pairing_gp shard=7 lo=1312500 hi=1500000 primes=13246 candidates=13114 paired=13114 skipped=0 cutoff=6000000 A=65 B_taper=60 ceiling=55.9937 index=32768 elapsed_ms=368924 delta_paid=0 grh=1
+shard=8 run=51137085129 kind=gp target=drafts/bddf_t16_shard8.gp head=d1b629d result_lines=1 exit=EXIT:0 paired_lines=12944 skip_lines=0 W_producer=0.4505 | RESULT bddf_t16_pairing_gp shard=8 lo=1500000 hi=1687500 primes=13107 candidates=12944 paired=12944 skipped=0 cutoff=6000000 A=65 B_taper=60 ceiling=55.9937 index=32768 elapsed_ms=359820 delta_paid=0 grh=1
+shard=9 run=51137102051 kind=gp target=drafts/bddf_t16_shard9.gp head=d1b629d result_lines=1 exit=EXIT:0 paired_lines=13272 skip_lines=0 W_producer=0.4164 | RESULT bddf_t16_pairing_gp shard=9 lo=1687500 hi=1875000 primes=13029 candidates=13272 paired=13272 skipped=0 cutoff=6000000 A=65 B_taper=60 ceiling=55.9937 index=32768 elapsed_ms=456892 delta_paid=0 grh=1
+shard=10 run=51137114904 kind=gp target=drafts/bddf_t16_shard10.gp head=d1b629d result_lines=1 exit=EXIT:0 paired_lines=13084 skip_lines=0 W_producer=0.3738 | RESULT bddf_t16_pairing_gp shard=10 lo=1875000 hi=2062500 primes=12950 candidates=13084 paired=13084 skipped=0 cutoff=6000000 A=65 B_taper=60 ceiling=55.9937 index=32768 elapsed_ms=447067 delta_paid=0 grh=1
+shard=12 run=51137148356 kind=gp target=drafts/bddf_t16_shard12.gp head=d1b629d result_lines=1 exit=EXIT:0 paired_lines=12743 skip_lines=0 W_producer=0.3093 | RESULT bddf_t16_pairing_gp shard=12 lo=2250000 hi=2437500 primes=12745 candidates=12743 paired=12743 skipped=0 cutoff=6000000 A=65 B_taper=60 ceiling=55.9937 index=32768 elapsed_ms=368091 delta_paid=0 grh=1
+shard=13 run=51137166941 kind=gp target=drafts/bddf_t16_shard13.gp head=d1b629d result_lines=1 exit=EXIT:0 paired_lines=12707 skip_lines=0 W_producer=0.2868 | RESULT bddf_t16_pairing_gp shard=13 lo=2437500 hi=2625000 primes=12731 candidates=12707 paired=12707 skipped=0 cutoff=6000000 A=65 B_taper=60 ceiling=55.9937 index=32768 elapsed_ms=369196 delta_paid=0 grh=1
+shard=14 run=51137180466 kind=gp target=drafts/bddf_t16_shard14.gp head=d1b629d result_lines=1 exit=EXIT:0 paired_lines=12722 skip_lines=0 W_producer=0.2686 | RESULT bddf_t16_pairing_gp shard=14 lo=2625000 hi=2812500 primes=12674 candidates=12722 paired=12722 skipped=0 cutoff=6000000 A=65 B_taper=60 ceiling=55.9937 index=32768 elapsed_ms=327663 delta_paid=0 grh=1
+shard=15 run=51137196387 kind=gp target=drafts/bddf_t16_shard15.gp head=d1b629d result_lines=1 exit=EXIT:0 paired_lines=12481 skip_lines=0 W_producer=0.2475 | RESULT bddf_t16_pairing_gp shard=15 lo=2812500 hi=3000000 primes=12585 candidates=12481 paired=12481 skipped=0 cutoff=6000000 A=65 B_taper=60 ceiling=55.9937 index=32768 elapsed_ms=295431 delta_paid=0 grh=1
+shard=16 run=51137213773 kind=gp target=drafts/bddf_t16_shard16.gp head=d1b629d result_lines=1 exit=EXIT:0 paired_lines=12240 skip_lines=0 W_producer=0.2289 | RESULT bddf_t16_pairing_gp shard=16 lo=3000000 hi=3187500 primes=12538 candidates=12240 paired=12240 skipped=0 cutoff=6000000 A=65 B_taper=60 ceiling=55.9937 index=32768 elapsed_ms=431595 delta_paid=0 grh=1
+shard=17 run=51137230988 kind=gp target=drafts/bddf_t16_shard17.gp head=d1b629d result_lines=1 exit=EXIT:0 paired_lines=12357 skip_lines=0 W_producer=0.2187 | RESULT bddf_t16_pairing_gp shard=17 lo=3187500 hi=3375000 primes=12513 candidates=12357 paired=12357 skipped=0 cutoff=6000000 A=65 B_taper=60 ceiling=55.9937 index=32768 elapsed_ms=450886 delta_paid=0 grh=1
+shard=18 run=51137246934 kind=gp target=drafts/bddf_t16_shard18.gp head=d1b629d result_lines=1 exit=EXIT:0 paired_lines=12332 skip_lines=0 W_producer=0.2072 | RESULT bddf_t16_pairing_gp shard=18 lo=3375000 hi=3562500 primes=12367 candidates=12332 paired=12332 skipped=0 cutoff=6000000 A=65 B_taper=60 ceiling=55.9937 index=32768 elapsed_ms=373234 delta_paid=0 grh=1
+shard=19 run=51137260907 kind=gp target=drafts/bddf_t16_shard19.gp head=d1b629d result_lines=1 exit=EXIT:0 paired_lines=12381 skip_lines=0 W_producer=0.1980 | RESULT bddf_t16_pairing_gp shard=19 lo=3562500 hi=3750000 primes=12483 candidates=12381 paired=12381 skipped=0 cutoff=6000000 A=65 B_taper=60 ceiling=55.9937 index=32768 elapsed_ms=449900 delta_paid=0 grh=1
+shard=21 run=51137288317 kind=gp target=drafts/bddf_t16_shard21.gp head=d1b629d result_lines=1 exit=EXIT:0 paired_lines=12345 skip_lines=0 W_producer=0.1801 | RESULT bddf_t16_pairing_gp shard=21 lo=3937500 hi=4125000 primes=12310 candidates=12345 paired=12345 skipped=0 cutoff=6000000 A=65 B_taper=60 ceiling=55.9937 index=32768 elapsed_ms=343104 delta_paid=0 grh=1
+shard=22 run=51137301461 kind=gp target=drafts/bddf_t16_shard22.gp head=d1b629d result_lines=1 exit=EXIT:0 paired_lines=12304 skip_lines=0 W_producer=0.1720 | RESULT bddf_t16_pairing_gp shard=22 lo=4125000 hi=4312500 primes=12260 candidates=12304 paired=12304 skipped=0 cutoff=6000000 A=65 B_taper=60 ceiling=55.9937 index=32768 elapsed_ms=492789 delta_paid=0 grh=1
+shard=23 run=51137313414 kind=gp target=drafts/bddf_t16_shard23.gp head=d1b629d result_lines=1 exit=EXIT:0 paired_lines=12263 skip_lines=0 W_producer=0.1645 | RESULT bddf_t16_pairing_gp shard=23 lo=4312500 hi=4500000 primes=12298 candidates=12263 paired=12263 skipped=0 cutoff=6000000 A=65 B_taper=60 ceiling=55.9937 index=32768 elapsed_ms=452167 delta_paid=0 grh=1
+shard=24 run=51137328894 kind=gp target=drafts/bddf_t16_shard24.gp head=d1b629d result_lines=1 exit=EXIT:0 paired_lines=12285 skip_lines=0 W_producer=0.1585 | RESULT bddf_t16_pairing_gp shard=24 lo=4500000 hi=4687500 primes=12217 candidates=12285 paired=12285 skipped=0 cutoff=6000000 A=65 B_taper=60 ceiling=55.9937 index=32768 elapsed_ms=297187 delta_paid=0 grh=1
+shard=25 run=51137345772 kind=gp target=drafts/bddf_t16_shard25.gp head=d1b629d result_lines=1 exit=EXIT:0 paired_lines=12172 skip_lines=0 W_producer=0.1512 | RESULT bddf_t16_pairing_gp shard=25 lo=4687500 hi=4875000 primes=12158 candidates=12172 paired=12172 skipped=0 cutoff=6000000 A=65 B_taper=60 ceiling=55.9937 index=32768 elapsed_ms=441937 delta_paid=0 grh=1
+shard=26 run=51137359698 kind=gp target=drafts/bddf_t16_shard26.gp head=d1b629d result_lines=1 exit=EXIT:0 paired_lines=12158 skip_lines=0 W_producer=0.1457 | RESULT bddf_t16_pairing_gp shard=26 lo=4875000 hi=5062500 primes=12218 candidates=12158 paired=12158 skipped=0 cutoff=6000000 A=65 B_taper=60 ceiling=55.9937 index=32768 elapsed_ms=468672 delta_paid=0 grh=1
+shard=27 run=51137371503 kind=gp target=drafts/bddf_t16_shard27.gp head=d1b629d result_lines=1 exit=EXIT:0 paired_lines=12240 skip_lines=0 W_producer=0.1417 | RESULT bddf_t16_pairing_gp shard=27 lo=5062500 hi=5250000 primes=12144 candidates=12240 paired=12240 skipped=0 cutoff=6000000 A=65 B_taper=60 ceiling=55.9937 index=32768 elapsed_ms=467335 delta_paid=0 grh=1
+shard=28 run=51137386744 kind=gp target=drafts/bddf_t16_shard28.gp head=d1b629d result_lines=1 exit=EXIT:0 paired_lines=12011 skip_lines=0 W_producer=0.1344 | RESULT bddf_t16_pairing_gp shard=28 lo=5250000 hi=5437500 primes=12087 candidates=12011 paired=12011 skipped=0 cutoff=6000000 A=65 B_taper=60 ceiling=55.9937 index=32768 elapsed_ms=464099 delta_paid=0 grh=1
+shard=29 run=51137401487 kind=gp target=drafts/bddf_t16_shard29.gp head=d1b629d result_lines=1 exit=EXIT:0 paired_lines=12134 skip_lines=0 W_producer=0.1315 | RESULT bddf_t16_pairing_gp shard=29 lo=5437500 hi=5625000 primes=12020 candidates=12134 paired=12134 skipped=0 cutoff=6000000 A=65 B_taper=60 ceiling=55.9937 index=32768 elapsed_ms=334909 delta_paid=0 grh=1
+shard=30 run=51137415758 kind=gp target=drafts/bddf_t16_shard30.gp head=d1b629d result_lines=1 exit=EXIT:0 paired_lines=12019 skip_lines=0 W_producer=0.1262 | RESULT bddf_t16_pairing_gp shard=30 lo=5625000 hi=5812500 primes=12017 candidates=12019 paired=12019 skipped=0 cutoff=6000000 A=65 B_taper=60 ceiling=55.9937 index=32768 elapsed_ms=272137 delta_paid=0 grh=1
+shard=31 run=51137426957 kind=gp target=drafts/bddf_t16_shard31.gp head=d1b629d result_lines=1 exit=EXIT:0 paired_lines=12068 skip_lines=0 W_producer=0.1230 | RESULT bddf_t16_pairing_gp shard=31 lo=5812500 hi=6000000 primes=12040 candidates=12068 paired=12068 skipped=0 cutoff=6000000 A=65 B_taper=60 ceiling=55.9937 index=32768 elapsed_ms=315016 delta_paid=0 grh=1
+TOTAL shards=30 candidates=387371 paired=387371 skipped=0 unique_pr=387371 dupes=0 W_producer=48.4992 margin_incl_allS_if_alone=1.6934 need_nonS=46.8058 remaining_need=-1.6934

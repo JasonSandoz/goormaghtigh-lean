@@ -1,0 +1,5 @@
+PROGRESS parse file=1/1 recs_so_far=14865 elapsed_s=3.7
+PROGRESS verify_start logs=1 records=14865 dupes_dropped=0
+PROGRESS verify done=5000/14865 verified=5000 rejected=0 unverified=0 elapsed_s=86.7 ms_per_rec=17.34 eta_s=171.1
+PROGRESS verify done=10000/14865 verified=10000 rejected=0 unverified=0 elapsed_s=175.0 ms_per_rec=17.50 eta_s=85.2
+RESULT bddf_t16_shards_verify t=16 index=32768 logs=1 records=14865 dupes_dropped=0 verified=14865 rejected=0 unverified=0 W_paired=2.6895 A=65 B_taper=60 W_S=9.1879288114 ceiling=55.9937 need_nonS=46.8058 margin_incl_S=-44.1163 margin_ge_1=0 lo=0 cutoff=6000000 pass=1 poitou_owed=1 delta_paid=0 grh=1

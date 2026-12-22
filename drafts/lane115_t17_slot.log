@@ -1,0 +1,269 @@
+kind: python
+target: drafts/t17_v4_dispatch.py
+args: --run-routeb-slot
+head: d1b629de9f7d71c49535006f0246b9b35290a6d0
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       1.5Gi        11Gi        43Mi       3.1Gi        14Gi
+pin exporter sha256=6bd5c2972a333101e56754bd05c7f6b4f9354a9975de603f8aa9ac775174b046
+pin verifier sha256=39665be95cf2561bd7619ce4f9d17d42b327c7b666bddf18cd320ee537e6ecb4
+exactDiag tag=toy m=2 coeffs=[-3, 0, 1] out=1 reason=accept comps=[[2, 2, 1, 0, [0, 0, 0]~]] v2NormA=0 ms=0
+exactDiag tag=toy m=2 coeffs=[-3, 0, 1] out=0 reason=unit_class comps=[[2, 2, 1, 0, [1, 1, 1]~]] v2NormA=0 ms=0
+exactDiag tag=toy m=2 coeffs=[0, -1, 1] out=1 reason=accept comps=[[1, 1, 1, 0, [0, 0]~], [1, 1, 1, 0, [0, 0]~]] v2NormA=0 ms=1
+exactDiag tag=toy m=2 coeffs=[0, -1, 1] out=0 reason=unit_class comps=[[1, 1, 1, 0, [0, 0]~], [1, 1, 1, 0, [1, 0]~]] v2NormA=0 ms=0
+exactDiag tag=toy m=2 coeffs=[0, -1, 1] out=1 reason=accept comps=[[1, 1, 1, "zero", []], [1, 1, 1, 0, [0, 0]~]] v2NormA=inf ms=0
+exactDiag tag=toy m=2 coeffs=[0, -8, 1] out=1 reason=accept comps=[[1, 1, 1, 0, [0, 0]~], [1, 1, 1, 0, [0, 0]~]] v2NormA=0 ms=0
+RESULT t17_v4_toy pass=1 r=[1, 0, 1, 0, 1, 1] tests=6 prec=40 issquareQp0=0 exactTests=6
+[0;31m  ***   Warning: new stack size = 4000000000 (3814.697 Mbytes).[0m
+fast idealstar structure_ms=82 cyc=[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+disc=522804426171686496410312700728379592700970956723329740339655048035303424 index=65536 sign=[1, 16]
+disc ok
+index=65536
+sign=[1, 16]
+clgp=[1, [], []] fu_count=16 tu=[2, -1]
+fu=16 clgp=[1, [], []]
+certifyMode=0: GRH-CONDITIONAL, certify skipped
+stage field+certify ms=58064 total_ms=58064
+dec 2 types=[[33, 1]]
+dec 3 types=[[1, 1], [1, 16], [1, 16]]
+dec 3405562174779838581949267 types=[[1, 1], [1, 1], [2, 1], [1, 9], [1, 9], [1, 11]]
+dec 35742965420537345919218091786679028107 types=[[2, 1], [1, 6], [1, 8], [1, 17]]
+|SK|=14
+bnfsunit res5 S-classgroup=[1, [], []]
+stage S primes ms=9033 total_ms=67097
+rest=13
+principal gen 18 p=3 e=1 f=1 eexp=[]~
+principal gen 19 p=3 e=1 f=16 eexp=[]~
+principal gen 20 p=3 e=1 f=16 eexp=[]~
+principal gen 21 p=3405562174779838581949267 e=1 f=1 eexp=[]~
+principal gen 22 p=3405562174779838581949267 e=1 f=1 eexp=[]~
+principal gen 23 p=3405562174779838581949267 e=2 f=1 eexp=[]~
+principal gen 24 p=3405562174779838581949267 e=1 f=9 eexp=[]~
+principal gen 25 p=3405562174779838581949267 e=1 f=9 eexp=[]~
+principal gen 26 p=3405562174779838581949267 e=1 f=11 eexp=[]~
+principal gen 27 p=35742965420537345919218091786679028107 e=2 f=1 eexp=[]~
+principal gen 28 p=35742965420537345919218091786679028107 e=1 f=6 eexp=[]~
+principal gen 29 p=35742965420537345919218091786679028107 e=1 f=8 eexp=[]~
+principal gen 30 p=35742965420537345919218091786679028107 e=1 f=17 eexp=[]~
+stage ambient basis ms=9115 total_ms=76212
+gram2 b idx=1 ng=68 ms=739
+gram2 b idx=2 ng=104 ms=1285
+gram2 b idx=3 ng=68 ms=742
+gram2 b idx=4 ng=68 ms=742
+gram2 b idx=5 ng=68 ms=736
+gram2 b idx=6 ng=68 ms=747
+gram2 b idx=7 ng=68 ms=767
+gram2 b idx=8 ng=68 ms=760
+gram2 b idx=9 ng=68 ms=742
+gram2 b idx=10 ng=68 ms=739
+gram2 b idx=11 ng=68 ms=744
+gram2 b idx=12 ng=68 ms=748
+gram2 b idx=13 ng=68 ms=745
+gram2 b idx=14 ng=68 ms=735
+gram2 b idx=15 ng=68 ms=787
+gram2 b idx=16 ng=68 ms=733
+gram2 b idx=17 ng=68 ms=770
+gram2 b idx=18 ng=68 ms=776
+gram2 b idx=19 ng=68 ms=778
+gram2 b idx=20 ng=68 ms=795
+gram2 b idx=21 ng=68 ms=801
+gram2 b idx=22 ng=68 ms=805
+gram2 b idx=23 ng=68 ms=824
+gram2 b idx=24 ng=68 ms=860
+gram2 b idx=25 ng=68 ms=809
+gram2 b idx=26 ng=68 ms=852
+gram2 b idx=27 ng=68 ms=846
+gram2 b idx=28 ng=68 ms=914
+gram2 b idx=29 ng=68 ms=906
+gram2 b idx=30 ng=68 ms=970
+gram2 b idx=31 ng=68 ms=1048
+gram2 b idx=32 ng=68 ms=1124
+gram2 b idx=33 ng=68 ms=1113
+gram2 b idx=34 ng=68 ms=1214
+gram2 b idx=35 ng=68 ms=1441
+fast place v=2 dim=35 setup_ms=33538 nfhilbert_calls=0
+fast place v=3 dim=6 setup_ms=277 nfhilbert_calls=9
+fast place v=3405562174779838581949267 dim=12 setup_ms=6066 nfhilbert_calls=27
+fast place v=35742965420537345919218091786679028107 dim=8 setup_ms=76019 nfhilbert_calls=39
+stage fast places ms=115900 total_ms=192112
+uD0 check Mod(-x, x^33 + 4*x^32 + 4*x^31 + 4*x^30 + 4*x^29 + 4*x^28 + 4*x^27 + 4*x^26 + 4*x^25 + 4*x^24 + 4*x^23 + 4*x^22 + 4*x^21 + 4*x^20 + 4*x^19 + 4*x^18 + 4*x^17 + 4*x^16 + 4*x^15 + 4*x^14 + 4*x^13 + 4*x^12 + 4*x^11 + 4*x^10 + 4*x^9 + 4*x^8 + 4*x^7 + 4*x^6 + 4*x^5 + 4*x^4 + 4*x^3 + 4*x^2 + 4*x + 4)
+bnfisunit(uD0)=[-3, -1, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]~
+exps len 17
+d0=[0, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+stage D0 ms=2 total_ms=192114
+norm matrix rank=5
+norm rows=5 (sign+4 places), rank reported not asserted
+stage norm matrix ms=16 total_ms=192130
+DEBUG v4 rowFast y0=0 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+DEBUG v4 rowDirect y0=0 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+DEBUG v2 rowFast y0=0 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 1, 1, 1, 0]
+DEBUG coordGens ranks [29, 6, 12, 8]
+v=2 beta y0=0 span=1/16
+v=2 beta y0=2 span=2/16
+v=2 quadpair d=5 a=-1/2 b=1/2 span=3/16
+v=2 quadpair d=5 a=1/2 b=1/2 span=4/16
+v=2 quadpair d=5 a=0 b=1 span=5/16
+v=2 quadpair d=5 a=-3/2 b=1/2 span=6/16
+v=2 quad d=5 tried=3240 normpass=1110 certpass=610 zerocoord=305 accepted=4 reserve=0 span=6/16
+v=2 quadpair d=-1 a=-1 b=1 span=7/16
+v=2 quad d=-1 tried=3240 normpass=1230 certpass=355 zerocoord=255 accepted=1 reserve=0 span=7/16
+v=2 quad d=-5 tried=3240 normpass=1220 certpass=360 zerocoord=255 accepted=0 reserve=0 span=7/16
+v=2 quad d=2 tried=3240 normpass=1210 certpass=360 zerocoord=305 accepted=0 reserve=0 span=7/16
+v=2 quad d=10 tried=3240 normpass=1210 certpass=360 zerocoord=305 accepted=0 reserve=0 span=7/16
+v=2 quad d=-2 tried=3240 normpass=1210 certpass=360 zerocoord=305 accepted=0 reserve=0 span=7/16
+v=2 quad d=-10 tried=3240 normpass=1210 certpass=360 zerocoord=305 accepted=0 reserve=0 span=7/16
+exactDiag tag=control m=3 coeffs=[-2, -2, -2, 1] out=1 reason=accept comps=[[3, 3, 1, 0, [0, 0, 0, 0]~]] v2NormA=0 ms=3
+v=2 divpoly m=3 coeffs=[-2, -2, -2, 1] span=8/16
+exactDiag tag=control m=3 coeffs=[-1, -1, -2, 1] out=1 reason=accept comps=[[3, 1, 3, 0, [0, 0, 0, 0]~]] v2NormA=0 ms=3
+v=2 divpoly m=3 coeffs=[-1, -1, -2, 1] span=9/16
+exactDiag tag=control m=3 coeffs=[-3, 3, 4, 1] out=1 reason=accept comps=[[3, 1, 3, 0, [0, 0, 0, 0]~]] v2NormA=0 ms=1
+v=2 divpoly m=3 coeffs=[-3, 3, 4, 1] span=10/16
+exactDiag tag=hensel_fail m=3 coeffs=[0, -1, -2, 1] out=0 reason=unit_class comps=[[1, 1, 1, 0, [0, 0]~], [2, 2, 1, 0, [0, 0, 1]~]] v2NormA=0 ms=1
+exactDiag tag=hensel_fail m=3 coeffs=[-2, 3, 4, 1] out=0 reason=unit_class comps=[[1, 1, 1, 0, [0, 0]~], [2, 2, 1, 0, [0, 0, 1]~]] v2NormA=0 ms=1
+exactDiag tag=hensel_fail m=3 coeffs=[-14, 19, -8, 1] out=0 reason=unit_class comps=[[1, 1, 1, 0, [0, 0]~], [2, 2, 1, 0, [0, 0, 1]~]] v2NormA=0 ms=1
+exactDiag tag=control m=3 coeffs=[1, -1, -2, 1] out=1 reason=accept comps=[[3, 1, 3, 0, [0, 0, 0, 0]~]] v2NormA=0 ms=7
+v=2 divpoly m=3 coeffs=[1, -1, -2, 1] span=11/16
+exactDiag tag=hensel_fail m=3 coeffs=[-2, 1, -2, 1] out=0 reason=unit_class comps=[[1, 1, 1, 0, [0, 0]~], [2, 2, 1, 0, [0, 0, 1]~]] v2NormA=0 ms=1
+exactDiag tag=hensel_fail m=3 coeffs=[0, 5, 4, 1] out=0 reason=unit_class comps=[[1, 1, 1, 0, [0, 0]~], [2, 2, 1, 0, [0, 0, 1]~]] v2NormA=0 ms=0
+exactDiag tag=hensel_fail m=3 coeffs=[-20, 21, -8, 1] out=0 reason=unit_class comps=[[1, 1, 1, 0, [0, 0]~], [2, 2, 1, 0, [0, 0, 1]~]] v2NormA=0 ms=0
+exactDiag tag=control m=3 coeffs=[-1, 1, -2, 1] out=1 reason=accept comps=[[3, 1, 3, 0, [0, 0, 0, 0]~]] v2NormA=0 ms=192
+v=2 divpoly m=3 coeffs=[-1, 1, -2, 1] span=12/16
+exactDiag tag=hensel_fail m=3 coeffs=[2, 1, -2, 1] out=0 reason=unit_class comps=[[1, 1, 1, 0, [0, 0]~], [2, 2, 1, 0, [0, 1, 1]~]] v2NormA=0 ms=1
+exactDiag tag=hensel_fail m=3 coeffs=[4, 5, 4, 1] out=0 reason=unit_class comps=[[1, 1, 1, 0, [0, 0]~], [2, 2, 1, 0, [0, 1, 1]~]] v2NormA=0 ms=1
+exactDiag tag=hensel_fail m=3 coeffs=[-16, 21, -8, 1] out=0 reason=unit_class comps=[[1, 1, 1, 0, [0, 0]~], [2, 2, 1, 0, [0, 1, 1]~]] v2NormA=0 ms=1
+exactDiag tag=hensel_fail m=3 coeffs=[-2, -1, 0, 1] out=0 reason=unit_class comps=[[1, 1, 1, 0, [0, 0]~], [2, 2, 1, 0, [0, 0, 1]~]] v2NormA=0 ms=0
+exactDiag tag=hensel_fail m=3 coeffs=[4, 11, 6, 1] out=0 reason=unit_class comps=[[1, 1, 1, 0, [0, 0]~], [2, 2, 1, 0, [0, 0, 1]~]] v2NormA=0 ms=1
+exactDiag tag=hensel_fail m=3 coeffs=[-8, 11, -6, 1] out=0 reason=unit_class comps=[[1, 1, 1, 0, [0, 0]~], [2, 2, 1, 0, [0, 0, 1]~]] v2NormA=0 ms=0
+exactDiag tag=hensel_fail m=3 coeffs=[2, -1, 0, 1] out=0 reason=unit_class comps=[[1, 1, 1, 0, [0, 0]~], [2, 2, 1, 0, [0, 0, 1]~]] v2NormA=0 ms=0
+exactDiag tag=hensel_fail m=3 coeffs=[8, 11, 6, 1] out=0 reason=unit_class comps=[[1, 1, 1, 0, [0, 0]~], [2, 2, 1, 0, [0, 0, 1]~]] v2NormA=0 ms=1
+exactDiag tag=hensel_fail m=3 coeffs=[-4, 11, -6, 1] out=0 reason=unit_class comps=[[1, 1, 1, 0, [0, 0]~], [2, 2, 1, 0, [0, 0, 1]~]] v2NormA=0 ms=1
+exactDiag tag=hensel_fail m=3 coeffs=[0, 1, 0, 1] out=0 reason=unit_class comps=[[1, 1, 1, 0, [0, 0]~], [2, 2, 1, 0, [0, 0, 1]~]] v2NormA=0 ms=1
+exactDiag tag=hensel_fail m=3 coeffs=[10, 13, 6, 1] out=0 reason=unit_class comps=[[1, 1, 1, 0, [0, 0]~], [2, 2, 1, 0, [0, 0, 1]~]] v2NormA=0 ms=1
+exactDiag tag=hensel_fail m=3 coeffs=[-10, 13, -6, 1] out=0 reason=unit_class comps=[[1, 1, 1, 0, [0, 0]~], [2, 2, 1, 0, [0, 0, 1]~]] v2NormA=0 ms=1
+exactDiag tag=hensel_fail m=3 coeffs=[0, -1, 2, 1] out=0 reason=unit_class comps=[[1, 1, 1, 0, [0, 0]~], [2, 2, 1, 0, [0, 0, 1]~]] v2NormA=0 ms=1
+exactDiag tag=hensel_fail m=3 coeffs=[14, 19, 8, 1] out=0 reason=unit_class comps=[[1, 1, 1, 0, [0, 0]~], [2, 2, 1, 0, [0, 0, 1]~]] v2NormA=0 ms=0
+exactDiag tag=hensel_fail m=3 coeffs=[2, 3, -4, 1] out=0 reason=unit_class comps=[[1, 1, 1, 0, [0, 0]~], [2, 2, 1, 0, [0, 0, 1]~]] v2NormA=0 ms=1
+exactDiag tag=hensel_fail m=3 coeffs=[-2, 1, 2, 1] out=0 reason=unit_class comps=[[1, 1, 1, 0, [0, 0]~], [2, 2, 1, 0, [0, 1, 1]~]] v2NormA=0 ms=0
+exactDiag tag=hensel_fail m=3 coeffs=[16, 21, 8, 1] out=0 reason=unit_class comps=[[1, 1, 1, 0, [0, 0]~], [2, 2, 1, 0, [0, 1, 1]~]] v2NormA=0 ms=1
+exactDiag tag=hensel_fail m=3 coeffs=[-4, 5, -4, 1] out=0 reason=unit_class comps=[[1, 1, 1, 0, [0, 0]~], [2, 2, 1, 0, [0, 1, 1]~]] v2NormA=0 ms=2
+exactDiag tag=hensel_fail m=3 coeffs=[2, 1, 2, 1] out=0 reason=unit_class comps=[[1, 1, 1, 0, [0, 0]~], [2, 2, 1, 0, [0, 0, 1]~]] v2NormA=0 ms=0
+exactDiag tag=hensel_fail m=3 coeffs=[20, 21, 8, 1] out=0 reason=unit_class comps=[[1, 1, 1, 0, [0, 0]~], [2, 2, 1, 0, [0, 0, 1]~]] v2NormA=0 ms=0
+exactDiag tag=hensel_fail m=3 coeffs=[0, 5, -4, 1] out=0 reason=unit_class comps=[[1, 1, 1, 0, [0, 0]~], [2, 2, 1, 0, [0, 0, 1]~]] v2NormA=0 ms=1
+v=2 divpoly m=3 tried=500 normpass=308 uncertifiedIndependent=27 exactCertAccepted=0 exactTests=32 exactMs=225 accepted=5 reserve=0 span=12/16
+exactDiag tag=hensel_fail m=4 coeffs=[-1, -1, 0, -1, 1] out=0 reason=unit_class comps=[[2, 2, 1, 0, [0, 0, 1]~]] v2NormA=0 ms=0
+exactDiag tag=hensel_fail m=4 coeffs=[5, 19, 18, 7, 1] out=0 reason=unit_class comps=[[2, 2, 1, 0, [0, 0, 1]~]] v2NormA=0 ms=1
+exactDiag tag=hensel_fail m=4 coeffs=[25, -45, 30, -9, 1] out=0 reason=unit_class comps=[[2, 2, 1, 0, [0, 0, 1]~]] v2NormA=0 ms=1
+exactDiag tag=hensel_fail m=4 coeffs=[1, 1, 0, -1, 1] out=0 reason=unit_class comps=[[2, 2, 1, 0, [0, 0, 1]~]] v2NormA=0 ms=1
+exactDiag tag=hensel_fail m=4 coeffs=[11, 21, 18, 7, 1] out=0 reason=unit_class comps=[[2, 2, 1, 0, [0, 0, 1]~]] v2NormA=0 ms=0
+exactDiag tag=hensel_fail m=4 coeffs=[23, -43, 30, -9, 1] out=0 reason=unit_class comps=[[2, 2, 1, 0, [0, 0, 1]~]] v2NormA=0 ms=1
+exactDiag tag=hensel_fail m=4 coeffs=[-1, -1, -1, 0, 1] out=0 reason=unit_class comps=[[1, 1, 1, 0, [0, 1]~]] v2NormA=0 ms=3
+exactDiag tag=hensel_fail m=4 coeffs=[9, 27, 23, 8, 1] out=0 reason=unit_class comps=[[1, 1, 1, 0, [0, 1]~]] v2NormA=0 ms=1
+exactDiag tag=hensel_fail m=4 coeffs=[13, -29, 23, -8, 1] out=0 reason=unit_class comps=[[1, 1, 1, 0, [0, 1]~]] v2NormA=0 ms=4
+exactDiag tag=hensel_fail m=4 coeffs=[1, -1, -1, 0, 1] out=0 reason=unit_class comps=[[1, 1, 1, 0, [0, 1]~]] v2NormA=0 ms=1
+exactDiag tag=hensel_fail m=4 coeffs=[11, 27, 23, 8, 1] out=0 reason=unit_class comps=[[1, 1, 1, 0, [0, 1]~]] v2NormA=0 ms=1
+exactDiag tag=hensel_fail m=4 coeffs=[15, -29, 23, -8, 1] out=0 reason=unit_class comps=[[1, 1, 1, 0, [0, 1]~]] v2NormA=0 ms=23
+exactDiag tag=control m=4 coeffs=[-1, 0, -1, 0, 1] out=1 reason=accept comps=[[4, 2, 2, 0, [0, 0, 0, 0, 0]~]] v2NormA=0 ms=4
+v=2 divpoly m=4 coeffs=[-1, 0, -1, 0, 1] span=13/16
+exactDiag tag=control m=4 coeffs=[1, 0, -1, 0, 1] out=1 reason=accept comps=[[4, 2, 2, 0, [0, 0, 0, 0, 0]~]] v2NormA=0 ms=3
+v=2 divpoly m=4 coeffs=[1, 0, -1, 0, 1] span=14/16
+exactDiag tag=hensel_fail m=4 coeffs=[-1, 1, -1, 0, 1] out=0 reason=unit_class comps=[[1, 1, 1, 0, [0, 1]~]] v2NormA=0 ms=1
+exactDiag tag=hensel_fail m=4 coeffs=[15, 29, 23, 8, 1] out=0 reason=unit_class comps=[[1, 1, 1, 0, [0, 1]~]] v2NormA=0 ms=1
+exactDiag tag=hensel_fail m=4 coeffs=[11, -27, 23, -8, 1] out=0 reason=unit_class comps=[[1, 1, 1, 0, [0, 1]~]] v2NormA=0 ms=3
+exactDiag tag=hensel_fail m=4 coeffs=[-1, 0, 0, 0, 1] out=0 reason=unit_class comps=[[1, 1, 1, 0, [0, 1]~]] v2NormA=0 ms=0
+exactDiag tag=hensel_fail m=4 coeffs=[15, 32, 24, 8, 1] out=0 reason=unit_class comps=[[1, 1, 1, 0, [0, 1]~]] v2NormA=0 ms=0
+exactDiag tag=hensel_fail m=4 coeffs=[15, -32, 24, -8, 1] out=0 reason=unit_class comps=[[1, 1, 1, 0, [0, 1]~]] v2NormA=0 ms=1
+exactDiag tag=hensel_fail m=4 coeffs=[1, 0, 0, 0, 1] out=0 reason=unit_class comps=[[4, 4, 1, 0, [0, 0, 0, 0, 1]~]] v2NormA=0 ms=1
+exactDiag tag=hensel_fail m=4 coeffs=[17, 32, 24, 8, 1] out=0 reason=unit_class comps=[[4, 4, 1, 0, [0, 0, 0, 0, 1]~]] v2NormA=0 ms=2
+exactDiag tag=hensel_fail m=4 coeffs=[17, -32, 24, -8, 1] out=0 reason=unit_class comps=[[4, 4, 1, 0, [0, 0, 0, 0, 1]~]] v2NormA=0 ms=5120
+exactDiag tag=hensel_fail m=4 coeffs=[-1, -1, 1, 0, 1] out=0 reason=unit_class comps=[[1, 1, 1, 0, [0, 1]~]] v2NormA=0 ms=1
+exactDiag tag=hensel_fail m=4 coeffs=[19, 35, 25, 8, 1] out=0 reason=unit_class comps=[[1, 1, 1, 0, [0, 1]~]] v2NormA=0 ms=10
+exactDiag tag=hensel_fail m=4 coeffs=[23, -37, 25, -8, 1] out=0 reason=unit_class comps=[[1, 1, 1, 0, [0, 1]~]] v2NormA=0 ms=32
+exactDiag tag=hensel_fail m=4 coeffs=[-1, 1, 1, 0, 1] out=0 reason=unit_class comps=[[1, 1, 1, 0, [0, 1]~]] v2NormA=0 ms=72
+exactDiag tag=hensel_fail m=4 coeffs=[21, 37, 25, 8, 1] out=0 reason=unit_class comps=[[1, 1, 1, 0, [0, 1]~]] v2NormA=0 ms=1
+exactDiag tag=hensel_fail m=4 coeffs=[17, -35, 25, -8, 1] out=0 reason=unit_class comps=[[1, 1, 1, 0, [0, 1]~]] v2NormA=0 ms=8
+exactDiag tag=hensel_fail m=4 coeffs=[1, 1, 1, 0, 1] out=0 reason=unit_class comps=[[1, 1, 1, 0, [0, 1]~]] v2NormA=0 ms=27
+exactDiag tag=hensel_fail m=4 coeffs=[23, 37, 25, 8, 1] out=0 reason=unit_class comps=[[1, 1, 1, 0, [0, 1]~]] v2NormA=0 ms=78
+exactDiag tag=hensel_fail m=4 coeffs=[19, -35, 25, -8, 1] out=0 reason=unit_class comps=[[1, 1, 1, 0, [0, 1]~]] v2NormA=0 ms=13
+exactDiag tag=hensel_fail m=4 coeffs=[1, -1, 0, 1, 1] out=0 reason=unit_class comps=[[2, 2, 1, 0, [0, 0, 1]~]] v2NormA=0 ms=1
+exactDiag tag=hensel_fail m=4 coeffs=[23, 43, 30, 9, 1] out=0 reason=unit_class comps=[[2, 2, 1, 0, [0, 0, 1]~]] v2NormA=0 ms=2
+exactDiag tag=hensel_fail m=4 coeffs=[11, -21, 18, -7, 1] out=0 reason=unit_class comps=[[2, 2, 1, 0, [0, 0, 1]~]] v2NormA=0 ms=2
+exactDiag tag=hensel_fail m=4 coeffs=[-1, 1, 0, 1, 1] out=0 reason=unit_class comps=[[2, 2, 1, 0, [0, 0, 1]~]] v2NormA=0 ms=1
+exactDiag tag=hensel_fail m=4 coeffs=[25, 45, 30, 9, 1] out=0 reason=unit_class comps=[[2, 2, 1, 0, [0, 0, 1]~]] v2NormA=0 ms=1
+exactDiag tag=hensel_fail m=4 coeffs=[5, -19, 18, -7, 1] out=0 reason=unit_class comps=[[2, 2, 1, 0, [0, 0, 1]~]] v2NormA=0 ms=1
+v=2 divpoly m=4 tried=324 normpass=140 uncertifiedIndependent=36 exactCertAccepted=0 exactTests=70 exactMs=5648 accepted=2 reserve=0 span=14/16
+exactDiag tag=routeb_m5 m=5 coeffs=[-1, 0, -1, -1, -1, 1] out=1 reason=accept comps=[[5, 1, 5, 0, [0, 0, 0, 0, 0, 0]~]] v2NormA=0 ms=6
+v=2 divpoly m=5 coeffs=[-1, 0, -1, -1, -1, 1] span=15/16
+exactDiag tag=routeb_m5 m=5 coeffs=[5, 35, 50, 31, 9, 1] out=1 reason=accept comps=[[5, 1, 5, 0, [0, 0, 0, 0, 0, 0]~]] v2NormA=0 ms=3
+v=2 divpoly m=5 coeffs=[5, 35, 50, 31, 9, 1] span=16/16
+v=2 divpoly m=5 tried=38 normpass=16 uncertifiedIndependent=0 exactCertAccepted=2 exactTests=72 exactMs=5657 accepted=2 reserve=0 span=16/16
+true-row search v=2 span=16/16 depUsed=0
+place v=2 span=16/16
+stage local v=2 ms=96736 total_ms=288866
+fast spot-check v=3 OK calls=48
+v=3 beta y0=1 span=1/2
+v=3 beta y0=5 span=2/2
+place v=3 span=2/2
+stage local v=3 ms=814 total_ms=289680
+fast spot-check v=3405562174779838581949267 OK calls=66
+v=3405562174779838581949267 beta y0=0 span=1/5
+v=3405562174779838581949267 beta y0=1 span=2/5
+v=3405562174779838581949267 beta y0=-1 span=3/5
+v=3405562174779838581949267 beta y0=2 span=4/5
+v=3405562174779838581949267 beta y0=5 span=5/5
+place v=3405562174779838581949267 span=5/5
+stage local v=3405562174779838581949267 ms=979 total_ms=290659
+fast spot-check v=35742965420537345919218091786679028107 OK calls=78
+v=35742965420537345919218091786679028107 beta y0=0 span=1/3
+v=35742965420537345919218091786679028107 beta y0=-1 span=2/3
+v=35742965420537345919218091786679028107 beta y0=2 span=3/3
+place v=35742965420537345919218091786679028107 span=3/3
+stage local v=35742965420537345919218091786679028107 ms=2564 total_ms=293223
+M rank=26 kerDim=5 threshold=14 slack=9 kerDimUpper=5
+ker=[Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(1, 2), Mod(0, 2); Mod(1, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2); Mod(0, 2), Mod(0, 2), Mod(1, 2), Mod(0, 2), Mod(0, 2); Mod(0, 2), Mod(1, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2); Mod(0, 2), Mod(0, 2), Mod(1, 2), Mod(0, 2), Mod(0, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(1, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(1, 2), Mod(0, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(1, 2), Mod(1, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(1, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(1, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(1, 2), Mod(1, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(1, 2), Mod(1, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(1, 2), Mod(0, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(1, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2); Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2), Mod(0, 2)]
+Md0=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+d0=[0, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+M=[1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 1, 0, 1, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0, 1, 1, 1, 1, 0; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 1, 1, 1, 0; 0, 0, 1, 0, 1, 1, 0, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1, 1, 1; 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 1, 0; 0, 0, 1, 0, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 1, 0, 1, 0; 0, 0, 0, 0, 0, 1, 0, 1, 1, 0, 0, 0, 0, 1, 0, 1, 1, 0, 0, 0, 0, 1, 1, 0, 1, 0, 1, 0, 0, 0, 1; 0, 0, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1; 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 1, 1; 0, 0, 1, 0, 1, 1, 1, 1, 1, 0, 0, 1, 1, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 1; 0, 0, 1, 0, 1, 0, 0, 0, 1, 1, 1, 1, 0, 1, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0, 1, 1, 0, 0, 1, 0, 0; 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 1, 1; 0, 0, 1, 0, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 1, 0, 1, 0, 0; 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 1, 0, 0, 1, 1, 0, 1, 0, 0, 0, 0, 1, 0, 1, 1, 1, 1, 1, 0, 0, 1; 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 0, 1, 0; 0, 0, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0, 1, 0, 1, 0, 0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 1, 0; 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 1, 1, 1, 0; 0, 0, 1, 0, 1, 1, 1, 0, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 0, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 0, 0, 0, 0; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 1, 0, 0, 0, 0; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1]
+witnesses=[[2, 0, 1], [2, 2, 68719476729], [2, "quadpair", 5, -1/2, 1/2], [2, "quadpair", 5, 1/2, 1/2], [2, "quadpair", 5, 0, 1], [2, "quadpair", 5, -3/2, 1/2], [2, "quadpair", -1, -1, 1], [2, "divpoly", [-2, -2, -2, 1], "Hensel"], [2, "divpoly", [-1, -1, -2, 1], "Hensel"], [2, "divpoly", [-3, 3, 4, 1], "Hensel"], [2, "divpoly", [1, -1, -2, 1], "Hensel"], [2, "divpoly", [-1, 1, -2, 1], "Hensel"], [2, "divpoly", [-1, 0, -1, 0, 1], "Hensel"], [2, "divpoly", [1, 0, -1, 0, 1], "Hensel"], [2, "divpoly", [-1, 0, -1, -1, -1, 1], "exact"], [2, "divpoly", [5, 35, 50, 31, 9, 1], "exact"], [3, 1, 133], [3, 5, 582076609134674072265621], [3405562174779838581949267, 0, 1], [3405562174779838581949267, 1, 133], [3405562174779838581949267, -1, -3], [3405562174779838581949267, 2, 68719476729], [3405562174779838581949267, 5, 582076609134674072265621], [35742965420537345919218091786679028107, 0, 1], [35742965420537345919218091786679028107, -1, -3], [35742965420537345919218091786679028107, 2, 68719476729]]
+sigmaFast rankAug=35/35 ambientCandRank=29 sel=35 kerSigmaDim=0 cond1=1 g0ok=1
+stage sigma pairing ms=2254 total_ms=295477
+ker gate threshold=14 kerDim=5 slack=9 kerDimUpper=5 Md0ok=1 kerEqD0=0 gate=PASS_threshold
+certifyMode=0 certifyResult=0 certFlag=GRH-CONDITIONAL (bnfinit uncertified; certify owed)
+modelBadPrimes=[2, 3405562174779838581949267, 35742965420537345919218091786679028107] omittedModelBadPrimes=[]
+minimalS size=28 rank=23 kerDim=5
+stage export ms=4170 total_ms=299647
+RESULT t17_selmer cert=exact-component-v4 schemaVersion=2 rank=26 kerDim=5 threshold=14 slack=9 kerDimUpper=5 gate=PASS_threshold Md0ok=1 kerEqD0=0 certOk=1 certifyMode=0 certifyResult=0 sigma_rank=35/35 cond1=1 g0ok=1 isoUsed=0 depUsed=0 exactCertAccepted=2 exactTests=72 exactMs=5657 exactControlTests=7 exactControlAccepted=7 exactErrors=0 exactCap=400 exactCapHit=0 clgp=[1, [], []] json=drafts/t17_selmer_fast_v4.json
+[0;31m  ***   Warning: new stack size = 4000000000 (3814.697 Mbytes).[0m
+json sha256=05e636f3731c374ee61abbab2f3e48ea9b5ab925ed1763baea2960c5748a5829
+note: certify flag: GRH-CONDITIONAL (mode=0, result=0)
+note: stollSigma sigmaCols=5 kerDim=5 s=5
+note: t=17 ambientDim=31 rank(M)=26 kerDim=5 threshold=14
+note: witness families: point=12, quadpair=5, divpoly=9
+warning: class/units GRH-CONDITIONAL: dim Sel conclusion stays conditional
+warning: fieldDisc has a large cofactor not resolved against S by trial division; check ramified support in the CAS log
+warning: 5 quadpair + 9 divpoly witness(es): square-in-extension certificate exporter-asserted (ideallog/Hensel/exact-component ideallog); verifier recomputed shape + norm-square necessary condition (+ bounded Hensel re-search) only, beta in Im delta_v not independently rechecked
+drafts/t17_selmer_fast_v4.json: PASS (0 errors, 3 warnings)
+RESULT t17_v4_dispatch mode=run-routeb-slot ok=1 fail=none finding=routeb_discharged kerDim=5 kerDimUpper=5 isoUsed=0 exactCertAccepted=2 exactRows=2 exactTests=72 exactMs=5657 exactCap=400 exactCapHit=0 exactErrors=0 control=7/7 depUsed=0 GRH=1 closes=0
+	Command being timed: "timeout 1500 python3 -u drafts/t17_v4_dispatch.py --run-routeb-slot"
+	User time (seconds): 305.79
+	System time (seconds): 18.56
+	Percent of CPU this job got: 108%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 5:00.32
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 875312
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 6
+	Minor (reclaiming a frame) page faults: 904932
+	Voluntary context switches: 544979
+	Involuntary context switches: 60482
+	Swaps: 0
+	File system inputs: 400
+	File system outputs: 208
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+elapsed_seconds: 301
+EXIT:0

@@ -1,0 +1,16 @@
+export v4 sha256=05e636f3731c374ee61abbab2f3e48ea9b5ab925ed1763baea2960c5748a5829 isoUsed=0 kerDim=kerDimUpper=5 preserved_vs_v3=['ambientGeneratorCoeffs', 'branch', 'd0Coords', 'depUsed', 'kerDim', 'kernelBasis', 'omittedModelBadPrimes', 'stollSigma'] GRH=1 certify=0/0
+local log calibrated: basis reps 33 + five, squares vanish (global + 10 in A)
+ambient_dim=31 ker(Aamb) subset ker(P) ok, P*kernelBasis=sigma, rank(sigma)=5, D0 calibration ok
+  orbit D3 fams=['A'] phi=2 coords=[1, 0, 0, 0, 0]
+  orbit D11 fams=['A'] phi=10 coords=[1, 1, 0, 0, 0]
+  orbit D31 fams=['B'] phi=30 coords=[1, 0, 1, 0, 0]
+  orbit D33 fams=['A'] phi=20 coords=[1, 1, 1, 0, 0]
+  mumford crack21_deg16 deg=16 coords=[1, 1, 0, 0, 1] x4=0 norm_square=1 q_len=18
+  mumford crack30_deg8 deg=8 coords=[1, 1, 1, 1, 0] x4=1 norm_square=1 q_len=26
+  mumford crack30_deg12_alt deg=12 coords=[1, 0, 1, 1, 1] x4=1 norm_square=1 q_len=22
+  mumford crack30_deg12_nonraising deg=12 coords=[1, 1, 1, 0, 1] x4=0 norm_square=1 q_len=22
+coords recomputed == pins for all 9 generators; relations A/B hold in coords/pairing/local
+span 5/5 (old 4/5, x4=0 hyperplane; crack30_deg8 x4=1) |pi2_enlarged|=32 |im_sigma|=32 pi2_eq_im=1 index=1 exclusions=0 halving_applicable=0 q_computed=0
+mutations 111/111 rejected (incl. v3 iso gate, label flips, coord bits, u/v/q drift, promotions, pi2 substitutions, qSet fields)
+artefact drafts/lane115_t17_enlarged_verify.json sha256=663bfabb2a9331a29cd22f08ea6678da54caa40ad2fce5e5b039e9cda5316941
+RESULT lane115_t17_verify cond2_enlarged_vacuous=1 tag=im_eq_pi2Gamma_enlarged q_computed=0 halving_run=0 exclusions=0 span=5/5 pi2=32 im_sigma=32 index=1 isoUsed=0 kerDim=5 kerDimUpper=5 cond1=1 kerSigmaDim=0 selmer_v4_sha256=05e636f3731c374ee61abbab2f3e48ea9b5ab925ed1763baea2960c5748a5829 artefact_sha256=663bfabb2a9331a29cd22f08ea6678da54caa40ad2fce5e5b039e9cda5316941 mutations=111/111 preserved_vs_v3=kernelBasis+d0Coords+stollSigma GRH=1 certify=0/0 stage1=1 delta_paid=0 closes=0 EXIT:0

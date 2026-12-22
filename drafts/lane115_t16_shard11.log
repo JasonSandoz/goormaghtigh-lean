@@ -1,0 +1,7 @@
+kind: gp
+target: drafts/bddf_t16_shard11.gp
+head: 7a4d9f393984b33130c3146dc7ec9d2cfe9bbb0c
+RESULT bddf_t16_pairing_gp shard=11 lo=2062500 hi=2250000 primes=12840 candidates=12842 paired=12842 skipped=0 cutoff=6000000 A=65 B_taper=60 ceiling=55.9937 index=32768 elapsed_ms=446057 delta_paid=0 grh=1
+EXIT:0
+paired_lines=12842 skip_lines=0
+RESULT lane115_gpverify cnt=12842 ok=12842 bad=0
