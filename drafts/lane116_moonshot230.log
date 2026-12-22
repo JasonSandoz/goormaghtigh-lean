@@ -1,0 +1,11 @@
+phi12_aurifeuillean_identity: OK u=1..50 factors_both_1_mod_3=50/50 pronic_plus1_factor_u=[1]
+phi12_u3_y18: factors=457*229 both_1_mod_12=1,1 gcd=1
+phi12_u6_y72: factors=6133*4381 both_1_mod_3=1,1 gcd=1
+split_example Phi_20(18)=75505*145501 both_1_mod_3=1 ratio=1.927 y_over_2_square=1
+split_example Phi_36(8)=246241*279073 both_1_mod_3=1 ratio=1.133 y_over_2_square=1
+prime_counterexample t=6 y=30 Phi_12(30)=809101 prime=1 mod_lcm=1 y_over_2=15 nonsquare=1
+prime_counterexample t=10 y=54 Phi_20(54)=72277174927981 prime=1 mod_lcm=1 y_over_2=27 nonsquare=1
+prime_counterexample t=18 y=30 Phi_36(30)=531440999271000001 prime=1 mod_lcm=1 y_over_2=15 nonsquare=1
+t1_solutions x=2..20 y=x^2+x y_over_2_square_x=[8] nonsquare=18/19
+branchA_y_6..120_step6 y_over_2_square=[18, 72] count=2/20
+RESULT moonshot230 mechanism=aurifeuillean_phi_split novel=1 split_requires=y_eq_2u2 prime_counterexamples=t6_y30,t10_y54,t18_y30 factors_mod3_obstruction=0 verdict=KILLED delta_paid=0 closes=0 EXIT:0

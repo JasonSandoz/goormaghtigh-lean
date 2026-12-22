@@ -1,0 +1,60 @@
+PASS R1_c13t15 rc=0 sha=de60d0e1b47f36d5e0e2cf54e51209023de502da88dafd7fc3c71f03b06d6389
+PASS R2_c13t15t18 rc=0 sha=afa126388405bcdbc9bcb253f4dd8698e39f162912af2ccbe99466fbce8c6d7e
+PASS R3_t17_emit RESULT emitted drafts/lane116_t17_bridge.lean sha256=fb450f3f85335032b9454c3311e66069b3552373a3907f585b7cb73f45b820a9 C7(s=1,|Y|=4,d0Coords=[1]) C13(s=2,|Y|=4,d0Coords=[1, 1]) t6(s=3,|Y|=4,d0Coords=[1, 1, 0]) t8(s=3,|Y|=4,d0Coords=[1, 0, 1]) t5(s=2,|Y|=4,d0Coords=[0, 1]) C19(s=6,|Y|=4,d0Coords=[1, 0, 1, 0, 0, 0]) t12(s=7,|Y|=4,d0Coords=[0, 0, 0, 1, 0, 1, 0]) t14(s=6,|Y|=4,d0Coords=[0, 1, 1, 0, 0, 0]) t10(s=2,|Y|=4,d0Coords=[1, 1]) t11(s=4,|Y|=4,d0Coords=[1, 0, 1, 0]) t4(s=1,vacuous,d0Coords=[1]) C13-enlarged(s=2,basis=D0,D5,|pi2|=|im|=4,q_computed=0) t15-enlarged(s=5,basis=D0,D3,D6,D9,D15,|pi2|=|im|=32,q_computed=0) t17-enlarged(s=5,basis=D0,D3,D11,crack21_deg16,crack30_deg8,|pi2|=|im|=32,q_computed=0) t18-enlarged(s=11,basis=D0,D3,D5,D6,D7,D9,D11,D12,D18,crack21_deg14,crack24_deg14,|pi2|=|im|=2048,q_computed=0) warnings=12
+PASS R3_check_byte_identical RESULT check PASS drafts/lane116_t17_bridge.lean byte-identical sha256=fb450f3f85335032b9454c3311e66069b3552373a3907f585b7cb73f45b820a9 C7(s=1,|Y|=4,d0Coords=[1]) C13(s=2,|Y|=4,d0Coords=[1, 1]) t6(s=3,|Y|=4,d0Coords=[1, 1, 0]) t8(s=3,|Y|=4,d0Coords=[1, 0, 1]) t5(s=2,|Y|=4,d0Coords=[0, 1]) C19(s=6,|Y|=4,d0Coords=[1, 0, 1, 0, 0, 0]) t12(s=7,|Y|=4,d0Coords=[0, 0, 0, 1, 0, 1, 0]) t14(s=6,|Y|=4,d0Coords=[0, 1, 1, 0, 0, 0]) t10(s=2,|Y|=4,d0Coords=[1, 1]) t11(s=4,|Y|=4,d0Coords=[1, 0, 1, 0]) t4(s=1,vacuous,d0Coords=[1]) C13-enlarged(s=2,basis=D0,D5,|pi2|=|im|=4,q_computed=0) t15-enlarged(s=5,basis=D0,D3,D6,D9,D15,|pi2|=|im|=32,q_computed=0) t17-enlarged(s=5,basis=D0,D3,D11,crack21_deg16,crack30_deg8,|pi2|=|im|=32,q_computed=0) t18-enlarged(s=11,basis=D0,D3,D5,D6,D7,D9,D11,D12,D18,crack21_deg14,crack24_deg14,|pi2|=|im|=2048,q_computed=0)
+PASS R3_has[def sigmaCols17] 
+PASS R3_has[def sigmaD0_17] 
+PASS R3_has[def zero35] 
+PASS R3_has[def gammaCoords17Enlarged] 
+PASS R3_has[def pi2Gamma17Enlarged] 
+PASS R3_has[def imSigma17] 
+PASS R3_has[theorem shape_t17_enlarged] 
+PASS R3_has[theorem span_gamma_t17_enlarged_eq_univ] 
+PASS R3_has[theorem cond1_t17_enlarged] 
+PASS R3_has[theorem cond2_t17_im_eq_pi2Gamma_enlarged] 
+PASS R3_has[t17-enlarged selmer_json_sha256 = 05e636f373] 
+PASS R3_has[Basis D0,D3,D11 (orbit) + crack21_deg16 +] 
+PASS R3_has[crack30_deg8 (Mumford deg 16/8, u|v^2-f_17 e] 
+PASS R3_has[D31,D33,crack30_deg12_alt,crack30_deg12_nonr] 
+PASS R3_has[isoUsed 2->0 discharged GHA 51136831968] 
+PASS R3_has[kerDim = kerDimUpper = 5] 
+PASS R3_has[Nothing here closes t17] 
+PASS R3_no_qSet17 
+PASS R3_no_native_decide_sorry 
+PASS R3_no_dup_defs defs+theorems=171 dups=[]
+PASS R3_t17_vec_counts vecs=75 (5 sigma cols + sigmaD0 + 5 gamma + 32 pi2 + 32 im)
+PASS M_v3_iso_gate rc=1
+PASS M_q_flag rc=1 REFUSE E2 t17-enlarged: qSet supplied via --t17-enlarged-q; enlarged route computes no q, S1b not applicable, 
+PASS M_qSet_field rc=1 REFUSE E2 t17-enlarged orbit /tmp/tmp661grp3o/qSet_field_art.json: qSet/Y field present at slices.17.qSet -- e
+PASS M_q_computed_1 rc=1 REFUSE E2 t17-enlarged orbit /tmp/tmp661grp3o/q_computed_1_art.json: q_computed=1 at slices.17.labels.q_comput
+PASS M_label_isoUsed_2 rc=1 REFUSE E2 t17-enlarged: orbit labels {'GRH': 1, 'certifyResult': 0, 'isoUsed': 2, 'omittedModelBadPrimes': [],
+PASS M_label_GRH_0 rc=1 REFUSE E2 t17-enlarged: orbit labels {'GRH': 0, 'certifyResult': 0, 'isoUsed': 0, 'omittedModelBadPrimes': [],
+PASS M_label_tag rc=1 REFUSE E2 t17-enlarged: orbit labels {'GRH': 1, 'certifyResult': 0, 'isoUsed': 0, 'omittedModelBadPrimes': [],
+PASS M_schema_flip rc=1 REFUSE E1 t17-enlarged: orbit artefact schema/independence/mutations header not the discharged verifier shape:
+PASS M_imports_1 rc=1 REFUSE E1 t17-enlarged: orbit artefact schema/independence/mutations header not the discharged verifier shape:
+PASS M_mutations_0 rc=1 REFUSE E1 t17-enlarged: orbit artefact schema/independence/mutations header not the discharged verifier shape:
+PASS M_basis_swap_deg8_alt rc=1 REFUSE E2 t17-enlarged: basis ['D0', 'D3', 'D11', 'crack21_deg16', 'crack30_deg12_alt'] != spec basis ['D0', '
+PASS M_basis_promote_D31 rc=1 REFUSE E2 t17-enlarged: basis ['D31', 'D3', 'D11', 'crack21_deg16', 'crack30_deg8'] != spec basis ['D0', 'D3',
+PASS M_coord_x4_flip rc=1 REFUSE E2 t17-enlarged: basis coords crack30_deg8=[1, 1, 1, 0, 0] != pinned [1, 1, 1, 1, 0]
+PASS M_coord_D3_flip rc=1 REFUSE E2 t17-enlarged: basis coords D3=[1, 0, 0, 0, 0] != pinned [1, 0, 0, 0, 0]
+PASS M_nonbasis_coord_flip rc=1 REFUSE E2 t17-enlarged: non-basis check coords D33=[0, 1, 1, 0, 0] != pinned [1, 1, 1, 0, 0] (relation/calibra
+PASS M_orbit_family_flip rc=1 REFUSE E1 t17-enlarged: orbit D31 d/families/phi/coords/pairing disagrees with spec table / sigma*coords (['B'
+PASS M_invented_C_divisor rc=1 REFUSE E1 t17-enlarged: orbit divisor set ['11', '3', '31', '33', '34'] != ['11', '3', '31', '33']
+PASS M_mumford_in_orbit rc=1 REFUSE E1 t17-enlarged: orbit divisor set ['11', '3', '31', '33', 'crack30_deg8'] != ['11', '3', '31', '33']
+PASS M_u_drift rc=1 REFUSE E1 t17-enlarged: mumford crack30_deg8 u/v/coords/pairing/exact-division disagrees with mumford_meta pin
+PASS M_v_sign_flip rc=1 REFUSE E1 t17-enlarged: mumford crack21_deg16 u/v/coords/pairing/exact-division disagrees with mumford_meta pi
+PASS M_q_drift rc=1 REFUSE E1 t17-enlarged: mumford crack30_deg12_alt u/v/coords/pairing/exact-division disagrees with mumford_met
+PASS M_pairing_flip rc=1 REFUSE E1 t17-enlarged: mumford crack30_deg8 u/v/coords/pairing/exact-division disagrees with mumford_meta pin
+PASS M_pi2_drop rc=1 REFUSE E4 t17-enlarged: artefact pi2_enlarged enumeration (drop/duplicate/old-pi2 substitution) != recomputed 
+PASS M_pi2_dup rc=1 REFUSE E4 t17-enlarged: artefact pi2_enlarged enumeration (drop/duplicate/old-pi2 substitution) != recomputed 
+PASS M_pi2_old_D0 rc=1 REFUSE E4 t17-enlarged: artefact pi2_enlarged enumeration (drop/duplicate/old-pi2 substitution) != recomputed 
+PASS M_pi2_span4 rc=1 REFUSE E4 t17-enlarged: artefact pi2_enlarged enumeration (drop/duplicate/old-pi2 substitution) != recomputed 
+PASS M_im_sigma_flip rc=1 REFUSE E4 t17-enlarged: artefact im_sigma enumeration (drop/duplicate/old-pi2 substitution) != recomputed enum
+PASS M_verdict_flip rc=1 REFUSE E1 t17-enlarged: artefact span/pi2_eq/cond1/cond2 verdict fields not all discharged
+PASS M_export_sha_flip rc=1 REFUSE E1 t17-enlarged: orbit slice t/branch/kerDim/local_dim/export_sha256/d0_coords/sigmaD0 disagrees with S
+PASS M_kerDim_6 rc=1 REFUSE E1 t17-enlarged: orbit slice t/branch/kerDim/local_dim/export_sha256/d0_coords/sigmaD0 disagrees with S
+PASS M_selmer_sha_drift rc=1 REFUSE A1 t17 Selmer /tmp/tmp661grp3o/selmer_sha_drift_selmer.json: t=18 != 17
+PASS M_slice_t16_refused E2 enlarged: slice 't16' not in spec table ['c13', 't15', 't17', 't18']; no sile
+PASS M_slice_c19_refused E2 enlarged: slice 'c19' not in spec table ['c13', 't15', 't17', 't18']; no sile
+PASS M_registry_order 
+RESULT lane116_t17_verify fails=0 bridge_sha256=fb450f3f85335032b9454c3311e66069b3552373a3907f585b7cb73f45b820a9 EXIT:0

@@ -1,0 +1,342 @@
+{
+ "source_sha256": {
+  "swarm122_t18_chunk1.lean": "12d74c303aeb8b2b9a5bdcaca3be21ebeb5ee4c2a58bf7545f55440f89002283",
+  "swarm122_t18_chunk2.lean": "a0471417c6c7f61246421190688eff442657c33b86d33988dc4a14f3c48c21f8",
+  "swarm122_t18_chunk3.lean": "ca5838a08fcd88b2c0bd7367655c4c15d6d5f94c872b65d6da0a46ffcb3ce59b",
+  "swarm122_t18_chunk4.lean": "73f6b0f462dc08aea12d0d92a565ca5af062bc58116c03c498c75bb694e849ea",
+  "swarm122_t18_chunk5.lean": "a92069bc7713fa5e0e5aa476070447f1e1d8c6795cf038502201152e60e48fd4",
+  "swarm122_t18_chunk6.lean": "f8c6d649ff333a3c6e9f3a98bfb9cfe26e563c2958f2b34c81ed049783470381",
+  "swarm122_t18_chunk7.lean": "9d1cfff0de75670247e91c7094f2c835e4a9ca03cc8f0178f4f6422aab88ddfd",
+  "swarm121_t18_shape_chunk0.lean": "afced44ca38231597b711b050aa6851ee52589b30173ca0fdc2e06acb8ab2e91",
+  "swarm121_t18_shape_chunk1.lean": "c26c40c982389a04ef05bfe916b09fbe1ae9154bfabfa070ed8c2819638ba4d2",
+  "swarm121_t18_shape_chunk2.lean": "3c7a178adf2a2f91c4759be76bd442a0cc6d1a2f804dd93f9b603cc90db92a05",
+  "swarm121_t18_shape_chunk3.lean": "7ff164dcd1d1b4ea801d6f979db0da081771d54554ab10a53e4ea7450ffab9d7",
+  "swarm121_t18_shape_chunk4.lean": "65aa7d8ed2dec4f8dff96b8fb0963fed202cb16c3506017c9213e14c7075560b",
+  "swarm121_t18_shape_chunk5.lean": "4f7ceccb2e91a034856f54e560533cd02414341467b3a341aa7b9efc40b8ba3a",
+  "swarm121_t18_shape_chunk6.lean": "a2a9c987638e0c7829ddeec8285f0e7e269c3a284e5f472868c106faeca5fe34",
+  "swarm121_t18_shape_chunk7.lean": "ad578480b95dc45f6cd79cb556cfa46192e8e71b91c4877e4118847954961a5e",
+  "swarm121_t18_core_span.lean": "5ddb87a8d6efe14a404eac3053772cbfd6d88d73051a00286cf2074b4f88495b"
+ },
+ "files": [
+  {
+   "file": "drafts/lane116_t18_c0_shape.lean",
+   "kind": "C0shape",
+   "bytes": 132775,
+   "sha256": "45f6bdd41efeffbc1b1f7852cee25ae59615051dab3f3f33b022ca5e863c6011",
+   "theorems": [
+    "shape_chunk0_lengths"
+   ]
+  },
+  {
+   "file": "drafts/lane116_t18_c0_nodup_pi.lean",
+   "kind": "C0nodup",
+   "bytes": 66491,
+   "sha256": "21783c66be9119067aac3c404ad13e69a9d5a7354998754702a713b25b4280eb",
+   "theorems": [
+    "nodup_pi_chunk0"
+   ]
+  },
+  {
+   "file": "drafts/lane116_t18_b1.lean",
+   "kind": "B1",
+   "bytes": 132289,
+   "sha256": "16622e5615960078be71c847db350d2bf191552ee3cc096992340e8f2cfff254",
+   "theorems": [
+    "eq_chunk1"
+   ]
+  },
+  {
+   "file": "drafts/lane116_t18_c1_shape.lean",
+   "kind": "C1shape",
+   "bytes": 132263,
+   "sha256": "cf9ea14e4cffdcd7482f2c494a628dfdea2877947af54297f2f6ea4263f97974",
+   "theorems": [
+    "shape_chunk1_lengths"
+   ]
+  },
+  {
+   "file": "drafts/lane116_t18_c1_nodup_pi.lean",
+   "kind": "C1nodup",
+   "bytes": 66235,
+   "sha256": "18c80d9f3ca1861945dc4f37f9e973431e82ffe37ac2de8446b3b826590a84c4",
+   "theorems": [
+    "nodup_pi_chunk1"
+   ]
+  },
+  {
+   "file": "drafts/lane116_t18_b2.lean",
+   "kind": "B2",
+   "bytes": 132289,
+   "sha256": "06a5409e42e04004d2b63a29ce0746bb344a0773729973eb09caf1304d444330",
+   "theorems": [
+    "eq_chunk2"
+   ]
+  },
+  {
+   "file": "drafts/lane116_t18_c2_shape.lean",
+   "kind": "C2shape",
+   "bytes": 132263,
+   "sha256": "3b524eb42439ebe250cf4853f55f042f4e5b15b305715c7f59151ab375a0ba5e",
+   "theorems": [
+    "shape_chunk2_lengths"
+   ]
+  },
+  {
+   "file": "drafts/lane116_t18_c2_nodup_pi.lean",
+   "kind": "C2nodup",
+   "bytes": 66235,
+   "sha256": "2c44c6653fd2419c1648bc872436fa573a5cc6c3f8d581d029fd38b3f74a4139",
+   "theorems": [
+    "nodup_pi_chunk2"
+   ]
+  },
+  {
+   "file": "drafts/lane116_t18_b3.lean",
+   "kind": "B3",
+   "bytes": 131778,
+   "sha256": "d9b703e9ff97007fa3a7add1f1145ef2de7e7b94e8a64f2455a7412ee1ac598a",
+   "theorems": [
+    "eq_chunk3"
+   ]
+  },
+  {
+   "file": "drafts/lane116_t18_c3_shape.lean",
+   "kind": "C3shape",
+   "bytes": 131751,
+   "sha256": "f012d310342008603d2426b5168d25a53c7f07989ea268b1ca28d6fba7c13fe3",
+   "theorems": [
+    "shape_chunk3_lengths"
+   ]
+  },
+  {
+   "file": "drafts/lane116_t18_c3_nodup_pi.lean",
+   "kind": "C3nodup",
+   "bytes": 65979,
+   "sha256": "d8f37db394d6c7653d024db80f69b3484dfdc8c7439e674e4322818adae0b9a4",
+   "theorems": [
+    "nodup_pi_chunk3"
+   ]
+  },
+  {
+   "file": "drafts/lane116_t18_b4.lean",
+   "kind": "B4",
+   "bytes": 132291,
+   "sha256": "be96aaa53e9caf374127f1ff6fe3849a11fbee69c6478ac76e474ffb867ac670",
+   "theorems": [
+    "eq_chunk4"
+   ]
+  },
+  {
+   "file": "drafts/lane116_t18_c4_shape.lean",
+   "kind": "C4shape",
+   "bytes": 132263,
+   "sha256": "f4fa4c97c1908468c9c8ddaedb3ffaa53aec7e2e5c8ee5a12e0c194310031717",
+   "theorems": [
+    "shape_chunk4_lengths"
+   ]
+  },
+  {
+   "file": "drafts/lane116_t18_c4_nodup_pi.lean",
+   "kind": "C4nodup",
+   "bytes": 66235,
+   "sha256": "74a5c25617f047ee0258ec3b1a927e481bfb6e50b3e520cf034c4e1aa98ee1f8",
+   "theorems": [
+    "nodup_pi_chunk4"
+   ]
+  },
+  {
+   "file": "drafts/lane116_t18_b5.lean",
+   "kind": "B5",
+   "bytes": 131779,
+   "sha256": "9e6ec544e84ae231e1a6ad3d3e956a26d8d8438486dd295535512b15c0d11dbe",
+   "theorems": [
+    "eq_chunk5"
+   ]
+  },
+  {
+   "file": "drafts/lane116_t18_c5_shape.lean",
+   "kind": "C5shape",
+   "bytes": 131751,
+   "sha256": "c9e5bf5b41127050b17fbdfa72722175b4a5fec89acea8b1f590b05cbc3d1bcd",
+   "theorems": [
+    "shape_chunk5_lengths"
+   ]
+  },
+  {
+   "file": "drafts/lane116_t18_c5_nodup_pi.lean",
+   "kind": "C5nodup",
+   "bytes": 65979,
+   "sha256": "b6d276c807d5f9d119a532c25fef47a7e427ffb85a565391c1a326c02c3013ca",
+   "theorems": [
+    "nodup_pi_chunk5"
+   ]
+  },
+  {
+   "file": "drafts/lane116_t18_b6.lean",
+   "kind": "B6",
+   "bytes": 131779,
+   "sha256": "331fc846a372aeb97c3feca76032e9d0e9af100a5335cb483b858616a69782a3",
+   "theorems": [
+    "eq_chunk6"
+   ]
+  },
+  {
+   "file": "drafts/lane116_t18_c6_shape.lean",
+   "kind": "C6shape",
+   "bytes": 131751,
+   "sha256": "c6a0b9a4a1b6134e3c29ee7962cdadb85b1769244c31ba7f958fbcd9156bc64d",
+   "theorems": [
+    "shape_chunk6_lengths"
+   ]
+  },
+  {
+   "file": "drafts/lane116_t18_c6_nodup_pi.lean",
+   "kind": "C6nodup",
+   "bytes": 65979,
+   "sha256": "c5c125b82c934adca218126ec6f1f9bcbfbbab3915465e400e1fb07551cba3a4",
+   "theorems": [
+    "nodup_pi_chunk6"
+   ]
+  },
+  {
+   "file": "drafts/lane116_t18_b7.lean",
+   "kind": "B7",
+   "bytes": 131267,
+   "sha256": "cbc411345b442f57bce0191ef8d85caff6bf521218c354ee7045a665035aea27",
+   "theorems": [
+    "eq_chunk7"
+   ]
+  },
+  {
+   "file": "drafts/lane116_t18_c7_shape.lean",
+   "kind": "C7shape",
+   "bytes": 131239,
+   "sha256": "fafefd662c121c85bd59c612e0cb432b2190bb41029686abf259791b01879427",
+   "theorems": [
+    "shape_chunk7_lengths"
+   ]
+  },
+  {
+   "file": "drafts/lane116_t18_c7_nodup_pi.lean",
+   "kind": "C7nodup",
+   "bytes": 65723,
+   "sha256": "dee12069604d0b704f83377b2196122d2c39950005358a5ac2dc97f299c70d26",
+   "theorems": [
+    "nodup_pi_chunk7"
+   ]
+  },
+  {
+   "file": "drafts/lane116_t18_a1_inv_eq.lean",
+   "kind": "A1inv_eq",
+   "bytes": 3817,
+   "sha256": "f760d32bc6f2ff9d01108bb420ecb16ad7168098f5f29a861559ac375a8f85d3",
+   "theorems": [
+    "gamma_inv_eq"
+   ]
+  },
+  {
+   "file": "drafts/lane116_t18_a1_inv_len.lean",
+   "kind": "A1inv_len",
+   "bytes": 3795,
+   "sha256": "65956aae299bb880c95291180475b0a4606127b4dff1cbf74e22837c692bb904",
+   "theorems": [
+    "gamma_inv_length"
+   ]
+  },
+  {
+   "file": "drafts/lane116_t18_a1_mem_lemma.lean",
+   "kind": "A1mem",
+   "bytes": 864,
+   "sha256": "49793cc6732e6fbe434b0025aa762159f133c4e039b767ef0be48195c09c7494",
+   "theorems": [
+    "mem_allCoeffs_of_length"
+   ]
+  },
+  {
+   "file": "drafts/lane116_t18_a1_assembly.lean",
+   "kind": "A1assembly",
+   "bytes": 4741,
+   "sha256": "f34908b4bdb4de9083327bbb942d272fb6c7775d4a1548f37c5409379e8cf7b6",
+   "theorems": [
+    "gamma_inv_eq",
+    "gamma_inv_length",
+    "mem_allCoeffs_of_length",
+    "span_gamma_t18_enlarged_eq_univ"
+   ]
+  },
+  {
+   "file": "drafts/lane116_t18_a1_chunk0.lean",
+   "kind": "A1chunk0",
+   "bytes": 3878,
+   "sha256": "3df3a21fa9688cc7521f02077547007c5ef9c1e164ba0677dcac8ce1258cb2e8",
+   "theorems": [
+    "span_gamma_t18_chunk0"
+   ]
+  },
+  {
+   "file": "drafts/lane116_t18_a1_chunk1.lean",
+   "kind": "A1chunk1",
+   "bytes": 3877,
+   "sha256": "3273324285df4ed81c096b5ddf4d7456d35734e18bf65eb985b7815f24a58ee2",
+   "theorems": [
+    "span_gamma_t18_chunk1"
+   ]
+  },
+  {
+   "file": "drafts/lane116_t18_a1_chunk2.lean",
+   "kind": "A1chunk2",
+   "bytes": 3877,
+   "sha256": "6c81adafe83b357bf637021009cf83a9989e7c4c86aec65f42500380dae2014e",
+   "theorems": [
+    "span_gamma_t18_chunk2"
+   ]
+  },
+  {
+   "file": "drafts/lane116_t18_a1_chunk3.lean",
+   "kind": "A1chunk3",
+   "bytes": 3876,
+   "sha256": "8b16ebedd16f78634eaf2cf957b11c0043a292150511bd98d24f187e09601446",
+   "theorems": [
+    "span_gamma_t18_chunk3"
+   ]
+  },
+  {
+   "file": "drafts/lane116_t18_a1_chunk4.lean",
+   "kind": "A1chunk4",
+   "bytes": 3877,
+   "sha256": "05ae49ff86e161a5382e87fae70b374e9671ff683d34bea851440ff730994d56",
+   "theorems": [
+    "span_gamma_t18_chunk4"
+   ]
+  },
+  {
+   "file": "drafts/lane116_t18_a1_chunk5.lean",
+   "kind": "A1chunk5",
+   "bytes": 3876,
+   "sha256": "2544a49b6bdd5db3c31343228acd056ed2c18de6891f4f0c3d4dc8a95d262181",
+   "theorems": [
+    "span_gamma_t18_chunk5"
+   ]
+  },
+  {
+   "file": "drafts/lane116_t18_a1_chunk6.lean",
+   "kind": "A1chunk6",
+   "bytes": 3876,
+   "sha256": "a49307ed12229aca5bd1bb4bccd6ad67cf310c5d13065b8d2b7bc04dd08ad3c8",
+   "theorems": [
+    "span_gamma_t18_chunk6"
+   ]
+  },
+  {
+   "file": "drafts/lane116_t18_a1_chunk7.lean",
+   "kind": "A1chunk7",
+   "bytes": 3875,
+   "sha256": "f34fb1bc15afcb6a868e8a659f7f6ee6da06b98f1706151f03bcb6ad346709a6",
+   "theorems": [
+    "span_gamma_t18_chunk7"
+   ]
+  }
+ ],
+ "python_checks": "pi=im+nodup+shape all chunks; A1 inverse all 2048; A1 chunks partition 8x256; brackets balanced; no sorry/import/nodup_im",
+ "lean_checked": false
+}

@@ -1,0 +1,9 @@
+2026-12-22T19:18:11Z
+run51141781788 completed cancelled apt_hung_install_pari 18:54:27Z-19:08:53Z no_artifact
+redispatch2 run51144986621 created 2026-12-22T19:08:46Z head=7a4d9f3 install_pari_success_32s run_slot_since=19:09:42Z
+polls 19:11:12Z-19:16:37Z in_progress; 19:17:23Z completed success
+{"conclusion":"success","createdAt":"2026-12-22T19:08:46Z","headSha":"7a4d9f393984b33130c3146dc7ec9d2cfe9bbb0c","status":"completed","updatedAt":"2026-12-22T19:17:16Z","url":"https://github.com/JasonSandoz/goormaghtigh-lean/actions/runs/51144986621"}
+slot.log kind=gp target=drafts/bddf_t16_shard11.gp head=7a4d9f393984b33130c3146dc7ec9d2cfe9bbb0c
+RESULT bddf_t16_pairing_gp shard=11 lo=2062500 hi=2250000 primes=12840 candidates=12842 paired=12842 skipped=0 cutoff=6000000 A=65 B_taper=60 ceiling=55.9937 index=32768 elapsed_ms=446057 delta_paid=0 grh=1
+EXIT:0
+paired_lines=12842 skip_lines=0 result_lines=1

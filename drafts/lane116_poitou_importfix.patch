@@ -1,0 +1,24 @@
+--- a/drafts/PoitouLinkage.lean
++++ b/drafts/PoitouLinkage.lean
+@@ -3,10 +3,10 @@
+ import Mathlib.Analysis.SpecialFunctions.Log.Basic
+ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+ import Mathlib.LinearAlgebra.Dimension.Finrank
+-import Mathlib.MeasureTheory.Integral.SetIntegral
++import Mathlib.MeasureTheory.Integral.Bochner.Basic
+ import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+ import Mathlib.NumberTheory.Harmonic.EulerMascheroni
+-import Mathlib.NumberTheory.NumberField.Embeddings
++import Mathlib.NumberTheory.NumberField.InfinitePlace.Basic
+ import Mathlib.RingTheory.Ideal.Basic
+ import Mathlib.Tactic.Linarith
+ 
+@@ -135,7 +135,7 @@
+   k1 : cert.n = Module.finrank ℚ K
+   /-- K2 (a): cert.r1 is the number of real places, and 1.
+       Owed step 5/6. -/
+-  k2 : cert.r1 = NumberField.nrRealPlaces K ∧ cert.r1 = 1
++  k2 : cert.r1 = NumberField.InfinitePlace.nrRealPlaces K ∧ cert.r1 = 1
+   /-- K3 (a): K is the intended K_t; ClS/classOf are its
+       S-quotient/class map w.r.t. Sfin; Sfin is the model
+       bad rational primes with 2 and 3 in Sfin; OK is the

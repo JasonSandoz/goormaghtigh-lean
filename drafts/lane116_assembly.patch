@@ -1,0 +1,104 @@
+diff --git a/.github/workflows/heavy-slot.yml b/.github/workflows/heavy-slot.yml
+--- a/.github/workflows/heavy-slot.yml
++++ b/.github/workflows/heavy-slot.yml
+@@ -3,6 +3,7 @@
+ # leaves ~1.8 GiB effective). Manual dispatch only; parallel per
+ # kind+target via concurrency group. Pins: Lean v4.34.1,
+ # Mathlib d13f23b7, Sage 10.10 (conda-forge), OAI d8a83e95 (oai=true only).
++# repo_deps=<files> builds repo oleans in-job (lean only, default empty).
+ on:
+   workflow_dispatch:
+     inputs:
+@@ -33,6 +34,10 @@
+         description: "Build OAI 7-module closure (lean only)"
+         required: false
+         default: "false"
++      repo_deps:
++        description: "Space-separated repo .lean files to build to .olean before target (lean only, in listed order)"
++        required: false
++        default: ""
+ concurrency:
+   group: heavy-slot-${{ inputs.kind }}-${{ inputs.target }}
+   cancel-in-progress: false
+@@ -105,6 +110,34 @@
+           done
+           echo "OAI_LEAN_PATH=$HOME/oai-lean/lean" >> "$GITHUB_ENV"
+           echo "oai_rev: d8a83e95f2784780115951f4e26343f0de305676"
++      - name: Build repo deps
++        if: inputs.kind == 'lean' && inputs.repo_deps != ''
++        env:
++          REPO_DEPS: ${{ inputs.repo_deps }}
++        run: |
++          set -ef
++          mkdir -p slot-out
++          exec > >(tee slot-out/repo-deps.log) 2>&1
++          DEPS=$(ls -d "$HOME"/mathlib4/.lake/packages/*/.lake/build/lib/lean 2>/dev/null | paste -sd: -)
++          export LEAN_PATH="$GITHUB_WORKSPACE${OAI_LEAN_PATH:+:$OAI_LEAN_PATH}:$HOME/mathlib4/.lake/build/lib/lean${DEPS:+:$DEPS}"
++          echo "LEAN_PATH: $LEAN_PATH"
++          for src in $REPO_DEPS; do
++            case "$src" in
++              /*|*..*|*[!A-Za-z0-9_./-]*)
++                echo "REFUSE repo_dep path: '$src'"; exit 2 ;;
++              *.lean) ;;
++              *) echo "REFUSE repo_dep must end .lean: '$src'"; exit 2 ;;
++            esac
++            if ! test -f "$src"; then
++              echo "REFUSE repo_dep not found on this ref: '$src'"; exit 2
++            fi
++            echo "building repo dep $src"
++            sha256sum "$src"
++            /usr/bin/time -v timeout 1800 lean -j1 -s65536 -o "${src%.lean}.olean" "$src"
++            echo "REPO_DEP $src EXIT:0"
++            ls -l "${src%.lean}.olean"
++            sha256sum "${src%.lean}.olean"
++          done
+       - name: Install PARI/GP
+         if: inputs.kind == 'gp' || inputs.kind == 'python'
+         run: |
+diff --git a/h2_spectral_bridge_full.lean b/h2_spectral_bridge_full.lean
+--- a/h2_spectral_bridge_full.lean
++++ b/h2_spectral_bridge_full.lean
+@@ -15,6 +15,7 @@
+ import Mathlib.Tactic.IntervalCases
+ import h2_t20_t21_finite
+ import h2_t22_y4096_ext
++import h2_y_mod4_eq2_kill
+ 
+ /-!
+ # H2 spectral tail — adapter conditional on `hg : Global Shape.Local`
+@@ -3121,9 +3122,6 @@
+   required; never absorb silently. -/
+   pronic_large_t : ∀ s : RawSol, s.y ∈ pronic19 →
+     2521 ≤ s.t → False
+-  /-- Closed region: y ≡ 2 (mod 4), all t. Repo:
+-  h2_y_mod4_eq2_kill.lean. -/
+-  closed_mod4 : ∀ s : RawSol, s.y % 4 = 2 → False
+   /-- Zone 3: t ∈ {3,4,5} on the remaining slice. Repo status:
+   conditional (Chabauty/Coleman gap); this field is where that
+   conditionality enters — do not discharge it silently. -/
+@@ -3271,6 +3269,16 @@
+     mul_left_cancel₀ (ne_of_gt (by linarith [hy1] : (0 : ℤ) < (s.y : ℤ) - 1)) hcancel
+   exact_mod_cast hZ
+ 
++/-- closed_mod4 discharged: kill theorem (repunit form) +
++`repunit_sum_eq_of_rawSol` conversion. Kill `repunit` unfolds to
++the identical Finset sum, so the sum-form equation is defeq to
++`hsol`'s type. hy_even unused (kill derives Even from hmod4). -/
++theorem closed_mod4_of_rawSol (s : RawSol)
++    (hmod4 : s.y % 4 = 2) : False :=
++  GoormaghtighH2YMod4Eq2.h2_y_mod4_eq2_impossible
++    s.hy hmod4 (by omega : 2 ≤ s.t)
++    (repunit_sum_eq_of_rawSol s (2 * s.t) rfl)
++
+ /-- Log split for the t=22 dispatch: `y > 4096 = 2^12` gives
+ `log y > 12 log 2 > 8.2`. Pattern: `log_y_of_sol`. -/
+ theorem log_ge_of_gt_4096 (s : RawSol) (hy : 4096 < s.y) :
+@@ -3371,7 +3379,7 @@
+   push Not at hsmall
+   obtain ⟨k, hk⟩ := s.hy_even
+   by_cases hmod4 : s.y % 4 = 2
+-  · exact H.closed_mod4 s hmod4
++  · exact closed_mod4_of_rawSol s hmod4
+   have h4 : 4 ∣ s.y := by
+     have : s.y % 4 = 0 := by omega
+     exact Nat.dvd_of_mod_eq_zero this
