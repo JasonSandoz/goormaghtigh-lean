@@ -58,7 +58,7 @@ theorem term_integrable (k : ℕ) :
     (p := (1 : ℝ)) (s := (1 : ℝ)) (b := 2 * (k : ℝ) + 1)
     (by norm_num) (by norm_num) ha
   have h2 := h.const_mul (2 : ℝ)
-  refine h2.congr_fun (fun x _hx => ?_) measurableSet_Ioi
+  refine IntegrableOn.congr_fun h2 (fun x _hx => ?_) measurableSet_Ioi
   unfold term
   simp [Real.rpow_one, neg_mul]
 
@@ -73,8 +73,7 @@ theorem term_integral (k : ℕ) :
     rw [← integral_const_mul]
     refine setIntegral_congr_fun measurableSet_Ioi (fun x _hx => ?_)
     unfold term
-    simp only [show ((2 : ℝ) - 1) = 1 by norm_num, Real.rpow_one]
-    ring
+    simp only [show ((2 : ℝ) - 1) = 1 by norm_num, Real.rpow_one] <;> ring
   rw [hcongr, h, Real.Gamma_two]
   have hne : (2 * (k : ℝ) + 1) ≠ 0 := ne_of_gt ha
   rw [show ((2 : ℝ)) = ((2 : ℕ) : ℝ) by norm_num, Real.rpow_natCast]
@@ -83,7 +82,7 @@ theorem term_integral (k : ℕ) :
 theorem summable_integral_norm_term :
     Summable fun k => ∫ x in Set.Ioi 0, ‖term k x‖ := by
   have heq : (fun k => ∫ x in Set.Ioi 0, ‖term k x‖)
-      = fun k => 2 / (2 * (k : ℝ) + 1) ^ 2 := by
+      = fun k : ℕ => 2 / (2 * (k : ℝ) + 1) ^ 2 := by
     funext k
     rw [← term_integral k]
     refine setIntegral_congr_fun measurableSet_Ioi (fun x hx => ?_)

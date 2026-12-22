@@ -1,0 +1,61 @@
+kind: lean
+target: drafts/solve121_poitou.lean
+args: 
+head: d3420f302222cdc5fd8587368ba664d67273f4ee
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       1.4Gi       1.3Gi        47Mi        13Gi        14Gi
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+LEAN_PATH: /home/runner/work/goormaghtigh-lean/goormaghtigh-lean:/home/runner/mathlib4/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/mathlib4/.lake/packages/proofwidgets/.lake/build/lib/lean
+drafts/solve121_poitou.lean:61:12: error(lean.invalidField): Invalid field `congr_fun`: The environment does not contain `And.congr_fun`, so it is not possible to project the field `congr_fun` from an expression
+  h2
+of type
+  AEStronglyMeasurable (fun x => 2 * (x ^ 1 * Real.exp (-(2 * ↑k + 1) * x ^ 1))) (volume.restrict (Ioi 0)) ∧
+    HasFiniteIntegral (fun x => 2 * (x ^ 1 * Real.exp (-(2 * ↑k + 1) * x ^ 1))) (volume.restrict (Ioi 0))
+drafts/solve121_poitou.lean:62:2: error: No goals to be solved
+drafts/solve121_poitou.lean:77:4: error: No goals to be solved
+drafts/solve121_poitou.lean:86:8: error: Type mismatch
+  fun k => 2 / (2 * k + 1) ^ 2
+has type
+  ℝ → ℝ
+but is expected to have type
+  ℕ → ℝ
+drafts/solve121_poitou.lean:124:6: warning: Unused tactic linter: `push_cast` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+drafts/solve121_poitou.lean:146:38: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+drafts/solve121_poitou.lean:146:38: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+drafts/solve121_poitou.lean:161:25: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'Solve121Poitou.moment_x_sinh_eq' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Solve121Poitou.moment_x_sinh_le' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+Command exited with non-zero status 1
+	Command being timed: "timeout 7200 lean -j1 -s65536 drafts/solve121_poitou.lean"
+	User time (seconds): 2.90
+	System time (seconds): 0.66
+	Percent of CPU this job got: 100%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:03.56
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3616500
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 69775
+	Voluntary context switches: 987
+	Involuntary context switches: 25
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1
+elapsed_seconds: 3
+EXIT:1
