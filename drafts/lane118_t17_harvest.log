@@ -1,0 +1,3 @@
+drafts/lane116_t17_only.lean head=f764d4b ['elapsed_seconds: 2'] axioms_none=0 axioms_propext=0 result_tokens=0 EXIT:0
+drafts/lane116_t17_only_axioms.lean head=f764d4b ['elapsed_seconds: 2'] axioms_none=2 axioms_propext=2 result_tokens=0 EXIT:0
+RESULT lane118_t17_harvest slots=2/2 success=2 targets=lane116_t17_only+lane116_t17_only_axioms head=f764d4b theorems=4/4 shape+span+cond1+cond2 axioms_none=2 axioms_propext_only=2 standard=4/4 result_token_absent=1_lean_by_design exit=0/0 cond2_row=LANDED_vacuous_enlarged_route GRH=1 certify=0/0 isoUsed=0 kerDim=kerDimUpper=5 span=5/5 pi2=im=32 q_computed=0 stage1_not_true_ann=1 closes=0 delta_paid_unchanged=1 dispatch_new=0 EXIT:0

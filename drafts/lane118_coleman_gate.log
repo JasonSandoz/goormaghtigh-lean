@@ -1,0 +1,52 @@
+$ /usr/bin/python3 drafts/lane118_coleman_gen_t8_promotion.py --check --out drafts/lane118_coleman_t8_promotion.lean
+CHECK OK byte-identical: /home/hatch/workspace/goormaghtigh-lean/drafts/lane118_coleman_t8_promotion.lean
+EXIT:0
+$ /usr/bin/python3 drafts/lane118_coleman_verify.py
+RESULT lane118_coleman_verify checks=74/74 failed=none fused_sha256=cdf94c9457b6fac19fe0c7a0fe4f37cd5aa04273d9e684313b11b095169ae51b lean_checked=0 promotions=0 EXIT:0
+EXIT:0
+$ /usr/bin/python3 drafts/coleman_t8_promotion.py --out drafts/lane118_coleman_t8_cert.json
+RESULT coleman_t8_promotion t=8 gate=alpha0-unit alpha0_hol_mod3=1 kernel_dim=13 gate_pass_rows=1 ortho_mod_3pow10=1 s=3 cond1=1 cond2=1 pi2=1 unconditional=1 isoUsed=0 promoted_slice_modulo_theory=1 lean_fused_ready=1 labels_missing=0
+ceiling: slice-true-Ann modulo labelled theory fields; fused Lean promotion blocked on emit_fused() implementation (labels adopted, presence only); closes no curve/leaf; H2 open; nothing uploadable
+EXIT:0
+$ /usr/bin/python3 drafts/coleman_t8_promotion.py --selftest
+RESULT coleman_t8_promotion selftest=1 checks=base_promoted_slice:1,lean_ready_labels_adopted:1,mut_alpha0:1,mut_shadow:1,mut_weighted_shadow:1,mut_ortho:1,mut_cond2_claimed:1,mut_cond2_intersection:1,mut_cond1:1,mut_iso:1 labels_missing=0
+EXIT:0
+$ /usr/bin/python3 drafts/true_ann_intersection.py --t 8
+RESULT true_ann_intersection t=8 p=3 genus=7 kernel_dim=13 ortho=1 ortho_vp=10 gate=alpha0-unit:1 gate_pass_rows=1 s=3 kerSigmaDim=0 cond1=1 cond2=1 pi2=1 promoted_slice_true_ann=1
+  labels: grh_header=None provenance=['HALVING-PRECISION-N=1280/1290', 'Q-CONSTANCY-COR3.2-labelled constancy_at_mod=4', 'J_Q2_2TORSION-ZERO', 'field EXACT (nfinit); class/units CERTIFIED (full bnfcertify external log drafts/pari_20261219_t8_certify.log; class+units); ambient by construction; norm EXACT; beta witnesses point/quadpair/divpoly EXACT-divisor or iso ALGEBRAIC-B2a per family, isotropy asserted in-script; pairing rows THEORY-BRIDGE-B2a; fake=true/kerPsiDim=0 under certify flag via Cl_S[2]=0, THEORY-BRIDGE-B2b; rankBound THEORY-BRIDGE-B3; sigmaPairing THEORY-BRIDGE-B2a/Stoll-S1a wrt full kernel basis s=kerDim; cond1 verifier-recomputed; localRowsFast coords+Gram THEORY-BRIDGE-B2a, Gram nfhilbert-calibrated on reps', 'pairing THEORY-BRIDGE-B2a/Stoll-S1a; cond1 finite F2, verifier-recomputed; fake-Selmer robust (stoll sec.3)'] coleman='Stage-1 D0-only until cond2/Route-B promotion; gate pass is necessary-not-sufficient'
+ceiling: slice promotion modulo labelled theory fields + GRH ambient labels; closes no curve/leaf, nothing uploadable
+EXIT:0
+AUDIT fused_sha256=cdf94c9457b6fac19fe0c7a0fe4f37cd5aa04273d9e684313b11b095169ae51b digests=11/11 cert_fields=l1,l3,s1a,s1b,s1c,shape_theory,annihilator_vanishes_of_stoll_t8,series_shape,p0_gate_t8,tail_beats instances=0 [] rows87_97_open=11/11 row98_present=0 consumption_only_vanishes_shape=1
+GATE fused_lean_checked_GHA51151868211_sha_match=1
+GATE labels_11of11_digest_bound=1
+GATE slice_true_ann_modulo_theory=1
+GATE cert_instance_constructed=0
+GATE rows87_97_discharged=0
+GATE row98_rKnown_coeffVal_present=0
+RESULT lane118_coleman_gate run=51151868211 fused_sha256=cdf94c9457b6fac19fe0c7a0fe4f37cd5aa04273d9e684313b11b095169ae51b gen_check=OK verify74=OK t8_exporter_slice_modulo_theory=1 true_ann_slice_modulo_theory=1 labels=11/11_digest_presence_only rows87_97_open=11/11 row98=0 cert_instances=0 promotions=0 true_ann_fused=0 closes=0 fails=none EXIT:0
+$ /usr/bin/python3 drafts/lane118_coleman_gen_t8_promotion.py --check --out drafts/lane118_coleman_t8_promotion.lean
+CHECK OK byte-identical: /home/hatch/workspace/goormaghtigh-lean/drafts/lane118_coleman_t8_promotion.lean
+EXIT:0
+$ /usr/bin/python3 drafts/lane118_coleman_verify.py
+RESULT lane118_coleman_verify checks=74/74 failed=none fused_sha256=cdf94c9457b6fac19fe0c7a0fe4f37cd5aa04273d9e684313b11b095169ae51b lean_checked=0 promotions=0 EXIT:0
+EXIT:0
+$ /usr/bin/python3 drafts/coleman_t8_promotion.py --check drafts/lane118_coleman_t8_cert.json
+RESULT coleman_t8_promotion t=8 gate=alpha0-unit alpha0_hol_mod3=1 kernel_dim=13 gate_pass_rows=1 ortho_mod_3pow10=1 s=3 cond1=1 cond2=1 pi2=1 unconditional=1 isoUsed=0 promoted_slice_modulo_theory=1 lean_fused_ready=1 labels_missing=0
+ceiling: slice-true-Ann modulo labelled theory fields; fused Lean promotion blocked on emit_fused() implementation (labels adopted, presence only); closes no curve/leaf; H2 open; nothing uploadable
+EXIT:0
+$ /usr/bin/python3 drafts/coleman_t8_promotion.py --selftest
+RESULT coleman_t8_promotion selftest=1 checks=base_promoted_slice:1,lean_ready_labels_adopted:1,mut_alpha0:1,mut_shadow:1,mut_weighted_shadow:1,mut_ortho:1,mut_cond2_claimed:1,mut_cond2_intersection:1,mut_cond1:1,mut_iso:1 labels_missing=0
+EXIT:0
+$ /usr/bin/python3 drafts/true_ann_intersection.py --t 8
+RESULT true_ann_intersection t=8 p=3 genus=7 kernel_dim=13 ortho=1 ortho_vp=10 gate=alpha0-unit:1 gate_pass_rows=1 s=3 kerSigmaDim=0 cond1=1 cond2=1 pi2=1 promoted_slice_true_ann=1
+  labels: grh_header=None provenance=['HALVING-PRECISION-N=1280/1290', 'Q-CONSTANCY-COR3.2-labelled constancy_at_mod=4', 'J_Q2_2TORSION-ZERO', 'field EXACT (nfinit); class/units CERTIFIED (full bnfcertify external log drafts/pari_20261219_t8_certify.log; class+units); ambient by construction; norm EXACT; beta witnesses point/quadpair/divpoly EXACT-divisor or iso ALGEBRAIC-B2a per family, isotropy asserted in-script; pairing rows THEORY-BRIDGE-B2a; fake=true/kerPsiDim=0 under certify flag via Cl_S[2]=0, THEORY-BRIDGE-B2b; rankBound THEORY-BRIDGE-B3; sigmaPairing THEORY-BRIDGE-B2a/Stoll-S1a wrt full kernel basis s=kerDim; cond1 verifier-recomputed; localRowsFast coords+Gram THEORY-BRIDGE-B2a, Gram nfhilbert-calibrated on reps', 'pairing THEORY-BRIDGE-B2a/Stoll-S1a; cond1 finite F2, verifier-recomputed; fake-Selmer robust (stoll sec.3)'] coleman='Stage-1 D0-only until cond2/Route-B promotion; gate pass is necessary-not-sufficient'
+ceiling: slice promotion modulo labelled theory fields + GRH ambient labels; closes no curve/leaf, nothing uploadable
+EXIT:0
+AUDIT fused_sha256=cdf94c9457b6fac19fe0c7a0fe4f37cd5aa04273d9e684313b11b095169ae51b digests=11/11 cert_fields=l1,l3,s1a,s1b,s1c,shape_theory,annihilator_vanishes_of_stoll_t8,series_shape,p0_gate_t8,tail_beats instances=0 [] rows87_97_open=11/11 row98_present=0 consumption_only_vanishes_shape=1
+GATE fused_lean_checked_GHA51151868211_sha_match=1
+GATE labels_11of11_digest_bound=1
+GATE slice_true_ann_modulo_theory=1
+GATE cert_instance_constructed=0
+GATE rows87_97_discharged=0
+GATE row98_rKnown_coeffVal_present=0
+RESULT lane118_coleman_gate run=51151868211 fused_sha256=cdf94c9457b6fac19fe0c7a0fe4f37cd5aa04273d9e684313b11b095169ae51b gen_check=OK verify74=OK t8_exporter_slice_modulo_theory=1 true_ann_slice_modulo_theory=1 labels=11/11_digest_presence_only rows87_97_open=11/11 row98=0 cert_instances=0 promotions=0 true_ann_fused=0 closes=0 fails=none EXIT:0
