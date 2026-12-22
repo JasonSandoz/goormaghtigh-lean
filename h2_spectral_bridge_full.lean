@@ -3276,7 +3276,7 @@ the identical Finset sum, so the sum-form equation is defeq to
 theorem closed_mod4_of_rawSol (s : RawSol)
     (hmod4 : s.y % 4 = 2) : False :=
   GoormaghtighH2YMod4Eq2.h2_y_mod4_eq2_impossible
-    s.hy hmod4 (by omega : 2 ≤ s.t)
+    s.hy hmod4 (by have := s.ht; omega : 2 ≤ s.t)
     (repunit_sum_eq_of_rawSol s (2 * s.t) rfl)
 
 /-- Log split for the t=22 dispatch: `y > 4096 = 2^12` gives
