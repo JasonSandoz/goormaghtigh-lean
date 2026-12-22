@@ -60,7 +60,9 @@ theorem term_integrable (k : ℕ) :
   have h2 := h.const_mul (2 : ℝ)
   refine IntegrableOn.congr_fun h2 (fun x _hx => ?_) measurableSet_Ioi
   unfold term
-  simp [Real.rpow_one, neg_mul]
+  simp only [Real.rpow_one]
+  have hexp : -(2 * (k : ℝ) + 1) * x = -((2 * (k : ℝ) + 1) * x) := by ring
+  rw [hexp]
 
 theorem term_integral (k : ℕ) :
     ∫ x in Set.Ioi 0, term k x = 2 / (2 * (k : ℝ) + 1) ^ 2 := by
@@ -120,7 +122,6 @@ theorem tsum_term_eq (x : ℝ) (hx : 0 < x) :
       rw [← Real.exp_nat_mul]
       rw [← Real.exp_add]
       congr 1
-      push_cast
       ring
     rw [hexp]
     ring
