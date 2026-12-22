@@ -1,0 +1,7 @@
+kind: lean
+target: drafts/swarm111_h2_stoll_cond2_bridge_enlarged_t18.lean
+run: 50969258636
+head: acb792abf7a683c12f85bda88d98048f481df59e
+created: 2026-12-22T04:08:04Z updated: 2026-12-22T04:56:21Z conclusion: failure
+artifact: none; failed-log: not found; no EXIT line banked (void as PASS, no same-shape retry without resplit)
+RESULT t18_enlarged_bridge FAIL run=50969258636 head=acb792abf7a683c12f85bda88d98048f481df59e delta_paid=0 closes=0 EXIT:unknown
