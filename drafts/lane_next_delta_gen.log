@@ -1,0 +1,5 @@
+t11 len 3375 pmax 53987 W 32475945 exp 32475945 C 31427312 exp 31427312 margin 1048633
+drafts/lane_next_delta_t11.lean 5740 lines sha256 576eed52d1df8d358c9f3ccfc8984797bddc799df2d416bcf8e41b06d8209adc chunks 68
+c13 len 1187 pmax 16073 W 29297118 exp 29297118 C 28245526 exp 28245526 margin 1051592
+drafts/lane_next_delta_c13.lean 3024 lines sha256 6acd1448bf4305fc59573de9c1843415883c322bfbaa9e5373dc641866adcd41 chunks 24
+GEN_OK

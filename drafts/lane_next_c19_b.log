@@ -1,0 +1,9 @@
+price box16_8_abs2=420076800 c0neg1_piece=104607360 piece=c0neg1_b c0=-1 supports=3218..6434 nsupports=3217/6435 per_support=16256 tested=52295552
+t=19 kerDim=6 base_span=5/6 gap=c5plusc6 isoUsed=1 kerDimUpper=7 base_coords=[[1, 0, 1, 0, 0, 0], [1, 1, 0, 0, 1, 1], [0, 0, 0, 0, 1, 1], [0, 1, 1, 0, 0, 0], [1, 0, 1, 0, 0, 0], [1, 1, 0, 1, 0, 0], [1, 1, 1, 1, 1, 1]]
+self_test partition_exact=1 known_hits_survive=1 sparse_eq_brute=1 elapsed=5.9s
+  progress supports=800/3217 tested=13004800 elapsed=29.7s
+  progress supports=1600/3217 tested=26009600 elapsed=54.5s
+  progress supports=2400/3217 tested=39014400 elapsed=81.9s
+  progress supports=3200/3217 tested=52019200 elapsed=105.1s
+RESULT lane_next_c19 c19_deg16_w8_abs2 piece=c0neg1_b supports=3217/6435 support_range=3218..6434 tested=52295552 hits=0 raising_hits=0 root_survivors=5977 norm_survivors=4 exact_norm_pass=0 ramified_square=0 ramified_other=0 kill=1 t19_span=5/6->5/6 isoUsed=0 kerDimUpper=6 delta_paid=0 closes=0 grh=1
+EXIT:0 elapsed=106.3s
