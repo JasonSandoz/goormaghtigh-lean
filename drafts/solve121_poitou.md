@@ -37,13 +37,24 @@ gamma bound, fPole, m1, l5, fDom, witness fields still owed.**
   static greps; pricing only, not proof).
 
 ## Slot
-Dispatch (once): heavy-slot kind=lean
+Dispatch: heavy-slot kind=lean
 target=drafts/solve121_poitou.lean
 repo_deps=drafts/PoitouBDDFCert.lean inner7200 timeout180,
 ref Goormaghtigh.goormaghtigh_conjecture.R1.H2.
 Acceptance: slot.log EXIT:0 + both axiom lines exactly
 [propext, Classical.choice, Quot.sound], no sorryAx.
-SLOT_RESULT_PENDING
+Result: run 51170253391 headSha a204435 EXIT:0 elapsed 3s
+maxRSS 3620372 kB, both axiom lines exactly
+[propext, Classical.choice, Quot.sound], no sorryAx
+(`drafts/solve121_poitou_slot51170253391.log`). Three prior
+3-4s slots EXIT:1 on local errors only (51168257801
+And.congr_fun+simp/ring+Nat annot; 51168868380 norm_of_nonneg
+unknown; 51169494090 simp left disjunction goal in
+term_integrable), each fixed in place and redispatched;
+logs banked beside this file.
+
+RESULT solve121_poitou run=51170253391 headSha=a204435 target=drafts/solve121_poitou.lean EXIT:0 moment_x_sinh_eq=pi2/4 moment_x_sinh_le=c_x_sinh_upper axioms=standard sorryAx=0 r31_moments=1/4 delta_paid=0 poitou_owed=1 grh=1 closes=0
+EXIT:0
 
 ## Friction footer
 - Trouble: brief shorthand "M2 PASS interface / lattice
@@ -57,5 +68,15 @@ SLOT_RESULT_PENDING
   Gamma_two lives in BohrMollerup, not Gamma.Basic). Rule:
   analysis lanes pin each Mathlib lemma's module in the file
   header/imports so the next lane greps imports, not the web.
+- Trouble: `gh run view --log` dropped the multi-line
+  unsolved-goals error block (slot 51169494090 looked like
+  warnings-only EXIT:1 + sorryAx); artifact slot.log had it.
+  Rule: harvest artifact slot.log (TMPDIR=workspace, extract
+  slot.log only — artifact also carries every drafts/*.log),
+  never price a fix from --log alone. Also: IntegrableOn is
+  an And, so `h.congr_fun` resolves to And.congr_fun — write
+  `IntegrableOn.congr_fun h …` explicitly; and bare `simp`
+  on exp-exponent equalities can leave a disjunction goal —
+  use simp only + explicit exponent rw.
 - Measure: slot EXIT:0 + standard axioms = 1/4 R3.1 moments
   discharged; delta_paid unchanged.
