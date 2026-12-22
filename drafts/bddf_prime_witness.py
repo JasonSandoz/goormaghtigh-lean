@@ -20,7 +20,12 @@ alpha=A(z)/den in the power basis, certifies (alpha)=(p,z-r) if
      unknown the record is UNVERIFIED, never silently passed);
   3. alpha is integral: den=1 (alpha in Z[z] subset O_K), or the
      characteristic polynomial of multiplication-by-alpha has
-     integer coefficients (exact Faddeev-LeVerrier over Q);
+     integer coefficients, checked exactly via trace power sums
+     Tr(alpha^i), i=1..n, plus Newton identities for its
+     coefficients e_k (integral_via_traces; the old Faddeev-
+     LeVerrier charpoly_integral is kept only as a self-test
+     reference -- it cost ~326 ms/rec at n=27, den=2 on every
+     t14 record, vs ~38k plain-int ops for trace-Newton);
   4. alpha in (p,z-r): p not | den and A(r) = 0 mod p;
   5. |N_{K/Q}(alpha)| = p exactly (integer Bareiss determinant of
      the multiplication matrix; |det A_mat| = p*den^n).
@@ -106,9 +111,65 @@ def bareiss_det(M):
         prev = A[k][k]
     return sign * A[n - 1][n - 1]
 
+_TRACE_CACHE = {}
+
+def _power_traces(n):
+    """[Tr(z^j) for j=0..n-1] for g=z^n+sum_{j<n} c_j z^j, c_j=4,
+    derived in-code from g's coefficients via Newton identities
+    for g itself (e_k=(-1)^k c_{n-k}), not hardcoded values.
+    Check n=27: s_0=27, s_1=-4, s_2=8, s_3=-28."""
+    if n not in _TRACE_CACHE:
+        c = [4] * n  # c_j for j < n
+        e = [1] + [(-1) ** k * c[n - k] for k in range(1, n)]
+        s = [n]
+        for k in range(1, n):
+            # k e_k = sum_{i<k} (-1)^{i-1} e_{k-i} s_i + (-1)^{k-1} s_k
+            val = k * e[k] - sum((-1) ** (i - 1) * e[k - i] * s[i]
+                                 for i in range(1, k))
+            s.append((-1) ** (k - 1) * val)
+        _TRACE_CACHE[n] = s
+    return _TRACE_CACHE[n]
+
+def integral_via_traces(A, den, n):
+    """alpha=A(z)/den (A integer coeffs ascending) integral iff
+    char poly x^n-e_1 x^{n-1}+...+(-1)^n e_n of mult-by-alpha
+    has all e_k in Z. Newton: e_0=1,
+    e_k=(1/k) sum_{i=1}^k (-1)^{i-1} e_{k-i} p_i, p_i=Tr(alpha^i).
+    (p_i in Z alone would not suffice -- Newton divides by k;
+    the e_k denominator check is the exact one, equivalent to
+    charpoly_integral.) p_i from B_i=A^i mod g over Z iterated
+    by convolution+reduce_mod_g, p_i=(sum_j B_i[j] Tr(z^j))/den^i.
+    Early exit on first non-integer e_k. Exact, no PARI trust."""
+    if den == 0: raise ValueError("den=0")
+    if den == 1 or den == -1: return True  # A(z)/+-1 in Z[z] subset O_K
+    A = reduce_mod_g(list(A), n) if len(A) > n else \
+        list(A) + [0] * (n - len(A))
+    s = _power_traces(n)
+    B = list(A)  # B_k = A^k mod g, updated at end of step k
+    p = [None]  # p[i] for i>=1, 1-indexed
+    e = [Fraction(1)]
+    den_pow = 1
+    for k in range(1, n + 1):
+        den_pow *= den
+        p.append(Fraction(sum(B[j] * s[j] for j in range(n)), den_pow))
+        ek = sum((-1) ** (i - 1) * e[k - i] * p[i]
+                 for i in range(1, k + 1)) / k
+        if ek.denominator != 1: return False
+        e.append(ek)
+        if k < n:
+            prod = [0] * (2 * n - 1)
+            for i, bi in enumerate(B):
+                if bi:
+                    for j, aj in enumerate(A):
+                        if aj: prod[i + j] += bi * aj
+            B = reduce_mod_g(prod, n)
+    return True
+
 def charpoly_integral(A, den, n):
     """alpha=A(z)/den integral iff char poly of mult-by-alpha in Z[x].
-    Faddeev-LeVerrier over Q; only called when den>1."""
+    Faddeev-LeVerrier over Q. SELF-TEST REFERENCE ONLY: verify()
+    uses integral_via_traces (this was >=94% of t14 verifier
+    wall time: n Fraction n x n matmuls per record)."""
     M = [[Fraction(v, den) for v in row] for row in mult_matrix(A, n)]
     Mk = [[Fraction(1) if i == j else Fraction(0) for j in range(n)]
           for i in range(n)]
@@ -143,7 +204,7 @@ def verify(t, p, r, coeffs, index):
     for c in coeffs: den = den * c.denominator // _gcd(den, c.denominator)
     A = [int(c * den) for c in coeffs] + [0] * (n - len(coeffs))
     if den % p == 0: return "UNVERIFIED", "p_divides_denominator"
-    if den > 1 and not charpoly_integral(A, den, n):
+    if den > 1 and not integral_via_traces(A, den, n):
         return "REJECTED", "alpha_not_integral"
     if sum(a * pow(r, i, p) for i, a in enumerate(A)) % p != 0:
         return "REJECTED", "alpha_not_in_prime"
@@ -243,8 +304,31 @@ def self_test():
     assert parse_gp_poly("Pol([-1, -1])") == [Fraction(-1), Fraction(-1)]
     assert charpoly_integral([-1, -1, 0, 0, 0], 1, 5)
     assert not charpoly_integral([1, 0, 0, 0, 0], 2, 5)
+    # trace-Newton (production) vs Faddeev-LeVerrier (reference):
+    # traces derived from g coeffs; den=2 integral AND non-integral
+    # cases both present so neither verdict is vacuous.
+    assert _power_traces(27)[:4] == [27, -4, 8, -28]
+    assert _power_traces(5) == [5, -4, 8, -28, 80]
+    cross = [([-1, -1, 0, 0, 0], 1, 5), ([1, 0, 0, 0, 0], 2, 5),
+             ([-1, -1, 0, 0, 0], 2, 5),  # den=2 non-integral
+             ([-2, -2, -2, -2, 1], 2, 5),  # den=2 integral, not in Z[z]
+             ([-2, -2, -2, -1, -1], 2, 5),  # den=2 integral
+             ([1, 2, 3], 3, 5), ([0, 0, 0, 0, 1], 2, 5),
+             ([4, -3, 2, -1, 5, -2, 1], 2, 7),
+             ([4, -3, 2, -1, 5, -2, 1], 6, 7),
+             ([1] + [0] * 26, 2, 27)]  # 1/2 at t14 shape: non-integral
+    for A, den, n in cross:
+        assert integral_via_traces(A, den, n) == \
+            charpoly_integral(A, den, n), (A, den, n)
+    assert integral_via_traces([-2, -2, -2, -2, 1], 2, 5)
+    assert not integral_via_traces([-1, -1, 0, 0, 0], 2, 5)
+    # den=2 non-integral mutation rejected for integrality itself,
+    # not incidentally by the norm check
+    assert verify(3, 3, 2, [Fraction(-1, 2), Fraction(-1, 2)], 8) == \
+        ("REJECTED", "alpha_not_integral")
     print(f"RESULT bddf_prime_witness self_test=1 cases={len(cases)} "
-          f"mutations_rejected=7 parse_ok=1 delta_paid=0 "
+          f"mutations_rejected=7 parse_ok=1 "
+          f"trace_newton_cross={len(cross)} delta_paid=0 "
           f"exact_constants_owed=1")
     return 0
 
