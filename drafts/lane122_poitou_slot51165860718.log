@@ -1,0 +1,19 @@
+drafts/lane121_poitou.lean:702:9: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+'PoitouLinkageNs.delta_class_le_of_linkage' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Lane116Poitou.linkage_to_bddfHyp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lane116Poitou.budget_of_linkage' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+drafts/lane121_poitou.lean:2037:50: error: maximum recursion depth has been reached
+drafts/lane121_poitou.lean:2038:66: error: maximum recursion depth has been reached
+drafts/lane121_poitou.lean:2044:61: error: Tactic `decide` failed for proposition
+drafts/lane121_poitou.lean:2048:61: error: Tactic `decide` failed for proposition
+drafts/lane121_poitou.lean:2052:61: error: Tactic `decide` failed for proposition
+drafts/lane121_poitou.lean:2056:61: error: unexpected token 'set_option'; expected 'lemma'
+drafts/lane121_poitou.lean:2060:2: error: Tactic `decide` failed for proposition
+'Lane120Poitou.gammaLog4piLower_le_of_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lane120Poitou.r4_of_ingredients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lane120Poitou.r4_field_t10sub_of_ingredients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lane118PoitouSubset.check_certT10sub' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:09.14
+	Maximum resident set size (kbytes): 3580784
+elapsed_seconds: 9
+EXIT:1
