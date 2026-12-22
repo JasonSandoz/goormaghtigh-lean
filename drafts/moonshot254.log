@@ -1,0 +1,27 @@
+ok 1: cited moonshot244: t18 s=11 ell5_rank=5/11 (need +6)
+ok 2: disc(f18) = -2^68*3^34*179*891571*P1*P2 (gp poldisc, product exact)
+ok 3: gp isprime=1 for 179, 891571, 246392311046971547, 12692574480911494768673177
+ok 4: f = 1+4h with h=y+...+y^35; X=1+2z model z^2+z=h over Z_2
+ok 5: p=2 model smooth affine (2z+1 odd) and at infinity (du=-1): c2=1
+ok 6: Newton f(a=1+u): segment (0,1)-(8,0), 8 roots v3(u)=1/8, rest v3(u)=0
+ok 7: Newton f(a=-1+u): segment (0,1)-(9,0), 9 roots v3(u)=1/9, rest v3(u)=0
+ok 8: Newton f(a=i+u): segment (0,1)-(9,0), 9 roots v3(u)=1/9, rest v3(u)=0
+ok 9: Newton f(a=-i+u): segment (0,1)-(9,0), 9 roots v3(u)=1/9, rest v3(u)=0
+ok 10: p=3 top clusters sizes 8+9+9+9=35 (all roots)
+ok 11: v3(C(36,m))=0 iff m in {9,27,36} (Lucas, verified table)
+ok 12: 0<v3(d)<1/8 => m=9 term unique min, v3(S)=8*v3(d)<1, contradiction
+ok 13: v3(d)>1/8 => all terms v3>1 (m=1 term v3=2; m>=9 term >=8*v3(d)>1), contradiction
+ok 14: pair-depth sum 28/8+3*36/8=17=v3(disc)/2 (consistency, children singletons)
+ok 15: p=3 component genera [1,3,4,4,4] sum=16
+ok 16: p=3 dual graph 5 vertices 5 edges cyclomatic=1, total genus 17; toric rank 1
+ok 17: R-A edge thickness 1/8; over degree-8 ramified ext. cycle=2 edges length1, Phi'=Z/2
+ok 18: p=179: deg gcd(f,f') mod p = 1 (one double root, rest simple; own Euclid)
+ok 19: p=891571: deg gcd(f,f') mod p = 1 (one double root, rest simple; own Euclid)
+ok 20: p=246392311046971547: deg gcd(f,f') mod p = 1 (one double root, rest simple; own Euclid)
+ok 21: p=12692574480911494768673177: deg gcd(f,f') mod p = 1 (one double root, rest simple; own Euclid)
+ok 22: twin primes: pair depth 1/2 (disc exp 1), genera 16+0, cyclomatic 1, Phi'=Z/2 over quadratic ext.
+ok 23: control: Phi'=Z/2 has dim Phi'/5Phi'=0 but dim Phi'/2Phi'=1; e=16,2 prime to 5
+ok 24: control: an I_5 cycle (Phi'=Z/5) would give dim=1 at ell=5 (LIVE) -- not present
+ok 25: new component-group rank 0; t18 ell5 rank stays 5/11
+RESULT moonshot254 verdict=KILLED mechanism=neron_component_group_5saturation_t18 bad_primes=2,3,179,891571,246392311046971547,12692574480911494768673177 p2_good=1 p3_clusters=8,9,9,9_depth1/8 toric_rank_p3=1 Phi'_p3=Z/2 twin_primes_Phi'=Z/2 dim_Phi_over_5Phi_all_p=0 new_rank=0 t18_ell5_rank=5/11->5/11 saturation_owed=1 promotions=0 delta_paid=0 closes=0 checks=25
+EXIT:0

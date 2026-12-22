@@ -1,0 +1,12 @@
+[    7.3s] v space counts={'A1D10_raw': 118098, 'excluded_old': 2, 'union': 118096} shard=1/8 shard_size=14762 disjoint_all_old_unions=1
+t=19 kerDim=6 base_span=5/6 gap=c5plusc6 isoUsed=1 kerDimUpper=7 base_coords=[[1, 0, 1, 0, 0, 0], [1, 1, 0, 0, 1, 1], [0, 0, 0, 0, 1, 1], [0, 1, 1, 0, 0, 0], [1, 0, 1, 0, 0, 0], [1, 1, 0, 1, 0, 0], [1, 1, 1, 1, 1, 1]]
+[   18.8s] D0_recompute base_kernel=[[1, 0, 1, 0, 0, 0], [1, 1, 0, 0, 1, 1], [0, 0, 0, 0, 1, 1], [0, 1, 1, 0, 0, 0], [1, 0, 1, 0, 0, 0], [1, 1, 0, 1, 0, 0], [1, 1, 1, 1, 1, 1]] rank=5/6 d0=[1,0,1,0,0,0] phi_d0=0 annihilator=[[0, 0, 0, 0, 1, 1]]
+[   19.2s] self_test phi=c5+c6 base_phi0=1 known_hits_phi0_computed=1 mutation_killed=1 mutation_annihilator_binding=1
+[   47.2s] gp chunk 0..3999 nontriv_cum=4000
+[   71.9s] gp chunk 4000..7999 nontriv_cum=8000
+[   92.1s] gp chunk 8000..11999 nontriv_cum=12000
+[  103.3s] gp chunk 12000..14761 nontriv_cum=14762
+[  106.1s] scored distinct_u=14766 rel_checked=0 big_groups=14762 y3_factor_rows=0 sample_direct_ok=24
+[  106.1s] factor_deg_hist=[(1, 1), (4, 1), (6, 2), (27, 1), (29, 3), (30, 14), (31, 5), (32, 266), (33, 361), (34, 1091), (35, 3274), (36, 9747)]
+RESULT lane126_1_c19 shard=1/8 union=118096 shard_size=14762 A1D10_raw=118098 excluded_old=2 tested=14762 nontrivial=14762 distinct_u=14766 raising=0 span=5/6->5/6 verdict=KILLED isoUsed=0 kerDimUpper=6 delta_paid=0 closes=0 grh=1
+EXIT:0 elapsed=106.1s
