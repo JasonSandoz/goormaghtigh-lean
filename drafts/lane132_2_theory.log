@@ -1,0 +1,2 @@
+sigma keys: {'prime': 2, 'localDim': 39, 'complete': True, 'rankAug': 39, 'ambientCandidateRank': 39, 'g0PairVecEqual': True, 'kerSigmaDim': 0, 'cond1': True, 'nCandCols': 169, 'flags': 'pairing THEORY-BRIDGE-B2a/Stoll-S1a; cond1 finite F2, verifier-recomputed; fake-Selmer robust (stoll sec.3)'}
+RESULT lane132_2 checks=21 all_ok=1 missing_killed=32/32 known_killed=0/32 coleman_implied=0 cond2_q_implied=0 rank_implied=0 sieve_containment=1 EXIT:0

@@ -1,0 +1,64 @@
+C19 kerDim=6 isoUsed=0 certifyMode=0 S=[2, 3, 433, 467, 22259, 393611657377, 362510470041896853815854444840444253302767198698173] d0Coords=[1, 0, 1, 0, 0, 0]
+ok   KB_in_kernel localMatrix 52x52 * KB = 0
+ok   KB_rank6_LM_rank rankKB=6 rankLM=46 ambientDim=52 kernelDim_of_LM=6
+ok   leftInv_KB_I 
+ok   KB_d0coords_eq_d0amb coords->ambient tie for d0
+ok   d0_uncalibrated_cols d0 calibration does NOT touch beta_4,beta_5 (separator cols)
+ok   Norm_beta0_S_smooth_sq sign=1 nonS_remainder=1
+ok   Norm_beta1_S_smooth_sq sign=1 nonS_remainder=1
+ok   Norm_beta2_S_smooth_sq sign=1 nonS_remainder=1
+ok   Norm_beta3_S_smooth_sq sign=1 nonS_remainder=1
+ok   Norm_beta4_S_smooth_sq sign=1 nonS_remainder=1
+ok   Norm_beta5_S_smooth_sq sign=1 nonS_remainder=1
+ok   Norm_beta_d0_square Norm(beta_d0)=1 (delta(y=0)=-z has Norm 1; must be square)
+ok   p17_separable_calib degs=[1, 1, 2, 6, 11, 16] weier=[4, 14] |mu_brute|=9 odd_val_excluded=0 killed_missing=20/32
+ok   p109_separable_calib degs=[1, 1, 1, 4, 4, 6, 20] weier=[24, 27, 100] |mu_brute|=35 odd_val_excluded=0 killed_missing=18/32
+ok   p7_separable_calib degs=[1, 2, 16, 18] weier=[5] |mu_brute|=3 odd_val_excluded=0 killed_missing=32/32
+ok   p19_separable_calib degs=[1, 2, 10, 24] weier=[14] |mu_brute|=5 odd_val_excluded=0 killed_missing=12/32
+ok   p41_separable_calib degs=[1, 1, 35] weier=[33, 34] |mu_brute|=2 odd_val_excluded=0 killed_missing=8/32
+ok   p7_lambda_cols det-norm/exact-beta path reproduces claimed Lambda_7, 32/32
+ok   greedy5_survivors survivors_over=[0, 5] exact_inf=[0, 5] d0mask=5
+--- mutations (p=7 kill of missing coset; calib = d0 survives) ---
+base kill=32/32 calib=True mu7=[(0, 0, 0, 0), (0, 1, 1, 0), (1, 0, 0, 0), (1, 1, 0, 0)]
+single Lambda bit flips preserving calib but breaking kill: []
+single Lambda bit flips preserving calib+kill (redundancy): [(1, 0), (1, 1), (1, 2), (1, 3), (3, 0), (3, 1), (3, 2), (3, 3), (4, 0), (4, 1), (4, 2), (4, 3), (5, 0), (5, 1), (5, 2), (5, 3)]
+ok   single_bit_flips_never_silently_break every single Lambda_7 bit flip either breaks d0 calib or preserves 32/32 (separator duplicated: comp deg16 and deg18 both = c4+c5)
+2-bit Lambda flips preserving calib but breaking kill: 42 e.g. [(((1, 0), (1, 3)), 24), (((1, 0), (3, 3)), 28), (((1, 0), (4, 3)), 28), (((1, 0), (5, 3)), 28)]
+3-bit Lambda flips preserving calib but breaking kill: 364 e.g. [(((0, 0), (0, 2), (1, 3)), 28), (((0, 0), (0, 2), (3, 3)), 28), (((0, 0), (0, 2), (4, 3)), 28), (((0, 0), (0, 2), (5, 3)), 28)]
+Lambda col4:=col0: kill=16/32 calib=True
+Lambda col4:=col1: kill=16/32 calib=True
+Lambda col4:=col2: kill=16/32 calib=True
+Lambda col4:=col3: kill=16/32 calib=True
+Lambda col4:=col4: kill=32/32 calib=True
+Lambda col4:=col5: kill=32/32 calib=True
+Lambda col5:=col0: kill=16/32 calib=True
+Lambda col5:=col1: kill=16/32 calib=True
+Lambda col5:=col2: kill=16/32 calib=True
+Lambda col5:=col3: kill=16/32 calib=True
+Lambda col5:=col4: kill=32/32 calib=True
+Lambda col5:=col5: kill=32/32 calib=True
+ok   p17_mu_brute_eq_claimed |brute|=9 |claimed|=9 extra_brute=[] missing_brute=[]
+ok   p109_mu_brute_eq_claimed |brute|=35 |claimed|=35 extra_brute=[] missing_brute=[]
+ok   p7_mu_brute_eq_claimed |brute|=3 |claimed|=3 extra_brute=[] missing_brute=[]
+ok   p19_mu_brute_eq_claimed |brute|=5 |claimed|=5 extra_brute=[] missing_brute=[]
+ok   p41_mu_brute_eq_claimed |brute|=2 |claimed|=2 extra_brute=[] missing_brute=[]
+mu7 + (0, 0, 1, 1): kill=16/32 calib=True (one missed disk type rescues half the coset)
+mu7 + (0, 1, 0, 1): kill=16/32 calib=True (one missed disk type rescues half the coset)
+mu sign-flip odd-deg: kill=32/32 calib=False (calib catches sign convention)
+KB single-entry flips col4: kill<32/kill=32/nonunit=[20, 32, 0] col5=[20, 32, 0] (of 52 each); flips still in kernel of localMatrix: 0 (kernel check catches all single-entry KB corruption iff 0)
+ok   KB_flips_caught_by_kernel 
+reciprocal-basis beta: lam=[[None, None, 1, 0], [None, 0, 0, 1], [1, 1, 1, 1], [None, 0, 1, 1], [1, 0, 1, 0], [1, 1, 1, 1]] calib=False kill=n/a
+p17 drop_weier: survivors=[0, 5] weier_vecs=[(0, 1, 0, 1, 1, 1), (1, 0, 1, 1, 1, 0)]
+p17 flip_weier_linbit: survivors=[0, 5] weier_vecs=[(0, 1, 0, 1, 1, 1), (1, 0, 1, 1, 1, 0)]
+p109 drop_weier: survivors=[0, 5] weier_vecs=[(0, 1, 1, 0, 1, 1, 0), (0, 1, 1, 1, 0, 0, 1), (1, 0, 0, 1, 1, 1, 0)]
+p109 flip_weier_linbit: survivors=[0, 5] weier_vecs=[(0, 1, 1, 0, 1, 1, 0), (0, 1, 1, 1, 0, 0, 1), (1, 0, 0, 1, 1, 1, 0)]
+p7 drop_weier: survivors=[0] weier_vecs=[(0, 1, 1, 0)]
+p7 flip_weier_linbit: survivors=[0, 5] weier_vecs=[(0, 1, 1, 0)]
+p19 drop_weier: survivors=[0, 5] weier_vecs=[(1, 1, 0, 0)]
+p19 flip_weier_linbit: survivors=[0, 5] weier_vecs=[(1, 1, 0, 0)]
+p41 drop_weier: survivors=[0] weier_vecs=[(0, 1, 1), (1, 0, 1)]
+p41 flip_weier_linbit: survivors=[0, 5] weier_vecs=[(0, 1, 1), (1, 0, 1)]
+integer-y points |y|<=50: [0] (expect [0]; another would need coords in {0,d0} or falsify)
+elapsed_s=7.9
+RESULT lane132_9_audit verdict=NO_FLAW_downstream_of_GRH_kernel_ID greedy5_survivors=[0, 5] p7_kill=32/32 calib_blind_bits=0 kb_flips_in_kernel=0 fails=0 closes=0 delta_paid=0 grh=1
+EXIT:0

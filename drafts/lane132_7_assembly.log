@@ -1,0 +1,26 @@
+BridgeInputs fields parsed: ['hg', 'pronic_large_t', 'closed_small_t', 'curve_A', 'curve_B']
+ok   fields5 ['hg', 'pronic_large_t', 'closed_small_t', 'curve_A', 'curve_B']
+ok   inventory_sizes 
+ok   C7_kerDim1 selmerDim=1
+ok   C7_kernel_is_d0 kernelBasis col == d0 ambient vector => d0Coords=[1], coords={0,1}={0,d0}
+ok   C7_certify field/units/class CERTIFIED (bnfcertify=1); ambient CERTIFIED-by-construction; n
+C13: N=25 s=2 d0=[1, 1] S=[2, 3, 538073, 1167482317, 3456875449, 140841385373621] ambient_denominators=[1, 2, 269, 538] certifyMode=0
+C13 scan p<=200: usable=44 skipped={'p2': 1, 'in_S': 1}
+C13 survivors=[[0, 0], [1, 1]] (0=[0, 0], d0=[1, 1])
+C13 first killing primes per coord: {'[0, 0]': [], '[1, 0]': [13, 23, 73], '[0, 1]': [13, 19, 23, 131, 191], '[1, 1]': []}
+ok   C13_calib_all_p d0 Lambda=mu(y=0) asserted at 44/44 usable p
+ok   C13_survivors_0_d0 survivors=[[0, 0], [1, 1]]
+C13 greedy_prime_cover=[(13, [[0, 0], [1, 1]])]
+lane131_9: RESULT lane131_9_c19 c19_full_kill_primes_le200=[7] c19_survivors=2/64 c19_surv_missing=0/32 t12_full_kill_primes_le200=[] t12_survivors=14/128 t12_surv_missing=10/96 producer_filter=KILLED_invalid sup_arms_run=0 span_c19=5/6 span_t12=5/7 delta_paid=0 closes=0 grh=1 fails=0
+ok   C19_survivors_2of64 
+ok   t12_survivors_14of128 
+curve_B pinned_to_0_d0: {7: True, 13: True, 19: True}  (C7 dim, C13 this scan, C19 lane131_9)
+field hg: slices=[] fakeSelmer_pinned=[]
+field pronic_large_t: slices=[] fakeSelmer_pinned=[]
+field closed_small_t: slices=[3, 4, 5] fakeSelmer_pinned=[]
+field curve_A: slices=[6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19] fakeSelmer_pinned=[7, 13, 19]
+field curve_B: slices=[7, 13, 19] fakeSelmer_pinned=[7, 13, 19]
+ok   ceiling_coords_ne_point consumption (MW-sieve/Coleman on {0,D0}+2J cosets, or slice-local images at 2,3) + kernel-ID delta/GRH at C13,C19 + Lean wiring owed
+elapsed_s=2.0
+RESULT lane132_7 fields=5 curveB_pinned_7_13_19=[True, True, True] c13_survivors=2/4 c13_greedy=[13] field_discharged=none closest=curve_B closes=0 delta_paid=t9only grh_C13_C19=1 fails=0
+EXIT:0

@@ -1,0 +1,9 @@
+t17 B 7->9 ceil 62.2534->61.7964 margin_est -18.27->-17.81 (+-1.5) cross_est=1.62e+08 strong_margin_est=-95.66 strong_cross_est=7.41e+17
+t18 B 4->4 ceil 72.8263->72.8263 margin_est -25.59->-25.59 (+-1.5) cross_est=1.50e+09 strong_margin_est=-98.72 strong_cross_est=1.77e+18
+C19 B 9->10 ceil 74.5317->74.4555 margin_est -30.35->-30.27 (+-1.5) cross_est=5.71e+09 strong_margin_est=-108.20 strong_cross_est=2.66e+19
+delta=0 missing_coset_rescuable=False
+delta=1 missing_coset_rescuable=True
+delta=2 missing_coset_rescuable=True
+delta=3 missing_coset_rescuable=True
+RESULT lane132_6_delta t17_B=9 t17_margin_est=-17.81 t17_cross_est=1.6e+08 t17_strong_margin_est=-95.7 t18_B=4 t18_margin_est=-25.59 t18_cross_est=1.5e+09 t18_strong_margin_est=-98.7 C19_B=10 C19_margin_est=-30.27 C19_cross_est=5.7e+09 C19_strong_margin_est=-108.2 pinning_needs_delta0=1 weak_B_ge1_rescues=1 delta_paid=0 closes=0 grh=1
+EXIT:0
