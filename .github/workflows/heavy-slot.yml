@@ -38,6 +38,10 @@ on:
         description: "Space-separated repo .lean files to build to .olean before target (lean only, in listed order)"
         required: false
         default: ""
+      oai_full:
+        description: "Build full 798-module OAI spectral closure for hg discharge (lean only; excludes oai)"
+        required: false
+        default: "false"
 concurrency:
   group: heavy-slot-${{ inputs.kind }}-${{ inputs.target }}
   cancel-in-progress: false
@@ -110,6 +114,63 @@ jobs:
           done
           echo "OAI_LEAN_PATH=$HOME/oai-lean/lean" >> "$GITHUB_ENV"
           echo "oai_rev: d8a83e95f2784780115951f4e26343f0de305676"
+      - name: Guard oai/oai_full exclusive
+        if: inputs.kind == 'lean' && inputs.oai == 'true' && inputs.oai_full == 'true'
+        run: |
+          echo "REFUSE oai and oai_full are mutually exclusive venues"
+          exit 2
+      - name: Fetch OAI full tree (hg closure source)
+        if: inputs.kind == 'lean' && inputs.oai_full == 'true'
+        run: |
+          set -e
+          mkdir -p slot-out
+          exec > >(tee slot-out/oai-full.log) 2>&1
+          # Whole lean/ subtree at the pin: the hg closure (798 modules)
+          # spans Beal + Transcendence + ExtendedRiemannHypothesis + ABC,
+          # so the 7-module venue's Beal-only sparse set cannot serve.
+          git clone --filter=blob:none --sparse --no-checkout https://github.com/openai/math "$HOME/oai-lean"
+          git -C "$HOME/oai-lean" sparse-checkout set lean
+          git -C "$HOME/oai-lean" checkout d8a83e95f2784780115951f4e26343f0de305676
+          git -C "$HOME/oai-lean" rev-parse HEAD
+          ls "$HOME/oai-lean/lean/OAI/NumberTheory/Beal/SpectralBound/Inequality.lean" \
+             "$HOME/oai-lean/lean/OAI/NumberTheory/Beal/Cyclic/LocalEstimate.lean" \
+             "$HOME/oai-lean/lean/OAI/NumberTheory/Beal/Cyclic/Bridge.lean"
+      - name: Restore OAI full oleans cache
+        if: inputs.kind == 'lean' && inputs.oai_full == 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            ~/oai-lean/lean/OAI/**/*.olean
+            ~/oai-lean/lean/.oai_full_stamp.json
+          key: oai-full-d8a83e95-lean4.34.1-mathlib-d13f23b7-v1
+      - name: Build OAI full closure (798 modules)
+        if: inputs.kind == 'lean' && inputs.oai_full == 'true'
+        run: |
+          set -e
+          mkdir -p slot-out
+          exec > >(tee -a slot-out/oai-full.log) 2>&1
+          DEPS=$(ls -d "$HOME"/mathlib4/.lake/packages/*/.lake/build/lib/lean 2>/dev/null | paste -sd: -)
+          # Builder discovers closure from imports, refuses count != 798
+          # (pin drift), topo-builds level-parallel, and only trusts
+          # cached oleans when the stamp matches pin+manifest sha256.
+          python3 drafts/lane136_7_oai_full.py \
+            --root "$HOME/oai-lean/lean" \
+            --expect-count 798 --build --jobs 3 --lean-j 1 \
+            --lean-path "$HOME/mathlib4/.lake/build/lib/lean${DEPS:+:$DEPS}" \
+            --manifest slot-out/oai-full-manifest.json
+          echo "OAI_LEAN_PATH=$HOME/oai-lean/lean" >> "$GITHUB_ENV"
+          echo "oai_rev: d8a83e95f2784780115951f4e26343f0de305676 (full closure)"
+      # Save even if a later step (repo deps / shard) fails, so a
+      # first-run shard failure does not cost a full 798 rebuild.
+      # Stamp guard in the builder makes a partial restore safe.
+      - name: Save OAI full oleans cache
+        if: always() && inputs.kind == 'lean' && inputs.oai_full == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ~/oai-lean/lean/OAI/**/*.olean
+            ~/oai-lean/lean/.oai_full_stamp.json
+          key: oai-full-d8a83e95-lean4.34.1-mathlib-d13f23b7-v1
       - name: Build repo deps
         if: inputs.kind == 'lean' && inputs.repo_deps != ''
         env:
