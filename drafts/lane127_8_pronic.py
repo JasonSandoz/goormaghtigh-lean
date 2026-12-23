@@ -283,10 +283,10 @@ check("free_kills96_fixed",
 
 
 # ---- emit Lean shard -------------------------------------------------
-def scaled(name, lhs, rhs):
+def scaled(name, lhs, rhs, indent="  "):
     scale, tac = LC[name]
-    return (f"  have hscaled : ({scale} : ℤ) * ({lhs}) = {scale} * ({rhs}) := by\n"
-            f"    {tac}\n  linarith\n")
+    return (f"{indent}have hscaled : ({scale} : ℤ) * ({lhs}) = {scale} * ({rhs}) := by\n"
+            f"{indent}  {tac}\n{indent}linarith\n")
 
 
 Yl = "((k : ℤ) * ((k : ℤ) + 1))"
@@ -495,9 +495,9 @@ theorem smul_pronicPsi_eq (k : ℕ) :
   apply QuadElt.ext
   · dsimp only [QuadElt.smul, QuadElt.mul, powElt]
     rw [pronicEta0_y]
-{scaled("smul_psi_x", "(k : ℤ) ^ 2 * (pronicPsi k).x", "(pronicEta0 k).x * (root0 (k * (k + 1)) - 1) - sOf (k * (k + 1)) * (1 - (k : ℤ)) * 1")}  · dsimp only [QuadElt.smul, QuadElt.mul, powElt]
+{scaled("smul_psi_x", "(k : ℤ) ^ 2 * (pronicPsi k).x", "(pronicEta0 k).x * (root0 (k * (k + 1)) - 1) - sOf (k * (k + 1)) * (1 - (k : ℤ)) * 1", indent="    ")}  · dsimp only [QuadElt.smul, QuadElt.mul, powElt]
     rw [pronicPsi_y, pronicEta0_y]
-{scaled("smul_psi_y", "(k : ℤ) ^ 2 * 1", "(pronicEta0 k).x * 1 + (1 - (k : ℤ)) * (root0 (k * (k + 1)) - 1) + 1 * (1 - (k : ℤ)) * 1")}
+{scaled("smul_psi_y", "(k : ℤ) ^ 2 * 1", "(pronicEta0 k).x * 1 + (1 - (k : ℤ)) * (root0 (k * (k + 1)) - 1) + 1 * (1 - (k : ℤ)) * 1", indent="    ")}
 theorem smul_pronicPhi_eq (k : ℕ) :
     QuadElt.smul ((k : ℤ) ^ 4) (pronicPhi k)
       = QuadElt.mul (rOf (k * (k + 1))) (sOf (k * (k + 1)))
@@ -508,9 +508,9 @@ theorem smul_pronicPhi_eq (k : ℕ) :
   apply QuadElt.ext
   · dsimp only [QuadElt.smul, QuadElt.mul, powElt]
     rw [pronicPsi0_y]
-{scaled("smul_phi_x", "(k : ℤ) ^ 4 * (pronicPhi k).x", "(pronicPsi0 k).x * ((root0 (k * (k + 1)) - 1) * (root0 (k * (k + 1)) - 1) - sOf (k * (k + 1)) * 1 * 1) - sOf (k * (k + 1)) * ((k : ℤ) ^ 2 - 1) * ((root0 (k * (k + 1)) - 1) * 1 + 1 * (root0 (k * (k + 1)) - 1) + 1 * 1 * 1)")}  · dsimp only [QuadElt.smul, QuadElt.mul, powElt]
+{scaled("smul_phi_x", "(k : ℤ) ^ 4 * (pronicPhi k).x", "(pronicPsi0 k).x * ((root0 (k * (k + 1)) - 1) * (root0 (k * (k + 1)) - 1) - sOf (k * (k + 1)) * 1 * 1) - sOf (k * (k + 1)) * ((k : ℤ) ^ 2 - 1) * ((root0 (k * (k + 1)) - 1) * 1 + 1 * (root0 (k * (k + 1)) - 1) + 1 * 1 * 1)", indent="    ")}  · dsimp only [QuadElt.smul, QuadElt.mul, powElt]
     rw [pronicPhi_y, pronicPsi0_y]
-{scaled("smul_phi_y", "(k : ℤ) ^ 4 * (-(2 * (k : ℤ) + 1))", "(pronicPsi0 k).x * ((root0 (k * (k + 1)) - 1) * 1 + 1 * (root0 (k * (k + 1)) - 1) + 1 * 1 * 1) + ((k : ℤ) ^ 2 - 1) * ((root0 (k * (k + 1)) - 1) * (root0 (k * (k + 1)) - 1) - sOf (k * (k + 1)) * 1 * 1) + 1 * ((k : ℤ) ^ 2 - 1) * ((root0 (k * (k + 1)) - 1) * 1 + 1 * (root0 (k * (k + 1)) - 1) + 1 * 1 * 1)")}
+{scaled("smul_phi_y", "(k : ℤ) ^ 4 * (-(2 * (k : ℤ) + 1))", "(pronicPsi0 k).x * ((root0 (k * (k + 1)) - 1) * 1 + 1 * (root0 (k * (k + 1)) - 1) + 1 * 1 * 1) + ((k : ℤ) ^ 2 - 1) * ((root0 (k * (k + 1)) - 1) * (root0 (k * (k + 1)) - 1) - sOf (k * (k + 1)) * 1 * 1) + 1 * ((k : ℤ) ^ 2 - 1) * ((root0 (k * (k + 1)) - 1) * 1 + 1 * (root0 (k * (k + 1)) - 1) + 1 * 1 * 1)", indent="    ")}
 ''')
 
 lean.append(f'''
