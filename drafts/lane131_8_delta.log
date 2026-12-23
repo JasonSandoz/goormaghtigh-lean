@@ -1,0 +1,33 @@
+PASS sum_g=8515
+PASS R0=461955
+PASS trapNat=72505225=(sum g)^2
+PASS autocorr195=0,autocorr0=R0
+PASS trapValue=1115465/28428
+PASS poleTerm=1115465/3638784
+PASS 4/512*trapValue=poleTerm
+PASS 12*archUpper<margin
+PASS allowance=11116962729/194068480000
+PASS allowance+12archUpper=margin exact
+PASS allowance>0.057
+margin=131449/131072=1.002876282 archUpper=0.078799381 12archUpper=0.945592571 allowance=0.057283711 trapValue=39.238251020 pole=0.306548836
+PASS generic trap identity 200 random
+PASS mutations 8/8 rejected
+PASS all 26 lane130 blocks found (missing=[])
+lean_lines=535 theorems=27 sha256=00c1fe774a9746ad
+PASS no sorry in lean
+PASS no admit in lean
+PASS no native_decide in lean
+PASS no axiom in lean
+PASS single end, no Lane130 residue
+PASS imports before namespace
+PASS axiom prints = theorems
+PASS theorem hSum_c13 present
+PASS theorem hAssembly_c13 present
+PASS theorem fPole_c13_of_hIdent_only present
+PASS theorem hIdent_of_pointwise present
+PASS theorem c13_instantiation_bundle present
+PASS theorem integral_fStep_Ioi_eq_trap present
+API inventory (guessed names, dispatch will verdict): {'intervalIntegral.integral_congr': 1, 'integral_eq_sub_of_hasDerivAt': 1, 'intervalIntegrable.congr': 1, 'integral_add_adjacent_intervals': 1, 'intervalIntegrable_iff_integrableOn_Ioc_of_le': 1, 'Set.Ioc_union_Ioi_eq_Ioi': 1, 'integral_union': 1, 'intervalIntegral.integral_of_le': 1, 'IntegrableOn.congr_fun': 1, 'setIntegral_congr_fun': 2, 'intervalIntegrable_refl': 1, 'integrableOn_zero': 1}
+PASS all inventoried API names present
+RESULT lane131_8_delta piece=hSum+hAssembly_uncond+fPole_mod_hIdent_only trapValue=1115465/28428 allowance=11116962729/194068480000 mutations=8/8 lean_sha256=00c1fe774a9746ad lean_checked=pending_dispatch delta_paid=t9_only closes=0
+EXIT:0

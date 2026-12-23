@@ -40,6 +40,7 @@ import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Interval
 import Mathlib.MeasureTheory.Integral.Bochner.Set
+import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
@@ -101,8 +102,14 @@ theorem fStep_eq_affine_on_piece (M : ℕ) (g : Fin M → ℕ) {h : ℚ}
       calc (k : ℝ) * (h : ℝ) ≤ x := hlo
     · rw [div_lt_iff₀ hhR]
       calc x < ((k : ℝ) + 1) * (h : ℝ) := hhi
-  unfold fStep
-  simp only [max_eq_right hx0, hfloor]
+  show (1 - (max 0 x / (h : ℝ)
+        - (Nat.floor (max 0 x / (h : ℝ)) : ℝ)))
+      * (fRat M g (Nat.floor (max 0 x / (h : ℝ))) : ℝ)
+    + (max 0 x / (h : ℝ)
+        - (Nat.floor (max 0 x / (h : ℝ)) : ℝ))
+      * (fRat M g (Nat.floor (max 0 x / (h : ℝ)) + 1) : ℝ)
+    = _
+  rw [max_eq_right hx0, hfloor]
 
 /-- fStep vanishes at and beyond M*h (tail for the integral
     assembly over Ioi 0). -/
@@ -112,16 +119,28 @@ theorem fStep_eq_zero_of_ge (M : ℕ) (g : Fin M → ℕ) {h : ℚ}
   have hhR : (0 : ℝ) < (h : ℝ) := by exact_mod_cast hh
   have hx0 : 0 ≤ x :=
     le_trans (mul_nonneg (Nat.cast_nonneg M) (le_of_lt hhR)) hx
-  set t : ℝ := x / (h : ℝ) with ht
-  have htM : (M : ℝ) ≤ t := by
-    rw [ht, le_div_iff₀ hhR]
-    calc (M : ℝ) * (h : ℝ) ≤ x := hx
-  have hkM : M ≤ Nat.floor t := Nat.le_floor htM
-  unfold fStep
-  simp only [max_eq_right hx0]
-  rw [autocorr_eq_zero_of_le M g hkM,
-    autocorr_eq_zero_of_le M g (le_trans hkM (Nat.le_succ _))]
-  simp [fRat]
+  have htM : (M : ℝ) ≤ x / (h : ℝ) := by
+    rw [le_div_iff₀ hhR]
+    exact hx
+  have hkM : M ≤ Nat.floor (x / (h : ℝ)) := Nat.le_floor htM
+  have hf1 : fRat M g (Nat.floor (x / (h : ℝ))) = 0 := by
+    unfold fRat
+    rw [autocorr_eq_zero_of_le M g hkM]
+    simp
+  have hf2 : fRat M g (Nat.floor (x / (h : ℝ)) + 1) = 0 := by
+    unfold fRat
+    rw [autocorr_eq_zero_of_le M g
+      (le_trans hkM (Nat.le_succ _))]
+    simp
+  show (1 - (max 0 x / (h : ℝ)
+        - (Nat.floor (max 0 x / (h : ℝ)) : ℝ)))
+      * (fRat M g (Nat.floor (max 0 x / (h : ℝ))) : ℝ)
+    + (max 0 x / (h : ℝ)
+        - (Nat.floor (max 0 x / (h : ℝ)) : ℝ))
+      * (fRat M g (Nat.floor (max 0 x / (h : ℝ)) + 1) : ℝ)
+    = 0
+  rw [max_eq_right hx0, hf1, hf2]
+  simp
 
 /-- Generic pole algebra: if poleIntegral is the trapezoid
     value h * (sum g)^2 / (2 * R0), the fPole shape holds.
@@ -165,6 +184,7 @@ theorem trapNat_c13 :
 
 theorem sum_gC13_sq : (∑ i : Fin 195, gC13 i) ^ 2 = 72505225 := by
   rw [sum_gC13]
+  norm_num
 
 /-- Trapezoid value of the C13 fStep integral, exact:
     (1/2) * sum_{k<195} (fRat k + fRat (k+1)) / 2

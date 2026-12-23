@@ -1,0 +1,77 @@
+ok a_defect_integral_notation
+ok a_defect_no_lebesgue_import
+ok a_defect_sum_sq_no_norm_num
+ok a_243_name_exists_in_source
+ok a_exact_8515_sq
+ok a_defect_affine_unfold_simp
+ok a_defect_tail_folded_rw
+  lane127_8:147: rw [rOf_pronic, pronicEta0_y]
+  lane127_8:158: rw [rOf_pronic, pronicPsi0_y]
+  lane127_8:169: rw [pronicPsi_y, pronicPhi_y]
+  lane127_8:255: rw [rOf_pronic, alphaElt_pronic, pronicPsi_y, pronicEta0_y]
+  lane127_8:276: rw [rOf_pronic, alphaElt_pronic, pronicPhi_y, pronicPsi0_y]
+  lane127_8:339: have ha' : (k : ℤ) = (Nat.gcd k (k + 1) : ℤ) * (a : ℤ) := by
+  lane127_8:342: = (Nat.gcd k (k + 1) : ℤ) * (b : ℤ) := by
+  lane127_8:364: by rw [polyA_pronicC8]; ring⟩
+ok b_defect_rw_before_dsimp_norm_eta
+ok b_defect_rw_before_dsimp_norm_psi0
+ok b_defect_rw_before_dsimp_mul
+ok b_defect_smul_y_folded
+ok b_defect_gcd_rw_rewrites_rhs
+ok b_defect_no_goals_ring
+ok b_defect_generator_templates
+  lane127_8 transitive repo imports: ['h2_free_kills', 'h2_pronic_universal', 'h2_trackB_engine', 'h2_trackB_ruleB', 'hensel_split', 'qadic_aligned_jay', 'quad_ideal_bridge', 'small_bases_3_4_7']
+ok b_dep_closure_needs_small_bases
+ok b_defect_card_omits_small_bases
+ok b_later_cards_fixed
+ok c_exact_fraction_eq_decimal
+ok c_defect_drafts/lane126_2_delta.lean:143
+ok c_defect_drafts/lane127_2_delta.lean:5083
+ok c_127_2_generator_copies_126_2
+ok c_siblings_already_fixed
+ok anchor_unique[c gamma bridge drafts/lane126_2_delta.lean:143]
+ok patched_differs[drafts/lane126_2_delta.lean]
+ok statements_unchanged[drafts/lane126_2_delta.lean]
+ok no_sorry_introduced[drafts/lane126_2_delta.lean]
+ok anchor_unique[c gamma bridge drafts/lane127_2_delta.lean:5083]
+ok patched_differs[drafts/lane127_2_delta.lean]
+ok statements_unchanged[drafts/lane127_2_delta.lean]
+ok no_sorry_introduced[drafts/lane127_2_delta.lean]
+ok anchor_unique[b1 norm_pronicEta0 dsimp-before-rw (:147)]
+ok anchor_unique[b2 norm_pronicPsi0 dsimp-before-rw (:158)]
+ok anchor_unique[b3 mul_pronicPsi_phi_y dsimp-before-rw (:169)]
+ok anchor_unique[b4 smul_pronicPsi_eq x-comp _y after dsimp (:255)]
+ok anchor_unique[b5 smul_pronicPsi_eq y-comp _y after dsimp]
+ok anchor_unique[b6 smul_pronicPhi_eq x-comp _y after dsimp (:276)]
+ok anchor_unique[b7 smul_pronicPhi_eq y-comp _y after dsimp]
+ok anchor_unique[b8 ha' exact_mod_cast (:339)]
+ok anchor_unique[b9 hb' exact_mod_cast (:342)]
+ok anchor_unique[b10 drop no-goals ring (:364)]
+ok patched_differs[drafts/lane127_8_pronic.lean]
+ok statements_unchanged[drafts/lane127_8_pronic.lean]
+ok no_sorry_introduced[drafts/lane127_8_pronic.lean]
+ok anchor_unique[b21 dispatch card repo_deps topo order]
+ok patched_differs[drafts/lane127_8_pronic.md]
+ok anchor_unique[b11 generator norm_eta template]
+ok anchor_unique[b12 generator norm_psi0 template]
+ok anchor_unique[b13 generator mul template]
+ok anchor_unique[b14 generator smul_psi x template]
+ok anchor_unique[b15 generator smul_psi y template]
+ok anchor_unique[b16 generator smul_phi x template]
+ok anchor_unique[b17 generator smul_phi y template]
+ok anchor_unique[b18 generator ha']
+ok anchor_unique[b19 generator hb']
+ok anchor_unique[b20 generator no-goals ring]
+ok patched_differs[drafts/lane127_8_pronic.py]
+ok anchor_unique[a1 Lebesgue import (MeasureSpace R for integral mu, :209/:211)]
+ok anchor_unique[a2 affine show-form proof]
+ok anchor_unique[a3 tail fRat=0 first, then rw (lane130_6 assembly form)]
+ok anchor_unique[a4 sum_gC13_sq close 8515^2=72505225 (:166)]
+ok patched_differs[drafts/lane129_3_delta.lean]
+ok statements_unchanged[drafts/lane129_3_delta.lean]
+ok no_sorry_introduced[drafts/lane129_3_delta.lean]
+patch: 6 files, 27 edits, 276 lines -> drafts/lane131_5_fixes.patch
+ok git_apply_check
+ok mutation_anchor_absent
+RESULT lane131_5_fixes checks=65/65 files=6 edits=27 a=lane129_3(lebesgue+affine/tail_show+norm_num) b=lane127_8(dsimp_before_rw+exact_mod_cast+drop_ring+deps_card+generator) c=gamma_norm_num_bridge_x2 verdict_change=none closes=0 delta_paid=t9_only fields_unchanged promotions=0 lean_checked=0
+EXIT:0

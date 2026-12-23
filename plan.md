@@ -1,5 +1,26 @@
 # Plan — R1.H2 (even length)
 
+## Execution fold 2026-12-22 (lane129+130, head `58a1236`; supersedes below where conflicts)
+
+Verdict: H2 OPEN, closes=0, nothing solved/uploadable;
+judgement unchanged ~86% unconditional / ~60% LTS;
+delta_paid t9 only, promotions=0, C19 span 5/6. Real:
+closed_small_assembly DISCHARGED 51200947078 EXIT:0 axioms
+std 3/3 sorryAx=0; BridgeInputs 6->5 applied in tree
+(hg/pronic_large_t/closed_small_t/curve_A/curve_B),
+bridge 51204205704 PASS EXIT:0 sorryAx=0 (lane131_1), fields=5 checked-quotable --
+fields=5 in-tree only until RESULT+EXIT:0. Moonshot265 C19
+fake-Selmer p=7 32/32 missing-coset kill LIVE narrow,
+verified lane130-1, GRH-presupposed (span 5/6, not a sixth
+generator). Errors: lane128 delta/arch/t14/fusion/pronic
+EXIT:1 (gamma :122 type mismatch, C13 :11 parse, arch :291
+mu synth); lane130-3 fixes in tree UNCHECKED pending
+dispatch, dedupe target+head, no blind redispatch. Queue:
+bridge 51204205704 harvested PASS (lane131_1); dispatch delta/arch fixes; C19
+gap/saturation/Coleman fusion; delta linkage (Poitou journal
+Jason's); assembly remaining 5 fields. Full fold: STATUS.md
+lane129+130.
+
 ## Execution fold 2026-12-22 (lane123-1, solve121+moonshot244, head `88b7b30`; supersedes below where conflicts)
 
 Verdict: H2 OPEN, closes=0, nothing solved/uploadable;

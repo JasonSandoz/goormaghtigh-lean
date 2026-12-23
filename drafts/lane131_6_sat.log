@@ -1,0 +1,23 @@
+lane131_6 SAT REDISPATCH
+head 58a123625554068ef0d3e16f54e9b309f7f4aece branch Goormaghtigh.goormaghtigh_conjecture.R1.H2 (ls-remote verified = local)
+prior run 51204019283 target drafts/lane129_5_sat.lean @92866b3 exit143 killed ~82s into Run slot, inner cap 1800s => NOT timeout, no Lean error, no EXIT/axioms, NO VERDICT (lane130_2_harvest)
+target sha256 d24a6fd9764117edb8eaa860def905060088b30af0384f57e30e8a6fdc3c5fe0 (matches lane129_5_sat.md d24a6fd9...c5fe0, 327 lines)
+split decision: none. exit143 was kill, not cap; splitting not indicated. Same frozen target/caps.
+dedupe: recent heavy-slot runs at 58a1236 (51206336494..51206397766) checked, none identified as lane129_5_sat target; concurrency group is per kind+target anyway.
+dispatch 2026-12-23T00:19:45Z:
+gh workflow run heavy-slot.yml --ref Goormaghtigh.goormaghtigh_conjecture.R1.H2 -f kind=lean -f target=drafts/lane129_5_sat.lean -f inner_timeout_seconds=1800 -f timeout_minutes=60
+new run 51206955234 https://github.com/JasonSandoz/goormaghtigh-lean/actions/runs/51206955234 created 2026-12-23T00:19:49Z headSha 58a1236 status queued at dispatch
+poll bounded ~20min: in progress
+poll1 2026-12-23T00:20:11Z queued
+poll2 2026-12-23T00:21:13Z in_progress
+poll3 2026-12-23T00:22:17Z in_progress
+poll4 2026-12-23T00:23:20Z completed failure updatedAt 2026-12-23T00:23:08Z
+harvest: gh run download 51206955234 => no valid artifacts (Upload log step skipped)
+gh run view 51206955234 --log-failed tail:
+  kind: lean / target: drafts/lane129_5_sat.lean / head: 58a123625554068ef0d3e16f54e9b309f7f4aece
+  Mem: 15Gi total, 14Gi available at slot start
+  Lean 4.34.1; Run slot 00:21:44Z -> 00:23:04Z (~80s of lean, inner cap 1800s)
+  ##[error]Process completed with exit code 143.
+  No EXIT line, no RESULT (lean kind has none), no Lean error, no axioms printed, sorryAx unobserved.
+VERDICT: NO VERDICT again. Second consecutive 143 at ~80s into lean (prior 51204019283 ~82s). Not timeout (80s << 1800s cap), not Lean failure. Pattern consistent with runner kill (memory pressure/OOM-class SIGTERM; cause not in log - judgement, not established). t15 sat witness shard remains UNCHECKED. closes=0 promotions=0 delta_paid unchanged (t9 only).
+next (coordinator, out of this lane scope - only lane131_6_sat.{md,log} writable): split drafts/lane129_5_sat.lean per-prime/per-theorem-group into separate targets (per lane129_5 card: split prime, never merge to one certCheck, never drop prime - first four rows cover only 780/781 lines) and dispatch each; a split also localises which prime/theorem triggers the kill. Do not blind-redispatch monolith a third time.

@@ -107,7 +107,7 @@ BHV/Matveev labels unchanged, fallback only, never quote as proof.
 
 Commit lane125_8 + lane127_8 shards, dispatch both same cycle:
 ```
-gh workflow run heavy-slot.yml --ref Goormaghtigh.goormaghtigh_conjecture.R1.H2 -f kind=lean -f target=drafts/lane127_8_pronic.lean -f repo_deps="quad_ideal_bridge.lean hensel_split.lean qadic_aligned_jay.lean h2_free_kills.lean h2_trackB_engine.lean h2_trackB_ruleB.lean h2_pronic_universal.lean" -f inner_timeout_seconds=1800 -f timeout_minutes=90
+gh workflow run heavy-slot.yml --ref Goormaghtigh.goormaghtigh_conjecture.R1.H2 -f kind=lean -f target=drafts/lane127_8_pronic.lean -f repo_deps="quad_ideal_bridge.lean small_bases_3_4_7.lean hensel_split.lean qadic_aligned_jay.lean h2_free_kills.lean h2_trackB_engine.lean h2_trackB_ruleB.lean h2_pronic_universal.lean" -f inner_timeout_seconds=1800 -f timeout_minutes=90
 ```
 Acceptance: slot.log RESULT+EXIT:0, axioms standard-only x6.
 First-check risks (unchecked shard): dsimp projection forms in

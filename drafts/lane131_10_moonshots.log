@@ -1,0 +1,23 @@
+A mahler f_t roots_inside_unit_disk=ALL t=3..22 M(f_t)=4 EK_max_ratio=1 boundary_excluded=1 mutation_ratio=2 verdict=LIVE_STRUCTURAL
+B t=12 even_y_lifting_mod2k k=3..14 counts=[4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096, 8192] all_even=1
+B t=17 even_y_lifting_mod2k k=3..14 counts=[4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096, 8192] all_even=1
+B t=18 even_y_lifting_mod2k k=3..14 counts=[4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096, 8192] all_even=1
+B t=19 even_y_lifting_mod2k k=3..14 counts=[4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096, 8192] all_even=1
+B mutation odd_y_mod8_lifting=[] verdict=KILLED_p2_disk_is_everything
+C t=12 scaled_orbit_hits=[(23, '1', '1')] new_a_ne_pm1=[]
+C t=17 scaled_orbit_hits=[(3, '1', '1'), (6, '-1', '1'), (11, '1', '1'), (22, '-1', '1'), (33, '1', '1')] new_a_ne_pm1=[]
+C t=18 scaled_orbit_hits=[(5, '1', '1'), (7, '1', '1'), (10, '-1', '1'), (14, '-1', '1'), (35, '1', '1')] new_a_ne_pm1=[]
+C t=19 scaled_orbit_hits=[(37, '1', '1')] new_a_ne_pm1=[]
+C verdict=KILLED_in_box a_height<=12 d<=42 only_known_a=pm1
+D t=12 roots_p<=2000=272 n1_identity_ok=272 n2_iteration_fail=272 first_counterexample=(23, 17, 7, 9)
+D t=17 roots_p<=2000=293 n1_identity_ok=293 n2_iteration_fail=292 first_counterexample=(17, 4, 0, 7)
+D t=18 roots_p<=2000=273 n1_identity_ok=273 n2_iteration_fail=272 first_counterexample=(29, 4, 24, 18)
+D t=19 roots_p<=2000=321 n1_identity_ok=321 n2_iteration_fail=320 first_counterexample=(7, 5, 1, 4)
+D verdict=KILLED_iteration_false n>=2_counterexamples_no_order_constraint
+E t=12 ell=3 model_prime_divisors=18664 retained_after_lowering=18343 ex=[(2, 3, 3, 4), (2, 5, 5, 4), (2, 6, 3, 4)]
+E t=17 ell=5 model_prime_divisors=18664 retained_after_lowering=18626 ex=[(2, 3, 3, 4), (2, 5, 5, 4), (2, 6, 3, 4)]
+E t=18 ell=3 model_prime_divisors=18664 retained_after_lowering=18343 ex=[(2, 3, 3, 4), (2, 5, 5, 4), (2, 6, 3, 4)]
+E t=19 ell=5 model_prime_divisors=18664 retained_after_lowering=18626 ex=[(2, 3, 3, 4), (2, 5, 5, 4), (2, 6, 3, 4)]
+E verdict=KILLED lowered_level_retains_rad(X)_primes_not_t_only_finite
+RESULT lane131_10 A=LIVE_STRUCTURAL_Mahler4 B=KILLED C=KILLED_box D=KILLED_iteration_false E=KILLED closes=0 delta_paid=0 promotions=0 EXIT:0
+EXIT:0

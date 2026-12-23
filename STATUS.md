@@ -1,6 +1,10 @@
-**Lane129 fold 2026-12-22 (head `f497984`+; supersedes
+**Lane131 fold 2026-12-22: H2 OPEN, closes=0, ~86%/~60% judgement unchanged, delta_paid=t9 only, promotions=0, C19 span 5/6. Bridge 51204205704 PASS EXIT:0 sorryAx=0 std axioms (712s) -- BridgeInputs fields=5 CHECKED-quotable (5 fields still owed). Slots: lane128_5 gamma + lane128_3 C13 PASS EXIT:0; lane128_7 arch + lane130_6 delta/assembly FAIL EXIT:1 (fixes/successor lane131_8); t18 51206397766 NO VERDICT dep lane127_4 exit143 3rd time; sat redispatch 51206955234 exit143 2nd time -- split, no 3rd monolith. Moonshot265 formalised lane131_3 (finite core, R3/R5 statement-only, GRH owed) + sieve re-point lane131_9: C19 survivors exactly {0,d0} p<=200 LIVE, t12 14/128 PARTIAL, producer-filter KILLED. Coleman exact-lift lane131_4 UNCHECKED labels L1/L2/F. Defect patch lane131_5 applied. Moonshots lane131_10: A Mahler M(f_t)=4 LIVE-structural, B-E killed. Poitou journal + C19 sup cap = Jason decisions owed.**
+
+**Lane129+130 fold 2026-12-22 (head `58a1236`; supersedes
 below where conflict). H2 OPEN, closes=0, judgement
-~86%/~60%, delta_paid t9 only, fields=6, promotions=0.**
+~86%/~60% unchanged, delta_paid t9 only, fields=5 in tree
+(post-apply bridge 51204205704 recheck pending, see below),
+promotions=0, C19 span 5/6.**
 Real: t8 saturation cert 51199570849 EXIT:0; Coleman
 lane128_4 shard 51200634426 EXIT:0; closed_small target
 51197619657 EXIT:1 sole parse error (set_option in doc
@@ -22,6 +26,22 @@ shrink 1572 cases. Lane128 delta/arch/t14/fusion/pronic
 slots EXIT:1 real Lean errors (gamma :122 type mismatch,
 C13 :11 parse, arch :291 mu synth) -- fixes owed, no
 blind redispatch. Poitou journal Jason decision owed.**
+
+**Lane130 addendum 2026-12-22 (head `58a1236`): moonshot265
+(Bruin-Stoll fake-Selmer, p=7 kills 32/32 C19 missing coset
+c5+c6=1) is LIVE narrow, independently verified lane130-1
+(42 checks EXIT:0), GRH-presupposed (kernel identification;
+certifyMode=0), span still 5/6 -- not a sixth generator, no
+span/delta_paid/cond2 row moves, closes=0. Lane128
+delta/arch/t14/fusion/pronic EXIT:1 errors stand as slot
+verdicts (gamma lane128_5:122 type mismatch, C13
+lane128_3:11 parse, arch lane128_7:291 mu synth); lane130-3
+fixes landed in tree at 58a1236, Lean-UNCHECKED pending
+dispatch, dedupe target+head before any redispatch, no blind
+redispatch. Bridge recheck 51204205704 pending harvest;
+until RESULT+EXIT:0 in tree, BridgeInputs fields=5 is
+in-tree only, not checked-quotable. Poitou journal
+waiver-vs-fetch Jason decision still owed.**
 
 **Lane127+128 fold 2026-12-22 (head `b456dad`; supersedes
 below where conflict). H2 OPEN, closes=0, nothing

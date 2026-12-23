@@ -144,8 +144,8 @@ theorem norm_pronicEta0 (k : ℕ) :
       = (((k : ℤ) * ((k : ℤ) + 1)) - 1) * (k : ℤ) ^ 4 := by
   have hEtaX := two_mul_pronicEta0_x k
   have hsOf := four_mul_sOf_pronic k
-  rw [rOf_pronic, pronicEta0_y]
   dsimp only [QuadElt.norm]
+  rw [rOf_pronic, pronicEta0_y]
   have hscaled : (4 : ℤ) * ((pronicEta0 k).x ^ 2 + 1 * (pronicEta0 k).x * (1 - (k : ℤ)) + sOf (k * (k + 1)) * (1 - (k : ℤ)) ^ 2) = 4 * ((((k : ℤ) * ((k : ℤ) + 1)) - 1) * (k : ℤ) ^ 4) := by
     linear_combination (2*(pronicEta0 k).x + (k : ℤ)^3 + 2*(k : ℤ)^2 - (k : ℤ)) * hEtaX + ((k : ℤ)^2 - 2*(k : ℤ) + 1) * hsOf
   linarith
@@ -155,8 +155,8 @@ theorem norm_pronicPsi0 (k : ℕ) :
       = (k : ℤ) ^ 8 := by
   have hPsi0X := two_mul_pronicPsi0_x k
   have hsOf := four_mul_sOf_pronic k
-  rw [rOf_pronic, pronicPsi0_y]
   dsimp only [QuadElt.norm]
+  rw [rOf_pronic, pronicPsi0_y]
   have hscaled : (4 : ℤ) * ((pronicPsi0 k).x ^ 2 + 1 * (pronicPsi0 k).x * ((k : ℤ) ^ 2 - 1) + sOf (k * (k + 1)) * ((k : ℤ) ^ 2 - 1) ^ 2) = 4 * ((k : ℤ) ^ 8) := by
     linear_combination (2*(pronicPsi0 k).x + (k : ℤ)^4 - 3*(k : ℤ)^3 - (k : ℤ)^2 + (k : ℤ)) * hPsi0X + ((k : ℤ)^4 - 2*(k : ℤ)^2 + 1) * hsOf
   linarith
@@ -166,8 +166,8 @@ theorem mul_pronicPsi_phi_y (k : ℕ) :
       = ((k : ℤ) * ((k : ℤ) + 1)) ^ 2 - (2 * (k : ℤ) + 1) ^ 2 * (((k : ℤ) * ((k : ℤ) + 1)) - 1) := by
   have hPsiX := two_mul_pronicPsi_x k
   have hPhiX := two_mul_pronicPhi_x k
-  rw [pronicPsi_y, pronicPhi_y]
   dsimp only [QuadElt.mul]
+  rw [pronicPsi_y, pronicPhi_y]
   have hscaled : (2 : ℤ) * ((pronicPsi k).x * (-(2 * (k : ℤ) + 1)) + 1 * (pronicPhi k).x + 1 * 1 * (-(2 * (k : ℤ) + 1))) = 2 * (((k : ℤ) * ((k : ℤ) + 1)) ^ 2 - (2 * (k : ℤ) + 1) ^ 2 * (((k : ℤ) * ((k : ℤ) + 1)) - 1)) := by
     linear_combination (-2*(k : ℤ) - 1) * hPsiX + (1) * hPhiX
   linarith
@@ -252,13 +252,15 @@ theorem smul_pronicPsi_eq (k : ℕ) :
   have hEtaX := two_mul_pronicEta0_x k
   have hroot := two_mul_root0_pronic k
   have hsOf := four_mul_sOf_pronic k
-  rw [rOf_pronic, alphaElt_pronic, pronicPsi_y, pronicEta0_y]
+  rw [rOf_pronic, alphaElt_pronic]
   apply QuadElt.ext
   · dsimp only [QuadElt.smul, QuadElt.mul, powElt]
+    rw [pronicEta0_y]
   have hscaled : (4 : ℤ) * ((k : ℤ) ^ 2 * (pronicPsi k).x) = 4 * ((pronicEta0 k).x * (root0 (k * (k + 1)) - 1) - sOf (k * (k + 1)) * (1 - (k : ℤ)) * 1) := by
     linear_combination (2*(k : ℤ)^2) * hPsiX + (2 - 2*root0 (k * (k + 1))) * hEtaX + (-(k : ℤ)^3 - 2*(k : ℤ)^2 - (k : ℤ) + 2) * hroot + (1 - (k : ℤ)) * hsOf
   linarith
   · dsimp only [QuadElt.smul, QuadElt.mul, powElt]
+    rw [pronicPsi_y, pronicEta0_y]
   have hscaled : (2 : ℤ) * ((k : ℤ) ^ 2 * 1) = 2 * ((pronicEta0 k).x * 1 + (1 - (k : ℤ)) * (root0 (k * (k + 1)) - 1) + 1 * (1 - (k : ℤ)) * 1) := by
     linear_combination (-1) * hEtaX + ((k : ℤ) - 1) * hroot
   linarith
@@ -273,13 +275,15 @@ theorem smul_pronicPhi_eq (k : ℕ) :
   have hPsi0X := two_mul_pronicPsi0_x k
   have hroot := two_mul_root0_pronic k
   have hsOf := four_mul_sOf_pronic k
-  rw [rOf_pronic, alphaElt_pronic, pronicPhi_y, pronicPsi0_y]
+  rw [rOf_pronic, alphaElt_pronic]
   apply QuadElt.ext
   · dsimp only [QuadElt.smul, QuadElt.mul, powElt]
+    rw [pronicPsi0_y]
   have hscaled : (8 : ℤ) * ((k : ℤ) ^ 4 * (pronicPhi k).x) = 8 * ((pronicPsi0 k).x * ((root0 (k * (k + 1)) - 1) * (root0 (k * (k + 1)) - 1) - sOf (k * (k + 1)) * 1 * 1) - sOf (k * (k + 1)) * ((k : ℤ) ^ 2 - 1) * ((root0 (k * (k + 1)) - 1) * 1 + 1 * (root0 (k * (k + 1)) - 1) + 1 * 1 * 1)) := by
     linear_combination (4*(k : ℤ)^4) * hPhiX + (-4*root0 (k * (k + 1))^2 + 8*root0 (k * (k + 1)) + 4*sOf (k * (k + 1)) - 4) * hPsi0X + (-2*root0 (k * (k + 1))*(k : ℤ)^4 + 6*root0 (k * (k + 1))*(k : ℤ)^3 + 6*root0 (k * (k + 1))*(k : ℤ)^2 - 2*root0 (k * (k + 1))*(k : ℤ) - 4*root0 (k * (k + 1)) + 8*sOf (k * (k + 1))*(k : ℤ)^2 - 8*sOf (k * (k + 1)) - (k : ℤ)^6 + 2*(k : ℤ)^5 + 8*(k : ℤ)^4 - 4*(k : ℤ)^3 - 9*(k : ℤ)^2 + 4) * hroot + (3*(k : ℤ)^4 - (k : ℤ)^3 - 3*(k : ℤ)^2 - (k : ℤ)) * hsOf
   linarith
   · dsimp only [QuadElt.smul, QuadElt.mul, powElt]
+    rw [pronicPhi_y, pronicPsi0_y]
   have hscaled : (4 : ℤ) * ((k : ℤ) ^ 4 * (-(2 * (k : ℤ) + 1))) = 4 * ((pronicPsi0 k).x * ((root0 (k * (k + 1)) - 1) * 1 + 1 * (root0 (k * (k + 1)) - 1) + 1 * 1 * 1) + ((k : ℤ) ^ 2 - 1) * ((root0 (k * (k + 1)) - 1) * (root0 (k * (k + 1)) - 1) - sOf (k * (k + 1)) * 1 * 1) + 1 * ((k : ℤ) ^ 2 - 1) * ((root0 (k * (k + 1)) - 1) * 1 + 1 * (root0 (k * (k + 1)) - 1) + 1 * 1 * 1)) := by
     linear_combination (2 - 4*root0 (k * (k + 1))) * hPsi0X + (-2*root0 (k * (k + 1))*(k : ℤ)^2 + 2*root0 (k * (k + 1)) - 3*(k : ℤ)^4 + 5*(k : ℤ)^3 + 5*(k : ℤ)^2 - (k : ℤ) - 2) * hroot + ((k : ℤ)^2 - 1) * hsOf
   linarith
@@ -337,10 +341,10 @@ theorem pronic_no_sol_of_orientation {k x ℓ p : ℕ} (hk : 2 ≤ k)
     have hg : (Nat.gcd k (k + 1) : ℤ) ∣ 1 := by
       refine ⟨(b : ℤ) - (a : ℤ), ?_⟩
       have ha' : (k : ℤ) = (Nat.gcd k (k + 1) : ℤ) * (a : ℤ) := by
-        rw [ha]; push_cast; ring
+        exact_mod_cast ha
       have hb' : ((k + 1 : ℕ) : ℤ)
           = (Nat.gcd k (k + 1) : ℤ) * (b : ℤ) := by
-        rw [hb]; push_cast; ring
+        exact_mod_cast hb
       push_cast at hb'
       linear_combination hb' - ha'
     exact Nat.eq_one_of_dvd_one (Int.natCast_dvd_natCast.mp hg)
@@ -361,7 +365,7 @@ theorem pronic_no_sol_of_orientation {k x ℓ p : ℕ} (hk : 2 ≤ k)
     ⟨1, by rw [phi_half_pronicEta0]; push_cast; ring⟩
     ⟨1, by rw [phi_pronicC4_eta0]; ring⟩
     ⟨(k : ℤ) ^ 6 + 2 * (k : ℤ) ^ 4 + 3 * (k : ℤ) ^ 2 + (k : ℤ) + 1,
-      by rw [polyA_pronicC8]; ring⟩
+      by rw [polyA_pronicC8]⟩
     ⟨-((k : ℤ) + (k : ℤ) ^ 2 + (k : ℤ) ^ 4 + (k : ℤ) ^ 6),
       by dsimp only [pronicC8]; ring⟩
     (norm_pronicPsi0 k)

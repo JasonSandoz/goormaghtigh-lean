@@ -15,6 +15,25 @@ material additionally credits **OpenAI** (formalized cyclic spectral
 inequality, `openai/math` @ `d8a83e95f278`) and **Tariolle**
 (arXiv:2612.26449).
 
+## Status delta 2026-12-22 (lane129+130 fold, head `58a1236`)
+
+H2 remains **OPEN**, closes=0, nothing solved/uploadable;
+estimate ~86% unconditional / ~60% LTS (judgement, unchanged);
+$\delta_{\mathrm{class}}$ paid at t9 only, promotions=0,
+C19 span 5/6. Real progress: `closed_small_assembly`
+discharged (GHA 51200947078 EXIT:0, standard axioms,
+sorryAx=0) and applied, BridgeInputs 6->5 in tree (hg,
+pronic_large_t, closed_small_t, curve_A, curve_B);
+bridge recheck 51204205704 PASS EXIT:0 sorryAx=0 (lane131_1), fields=5 checked-quotable, so
+fields=5 is not yet checked-quotable. Moonshot265 (C19
+fake-Selmer, p=7 excluding all 32 missing-coset classes
+c5+c6=1, verified lane130-1) is **LIVE narrow,
+GRH-presupposed**, span still 5/6, not a sixth generator.
+Lane128 delta/arch shards failed EXIT:1 with real Lean
+errors (gamma type mismatch, C13 parse, arch mu synthesis);
+lane130-3 fixes in tree unchecked pending dispatch,
+delta_paid unmoved. See STATUS.md lane129+130 headline.
+
 ## Status delta 2026-12-22 (lane123-1 fold, solve121+moonshot244, head `88b7b30`)
 
 H2 remains **OPEN**, closes=0, nothing solved/uploadable;

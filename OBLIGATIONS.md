@@ -14,6 +14,27 @@ wiring/statement-match owed), OPEN, OPEN-PUBLISHED, VACUOUS
 (field assumes nothing; restate before discharge), DRAFT, SUPERSEDED.
 Owner is a suggested role; no owner is recorded in the repo.
 
+Dated delta 2026-12-22 (lane129+130 fold, head `58a1236`;
+supersedes lane124+125+126 delta below where conflict):
+H2 OPEN, closes=0, delta_paid t9 only, 86/60 judgement
+unchanged, promotions=0, C19 span 5/6. (i) Assembly:
+closed_small_assembly DISCHARGED, 51200947078 EXIT:0 axioms
+std 3/3 sorryAx=0 @f497984 (51197619657 EXIT:1 was sole
+set_option-in-doc-comment parse error, proof elaborated
+clean); apply landed BridgeInputs 6->5 in tree
+(hg/pronic_large_t/closed_small_t/curve_A/curve_B);
+bridge 51204205704 PASS EXIT:0 sorryAx=0 (lane131_1), fields=5 checked-quotable, so
+fields=5 not yet checked-quotable; no other field discharged,
+closed_small_t row 16 OPEN unchanged. 51194952623 zombie
+NO-VERDICT, not a FAIL. (ii) Moonshot265 C19 fake-Selmer p=7
+32/32 missing-coset (c5+c6=1) kill LIVE narrow, verified
+lane130-1 EXIT:0, GRH-presupposed; span 5/6, gap as consumed
+unchanged, no row moves. (iii) Lane128 delta/arch/t14/fusion/
+pronic slots EXIT:1 real Lean errors (gamma :122, C13 :11,
+arch :291); lane130-3 fixes in tree 58a1236 UNCHECKED pending
+dispatch, delta/arch rows unmoved, no blind redispatch.
+Unchecked shards move no row.
+
 Dated delta 2026-12-22 (lane124+125+126 fold, head `8ff14b7`;
 supersedes lane123-1 delta and unapplied lane126-10 patch where
 conflict): H2 OPEN, closes=0, delta_paid t9 only, 86/60

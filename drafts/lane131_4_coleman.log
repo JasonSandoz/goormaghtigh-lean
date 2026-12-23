@@ -1,0 +1,44 @@
+check sibling_log_EXIT0 1
+check rows_len24 1
+pin_disagree_cols_mod3pow10: [17, 18, 20]
+check s0_pin_agree_mod3pow9_only_cols17_18_20 1
+det(16,22): -117300469440 v: 1 det/3: -39100156480
+alpha pivot coords: 1303448031/3910015648 -355292379/558573664 v: 4 3
+check pivot_det_exact_v1 1
+check alpha_exact_ortho_reps 1
+check alpha_pivot_coords_exact_v4_v3 1
+check alpha_gate_A_hol_exactly_1 1
+check pivots_nonholomorphic 1
+minors276 min_v: 1 count_v1: 12
+check no_unit_minor_min_v1_276pairs 1
+m=9 cases=156 worst_delta_v=8
+check exact_lift_m9_delta_v_ge8_gate1_integral 1
+m=2 cases=156 worst_delta_v=1
+check exact_lift_m2_delta_v_ge1_gate1_integral 1
+check threshold_m1_delta_integral 1
+m=0 nonintegral-delta cases: 1 /24
+check threshold_m0_integrality_can_fail 1
+check all12_hol_basis_rows_gate_unit_preserved 1
+check one_digit_loss_formula_exact 1
+check lean_s0rep_eq_recompute 1
+check lean_s5rep_eq_recompute 1
+check lean_det_literal_bound 1
+check lean_alpha_fractions_bound 1
+check lean_ortho_literals_bound 1
+check lean_labels_L1_L2_F_opaque 1
+check lean_main_theorems_present 1
+check lean_dot24_24_terms_Ahol_12_terms 1
+lean_imports: ['Mathlib.Tactic.FieldSimp', 'Mathlib.Tactic.NormNum', 'Mathlib.Tactic.Ring']
+check lean_minimal_imports_no_wholesale 1
+sorryAx_grep_hits: 0
+check lean_sorryAx_grep_0 1
+check lean_print_axioms_present 1
+mut hol_pivot_breaks_gate_preservation 1
+mut det_v2_loses_digit 1
+mut alpha0_eq3_gate_nonunit 1
+mut wrong_sign_correction_fails_ortho 1
+mut unit_minor_criterion_refuses_but_lift_exists 1
+mut lean_constant_flip_breaks_binding 1
+checks 26/26 mutations 6/6
+RESULT lane131_4_coleman exact_lift_lean=UNCHECKED det_v=1 pivots=16,22_nonhol alpha0_gate_exact=1 m9_delta_v_ge8 m2_delta_v_ge1 threshold_m1_integral m0_integrality_can_fail lean_constants_bound=1 sorryAx_grep=0 labels_discharged=0 promotions=0 true_ann_fused=0 closes=0 checks=26/26 mutations=6/6
+EXIT:0

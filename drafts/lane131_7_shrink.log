@@ -1,0 +1,53 @@
+bridge_fields= ['hg', 'pronic_large_t', 'closed_small_t', 'curve_A', 'curve_B']
+shrunk_fields= ['hg', 'pronic_large_t', 'closed_small_t_shrunk', 'curve_A', 'curve_B']
+PASS bridge_fields5
+PASS shrunk_fields5
+PASS fields_impact_5_to_5_not_4
+PASS verbatim:hg
+PASS verbatim:pronic_large_t
+PASS verbatim:curve_A
+PASS verbatim:curve_B
+PASS canonical_closed_small_type
+PASS shrunk_closed_small_type
+PASS audit_type_matches_shrunk
+PASS slice_bases_524
+PASS k_parametrisation
+PASS cases_1572
+PASS rawsol_ht_3_le_t
+PASS t_set_exact
+PASS residues_of_mult4
+PASS not_mod12_four_in_bridge
+PASS shard_uses_not_mod12_four
+PASS partition_exhaustive
+PASS primes_in_shard
+cases=1572 uncovered= 0 first_kill= {11: 858, 17: 407, 23: 174, 53: 59, 67: 46, 79: 19, 83: 9}
+PASS finite_kill_uncovered0
+PASS first_kill_matches_lane130
+mutation_drop_11_uncovered=4
+PASS mutation_drop_11
+mutation_drop_17_uncovered=15
+PASS mutation_drop_17
+mutation_drop_23_uncovered=9
+PASS mutation_drop_23
+mutation_drop_53_uncovered=8
+PASS mutation_drop_53
+mutation_drop_67_uncovered=13
+PASS mutation_drop_67
+mutation_drop_79_uncovered=8
+PASS mutation_drop_79
+mutation_drop_83_uncovered=9
+PASS mutation_drop_83
+shard forbidden_hits= []
+PASS shard_clean
+audit forbidden_hits= []
+PASS audit_clean
+PASS shard_axioms_x3
+PASS audit_axioms_x1
+PASS shard_decide_kernel_once
+head= 58a1236 target_on_ref= drafts/lane130_7_pronic_small.lean
+PASS target_on_ref
+closure_n= 18 card_n= 18
+PASS card18_exact_closure
+PASS card_all_on_ref
+RESULT lane131_7 recompute PASS fields=5->5 closes=0 lean=UNCHECKED dispatch=BLOCKED_bridge_51204205704
+EXIT:0

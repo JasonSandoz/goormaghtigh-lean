@@ -1,0 +1,28 @@
+ok   export t=19 kerDim=6 kerDimUpper=6 isoUsed=0 s=6
+ok   shapes d0Coords=[1, 0, 1, 0, 0, 0]
+ok   S 7 not in S (len S=7)
+ok   R1_factor_product degs=[1, 2, 16, 18]
+ok   R1_factors_irred_rabin 
+ok   R1_g_separable_mod7 gcd(g,g')=1 mod7, e=1 unramified
+ok   amb_denoms_unit_mod7 
+ok   R2_lambda_cols lam=[[0, 0, 0, 0], [0, 1, 1, 0], [0, 1, 1, 0], [0, 1, 1, 0], [0, 0, 1, 1], [0, 0, 1, 1]]
+ok   R2_norms_deg18 norms_deg18=[4, 1, 4, 1, 5, 5] legendre_bits=[0, 0, 0, 0, 1, 1]
+ok   R4_f_table_mod7 f(y) y=0..6: [1, 2, 2, 6, 3, 0, 4]
+ok   R4_disk_residues integral-y residues with f square/0: [0, 1, 2, 5, 6] (f=2 at y=1,2 is a square mod7; lane130 prose {0,5,6} omits them, mu set below unchanged)
+     disk y=0 f(y)=1 mu_vec=(0, 1, 1, 0)
+     disk y=1 f(y)=2 mu_vec=(1, 1, 0, 0)
+     disk y=2 f(y)=2 mu_vec=(0, 0, 0, 0)
+     disk y=5 f(y)=0 mu_vec=(0, 1, 1, 0)
+     disk y=6 f(y)=4 mu_vec=(0, 1, 1, 0)
+ok   R4_mu7 mu_finite=[(0, 0, 0, 0), (0, 1, 1, 0), (1, 1, 0, 0)] mu_overapprox=[(0, 0, 0, 0), (0, 1, 1, 0), (1, 0, 0, 0), (1, 1, 0, 0)]
+ok   R4_mu_deg18_zero deg18 component of every mu vector is 0 (18 even at infinity)
+ok   coset_counts 
+ok   kill_32of32 missing Lambda values=[(0, 0, 1, 1), (0, 1, 0, 1)] disjoint from mu
+ok   known_coset_killed_0 
+ok   separator_deg18 Lambda(c)[deg18] = c5+c6 (1-indexed) for all 64 c
+ok   calib_d0 Lambda(d0Coords)=(0, 1, 1, 0) mu(y=0)=(0, 1, 1, 0)
+ok   known_span_5of6 rank5, all in ker L (generator-coord provenance not re-derived here)
+ok   mut_known_coset_not_killed 
+ok   mut_functional_c4c5 functional c4+c5=1 (1-indexed) kills only 16/32
+RESULT lane131_3_m265 p7_killed=32/32 known_killed=0/32 calib_d0=1 separator_deg18=1 span=5/6 delta_paid=0 closes=0 grh=1 fails=0
+EXIT:0

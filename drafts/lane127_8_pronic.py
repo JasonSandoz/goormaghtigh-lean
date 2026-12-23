@@ -430,17 +430,17 @@ def pre(*names):
 LEMMAS = [
     ("norm_pronicEta0",
      f"QuadElt.norm (rOf (k * (k + 1))) (sOf (k * (k + 1))) (pronicEta0 k)\n      = ({Yl} - 1) * (k : ℤ) ^ 4",
-     pre("hEtaX", "hsOf") + "  rw [rOf_pronic, pronicEta0_y]\n  dsimp only [QuadElt.norm]\n",
+     pre("hEtaX", "hsOf") + "  dsimp only [QuadElt.norm]\n  rw [rOf_pronic, pronicEta0_y]\n",
      "(pronicEta0 k).x ^ 2 + 1 * (pronicEta0 k).x * (1 - (k : ℤ)) + sOf (k * (k + 1)) * (1 - (k : ℤ)) ^ 2",
      f"({Yl} - 1) * (k : ℤ) ^ 4", "norm_eta"),
     ("norm_pronicPsi0",
      f"QuadElt.norm (rOf (k * (k + 1))) (sOf (k * (k + 1))) (pronicPsi0 k)\n      = (k : ℤ) ^ 8",
-     pre("hPsi0X", "hsOf") + "  rw [rOf_pronic, pronicPsi0_y]\n  dsimp only [QuadElt.norm]\n",
+     pre("hPsi0X", "hsOf") + "  dsimp only [QuadElt.norm]\n  rw [rOf_pronic, pronicPsi0_y]\n",
      "(pronicPsi0 k).x ^ 2 + 1 * (pronicPsi0 k).x * ((k : ℤ) ^ 2 - 1) + sOf (k * (k + 1)) * ((k : ℤ) ^ 2 - 1) ^ 2",
      "(k : ℤ) ^ 8", "norm_psi0"),
     ("mul_pronicPsi_phi_y",
      f"(QuadElt.mul 1 (sOf (k * (k + 1))) (pronicPsi k) (pronicPhi k)).y\n      = {Yl} ^ 2 - (2 * (k : ℤ) + 1) ^ 2 * ({Yl} - 1)",
-     pre("hPsiX", "hPhiX") + "  rw [pronicPsi_y, pronicPhi_y]\n  dsimp only [QuadElt.mul]\n",
+     pre("hPsiX", "hPhiX") + "  dsimp only [QuadElt.mul]\n  rw [pronicPsi_y, pronicPhi_y]\n",
      "(pronicPsi k).x * (-(2 * (k : ℤ) + 1)) + 1 * (pronicPhi k).x + 1 * 1 * (-(2 * (k : ℤ) + 1))",
      f"{Yl} ^ 2 - (2 * (k : ℤ) + 1) ^ 2 * ({Yl} - 1)", "mul_psi_phi_y"),
     ("trace_pronicPhi",
@@ -491,10 +491,12 @@ theorem smul_pronicPsi_eq (k : ℕ) :
           (pronicEta0 k)
           (powElt (rOf (k * (k + 1))) (sOf (k * (k + 1)))
             (alphaElt (k * (k + 1))) 1) := by
-{pre("hPsiX", "hEtaX", "hroot", "hsOf")}  rw [rOf_pronic, alphaElt_pronic, pronicPsi_y, pronicEta0_y]
+{pre("hPsiX", "hEtaX", "hroot", "hsOf")}  rw [rOf_pronic, alphaElt_pronic]
   apply QuadElt.ext
   · dsimp only [QuadElt.smul, QuadElt.mul, powElt]
+    rw [pronicEta0_y]
 {scaled("smul_psi_x", "(k : ℤ) ^ 2 * (pronicPsi k).x", "(pronicEta0 k).x * (root0 (k * (k + 1)) - 1) - sOf (k * (k + 1)) * (1 - (k : ℤ)) * 1")}  · dsimp only [QuadElt.smul, QuadElt.mul, powElt]
+    rw [pronicPsi_y, pronicEta0_y]
 {scaled("smul_psi_y", "(k : ℤ) ^ 2 * 1", "(pronicEta0 k).x * 1 + (1 - (k : ℤ)) * (root0 (k * (k + 1)) - 1) + 1 * (1 - (k : ℤ)) * 1")}
 theorem smul_pronicPhi_eq (k : ℕ) :
     QuadElt.smul ((k : ℤ) ^ 4) (pronicPhi k)
@@ -502,10 +504,12 @@ theorem smul_pronicPhi_eq (k : ℕ) :
           (pronicPsi0 k)
           (powElt (rOf (k * (k + 1))) (sOf (k * (k + 1)))
             (alphaElt (k * (k + 1))) 2) := by
-{pre("hPhiX", "hPsi0X", "hroot", "hsOf")}  rw [rOf_pronic, alphaElt_pronic, pronicPhi_y, pronicPsi0_y]
+{pre("hPhiX", "hPsi0X", "hroot", "hsOf")}  rw [rOf_pronic, alphaElt_pronic]
   apply QuadElt.ext
   · dsimp only [QuadElt.smul, QuadElt.mul, powElt]
+    rw [pronicPsi0_y]
 {scaled("smul_phi_x", "(k : ℤ) ^ 4 * (pronicPhi k).x", "(pronicPsi0 k).x * ((root0 (k * (k + 1)) - 1) * (root0 (k * (k + 1)) - 1) - sOf (k * (k + 1)) * 1 * 1) - sOf (k * (k + 1)) * ((k : ℤ) ^ 2 - 1) * ((root0 (k * (k + 1)) - 1) * 1 + 1 * (root0 (k * (k + 1)) - 1) + 1 * 1 * 1)")}  · dsimp only [QuadElt.smul, QuadElt.mul, powElt]
+    rw [pronicPhi_y, pronicPsi0_y]
 {scaled("smul_phi_y", "(k : ℤ) ^ 4 * (-(2 * (k : ℤ) + 1))", "(pronicPsi0 k).x * ((root0 (k * (k + 1)) - 1) * 1 + 1 * (root0 (k * (k + 1)) - 1) + 1 * 1 * 1) + ((k : ℤ) ^ 2 - 1) * ((root0 (k * (k + 1)) - 1) * (root0 (k * (k + 1)) - 1) - sOf (k * (k + 1)) * 1 * 1) + 1 * ((k : ℤ) ^ 2 - 1) * ((root0 (k * (k + 1)) - 1) * 1 + 1 * (root0 (k * (k + 1)) - 1) + 1 * 1 * 1)")}
 ''')
 
@@ -562,10 +566,10 @@ theorem pronic_no_sol_of_orientation {{k x ℓ p : ℕ}} (hk : 2 ≤ k)
     have hg : (Nat.gcd k (k + 1) : ℤ) ∣ 1 := by
       refine ⟨(b : ℤ) - (a : ℤ), ?_⟩
       have ha' : (k : ℤ) = (Nat.gcd k (k + 1) : ℤ) * (a : ℤ) := by
-        rw [ha]; push_cast; ring
+        exact_mod_cast ha
       have hb' : ((k + 1 : ℕ) : ℤ)
           = (Nat.gcd k (k + 1) : ℤ) * (b : ℤ) := by
-        rw [hb]; push_cast; ring
+        exact_mod_cast hb
       push_cast at hb'
       linear_combination hb' - ha'
     exact Nat.eq_one_of_dvd_one (Int.natCast_dvd_natCast.mp hg)
@@ -586,7 +590,7 @@ theorem pronic_no_sol_of_orientation {{k x ℓ p : ℕ}} (hk : 2 ≤ k)
     ⟨1, by rw [phi_half_pronicEta0]; push_cast; ring⟩
     ⟨1, by rw [phi_pronicC4_eta0]; ring⟩
     ⟨(k : ℤ) ^ 6 + 2 * (k : ℤ) ^ 4 + 3 * (k : ℤ) ^ 2 + (k : ℤ) + 1,
-      by rw [polyA_pronicC8]; ring⟩
+      by rw [polyA_pronicC8]⟩
     ⟨-((k : ℤ) + (k : ℤ) ^ 2 + (k : ℤ) ^ 4 + (k : ℤ) ^ 6),
       by dsimp only [pronicC8]; ring⟩
     (norm_pronicPsi0 k)

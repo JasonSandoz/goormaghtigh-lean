@@ -22,6 +22,45 @@ Exact statement: see `README.md`. Current state: see `STATUS.md`
   in-progress lane123_* files are never swept by the sole
   committer; stage explicit paths, never `git add -A`.
 
+## Lane129/130 friction rules (2026-12-22)
+
+- set_option doc-comment trap: `set_option ... in` between a
+  doc comment and its declaration is a parse error
+  (`unexpected token 'set_option'; expected 'lemma'`,
+  51197619657 :81:55) even though parser recovery may elaborate
+  the proof clean (EXIT:1 + std axioms + sorryAx=0 is neither
+  PASS nor math FAIL -- read the sole error). Rule: set_option-in
+  goes ABOVE the doc comment; grep generated shards for
+  doc-comment/set_option/decl adjacency before dispatch.
+  Measure: zero sole-parse-error slots.
+- Zombie != FAIL: a run whose steps completed but status stays
+  in_progress with no log/artifact (51194952623) is NO-VERDICT,
+  never FAIL/PASS and never evidence about its target; identify
+  target only from guard-line/steps (e.g. skipped Install-OAI =>
+  not assembly), quote nothing, coordinator cancels. Extends
+  SIGTERM NO-VERDICT rule below. Measure: no zombie folded as
+  an outcome.
+- Dedupe slots by target+head: before dispatching, check live/
+  recent runs for same target AND same head sha (plus kind/ref);
+  a duplicate at same target+head is not dispatched, harvest the
+  existing run instead. Same target at a new head, or after a
+  fix commit, is a new slot and says so in the lane sheet.
+  Measure: zero duplicate target+head dispatches per swarm.
+- Harvest via `gh run view <id> --log | grep -E 'RESULT|EXIT|axioms|sorryAx'`
+  (or `--log-failed`) FIRST; do not `gh run download` artifacts
+  into /tmp (ENOSPC, bulk 100s of files) when the log grep
+  settles RESULT+EXIT+axioms. Download only the named slot.log
+  extract, TMPDIR under ~/workspace, delete bulk same turn.
+  Measure: zero /tmp downloads, zero ENOSPC harvest failures.
+- Fold all five docs in one turn from one hunk set (STATUS/
+  OBLIGATIONS/plan/README/agents.md), or record which docs were
+  deliberately left stale: lane130-9 found four fold generations
+  live at once. Verify brief claims against tree+logs before
+  folding (moonshot265 UNVERIFIED in the hunk draft was LIVE
+  narrow verified by lane130-1 at head 58a1236; bridge
+  fields=5 stayed pending). Measure: no doc headline >1 swarm
+  generation behind STATUS.
+
 ## Focus rule (Jason, 2026-12-19)
 
 - Focus all efforts on closing H2. Critical path only: Branch B
