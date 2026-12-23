@@ -1,0 +1,90 @@
+ok   292_export t=19 kerDim=6 kerDimUpper=6 isoUsed=0 GRH=1
+ok   292_shapes d0=[1, 0, 1, 0, 0, 0] S=[2, 3, 433, 467, 22259, 393611657377, 362510470041896853815854444840444253302767198698173]
+ok   292_beta_denoms max_num_digits=16
+292 p=5 fac_degs=[4, 12, 21] |mu|=4 survivors 64->48
+292 p=7 fac_degs=[1, 2, 16, 18] |mu|=4 survivors 48->24
+292 p=11 fac_degs=[1, 3, 16, 17] |mu|=7 survivors 24->18
+292 p=13 fac_degs=[1, 4, 10, 11, 11] |mu|=7 survivors 18->15
+292 p=17 fac_degs=[1, 1, 2, 6, 11, 16] |mu|=11 survivors 15->6
+292 p=19 fac_degs=[1, 2, 10, 24] |mu|=6 survivors 6->5
+292 p=23 fac_degs=[3, 10, 24] |mu|=5 survivors 5->5
+292 p=29 fac_degs=[1, 1, 5, 9, 21] |mu|=14 survivors 5->5
+292 p=31 fac_degs=[6, 11, 20] |mu|=5 survivors 5->5
+292 p=37 fac_degs=[1, 9, 9, 9, 9] |mu|=7 survivors 5->4
+292 p=41 fac_degs=[1, 1, 35] |mu|=4 survivors 4->3
+292 p=43 fac_degs=[1, 2, 3, 8, 23] |mu|=16 survivors 3->3
+292 p=47 fac_degs=[1, 36] |mu|=3 survivors 3->3
+292 p=53 fac_degs=[1, 36] |mu|=3 survivors 3->3
+292 p=59 fac_degs=[2, 3, 3, 29] |mu|=9 survivors 3->3
+292 p=61 fac_degs=[11, 26] |mu|=3 survivors 3->3
+292 p=67 fac_degs=[2, 2, 33] |mu|=5 survivors 3->3
+292 p=71 fac_degs=[7, 30] |mu|=3 survivors 3->3
+292 p=73 fac_degs=[1, 3, 5, 11, 17] |mu|=15 survivors 3->3
+292 p=79 fac_degs=[1, 1, 4, 9, 22] |mu|=15 survivors 3->3
+292 p=83 fac_degs=[1, 4, 32] |mu|=5 survivors 3->3
+292 p=89 fac_degs=[2, 35] |mu|=3 survivors 3->3
+292 p=97 fac_degs=[16, 21] |mu|=3 survivors 3->3
+292 p=101 fac_degs=[3, 8, 26] |mu|=5 survivors 3->3
+292 p=103 fac_degs=[1, 2, 5, 8, 21] |mu|=17 survivors 3->3
+292 p=107 fac_degs=[3, 5, 8, 21] |mu|=9 survivors 3->3
+292 p=109 fac_degs=[1, 1, 1, 4, 4, 6, 20] |mu|=36 survivors 3->2
+292 p=113 fac_degs=[1, 1, 11, 24] |mu|=9 survivors 2->2
+292 p=127 fac_degs=[1, 3, 9, 24] |mu|=9 survivors 2->2
+292 p=131 fac_degs=[2, 10, 12, 13] |mu|=9 survivors 2->2
+292 p=137 fac_degs=[5, 15, 17] |mu|=5 survivors 2->2
+292 p=139 fac_degs=[1, 1, 2, 2, 3, 11, 17] |mu|=46 survivors 2->2
+292 p=149 fac_degs=[1, 2, 34] |mu|=5 survivors 2->2
+292 p=151 fac_degs=[3, 3, 8, 10, 13] |mu|=17 survivors 2->2
+292 p=157 fac_degs=[1, 1, 1, 4, 8, 22] |mu|=31 survivors 2->2
+292 p=163 fac_degs=[2, 3, 4, 5, 10, 13] |mu|=30 survivors 2->2
+292 p=167 fac_degs=[1, 4, 32] |mu|=5 survivors 2->2
+292 p=173 fac_degs=[1, 15, 21] |mu|=5 survivors 2->2
+292 p=179 fac_degs=[5, 6, 10, 16] |mu|=9 survivors 2->2
+292 p=181 fac_degs=[4, 8, 9, 16] |mu|=9 survivors 2->2
+292 p=191 fac_degs=[1, 1, 2, 5, 28] |mu|=17 survivors 2->2
+292 p=193 fac_degs=[1, 4, 32] |mu|=5 survivors 2->2
+292 p=197 fac_degs=[4, 13, 20] |mu|=5 survivors 2->2
+292 p=199 fac_degs=[2, 2, 3, 6, 24] |mu|=17 survivors 2->2
+292 used=44 skipped=[] survivors=[[0, 0, 0, 0, 0, 0], [1, 0, 1, 0, 0, 0]]
+292 hist=[(5, 64, 48), (7, 48, 24), (11, 24, 18), (13, 18, 15), (17, 15, 6), (19, 6, 5), (23, 5, 5), (29, 5, 5), (31, 5, 5), (37, 5, 4), (41, 4, 3), (43, 3, 3), (47, 3, 3), (53, 3, 3), (59, 3, 3), (61, 3, 3), (67, 3, 3), (71, 3, 3), (73, 3, 3), (79, 3, 3), (83, 3, 3), (89, 3, 3), (97, 3, 3), (101, 3, 3), (103, 3, 3), (107, 3, 3), (109, 3, 2), (113, 2, 2), (127, 2, 2), (131, 2, 2), (137, 2, 2), (139, 2, 2), (149, 2, 2), (151, 2, 2), (157, 2, 2), (163, 2, 2), (167, 2, 2), (173, 2, 2), (179, 2, 2), (181, 2, 2), (191, 2, 2), (193, 2, 2), (197, 2, 2), (199, 2, 2)]
+ok   292_lam7_matches_265 lam7=[[0, 0, 0, 0], [0, 1, 1, 0], [0, 1, 1, 0], [0, 1, 1, 0], [0, 0, 1, 1], [0, 0, 1, 1]]
+ok   292_mu7 mu7=[(0, 0, 0, 0), (0, 1, 1, 0), (1, 0, 0, 0), (1, 1, 0, 0)]
+ok   292_norm_indep_resultant resultant=5 det_norm=5
+ok   292_mutation_flip d0vec_mut=(0, 1, 1, 1) not in mu7
+ok   292_norm_resultant_p5 all 6 betas x all factors, resultant==det-norm
+ok   292_norm_resultant_p7 all 6 betas x all factors, resultant==det-norm
+ok   292_norm_resultant_p17 all 6 betas x all factors, resultant==det-norm
+ok   292_norm_resultant_p41 all 6 betas x all factors, resultant==det-norm
+ok   292_norm_resultant_p109 all 6 betas x all factors, resultant==det-norm
+ok   292_mu_brute_p7 brute disks mod7^2=[0, 1, 2, 5, 6] formula=[0, 1, 2, 5, 6] |mu|=4
+ok   292_mu_brute_p11 brute disks mod11^2=[0, 2, 3, 4, 5, 8, 9] formula=[0, 2, 3, 4, 5, 8, 9] |mu|=7
+292 verdict=LIVE_STRONG survivors_n=2
+293 t=5 divs=[2, 5, 10] dens_factorwise=0.180488 dens_whole=0.180488 ratio=1.000000
+293 t=12 divs=[2, 3, 4, 6, 8, 12, 24] dens_factorwise=0.218224 dens_whole=0.218224 ratio=1.000000
+293 t=18 divs=[2, 3, 4, 6, 9, 12, 18, 36] dens_factorwise=0.330545 dens_whole=0.330545 ratio=1.000000
+293 t=19 divs=[2, 19, 38] dens_factorwise=0.663907 dens_whole=0.663907 ratio=1.000000
+ok   293_density_equality ratios={5: 1.0, 12: 1.0, 18: 1.0, 19: 1.0}
+293 verdict=KILLED (identity: p not | 2t => at most one Phi_d divisible by p)
+ok   294_control_u_y norm N(f(0))=(-1)^1*Res(y,f)=1 square (sympy Res sign (-1)^{deg u deg f})
+ok   294_control_u_y_2 Res(y-2,f)=f(2) nonsquare
+294 tested=[(3, 2, False), (4, 2, False), (5, 4, True), (6, 2, False), (7, 6, True), (8, 4, False), (9, 6, False), (10, 4, False), (11, 10, False), (12, 4, False), (13, 12, False), (14, 6, True), (15, 8, False), (16, 8, False), (17, 16, False), (18, 6, False), (19, 18, True), (20, 8, False), (21, 12, False), (22, 10, False), (24, 8, False), (26, 12, False), (27, 18, False), (28, 12, False), (30, 8, False), (32, 16, False), (34, 16, False), (36, 12, False), (38, 18, True), (40, 16, False), (42, 12, False), (48, 16, False), (54, 18, False), (60, 16, False)] hits=[5, 7, 14, 19, 38]
+ok   294_delta_D0_calib delta_vec7(u=y)=[0, 1, 1, 0] == Lambda_7(d0)
+ok   294_divisor_m5 Phi_5 | v^2-f, v coeffs=[1, 2]
+294 m=5 divisor deg=4 Lambda7_delta=[0, 1, 1, 0] phi=0
+ok   294_divisor_m7 Phi_7 | v^2-f, v coeffs=[1, 2]
+294 m=7 divisor deg=6 Lambda7_delta=[0, 0, 0, 0] phi=0
+ok   294_divisor_m14 Phi_14 | v^2-f, v coeffs=[1, 0, 2, 0, 2]
+294 m=14 divisor deg=6 Lambda7_delta=[0, 0, 0, 0] phi=0
+ok   294_m19_a_minus3 f mod Phi_19 = -3
+ok   294_m19_legendre Legendre(-3/191)=-1, 191=1 mod 19,38 split => -3 nonsquare in Q(zeta_m)
+ok   294_m38_a_minus3 f mod Phi_38 = -3
+ok   294_m38_legendre Legendre(-3/191)=-1, 191=1 mod 19,38 split => -3 nonsquare in Q(zeta_m)
+294 verdict=KILLED_GAP phi={5: 0, 7: 0, 14: 0} (divisors exist m=5,7,14 but known coset; m=19,38 no divisor)
+ok   295_series_sq b[:6]=['1', '2', '0', '2', '-2', '6']
+295 P_denoms=[1] rem_deg=18 P_leading=1 P_const=3461574
+295 verdict=LIVE_BLOCKED_SINTEGRAL
+ok   296_f19_irred_mod457 own Rabin, deg37
+ok   296_separable_mod457 gcd(f,f')=1 mod457
+ok   296_mutation_reducible product of linears not irreducible
+296 verdict=KILLED (transitive Frobenius => invariant subsets empty/full only)
+RESULT lane130f 292=LIVE_STRONG survivors=2 293=KILLED 294=KILLED_GAP 295=LIVE_BLOCKED_SINTEGRAL 296=KILLED closes=0 delta_paid=t9_only promotions=0 fails=0 elapsed=33.2s EXIT:0

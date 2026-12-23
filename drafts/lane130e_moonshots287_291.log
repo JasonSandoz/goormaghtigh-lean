@@ -1,0 +1,13 @@
+287 t12 fake-Selmer pmax=2000 used=299 skipped=4 calib=299/299 missing=96 killed=92 by_e(total,killed)={'(0, 1)': [32, 30], '(1, 0)': [32, 32], '(1, 1)': [32, 30]} survivors=[[1, 1, 0, 0, 0, 1, 0], [0, 0, 1, 0, 0, 1, 0], [1, 0, 0, 1, 1, 0, 1], [1, 0, 0, 0, 1, 1, 1]] verdict=KILLED_AT_BUDGET
+288 tested=2252 empty=[] mutation_f+1_empty=18 horner_check=PASS verdict=LIVE_NEGATIVE_NO_LOCAL_OBSTRUCTION
+289 hits=[(3, 0, 1), (4, 0, 1), (5, 0, 1), (6, 0, 1), (7, 0, 1), (8, 0, 1), (9, 0, 1), (10, 0, 1), (11, 0, 1), (12, 0, 1), (13, 0, 1), (14, 0, 1), (15, 0, 1), (16, 0, 1), (17, 0, 1), (18, 0, 1), (19, 0, 1)] nontrivial=[] mutation_f+3_hits=36 verdict=KILLED_IN_BOX
+290 t=12 deg=23 transp=(41, [1, 2, 7, 13]) cycle=(17, [23]) ddf_recheck=MATCH
+290 t=15 deg=29 transp=(7, [2, 3, 11, 13]) cycle=(5, [29]) ddf_recheck=MATCH
+290 t=17 deg=33 transp=(7, [1, 2, 15, 15]) cycle=(71, [33]) ddf_recheck=MATCH
+290 t=18 deg=35 transp=(31, [2, 3, 3, 7, 9, 11]) cycle=(71, [35]) ddf_recheck=MATCH
+290 mutation_coeff5_t12=((59, [1, 1, 1, 2, 9, 9]), (3, [23])) verdict=LIVE_NEGATIVE_S
+291 irreducible_t=3..22 reducible=[] mutation_factors=2 verdict=LIVE_NEGATIVE_NO_QUAT_GENERATOR
+RESULT lane130e 287=KILLED_AT_BUDGET 288=LIVE_NEGATIVE_NO_LOCAL_OBSTRUCTION 289=KILLED_IN_BOX 290=LIVE_NEGATIVE_S 291=LIVE_NEGATIVE_NO_QUAT_GENERATOR closes=0 delta_paid=t9_only promotions=0 elapsed=63.4s
+EXIT:0
+287 t12 fake-Selmer pmax=6000 used=779 skipped=4 calib=779/779 missing=96 killed=92 by_e(total,killed)={'(0, 1)': [32, 30], '(1, 0)': [32, 32], '(1, 1)': [32, 30]} survivors=[[1, 1, 0, 0, 0, 1, 0], [0, 0, 1, 0, 0, 1, 0], [1, 0, 0, 1, 1, 0, 1], [1, 0, 0, 0, 1, 1, 1]] verdict=KILLED_AT_BUDGET
+KILLED_AT_BUDGET

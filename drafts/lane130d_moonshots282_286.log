@@ -1,0 +1,18 @@
+282 integral+unit-minor scalings per SNF(1,3) model=[[], []] mutation_diag11_pass=True recheck_vpi_det=2>0
+283 t=12 tot=200 both=32 eis=32 gauss=200 unk=0
+283 t=18 tot=200 both=30 eis=30 gauss=181 unk=1
+283 gauss_automatic=True both_eq_eis=[True, True]
+283 survival_both=62/400=0.1550 (==eisenstein-only, biquadratic adds 0)
+284 odd_ell<=101 nonbijective=[] mutation_ell2_bijective=False recheck_inv2=True
+285 t=19 bad_primes<=2000 count=2 first=[433, 467]
+285 t=18 bad_primes<=2000 count=2 first=[3, 179]
+285 t=17 bad_primes<=2000 count=0 first=[]
+285 t=3 bad_primes<=2000 count=2 first=[3, 23]
+285 recheck_gcd_match_p<=200=True
+285 gp_poldisc_t19=2^72*433*467*22259*393611657377*prime53 conductor_radical~1e72
+286 t=17 g=16 min#C(Fp) (count,p)=[(5, 5), (10, 7), (11, 11), (15, 13), (18, 17)]
+286 t=18 g=17 min#C(Fp) (count,p)=[(5, 5), (15, 7), (15, 11), (19, 17), (25, 13)]
+286 t=19 g=18 min#C(Fp) (count,p)=[(7, 5), (10, 7), (14, 11), (14, 13), (19, 17)]
+286 t=12 g=11 min#C(Fp) (count,p)=[(3, 5), (11, 11), (13, 17), (15, 7), (21, 19)]
+286 recheck_brute=True
+RESULT lane130d m282=KILLED m283=KILLED_NO_GAIN_OVER_EISENSTEIN m284=KILLED_ALL_ODD_ELL m285=KILLED_CONDUCTOR_HUGE m286=SURVIVES_GATE closes=0 delta_paid=t9_only promotions=0 EXIT:0

@@ -1,0 +1,97 @@
+CHECK deg_t17_p5 PASS
+CHECK recip_t17_p5 PASS
+CHECK separable_t17_p5 PASS
+CHECK ap_t17_p5 PASS
+CHECK deg_t18_p5 PASS
+CHECK recip_t18_p5 PASS
+CHECK separable_t18_p5 PASS
+CHECK ap_t18_p5 PASS
+CHECK deg_t19_p3 PASS
+CHECK recip_t19_p3 PASS
+CHECK separable_t19_p3 PASS
+CHECK ap_t19_p3 PASS
+CHECK deg_t19_p5 PASS
+CHECK recip_t19_p5 PASS
+CHECK separable_t19_p5 PASS
+CHECK ap_t19_p5 PASS
+CHECK deg_t19_p7 PASS
+CHECK recip_t19_p7 PASS
+CHECK separable_t19_p7 PASS
+CHECK ap_t19_p7 PASS
+CHECK deg_t19_p11 PASS
+CHECK recip_t19_p11 PASS
+CHECK separable_t19_p11 PASS
+CHECK ap_t19_p11 PASS
+CHECK deg_t19_p13 PASS
+CHECK recip_t19_p13 PASS
+CHECK separable_t19_p13 PASS
+CHECK ap_t19_p13 PASS
+CHECK deg_t7_p5 PASS
+CHECK recip_t7_p5 PASS
+CHECK separable_t7_p5 PASS
+CHECK ap_t7_p5 PASS
+CHECK count_F25_C19 PASS
+C19 p5 a_p=-1 s2=-9 #C(F25)=35 #J(F5)=6069079169472
+272 t=17 d=-3 factor_degrees_over_Qsqrt_d=[32]
+272 t=17 d=5 factor_degrees_over_Qsqrt_d=[32]
+272 t=18 d=-3 factor_degrees_over_Qsqrt_d=[34]
+272 t=18 d=5 factor_degrees_over_Qsqrt_d=[34]
+272 t=19 d=-5 factor_degrees_over_Qsqrt_d=[36]
+272 t=19 d=-3 factor_degrees_over_Qsqrt_d=[36]
+272 t=19 d=-1 factor_degrees_over_Qsqrt_d=[36]
+272 t=19 d=2 factor_degrees_over_Qsqrt_d=[36]
+272 t=19 d=3 factor_degrees_over_Qsqrt_d=[36]
+272 t=19 d=5 factor_degrees_over_Qsqrt_d=[36]
+CHECK 272_sympy_recheck_t19_d-3 PASS
+CHECK 272_synthetic_norm_splits PASS
+272 verdict=KILLED_for_tested_d
+CHECK 273_calib_ordinary PASS
+CHECK 273_calib_supersingular PASS
+CHECK 273_slope_symmetry_t17_p5 PASS
+273 t=17 p=5 p-rank=11 slopes={Fraction(0, 1): 11, Fraction(1, 2): 10, Fraction(1, 1): 11}
+CHECK 273_slope_symmetry_t18_p5 PASS
+273 t=18 p=5 p-rank=9 slopes={Fraction(0, 1): 9, Fraction(1, 4): 4, Fraction(1, 2): 8, Fraction(3, 4): 4, Fraction(1, 1): 9}
+CHECK 273_slope_symmetry_t19_p5 PASS
+CHECK 273_prank_HW_t19_p5 PASS
+273 t=19 p=5 p-rank=12 slopes={Fraction(0, 1): 12, Fraction(1, 2): 12, Fraction(1, 1): 12}
+CHECK 273_slope_symmetry_t19_p7 PASS
+CHECK 273_prank_HW_t19_p7 PASS
+273 t=19 p=7 p-rank=11 slopes={Fraction(0, 1): 11, Fraction(1, 3): 3, Fraction(1, 2): 8, Fraction(2, 3): 3, Fraction(1, 1): 11}
+CHECK 273_slope_symmetry_t19_p11 PASS
+CHECK 273_prank_HW_t19_p11 PASS
+273 t=19 p=11 p-rank=14 slopes={Fraction(0, 1): 14, Fraction(1, 2): 8, Fraction(1, 1): 14}
+273 verdict=KILLED (slope-1/2 mass at p=5,7,11: [12, 8, 8])
+274 C19 p=31 #C(Fp)=37 Coleman_bound_r>=5=66 known_points=3
+274 C19 p=37 #C(Fp)=40 Coleman_bound_r>=5=69 known_points=3
+274 C19 p=101 #C(Fp)=117 Coleman_bound_r>=5=146 known_points=3
+CHECK 274_brute_p31 PASS
+274 mutation coeff5 #C(F31)=38
+CHECK 274_mutation_differs PASS
+274 verdict=KILLED_as_standalone
+CHECK 275_deg_sum_p5_ell3 PASS
+275 C19 p=5 mod3 factor_degrees=[18, 12, 4, 1, 1] P(1)mod3=0
+CHECK 275_deg_sum_p7_ell3 PASS
+275 C19 p=7 mod3 factor_degrees=[16, 16, 4] P(1)mod3=2
+CHECK 275_deg_sum_p7_ell5 PASS
+275 C19 p=7 mod5 factor_degrees=[14, 6, 6, 3, 3, 2, 1, 1] P(1)mod5=2
+CHECK 275_deg_sum_p11_ell3 PASS
+275 C19 p=11 mod3 factor_degrees=[12, 12, 4, 4, 4] P(1)mod3=1
+CHECK 275_deg_sum_p11_ell5 PASS
+275 C19 p=11 mod5 factor_degrees=[12, 12, 3, 3, 2, 2, 2] P(1)mod5=2
+CHECK 275_deg_sum_p13_ell3 PASS
+275 C19 p=13 mod3 factor_degrees=[15, 15, 4, 2] P(1)mod3=1
+CHECK 275_deg_sum_p13_ell5 PASS
+275 C19 p=13 mod5 factor_degrees=[20, 3, 3, 3, 3, 1, 1, 1, 1] P(1)mod5=1
+CHECK 275_synthetic_split PASS
+275 verdict=KILLED max_degrees=[18, 16, 14, 12, 12, 15, 20]
+276 C19 p=3 #Sym^r(Fp) r=0..6: [1, 4, 13, 36, 105, 320, 965]
+CHECK 276_sym1_p3 PASS
+CHECK 276_sym2_p3 PASS
+276 C19 p=5 #Sym^r(Fp) r=0..6: [1, 7, 42, 234, 1204, 6152, 30990]
+CHECK 276_sym1_p5 PASS
+CHECK 276_sym2_p5 PASS
+276 calib t7 p=5 #Sym^r(F5) r=0..4: [1, 5, 30, 144, 731]
+CHECK 276_calib_sym1_t7 PASS
+276 verdict=KILLED Sym5_disks_p3=320 p5=6152 Sym6_disks_p3=965 p5=30990
+FAILURES=[]
+RESULT lane130b_moonshots272_276 m272=KILLED_tested_d m273=KILLED m274=KILLED_standalone m275=KILLED m276=KILLED closes=0 delta_paid=t9_only promotions=0 span_C19=5/6 EXIT:0
