@@ -5,8 +5,12 @@ Real: t8 saturation cert 51199570849 EXIT:0; Coleman
 lane128_4 shard 51200634426 EXIT:0; closed_small target
 51197619657 EXIT:1 sole parse error (set_option in doc
 comment), proof elaborated axioms std 3/3 sorryAx=0 --
-parse fix committed, redispatch 51200947078 in flight,
-fields 6 until EXIT:0+apply patch. 51194952623 zombie
+parse fix committed, redispatch 51200947078 EXIT:0
+axioms std 3/3 sorryAx=0 @f497984 -- closed_small_assembly
+DISCHARGED, apply patch landed BridgeInputs 6->5 in tree
+(hg/pronic_large_t/closed_small_t/curve_A/curve_B),
+post-apply bridge slot pending before quoting fields=5
+as checked. 51194952623 zombie
 NO-VERDICT cancelled. C19 sup6 w11 arm + moonshot258
 cubic trace KILLED, span 5/6. Coleman Ann: gate A(2)=1,
 unit minor genuinely absent (SNF diag(1,3), ceiling
