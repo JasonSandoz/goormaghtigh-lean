@@ -1,3 +1,24 @@
+**Lane129 fold 2026-12-22 (head `f497984`+; supersedes
+below where conflict). H2 OPEN, closes=0, judgement
+~86%/~60%, delta_paid t9 only, fields=6, promotions=0.**
+Real: t8 saturation cert 51199570849 EXIT:0; Coleman
+lane128_4 shard 51200634426 EXIT:0; closed_small target
+51197619657 EXIT:1 sole parse error (set_option in doc
+comment), proof elaborated axioms std 3/3 sorryAx=0 --
+parse fix committed, redispatch 51200947078 in flight,
+fields 6 until EXIT:0+apply patch. 51194952623 zombie
+NO-VERDICT cancelled. C19 sup6 w11 arm + moonshot258
+cubic trace KILLED, span 5/6. Coleman Ann: gate A(2)=1,
+unit minor genuinely absent (SNF diag(1,3), ceiling
+mod3^9), promotions=0. UNCHECKED shards: delta fPole
+C13 (mod hIdent+hAssembly), t14 hAgg count-fold, t18
+pi-gamma binding, pronic r2 dispatch proved-in-shard
+(label 19->16 bases), t15 sat witness, closed_small_t
+shrink 1572 cases. Lane128 delta/arch/t14/fusion/pronic
+slots EXIT:1 real Lean errors (gamma :122 type mismatch,
+C13 :11 parse, arch :291 mu synth) -- fixes owed, no
+blind redispatch. Poitou journal Jason decision owed.**
+
 **Lane127+128 fold 2026-12-22 (head `b456dad`; supersedes
 below where conflict). H2 OPEN, closes=0, nothing
 solved/uploadable, judgement ~86%/~60%, delta_paid t9 only,

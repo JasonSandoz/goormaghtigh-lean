@@ -1,0 +1,24 @@
+check ring_mult_vs_naive                   PASS 
+check norm_vs_det                          PASS 
+check planted_sqrt_m2                      PASS 
+check planted_sqrt_m5                      PASS 
+check planted_sqrt_m-3                     PASS 
+check nonsquare_theta_m2                   PASS 
+check calib_f0                             PASS 
+check calib_f1                             PASS 
+check calib_fm1                            PASS 
+check minpoly_rational                     PASS 
+check base_span_rank5                      PASS kerDim=6 base=[[1, 0, 1, 0, 0, 0], [1, 1, 0, 0, 1, 1], [0, 0, 0, 0, 1, 1], [0, 1, 1, 0, 0, 0], [1, 0, 1, 0, 0, 0], [1, 1, 0, 1, 0, 0], [1, 1, 1, 1, 1, 1]]
+check base_phi_all0                        PASS 
+check sieve_mask_contains_origin           PASS 
+[   10.1s] field m=-3 survivors=1585 exact_hits=1 calib_cum=1 genuine_cum=0
+[   10.7s] field m=-2 survivors=1639 exact_hits=1 calib_cum=2 genuine_cum=0
+[   11.3s] field m=2 survivors=1639 exact_hits=1 calib_cum=3 genuine_cum=0
+[   12.1s] field m=3 survivors=1585 exact_hits=1 calib_cum=4 genuine_cum=0
+[   13.2s] field m=5 survivors=2130 exact_hits=1 calib_cum=5 genuine_cum=0
+[   14.0s] field m=7 survivors=2593 exact_hits=1 calib_cum=6 genuine_cum=0
+[   14.9s] field m=10 survivors=1838 exact_hits=1 calib_cum=7 genuine_cum=0
+[   15.5s] field m=19 survivors=1606 exact_hits=1 calib_cum=8 genuine_cum=0
+check calib_a0_every_field                 PASS [(-3, 0), (-2, 0), (2, 0), (3, 0), (5, 0), (7, 0), (10, 0), (19, 0)]
+RESULT moonshot258 fields=8 grid=161 tested=33386248 sieve_survivors=14615 norm_square=8 calib_hits=8 genuine_hits=0 genuine_phi1=0 span=5/6->5/6 verdict=KILLED isoUsed=0 kerDimUpper=6 delta_paid=0 closes=0 grh=1
+EXIT:0 elapsed=15.5s
