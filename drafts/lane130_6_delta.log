@@ -1,0 +1,39 @@
+PASS sum_gC13=8515
+PASS R0_gC13=461955
+PASS trapNat_c13=72505225
+PASS trapNat=(sum g)^2
+PASS trapValue=1115465/28428
+PASS poleTerm=1115465/3638784
+PASS general trap identity + piece FTC + endpoint (200 cases)
+PASS fRat0 C13 = 1
+PASS fRat all >=0 C13
+PASS margin-12archUpper=11116962729/194068480000
+PASS 12archUpper+allowance=margin
+PASS allowance>0
+PASS mutation rejected: trap+1
+PASS mutation rejected: plateau64 trap
+PASS mutation rejected: h=1 trapValue
+PASS mutation rejected: piece factor h(a+b) no /2
+PASS mutation rejected: allowance+1/1000 still = residual
+PASS mutation rejected: margin numerator+1
+PASS mutation rejected: pole d=256
+PASS mutation rejected: sum_g+1 pole
+PASS lane130_6_delta.lean no sorry/admit/native_decide
+PASS lane130_6_delta.lean no repo imports
+INFO lane130_6_delta.lean lines=394 theorems=['autocorr_zero', 'fRat_zero', 'fRat_nonneg', 'fStep_zero_eq_one', 'fStep_nonneg', 'fStep_eq_affine_on_closed_piece', 'integral_fStep_piece', 'sum_integral_fStep_piece', 'hAssembly_c13_of_sum', 'fPole_c13_of_hIdent', 'hIdent_of_pointwise', 'false_of_joint_budget', 'c13_m1_allowance', 'c13_m1_allowance_exact_arch'] axiom_prints=13 sha256=a1085be8572166747d6854358315e67dea3d283cf8b7a0ed1b09ea7acdc99028
+PASS lane130_6_delta.lean axiom prints >= theorems-2
+PASS lane130_6_delta_assembly.lean no sorry/admit/native_decide
+PASS lane130_6_delta_assembly.lean no repo imports
+INFO lane130_6_delta_assembly.lean lines=275 theorems=['autocorr_eq_zero_of_le', 'fStep_eq_zero_of_ge', 'fStep_eq_affine_on_closed_piece', 'intervalIntegrable_fStep_piece', 'integral_fStep_zero_to', 'integral_fStep_Ioi_eq_sum', 'hSum_c13'] axiom_prints=6 sha256=16d4c509411f9af38db4300fb282b991a706ce19abb6169387789baded92d180
+PASS lane130_6_delta_assembly.lean axiom prints >= theorems-2
+PASS main has integral_fStep_piece
+PASS main has hAssembly_c13_of_sum
+PASS main has fPole_c13_of_hIdent
+PASS main has hIdent_of_pointwise
+PASS main has c13_m1_allowance
+PASS main has fStep_nonneg
+PASS main has fStep_eq_affine_on_closed_piece
+PASS assembly has integral_fStep_Ioi_eq_sum
+PASS assembly has hSum_c13
+RESULT lane130_6_delta checks=35 fails=0 mutations_rejected=8/8 delta_paid=t9_only closes=0
+EXIT:0

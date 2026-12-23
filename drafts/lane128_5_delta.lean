@@ -118,8 +118,11 @@ theorem log_twentyone_le :
       ≤ (27182818283 / 10000000000 : ℝ) ^ 3
         * (1045536177027 / 1000000000000 : ℝ) := by
     norm_num
+  -- exp_one_gt_d9 is stated with the decimal literal
+  -- 2.7182818283, not defeq to the fraction; norm_num bridges.
   have hexp1 : (27182818283 / 10000000000 : ℝ)
-      ≤ Real.exp 1 := le_of_lt Real.exp_one_gt_d9
+      ≤ Real.exp 1 :=
+    le_trans (by norm_num) (le_of_lt Real.exp_one_gt_d9)
   have hmul : (27182818283 / 10000000000 : ℝ) ^ 3
         * (1045536177027 / 1000000000000 : ℝ)
       ≤ Real.exp 1 ^ 3 * Real.exp (4453 / 100000 : ℝ) := by

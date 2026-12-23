@@ -38,6 +38,9 @@
 -- are not importable in a slot, so identification at
 -- assembly is by shape, as with lane126_2 / lane127_7.
 import Mathlib.MeasureTheory.Integral.Bochner.Set
+-- Lebesgue.Basic provides the MeasureSpace ℝ instance;
+-- without it IntegrableOn/∫ μ autoparam synthesis fails.
+import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum

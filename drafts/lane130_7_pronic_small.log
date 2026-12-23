@@ -1,0 +1,45 @@
+bridge_fields= ['hg', 'pronic_large_t', 'closed_small_t', 'curve_A', 'curve_B']
+PASS fields5_exact
+PASS closed_small_assembly_discharged_in_bridge
+PASS no_rawSol_uses_pronic_and_closed_small_t
+cases=1572 uncovered= 0 first_kill= {11: 858, 17: 407, 23: 174, 53: 59, 67: 46, 79: 19, 83: 9}
+PASS finite_kill_1572_uncovered0
+mutation_drop_11_uncovered=4
+PASS mutation_drop_11
+mutation_drop_17_uncovered=15
+PASS mutation_drop_17
+mutation_drop_23_uncovered=9
+PASS mutation_drop_23
+mutation_drop_53_uncovered=8
+PASS mutation_drop_53
+mutation_drop_67_uncovered=13
+PASS mutation_drop_67
+mutation_drop_79_uncovered=8
+PASS mutation_drop_79
+mutation_drop_83_uncovered=9
+PASS mutation_drop_83
+PASS anchor:'# lane129-9 assembly: shrink `BridgeInpu'
+PASS anchor:'Audit (detail `drafts/lane129_9_assembly'
+PASS anchor:'`drafts/lane129_9_assembly.py`.'
+PASS anchor:'the field count: `BridgeInputsShrunk` st'
+PASS anchor:'namespace Lane129Assembly'
+PASS anchor:'/-- The six `BridgeInputs` fields with `'
+PASS anchor:'  closed_small_assembly : ∀ s : RawSol, '
+PASS anchor:'  closed_small_assembly := H.closed_smal'
+PASS anchor:'all six fields (one shrunk)'
+PASS anchor:'end Lane129Assembly'
+PASS no_closed_small_assembly_token
+PASS no_sorry_admit_native
+shrunk_fields= ['hg', 'pronic_large_t', 'closed_small_t_shrunk', 'curve_A', 'curve_B']
+PASS shrunk5_exact
+PASS verbatim:hg : Global Shape.Local
+PASS verbatim:pronic_large_t : ∀ s : RawSol,
+PASS verbatim:curve_A : ∀ s : RawSol, s.y % 
+PASS verbatim:82 / 10 ≤ Real.log s.y →
+PASS axioms_x3
+wrote drafts/lane130_7_pronic_small.lean bytes= 5303
+bridge_repo_closure= ['h2_closed_small_52.lean', 'h2_free_kills.lean', 'h2_frontier_62_to_2000_rq.lean', 'h2_real_quad_theory1.lean', 'h2_small_unit_and_squares.lean', 'h2_spectral_bridge_full.lean', 'h2_t20_t21_finite.lean', 'h2_t22_y4096_ext.lean', 'h2_trackB_closed.lean', 'h2_trackB_engine.lean', 'h2_trackB_helpers.lean', 'h2_trackB_ruleB.lean', 'h2_y_mod4_eq2_kill.lean', 'h2_zone5_cuts_and_nagell.lean', 'hensel_split.lean', 'qadic_aligned_jay.lean', 'quad_ideal_bridge.lean', 'small_bases_3_4_7.lean']
+PASS card18_covers_closure
+PASS card_all_exist
+card_extra_vs_closure= []
+RESULT lane130_7 mirror PASS
