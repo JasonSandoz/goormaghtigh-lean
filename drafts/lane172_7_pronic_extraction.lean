@@ -1,4 +1,36 @@
+-- fix11_4 fixed copy of drafts/lane172_7_pronic_extraction.lean (slot11,
+-- log drafts/pronic_all13_slot11.log EXIT:1), UNCHECKED, no Lean run here.
+-- Fixes: Nonempty wraps on every BlockPos/BlockNeg/MixedPosData/
+-- MixedNegData Or-disjunct (Type, not Prop; slot9/10 PASS pattern),
+-- rcases ⟨_⟩ unwraps + Or.inl ⟨mixedPos_of_blocks ..⟩ / ⟨_.swap⟩,
+-- 6x drop '; ring' where rw [<- hprod] closes by rfl (No goals),
+-- doc-comment -> plain comment before `set_option .. in`.
+-- No theorem is Type-valued after wrapping (all Prop) and no
+-- Exists->Type obtain occurs, so no noncomputable def /
+-- indefiniteDescription conversion applies. Statements preserved
+-- modulo Nonempty wraps; 7 axiom prints (ax7) unchanged.
+-- Same namespace as canonical: do not co-import. See fix11_4_diff.md.
+
+/- AUDIT6 lane4 fixed copy of drafts/lane172_7_pronic_extraction.lean
+(byte-identical to lane194_2 fixed copy at audit time), UNCHECKED.
+Fixes only: (1) binder commas removed, assemble3/assemble4
+{y x t q1 q2 q3 : Nat} form (Lean binder syntax has no commas);
+(2) unitBlockPos/Neg parenthesised at 4 sites (lines 87/94/103/118
+of source): unparenthesised `mixedPos_of_blocks ht hsol POS
+unitBlockNeg y x t` parses y x t as extra arguments to
+mixedPos_of_blocks, not to unitBlockNeg. Statements, tables,
+decides, axiom prints unchanged. Same namespace as source:
+do not co-import. Inherited dep failure via lane180x_7 unchanged.
+See drafts/audit6_4_pronic_slot11.md. -/
+
 import drafts.lane180x_7_pronic_extraction_supplier
+
+/- lane194_2 fixed copy of lane172_7 (slot11), UNCHECKED: 19 table
+decides -> set_option maxRecDepth 10000 + decide +kernel; 104 bare
+norm_num (Prime p / 1 <= e) -> decide +kernel. Statements and axiom
+prints unchanged (revert = source bytes). Same namespace as canonical:
+do not co-import. Inherited dep failure (lane128_8/lane170_7 via
+lane180x_7 -> lane171_7) is NOT fixed by this copy. -/
 
 /-!
 # lane172_7 pronic extraction statement: H1 discharged, H2 reduced to remainder kills (UNCHECKED)
@@ -70,45 +102,45 @@ def MixedNegData.swap {y S T x t : ℕ} (h : MixedNegData y S T x t) :
     MixedPosData y T S x t :=
   ⟨h.ht, h.hsol, h.CB, h.CA, h.hCBp, h.hCBc, h.hCAp, h.hCAc, h.hB, h.hA⟩
 
-theorem assemble3 {y x t q1, q2, q3 : ℕ} (ht : 2 ≤ t)
+theorem assemble3 {y x t q1 q2 q3 : ℕ} (ht : 2 ≤ t)
     (hsol : ((y : ℤ) - 1) * (2 * (x : ℤ) + 1) ^ 2 + (3 * (y : ℤ) + 1)
         = 4 * (y : ℤ) ^ (2 * t))
-    (hprod : ((q1 * q2) * q3) = y) (hd1 : q1 ∣ y) (hd2 : q2 ∣ y) (hd3 : q3 ∣ y) (h12 : Nat.Coprime q1 q2) (h13 : Nat.Coprime q1 q3) (h23 : Nat.Coprime q2 q3) (hb1 : BlockPos y q1 x t ∨ BlockNeg y q1 x t) (hb2 : BlockPos y q2 x t ∨ BlockNeg y q2 x t) (hb3 : BlockPos y q3 x t ∨ BlockNeg y q3 x t) :
+    (hprod : ((q1 * q2) * q3) = y) (hd1 : q1 ∣ y) (hd2 : q2 ∣ y) (hd3 : q3 ∣ y) (h12 : Nat.Coprime q1 q2) (h13 : Nat.Coprime q1 q3) (h23 : Nat.Coprime q2 q3) (hb1 : Nonempty (BlockPos y q1 x t) ∨ Nonempty (BlockNeg y q1 x t)) (hb2 : Nonempty (BlockPos y q2 x t) ∨ Nonempty (BlockNeg y q2 x t)) (hb3 : Nonempty (BlockPos y q3 x t) ∨ Nonempty (BlockNeg y q3 x t)) :
     ∃ S T, S * T = y ∧ Nat.Coprime S T ∧
-      (MixedPosData y S T x t ∨ MixedNegData y S T x t) := by
-  rcases hb1 with b1 | b1 <;> rcases hb2 with b2 | b2 <;> rcases hb3 with b3 | b3
-  · exact ⟨((q1 * q2) * q3), 1, by rw [← hprod]; ring, (Nat.coprime_one_right _), Or.inl (mixedPos_of_blocks ht hsol (combine_pos (by omega) (⟨q3, by rw [← hprod]; ring⟩ : (q1 * q2) ∣ y) hd3 ((h13).mul_left (h23)).isCoprime (combine_pos (by omega) hd1 hd2 (h12).isCoprime b1 b2) b3) unitBlockNeg y x t)⟩
-  · exact ⟨(q1 * q2), q3, by rw [← hprod]; ring, ((h13).mul_left (h23)), Or.inl (mixedPos_of_blocks ht hsol (combine_pos (by omega) hd1 hd2 (h12).isCoprime b1 b2) b3)⟩
-  · exact ⟨(q1 * q3), q2, by rw [← hprod]; ring, ((h12).mul_left (h23.symm)), Or.inl (mixedPos_of_blocks ht hsol (combine_pos (by omega) hd1 hd3 (h13).isCoprime b1 b3) b2)⟩
-  · exact ⟨q1, (q2 * q3), by rw [← hprod]; ring, (((h12.symm).mul_left (h13.symm)).symm), Or.inl (mixedPos_of_blocks ht hsol b1 (combine_neg (by omega) hd2 hd3 (h23).isCoprime b2 b3))⟩
-  · exact ⟨(q2 * q3), q1, by rw [← hprod]; ring, ((h12.symm).mul_left (h13.symm)), Or.inl (mixedPos_of_blocks ht hsol (combine_pos (by omega) hd2 hd3 (h23).isCoprime b2 b3) b1)⟩
-  · exact ⟨q2, (q1 * q3), by rw [← hprod]; ring, (((h12).mul_left (h23.symm)).symm), Or.inl (mixedPos_of_blocks ht hsol b2 (combine_neg (by omega) hd1 hd3 (h13).isCoprime b1 b3))⟩
-  · exact ⟨q3, (q1 * q2), by rw [← hprod]; ring, (((h13).mul_left (h23)).symm), Or.inl (mixedPos_of_blocks ht hsol b3 (combine_neg (by omega) hd1 hd2 (h12).isCoprime b1 b2))⟩
-  · exact ⟨1, ((q1 * q2) * q3), by rw [← hprod]; ring, (Nat.coprime_one_left _), Or.inl (mixedPos_of_blocks ht hsol unitBlockPos y x t (combine_neg (by omega) (⟨q3, by rw [← hprod]; ring⟩ : (q1 * q2) ∣ y) hd3 ((h13).mul_left (h23)).isCoprime (combine_neg (by omega) hd1 hd2 (h12).isCoprime b1 b2) b3))⟩
+      (Nonempty (MixedPosData y S T x t) ∨ Nonempty (MixedNegData y S T x t)) := by
+  rcases hb1 with b1 | b1 <;> rcases hb2 with b2 | b2 <;> rcases hb3 with b3 | b3 <;> obtain ⟨b1⟩ := b1 <;> obtain ⟨b2⟩ := b2 <;> obtain ⟨b3⟩ := b3
+  · exact ⟨((q1 * q2) * q3), 1, by rw [← hprod]; ring, (Nat.coprime_one_right _), Or.inl ⟨mixedPos_of_blocks ht hsol (combine_pos (by omega) (⟨q3, by rw [← hprod]⟩ : (q1 * q2) ∣ y) hd3 ((h13).mul_left (h23)).isCoprime (combine_pos (by omega) hd1 hd2 (h12).isCoprime b1 b2) b3) (unitBlockNeg y x t)⟩⟩
+  · exact ⟨(q1 * q2), q3, by rw [← hprod], ((h13).mul_left (h23)), Or.inl ⟨mixedPos_of_blocks ht hsol (combine_pos (by omega) hd1 hd2 (h12).isCoprime b1 b2) b3⟩⟩
+  · exact ⟨(q1 * q3), q2, by rw [← hprod]; ring, ((h12).mul_left (h23.symm)), Or.inl ⟨mixedPos_of_blocks ht hsol (combine_pos (by omega) hd1 hd3 (h13).isCoprime b1 b3) b2⟩⟩
+  · exact ⟨q1, (q2 * q3), by rw [← hprod]; ring, (((h12.symm).mul_left (h13.symm)).symm), Or.inl ⟨mixedPos_of_blocks ht hsol b1 (combine_neg (by omega) hd2 hd3 (h23).isCoprime b2 b3)⟩⟩
+  · exact ⟨(q2 * q3), q1, by rw [← hprod]; ring, ((h12.symm).mul_left (h13.symm)), Or.inl ⟨mixedPos_of_blocks ht hsol (combine_pos (by omega) hd2 hd3 (h23).isCoprime b2 b3) b1⟩⟩
+  · exact ⟨q2, (q1 * q3), by rw [← hprod]; ring, (((h12).mul_left (h23.symm)).symm), Or.inl ⟨mixedPos_of_blocks ht hsol b2 (combine_neg (by omega) hd1 hd3 (h13).isCoprime b1 b3)⟩⟩
+  · exact ⟨q3, (q1 * q2), by rw [← hprod]; ring, (((h13).mul_left (h23)).symm), Or.inl ⟨mixedPos_of_blocks ht hsol b3 (combine_neg (by omega) hd1 hd2 (h12).isCoprime b1 b2)⟩⟩
+  · exact ⟨1, ((q1 * q2) * q3), by rw [← hprod]; ring, (Nat.coprime_one_left _), Or.inl ⟨mixedPos_of_blocks ht hsol (unitBlockPos y x t) (combine_neg (by omega) (⟨q3, by rw [← hprod]⟩ : (q1 * q2) ∣ y) hd3 ((h13).mul_left (h23)).isCoprime (combine_neg (by omega) hd1 hd2 (h12).isCoprime b1 b2) b3)⟩⟩
 
-theorem assemble4 {y x t q1, q2, q3, q4 : ℕ} (ht : 2 ≤ t)
+theorem assemble4 {y x t q1 q2 q3 q4 : ℕ} (ht : 2 ≤ t)
     (hsol : ((y : ℤ) - 1) * (2 * (x : ℤ) + 1) ^ 2 + (3 * (y : ℤ) + 1)
         = 4 * (y : ℤ) ^ (2 * t))
-    (hprod : (((q1 * q2) * q3) * q4) = y) (hd1 : q1 ∣ y) (hd2 : q2 ∣ y) (hd3 : q3 ∣ y) (hd4 : q4 ∣ y) (h12 : Nat.Coprime q1 q2) (h13 : Nat.Coprime q1 q3) (h14 : Nat.Coprime q1 q4) (h23 : Nat.Coprime q2 q3) (h24 : Nat.Coprime q2 q4) (h34 : Nat.Coprime q3 q4) (hb1 : BlockPos y q1 x t ∨ BlockNeg y q1 x t) (hb2 : BlockPos y q2 x t ∨ BlockNeg y q2 x t) (hb3 : BlockPos y q3 x t ∨ BlockNeg y q3 x t) (hb4 : BlockPos y q4 x t ∨ BlockNeg y q4 x t) :
+    (hprod : (((q1 * q2) * q3) * q4) = y) (hd1 : q1 ∣ y) (hd2 : q2 ∣ y) (hd3 : q3 ∣ y) (hd4 : q4 ∣ y) (h12 : Nat.Coprime q1 q2) (h13 : Nat.Coprime q1 q3) (h14 : Nat.Coprime q1 q4) (h23 : Nat.Coprime q2 q3) (h24 : Nat.Coprime q2 q4) (h34 : Nat.Coprime q3 q4) (hb1 : Nonempty (BlockPos y q1 x t) ∨ Nonempty (BlockNeg y q1 x t)) (hb2 : Nonempty (BlockPos y q2 x t) ∨ Nonempty (BlockNeg y q2 x t)) (hb3 : Nonempty (BlockPos y q3 x t) ∨ Nonempty (BlockNeg y q3 x t)) (hb4 : Nonempty (BlockPos y q4 x t) ∨ Nonempty (BlockNeg y q4 x t)) :
     ∃ S T, S * T = y ∧ Nat.Coprime S T ∧
-      (MixedPosData y S T x t ∨ MixedNegData y S T x t) := by
-  rcases hb1 with b1 | b1 <;> rcases hb2 with b2 | b2 <;> rcases hb3 with b3 | b3 <;> rcases hb4 with b4 | b4
-  · exact ⟨(((q1 * q2) * q3) * q4), 1, by rw [← hprod]; ring, (Nat.coprime_one_right _), Or.inl (mixedPos_of_blocks ht hsol (combine_pos (by omega) (⟨q4, by rw [← hprod]; ring⟩ : ((q1 * q2) * q3) ∣ y) hd4 (((h14).mul_left (h24)).mul_left (h34)).isCoprime (combine_pos (by omega) (⟨(q3 * q4), by rw [← hprod]; ring⟩ : (q1 * q2) ∣ y) hd3 ((h13).mul_left (h23)).isCoprime (combine_pos (by omega) hd1 hd2 (h12).isCoprime b1 b2) b3) b4) unitBlockNeg y x t)⟩
-  · exact ⟨((q1 * q2) * q3), q4, by rw [← hprod]; ring, (((h14).mul_left (h24)).mul_left (h34)), Or.inl (mixedPos_of_blocks ht hsol (combine_pos (by omega) (⟨(q3 * q4), by rw [← hprod]; ring⟩ : (q1 * q2) ∣ y) hd3 ((h13).mul_left (h23)).isCoprime (combine_pos (by omega) hd1 hd2 (h12).isCoprime b1 b2) b3) b4)⟩
-  · exact ⟨((q1 * q2) * q4), q3, by rw [← hprod]; ring, (((h13).mul_left (h23)).mul_left (h34.symm)), Or.inl (mixedPos_of_blocks ht hsol (combine_pos (by omega) (⟨(q3 * q4), by rw [← hprod]; ring⟩ : (q1 * q2) ∣ y) hd4 ((h14).mul_left (h24)).isCoprime (combine_pos (by omega) hd1 hd2 (h12).isCoprime b1 b2) b4) b3)⟩
-  · exact ⟨(q1 * q2), (q3 * q4), by rw [← hprod]; ring, ((((h13.symm).mul_left (h14.symm)).symm).mul_left (((h23.symm).mul_left (h24.symm)).symm)), Or.inl (mixedPos_of_blocks ht hsol (combine_pos (by omega) hd1 hd2 (h12).isCoprime b1 b2) (combine_neg (by omega) hd3 hd4 (h34).isCoprime b3 b4))⟩
-  · exact ⟨((q1 * q3) * q4), q2, by rw [← hprod]; ring, (((h12).mul_left (h23.symm)).mul_left (h24.symm)), Or.inl (mixedPos_of_blocks ht hsol (combine_pos (by omega) (⟨(q2 * q4), by rw [← hprod]; ring⟩ : (q1 * q3) ∣ y) hd4 ((h14).mul_left (h34)).isCoprime (combine_pos (by omega) hd1 hd3 (h13).isCoprime b1 b3) b4) b2)⟩
-  · exact ⟨(q1 * q3), (q2 * q4), by rw [← hprod]; ring, ((((h12.symm).mul_left (h14.symm)).symm).mul_left (((h23).mul_left (h34.symm)).symm)), Or.inl (mixedPos_of_blocks ht hsol (combine_pos (by omega) hd1 hd3 (h13).isCoprime b1 b3) (combine_neg (by omega) hd2 hd4 (h24).isCoprime b2 b4))⟩
-  · exact ⟨(q1 * q4), (q2 * q3), by rw [← hprod]; ring, ((((h12.symm).mul_left (h13.symm)).symm).mul_left (((h24).mul_left (h34)).symm)), Or.inl (mixedPos_of_blocks ht hsol (combine_pos (by omega) hd1 hd4 (h14).isCoprime b1 b4) (combine_neg (by omega) hd2 hd3 (h23).isCoprime b2 b3))⟩
-  · exact ⟨q1, ((q2 * q3) * q4), by rw [← hprod]; ring, ((((h12.symm).mul_left (h13.symm)).mul_left (h14.symm)).symm), Or.inl (mixedPos_of_blocks ht hsol b1 (combine_neg (by omega) (⟨(q1 * q4), by rw [← hprod]; ring⟩ : (q2 * q3) ∣ y) hd4 ((h24).mul_left (h34)).isCoprime (combine_neg (by omega) hd2 hd3 (h23).isCoprime b2 b3) b4))⟩
-  · exact ⟨((q2 * q3) * q4), q1, by rw [← hprod]; ring, (((h12.symm).mul_left (h13.symm)).mul_left (h14.symm)), Or.inl (mixedPos_of_blocks ht hsol (combine_pos (by omega) (⟨(q1 * q4), by rw [← hprod]; ring⟩ : (q2 * q3) ∣ y) hd4 ((h24).mul_left (h34)).isCoprime (combine_pos (by omega) hd2 hd3 (h23).isCoprime b2 b3) b4) b1)⟩
-  · exact ⟨(q2 * q3), (q1 * q4), by rw [← hprod]; ring, ((((h12).mul_left (h24.symm)).symm).mul_left (((h13).mul_left (h34.symm)).symm)), Or.inl (mixedPos_of_blocks ht hsol (combine_pos (by omega) hd2 hd3 (h23).isCoprime b2 b3) (combine_neg (by omega) hd1 hd4 (h14).isCoprime b1 b4))⟩
-  · exact ⟨(q2 * q4), (q1 * q3), by rw [← hprod]; ring, ((((h12).mul_left (h23.symm)).symm).mul_left (((h14).mul_left (h34)).symm)), Or.inl (mixedPos_of_blocks ht hsol (combine_pos (by omega) hd2 hd4 (h24).isCoprime b2 b4) (combine_neg (by omega) hd1 hd3 (h13).isCoprime b1 b3))⟩
-  · exact ⟨q2, ((q1 * q3) * q4), by rw [← hprod]; ring, ((((h12).mul_left (h23.symm)).mul_left (h24.symm)).symm), Or.inl (mixedPos_of_blocks ht hsol b2 (combine_neg (by omega) (⟨(q2 * q4), by rw [← hprod]; ring⟩ : (q1 * q3) ∣ y) hd4 ((h14).mul_left (h34)).isCoprime (combine_neg (by omega) hd1 hd3 (h13).isCoprime b1 b3) b4))⟩
-  · exact ⟨(q3 * q4), (q1 * q2), by rw [← hprod]; ring, ((((h13).mul_left (h23)).symm).mul_left (((h14).mul_left (h24)).symm)), Or.inl (mixedPos_of_blocks ht hsol (combine_pos (by omega) hd3 hd4 (h34).isCoprime b3 b4) (combine_neg (by omega) hd1 hd2 (h12).isCoprime b1 b2))⟩
-  · exact ⟨q3, ((q1 * q2) * q4), by rw [← hprod]; ring, ((((h13).mul_left (h23)).mul_left (h34.symm)).symm), Or.inl (mixedPos_of_blocks ht hsol b3 (combine_neg (by omega) (⟨(q3 * q4), by rw [← hprod]; ring⟩ : (q1 * q2) ∣ y) hd4 ((h14).mul_left (h24)).isCoprime (combine_neg (by omega) hd1 hd2 (h12).isCoprime b1 b2) b4))⟩
-  · exact ⟨q4, ((q1 * q2) * q3), by rw [← hprod]; ring, ((((h14).mul_left (h24)).mul_left (h34)).symm), Or.inl (mixedPos_of_blocks ht hsol b4 (combine_neg (by omega) (⟨(q3 * q4), by rw [← hprod]; ring⟩ : (q1 * q2) ∣ y) hd3 ((h13).mul_left (h23)).isCoprime (combine_neg (by omega) hd1 hd2 (h12).isCoprime b1 b2) b3))⟩
-  · exact ⟨1, (((q1 * q2) * q3) * q4), by rw [← hprod]; ring, (Nat.coprime_one_left _), Or.inl (mixedPos_of_blocks ht hsol unitBlockPos y x t (combine_neg (by omega) (⟨q4, by rw [← hprod]; ring⟩ : ((q1 * q2) * q3) ∣ y) hd4 (((h14).mul_left (h24)).mul_left (h34)).isCoprime (combine_neg (by omega) (⟨(q3 * q4), by rw [← hprod]; ring⟩ : (q1 * q2) ∣ y) hd3 ((h13).mul_left (h23)).isCoprime (combine_neg (by omega) hd1 hd2 (h12).isCoprime b1 b2) b3) b4))⟩
+      (Nonempty (MixedPosData y S T x t) ∨ Nonempty (MixedNegData y S T x t)) := by
+  rcases hb1 with b1 | b1 <;> rcases hb2 with b2 | b2 <;> rcases hb3 with b3 | b3 <;> rcases hb4 with b4 | b4 <;> obtain ⟨b1⟩ := b1 <;> obtain ⟨b2⟩ := b2 <;> obtain ⟨b3⟩ := b3 <;> obtain ⟨b4⟩ := b4
+  · exact ⟨(((q1 * q2) * q3) * q4), 1, by rw [← hprod]; ring, (Nat.coprime_one_right _), Or.inl ⟨mixedPos_of_blocks ht hsol (combine_pos (by omega) (⟨q4, by rw [← hprod]⟩ : ((q1 * q2) * q3) ∣ y) hd4 (((h14).mul_left (h24)).mul_left (h34)).isCoprime (combine_pos (by omega) (⟨(q3 * q4), by rw [← hprod]; ring⟩ : (q1 * q2) ∣ y) hd3 ((h13).mul_left (h23)).isCoprime (combine_pos (by omega) hd1 hd2 (h12).isCoprime b1 b2) b3) b4) (unitBlockNeg y x t)⟩⟩
+  · exact ⟨((q1 * q2) * q3), q4, by rw [← hprod], (((h14).mul_left (h24)).mul_left (h34)), Or.inl ⟨mixedPos_of_blocks ht hsol (combine_pos (by omega) (⟨(q3 * q4), by rw [← hprod]; ring⟩ : (q1 * q2) ∣ y) hd3 ((h13).mul_left (h23)).isCoprime (combine_pos (by omega) hd1 hd2 (h12).isCoprime b1 b2) b3) b4⟩⟩
+  · exact ⟨((q1 * q2) * q4), q3, by rw [← hprod]; ring, (((h13).mul_left (h23)).mul_left (h34.symm)), Or.inl ⟨mixedPos_of_blocks ht hsol (combine_pos (by omega) (⟨(q3 * q4), by rw [← hprod]; ring⟩ : (q1 * q2) ∣ y) hd4 ((h14).mul_left (h24)).isCoprime (combine_pos (by omega) hd1 hd2 (h12).isCoprime b1 b2) b4) b3⟩⟩
+  · exact ⟨(q1 * q2), (q3 * q4), by rw [← hprod]; ring, ((((h13.symm).mul_left (h14.symm)).symm).mul_left (((h23.symm).mul_left (h24.symm)).symm)), Or.inl ⟨mixedPos_of_blocks ht hsol (combine_pos (by omega) hd1 hd2 (h12).isCoprime b1 b2) (combine_neg (by omega) hd3 hd4 (h34).isCoprime b3 b4)⟩⟩
+  · exact ⟨((q1 * q3) * q4), q2, by rw [← hprod]; ring, (((h12).mul_left (h23.symm)).mul_left (h24.symm)), Or.inl ⟨mixedPos_of_blocks ht hsol (combine_pos (by omega) (⟨(q2 * q4), by rw [← hprod]; ring⟩ : (q1 * q3) ∣ y) hd4 ((h14).mul_left (h34)).isCoprime (combine_pos (by omega) hd1 hd3 (h13).isCoprime b1 b3) b4) b2⟩⟩
+  · exact ⟨(q1 * q3), (q2 * q4), by rw [← hprod]; ring, ((((h12.symm).mul_left (h14.symm)).symm).mul_left (((h23).mul_left (h34.symm)).symm)), Or.inl ⟨mixedPos_of_blocks ht hsol (combine_pos (by omega) hd1 hd3 (h13).isCoprime b1 b3) (combine_neg (by omega) hd2 hd4 (h24).isCoprime b2 b4)⟩⟩
+  · exact ⟨(q1 * q4), (q2 * q3), by rw [← hprod]; ring, ((((h12.symm).mul_left (h13.symm)).symm).mul_left (((h24).mul_left (h34)).symm)), Or.inl ⟨mixedPos_of_blocks ht hsol (combine_pos (by omega) hd1 hd4 (h14).isCoprime b1 b4) (combine_neg (by omega) hd2 hd3 (h23).isCoprime b2 b3)⟩⟩
+  · exact ⟨q1, ((q2 * q3) * q4), by rw [← hprod]; ring, ((((h12.symm).mul_left (h13.symm)).mul_left (h14.symm)).symm), Or.inl ⟨mixedPos_of_blocks ht hsol b1 (combine_neg (by omega) (⟨(q1 * q4), by rw [← hprod]; ring⟩ : (q2 * q3) ∣ y) hd4 ((h24).mul_left (h34)).isCoprime (combine_neg (by omega) hd2 hd3 (h23).isCoprime b2 b3) b4)⟩⟩
+  · exact ⟨((q2 * q3) * q4), q1, by rw [← hprod]; ring, (((h12.symm).mul_left (h13.symm)).mul_left (h14.symm)), Or.inl ⟨mixedPos_of_blocks ht hsol (combine_pos (by omega) (⟨(q1 * q4), by rw [← hprod]; ring⟩ : (q2 * q3) ∣ y) hd4 ((h24).mul_left (h34)).isCoprime (combine_pos (by omega) hd2 hd3 (h23).isCoprime b2 b3) b4) b1⟩⟩
+  · exact ⟨(q2 * q3), (q1 * q4), by rw [← hprod]; ring, ((((h12).mul_left (h24.symm)).symm).mul_left (((h13).mul_left (h34.symm)).symm)), Or.inl ⟨mixedPos_of_blocks ht hsol (combine_pos (by omega) hd2 hd3 (h23).isCoprime b2 b3) (combine_neg (by omega) hd1 hd4 (h14).isCoprime b1 b4)⟩⟩
+  · exact ⟨(q2 * q4), (q1 * q3), by rw [← hprod]; ring, ((((h12).mul_left (h23.symm)).symm).mul_left (((h14).mul_left (h34)).symm)), Or.inl ⟨mixedPos_of_blocks ht hsol (combine_pos (by omega) hd2 hd4 (h24).isCoprime b2 b4) (combine_neg (by omega) hd1 hd3 (h13).isCoprime b1 b3)⟩⟩
+  · exact ⟨q2, ((q1 * q3) * q4), by rw [← hprod]; ring, ((((h12).mul_left (h23.symm)).mul_left (h24.symm)).symm), Or.inl ⟨mixedPos_of_blocks ht hsol b2 (combine_neg (by omega) (⟨(q2 * q4), by rw [← hprod]; ring⟩ : (q1 * q3) ∣ y) hd4 ((h14).mul_left (h34)).isCoprime (combine_neg (by omega) hd1 hd3 (h13).isCoprime b1 b3) b4)⟩⟩
+  · exact ⟨(q3 * q4), (q1 * q2), by rw [← hprod]; ring, ((((h13).mul_left (h23)).symm).mul_left (((h14).mul_left (h24)).symm)), Or.inl ⟨mixedPos_of_blocks ht hsol (combine_pos (by omega) hd3 hd4 (h34).isCoprime b3 b4) (combine_neg (by omega) hd1 hd2 (h12).isCoprime b1 b2)⟩⟩
+  · exact ⟨q3, ((q1 * q2) * q4), by rw [← hprod]; ring, ((((h13).mul_left (h23)).mul_left (h34.symm)).symm), Or.inl ⟨mixedPos_of_blocks ht hsol b3 (combine_neg (by omega) (⟨(q3 * q4), by rw [← hprod]; ring⟩ : (q1 * q2) ∣ y) hd4 ((h14).mul_left (h24)).isCoprime (combine_neg (by omega) hd1 hd2 (h12).isCoprime b1 b2) b4)⟩⟩
+  · exact ⟨q4, ((q1 * q2) * q3), by rw [← hprod]; ring, ((((h14).mul_left (h24)).mul_left (h34)).symm), Or.inl ⟨mixedPos_of_blocks ht hsol b4 (combine_neg (by omega) (⟨(q3 * q4), by rw [← hprod]; ring⟩ : (q1 * q2) ∣ y) hd3 ((h13).mul_left (h23)).isCoprime (combine_neg (by omega) hd1 hd2 (h12).isCoprime b1 b2) b3)⟩⟩
+  · exact ⟨1, (((q1 * q2) * q3) * q4), by rw [← hprod]; ring, (Nat.coprime_one_left _), Or.inl ⟨mixedPos_of_blocks ht hsol (unitBlockPos y x t) (combine_neg (by omega) (⟨q4, by rw [← hprod]⟩ : ((q1 * q2) * q3) ∣ y) hd4 (((h14).mul_left (h24)).mul_left (h34)).isCoprime (combine_neg (by omega) (⟨(q3 * q4), by rw [← hprod]; ring⟩ : (q1 * q2) ∣ y) hd3 ((h13).mul_left (h23)).isCoprime (combine_neg (by omega) hd1 hd2 (h12).isCoprime b1 b2) b3) b4)⟩⟩
 
 /-- H1 discharged: sign assembly at every pronic16 base, from the
 concrete prime-power factorisation.  UNCHECKED. -/
@@ -119,22 +151,22 @@ theorem sign_assembly : SignAssemblyHyp := by
   simp only [Lane1668Pronic.pronic16, List.mem_cons, List.not_mem_nil,
     or_false] at hy
   rcases hy with h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h
-  · exact assemble3 (q1 := 2^2) (q2 := 3^1) (q3 := 11^1) ht2 hsol (by rw [h]; decide) (by rw [h]; decide) (by rw [h]; decide) (by rw [h]; decide) (by decide) (by decide) (by decide) (prime_power_block (p := 2) (e := 2) (by norm_num) (by norm_num) (by rw [h]; decide) hsol) (prime_power_block (p := 3) (e := 1) (by norm_num) (by norm_num) (by rw [h]; decide) hsol) (prime_power_block (p := 11) (e := 1) (by norm_num) (by norm_num) (by rw [h]; decide) hsol)
-  · exact assemble3 (q1 := 2^2) (q2 := 3^1) (q3 := 13^1) ht2 hsol (by rw [h]; decide) (by rw [h]; decide) (by rw [h]; decide) (by rw [h]; decide) (by decide) (by decide) (by decide) (prime_power_block (p := 2) (e := 2) (by norm_num) (by norm_num) (by rw [h]; decide) hsol) (prime_power_block (p := 3) (e := 1) (by norm_num) (by norm_num) (by rw [h]; decide) hsol) (prime_power_block (p := 13) (e := 1) (by norm_num) (by norm_num) (by rw [h]; decide) hsol)
-  · exact assemble3 (q1 := 2^4) (q2 := 3^1) (q3 := 5^1) ht2 hsol (by rw [h]; decide) (by rw [h]; decide) (by rw [h]; decide) (by rw [h]; decide) (by decide) (by decide) (by decide) (prime_power_block (p := 2) (e := 4) (by norm_num) (by norm_num) (by rw [h]; decide) hsol) (prime_power_block (p := 3) (e := 1) (by norm_num) (by norm_num) (by rw [h]; decide) hsol) (prime_power_block (p := 5) (e := 1) (by norm_num) (by norm_num) (by rw [h]; decide) hsol)
-  · exact assemble3 (q1 := 2^2) (q2 := 5^1) (q3 := 19^1) ht2 hsol (by rw [h]; decide) (by rw [h]; decide) (by rw [h]; decide) (by rw [h]; decide) (by decide) (by decide) (by decide) (prime_power_block (p := 2) (e := 2) (by norm_num) (by norm_num) (by rw [h]; decide) hsol) (prime_power_block (p := 5) (e := 1) (by norm_num) (by norm_num) (by rw [h]; decide) hsol) (prime_power_block (p := 19) (e := 1) (by norm_num) (by norm_num) (by rw [h]; decide) hsol)
-  · exact assemble4 (q1 := 2^2) (q2 := 3^1) (q3 := 5^1) (q4 := 7^1) ht2 hsol (by rw [h]; decide) (by rw [h]; decide) (by rw [h]; decide) (by rw [h]; decide) (by rw [h]; decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (prime_power_block (p := 2) (e := 2) (by norm_num) (by norm_num) (by rw [h]; decide) hsol) (prime_power_block (p := 3) (e := 1) (by norm_num) (by norm_num) (by rw [h]; decide) hsol) (prime_power_block (p := 5) (e := 1) (by norm_num) (by norm_num) (by rw [h]; decide) hsol) (prime_power_block (p := 7) (e := 1) (by norm_num) (by norm_num) (by rw [h]; decide) hsol)
-  · exact assemble3 (q1 := 2^3) (q2 := 3^1) (q3 := 23^1) ht2 hsol (by rw [h]; decide) (by rw [h]; decide) (by rw [h]; decide) (by rw [h]; decide) (by decide) (by decide) (by decide) (prime_power_block (p := 2) (e := 3) (by norm_num) (by norm_num) (by rw [h]; decide) hsol) (prime_power_block (p := 3) (e := 1) (by norm_num) (by norm_num) (by rw [h]; decide) hsol) (prime_power_block (p := 23) (e := 1) (by norm_num) (by norm_num) (by rw [h]; decide) hsol)
-  · exact assemble3 (q1 := 2^3) (q2 := 3^1) (q3 := 5^2) ht2 hsol (by rw [h]; decide) (by rw [h]; decide) (by rw [h]; decide) (by rw [h]; decide) (by decide) (by decide) (by decide) (prime_power_block (p := 2) (e := 3) (by norm_num) (by norm_num) (by rw [h]; decide) hsol) (prime_power_block (p := 3) (e := 1) (by norm_num) (by norm_num) (by rw [h]; decide) hsol) (prime_power_block (p := 5) (e := 2) (by norm_num) (by norm_num) (by rw [h]; decide) hsol)
-  · exact assemble3 (q1 := 2^2) (q2 := 3^3) (q3 := 7^1) ht2 hsol (by rw [h]; decide) (by rw [h]; decide) (by rw [h]; decide) (by rw [h]; decide) (by decide) (by decide) (by decide) (prime_power_block (p := 2) (e := 2) (by norm_num) (by norm_num) (by rw [h]; decide) hsol) (prime_power_block (p := 3) (e := 3) (by norm_num) (by norm_num) (by rw [h]; decide) hsol) (prime_power_block (p := 7) (e := 1) (by norm_num) (by norm_num) (by rw [h]; decide) hsol)
-  · exact assemble3 (q1 := 2^2) (q2 := 7^1) (q3 := 29^1) ht2 hsol (by rw [h]; decide) (by rw [h]; decide) (by rw [h]; decide) (by rw [h]; decide) (by decide) (by decide) (by decide) (prime_power_block (p := 2) (e := 2) (by norm_num) (by norm_num) (by rw [h]; decide) hsol) (prime_power_block (p := 7) (e := 1) (by norm_num) (by norm_num) (by rw [h]; decide) hsol) (prime_power_block (p := 29) (e := 1) (by norm_num) (by norm_num) (by rw [h]; decide) hsol)
-  · exact assemble3 (q1 := 2^5) (q2 := 3^1) (q3 := 11^1) ht2 hsol (by rw [h]; decide) (by rw [h]; decide) (by rw [h]; decide) (by rw [h]; decide) (by decide) (by decide) (by decide) (prime_power_block (p := 2) (e := 5) (by norm_num) (by norm_num) (by rw [h]; decide) hsol) (prime_power_block (p := 3) (e := 1) (by norm_num) (by norm_num) (by rw [h]; decide) hsol) (prime_power_block (p := 11) (e := 1) (by norm_num) (by norm_num) (by rw [h]; decide) hsol)
-  · exact assemble4 (q1 := 2^2) (q2 := 3^2) (q3 := 5^1) (q4 := 7^1) ht2 hsol (by rw [h]; decide) (by rw [h]; decide) (by rw [h]; decide) (by rw [h]; decide) (by rw [h]; decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (prime_power_block (p := 2) (e := 2) (by norm_num) (by norm_num) (by rw [h]; decide) hsol) (prime_power_block (p := 3) (e := 2) (by norm_num) (by norm_num) (by rw [h]; decide) hsol) (prime_power_block (p := 5) (e := 1) (by norm_num) (by norm_num) (by rw [h]; decide) hsol) (prime_power_block (p := 7) (e := 1) (by norm_num) (by norm_num) (by rw [h]; decide) hsol)
-  · exact assemble3 (q1 := 2^2) (q2 := 3^2) (q3 := 37^1) ht2 hsol (by rw [h]; decide) (by rw [h]; decide) (by rw [h]; decide) (by rw [h]; decide) (by decide) (by decide) (by decide) (prime_power_block (p := 2) (e := 2) (by norm_num) (by norm_num) (by rw [h]; decide) hsol) (prime_power_block (p := 3) (e := 2) (by norm_num) (by norm_num) (by rw [h]; decide) hsol) (prime_power_block (p := 37) (e := 1) (by norm_num) (by norm_num) (by rw [h]; decide) hsol)
-  · exact assemble4 (q1 := 2^3) (q2 := 3^1) (q3 := 5^1) (q4 := 13^1) ht2 hsol (by rw [h]; decide) (by rw [h]; decide) (by rw [h]; decide) (by rw [h]; decide) (by rw [h]; decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (prime_power_block (p := 2) (e := 3) (by norm_num) (by norm_num) (by rw [h]; decide) hsol) (prime_power_block (p := 3) (e := 1) (by norm_num) (by norm_num) (by rw [h]; decide) hsol) (prime_power_block (p := 5) (e := 1) (by norm_num) (by norm_num) (by rw [h]; decide) hsol) (prime_power_block (p := 13) (e := 1) (by norm_num) (by norm_num) (by rw [h]; decide) hsol)
-  · exact assemble3 (q1 := 2^3) (q2 := 5^1) (q3 := 41^1) ht2 hsol (by rw [h]; decide) (by rw [h]; decide) (by rw [h]; decide) (by rw [h]; decide) (by decide) (by decide) (by decide) (prime_power_block (p := 2) (e := 3) (by norm_num) (by norm_num) (by rw [h]; decide) hsol) (prime_power_block (p := 5) (e := 1) (by norm_num) (by norm_num) (by rw [h]; decide) hsol) (prime_power_block (p := 41) (e := 1) (by norm_num) (by norm_num) (by rw [h]; decide) hsol)
-  · exact assemble3 (q1 := 2^2) (q2 := 11^1) (q3 := 43^1) ht2 hsol (by rw [h]; decide) (by rw [h]; decide) (by rw [h]; decide) (by rw [h]; decide) (by decide) (by decide) (by decide) (prime_power_block (p := 2) (e := 2) (by norm_num) (by norm_num) (by rw [h]; decide) hsol) (prime_power_block (p := 11) (e := 1) (by norm_num) (by norm_num) (by rw [h]; decide) hsol) (prime_power_block (p := 43) (e := 1) (by norm_num) (by norm_num) (by rw [h]; decide) hsol)
-  · exact assemble4 (q1 := 2^2) (q2 := 3^2) (q3 := 5^1) (q4 := 11^1) ht2 hsol (by rw [h]; decide) (by rw [h]; decide) (by rw [h]; decide) (by rw [h]; decide) (by rw [h]; decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (prime_power_block (p := 2) (e := 2) (by norm_num) (by norm_num) (by rw [h]; decide) hsol) (prime_power_block (p := 3) (e := 2) (by norm_num) (by norm_num) (by rw [h]; decide) hsol) (prime_power_block (p := 5) (e := 1) (by norm_num) (by norm_num) (by rw [h]; decide) hsol) (prime_power_block (p := 11) (e := 1) (by norm_num) (by norm_num) (by rw [h]; decide) hsol)
+  · exact assemble3 (q1 := 2^2) (q2 := 3^1) (q3 := 11^1) ht2 hsol (by rw [h]; decide) (by rw [h]; decide) (by rw [h]; decide) (by rw [h]; decide) (by decide) (by decide) (by decide) (prime_power_block (p := 2) (e := 2) (by decide +kernel) (by decide +kernel) (by rw [h]; decide) hsol) (prime_power_block (p := 3) (e := 1) (by decide +kernel) (by decide +kernel) (by rw [h]; decide) hsol) (prime_power_block (p := 11) (e := 1) (by decide +kernel) (by decide +kernel) (by rw [h]; decide) hsol)
+  · exact assemble3 (q1 := 2^2) (q2 := 3^1) (q3 := 13^1) ht2 hsol (by rw [h]; decide) (by rw [h]; decide) (by rw [h]; decide) (by rw [h]; decide) (by decide) (by decide) (by decide) (prime_power_block (p := 2) (e := 2) (by decide +kernel) (by decide +kernel) (by rw [h]; decide) hsol) (prime_power_block (p := 3) (e := 1) (by decide +kernel) (by decide +kernel) (by rw [h]; decide) hsol) (prime_power_block (p := 13) (e := 1) (by decide +kernel) (by decide +kernel) (by rw [h]; decide) hsol)
+  · exact assemble3 (q1 := 2^4) (q2 := 3^1) (q3 := 5^1) ht2 hsol (by rw [h]; decide) (by rw [h]; decide) (by rw [h]; decide) (by rw [h]; decide) (by decide) (by decide) (by decide) (prime_power_block (p := 2) (e := 4) (by decide +kernel) (by decide +kernel) (by rw [h]; decide) hsol) (prime_power_block (p := 3) (e := 1) (by decide +kernel) (by decide +kernel) (by rw [h]; decide) hsol) (prime_power_block (p := 5) (e := 1) (by decide +kernel) (by decide +kernel) (by rw [h]; decide) hsol)
+  · exact assemble3 (q1 := 2^2) (q2 := 5^1) (q3 := 19^1) ht2 hsol (by rw [h]; decide) (by rw [h]; decide) (by rw [h]; decide) (by rw [h]; decide) (by decide) (by decide) (by decide) (prime_power_block (p := 2) (e := 2) (by decide +kernel) (by decide +kernel) (by rw [h]; decide) hsol) (prime_power_block (p := 5) (e := 1) (by decide +kernel) (by decide +kernel) (by rw [h]; decide) hsol) (prime_power_block (p := 19) (e := 1) (by decide +kernel) (by decide +kernel) (by rw [h]; decide) hsol)
+  · exact assemble4 (q1 := 2^2) (q2 := 3^1) (q3 := 5^1) (q4 := 7^1) ht2 hsol (by rw [h]; decide) (by rw [h]; decide) (by rw [h]; decide) (by rw [h]; decide) (by rw [h]; decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (prime_power_block (p := 2) (e := 2) (by decide +kernel) (by decide +kernel) (by rw [h]; decide) hsol) (prime_power_block (p := 3) (e := 1) (by decide +kernel) (by decide +kernel) (by rw [h]; decide) hsol) (prime_power_block (p := 5) (e := 1) (by decide +kernel) (by decide +kernel) (by rw [h]; decide) hsol) (prime_power_block (p := 7) (e := 1) (by decide +kernel) (by decide +kernel) (by rw [h]; decide) hsol)
+  · exact assemble3 (q1 := 2^3) (q2 := 3^1) (q3 := 23^1) ht2 hsol (by rw [h]; decide) (by rw [h]; decide) (by rw [h]; decide) (by rw [h]; decide) (by decide) (by decide) (by decide) (prime_power_block (p := 2) (e := 3) (by decide +kernel) (by decide +kernel) (by rw [h]; decide) hsol) (prime_power_block (p := 3) (e := 1) (by decide +kernel) (by decide +kernel) (by rw [h]; decide) hsol) (prime_power_block (p := 23) (e := 1) (by decide +kernel) (by decide +kernel) (by rw [h]; decide) hsol)
+  · exact assemble3 (q1 := 2^3) (q2 := 3^1) (q3 := 5^2) ht2 hsol (by rw [h]; decide) (by rw [h]; decide) (by rw [h]; decide) (by rw [h]; decide) (by decide) (by decide) (by decide) (prime_power_block (p := 2) (e := 3) (by decide +kernel) (by decide +kernel) (by rw [h]; decide) hsol) (prime_power_block (p := 3) (e := 1) (by decide +kernel) (by decide +kernel) (by rw [h]; decide) hsol) (prime_power_block (p := 5) (e := 2) (by decide +kernel) (by decide +kernel) (by rw [h]; decide) hsol)
+  · exact assemble3 (q1 := 2^2) (q2 := 3^3) (q3 := 7^1) ht2 hsol (by rw [h]; decide) (by rw [h]; decide) (by rw [h]; decide) (by rw [h]; decide) (by decide) (by decide) (by decide) (prime_power_block (p := 2) (e := 2) (by decide +kernel) (by decide +kernel) (by rw [h]; decide) hsol) (prime_power_block (p := 3) (e := 3) (by decide +kernel) (by decide +kernel) (by rw [h]; decide) hsol) (prime_power_block (p := 7) (e := 1) (by decide +kernel) (by decide +kernel) (by rw [h]; decide) hsol)
+  · exact assemble3 (q1 := 2^2) (q2 := 7^1) (q3 := 29^1) ht2 hsol (by rw [h]; decide) (by rw [h]; decide) (by rw [h]; decide) (by rw [h]; decide) (by decide) (by decide) (by decide) (prime_power_block (p := 2) (e := 2) (by decide +kernel) (by decide +kernel) (by rw [h]; decide) hsol) (prime_power_block (p := 7) (e := 1) (by decide +kernel) (by decide +kernel) (by rw [h]; decide) hsol) (prime_power_block (p := 29) (e := 1) (by decide +kernel) (by decide +kernel) (by rw [h]; decide) hsol)
+  · exact assemble3 (q1 := 2^5) (q2 := 3^1) (q3 := 11^1) ht2 hsol (by rw [h]; decide) (by rw [h]; decide) (by rw [h]; decide) (by rw [h]; decide) (by decide) (by decide) (by decide) (prime_power_block (p := 2) (e := 5) (by decide +kernel) (by decide +kernel) (by rw [h]; decide) hsol) (prime_power_block (p := 3) (e := 1) (by decide +kernel) (by decide +kernel) (by rw [h]; decide) hsol) (prime_power_block (p := 11) (e := 1) (by decide +kernel) (by decide +kernel) (by rw [h]; decide) hsol)
+  · exact assemble4 (q1 := 2^2) (q2 := 3^2) (q3 := 5^1) (q4 := 7^1) ht2 hsol (by rw [h]; decide) (by rw [h]; decide) (by rw [h]; decide) (by rw [h]; decide) (by rw [h]; decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (prime_power_block (p := 2) (e := 2) (by decide +kernel) (by decide +kernel) (by rw [h]; decide) hsol) (prime_power_block (p := 3) (e := 2) (by decide +kernel) (by decide +kernel) (by rw [h]; decide) hsol) (prime_power_block (p := 5) (e := 1) (by decide +kernel) (by decide +kernel) (by rw [h]; decide) hsol) (prime_power_block (p := 7) (e := 1) (by decide +kernel) (by decide +kernel) (by rw [h]; decide) hsol)
+  · exact assemble3 (q1 := 2^2) (q2 := 3^2) (q3 := 37^1) ht2 hsol (by rw [h]; decide) (by rw [h]; decide) (by rw [h]; decide) (by rw [h]; decide) (by decide) (by decide) (by decide) (prime_power_block (p := 2) (e := 2) (by decide +kernel) (by decide +kernel) (by rw [h]; decide) hsol) (prime_power_block (p := 3) (e := 2) (by decide +kernel) (by decide +kernel) (by rw [h]; decide) hsol) (prime_power_block (p := 37) (e := 1) (by decide +kernel) (by decide +kernel) (by rw [h]; decide) hsol)
+  · exact assemble4 (q1 := 2^3) (q2 := 3^1) (q3 := 5^1) (q4 := 13^1) ht2 hsol (by rw [h]; decide) (by rw [h]; decide) (by rw [h]; decide) (by rw [h]; decide) (by rw [h]; decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (prime_power_block (p := 2) (e := 3) (by decide +kernel) (by decide +kernel) (by rw [h]; decide) hsol) (prime_power_block (p := 3) (e := 1) (by decide +kernel) (by decide +kernel) (by rw [h]; decide) hsol) (prime_power_block (p := 5) (e := 1) (by decide +kernel) (by decide +kernel) (by rw [h]; decide) hsol) (prime_power_block (p := 13) (e := 1) (by decide +kernel) (by decide +kernel) (by rw [h]; decide) hsol)
+  · exact assemble3 (q1 := 2^3) (q2 := 5^1) (q3 := 41^1) ht2 hsol (by rw [h]; decide) (by rw [h]; decide) (by rw [h]; decide) (by rw [h]; decide) (by decide) (by decide) (by decide) (prime_power_block (p := 2) (e := 3) (by decide +kernel) (by decide +kernel) (by rw [h]; decide) hsol) (prime_power_block (p := 5) (e := 1) (by decide +kernel) (by decide +kernel) (by rw [h]; decide) hsol) (prime_power_block (p := 41) (e := 1) (by decide +kernel) (by decide +kernel) (by rw [h]; decide) hsol)
+  · exact assemble3 (q1 := 2^2) (q2 := 11^1) (q3 := 43^1) ht2 hsol (by rw [h]; decide) (by rw [h]; decide) (by rw [h]; decide) (by rw [h]; decide) (by decide) (by decide) (by decide) (prime_power_block (p := 2) (e := 2) (by decide +kernel) (by decide +kernel) (by rw [h]; decide) hsol) (prime_power_block (p := 11) (e := 1) (by decide +kernel) (by decide +kernel) (by rw [h]; decide) hsol) (prime_power_block (p := 43) (e := 1) (by decide +kernel) (by decide +kernel) (by rw [h]; decide) hsol)
+  · exact assemble4 (q1 := 2^2) (q2 := 3^2) (q3 := 5^1) (q4 := 11^1) ht2 hsol (by rw [h]; decide) (by rw [h]; decide) (by rw [h]; decide) (by rw [h]; decide) (by rw [h]; decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (prime_power_block (p := 2) (e := 2) (by decide +kernel) (by decide +kernel) (by rw [h]; decide) hsol) (prime_power_block (p := 3) (e := 2) (by decide +kernel) (by decide +kernel) (by rw [h]; decide) hsol) (prime_power_block (p := 5) (e := 1) (by decide +kernel) (by decide +kernel) (by rw [h]; decide) hsol) (prime_power_block (p := 11) (e := 1) (by decide +kernel) (by decide +kernel) (by rw [h]; decide) hsol)
 
 /-- All 160 ordered sign-vector pairs (y, S, T) at pronic16 bases. -/
 def ordered160 : List (ℕ × ℕ × ℕ) :=
@@ -198,130 +230,149 @@ def alignedKsplit64 : List (ℕ × ℕ × ℕ) :=
    (1892, 1892, 1), (1892, 44, 43), (1892, 43, 44), (1892, 1, 1892),
    (1980, 1980, 1), (1980, 44, 45), (1980, 45, 44), (1980, 1, 1980)]
 
-theorem ordered160_length : ordered160.length = 160 := by decide
+set_option maxRecDepth 10000 in
+theorem ordered160_length : ordered160.length = 160 := by decide +kernel
 
-theorem alignedKsplit64_length : alignedKsplit64.length = 64 := by decide
+set_option maxRecDepth 10000 in
+theorem alignedKsplit64_length : alignedKsplit64.length = 64 := by decide +kernel
 
-/-- Census keying: every ordered sign pair is aligned/k-split or
+/- Census keying: every ordered sign pair is aligned/k-split or
 mixed, and mixed pairs hit the kill table in exactly one order
 (decide checks at least one order; mirror checks exactly one,
 96 mixed ordered = 48 table entries x 2 orders). -/
+set_option maxRecDepth 10000 in
 theorem ordered160_classify :
     ∀ p ∈ ordered160, p ∈ alignedKsplit64 ∨
       p ∈ mixed48KillTable ∨ (p.1, p.2.2, p.2.1) ∈ mixed48KillTable := by
-  decide
+  decide +kernel
 
+set_option maxRecDepth 10000 in
 theorem classify132 :
     ∀ S ∈ List.range 133, S ∣ 132 → Nat.Coprime S (132 / S) →
       (132, S, 132 / S) ∈ alignedKsplit64 ∨
       (132, S, 132 / S) ∈ mixed48KillTable ∨
       (132, 132 / S, S) ∈ mixed48KillTable := by
-  decide
+  decide +kernel
 
+set_option maxRecDepth 10000 in
 theorem classify156 :
     ∀ S ∈ List.range 157, S ∣ 156 → Nat.Coprime S (156 / S) →
       (156, S, 156 / S) ∈ alignedKsplit64 ∨
       (156, S, 156 / S) ∈ mixed48KillTable ∨
       (156, 156 / S, S) ∈ mixed48KillTable := by
-  decide
+  decide +kernel
 
+set_option maxRecDepth 10000 in
 theorem classify240 :
     ∀ S ∈ List.range 241, S ∣ 240 → Nat.Coprime S (240 / S) →
       (240, S, 240 / S) ∈ alignedKsplit64 ∨
       (240, S, 240 / S) ∈ mixed48KillTable ∨
       (240, 240 / S, S) ∈ mixed48KillTable := by
-  decide
+  decide +kernel
 
+set_option maxRecDepth 10000 in
 theorem classify380 :
     ∀ S ∈ List.range 381, S ∣ 380 → Nat.Coprime S (380 / S) →
       (380, S, 380 / S) ∈ alignedKsplit64 ∨
       (380, S, 380 / S) ∈ mixed48KillTable ∨
       (380, 380 / S, S) ∈ mixed48KillTable := by
-  decide
+  decide +kernel
 
+set_option maxRecDepth 10000 in
 theorem classify420 :
     ∀ S ∈ List.range 421, S ∣ 420 → Nat.Coprime S (420 / S) →
       (420, S, 420 / S) ∈ alignedKsplit64 ∨
       (420, S, 420 / S) ∈ mixed48KillTable ∨
       (420, 420 / S, S) ∈ mixed48KillTable := by
-  decide
+  decide +kernel
 
+set_option maxRecDepth 10000 in
 theorem classify552 :
     ∀ S ∈ List.range 553, S ∣ 552 → Nat.Coprime S (552 / S) →
       (552, S, 552 / S) ∈ alignedKsplit64 ∨
       (552, S, 552 / S) ∈ mixed48KillTable ∨
       (552, 552 / S, S) ∈ mixed48KillTable := by
-  decide
+  decide +kernel
 
+set_option maxRecDepth 10000 in
 theorem classify600 :
     ∀ S ∈ List.range 601, S ∣ 600 → Nat.Coprime S (600 / S) →
       (600, S, 600 / S) ∈ alignedKsplit64 ∨
       (600, S, 600 / S) ∈ mixed48KillTable ∨
       (600, 600 / S, S) ∈ mixed48KillTable := by
-  decide
+  decide +kernel
 
+set_option maxRecDepth 10000 in
 theorem classify756 :
     ∀ S ∈ List.range 757, S ∣ 756 → Nat.Coprime S (756 / S) →
       (756, S, 756 / S) ∈ alignedKsplit64 ∨
       (756, S, 756 / S) ∈ mixed48KillTable ∨
       (756, 756 / S, S) ∈ mixed48KillTable := by
-  decide
+  decide +kernel
 
+set_option maxRecDepth 10000 in
 theorem classify812 :
     ∀ S ∈ List.range 813, S ∣ 812 → Nat.Coprime S (812 / S) →
       (812, S, 812 / S) ∈ alignedKsplit64 ∨
       (812, S, 812 / S) ∈ mixed48KillTable ∨
       (812, 812 / S, S) ∈ mixed48KillTable := by
-  decide
+  decide +kernel
 
+set_option maxRecDepth 10000 in
 theorem classify1056 :
     ∀ S ∈ List.range 1057, S ∣ 1056 → Nat.Coprime S (1056 / S) →
       (1056, S, 1056 / S) ∈ alignedKsplit64 ∨
       (1056, S, 1056 / S) ∈ mixed48KillTable ∨
       (1056, 1056 / S, S) ∈ mixed48KillTable := by
-  decide
+  decide +kernel
 
+set_option maxRecDepth 10000 in
 theorem classify1260 :
     ∀ S ∈ List.range 1261, S ∣ 1260 → Nat.Coprime S (1260 / S) →
       (1260, S, 1260 / S) ∈ alignedKsplit64 ∨
       (1260, S, 1260 / S) ∈ mixed48KillTable ∨
       (1260, 1260 / S, S) ∈ mixed48KillTable := by
-  decide
+  decide +kernel
 
+set_option maxRecDepth 10000 in
 theorem classify1332 :
     ∀ S ∈ List.range 1333, S ∣ 1332 → Nat.Coprime S (1332 / S) →
       (1332, S, 1332 / S) ∈ alignedKsplit64 ∨
       (1332, S, 1332 / S) ∈ mixed48KillTable ∨
       (1332, 1332 / S, S) ∈ mixed48KillTable := by
-  decide
+  decide +kernel
 
+set_option maxRecDepth 10000 in
 theorem classify1560 :
     ∀ S ∈ List.range 1561, S ∣ 1560 → Nat.Coprime S (1560 / S) →
       (1560, S, 1560 / S) ∈ alignedKsplit64 ∨
       (1560, S, 1560 / S) ∈ mixed48KillTable ∨
       (1560, 1560 / S, S) ∈ mixed48KillTable := by
-  decide
+  decide +kernel
 
+set_option maxRecDepth 10000 in
 theorem classify1640 :
     ∀ S ∈ List.range 1641, S ∣ 1640 → Nat.Coprime S (1640 / S) →
       (1640, S, 1640 / S) ∈ alignedKsplit64 ∨
       (1640, S, 1640 / S) ∈ mixed48KillTable ∨
       (1640, 1640 / S, S) ∈ mixed48KillTable := by
-  decide
+  decide +kernel
 
+set_option maxRecDepth 10000 in
 theorem classify1892 :
     ∀ S ∈ List.range 1893, S ∣ 1892 → Nat.Coprime S (1892 / S) →
       (1892, S, 1892 / S) ∈ alignedKsplit64 ∨
       (1892, S, 1892 / S) ∈ mixed48KillTable ∨
       (1892, 1892 / S, S) ∈ mixed48KillTable := by
-  decide
+  decide +kernel
 
+set_option maxRecDepth 10000 in
 theorem classify1980 :
     ∀ S ∈ List.range 1981, S ∣ 1980 → Nat.Coprime S (1980 / S) →
       (1980, S, 1980 / S) ∈ alignedKsplit64 ∨
       (1980, S, 1980 / S) ∈ mixed48KillTable ∨
       (1980, 1980 / S, S) ∈ mixed48KillTable := by
-  decide
+  decide +kernel
 
 theorem pronic16_pos {y : ℕ} (hy : y ∈ Lane1668Pronic.pronic16) :
     0 < y := by
@@ -408,7 +459,7 @@ must key on (y, S, T), not on y alone. -/
 def RemainderKillHyp : Prop :=
   ∀ (y S T x t : ℕ), (y, S, T) ∈ alignedKsplit64 →
     t % 2520 = 1 → 2521 ≤ t →
-    (MixedPosData y S T x t ∨ MixedNegData y S T x t) → False
+    (Nonempty (MixedPosData y S T x t) ∨ Nonempty (MixedNegData y S T x t)) → False
 
 /-- H2 modulo remainder kills only. -/
 theorem classification_of_remainder (H : RemainderKillHyp) :
@@ -418,8 +469,8 @@ theorem classification_of_remainder (H : RemainderKillHyp) :
   · exact Or.inr (H y S T x t h hmod ht hdata)
   · exact Or.inl ⟨S, T, h, hdata⟩
   · rcases hdata with hpos | hneg
-    · exact Or.inl ⟨T, S, h, Or.inr hpos.swap⟩
-    · exact Or.inl ⟨T, S, h, Or.inl hneg.swap⟩
+    · obtain ⟨hpos⟩ := hpos; exact Or.inl ⟨T, S, h, Or.inr ⟨⟨hpos.ht, hpos.hsol, hpos.CB, hpos.CA, hpos.hCBp, hpos.hCBc, hpos.hCAp, hpos.hCAc, hpos.hB, hpos.hA⟩⟩⟩
+    · obtain ⟨hneg⟩ := hneg; exact Or.inl ⟨T, S, h, Or.inl ⟨⟨hneg.ht, hneg.hsol, hneg.CB, hneg.CA, hneg.hCBp, hneg.hCBc, hneg.hCAp, hneg.hCAc, hneg.hB, hneg.hA⟩⟩⟩
 
 /-- Extraction modulo remainder kills only (H1 proved above). -/
 theorem extraction_of_remainder (H : RemainderKillHyp) :

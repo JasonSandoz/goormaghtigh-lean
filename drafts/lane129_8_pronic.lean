@@ -144,8 +144,10 @@ theorem aligned_combine_false {s : PronicRawSol} {k : ℕ}
         ∣ phi C (gammaElt (k * (k + 1)) s.x) := by
       rw [heq]
       exact mul_dvd_of_isCoprime hcopM
-        ((dvd_phi_iff_of_congr hCc1 _).mpr h1)
-        ((dvd_phi_iff_of_congr hCc2 _).mpr h2)
+        ((dvd_phi_iff_of_congr hCc1
+          (gammaElt (k * (k + 1)) s.x)).mpr h1)
+        ((dvd_phi_iff_of_congr hCc2
+          (gammaElt (k * (k + 1)) s.x)).mpr h2)
     exact aligned_false (y := k * (k + 1)) (x := s.x) (t := s.t)
       hy2 (by omega) hsol hCpoly hCcongr
       (Or.inl hphi)
@@ -213,27 +215,27 @@ theorem dispatch_prime_power_sides {s : PronicRawSol}
       → ((k + 1 : ℕ) : ℤ) ∣ CB0 - root0 (k * (k + 1))
       → ((k + 1 : ℕ) : ℤ) ^ (2 * (2 * ℓ + 1))
         ∣ phi (conjRoot (k * (k + 1)) CB0)
-            (gammaElt (k * (k + 1)) s.x))))
+            (gammaElt (k * (k + 1)) s.x)))
     ∨ ((∀ CA0 : ℤ, (k : ℤ) ^ (2 * (2 * ℓ + 1))
         ∣ polyA (k * (k + 1)) CA0
       → (k : ℤ) ∣ CA0 - root0 (k * (k + 1))
       → (k : ℤ) ^ (2 * (2 * ℓ + 1))
         ∣ phi (conjRoot (k * (k + 1)) CA0)
-            (gammaElt (k * (k + 1)) s.x)))
+            (gammaElt (k * (k + 1)) s.x))
     ∧ (∀ CB0 : ℤ, ((k + 1 : ℕ) : ℤ) ^ (2 * (2 * ℓ + 1))
         ∣ polyA (k * (k + 1)) CB0
       → ((k + 1 : ℕ) : ℤ) ∣ CB0 - root0 (k * (k + 1))
       → ((k + 1 : ℕ) : ℤ) ^ (2 * (2 * ℓ + 1))
-        ∣ phi CB0 (gammaElt (k * (k + 1)) s.x)))) := by
+        ∣ phi CB0 (gammaElt (k * (k + 1)) s.x))) := by
   rw [← ht]
   obtain ⟨cA, hApoly, hAcongr⟩ := hensel_lift
     (a := k * (k + 1)) (d := k) ⟨k + 1, rfl⟩ (2 * s.t)
   obtain ⟨cB, hBpoly, hBcongr⟩ := hensel_lift
     (a := k * (k + 1)) (d := k + 1) ⟨k, by ring⟩ (2 * s.t)
-  have hA := side_split_prime_power hy ⟨k + 1, rfl⟩ hp he hk_eq
-    hApoly hAcongr
-  have hB := side_split_prime_power hy ⟨k, by ring⟩ hq hf hk1_eq
-    hBpoly hBcongr
+  have hA := side_split_prime_power (s := s) (k := k) (D := k)
+    (p := p) (e := e) hy ⟨k + 1, rfl⟩ hp he hk_eq hApoly hAcongr
+  have hB := side_split_prime_power (s := s) (k := k) (D := k + 1)
+    (p := q) (e := f) hy ⟨k, by ring⟩ hq hf hk1_eq hBpoly hBcongr
   rcases hA with hApos | hAneg <;> rcases hB with hBpos | hBneg
   · -- (+,+) aligned: CRT-combine and kill
     exact (aligned_combine_false hk hy hApoly hAcongr hBpoly
@@ -242,20 +244,24 @@ theorem dispatch_prime_power_sides {s : PronicRawSol}
     refine Or.inl ⟨fun CA0 hpoly hcongr => ?_,
       fun CB0 hpoly hcongr => ?_⟩
     · exact (dvd_phi_iff_of_congr
-        (hensel_unique ⟨k + 1, rfl⟩ hpoly hApoly hcongr hAcongr)
-        _).mpr hApos
+        (hensel_unique (a := k * (k + 1)) (d := k) (n := 2 * s.t)
+          ⟨k + 1, rfl⟩ hpoly hApoly hcongr hAcongr)
+        (gammaElt (k * (k + 1)) s.x)).mpr hApos
     · exact dvd_phi_conj_transfer
-        (hensel_unique ⟨k, by ring⟩ hpoly hBpoly hcongr hBcongr)
+        (hensel_unique (a := k * (k + 1)) (d := k + 1) (n := 2 * s.t)
+          ⟨k, by ring⟩ hpoly hBpoly hcongr hBcongr)
         hBneg
   · -- (-,+) conjugate k-split
     refine Or.inr ⟨fun CA0 hpoly hcongr => ?_,
       fun CB0 hpoly hcongr => ?_⟩
     · exact dvd_phi_conj_transfer
-        (hensel_unique ⟨k + 1, rfl⟩ hpoly hApoly hcongr hAcongr)
+        (hensel_unique (a := k * (k + 1)) (d := k) (n := 2 * s.t)
+          ⟨k + 1, rfl⟩ hpoly hApoly hcongr hAcongr)
         hAneg
     · exact (dvd_phi_iff_of_congr
-        (hensel_unique ⟨k, by ring⟩ hpoly hBpoly hcongr hBcongr)
-        _).mpr hBpos
+        (hensel_unique (a := k * (k + 1)) (d := k + 1) (n := 2 * s.t)
+          ⟨k, by ring⟩ hpoly hBpoly hcongr hBcongr)
+        (gammaElt (k * (k + 1)) s.x)).mpr hBpos
   · -- (-,-) aligned conjugate: CRT-combine and kill
     exact (aligned_combine_false hk hy hApoly hAcongr hBpoly
       hBcongr (Or.inr ⟨hAneg, hBneg⟩)).elim
@@ -294,32 +300,35 @@ theorem dispatch_r2 {s : PronicRawSol} {k ℓ : ℕ}
       → ((k + 1 : ℕ) : ℤ) ∣ CB0 - root0 (k * (k + 1))
       → ((k + 1 : ℕ) : ℤ) ^ (2 * (2 * ℓ + 1))
         ∣ phi (conjRoot (k * (k + 1)) CB0)
-            (gammaElt (k * (k + 1)) s.x))))
+            (gammaElt (k * (k + 1)) s.x)))
     ∨ ((∀ CA0 : ℤ, (k : ℤ) ^ (2 * (2 * ℓ + 1))
         ∣ polyA (k * (k + 1)) CA0
       → (k : ℤ) ∣ CA0 - root0 (k * (k + 1))
       → (k : ℤ) ^ (2 * (2 * ℓ + 1))
         ∣ phi (conjRoot (k * (k + 1)) CA0)
-            (gammaElt (k * (k + 1)) s.x)))
+            (gammaElt (k * (k + 1)) s.x))
     ∧ (∀ CB0 : ℤ, ((k + 1 : ℕ) : ℤ) ^ (2 * (2 * ℓ + 1))
         ∣ polyA (k * (k + 1)) CB0
       → ((k + 1 : ℕ) : ℤ) ∣ CB0 - root0 (k * (k + 1))
       → ((k + 1 : ℕ) : ℤ) ^ (2 * (2 * ℓ + 1))
-        ∣ phi CB0 (gammaElt (k * (k + 1)) s.x)))) := by
+        ∣ phi CB0 (gammaElt (k * (k + 1)) s.x))) := by
   rcases hr2 with h | h | h
-  · have hk : k = 8 := pronic_inj (a := 8) (by omega)
+  · have hk : k = 8 := pronic_inj (k := k) (a := 8) (by omega)
     subst hk
-    exact dispatch_prime_power_sides (by decide) hy ht
+    exact dispatch_prime_power_sides (s := s) (k := 8) (ℓ := ℓ)
+      (p := 2) (e := 3) (q := 3) (f := 2) (by decide) hy ht
       (by decide) (by decide) (by decide)
       (by decide) (by decide) (by decide)
-  · have hk : k = 16 := pronic_inj (a := 16) (by omega)
+  · have hk : k = 16 := pronic_inj (k := k) (a := 16) (by omega)
     subst hk
-    exact dispatch_prime_power_sides (by decide) hy ht
+    exact dispatch_prime_power_sides (s := s) (k := 16) (ℓ := ℓ)
+      (p := 2) (e := 4) (q := 17) (f := 1) (by decide) hy ht
       (by decide) (by decide) (by decide)
       (by decide) (by decide) (by decide)
-  · have hk : k = 31 := pronic_inj (a := 31) (by omega)
+  · have hk : k = 31 := pronic_inj (k := k) (a := 31) (by omega)
     subst hk
-    exact dispatch_prime_power_sides (by decide) hy ht
+    exact dispatch_prime_power_sides (s := s) (k := 31) (ℓ := ℓ)
+      (p := 31) (e := 1) (q := 2) (f := 5) (by decide) hy ht
       (by decide) (by decide) (by decide)
       (by decide) (by decide) (by decide)
 
@@ -340,18 +349,18 @@ structure PronicOrientationDispatch16Hyp : Prop where
       → ((k + 1 : ℕ) : ℤ) ∣ CB0 - root0 (k * (k + 1))
       → ((k + 1 : ℕ) : ℤ) ^ (2 * (2 * ℓ + 1))
         ∣ phi (conjRoot (k * (k + 1)) CB0)
-            (gammaElt (k * (k + 1)) s.x))))
+            (gammaElt (k * (k + 1)) s.x)))
     ∨ ((∀ CA0 : ℤ, (k : ℤ) ^ (2 * (2 * ℓ + 1))
         ∣ polyA (k * (k + 1)) CA0
       → (k : ℤ) ∣ CA0 - root0 (k * (k + 1))
       → (k : ℤ) ^ (2 * (2 * ℓ + 1))
         ∣ phi (conjRoot (k * (k + 1)) CA0)
-            (gammaElt (k * (k + 1)) s.x)))
+            (gammaElt (k * (k + 1)) s.x))
     ∧ (∀ CB0 : ℤ, ((k + 1 : ℕ) : ℤ) ^ (2 * (2 * ℓ + 1))
         ∣ polyA (k * (k + 1)) CB0
       → ((k + 1 : ℕ) : ℤ) ∣ CB0 - root0 (k * (k + 1))
       → ((k + 1 : ℕ) : ℤ) ^ (2 * (2 * ℓ + 1))
-        ∣ phi CB0 (gammaElt (k * (k + 1)) s.x))))
+        ∣ phi CB0 (gammaElt (k * (k + 1)) s.x)))
 
 /-- 16-base dispatch label ⇒ full dispatch label (r=2 bases are
 proved, not labelled). -/
@@ -391,18 +400,18 @@ theorem false_of_dispatch_disj {s : PronicRawSol} {k ℓ p : ℕ}
         → ((k + 1 : ℕ) : ℤ) ∣ CB0 - root0 (k * (k + 1))
         → ((k + 1 : ℕ) : ℤ) ^ (2 * (2 * ℓ + 1))
           ∣ phi (conjRoot (k * (k + 1)) CB0)
-              (gammaElt (k * (k + 1)) s.x))))
+              (gammaElt (k * (k + 1)) s.x)))
       ∨ ((∀ CA0 : ℤ, (k : ℤ) ^ (2 * (2 * ℓ + 1))
           ∣ polyA (k * (k + 1)) CA0
         → (k : ℤ) ∣ CA0 - root0 (k * (k + 1))
         → (k : ℤ) ^ (2 * (2 * ℓ + 1))
           ∣ phi (conjRoot (k * (k + 1)) CA0)
-              (gammaElt (k * (k + 1)) s.x)))
+              (gammaElt (k * (k + 1)) s.x))
       ∧ (∀ CB0 : ℤ, ((k + 1 : ℕ) : ℤ) ^ (2 * (2 * ℓ + 1))
           ∣ polyA (k * (k + 1)) CB0
         → ((k + 1 : ℕ) : ℤ) ∣ CB0 - root0 (k * (k + 1))
         → ((k + 1 : ℕ) : ℤ) ^ (2 * (2 * ℓ + 1))
-          ∣ phi CB0 (gammaElt (k * (k + 1)) s.x))))) :
+          ∣ phi CB0 (gammaElt (k * (k + 1)) s.x)))) :
     False := by
   rcases hdisj with ⟨hA, hB⟩ | ⟨hA, hB⟩
   · exact false_of_pm hk hp hpdvd hnw hℓ
@@ -419,15 +428,21 @@ theorem pronic_r2_odd_false {s : PronicRawSol}
     have ht3 := s.ht
     omega
   rcases hr2 with h | h | h
-  · exact false_of_dispatch_disj (k := 8) (p := 17) (by decide)
-      (by omega) ht hℓ (by decide) (by decide) (by decide)
-      (dispatch_r2 (by omega) (Or.inl h) ht hℓ)
-  · exact false_of_dispatch_disj (k := 16) (p := 3) (by decide)
-      (by omega) ht hℓ (by decide) (by decide) (by decide)
-      (dispatch_r2 (by omega) (Or.inr (Or.inl h)) ht hℓ)
-  · exact false_of_dispatch_disj (k := 31) (p := 3) (by decide)
-      (by omega) ht hℓ (by decide) (by decide) (by decide)
-      (dispatch_r2 (by omega) (Or.inr (Or.inr h)) ht hℓ)
+  · exact false_of_dispatch_disj (s := s) (k := 8) (ℓ := ℓ) (p := 17)
+      (by decide) (by omega) ht hℓ (by decide) (by decide)
+      (by decide)
+      (dispatch_r2 (s := s) (k := 8) (ℓ := ℓ) (by omega)
+        (Or.inl h) ht hℓ)
+  · exact false_of_dispatch_disj (s := s) (k := 16) (ℓ := ℓ) (p := 3)
+      (by decide) (by omega) ht hℓ (by decide) (by decide)
+      (by decide)
+      (dispatch_r2 (s := s) (k := 16) (ℓ := ℓ) (by omega)
+        (Or.inr (Or.inl h)) ht hℓ)
+  · exact false_of_dispatch_disj (s := s) (k := 31) (ℓ := ℓ) (p := 3)
+      (by decide) (by omega) ht hℓ (by decide) (by decide)
+      (by decide)
+      (dispatch_r2 (s := s) (k := 31) (ℓ := ℓ) (by omega)
+        (Or.inr (Or.inr h)) ht hℓ)
 
 /-- No RawSol at y ∈ {272,992} at any t: y % 3 = 2 forces t odd
 (checked free kill), odd case is `pronic_r2_odd_false`. These

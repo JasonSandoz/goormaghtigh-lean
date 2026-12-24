@@ -1,4 +1,9 @@
 import drafts.lane171_7_pronic_assembly
+-- fix9_8 fix copy of lane180x_7 (slot10): BlockPos/BlockNeg and
+-- MixedPos/NegData carry C / CA CB : ℤ data, so they are Type,
+-- not Prop, and cannot be Or operands (slot9 error class). Wrap
+-- every disjunct in Nonempty (prime_power_block, H1, H2 in+out);
+-- extraction_of_holes stays pass-through. Needs fix9_1 on lane171_7.
 
 /-!
 # lane180x_7 pronic extraction supplier attempt (UNCHECKED)
@@ -87,15 +92,15 @@ def unitBlockNeg (y x t : ℕ) : BlockNeg y 1 x t where
 /-- Same-sign CRT combination, `+` blocks over coprime moduli.
 This is the induction step of the supplier; sign-coherence of the
 two blocks is essential (mirror counterexample otherwise). -/
-theorem combine_pos {y x t D1 D2 : ℕ} (ht : 1 ≤ t)
+noncomputable def combine_pos {y x t D1 D2 : ℕ} (ht : 1 ≤ t)
     (hD1 : D1 ∣ y) (hD2 : D2 ∣ y)
     (hcop : IsCoprime (D1 : ℤ) (D2 : ℤ))
     (b1 : BlockPos y D1 x t) (b2 : BlockPos y D2 x t) :
     BlockPos y (D1 * D2) x t := by
-  obtain ⟨C, hCpoly, hCcongr, hCc1, hCc2⟩ :=
-    Lane1298Pronic.crt_combine_two_int (a := y) (M := 2 * t)
+  obtain ⟨C, hCpoly, hCcongr, hCc1, hCc2⟩ := Classical.indefiniteDescription _
+    (Lane1298Pronic.crt_combine_two_int (a := y) (M := 2 * t)
       (D1 := D1) (D2 := D2) (by omega) hD1 hD2 hcop
-      b1.hpoly b1.hcongr b2.hpoly b2.hcongr
+      b1.hpoly b1.hcongr b2.hpoly b2.hcongr)
   refine ⟨C, hCpoly, hCcongr, ?_⟩
   have hcopM : IsCoprime ((D1 : ℤ) ^ (2 * t)) ((D2 : ℤ) ^ (2 * t)) :=
     hcop.pow_left.pow_right
@@ -108,15 +113,15 @@ theorem combine_pos {y x t D1 D2 : ℕ} (ht : 1 ≤ t)
     ((dvd_phi_iff_of_congr hCc2 _).mpr b2.hphi)
 
 /-- Same-sign CRT combination, `-` blocks over coprime moduli. -/
-theorem combine_neg {y x t D1 D2 : ℕ} (ht : 1 ≤ t)
+noncomputable def combine_neg {y x t D1 D2 : ℕ} (ht : 1 ≤ t)
     (hD1 : D1 ∣ y) (hD2 : D2 ∣ y)
     (hcop : IsCoprime (D1 : ℤ) (D2 : ℤ))
     (b1 : BlockNeg y D1 x t) (b2 : BlockNeg y D2 x t) :
     BlockNeg y (D1 * D2) x t := by
-  obtain ⟨C, hCpoly, hCcongr, hCc1, hCc2⟩ :=
-    Lane1298Pronic.crt_combine_two_int (a := y) (M := 2 * t)
+  obtain ⟨C, hCpoly, hCcongr, hCc1, hCc2⟩ := Classical.indefiniteDescription _
+    (Lane1298Pronic.crt_combine_two_int (a := y) (M := 2 * t)
       (D1 := D1) (D2 := D2) (by omega) hD1 hD2 hcop
-      b1.hpoly b1.hcongr b2.hpoly b2.hcongr
+      b1.hpoly b1.hcongr b2.hpoly b2.hcongr)
   refine ⟨C, hCpoly, hCcongr, ?_⟩
   have hcopM : IsCoprime ((D1 : ℤ) ^ (2 * t)) ((D2 : ℤ) ^ (2 * t)) :=
     hcop.pow_left.pow_right
@@ -134,7 +139,7 @@ theorem prime_power_block {y x t p e : ℕ} (hp : Nat.Prime p)
     (he : 1 ≤ e) (hpe : p ^ e ∣ y)
     (hsol : ((y : ℤ) - 1) * (2 * (x : ℤ) + 1) ^ 2 + (3 * (y : ℤ) + 1)
         = 4 * (y : ℤ) ^ (2 * t)) :
-    BlockPos y (p ^ e) x t ∨ BlockNeg y (p ^ e) x t := by
+    Nonempty (BlockPos y (p ^ e) x t) ∨ Nonempty (BlockNeg y (p ^ e) x t) := by
   obtain ⟨c, hpoly, hcongr⟩ := hensel_lift (a := y) (d := p ^ e) hpe (2 * t)
   have hcast : ((p ^ e : ℕ) : ℤ) = (p : ℤ) ^ e := by exact_mod_cast rfl
   have hpoly' : (p : ℤ) ^ (e * (2 * t)) ∣ polyA y c := by
@@ -144,9 +149,9 @@ theorem prime_power_block {y x t p e : ℕ} (hp : Nat.Prime p)
   have hcongr' : (p : ℤ) ∣ c - root0 y := dvd_trans hpdvd hcongr
   rcases h2_gamma_split_at_prime hp he hpe hsol hpoly' hcongr'
     with h | h
-  · refine Or.inl ⟨c, hpoly, hcongr, ?_⟩
+  · refine Or.inl ⟨⟨c, hpoly, hcongr, ?_⟩⟩
     rw [pow_mul, ← hcast] at h; exact h
-  · refine Or.inr ⟨c, hpoly, hcongr, ?_⟩
+  · refine Or.inr ⟨⟨c, hpoly, hcongr, ?_⟩⟩
     rw [pow_mul, ← hcast] at h; exact h
 
 /-- Assemble lane171_7 pos data from a `+` block at `S` and a `-`
@@ -190,14 +195,17 @@ consumes (same proof as lane128_8 `rawsol_quad`, bridge type). -/
 theorem rawsol_hsol (s : RawSol) :
     ((s.y : ℤ) - 1) * (2 * (s.x : ℤ) + 1) ^ 2 + (3 * (s.y : ℤ) + 1)
       = 4 * (s.y : ℤ) ^ (2 * s.t) := by
+  have hy : 2 ≤ s.y := s.hy
   have hpow : 1 ≤ s.y ^ (2 * s.t) :=
     Nat.one_le_pow (2 * s.t) s.y (by omega)
   have heq := s.heq
   have hnat : (s.y - 1) * (s.x ^ 2 + s.x + 1) + 1 = s.y ^ (2 * s.t) := by
     omega
   have h := congrArg (fun n : ℕ => (n : ℤ)) hnat
-  simp only [Nat.cast_add, Nat.cast_mul, Nat.cast_pow, Nat.cast_one,
-    Nat.cast_sub (show 1 ≤ s.y by omega)] at h
+  have hsub : ((s.y - 1 : ℕ) : ℤ) = (s.y : ℤ) - 1 := by
+    rw [Nat.cast_sub (show 1 ≤ s.y by omega), Nat.cast_one]
+  simp only [Nat.cast_add, Nat.cast_mul, Nat.cast_pow, Nat.cast_one] at h
+  rw [hsub] at h
   linear_combination 4 * h
 
 /-- HOLE H1 (labelled, not supplied): sign-vector assembly.
@@ -210,7 +218,7 @@ def SignAssemblyHyp : Prop :=
   ∀ s : RawSol, s.y ∈ Lane1668Pronic.pronic16 →
     s.t % 2520 = 1 → 2521 ≤ s.t →
     ∃ S T, S * T = s.y ∧ Nat.Coprime S T ∧
-      (MixedPosData s.y S T s.x s.t ∨ MixedNegData s.y S T s.x s.t)
+      (Nonempty (MixedPosData s.y S T s.x s.t) ∨ Nonempty (MixedNegData s.y S T s.x s.t))
 
 /-- HOLE H2 (labelled, not supplied): finite classification plus
 remainder kills.  Coprimality is essential: non-unitary pairs
@@ -222,9 +230,9 @@ pos/neg when the kill side is the `-` block (156/1332 swaps). -/
 def ClassificationHyp : Prop :=
   ∀ (y S T x t : ℕ), y ∈ Lane1668Pronic.pronic16 →
     S * T = y → Nat.Coprime S T → t % 2520 = 1 → 2521 ≤ t →
-    (MixedPosData y S T x t ∨ MixedNegData y S T x t) →
+    (Nonempty (MixedPosData y S T x t) ∨ Nonempty (MixedNegData y S T x t)) →
     (∃ S' T', (y, S', T') ∈ mixed48KillTable ∧
-      (MixedPosData y S' T' x t ∨ MixedNegData y S' T' x t))
+      (Nonempty (MixedPosData y S' T' x t) ∨ Nonempty (MixedNegData y S' T' x t)))
     ∨ False
 
 /-- Supplier modulo the two labelled holes: exactly lane171_7's

@@ -46,6 +46,13 @@ certs in one slot (norm_num up to 1482-digit Cd) -- split dispatch
 per family first (cards in lane167/169/170 .md), then this shard.
 -/
 
+-- audit6_2 fix copy of lane171_7 (slot9): rcases branch binder
+-- h -> heq; it shadowed the MixedPos/NegData binder h, capturing
+-- all 960 h.<field> uses. Proof-only; statements unchanged.
+-- fix9_1 fix copy of lane171_7 (slot9): MixedPos/NegData carry
+-- CA CB : ℤ data, so they are Type, not Prop, and cannot be Or
+-- operands in Pronic16Extraction : Prop (source L556). Wrap both
+-- in Nonempty; consumer rcases destructures ⟨hpos⟩ | ⟨hneg⟩.
 open GoormaghtighQuadBridge GoormaghtighHensel GoormaghtighH2Spectral
 
 namespace Lane1717PronicAssembly
@@ -149,196 +156,196 @@ theorem mixed48_false_pos {y S T x t : ℕ}
     (h : MixedPosData y S T x t) : False := by
   simp only [mixed48KillTable, List.mem_cons, List.not_mem_nil,
     or_false] at hmem
-  rcases hmem with h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  rcases hmem with heq | heq | heq | heq | heq | heq | heq | heq | heq | heq | heq | heq | heq | heq | heq | heq | heq | heq | heq | heq | heq | heq | heq | heq | heq | heq | heq | heq | heq | heq | heq | heq | heq | heq | heq | heq | heq | heq | heq | heq | heq | heq | heq | heq | heq | heq | heq | heq
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1697RuleA15.ruleA15_156_39_pos h.ht h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1697RuleA15.ruleA15_380_4_pos h.ht h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1697RuleA15.ruleA15_420_12_pos h.ht h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1697RuleA15.ruleA15_420_15_pos h.ht h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1697RuleA15.ruleA15_552_3_pos h.ht h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1697RuleA15.ruleA15_600_3_pos h.ht h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1697RuleA15.ruleA15_756_4_pos h.ht h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1697RuleA15.ruleA15_1056_11_pos h.ht h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1697RuleA15.ruleA15_1332_333_pos h.ht h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1697RuleA15.ruleA15_1560_5_pos h.ht h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1697RuleA15.ruleA15_1640_8_pos h.ht h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1697RuleA15.ruleA15_1892_4_pos h.ht h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1697RuleA15.ruleA15_1980_9_pos h.ht h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1697RuleA15.ruleA15_1980_20_pos h.ht h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1697RuleA15.ruleA15_1980_11_pos h.ht h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1677Hard13.hard13_156_3_pos h.ht ht2520 h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1677Hard13.hard13_380_5_pos h.ht ht2520 h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1677Hard13.hard13_552_8_pos h.ht ht2520 h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1677Hard13.hard13_600_8_pos h.ht ht2520 h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1677Hard13.hard13_756_7_pos h.ht ht2520 h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1677Hard13.hard13_1056_3_pos h.ht ht2520 h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1677Hard13.hard13_1332_9_pos h.ht ht2520 h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1677Hard13.hard13_1560_8_pos h.ht ht2520 h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1677Hard13.hard13_1640_5_pos h.ht ht2520 h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1677Hard13.hard13_1892_11_pos h.ht ht2520 h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1677Hard13.hard13_1980_4_pos h.ht ht2520 h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1677Hard13.hard13_1980_36_pos h.ht ht2520 h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1677Hard13.hard13_1980_5_pos h.ht ht2520 h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1707Gcd20.gcd20_132_4_pos h.ht ht2520 h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1707Gcd20.gcd20_132_3_pos h.ht ht2520 h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1707Gcd20.gcd20_240_3_pos h.ht ht2520 h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1707Gcd20.gcd20_240_5_pos h.ht ht2520 h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1707Gcd20.gcd20_420_4_pos h.ht ht2520 h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1707Gcd20.gcd20_420_3_pos h.ht ht2520 h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1707Gcd20.gcd20_420_5_pos h.ht ht2520 h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1707Gcd20.gcd20_420_7_pos h.ht ht2520 h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1707Gcd20.gcd20_812_4_pos h.ht ht2520 h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1707Gcd20.gcd20_812_7_pos h.ht ht2520 h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1707Gcd20.gcd20_1260_4_pos h.ht ht2520 h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1707Gcd20.gcd20_1260_9_pos h.ht ht2520 h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1707Gcd20.gcd20_1260_5_pos h.ht ht2520 h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1707Gcd20.gcd20_1260_20_pos h.ht ht2520 h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1707Gcd20.gcd20_1260_7_pos h.ht ht2520 h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1707Gcd20.gcd20_1260_28_pos h.ht ht2520 h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1707Gcd20.gcd20_1560_3_pos h.ht ht2520 h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1707Gcd20.gcd20_1560_24_pos h.ht ht2520 h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1707Gcd20.gcd20_1560_15_pos h.ht ht2520 h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1707Gcd20.gcd20_1560_13_pos h.ht ht2520 h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
@@ -348,196 +355,196 @@ theorem mixed48_false_neg {y S T x t : ℕ}
     (h : MixedNegData y S T x t) : False := by
   simp only [mixed48KillTable, List.mem_cons, List.not_mem_nil,
     or_false] at hmem
-  rcases hmem with h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  rcases hmem with heq | heq | heq | heq | heq | heq | heq | heq | heq | heq | heq | heq | heq | heq | heq | heq | heq | heq | heq | heq | heq | heq | heq | heq | heq | heq | heq | heq | heq | heq | heq | heq | heq | heq | heq | heq | heq | heq | heq | heq | heq | heq | heq | heq | heq | heq | heq | heq
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1697RuleA15.ruleA15_156_39_neg h.ht h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1697RuleA15.ruleA15_380_4_neg h.ht h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1697RuleA15.ruleA15_420_12_neg h.ht h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1697RuleA15.ruleA15_420_15_neg h.ht h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1697RuleA15.ruleA15_552_3_neg h.ht h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1697RuleA15.ruleA15_600_3_neg h.ht h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1697RuleA15.ruleA15_756_4_neg h.ht h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1697RuleA15.ruleA15_1056_11_neg h.ht h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1697RuleA15.ruleA15_1332_333_neg h.ht h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1697RuleA15.ruleA15_1560_5_neg h.ht h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1697RuleA15.ruleA15_1640_8_neg h.ht h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1697RuleA15.ruleA15_1892_4_neg h.ht h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1697RuleA15.ruleA15_1980_9_neg h.ht h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1697RuleA15.ruleA15_1980_20_neg h.ht h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1697RuleA15.ruleA15_1980_11_neg h.ht h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1677Hard13.hard13_156_3_neg h.ht ht2520 h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1677Hard13.hard13_380_5_neg h.ht ht2520 h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1677Hard13.hard13_552_8_neg h.ht ht2520 h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1677Hard13.hard13_600_8_neg h.ht ht2520 h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1677Hard13.hard13_756_7_neg h.ht ht2520 h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1677Hard13.hard13_1056_3_neg h.ht ht2520 h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1677Hard13.hard13_1332_9_neg h.ht ht2520 h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1677Hard13.hard13_1560_8_neg h.ht ht2520 h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1677Hard13.hard13_1640_5_neg h.ht ht2520 h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1677Hard13.hard13_1892_11_neg h.ht ht2520 h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1677Hard13.hard13_1980_4_neg h.ht ht2520 h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1677Hard13.hard13_1980_36_neg h.ht ht2520 h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1677Hard13.hard13_1980_5_neg h.ht ht2520 h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1707Gcd20.gcd20_132_4_neg h.ht ht2520 h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1707Gcd20.gcd20_132_3_neg h.ht ht2520 h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1707Gcd20.gcd20_240_3_neg h.ht ht2520 h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1707Gcd20.gcd20_240_5_neg h.ht ht2520 h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1707Gcd20.gcd20_420_4_neg h.ht ht2520 h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1707Gcd20.gcd20_420_3_neg h.ht ht2520 h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1707Gcd20.gcd20_420_5_neg h.ht ht2520 h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1707Gcd20.gcd20_420_7_neg h.ht ht2520 h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1707Gcd20.gcd20_812_4_neg h.ht ht2520 h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1707Gcd20.gcd20_812_7_neg h.ht ht2520 h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1707Gcd20.gcd20_1260_4_neg h.ht ht2520 h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1707Gcd20.gcd20_1260_9_neg h.ht ht2520 h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1707Gcd20.gcd20_1260_5_neg h.ht ht2520 h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1707Gcd20.gcd20_1260_20_neg h.ht ht2520 h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1707Gcd20.gcd20_1260_7_neg h.ht ht2520 h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1707Gcd20.gcd20_1260_28_neg h.ht ht2520 h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1707Gcd20.gcd20_1560_3_neg h.ht ht2520 h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1707Gcd20.gcd20_1560_24_neg h.ht ht2520 h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1707Gcd20.gcd20_1560_15_neg h.ht ht2520 h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
-  · obtain ⟨h1, h2⟩ := Prod.mk.inj h
+  · obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     obtain ⟨h2, h3⟩ := Prod.mk.inj h2
     subst h1; subst h2; subst h3
     exact Lane1707Gcd20.gcd20_1560_13_neg h.ht ht2520 h.hsol h.CA h.CB h.hCAp h.hCAc h.hCBp h.hCBc h.hA h.hB
@@ -550,7 +557,7 @@ def Pronic16Extraction : Prop :=
   ∀ s : RawSol, s.y ∈ Lane1668Pronic.pronic16 →
     s.t % 2520 = 1 → 2521 ≤ s.t →
     (∃ S T, (s.y, S, T) ∈ mixed48KillTable ∧
-      (MixedPosData s.y S T s.x s.t ∨ MixedNegData s.y S T s.x s.t))
+      (Nonempty (MixedPosData s.y S T s.x s.t) ∨ Nonempty (MixedNegData s.y S T s.x s.t)))
     ∨ False
 
 /-- Assembly consumer: extraction (owed) + 48 certs (UNCHECKED) =
@@ -562,8 +569,8 @@ theorem pronic16_large_t_of_extraction (H : Pronic16Extraction) :
   intro s hy hmod ht
   rcases H s hy hmod ht with ⟨S, T, hmem, hdata⟩ | hfalse
   · rcases hdata with hpos | hneg
-    · exact mixed48_false_pos hmem hmod hpos
-    · exact mixed48_false_neg hmem hmod hneg
+    · obtain ⟨hpos⟩ := hpos; exact mixed48_false_pos hmem hmod hpos
+    · obtain ⟨hneg⟩ := hneg; exact mixed48_false_neg hmem hmod hneg
   · exact hfalse
 
 #print axioms mixed48KillTable_length

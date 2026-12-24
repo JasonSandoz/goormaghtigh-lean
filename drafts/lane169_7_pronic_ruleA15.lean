@@ -5,6 +5,10 @@ import hensel_split
 import h2_free_kills
 import h2_trackB_engine
 
+-- pronicfix slot5: d=476 > default exponentiation.threshold 256
+-- (drafts/pronic_all13_slot5.log; same form as canonical slot7, d<=960 PASS)
+set_option exponentiation.threshold 2048
+
 /-!
 # lane169_7 pronic RuleA15: explicit certificates, all 15 patterns
 

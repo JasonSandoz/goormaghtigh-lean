@@ -1,4 +1,34 @@
+-- fix12_3 fixed copy B (independent) of drafts/lane173_7_pronic_remainder.lean
+-- (pronic slot12, log drafts/pronic_all13_slot12j.log EXIT:1, 2 errors:
+-- unsolved goals L187:59/L188:59), UNCHECKED, no Lean run in this lane.
+-- Source sha256 b44a0eee74d6... pinned in drafts/fix12_3_check.py.
+-- Only change vs source: branch T+1=S of remainder_kill. The
+-- refine-anonymous-constructor + bracket tactic list at L187/L188
+-- left its field holes unsolved (j log); replaced by the passing
+-- branch-3 shape applied to the swapped data:
+--   convert Lane1727PronicExtraction.MixedPosData.swap h using 2 <;> omega
+-- (resp. MixedNegData.swap), plus a defeq `change T + 1 = S at hdiff`
+-- so omega sees hdiff without (y,S,T) projections. Statements, other
+-- proofs, and the 6 axiom prints unchanged. Same namespace
+-- Lane1737PronicRemainder as canonical: do not co-import.
+
+-- cron216x_1 Nonempty fix copy of lane173_7_pronic_remainder.lean (UNCHECKED, no Lean run).
+-- Block/Mixed data structures carry C/CA/CB : Int data => Type, not
+-- Prop; every Or disjunct wrapped in Nonempty, consumers destructure
+-- with angle brackets. Same namespace as canonical: do not co-import.
+-- Swap into canonical (hash-pinned) only in slot order 10->11->12.
+
 import drafts.lane172_7_pronic_extraction
+
+/- audit6_5 fixed copy of lane173_7 (pronic slot12), UNCHECKED:
+2 bare table `decide` (alignedKsplit64_shape over 64 entries,
+pronic16_subset_pronic19) -> set_option maxRecDepth 10000 +
+decide +kernel, mirroring lane194_2 slot11 fix on lane172_7.
+Statements, proof terms otherwise, and axiom prints unchanged
+(revert = source bytes). Same namespace Lane1737PronicRemainder
+as canonical: do not co-import. Inherited dep state (lane172_7
+lane194_2-fixed copy -> lane180x_7 -> lane171_7 -> lane168_7
+chain) is NOT fixed by this copy. -/
 
 /-!
 # lane173_7 pronic RemainderKillHyp discharge attempt (UNCHECKED)
@@ -58,9 +88,9 @@ the y-level root already in the data.  No CRT combine, no
 t congruence. -/
 theorem aligned_false_of_data {y S T x t : ℕ} (hy : 2 ≤ y)
     (hside : (S = 1 ∧ T = y) ∨ (T = 1 ∧ S = y))
-    (hdata : MixedPosData y S T x t ∨ MixedNegData y S T x t) :
+    (hdata : Nonempty (MixedPosData y S T x t) ∨ Nonempty (MixedNegData y S T x t)) :
     False := by
-  rcases hside with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> rcases hdata with h | h
+  rcases hside with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> rcases hdata with h | h <;> obtain ⟨h⟩ := h
   · exact Lane1288Pronic.aligned_false hy h.ht h.hsol h.hCBp h.hCBc
       (Or.inr h.hB)
   · exact Lane1288Pronic.aligned_false hy h.ht h.hsol h.hCBp h.hCBc
@@ -124,19 +154,21 @@ theorem ksplit_neg_false {k x t p : ℕ} (hk : 2 ≤ k)
       Lane1288Pronic.dvd_phi_half_conj_gamma
       h.hCAp h.hCAc h.hCBp h.hCBc hA' hB')
 
-/-- Census shape: every remainder entry is aligned or k-split
+/- Census shape: every remainder entry is aligned or k-split
 (diff-1 sides), at a pronic16 base, S * T = y. -/
+set_option maxRecDepth 10000 in
 theorem alignedKsplit64_shape :
     ∀ p ∈ alignedKsplit64,
       p.1 ∈ Lane1668Pronic.pronic16 ∧ 2 ≤ p.1 ∧
       p.2.1 * p.2.2 = p.1 ∧
       ((p.2.1 = 1 ∧ p.2.2 = p.1) ∨ (p.2.2 = 1 ∧ p.2.1 = p.1) ∨
         p.2.1 + 1 = p.2.2 ∨ p.2.2 + 1 = p.2.1) := by
-  decide
+  decide +kernel
 
+set_option maxRecDepth 10000 in
 theorem pronic16_subset_pronic19 :
     ∀ y ∈ Lane1668Pronic.pronic16, y ∈ Lane1258Pronic.pronic19 := by
-  decide
+  decide +kernel
 
 /-- `RemainderKillHyp` discharged (UNCHECKED): aligned32 via
 `aligned_false_of_data`, k-split32 via pattern P/C above with
@@ -157,21 +189,18 @@ theorem remainder_kill : RemainderKillHyp := by
     have hSk : S = k :=
       Lane1298Pronic.pronic_inj (by rw [hdiff, hST, hy_eq])
     subst hSk
-    subst hy_eq
-    subst hdiff
-    rcases hdata with h | h
-    · exact ksplit_pos_false hk hp hpdvd hnw hℓt h
-    · exact ksplit_neg_false hk hp hpdvd hnw hℓt h
+    rcases hdata with h | h <;> obtain ⟨h⟩ := h
+    · exact ksplit_pos_false hk hp hpdvd hnw hℓt (by convert h using 2 <;> omega)
+    · exact ksplit_neg_false hk hp hpdvd hnw hℓt (by convert h using 2 <;> omega)
   · -- T + 1 = S, so T = k; swap data to (k, k+1) order
     have hTk : T = k :=
       Lane1298Pronic.pronic_inj
         (by rw [hdiff, Nat.mul_comm T S, hST, hy_eq])
     subst hTk
-    subst hy_eq
-    subst hdiff
-    rcases hdata with h | h
-    · exact ksplit_neg_false hk hp hpdvd hnw hℓt h.swap
-    · exact ksplit_pos_false hk hp hpdvd hnw hℓt h.swap
+    change T + 1 = S at hdiff
+    rcases hdata with h | h <;> obtain ⟨h⟩ := h
+    · exact ksplit_neg_false (x := x) hk hp hpdvd hnw hℓt (by convert Lane1727PronicExtraction.MixedPosData.swap h using 2 <;> omega)
+    · exact ksplit_pos_false (x := x) hk hp hpdvd hnw hℓt (by convert Lane1727PronicExtraction.MixedNegData.swap h using 2 <;> omega)
 
 /-- Extraction, modulo Lean checks of the import chain only. -/
 theorem extraction : Pronic16Extraction :=

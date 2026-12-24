@@ -1,3 +1,4 @@
+import Mathlib.Tactic.NormNum.Parity
 import drafts.lane125_8_pronic
 import drafts.lane127_8_pronic
 
@@ -72,14 +73,17 @@ open Lane1278Pronic
 theorem rawsol_quad (s : PronicRawSol) :
     ((s.y : ℤ) - 1) * (2 * (s.x : ℤ) + 1) ^ 2 + (3 * (s.y : ℤ) + 1)
       = 4 * (s.y : ℤ) ^ (2 * s.t) := by
+  have hy : 2 ≤ s.y := s.hy
   have hpow : 1 ≤ s.y ^ (2 * s.t) :=
     Nat.one_le_pow (2 * s.t) s.y (by omega)
   have heq := s.heq
   have hnat : (s.y - 1) * (s.x ^ 2 + s.x + 1) + 1 = s.y ^ (2 * s.t) := by
     omega
   have h := congrArg (fun n : ℕ => (n : ℤ)) hnat
-  simp only [Nat.cast_add, Nat.cast_mul, Nat.cast_pow, Nat.cast_one,
-    Nat.cast_sub (show 1 ≤ s.y by omega)] at h
+  have hsub : ((s.y - 1 : ℕ) : ℤ) = (s.y : ℤ) - 1 := by
+    rw [Nat.cast_sub (show 1 ≤ s.y by omega), Nat.cast_one]
+  simp only [Nat.cast_add, Nat.cast_mul, Nat.cast_pow, Nat.cast_one] at h
+  rw [hsub] at h
   linear_combination 4 * h
 
 /-- Quad form at a pronic base, odd t, nat-cast form (the form
@@ -131,10 +135,10 @@ theorem collapse_pm_of_orientation {k ℓ : ℕ} (hk : 2 ≤ k)
     have hg : (Nat.gcd k (k + 1) : ℤ) ∣ 1 := by
       refine ⟨(b : ℤ) - (a : ℤ), ?_⟩
       have ha' : (k : ℤ) = (Nat.gcd k (k + 1) : ℤ) * (a : ℤ) := by
-        rw [ha]; push_cast; ring
+        exact_mod_cast ha
       have hb' : ((k + 1 : ℕ) : ℤ)
           = (Nat.gcd k (k + 1) : ℤ) * (b : ℤ) := by
-        rw [hb]; push_cast; ring
+        exact_mod_cast hb
       push_cast at hb'
       linear_combination hb' - ha'
     exact Nat.eq_one_of_dvd_one (Int.natCast_dvd_natCast.mp hg)
@@ -153,7 +157,7 @@ theorem collapse_pm_of_orientation {k ℓ : ℕ} (hk : 2 ≤ k)
     ⟨1, by rw [phi_half_pronicEta0]; push_cast; ring⟩
     ⟨1, by rw [phi_pronicC4_eta0]; ring⟩
     ⟨(k : ℤ) ^ 6 + 2 * (k : ℤ) ^ 4 + 3 * (k : ℤ) ^ 2 + (k : ℤ) + 1,
-      by rw [polyA_pronicC8]; ring⟩
+      by rw [polyA_pronicC8]⟩
     ⟨-((k : ℤ) + (k : ℤ) ^ 2 + (k : ℤ) ^ 4 + (k : ℤ) ^ 6),
       by dsimp only [pronicC8]; ring⟩
     (norm_pronicPsi0 k)
@@ -372,18 +376,18 @@ structure PronicOrientationDispatchHyp : Prop where
       → ((k + 1 : ℕ) : ℤ) ∣ CB0 - root0 (k * (k + 1))
       → ((k + 1 : ℕ) : ℤ) ^ (2 * (2 * ℓ + 1))
         ∣ phi (conjRoot (k * (k + 1)) CB0)
-            (gammaElt (k * (k + 1)) s.x))))
+            (gammaElt (k * (k + 1)) s.x)))
     ∨ ((∀ CA0 : ℤ, (k : ℤ) ^ (2 * (2 * ℓ + 1))
         ∣ polyA (k * (k + 1)) CA0
       → (k : ℤ) ∣ CA0 - root0 (k * (k + 1))
       → (k : ℤ) ^ (2 * (2 * ℓ + 1))
         ∣ phi (conjRoot (k * (k + 1)) CA0)
-            (gammaElt (k * (k + 1)) s.x)))
+            (gammaElt (k * (k + 1)) s.x))
     ∧ (∀ CB0 : ℤ, ((k + 1 : ℕ) : ℤ) ^ (2 * (2 * ℓ + 1))
         ∣ polyA (k * (k + 1)) CB0
       → ((k + 1 : ℕ) : ℤ) ∣ CB0 - root0 (k * (k + 1))
       → ((k + 1 : ℕ) : ℤ) ^ (2 * (2 * ℓ + 1))
-        ∣ phi CB0 (gammaElt (k * (k + 1)) s.x))))
+        ∣ phi CB0 (gammaElt (k * (k + 1)) s.x)))
 
 /-- LABELLED even-t remainder: the field quantifies over all
 t ≥ 2521 but collapse needs t odd; only y ≡ 2 (mod 3) bases
@@ -441,10 +445,10 @@ theorem seq_bridge_of_dispatch_even
     -- dispatch at the given k; 2 ≤ k from s.y ≥ 6 (witness k')
     have hk2 : 2 ≤ k := by
       by_contra hlt
-      have h1 : k * (k + 1) ≤ 2 :=
-        Nat.mul_le_mul (by omega) (by omega)
+      have h1 : k * (k + 1) ≤ 1 * 2 :=
+        Nat.mul_le_mul (show k ≤ 1 by omega) (show k + 1 ≤ 2 by omega)
       have h2 : 6 ≤ k' * (k' + 1) :=
-        Nat.mul_le_mul hk (by omega)
+        Nat.mul_le_mul hk (show 3 ≤ k' + 1 by omega)
       omega
     refine ⟨ℓ, hℓ, ?_⟩
     rcases hD.dispatch s k ℓ hyk hy hℓ_eq hℓ with ⟨hA, hB⟩ | ⟨hA, hB⟩
@@ -512,7 +516,7 @@ theorem zone3_slice_of_zone3 (hZ : Zone3Hyp) : Zone3SliceHyp :=
 
 /-- Pronic19 is disjoint from the Zone-3 slice y > 2000. -/
 theorem pronic19_le_1980 {y : ℕ} (hy : y ∈ pronic19) : y ≤ 1980 := by
-  simp only [pronic19, List.mem_cons, List.mem_singleton] at hy
+  simp only [pronic19, List.mem_cons, List.mem_singleton, List.not_mem_nil, or_false] at hy
   rcases hy with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
     rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> omega
 

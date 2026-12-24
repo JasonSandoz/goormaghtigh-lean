@@ -25,6 +25,20 @@ both orientations under t % 2520 = 1; pronic_large_t still LABELLED
 (batch2 + k-split16 + assembly extraction/wiring remain), fields=5.
 -/
 
+/- pronicfix lane2 fixed copy of lane175x_7_pronic_gcd20_batch1.lean
+   (head 0eb64ac; generator drafts/pronicfix_lane2_batch1_fix.py).
+   Only change: 156 certificate `by norm_num [<defs>]` proofs ->
+   `decide +kernel` (65 polyA / 26 root0 / 26 QuadElt.norm /
+   39 phi).  Fixes the `if Even <lit>` unsolved goals of slot run
+   51405794926 (norm_num without NormNum.Parity cannot decide
+   Even <lit>, so rOf/sOf/alphaBar ites never reduce) and the
+   d=272 `norm_num [phi]` residuals `<lit> = A^272 * <lit>`
+   (norm_num pow-size guard; Parity import alone insufficient,
+   cf. d=400 core below past the log's error cap).  Statements,
+   imports and axiom prints byte-identical to source.  UNCHECKED:
+   no Lean run by this lane; needs one heavy slot, accept on
+   RESULT+EXIT:0 with standard axioms only. -/
+
 namespace Lane175x7Gcd20Batch1
 
 open GoormaghtighQuadBridge
@@ -34,16 +48,16 @@ open GoormaghtighH2Helpers
 
 private theorem np_132_3_8 :
     ¬ (modIdeal 132 (3 ^ 8) (pow_pos (by omega : 0 < 3) 8) 3352
-      (by exact_mod_cast (⟨1714, by norm_num [polyA, rOf, sOf]⟩ : (3 : ℤ) ^ 8 ∣ polyA 132 3352))).IsPrincipal :=
+      (by exact_mod_cast (⟨1714, by decide +kernel⟩ : (3 : ℤ) ^ 8 ∣ polyA 132 3352))).IsPrincipal :=
   nonprincipal_modIdeal_of_reduced (a := 132) (KN := 3 ^ 8) (JN := 11) (CJ := 1)
     (by omega) (pow_pos (by omega : 0 < 3) 8) (by omega) (by norm_num)
-    (by exact_mod_cast (⟨1714, by norm_num [polyA, rOf, sOf]⟩ : (3 : ℤ) ^ 8 ∣ polyA 132 3352))
-    ⟨1182, by norm_num [polyA, rOf, sOf]⟩
+    (by exact_mod_cast (⟨1714, by decide +kernel⟩ : (3 : ℤ) ^ 8 ∣ polyA 132 3352))
+    ⟨1182, by decide +kernel⟩
     (μ := ⟨141, 2⟩) (τ2 := ⟨-76, -1⟩)
-    (by norm_num [QuadElt.norm, rOf, sOf])
-    ⟨13, by norm_num [phi]⟩
+    (by decide +kernel)
+    ⟨13, by decide +kernel⟩
     (by rw [show rOf 132 = 1 by decide, show sOf 132 = 13002 by decide]; apply QuadElt.ext <;> norm_num [QuadElt.mul, QuadElt.smul])
-    ⟨-7, by norm_num [phi]⟩
+    ⟨-7, by decide +kernel⟩
 
 theorem gcd20_132_3_core {x t : ℕ} (ht : 2 ≤ t) (ht2520 : t % 2520 = 1)
     (hsol : ((132 : ℤ) - 1) * (2 * (x : ℤ) + 1) ^ 2 + (3 * (132 : ℤ) + 1) = 4 * (132 : ℤ) ^ (2 * t))
@@ -68,9 +82,9 @@ theorem gcd20_132_3_core {x t : ℕ} (ht : 2 ≤ t) (ht2520 : t % 2520 = 1)
         (by omega) ht (by decide) (by norm_num) (by decide) (by omega) (by omega) hcase
         (ψ0 := ⟨1512033185392669, -9452526318952⟩) (Cd := 1135960031043512079383002638865) (Cg := 3352)
         hN hR hCAp hCAc hCBp hCBc hA hB
-        ⟨375807808657946977548770339802, by norm_num [polyA, rOf, sOf]⟩ ⟨378653343681170693127667546266, by norm_num [root0, alphaBar]⟩
-        (by norm_num [QuadElt.norm, rOf, sOf]) ⟨-3127163901131, by norm_num [phi]⟩
-        ⟨1714, by norm_num [polyA, rOf, sOf]⟩ ⟨1095, by norm_num [root0, alphaBar]⟩ np_132_3_8
+        ⟨375807808657946977548770339802, by decide +kernel⟩ ⟨378653343681170693127667546266, by decide +kernel⟩
+        (by decide +kernel) ⟨-3127163901131, by decide +kernel⟩
+        ⟨1714, by decide +kernel⟩ ⟨1095, by decide +kernel⟩ np_132_3_8
 
 theorem gcd20_132_3_pos {x t : ℕ} (ht : 2 ≤ t) (ht2520 : t % 2520 = 1)
     (hsol : ((132 : ℤ) - 1) * (2 * (x : ℤ) + 1) ^ 2 + (3 * (132 : ℤ) + 1) = 4 * (132 : ℤ) ^ (2 * t))
@@ -105,16 +119,16 @@ theorem gcd20_132_3_neg {x t : ℕ} (ht : 2 ≤ t) (ht2520 : t % 2520 = 1)
 
 private theorem np_132_4_8 :
     ¬ (modIdeal 132 (4 ^ 8) (pow_pos (by omega : 0 < 4) 8) 37491
-      (by exact_mod_cast (⟨21447, by norm_num [polyA, rOf, sOf]⟩ : (4 : ℤ) ^ 8 ∣ polyA 132 37491))).IsPrincipal :=
+      (by exact_mod_cast (⟨21447, by decide +kernel⟩ : (4 : ℤ) ^ 8 ∣ polyA 132 37491))).IsPrincipal :=
   nonprincipal_modIdeal_of_reduced (a := 132) (KN := 4 ^ 8) (JN := 11) (CJ := 0)
     (by omega) (pow_pos (by omega : 0 < 4) 8) (by omega) (by norm_num)
-    (by exact_mod_cast (⟨21447, by norm_num [polyA, rOf, sOf]⟩ : (4 : ℤ) ^ 8 ∣ polyA 132 37491))
-    ⟨1182, by norm_num [polyA, rOf, sOf]⟩
+    (by exact_mod_cast (⟨21447, by decide +kernel⟩ : (4 : ℤ) ^ 8 ∣ polyA 132 37491))
+    ⟨1182, by decide +kernel⟩
     (μ := ⟨286, 7⟩) (τ2 := ⟨-165, -4⟩)
-    (by norm_num [QuadElt.norm, rOf, sOf])
-    ⟨26, by norm_num [phi]⟩
+    (by decide +kernel)
+    ⟨26, by decide +kernel⟩
     (by rw [show rOf 132 = 1 by decide, show sOf 132 = 13002 by decide]; apply QuadElt.ext <;> norm_num [QuadElt.mul, QuadElt.smul])
-    ⟨-15, by norm_num [phi]⟩
+    ⟨-15, by decide +kernel⟩
 
 theorem gcd20_132_4_core {x t : ℕ} (ht : 2 ≤ t) (ht2520 : t % 2520 = 1)
     (hsol : ((132 : ℤ) - 1) * (2 * (x : ℤ) + 1) ^ 2 + (3 * (132 : ℤ) + 1) = 4 * (132 : ℤ) ^ (2 * t))
@@ -139,9 +153,9 @@ theorem gcd20_132_4_core {x t : ℕ} (ht : 2 ≤ t) (ht2520 : t % 2520 = 1)
         (by omega) ht (by decide) (by norm_num) (by decide) (by omega) (by omega) hcase
         (ψ0 := ⟨-186400587121263341, 161775113219562783⟩) (Cd := 102215778410961383506731967711025664627) (Cg := 37491)
         hN hR hCAp hCAc hCBp hCBc hA hB
-        ⟨30704104507966682080426999101660283659, by norm_num [polyA, rOf, sOf]⟩ ⟨25553944602740345876682991927756416140, by norm_num [root0, alphaBar]⟩
-        (by norm_num [QuadElt.norm, rOf, sOf]) ⟨48594845730284350, by norm_num [phi]⟩
-        ⟨21447, by norm_num [polyA, rOf, sOf]⟩ ⟨9356, by norm_num [root0, alphaBar]⟩ np_132_4_8
+        ⟨30704104507966682080426999101660283659, by decide +kernel⟩ ⟨25553944602740345876682991927756416140, by decide +kernel⟩
+        (by decide +kernel) ⟨48594845730284350, by decide +kernel⟩
+        ⟨21447, by decide +kernel⟩ ⟨9356, by decide +kernel⟩ np_132_4_8
 
 theorem gcd20_132_4_pos {x t : ℕ} (ht : 2 ≤ t) (ht2520 : t % 2520 = 1)
     (hsol : ((132 : ℤ) - 1) * (2 * (x : ℤ) + 1) ^ 2 + (3 * (132 : ℤ) + 1) = 4 * (132 : ℤ) ^ (2 * t))
@@ -176,16 +190,16 @@ theorem gcd20_132_4_neg {x t : ℕ} (ht : 2 ≤ t) (ht2520 : t % 2520 = 1)
 
 private theorem np_240_3_8 :
     ¬ (modIdeal 240 (3 ^ 8) (pow_pos (by omega : 0 < 3) 8) 409
-      (by exact_mod_cast (⟨32, by norm_num [polyA, rOf, sOf]⟩ : (3 : ℤ) ^ 8 ∣ polyA 240 409))).IsPrincipal :=
+      (by exact_mod_cast (⟨32, by decide +kernel⟩ : (3 : ℤ) ^ 8 ∣ polyA 240 409))).IsPrincipal :=
   nonprincipal_modIdeal_of_reduced (a := 240) (KN := 3 ^ 8) (JN := 32) (CJ := 8)
     (by omega) (pow_pos (by omega : 0 < 3) 8) (by omega) (by norm_num)
-    (by exact_mod_cast (⟨32, by norm_num [polyA, rOf, sOf]⟩ : (3 : ℤ) ^ 8 ∣ polyA 240 409))
-    ⟨1348, by norm_num [polyA, rOf, sOf]⟩
+    (by exact_mod_cast (⟨32, by decide +kernel⟩ : (3 : ℤ) ^ 8 ∣ polyA 240 409))
+    ⟨1348, by decide +kernel⟩
     (μ := ⟨408, 1⟩) (τ2 := ⟨-32, 0⟩)
-    (by norm_num [QuadElt.norm, rOf, sOf])
-    ⟨13, by norm_num [phi]⟩
+    (by decide +kernel)
+    ⟨13, by decide +kernel⟩
     (by rw [show rOf 240 = 1 by decide, show sOf 240 = 43080 by decide]; apply QuadElt.ext <;> norm_num [QuadElt.mul, QuadElt.smul])
-    ⟨-1, by norm_num [phi]⟩
+    ⟨-1, by decide +kernel⟩
 
 theorem gcd20_240_3_core {x t : ℕ} (ht : 2 ≤ t) (ht2520 : t % 2520 = 1)
     (hsol : ((240 : ℤ) - 1) * (2 * (x : ℤ) + 1) ^ 2 + (3 * (240 : ℤ) + 1) = 4 * (240 : ℤ) ^ (2 * t))
@@ -210,9 +224,9 @@ theorem gcd20_240_3_core {x t : ℕ} (ht : 2 ≤ t) (ht2520 : t % 2520 = 1)
         (by omega) ht (by decide) (by norm_num) (by decide) (by omega) (by omega) hcase
         (ψ0 := ⟨-7405588914768807479054190269619497663713686385612375768053841, 44286795077412607353204395039299972169657232406137003283360⟩) (Cd := 118975274818420958232725793025220717934708175789230789476369014385405400969160569620017661616538310331184367772189745354957) (Cg := 409)
         hN hR hCAp hCAc hCBp hCBc hA hB
-        ⟨101829174960630848531236500317700699449721954611395632208208368576225862614952074748954992609737007979186919870194407527332, by norm_num [polyA, rOf, sOf]⟩ ⟨39658424939473652744241931008406905978236058596410263158789671461801800323053523206672553872179436777061455924063248451612, by norm_num [root0, alphaBar]⟩
-        (by norm_num [QuadElt.norm, rOf, sOf]) ⟨37904411746609538507967835689288788534939739498398579733199, by norm_num [phi]⟩
-        ⟨32, by norm_num [polyA, rOf, sOf]⟩ ⟨96, by norm_num [root0, alphaBar]⟩ np_240_3_8
+        ⟨101829174960630848531236500317700699449721954611395632208208368576225862614952074748954992609737007979186919870194407527332, by decide +kernel⟩ ⟨39658424939473652744241931008406905978236058596410263158789671461801800323053523206672553872179436777061455924063248451612, by decide +kernel⟩
+        (by decide +kernel) ⟨37904411746609538507967835689288788534939739498398579733199, by decide +kernel⟩
+        ⟨32, by decide +kernel⟩ ⟨96, by decide +kernel⟩ np_240_3_8
 
 theorem gcd20_240_3_pos {x t : ℕ} (ht : 2 ≤ t) (ht2520 : t % 2520 = 1)
     (hsol : ((240 : ℤ) - 1) * (2 * (x : ℤ) + 1) ^ 2 + (3 * (240 : ℤ) + 1) = 4 * (240 : ℤ) ^ (2 * t))
@@ -247,16 +261,16 @@ theorem gcd20_240_3_neg {x t : ℕ} (ht : 2 ≤ t) (ht2520 : t % 2520 = 1)
 
 private theorem np_240_5_8 :
     ¬ (modIdeal 240 (5 ^ 8) (pow_pos (by omega : 0 < 5) 8) 252771
-      (by exact_mod_cast (⟨163566, by norm_num [polyA, rOf, sOf]⟩ : (5 : ℤ) ^ 8 ∣ polyA 240 252771))).IsPrincipal :=
+      (by exact_mod_cast (⟨163566, by decide +kernel⟩ : (5 : ℤ) ^ 8 ∣ polyA 240 252771))).IsPrincipal :=
   nonprincipal_modIdeal_of_reduced (a := 240) (KN := 5 ^ 8) (JN := 32) (CJ := 25)
     (by omega) (pow_pos (by omega : 0 < 5) 8) (by omega) (by norm_num)
-    (by exact_mod_cast (⟨163566, by norm_num [polyA, rOf, sOf]⟩ : (5 : ℤ) ^ 8 ∣ polyA 240 252771))
-    ⟨1365, by norm_num [polyA, rOf, sOf]⟩
+    (by exact_mod_cast (⟨163566, by decide +kernel⟩ : (5 : ℤ) ^ 8 ∣ polyA 240 252771))
+    ⟨1365, by decide +kernel⟩
     (μ := ⟨-215, -17⟩) (τ2 := ⟨141, 11⟩)
-    (by norm_num [QuadElt.norm, rOf, sOf])
-    ⟨-20, by norm_num [phi]⟩
+    (by decide +kernel)
+    ⟨-20, by decide +kernel⟩
     (by rw [show rOf 240 = 1 by decide, show sOf 240 = 43080 by decide]; apply QuadElt.ext <;> norm_num [QuadElt.mul, QuadElt.smul])
-    ⟨13, by norm_num [phi]⟩
+    ⟨13, by decide +kernel⟩
 
 theorem gcd20_240_5_core {x t : ℕ} (ht : 2 ≤ t) (ht2520 : t % 2520 = 1)
     (hsol : ((240 : ℤ) - 1) * (2 * (x : ℤ) + 1) ^ 2 + (3 * (240 : ℤ) + 1) = 4 * (240 : ℤ) ^ (2 * t))
@@ -281,9 +295,9 @@ theorem gcd20_240_5_core {x t : ℕ} (ht : 2 ≤ t) (ht2520 : t % 2520 = 1)
         (by omega) ht (by decide) (by norm_num) (by decide) (by omega) (by omega) hcase
         (ψ0 := ⟨265402278862732747293682834232755113330440786704382941831884212201344885209716787500153521, 604892924004354943040860935393102260292808169187680082277615304906797979276006400798624⟩) (Cd := 9977712443560650848494256883486784059922758705921857722572369032834675109836138654953735539648743327778371810241868990956689777931634801461441086146258819139450396557860536971521) (Cg := 252771)
         hN hR hCAp hCAc hCBp hCBc hA hB
-        ⟨1152765198725285062134747886918960868081566137883634896863246741929065878948352993759454745820915599213112132968132519150306501177044459447421179665373554753280494253682662881608, by norm_num [polyA, rOf, sOf]⟩ ⟨1995542488712130169698851376697356811984551741184371544514473806566935021967227730990747107929748665555674362048373798191337955586326960292288217229251763827890079311572107394280, by norm_num [root0, alphaBar]⟩
-        (by norm_num [QuadElt.norm, rOf, sOf]) ⟨69885709343870444363625032523794353224178374033041791583986634805313704169763832827473, by norm_num [phi]⟩
-        ⟨163566, by norm_num [polyA, rOf, sOf]⟩ ⟨50530, by norm_num [root0, alphaBar]⟩ np_240_5_8
+        ⟨1152765198725285062134747886918960868081566137883634896863246741929065878948352993759454745820915599213112132968132519150306501177044459447421179665373554753280494253682662881608, by decide +kernel⟩ ⟨1995542488712130169698851376697356811984551741184371544514473806566935021967227730990747107929748665555674362048373798191337955586326960292288217229251763827890079311572107394280, by decide +kernel⟩
+        (by decide +kernel) ⟨69885709343870444363625032523794353224178374033041791583986634805313704169763832827473, by decide +kernel⟩
+        ⟨163566, by decide +kernel⟩ ⟨50530, by decide +kernel⟩ np_240_5_8
 
 theorem gcd20_240_5_pos {x t : ℕ} (ht : 2 ≤ t) (ht2520 : t % 2520 = 1)
     (hsol : ((240 : ℤ) - 1) * (2 * (x : ℤ) + 1) ^ 2 + (3 * (240 : ℤ) + 1) = 4 * (240 : ℤ) ^ (2 * t))
@@ -318,29 +332,29 @@ theorem gcd20_240_5_neg {x t : ℕ} (ht : 2 ≤ t) (ht2520 : t % 2520 = 1)
 
 private theorem np_420_3_8 :
     ¬ (modIdeal 420 (3 ^ 8) (pow_pos (by omega : 0 < 3) 8) 1255
-      (by exact_mod_cast (⟨260, by norm_num [polyA, rOf, sOf]⟩ : (3 : ℤ) ^ 8 ∣ polyA 420 1255))).IsPrincipal :=
+      (by exact_mod_cast (⟨260, by decide +kernel⟩ : (3 : ℤ) ^ 8 ∣ polyA 420 1255))).IsPrincipal :=
   nonprincipal_modIdeal_of_reduced (a := 420) (KN := 3 ^ 8) (JN := 260) (CJ := 46)
     (by omega) (pow_pos (by omega : 0 < 3) 8) (by omega) (by norm_num)
-    (by exact_mod_cast (⟨260, by norm_num [polyA, rOf, sOf]⟩ : (3 : ℤ) ^ 8 ∣ polyA 420 1255))
-    ⟨516, by norm_num [polyA, rOf, sOf]⟩
+    (by exact_mod_cast (⟨260, by decide +kernel⟩ : (3 : ℤ) ^ 8 ∣ polyA 420 1255))
+    ⟨516, by decide +kernel⟩
     (μ := ⟨1254, 1⟩) (τ2 := ⟨-260, 0⟩)
-    (by norm_num [QuadElt.norm, rOf, sOf])
-    ⟨5, by norm_num [phi]⟩
+    (by decide +kernel)
+    ⟨5, by decide +kernel⟩
     (by rw [show rOf 420 = 1 by decide, show sOf 420 = 132090 by decide]; apply QuadElt.ext <;> norm_num [QuadElt.mul, QuadElt.smul])
-    ⟨-1, by norm_num [phi]⟩
+    ⟨-1, by decide +kernel⟩
 
 private theorem np_420_3_136 :
     ¬ (modIdeal 420 (3 ^ 136) (pow_pos (by omega : 0 < 3) 136) 19186902781475837129890371617552966140246960662658552566416709907
-      (by exact_mod_cast (⟨4759037294326678981405414981684601399956567678808202001276403792, by norm_num [polyA, rOf, sOf]⟩ : (3 : ℤ) ^ 136 ∣ polyA 420 19186902781475837129890371617552966140246960662658552566416709907))).IsPrincipal :=
+      (by exact_mod_cast (⟨4759037294326678981405414981684601399956567678808202001276403792, by decide +kernel⟩ : (3 : ℤ) ^ 136 ∣ polyA 420 19186902781475837129890371617552966140246960662658552566416709907))).IsPrincipal :=
   nonprincipal_modIdeal_of_reduced (a := 420) (KN := 3 ^ 136) (JN := 419) (CJ := 210)
     (by omega) (pow_pos (by omega : 0 < 3) 136) (by omega) (by norm_num)
-    (by exact_mod_cast (⟨4759037294326678981405414981684601399956567678808202001276403792, by norm_num [polyA, rOf, sOf]⟩ : (3 : ℤ) ^ 136 ∣ polyA 420 19186902781475837129890371617552966140246960662658552566416709907))
-    ⟨420, by norm_num [polyA, rOf, sOf]⟩
+    (by exact_mod_cast (⟨4759037294326678981405414981684601399956567678808202001276403792, by decide +kernel⟩ : (3 : ℤ) ^ 136 ∣ polyA 420 19186902781475837129890371617552966140246960662658552566416709907))
+    ⟨420, by decide +kernel⟩
     (μ := ⟨4087267271830343312621332232546091, 10888895623488790669751766440038⟩) (τ2 := ⟨-1013788290901283097715338095295917, -2700835093418225878280160089697⟩)
-    (by norm_num [QuadElt.norm, rOf, sOf])
-    ⟨15212256211844843325224828603709, by norm_num [phi]⟩
+    (by decide +kernel)
+    ⟨15212256211844843325224828603709, by decide +kernel⟩
     (by rw [show rOf 420 = 1 by decide, show sOf 420 = 132090 by decide]; apply QuadElt.ext <;> norm_num [QuadElt.mul, QuadElt.smul])
-    ⟨-3773182960666134921609001704373, by norm_num [phi]⟩
+    ⟨-3773182960666134921609001704373, by decide +kernel⟩
 
 theorem gcd20_420_3_core {x t : ℕ} (ht : 2 ≤ t) (ht2520 : t % 2520 = 1)
     (hsol : ((420 : ℤ) - 1) * (2 * (x : ℤ) + 1) ^ 2 + (3 * (420 : ℤ) + 1) = 4 * (420 : ℤ) ^ (2 * t))
@@ -366,16 +380,16 @@ theorem gcd20_420_3_core {x t : ℕ} (ht : 2 ≤ t) (ht2520 : t % 2520 = 1)
         (by omega) ht (by decide) (by norm_num) (by decide) (by omega) (by omega) h0
         (ψ0 := ⟨-2704607460215154575397936074770627906378585170504095193000510899, 212721292277861628984683611638894498587443789682188650576360440⟩) (Cd := 4967289031567895195691966539533916934548917849108778321006781428307054185243241810131758548056000193388202681556725947465148183125) (Cg := 1255)
         hN hR hCAp hCAc hCBp hCBc hA hB
-        ⟨4123420049488331648573793659775127417048025201089261723821465986035800486481736599951842985586091786030040553786450540509676240990, by norm_num [polyA, rOf, sOf]⟩ ⟨1655763010522631731897322179844638978182972616369592773668927142769018061747747270043919516018666731129400893852241982488382727638, by norm_num [root0, alphaBar]⟩
-        (by norm_num [QuadElt.norm, rOf, sOf]) ⟨176583089076807411414927666243184190691658607636474935217929061, by norm_num [phi]⟩
-        ⟨260, by norm_num [polyA, rOf, sOf]⟩ ⟨348, by norm_num [root0, alphaBar]⟩ np_420_3_8
+        ⟨4123420049488331648573793659775127417048025201089261723821465986035800486481736599951842985586091786030040553786450540509676240990, by decide +kernel⟩ ⟨1655763010522631731897322179844638978182972616369592773668927142769018061747747270043919516018666731129400893852241982488382727638, by decide +kernel⟩
+        (by decide +kernel) ⟨176583089076807411414927666243184190691658607636474935217929061, by decide +kernel⟩
+        ⟨260, by decide +kernel⟩ ⟨348, by decide +kernel⟩ np_420_3_8
   · exact h2_gcd_nonprincipal_kill_core (y := 420) (A := 3) (B := 140) (d := 272) (g := 136)
         (by omega) ht (by decide) (by norm_num) (by decide) (by omega) (by omega) h1
         (ψ0 := ⟨-2704607460215154575397936074770627906378585170504095193000510899, 212721292277861628984683611638894498587443789682188650576360440⟩) (Cd := 4967289031567895195691966539533916934548917849108778321006781428307054185243241810131758548056000193388202681556725947465148183125) (Cg := 19186902781475837129890371617552966140246960662658552566416709907)
         hN hR hCAp hCAc hCBp hCBc hA hB
-        ⟨4123420049488331648573793659775127417048025201089261723821465986035800486481736599951842985586091786030040553786450540509676240990, by norm_num [polyA, rOf, sOf]⟩ ⟨1655763010522631731897322179844638978182972616369592773668927142769018061747747270043919516018666731129400893852241982488382727638, by norm_num [root0, alphaBar]⟩
-        (by norm_num [QuadElt.norm, rOf, sOf]) ⟨176583089076807411414927666243184190691658607636474935217929061, by norm_num [phi]⟩
-        ⟨4759037294326678981405414981684601399956567678808202001276403792, by norm_num [polyA, rOf, sOf]⟩ ⟨6395634260491945709963457205850988713415653554219517522138903232, by norm_num [root0, alphaBar]⟩ np_420_3_136
+        ⟨4123420049488331648573793659775127417048025201089261723821465986035800486481736599951842985586091786030040553786450540509676240990, by decide +kernel⟩ ⟨1655763010522631731897322179844638978182972616369592773668927142769018061747747270043919516018666731129400893852241982488382727638, by decide +kernel⟩
+        (by decide +kernel) ⟨176583089076807411414927666243184190691658607636474935217929061, by decide +kernel⟩
+        ⟨4759037294326678981405414981684601399956567678808202001276403792, by decide +kernel⟩ ⟨6395634260491945709963457205850988713415653554219517522138903232, by decide +kernel⟩ np_420_3_136
 
 theorem gcd20_420_3_pos {x t : ℕ} (ht : 2 ≤ t) (ht2520 : t % 2520 = 1)
     (hsol : ((420 : ℤ) - 1) * (2 * (x : ℤ) + 1) ^ 2 + (3 * (420 : ℤ) + 1) = 4 * (420 : ℤ) ^ (2 * t))
@@ -410,29 +424,29 @@ theorem gcd20_420_3_neg {x t : ℕ} (ht : 2 ≤ t) (ht2520 : t % 2520 = 1)
 
 private theorem np_420_4_8 :
     ¬ (modIdeal 420 (4 ^ 8) (pow_pos (by omega : 0 < 4) 8) 52227
-      (by exact_mod_cast (⟨41622, by norm_num [polyA, rOf, sOf]⟩ : (4 : ℤ) ^ 8 ∣ polyA 420 52227))).IsPrincipal :=
+      (by exact_mod_cast (⟨41622, by decide +kernel⟩ : (4 : ℤ) ^ 8 ∣ polyA 420 52227))).IsPrincipal :=
   nonprincipal_modIdeal_of_reduced (a := 420) (KN := 4 ^ 8) (JN := 66) (CJ := 18)
     (by omega) (pow_pos (by omega : 0 < 4) 8) (by omega) (by norm_num)
-    (by exact_mod_cast (⟨41622, by norm_num [polyA, rOf, sOf]⟩ : (4 : ℤ) ^ 8 ∣ polyA 420 52227))
-    ⟨2006, by norm_num [polyA, rOf, sOf]⟩
+    (by exact_mod_cast (⟨41622, by decide +kernel⟩ : (4 : ℤ) ^ 8 ∣ polyA 420 52227))
+    ⟨2006, by decide +kernel⟩
     (μ := ⟨1014, -5⟩) (τ2 := ⟨-798, 4⟩)
-    (by norm_num [QuadElt.norm, rOf, sOf])
-    ⟨14, by norm_num [phi]⟩
+    (by decide +kernel)
+    ⟨14, by decide +kernel⟩
     (by rw [show rOf 420 = 1 by decide, show sOf 420 = 132090 by decide]; apply QuadElt.ext <;> norm_num [QuadElt.mul, QuadElt.smul])
-    ⟨-11, by norm_num [phi]⟩
+    ⟨-11, by decide +kernel⟩
 
 private theorem np_420_4_136 :
     ¬ (modIdeal 420 (4 ^ 136) (pow_pos (by omega : 0 < 4) 136) 2419384791833262321851311152514692286739532835754146610539070501806208702316989443
-      (by exact_mod_cast (⟨771349268710134896829558052374644629202994274790556823911162443191536025053732576, by norm_num [polyA, rOf, sOf]⟩ : (4 : ℤ) ^ 136 ∣ polyA 420 2419384791833262321851311152514692286739532835754146610539070501806208702316989443))).IsPrincipal :=
+      (by exact_mod_cast (⟨771349268710134896829558052374644629202994274790556823911162443191536025053732576, by decide +kernel⟩ : (4 : ℤ) ^ 136 ∣ polyA 420 2419384791833262321851311152514692286739532835754146610539070501806208702316989443))).IsPrincipal :=
   nonprincipal_modIdeal_of_reduced (a := 420) (KN := 4 ^ 136) (JN := 419) (CJ := 210)
     (by omega) (pow_pos (by omega : 0 < 4) 136) (by omega) (by norm_num)
-    (by exact_mod_cast (⟨771349268710134896829558052374644629202994274790556823911162443191536025053732576, by norm_num [polyA, rOf, sOf]⟩ : (4 : ℤ) ^ 136 ∣ polyA 420 2419384791833262321851311152514692286739532835754146610539070501806208702316989443))
-    ⟨420, by norm_num [polyA, rOf, sOf]⟩
+    (by exact_mod_cast (⟨771349268710134896829558052374644629202994274790556823911162443191536025053732576, by decide +kernel⟩ : (4 : ℤ) ^ 136 ∣ polyA 420 2419384791833262321851311152514692286739532835754146610539070501806208702316989443))
+    ⟨420, by decide +kernel⟩
     (μ := ⟨311653481743445227552175165190599313874586, -4831932384843719848318372007696992337587⟩) (τ2 := ⟨-99361493072632804177449587424885821409833, 1540518698839074093008066295228024706115⟩)
-    (by norm_num [QuadElt.norm, rOf, sOf])
-    ⟨-1677929162467150216216427103641453644436, by norm_num [phi]⟩
+    (by decide +kernel)
+    ⟨-1677929162467150216216427103641453644436, by decide +kernel⟩
     (by rw [show rOf 420 = 1 by decide, show sOf 420 = 132090 by decide]; apply QuadElt.ext <;> norm_num [QuadElt.mul, QuadElt.smul])
-    ⟨534958075617118747862158316403339777743, by norm_num [phi]⟩
+    ⟨534958075617118747862158316403339777743, by decide +kernel⟩
 
 theorem gcd20_420_4_core {x t : ℕ} (ht : 2 ≤ t) (ht2520 : t % 2520 = 1)
     (hsol : ((420 : ℤ) - 1) * (2 * (x : ℤ) + 1) ^ 2 + (3 * (420 : ℤ) + 1) = 4 * (420 : ℤ) ^ (2 * t))
@@ -458,16 +472,16 @@ theorem gcd20_420_4_core {x t : ℕ} (ht : 2 ≤ t) (ht2520 : t % 2520 = 1)
         (by omega) ht (by decide) (by norm_num) (by decide) (by omega) (by omega) h0
         (ψ0 := ⟨-7135659030227304935040407454999330697428518863847956824073445464741660039492939411, 7132290052504072764189056401731256427690931965431001256638598975668694620550705⟩) (Cd := 11314090601060475405869134955575121091544780519599907003686803966102873072948891195551515092726557307790857338962129258605931352382743681719040251312987133890972675) (Cg := 52227)
         hN hR hCAp hCAc hCBp hCBc hA hB
-        ⟨2222908892132694807167268237955026204232220695795127650509901120752349744725741551287867940337578205387666360551809696966634180513470792406328455662149116060767440, by norm_num [polyA, rOf, sOf]⟩ ⟨2828522650265118851467283738893780272886195129899976750921700991525718268237222798887878773181639326947714334740532314651482838095685920429760062828246783472743116, by norm_num [root0, alphaBar]⟩
-        (by norm_num [QuadElt.norm, rOf, sOf]) ⟨1401299630523979034822713945302369794423819821398031851031431818869647861936179, by norm_num [phi]⟩
-        ⟨41622, by norm_num [polyA, rOf, sOf]⟩ ⟨13004, by norm_num [root0, alphaBar]⟩ np_420_4_8
+        ⟨2222908892132694807167268237955026204232220695795127650509901120752349744725741551287867940337578205387666360551809696966634180513470792406328455662149116060767440, by decide +kernel⟩ ⟨2828522650265118851467283738893780272886195129899976750921700991525718268237222798887878773181639326947714334740532314651482838095685920429760062828246783472743116, by decide +kernel⟩
+        (by decide +kernel) ⟨1401299630523979034822713945302369794423819821398031851031431818869647861936179, by decide +kernel⟩
+        ⟨41622, by decide +kernel⟩ ⟨13004, by decide +kernel⟩ np_420_4_8
   · exact h2_gcd_nonprincipal_kill_core (y := 420) (A := 4) (B := 105) (d := 272) (g := 136)
         (by omega) ht (by decide) (by norm_num) (by decide) (by omega) (by omega) h1
         (ψ0 := ⟨-7135659030227304935040407454999330697428518863847956824073445464741660039492939411, 7132290052504072764189056401731256427690931965431001256638598975668694620550705⟩) (Cd := 11314090601060475405869134955575121091544780519599907003686803966102873072948891195551515092726557307790857338962129258605931352382743681719040251312987133890972675) (Cg := 2419384791833262321851311152514692286739532835754146610539070501806208702316989443)
         hN hR hCAp hCAc hCBp hCBc hA hB
-        ⟨2222908892132694807167268237955026204232220695795127650509901120752349744725741551287867940337578205387666360551809696966634180513470792406328455662149116060767440, by norm_num [polyA, rOf, sOf]⟩ ⟨2828522650265118851467283738893780272886195129899976750921700991525718268237222798887878773181639326947714334740532314651482838095685920429760062828246783472743116, by norm_num [root0, alphaBar]⟩
-        (by norm_num [QuadElt.norm, rOf, sOf]) ⟨1401299630523979034822713945302369794423819821398031851031431818869647861936179, by norm_num [phi]⟩
-        ⟨771349268710134896829558052374644629202994274790556823911162443191536025053732576, by norm_num [polyA, rOf, sOf]⟩ ⟨604846197958315580462827788128673071684883208938536652634767625451552175579247308, by norm_num [root0, alphaBar]⟩ np_420_4_136
+        ⟨2222908892132694807167268237955026204232220695795127650509901120752349744725741551287867940337578205387666360551809696966634180513470792406328455662149116060767440, by decide +kernel⟩ ⟨2828522650265118851467283738893780272886195129899976750921700991525718268237222798887878773181639326947714334740532314651482838095685920429760062828246783472743116, by decide +kernel⟩
+        (by decide +kernel) ⟨1401299630523979034822713945302369794423819821398031851031431818869647861936179, by decide +kernel⟩
+        ⟨771349268710134896829558052374644629202994274790556823911162443191536025053732576, by decide +kernel⟩ ⟨604846197958315580462827788128673071684883208938536652634767625451552175579247308, by decide +kernel⟩ np_420_4_136
 
 theorem gcd20_420_4_pos {x t : ℕ} (ht : 2 ≤ t) (ht2520 : t % 2520 = 1)
     (hsol : ((420 : ℤ) - 1) * (2 * (x : ℤ) + 1) ^ 2 + (3 * (420 : ℤ) + 1) = 4 * (420 : ℤ) ^ (2 * t))
@@ -502,29 +516,29 @@ theorem gcd20_420_4_neg {x t : ℕ} (ht : 2 ≤ t) (ht2520 : t % 2520 = 1)
 
 private theorem np_420_5_8 :
     ¬ (modIdeal 420 (5 ^ 8) (pow_pos (by omega : 0 < 5) 8) 385561
-      (by exact_mod_cast (⟨380562, by norm_num [polyA, rOf, sOf]⟩ : (5 : ℤ) ^ 8 ∣ polyA 420 385561))).IsPrincipal :=
+      (by exact_mod_cast (⟨380562, by decide +kernel⟩ : (5 : ℤ) ^ 8 ∣ polyA 420 385561))).IsPrincipal :=
   nonprincipal_modIdeal_of_reduced (a := 420) (KN := 5 ^ 8) (JN := 66) (CJ := 49)
     (by omega) (pow_pos (by omega : 0 < 5) 8) (by omega) (by norm_num)
-    (by exact_mod_cast (⟨380562, by norm_num [polyA, rOf, sOf]⟩ : (5 : ℤ) ^ 8 ∣ polyA 420 385561))
-    ⟨2037, by norm_num [polyA, rOf, sOf]⟩
+    (by exact_mod_cast (⟨380562, by decide +kernel⟩ : (5 : ℤ) ^ 8 ∣ polyA 420 385561))
+    ⟨2037, by decide +kernel⟩
     (μ := ⟨-5065, 1⟩) (τ2 := ⟨4999, -1⟩)
-    (by norm_num [QuadElt.norm, rOf, sOf])
-    ⟨-76, by norm_num [phi]⟩
+    (by decide +kernel)
+    ⟨-76, by decide +kernel⟩
     (by rw [show rOf 420 = 1 by decide, show sOf 420 = 132090 by decide]; apply QuadElt.ext <;> norm_num [QuadElt.mul, QuadElt.smul])
-    ⟨75, by norm_num [phi]⟩
+    ⟨75, by decide +kernel⟩
 
 private theorem np_420_5_136 :
     ¬ (modIdeal 420 (5 ^ 136) (pow_pos (by omega : 0 < 5) 136) 76547177609704018693400948000570006273376501056878193795960011512913612666451150838375567963686
-      (by exact_mod_cast (⟨51043186089449366982127748709772329370942747219421531278417912876698265039695837373912365484664, by norm_num [polyA, rOf, sOf]⟩ : (5 : ℤ) ^ 136 ∣ polyA 420 76547177609704018693400948000570006273376501056878193795960011512913612666451150838375567963686))).IsPrincipal :=
+      (by exact_mod_cast (⟨51043186089449366982127748709772329370942747219421531278417912876698265039695837373912365484664, by decide +kernel⟩ : (5 : ℤ) ^ 136 ∣ polyA 420 76547177609704018693400948000570006273376501056878193795960011512913612666451150838375567963686))).IsPrincipal :=
   nonprincipal_modIdeal_of_reduced (a := 420) (KN := 5 ^ 136) (JN := 419) (CJ := 210)
     (by omega) (pow_pos (by omega : 0 < 5) 136) (by omega) (by norm_num)
-    (by exact_mod_cast (⟨51043186089449366982127748709772329370942747219421531278417912876698265039695837373912365484664, by norm_num [polyA, rOf, sOf]⟩ : (5 : ℤ) ^ 136 ∣ polyA 420 76547177609704018693400948000570006273376501056878193795960011512913612666451150838375567963686))
-    ⟨420, by norm_num [polyA, rOf, sOf]⟩
+    (by exact_mod_cast (⟨51043186089449366982127748709772329370942747219421531278417912876698265039695837373912365484664, by decide +kernel⟩ : (5 : ℤ) ^ 136 ∣ polyA 420 76547177609704018693400948000570006273376501056878193795960011512913612666451150838375567963686))
+    ⟨420, by decide +kernel⟩
     (μ := ⟨-3974438697828059342424927327148205290868739039985, -15623073932396316311177974088065614629826438106⟩) (τ2 := ⟨2650235062731150574437058711516607037675774544874, 10417777570932104026551394840800014219532388785⟩)
-    (by norm_num [QuadElt.norm, rOf, sOf])
-    ⟨-17315714137544834767952987793894950747332436855, by norm_num [phi]⟩
+    (by decide +kernel)
+    ⟨-17315714137544834767952987793894950747332436855, by decide +kernel⟩
     (by rw [show rOf 420 = 1 by decide, show sOf 420 = 132090 by decide]; apply QuadElt.ext <;> norm_num [QuadElt.mul, QuadElt.smul])
-    ⟨11546463848751533221987712716192386691593260596, by norm_num [phi]⟩
+    ⟨11546463848751533221987712716192386691593260596, by decide +kernel⟩
 
 theorem gcd20_420_5_core {x t : ℕ} (ht : 2 ≤ t) (ht2520 : t % 2520 = 1)
     (hsol : ((420 : ℤ) - 1) * (2 * (x : ℤ) + 1) ^ 2 + (3 * (420 : ℤ) + 1) = 4 * (420 : ℤ) ^ (2 * t))
@@ -550,16 +564,16 @@ theorem gcd20_420_5_core {x t : ℕ} (ht : 2 ≤ t) (ht2520 : t % 2520 = 1)
         (by omega) ht (by decide) (by norm_num) (by decide) (by omega) (by omega) h0
         (ψ0 := ⟨-38949862190631421949122974987658362144578478735614809131480676288420154745232192709404624038661, -296968925229084842309576232104812481975758984272626512765957391297491875407874605632572726024⟩) (Cd := 65286850394901048728787883853096634831103548358476221789424362113489683755462318392151374509306272182100710203083309564917326751993721867557127023974525484916209594946265930596828937104311) (Cg := 385561)
         hN hR hCAp hCAc hCBp hCBc hA hB
-        ⟨323452309086887888713044824258876681053146546086067388650627590159706995201397446379243336549877773900443992194750789409775915261982815077540407109426190233920230444470799202646999525908, by norm_num [polyA, rOf, sOf]⟩ ⟨13057370078980209745757576770619326966220709671695244357884872422697936751092463678430274901861254436420142040616661912983465350398744373511425404794905096983241918989253186119365787420820, by norm_num [root0, alphaBar]⟩
-        (by norm_num [QuadElt.norm, rOf, sOf]) ⟨-1471280725159638545717518658952721113216267274108254191958506433269273961000467720770836733, by norm_num [phi]⟩
-        ⟨380562, by norm_num [polyA, rOf, sOf]⟩ ⟨77070, by norm_num [root0, alphaBar]⟩ np_420_5_8
+        ⟨323452309086887888713044824258876681053146546086067388650627590159706995201397446379243336549877773900443992194750789409775915261982815077540407109426190233920230444470799202646999525908, by decide +kernel⟩ ⟨13057370078980209745757576770619326966220709671695244357884872422697936751092463678430274901861254436420142040616661912983465350398744373511425404794905096983241918989253186119365787420820, by decide +kernel⟩
+        (by decide +kernel) ⟨-1471280725159638545717518658952721113216267274108254191958506433269273961000467720770836733, by decide +kernel⟩
+        ⟨380562, by decide +kernel⟩ ⟨77070, by decide +kernel⟩ np_420_5_8
   · exact h2_gcd_nonprincipal_kill_core (y := 420) (A := 5) (B := 84) (d := 272) (g := 136)
         (by omega) ht (by decide) (by norm_num) (by decide) (by omega) (by omega) h1
         (ψ0 := ⟨-38949862190631421949122974987658362144578478735614809131480676288420154745232192709404624038661, -296968925229084842309576232104812481975758984272626512765957391297491875407874605632572726024⟩) (Cd := 65286850394901048728787883853096634831103548358476221789424362113489683755462318392151374509306272182100710203083309564917326751993721867557127023974525484916209594946265930596828937104311) (Cg := 76547177609704018693400948000570006273376501056878193795960011512913612666451150838375567963686)
         hN hR hCAp hCAc hCBp hCBc hA hB
-        ⟨323452309086887888713044824258876681053146546086067388650627590159706995201397446379243336549877773900443992194750789409775915261982815077540407109426190233920230444470799202646999525908, by norm_num [polyA, rOf, sOf]⟩ ⟨13057370078980209745757576770619326966220709671695244357884872422697936751092463678430274901861254436420142040616661912983465350398744373511425404794905096983241918989253186119365787420820, by norm_num [root0, alphaBar]⟩
-        (by norm_num [QuadElt.norm, rOf, sOf]) ⟨-1471280725159638545717518658952721113216267274108254191958506433269273961000467720770836733, by norm_num [phi]⟩
-        ⟨51043186089449366982127748709772329370942747219421531278417912876698265039695837373912365484664, by norm_num [polyA, rOf, sOf]⟩ ⟨15309435521940803738680189600114001254675300211375638759192002302582722533290230167675113592695, by norm_num [root0, alphaBar]⟩ np_420_5_136
+        ⟨323452309086887888713044824258876681053146546086067388650627590159706995201397446379243336549877773900443992194750789409775915261982815077540407109426190233920230444470799202646999525908, by decide +kernel⟩ ⟨13057370078980209745757576770619326966220709671695244357884872422697936751092463678430274901861254436420142040616661912983465350398744373511425404794905096983241918989253186119365787420820, by decide +kernel⟩
+        (by decide +kernel) ⟨-1471280725159638545717518658952721113216267274108254191958506433269273961000467720770836733, by decide +kernel⟩
+        ⟨51043186089449366982127748709772329370942747219421531278417912876698265039695837373912365484664, by decide +kernel⟩ ⟨15309435521940803738680189600114001254675300211375638759192002302582722533290230167675113592695, by decide +kernel⟩ np_420_5_136
 
 theorem gcd20_420_5_pos {x t : ℕ} (ht : 2 ≤ t) (ht2520 : t % 2520 = 1)
     (hsol : ((420 : ℤ) - 1) * (2 * (x : ℤ) + 1) ^ 2 + (3 * (420 : ℤ) + 1) = 4 * (420 : ℤ) ^ (2 * t))
@@ -594,16 +608,16 @@ theorem gcd20_420_5_neg {x t : ℕ} (ht : 2 ≤ t) (ht2520 : t % 2520 = 1)
 
 private theorem np_1260_28_8 :
     ¬ (modIdeal 1260 (28 ^ 8) (pow_pos (by omega : 0 < 28) 8) 97864226727
-      (by exact_mod_cast (⟨25350334077, by norm_num [polyA, rOf, sOf]⟩ : (28 : ℤ) ^ 8 ∣ polyA 1260 97864226727))).IsPrincipal :=
+      (by exact_mod_cast (⟨25350334077, by decide +kernel⟩ : (28 : ℤ) ^ 8 ∣ polyA 1260 97864226727))).IsPrincipal :=
   nonprincipal_modIdeal_of_reduced (a := 1260) (KN := 28 ^ 8) (JN := 798) (CJ := 238)
     (by omega) (pow_pos (by omega : 0 < 28) 8) (by omega) (by norm_num)
-    (by exact_mod_cast (⟨25350334077, by norm_num [polyA, rOf, sOf]⟩ : (28 : ℤ) ^ 8 ∣ polyA 1260 97864226727))
-    ⟨1562, by norm_num [polyA, rOf, sOf]⟩
+    (by exact_mod_cast (⟨25350334077, by decide +kernel⟩ : (28 : ℤ) ^ 8 ∣ polyA 1260 97864226727))
+    ⟨1562, by decide +kernel⟩
     (μ := ⟨-3574858, 15577⟩) (τ2 := ⟨926016, -4035⟩)
-    (by norm_num [QuadElt.norm, rOf, sOf])
-    ⟨166, by norm_num [phi]⟩
+    (by decide +kernel)
+    ⟨166, by decide +kernel⟩
     (by rw [show rOf 1260 = 1 by decide, show sOf 1260 = 1190070 by decide]; apply QuadElt.ext <;> norm_num [QuadElt.mul, QuadElt.smul])
-    ⟨-43, by norm_num [phi]⟩
+    ⟨-43, by decide +kernel⟩
 
 theorem gcd20_1260_28_core {x t : ℕ} (ht : 2 ≤ t) (ht2520 : t % 2520 = 1)
     (hsol : ((1260 : ℤ) - 1) * (2 * (x : ℤ) + 1) ^ 2 + (3 * (1260 : ℤ) + 1) = 4 * (1260 : ℤ) ^ (2 * t))
@@ -628,9 +642,9 @@ theorem gcd20_1260_28_core {x t : ℕ} (ht : 2 ≤ t) (ht2520 : t % 2520 = 1)
         (by omega) ht (by decide) (by norm_num) (by decide) (by omega) (by omega) hcase
         (ψ0 := ⟨13151049953632801431069022974733231, 47933769892913423461907766440775⟩) (Cd := 1115054671310069846897353246533947685007316037627704925025048372746151) (Cg := 97864226727)
         hN hR hCAp hCAc hCBp hCBc hA hB
-        ⟨427569598960572645486255597520397668412025486474568024932914471440395, by norm_num [polyA, rOf, sOf]⟩ ⟨39823381118216780246334044519069560178832715629560890179466013312340, by norm_num [root0, alphaBar]⟩
-        (by norm_num [QuadElt.norm, rOf, sOf]) ⟨18380285108085244264389307512046, by norm_num [phi]⟩
-        ⟨25350334077, by norm_num [polyA, rOf, sOf]⟩ ⟨3495150932, by norm_num [root0, alphaBar]⟩ np_1260_28_8
+        ⟨427569598960572645486255597520397668412025486474568024932914471440395, by decide +kernel⟩ ⟨39823381118216780246334044519069560178832715629560890179466013312340, by decide +kernel⟩
+        (by decide +kernel) ⟨18380285108085244264389307512046, by decide +kernel⟩
+        ⟨25350334077, by decide +kernel⟩ ⟨3495150932, by decide +kernel⟩ np_1260_28_8
 
 theorem gcd20_1260_28_pos {x t : ℕ} (ht : 2 ≤ t) (ht2520 : t % 2520 = 1)
     (hsol : ((1260 : ℤ) - 1) * (2 * (x : ℤ) + 1) ^ 2 + (3 * (1260 : ℤ) + 1) = 4 * (1260 : ℤ) ^ (2 * t))
@@ -665,16 +679,16 @@ theorem gcd20_1260_28_neg {x t : ℕ} (ht : 2 ≤ t) (ht2520 : t % 2520 = 1)
 
 private theorem np_1560_3_8 :
     ¬ (modIdeal 1560 (3 ^ 8) (pow_pos (by omega : 0 < 3) 8) 6037
-      (by exact_mod_cast (⟨5832, by norm_num [polyA, rOf, sOf]⟩ : (3 : ℤ) ^ 8 ∣ polyA 1560 6037))).IsPrincipal :=
+      (by exact_mod_cast (⟨5832, by decide +kernel⟩ : (3 : ℤ) ^ 8 ∣ polyA 1560 6037))).IsPrincipal :=
   nonprincipal_modIdeal_of_reduced (a := 1560) (KN := 3 ^ 8) (JN := 320) (CJ := 205)
     (by omega) (pow_pos (by omega : 0 < 3) 8) (by omega) (by norm_num)
-    (by exact_mod_cast (⟨5832, by norm_num [polyA, rOf, sOf]⟩ : (3 : ℤ) ^ 8 ∣ polyA 1560 6037))
-    ⟨5832, by norm_num [polyA, rOf, sOf]⟩
+    (by exact_mod_cast (⟨5832, by decide +kernel⟩ : (3 : ℤ) ^ 8 ∣ polyA 1560 6037))
+    ⟨5832, by decide +kernel⟩
     (μ := ⟨-525, 1⟩) (τ2 := ⟨205, -1⟩)
-    (by norm_num [QuadElt.norm, rOf, sOf])
-    ⟨-1, by norm_num [phi]⟩
+    (by decide +kernel)
+    ⟨-1, by decide +kernel⟩
     (by rw [show rOf 1560 = 1 by decide, show sOf 1560 = 1824420 by decide]; apply QuadElt.ext <;> norm_num [QuadElt.mul, QuadElt.smul])
-    ⟨0, by norm_num [phi]⟩
+    ⟨0, by decide +kernel⟩
 
 theorem gcd20_1560_3_core {x t : ℕ} (ht : 2 ≤ t) (ht2520 : t % 2520 = 1)
     (hsol : ((1560 : ℤ) - 1) * (2 * (x : ℤ) + 1) ^ 2 + (3 * (1560 : ℤ) + 1) = 4 * (1560 : ℤ) ^ (2 * t))
@@ -699,9 +713,9 @@ theorem gcd20_1560_3_core {x t : ℕ} (ht : 2 ≤ t) (ht2520 : t % 2520 = 1)
         (by omega) ht (by decide) (by norm_num) (by decide) (by omega) (by omega) hcase
         (ψ0 := ⟨261567077632162934412482634673992337951739772844226350903430636136818076346745589995091522193079, 34124706778020685445461136504032241926509738647842734612900630080215144220568071670443399440⟩) (Cd := 5793368705017343758149312779232116548395587539241137652423027314581028541164535252181155450966023931734788471783552791697122984255409693483994451423145249630201534316525677692762787723506929) (Cg := 6037)
         hN hR hCAp hCAc hCBp hCBc hA hB
-        ⟨475729902320986442372159702073688303222967309011971356671468862712567209038107697233614869802153448057257717507746652765303790348437750482084719577092693061506533847024724211281723798512532, by norm_num [polyA, rOf, sOf]⟩ ⟨1931122901672447919383104259744038849465195846413712550807675771527009513721511750727051816988674643911596157261184263899040994751803231161331483807715083210067178105508559230920929241168716, by norm_num [root0, alphaBar]⟩
-        (by norm_num [QuadElt.norm, rOf, sOf]) ⟨2802194068570245451070305392869319675046305734538340918207746339854741250111285268337080839, by norm_num [phi]⟩
-        ⟨5832, by norm_num [polyA, rOf, sOf]⟩ ⟨1752, by norm_num [root0, alphaBar]⟩ np_1560_3_8
+        ⟨475729902320986442372159702073688303222967309011971356671468862712567209038107697233614869802153448057257717507746652765303790348437750482084719577092693061506533847024724211281723798512532, by decide +kernel⟩ ⟨1931122901672447919383104259744038849465195846413712550807675771527009513721511750727051816988674643911596157261184263899040994751803231161331483807715083210067178105508559230920929241168716, by decide +kernel⟩
+        (by decide +kernel) ⟨2802194068570245451070305392869319675046305734538340918207746339854741250111285268337080839, by decide +kernel⟩
+        ⟨5832, by decide +kernel⟩ ⟨1752, by decide +kernel⟩ np_1560_3_8
 
 theorem gcd20_1560_3_pos {x t : ℕ} (ht : 2 ≤ t) (ht2520 : t % 2520 = 1)
     (hsol : ((1560 : ℤ) - 1) * (2 * (x : ℤ) + 1) ^ 2 + (3 * (1560 : ℤ) + 1) = 4 * (1560 : ℤ) ^ (2 * t))
@@ -736,16 +750,16 @@ theorem gcd20_1560_3_neg {x t : ℕ} (ht : 2 ≤ t) (ht2520 : t % 2520 = 1)
 
 private theorem np_1560_15_8 :
     ¬ (modIdeal 1560 (15 ^ 8) (pow_pos (by omega : 0 < 15) 8) 1361603806
-      (by exact_mod_cast (⟨723388234, by norm_num [polyA, rOf, sOf]⟩ : (15 : ℤ) ^ 8 ∣ polyA 1560 1361603806))).IsPrincipal :=
+      (by exact_mod_cast (⟨723388234, by decide +kernel⟩ : (15 : ℤ) ^ 8 ∣ polyA 1560 1361603806))).IsPrincipal :=
   nonprincipal_modIdeal_of_reduced (a := 1560) (KN := 15 ^ 8) (JN := 1086) (CJ := 439)
     (by omega) (pow_pos (by omega : 0 < 15) 8) (by omega) (by norm_num)
-    (by exact_mod_cast (⟨723388234, by norm_num [polyA, rOf, sOf]⟩ : (15 : ℤ) ^ 8 ∣ polyA 1560 1361603806))
-    ⟨1857, by norm_num [polyA, rOf, sOf]⟩
+    (by exact_mod_cast (⟨723388234, by decide +kernel⟩ : (15 : ℤ) ^ 8 ∣ polyA 1560 1361603806))
+    ⟨1857, by decide +kernel⟩
     (μ := ⟨547065, -1167⟩) (τ2 := ⟨-290642, 620⟩)
-    (by norm_num [QuadElt.norm, rOf, sOf])
-    ⟨32, by norm_num [phi]⟩
+    (by decide +kernel)
+    ⟨32, by decide +kernel⟩
     (by rw [show rOf 1560 = 1 by decide, show sOf 1560 = 1824420 by decide]; apply QuadElt.ext <;> norm_num [QuadElt.mul, QuadElt.smul])
-    ⟨-17, by norm_num [phi]⟩
+    ⟨-17, by decide +kernel⟩
 
 theorem gcd20_1560_15_core {x t : ℕ} (ht : 2 ≤ t) (ht2520 : t % 2520 = 1)
     (hsol : ((1560 : ℤ) - 1) * (2 * (x : ℤ) + 1) ^ 2 + (3 * (1560 : ℤ) + 1) = 4 * (1560 : ℤ) ^ (2 * t))
@@ -770,9 +784,9 @@ theorem gcd20_1560_15_core {x t : ℕ} (ht : 2 ≤ t) (ht2520 : t % 2520 = 1)
         (by omega) ht (by decide) (by norm_num) (by decide) (by omega) (by omega) hcase
         (ψ0 := ⟨110027008187875158904802640455686125111387499081, -8157808359605439730963038404932034273405776⟩) (Cd := 888657717726369203469909340305735048875294487093234737336632080397748706783665678780840510056) (Cg := 1361603806)
         hN hR hCAp hCAc hCBp hCBc hA hB
-        ⟨64590449879436117535179295728429093465581357812016668516623381440020897259278222436110690940, by norm_num [polyA, rOf, sOf]⟩ ⟨59243847848424613564660622687049003258352965806215649155775472026516580452244378585389367285, by norm_num [root0, alphaBar]⟩
-        (by norm_num [QuadElt.norm, rOf, sOf]) ⟨-592935279204299308378080923074532601510199, by norm_num [phi]⟩
-        ⟨723388234, by norm_num [polyA, rOf, sOf]⟩ ⟨90773535, by norm_num [root0, alphaBar]⟩ np_1560_15_8
+        ⟨64590449879436117535179295728429093465581357812016668516623381440020897259278222436110690940, by decide +kernel⟩ ⟨59243847848424613564660622687049003258352965806215649155775472026516580452244378585389367285, by decide +kernel⟩
+        (by decide +kernel) ⟨-592935279204299308378080923074532601510199, by decide +kernel⟩
+        ⟨723388234, by decide +kernel⟩ ⟨90773535, by decide +kernel⟩ np_1560_15_8
 
 theorem gcd20_1560_15_pos {x t : ℕ} (ht : 2 ≤ t) (ht2520 : t % 2520 = 1)
     (hsol : ((1560 : ℤ) - 1) * (2 * (x : ℤ) + 1) ^ 2 + (3 * (1560 : ℤ) + 1) = 4 * (1560 : ℤ) ^ (2 * t))

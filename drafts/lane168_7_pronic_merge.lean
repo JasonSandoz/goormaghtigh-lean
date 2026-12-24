@@ -9,6 +9,7 @@ import h2_trackB_ruleB
 import h2_trackB_helpers
 import h2_spectral_bridge_full
 import drafts.lane129_8_pronic
+set_option exponentiation.threshold 2048
 
 /-!
 # lane168_7 pronic shard merge: 16-base domain + hard13 certificates
@@ -112,7 +113,7 @@ def BridgeInputsShrunk16.toBridgeInputs
     obtain ⟨hmod, -⟩ := closed_small_assembly_of_rawSol s hy2000
     by_cases hr2 : s.y = 72 ∨ s.y = 272 ∨ s.y = 992
     · exact Lane1298Pronic.pronic_r2_odd_false
-        (s := toPronicRawSol s) hr2 ⟨s.t / 2, by omega⟩
+        (s := toPronicRawSol s) hr2 ⟨s.t / 2, by have ht' : (toPronicRawSol s).t = s.t := rfl; omega⟩
     · have hy16 : s.y ∈ pronic16 := by
         simp only [pronic19, List.mem_cons, List.not_mem_nil,
           or_false] at hy
@@ -177,8 +178,9 @@ theorem hard13_156_3_core {x t : ℕ} (ht : 2 ≤ t) (ht2520 : t % 2520 = 1)
       have hdvd_t : g0 ∣ t := Nat.gcd_dvd_left t 9
       have hdvd_m : g0 ∣ 9 := Nat.gcd_dvd_right t 9
       have hle : g0 ≤ 9 := Nat.le_of_dvd (by omega) hdvd_m
-      have hg0ne : g0 ≠ 9 := by rintro rfl; exact hm0 hdvd_t
+      have hg0ne : g0 ≠ 9 := fun h => hm0 (h ▸ hdvd_t)
       rw [h8]
+      clear_value g0
       interval_cases g0 <;> omega
   exact h2_gcd_nonprincipal_kill_core (y := 156) (A := 3) (B := 52) (d := 72) (g := 8)
         (by omega) ht (by decide) (by norm_num) (by decide) (by omega) (by omega) hcase
@@ -254,8 +256,9 @@ theorem hard13_380_5_core {x t : ℕ} (ht : 2 ≤ t) (ht2520 : t % 2520 = 1)
       have hdvd_t : g0 ∣ t := Nat.gcd_dvd_left t 19
       have hdvd_m : g0 ∣ 19 := Nat.gcd_dvd_right t 19
       have hle : g0 ≤ 19 := Nat.le_of_dvd (by omega) hdvd_m
-      have hg0ne : g0 ≠ 19 := by rintro rfl; exact hm0 hdvd_t
+      have hg0ne : g0 ≠ 19 := fun h => hm0 (h ▸ hdvd_t)
       rw [h8]
+      clear_value g0
       interval_cases g0 <;> omega
   rcases hcase with hgcd | ⟨ℓ, ht_eq⟩
   · exact h2_gcd_nonprincipal_kill_core (y := 380) (A := 5) (B := 76) (d := 152) (g := 8)
@@ -346,8 +349,9 @@ theorem hard13_552_8_core {x t : ℕ} (ht : 2 ≤ t) (ht2520 : t % 2520 = 1)
       have hdvd_t : g0 ∣ t := Nat.gcd_dvd_left t 23
       have hdvd_m : g0 ∣ 23 := Nat.gcd_dvd_right t 23
       have hle : g0 ≤ 23 := Nat.le_of_dvd (by omega) hdvd_m
-      have hg0ne : g0 ≠ 23 := by rintro rfl; exact hm0 hdvd_t
+      have hg0ne : g0 ≠ 23 := fun h => hm0 (h ▸ hdvd_t)
       rw [h8]
+      clear_value g0
       interval_cases g0 <;> omega
   rcases hcase with hgcd | ⟨ℓ, ht_eq⟩
   · exact h2_gcd_nonprincipal_kill_core (y := 552) (A := 8) (B := 69) (d := 184) (g := 8)
@@ -438,8 +442,9 @@ theorem hard13_600_8_core {x t : ℕ} (ht : 2 ≤ t) (ht2520 : t % 2520 = 1)
       have hdvd_t : g0 ∣ t := Nat.gcd_dvd_left t 13
       have hdvd_m : g0 ∣ 13 := Nat.gcd_dvd_right t 13
       have hle : g0 ≤ 13 := Nat.le_of_dvd (by omega) hdvd_m
-      have hg0ne : g0 ≠ 13 := by rintro rfl; exact hm0 hdvd_t
+      have hg0ne : g0 ≠ 13 := fun h => hm0 (h ▸ hdvd_t)
       rw [h8]
+      clear_value g0
       interval_cases g0 <;> omega
   rcases hcase with hgcd | ⟨ℓ, ht_eq⟩
   · exact h2_gcd_nonprincipal_kill_core (y := 600) (A := 8) (B := 75) (d := 104) (g := 8)
@@ -527,8 +532,9 @@ theorem hard13_756_7_core {x t : ℕ} (ht : 2 ≤ t) (ht2520 : t % 2520 = 1)
       have hdvd_t : g0 ∣ t := Nat.gcd_dvd_left t 15
       have hdvd_m : g0 ∣ 15 := Nat.gcd_dvd_right t 15
       have hle : g0 ≤ 15 := Nat.le_of_dvd (by omega) hdvd_m
-      have hg0ne : g0 ≠ 15 := by rintro rfl; exact hm0 hdvd_t
+      have hg0ne : g0 ≠ 15 := fun h => hm0 (h ▸ hdvd_t)
       rw [h8]
+      clear_value g0
       interval_cases g0 <;> omega
   exact h2_gcd_nonprincipal_kill_core (y := 756) (A := 7) (B := 108) (d := 120) (g := 8)
         (by omega) ht (by decide) (by norm_num) (by decide) (by omega) (by omega) hcase
@@ -601,8 +607,9 @@ theorem hard13_1056_3_core {x t : ℕ} (ht : 2 ≤ t) (ht2520 : t % 2520 = 1)
       have hdvd_t : g0 ∣ t := Nat.gcd_dvd_left t 25
       have hdvd_m : g0 ∣ 25 := Nat.gcd_dvd_right t 25
       have hle : g0 ≤ 25 := Nat.le_of_dvd (by omega) hdvd_m
-      have hg0ne : g0 ≠ 25 := by rintro rfl; exact hm0 hdvd_t
+      have hg0ne : g0 ≠ 25 := fun h => hm0 (h ▸ hdvd_t)
       rw [h8]
+      clear_value g0
       interval_cases g0 <;> omega
   exact h2_gcd_nonprincipal_kill_core (y := 1056) (A := 3) (B := 352) (d := 200) (g := 8)
         (by omega) ht (by decide) (by norm_num) (by decide) (by omega) (by omega) hcase
@@ -688,8 +695,9 @@ theorem hard13_1332_9_core {x t : ℕ} (ht : 2 ≤ t) (ht2520 : t % 2520 = 1)
       have hdvd_t : g0 ∣ t := Nat.gcd_dvd_left t 55
       have hdvd_m : g0 ∣ 55 := Nat.gcd_dvd_right t 55
       have hle : g0 ≤ 55 := Nat.le_of_dvd (by omega) hdvd_m
-      have hg0ne : g0 ≠ 55 := by rintro rfl; exact hm0 hdvd_t
+      have hg0ne : g0 ≠ 55 := fun h => hm0 (h ▸ hdvd_t)
       rw [h8]
+      clear_value g0
       interval_cases g0 <;> omega
   rcases hcase with h0 | h1
   · exact h2_gcd_nonprincipal_kill_core (y := 1332) (A := 9) (B := 148) (d := 440) (g := 8)
@@ -770,8 +778,9 @@ theorem hard13_1560_8_core {x t : ℕ} (ht : 2 ≤ t) (ht2520 : t % 2520 = 1)
       have hdvd_t : g0 ∣ t := Nat.gcd_dvd_left t 25
       have hdvd_m : g0 ∣ 25 := Nat.gcd_dvd_right t 25
       have hle : g0 ≤ 25 := Nat.le_of_dvd (by omega) hdvd_m
-      have hg0ne : g0 ≠ 25 := by rintro rfl; exact hm0 hdvd_t
+      have hg0ne : g0 ≠ 25 := fun h => hm0 (h ▸ hdvd_t)
       rw [h8]
+      clear_value g0
       interval_cases g0 <;> omega
   exact h2_gcd_nonprincipal_kill_core (y := 1560) (A := 8) (B := 195) (d := 200) (g := 8)
         (by omega) ht (by decide) (by norm_num) (by decide) (by omega) (by omega) hcase
@@ -844,8 +853,9 @@ theorem hard13_1640_5_core {x t : ℕ} (ht : 2 ≤ t) (ht2520 : t % 2520 = 1)
       have hdvd_t : g0 ∣ t := Nat.gcd_dvd_left t 7
       have hdvd_m : g0 ∣ 7 := Nat.gcd_dvd_right t 7
       have hle : g0 ≤ 7 := Nat.le_of_dvd (by omega) hdvd_m
-      have hg0ne : g0 ≠ 7 := by rintro rfl; exact hm0 hdvd_t
+      have hg0ne : g0 ≠ 7 := fun h => hm0 (h ▸ hdvd_t)
       rw [h8]
+      clear_value g0
       interval_cases g0 <;> omega
   exact h2_gcd_nonprincipal_kill_core (y := 1640) (A := 5) (B := 328) (d := 56) (g := 8)
         (by omega) ht (by decide) (by norm_num) (by decide) (by omega) (by omega) hcase
@@ -921,8 +931,9 @@ theorem hard13_1892_11_core {x t : ℕ} (ht : 2 ≤ t) (ht2520 : t % 2520 = 1)
       have hdvd_t : g0 ∣ t := Nat.gcd_dvd_left t 43
       have hdvd_m : g0 ∣ 43 := Nat.gcd_dvd_right t 43
       have hle : g0 ≤ 43 := Nat.le_of_dvd (by omega) hdvd_m
-      have hg0ne : g0 ≠ 43 := by rintro rfl; exact hm0 hdvd_t
+      have hg0ne : g0 ≠ 43 := fun h => hm0 (h ▸ hdvd_t)
       rw [h8]
+      clear_value g0
       interval_cases g0 <;> omega
   rcases hcase with hgcd | ⟨ℓ, ht_eq⟩
   · exact h2_gcd_nonprincipal_kill_core (y := 1892) (A := 11) (B := 172) (d := 344) (g := 8)
@@ -1023,8 +1034,9 @@ theorem hard13_1980_4_core {x t : ℕ} (ht : 2 ≤ t) (ht2520 : t % 2520 = 1)
       have hdvd_t : g0 ∣ t := Nat.gcd_dvd_left t 119
       have hdvd_m : g0 ∣ 119 := Nat.gcd_dvd_right t 119
       have hle : g0 ≤ 119 := Nat.le_of_dvd (by omega) hdvd_m
-      have hg0ne : g0 ≠ 119 := by rintro rfl; exact hm0 hdvd_t
+      have hg0ne : g0 ≠ 119 := fun h => hm0 (h ▸ hdvd_t)
       rw [h8]
+      clear_value g0
       interval_cases g0 <;> omega
   rcases hcase with h0 | h1
   · exact h2_gcd_nonprincipal_kill_core (y := 1980) (A := 4) (B := 495) (d := 952) (g := 8)
@@ -1118,8 +1130,9 @@ theorem hard13_1980_36_core {x t : ℕ} (ht : 2 ≤ t) (ht2520 : t % 2520 = 1)
       have hdvd_t : g0 ∣ t := Nat.gcd_dvd_left t 119
       have hdvd_m : g0 ∣ 119 := Nat.gcd_dvd_right t 119
       have hle : g0 ≤ 119 := Nat.le_of_dvd (by omega) hdvd_m
-      have hg0ne : g0 ≠ 119 := by rintro rfl; exact hm0 hdvd_t
+      have hg0ne : g0 ≠ 119 := fun h => hm0 (h ▸ hdvd_t)
       rw [h8]
+      clear_value g0
       interval_cases g0 <;> omega
   rcases hcase with h0 | h1
   · exact h2_gcd_nonprincipal_kill_core (y := 1980) (A := 36) (B := 55) (d := 952) (g := 8)
@@ -1213,8 +1226,9 @@ theorem hard13_1980_5_core {x t : ℕ} (ht : 2 ≤ t) (ht2520 : t % 2520 = 1)
       have hdvd_t : g0 ∣ t := Nat.gcd_dvd_left t 119
       have hdvd_m : g0 ∣ 119 := Nat.gcd_dvd_right t 119
       have hle : g0 ≤ 119 := Nat.le_of_dvd (by omega) hdvd_m
-      have hg0ne : g0 ≠ 119 := by rintro rfl; exact hm0 hdvd_t
+      have hg0ne : g0 ≠ 119 := fun h => hm0 (h ▸ hdvd_t)
       rw [h8]
+      clear_value g0
       interval_cases g0 <;> omega
   rcases hcase with h0 | h1
   · exact h2_gcd_nonprincipal_kill_core (y := 1980) (A := 5) (B := 396) (d := 952) (g := 8)
