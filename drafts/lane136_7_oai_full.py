@@ -177,8 +177,10 @@ def main(argv=None):
     print(f"resume_trusted={resume} (stamp pin+manifest match required)")
     built = skipped = 0
     for i, level in enumerate(levels):
-        todo = [m for m in level
-                if not (resume and module_path(root, m).with_suffix(".olean").is_file())]
+        def _cached(m):
+            o = module_path(root, m).with_suffix(".olean")
+            return resume and o.is_file() and Path(str(o) + ".server").is_file()
+        todo = [m for m in level if not _cached(m)]
         skipped += len(level) - len(todo)
         if not todo:
             continue

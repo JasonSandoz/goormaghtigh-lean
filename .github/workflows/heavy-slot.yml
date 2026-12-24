@@ -141,8 +141,9 @@ jobs:
         with:
           path: |
             ~/oai-lean/lean/OAI/**/*.olean
+            ~/oai-lean/lean/OAI/**/*.olean.*
             ~/oai-lean/lean/.oai_full_stamp.json
-          key: oai-full-d8a83e95-lean4.34.1-mathlib-d13f23b7-v1
+          key: oai-full-d8a83e95-lean4.34.1-mathlib-d13f23b7-v2
       - name: Build OAI full closure (798 modules)
         if: inputs.kind == 'lean' && inputs.oai_full == 'true'
         run: |
@@ -169,8 +170,9 @@ jobs:
         with:
           path: |
             ~/oai-lean/lean/OAI/**/*.olean
+            ~/oai-lean/lean/OAI/**/*.olean.*
             ~/oai-lean/lean/.oai_full_stamp.json
-          key: oai-full-d8a83e95-lean4.34.1-mathlib-d13f23b7-v1
+          key: oai-full-d8a83e95-lean4.34.1-mathlib-d13f23b7-v2
       - name: Build repo deps
         if: inputs.kind == 'lean' && inputs.repo_deps != ''
         env:
