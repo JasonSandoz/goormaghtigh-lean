@@ -1,0 +1,37 @@
+[0;31m  ***   Warning: new stack size = 512000000 (488.281 Mbytes).[0m
+=== STEP 1: Curve invariants (t = 11, genus 10, rank 4, GRH=1 (t11_selmer certify=0)) ===
+polisirreducible(f11) = 1 (hence J_11(Q)[2] = 0)
+Exact rational divisors verified on C_11: ["D0", "D3", "D7", "lll11"]
+
+============================================================
+Testing C_11 (genus 10, rank 4) at p = 5 (#J=10755328, prec=1600)
+  D0 order mod 5 = 84026
+  D0: <2 clean multiples (found 0)
+
+============================================================
+Testing C_11 (genus 10, rank 4) at p = 7 (#J=411739332, prec=1600)
+  D0 order mod 7 = 205869666
+  D0: k=[1, 2] self-check=93 v_p(L)=[1, 1, 1, 2, 1, 1, 1, 1, 1, 1]
+  -D0: k=[1, 2] self-check=93 v_p(L)=[1, 1, 1, 2, 1, 1, 1, 1, 1, 1]
+  self-check [-D0+D0] = 240
+  self-check [direct] = 240
+  D3 order mod 7 = 205869666
+  D3: k=[1, 2] self-check=51 v_p(L)=[1, 1, 1, 2, 1, 1, 1, 1, 1, 1]
+  D7 order mod 7 = 34311611
+  D7: k=[1, 2] self-check=93 v_p(L)=[2, 1, 1, 1, 2, 1, 1, 1, 1, 2]
+  lll11 order mod 7 = 102934833
+  lll11: k=[1, 2] self-check=76 v_p(L)=[1, 1, 3, 2, 1, 1, 1, 3, 1, 1]
+  best 4x4 minor (cols [1, 2, 3, 4]) v_p = 4 => rank(Lmat) = 4 PROVED!
+  computed 6 Z_p-primitive annihilators (min v_p(w.L) = 237)
+  C_11(F_7) affine non-W u=[0, 1, 2, 3, 4]  W u=[]
+  disk oo:      min v_p(c9) = 0
+  disks (0,+-): min v_p(c0)  = 0
+  disks (1,+-3): NO-ZERO PASS! (single w4 vI=1 vd=1)
+  disks (2,+-3): NO-ZERO PASS! (single w1 vI=1 vd=1)
+  disks (3,+-1): NO-ZERO PASS! (2-diff det (w1,w2) v_p=1)
+  disks (4,+-3): NO-ZERO PASS! (2-diff det (w1,w2) v_p=1)
+
+=================================================================
+RESULT t11_coleman_rank4 PASS primes=[7] GRH=1 (t11_selmer certify=0) C11(Q)={oo,(0,4^10),(0,-4^10)}
+=================================================================
+EXIT=0

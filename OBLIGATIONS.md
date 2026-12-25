@@ -201,6 +201,14 @@ ternary deg-15 `u(y) = y^15 + y^13 + y^9 + y^7 + y^6 + y^5 - y - 1`,
 `primes=[5]`, `2×2` minor `v_5=2`, 7 annihilators `min v_5(w·L)=239`, all 3
 disks closed). **13/17 curves now PASS computationally (`t = 3..10, 12, 13, 15,
 17, 18`).** Remaining 4 curves: `t = 11, 14, 16, 19`.
+(xxiii) **`t = 11` (`C_11`, genus 10, rank 4, `curve_A`, `GRH=1`) PARI/GP
+Chabauty–Coleman PASS!** `θ`-weighted 2-Selmer Ideal-LLL produced 25+ raising
+generators in 10s, incl. deg-11 `lll11` (`u(y) = y^11 - 2y^10 + 2y^9 + y^8 -
+5y^7 + 3y^6 - y^5 + y^3 - 2y^2 + 2y - 1`, `coords=[1,0,1,1]`, span `3/4 → 4/4`).
+`drafts/t11_coleman_pari.gp` + `.log` (`EXIT=0`, `user_error_count=0`, `nuls=0`,
+`primes=[7]`, `4×4` minor `v_7=4`, 6 annihilators `min v_7(w·L)=237`, all 11
+disks closed). **14/17 curves now PASS computationally (`t = 3..13, 15, 17,
+18`).** Remaining 3 curves: `t = 14, 16, 19`.
 
 Dated delta 2026-12-25 (head `0e6abe2`; supersedes 2026-12-22
 delta below where conflict): H2 OPEN, closes=0. (i) `Composed3Assembly`
