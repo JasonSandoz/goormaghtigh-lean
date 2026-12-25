@@ -14,6 +14,26 @@ wiring/statement-match owed), OPEN, OPEN-PUBLISHED, VACUOUS
 (field assumes nothing; restate before discharge), DRAFT, SUPERSEDED.
 Owner is a suggested role; no owner is recorded in the repo.
 
+Dated delta 2026-12-25 (head `0e6abe2`; supersedes 2026-12-22
+delta below where conflict): H2 OPEN, closes=0. (i) `Composed3Assembly`
+(`drafts/composed3_assembly.lean`): GHA `oai_full` run `51516417282`
+(2026-12-24, `EXIT:0`, 35m51s, `sorryAx=0`, standard axioms
+`[propext, Classical.choice, Quot.sound]`) discharged both `hg`
+(openai/math `d8a83e95f278`) and `pronic_large_t` (13-slot pronic
+pipeline, `Lane1737PronicRemainder.pronic16_large_t` +
+`Lane1747PronicWiring`), reducing `BridgeInputs` **5 → 3 fields
+checked-quotable** (`BridgeInputs3`: `closed_small_t`, `curve_A`,
+`curve_B`). All 3 remaining fields stay OPEN. (ii) `ht6`
+(`y % 12 = 8 → t % 6 = 1`), `Odd y`, and `t = 2`: DISCHARGED
+unconditionally in `drafts/r1_h2_ht6_uncond.lean` (locally Lean
+4.34.1 verified `EXIT:0`, log `drafts/r1_h2_ht6_uncond_check.log`,
+zero errors/warnings, standard axioms only). (iii)
+`drafts/composed3_r1_h2.lean`: wiring prep (Lean-UNCHECKED pending
+an `oai_full` slot) composing `Composed3Assembly` +
+`r1_h2_ht6_uncond` to drop `ht6` and derive exact
+`OMA.R_Goormaghtigh_goormaghtigh_conjecture_R1.H2` from
+`BridgeInputs3` alone.
+
 Dated delta 2026-12-22 (lane129+130 fold, head `58a1236`;
 supersedes lane124+125+126 delta below where conflict):
 H2 OPEN, closes=0, delta_paid t9 only, 86/60 judgement

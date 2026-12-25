@@ -1,0 +1,3 @@
+'GoormaghtighH2UncondHt6.ht6_of_mul_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2UncondHt6.no_t2_of_repunit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2UncondHt6.r1_h2_of_no_raw_mul_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
