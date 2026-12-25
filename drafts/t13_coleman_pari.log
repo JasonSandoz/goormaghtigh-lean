@@ -1,0 +1,26 @@
+[0;31m  ***   Warning: new stack size = 256000000 (244.141 Mbytes).[0m
+=== STEP 1: Curve invariants (t = 13, genus 12, curve_B 2/3, GRH=1) ===
+polisirreducible(f13) = 1
+Exact cyclotomic divisors D0, D5 verified on C_13
+
+============================================================
+Testing C_13 (genus 12, rank 2, curve_B 2/3) at p = 7 (#J=13322040702)
+  orders mod 7: m0=6661020351 m5=2220340117
+  D0: k=[1, 2] self-check=102 v_p(L)=[1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1]
+  -D0: k=[1, 2] self-check=102 v_p(L)=[1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1]
+  self-check [-D0+D0] = 240
+  self-check [direct] = 240
+  D5: k=[1, 2] self-check=93 v_p(L)=[1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1]
+  best 2x2 minor (cols [1, 2]) v_p = 2 => rank([L0; L5]) = 2 PROVED!
+  computed 10 Z_p-primitive annihilators (all min v_p(w.L) >= 40)
+  C_13(F_7) affine non-W u=[0, 1, 3]  W u=[6]
+  disk oo:      min v_p(c11) = 0
+  disks (0,+-): min v_p(c0)  = 0
+  disk W=(6,0): min v_p(w(uW)) = 0
+  disks (1,+-3): NO-ZERO PASS! (single w5)
+  disks (3,+-2): NO-ZERO PASS! (2-diff det (w1,w2))
+
+=================================================================
+RESULT t13_coleman_rank2 PASS primes=[7] GRH=1 (c13_selmer certify=0) C13(Q)={oo,(0,4^12),(0,-4^12)}
+=================================================================
+EXIT=0

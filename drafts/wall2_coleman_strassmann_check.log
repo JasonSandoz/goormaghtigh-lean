@@ -1,0 +1,21 @@
+'Wall2ColemanStrassmann.strassmann_unique_zero_at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2ColemanStrassmann.strassmann_no_zero_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2ColemanStrassmann.strassmann_no_zero_val1_deriv0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2ColemanStrassmann.strassmann_two_diff_no_common_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2ColemanStrassmann.strassmann_involution_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2ColemanStrassmann.strassmann_involution_neg_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2ColemanStrassmann.annihilates_all_of_finite_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2ColemanStrassmann.annihilates_pair_all_of_finite_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2ColemanStrassmann.linearIndependent_int_of_linearIndependent_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wall2ColemanStrassmann.power_series_eval_tail_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2ColemanStrassmann.power_series_eval_tail_bound_ge_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wall2ColemanStrassmann.padic_term_dvd_p_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2ColemanStrassmann.padic_term_dvd_p_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2ColemanStrassmann.padic_tail_sum_dvd_p_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2ColemanStrassmann.padic_tail_sum_dvd_p_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2ColemanStrassmann.padic_tail_sum_dvd_p_sq_mul_w' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT=0

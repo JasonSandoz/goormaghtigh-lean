@@ -1,0 +1,46 @@
+[0;31m  ***   Warning: new stack size = 256000000 (244.141 Mbytes).[0m
+=== STEP 1: Curve invariants (t = 9, genus 8, curve_A, GRH=1) ===
+polisirreducible(f9) = 1
+Exact cyclotomic divisors D0, D3, D6, D9, D18 verified on C_9
+
+=== STEP 2: Torsion triviality ===
+  p=5 #J(F_5)=450879 factor=[3, 1; 11, 1; 13, 1; 1051, 1]
+  p=7 #J(F_7)=11856980 factor=[2, 2; 5, 1; 592849, 1]
+  gcd = 1
+
+============================================================
+=== Genus-8 Coleman integration at p = 5 (#J=450879) ===
+  D0 order mod 5 = 150293
+  D0: k=[1, 2] self-check=94 v_p(L)=[1, 1, 1, 1, 1, 1, 1, 1]
+  -D0: k=[1, 2] self-check=94 v_p(L)=[1, 1, 1, 1, 1, 1, 1, 1]
+  self-check [-D0+D0] = 200
+  self-check [direct] = 200
+  D3 order mod 5 = 150293
+  D3: k=[1, 2] self-check=102 v_p(L)=[1, 1, 1, 2, 1, 1, 2, 1]
+  D6 order mod 5 = 150293
+  D6: k=[1, 2] self-check=94 v_p(L)=[1, 1, 1, 1, 1, 1, 1, 2]
+  D9 order mod 5 = 450879
+  D9: k=[1, 2] self-check=94 v_p(L)=[1, 1, 1, 1, 1, 1, 1, 1]
+  D18 order mod 5 = 34683
+  D18: k=[1, 2] self-check=94 v_p(L)=[1, 1, 3, 2, 1, 1, 1, 1]
+  clean divisors integrated: 5 -> ["D0", "D3", "D6", "D9", "D18"]
+  testing subset ["D0", "D3", "D6", "D9"]...
+  best 4x4 minor (cols [1, 2, 3, 4]) v_p = 4 => rank(Lmat) = 4 PROVED!
+  w1 min v_p(w.L)=200  v_p(w0,w7)=[0, 900]
+  w2 min v_p(w.L)=200  v_p(w0,w7)=[0, 900]
+  w3 min v_p(w.L)=200  v_p(w0,w7)=[0, 900]
+  w4 min v_p(w.L)=200  v_p(w0,w7)=[0, 0]
+
+=== Closing ALL residue disks of C_9(F_5) ===
+  C_9(F_5) affine non-W u=[0, 3, 4]  W u=[]
+  disk oo:        min v_p(c7) = 0 => PASS (ONLY oo)
+  disks (0,+-):   min v_p(c0) = 0 => PASS (ONLY (0,+-65536))
+  P(3 + 0*5): k=[1, 2] self-check=102
+  disks (3,+-2): vI=[1, 1, 1, 1] vd=[0, 0, 0, 0] => NO-ZERO PASS! (2-diff det (w1,w2) v_p(det)=1)
+  P(4 + 0*5): k=[1, 2] self-check=102
+  disks (4,+-2): vI=[1, 2, 1, 1] vd=[0, 0, 0, 0] => NO-ZERO PASS! (2-diff det (w1,w2) v_p(det)=1)
+
+=================================================================
+RESULT t9_coleman_rank4 PASS primes=[5] GRH=1 (certify=0, K9 clgp=2) C9(Q)={oo,(0,65536),(0,-65536)}
+=================================================================
+EXIT=0

@@ -133,7 +133,41 @@ Chabauty–Coleman at `p = 7` (`#C_8(F_7) = 9`, zero W-points) using exact cyclo
 divisors `D0, D3, D5` (`gcd(#J(F_5),#J(F_7))=1`, `rank=3` minor `v_7=3`, self-checks
 51–160 digits, all 9 disks closed; combines with unconditional `t8_selmer_fast_v3.json`
 `certifyResult=1`). **All 6 `bnfcertify=1` (`GRH=0`) curves `t = 3..8` are now
-unconditionally proved computationally.** Lean formalization + `t ∈ [9,19]` remain owed.
+unconditionally proved computationally.**
+(xvi) `t = 9` (`C_9`, genus 8, rank 4, `curve_A`) computational proof:
+`drafts/t9_coleman_pari.gp` + `drafts/t9_coleman_pari.log` (`EXIT=0`,
+`user_error_count=0`, `prec=900`, `padicprec` guard + quadratic Hensel Bézout
+cofactor lift): `C_9(Q) = {∞, (0,65536), (0,-65536)}` proved at `p = 5`
+(`gcd(#J(F_5),#J(F_7))=1`), all 5 cyclotomic divisors `D0, D3, D6, D9, D18`
+integrated (`k=[1,2]`, self-checks 94–102 digits, `[-D0+D0]=200`, `[direct]=200`),
+subset `[D0, D3, D6, D9]` minor `v_5=4 ⇒ rank(Lmat)=4`, 4 primitive annihilators
+(`min v_5(w·L)=200`), all 7 residue disks closed (`∞, (0,±65536)` simple zeros,
+`(3,±2),(4,±2)` closed by `2-diff det (w1,w2) v_5(det)=1`). Log retains conservative
+local `GRH=1` label; `drafts/delta_certify_verdict.md` records `bnfcertify=1`
+(`clgp=2, fu=8`, `grh=0`, `delta_class(t9)=0`) from GHA run `50854840015` (raw
+`slot.log` not banked locally). Lean formalization still owed.
+(xvii) `t = 13` (`C_13`, genus 12, rank 2, `curve_B` 2/3, `GRH=1`) computational
+proof: `drafts/t13_coleman_pari.gp` + `drafts/t13_coleman_pari.log` (`EXIT=0`,
+`user_error_count=0`, `prec=1500`, `padicprec` guard + quadratic Hensel Bézout
+cofactor lift): `C_13(Q) = {∞, (0,4^12), (0,-4^12)}` proved at `p = 7`
+(`#J(F_7)=13322040702`; `f_13` irreducible deg 25 ⇒ `J_13(Q)[2]=0`, and
+`rank([L0;L5])=2` annihilators kill all of `J_13(Q)` regardless of finite torsion),
+`D0, -D0, D5` self-checks 93–102 digits (`[-D0+D0]=240`, `[direct]=240`), minor
+`v_7=2`, 10 `Z_7`-primitive annihilators (`min v_7(w·L) >= 40`), all 8 disks closed
+(`∞, (0,±4^12), W=(6,0)` simple zeros, `(1,±3)` single `w5`, `(3,±2)` `2-diff det
+(w1,w2)`). **GRH=1 (`c13_selmer certify=0`).** Lean formalization still owed.
+(xviii) `drafts/wall2_coleman_strassmann.lean` +
+`drafts/wall2_coleman_strassmann_check.log`: Mathlib-only, 502L, 28 theorems,
+independently verified `lake env lean` `EXIT=0`, 0 warnings, 0 `sorryAx`, 16/16
+audited theorems strictly in `[propext, Classical.choice, Quot.sound]`.
+(xix) `drafts/r1_h2_single_file.lean` + `drafts/r1_h2_single_file_check.log`:
+Mathlib-only (zero `OAI`/`drafts.*` imports), 1,350L, 43 public theorems / 16
+private lemmas, independently verified `lake env lean` `EXIT=0`, 0 warnings, 0
+`sorry`, 36/36 audited theorems strictly in `[propext, Classical.choice, Quot.sound]`,
+proving exact `OMA.R_Goormaghtigh_goormaghtigh_conjecture_R1.H2` from
+`SpectralPronicHyp` + `CurveChabautyHyp`. Lean formalization of Coleman/MW proofs,
+concrete `Q_2(z)` / global `K⟮S, 2⟯` basis ties, remaining `t ∈ [10,19]` (`curve_A`,
+`C_19`), and GRH removal remain owed (`closed_small_t`, `curve_A`, `curve_B` open).
 
 Dated delta 2026-12-25 (head `0e6abe2`; supersedes 2026-12-22
 delta below where conflict): H2 OPEN, closes=0. (i) `Composed3Assembly`
