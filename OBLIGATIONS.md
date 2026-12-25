@@ -209,6 +209,16 @@ generators in 10s, incl. deg-11 `lll11` (`u(y) = y^11 - 2y^10 + 2y^9 + y^8 -
 `primes=[7]`, `4×4` minor `v_7=4`, 6 annihilators `min v_7(w·L)=237`, all 11
 disks closed). **14/17 curves now PASS computationally (`t = 3..13, 15, 17,
 18`).** Remaining 3 curves: `t = 14, 16, 19`.
+(xxiv) **Mathlib-only Lean 4 `t = 3` Chabauty–Coleman certificate verified** in
+`drafts/wall2_t3_coleman_cert.lean` (`drafts/wall2_t3_coleman_cert_check.log`,
+`EXIT=0`, 1,106L, 65 theorems, 0 warnings, 0 `sorryAx`, 31/31 `#print axioms`
+strictly in `{propext, Classical.choice, Quot.sound}`). Covers both `p = 13` and
+`p = 7` (incl. `W=(4,0)`), unconditional `f3Q_ne_zero`, kernel-verified Cantor
+orbits (`orbit_D0_p13`, `orbit_D0_p7`) and saturation witnesses (`r ∈ {2,3,5,13}`),
+mod-`p^8` orthogonality, and minimal explicit obligation structures
+`T3ColemanCertP13` / `T3ColemanCertP7`. (Diagnostic note: `t = 16` `lll18` proved
+independent of `D0` at `p = 13`, `2×2` minor `v_13=2`, `rk J_16(Q) ≥ 2`, not a
+closure claim.)
 
 Dated delta 2026-12-25 (head `0e6abe2`; supersedes 2026-12-22
 delta below where conflict): H2 OPEN, closes=0. (i) `Composed3Assembly`
