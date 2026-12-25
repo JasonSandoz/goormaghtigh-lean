@@ -185,6 +185,14 @@ from a killed rerun). **12/17 curves now PASS computationally (`t = 3..9, 12, 13
 15, 17, 18`).** Remaining: `t = 10, 11, 14, 16, 19`, GRH removal for
 `t ∈ [10,19]`, Lean formalization of Coleman/MW proofs, and concrete `Q_2(z)` /
 global `K⟮S, 2⟯` basis ties (`closed_small_t`, `curve_A`, `curve_B` open).
+(xxi) **`SpectralPronicHyp.y_mod4_eq2` unconditionally discharged** in
+`drafts/r1_h2_single_file.lean` (`drafts/r1_h2_single_file_check.log`, `EXIT=0`,
+3,296L, 33 `import Mathlib.*` imports, 0 `OAI` imports, 0 errors/warnings,
+0 `sorry`, 38/38 `#print axioms` strictly in `{propext, Classical.choice,
+Quot.sound}`). Inlines `GoormaghtighH2YMod4Eq2.h2_y_mod4_eq2_impossible` (with
+13 pre-existing linter warnings fixed) and bridges via `no_y_mod4_eq2_of_mul_eq`,
+shrinking `SpectralPronicHyp` from 3 fields to 2 (`small_y_four_dvd`,
+`large_t_four_dvd`).
 
 Dated delta 2026-12-25 (head `0e6abe2`; supersedes 2026-12-22
 delta below where conflict): H2 OPEN, closes=0. (i) `Composed3Assembly`

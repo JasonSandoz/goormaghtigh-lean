@@ -1,4 +1,6 @@
 'GoormaghtighR1H2Single.no_y_mod3_eq1_of_mul_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighR1H2Single.no_y_mod4_eq2_of_mul_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2YMod4Eq2.h2_y_mod4_eq2_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GoormaghtighR1H2Single.ht6_of_mul_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GoormaghtighR1H2Single.no_t2_of_repunit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GoormaghtighR1H2Single.r1_h2_of_no_raw_mul_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
