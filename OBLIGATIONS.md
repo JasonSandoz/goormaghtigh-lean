@@ -74,6 +74,13 @@ exactly `{d0, d0·(1-2z), 1, 5·(1-4/z)}`; `drafts/fake_selmer_p2.py`
 kernel identification `t ∈ [10,19]`, Lean tie of `colSigs` to `beta_j`,
 and the fake-Selmer ⇒ no-points (MW/Coleman) step. No `BridgeInputs3`
 field discharged.
+(viii) Wall 2 Task 5: `drafts/wall2_padic2_local_image.lean` kernel-verified
+`EXIT=0`, 0 warnings, 0 `sorryAx` (`drafts/wall2_padic2_local_image_check.log`,
+27/27 std axioms): all-`t` mod-8 / `v_2` classification of `C_t(Q_2)` points
+(`a^(2t-1) ≡ a mod 8`; `k = 2 ⇒ u·a ≡ 5`, even `k ≥ 4 ⇒ u·a ≡ 1`), Hensel
+threshold `v_π(u-1) ≥ 2n+1`, `localImage_card_le_four`, and soundness of the
+`p = 2` cert checker (`checkRangeP2_sound`). Abstract over the local square-class
+map; the concrete `K_2 = Q_2(z)` instantiation remains OWED.
 
 Dated delta 2026-12-25 (head `0e6abe2`; supersedes 2026-12-22
 delta below where conflict): H2 OPEN, closes=0. (i) `Composed3Assembly`
