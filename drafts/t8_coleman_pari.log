@@ -1,0 +1,40 @@
+[0;31m  ***   Warning: new stack size = 256000000 (244.141 Mbytes).[0m
+=== STEP 1: Curve invariants (t = 8, genus 7, curve_A) ===
+polisirreducible(f8) = 1
+poldisc(f8) = [-1, 1; 2, 392; 107, 1; 6357811, 1; 7446626992967, 1]
+Exact cyclotomic divisors D0, D3, D5 verified on C_8
+
+=== STEP 2: Torsion triviality ===
+  p=5 #J(F_5)=77787 factor=[3, 3; 43, 1; 67, 1]
+  p=7 #J(F_7)=1147015 factor=[5, 1; 229403, 1]
+  gcd = 1
+
+=== STEP 4: Genus-7 Coleman integration at p = 7 ===
+  orders mod 7: m0=1147015 m3=1147015 m5=1147015
+  D0: k=[1, 2] self-check=102 v_p(L)=[1, 1, 1, 1, 2, 1, 2]
+  -D0: k=[1, 2] self-check=102 v_p(L)=[1, 1, 1, 1, 2, 1, 2]
+  self-check [-D0+D0] = 158
+  self-check [direct] = 160
+  D3: k=[1, 2] self-check=102 v_p(L)=[1, 2, 1, 1, 1, 1, 1]
+  D5: k=[1, 2] self-check=102 v_p(L)=[1, 1, 2, 2, 1, 2, 1]
+  best 3x3 minor (cols [1, 2, 3]) v_p = 3 => rank(Lmat) = 3 PROVED!
+  w1 min v_p(w.L)=131  v_p(w0,w6)=[0, 320]
+  w2 min v_p(w.L)=131  v_p(w0,w6)=[0, 320]
+  w3 min v_p(w.L)=131  v_p(w0,w6)=[0, 320]
+  w4 min v_p(w.L)=131  v_p(w0,w6)=[0, 0]
+
+=== STEP 5: Closing ALL 9 residue disks of C_8(F_7) ===
+  C_8(F_7) affine non-W u=[0, 1, 2, 3]  W u=[]
+  disk oo:        min v_7(c6) = 0 => PASS (ONLY oo)
+  disks (0,+-):   min v_7(c0) = 0 => PASS (ONLY (0,+-16384))
+  P(1 + 0*7): k=[1, 2] self-check=51 v_7(L)=[2, 1, 1, 1, 1, 1, 2]
+  disks (1,+-3): vI=[1, 1, 2, 1] vd=[0, 0, 0, 0] => NO-ZERO PASS! (2-diff det (w1,w2) v_7(det)=1)
+  P(2 + 0*7): k=[1, 2] self-check=93 v_7(L)=[1, 2, 1, 1, 1, 1, 1]
+  disks (2,+-3): vI=[2, 1, 1, 2] vd=[0, 0, 0, 0] => NO-ZERO PASS! (2-diff det (w1,w2) v_7(det)=1)
+  P(3 + 1*7): k=[1, 2] self-check=102 v_7(L)=[1, 1, 1, 1, 1, 1, 1]
+  disks (3,+-1): vI=[1, 1, 1, 1] vd=[1, 0, 0, 0] => NO-ZERO PASS! (single w1 vI=1 vd=1)
+
+=================================================================
+RESULT t8_coleman_rank3 PASS primes=[7] GRH=0 C8(Q)={oo,(0,16384),(0,-16384)}
+=================================================================
+EXIT=0

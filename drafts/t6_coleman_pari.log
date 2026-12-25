@@ -1,0 +1,33 @@
+[0;31m  ***   Warning: new stack size = 256000000 (244.141 Mbytes).[0m
+=== STEP 1: Curve invariants (t = 6, genus 5, curve_A) ===
+polisirreducible(f6) = 1
+poldisc(f6) = [-1, 1; 2, 200; 3, 11; 47, 1; 8995391, 1]
+Exact cyclotomic divisors D0, D3, D6, D12 verified on C_6
+
+=== STEP 2: Torsion triviality ===
+  p=5 #J(F_5)=2812 factor=[2, 2; 19, 1; 37, 1]
+  p=7 #J(F_7)=36901 factor=Mat([36901, 1])
+  gcd = 1
+
+=== STEP 4: Genus-5 Coleman integration at p = 5 ===
+  orders mod 5: m0=1406 m3=1406 m6=1406 m12=703
+  D0: k=[1, 2] self-check=132 v_p(L)=[1, 2, 2, 2, 1]
+  -D0: k=[1, 2] self-check=132 v_p(L)=[1, 2, 2, 2, 1]
+  self-check [-D0+D0] = 139
+  self-check [direct] = 140
+  D3: k=[1, 2] self-check=45 v_p(L)=[2, 2, 2, 1, 1]
+  D6: k=[1, 2] self-check=98 v_p(L)=[1, 1, 2, 1, 1]
+  best 3x3 minor (cols [1, 2, 4]) v_p = 3 => rank(Lmat) = 3 PROVED!
+  w1 = [3*5 + 5^2 + 4*5^3 + O(5^4), 4*5^2 + 2*5^3 + O(5^4), 1 + O(5^4), 2*5 + 2*5^2 + 3*5^3 + O(5^4), O(5^4)]  min v_p(w.L)=99
+  w2 = [4 + 5^3 + O(5^4), 4 + 3*5^2 + O(5^4), O(5^4), 2 + 2*5 + 3*5^2 + O(5^4), 1 + O(5^4)]  min v_p(w.L)=99
+
+=== STEP 5: Closing ALL 4 residue disks of C_6(F_5) ===
+  C_6(F_5) affine non-W u=[0]  W u=[4]
+  disk oo:        min v_5(c4) = 0 => PASS (ONLY oo)
+  disks (0,+-):   min v_5(c0) = 0 => PASS (ONLY (0,+-1024))
+  disk W=(4,0):   min v_5(w(uW)) = 0 => PASS (NO rational pt, f6 irred)
+
+=================================================================
+RESULT t6_coleman_rank3 PASS primes=[5] GRH=0 C6(Q)={oo,(0,1024),(0,-1024)}
+=================================================================
+EXIT=0

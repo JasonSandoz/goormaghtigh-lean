@@ -119,6 +119,21 @@ in `J_5(Q)` without saturation, given `t5_selmer` + `t5_certify` `rank ≤ 2`), 
 2-differential Strassmann det `v_5(IA·dB - IB·dA) = 1` on `(3,±2)`.
 All 3 `closed_small_t` slices (`t = 3, 4, 5`) + `C_7` (`t = 7`) now unconditionally proved
 computationally; Lean formalization still owed (`closed_small_t`, `curve_A`, `curve_B` open).
+(xiv) Unconditional `t = 6` (`C_6`, genus 5, rank 3, `curve_A`) computational proof:
+`drafts/t6_coleman_pari.gp` + `drafts/t6_coleman_pari.log` (`EXIT=0`, `GRH=0`,
+Sage-free, 0 errors): `C_6(Q) = {∞, (0,1024), (0,-1024)}` proved via rank-3
+Chabauty–Coleman at `p = 5` (`#C_6(F_5) = 4`: `∞, (0,±1024), W=(4,0)`) using exact
+cyclotomic divisors `D0, D3, D6` (`gcd(#J(F_5),#J(F_7))=1`, `rank=3` minor `v_5=3`,
+self-checks 45–140 digits, `w2` closes all 4 disks; combines with unconditional
+`t6_selmer_fast_v3.json` `certifyResult=1`). Lean formalization still owed.
+(xv) Unconditional `t = 8` (`C_8`, genus 7, rank 3, `curve_A`) computational proof:
+`drafts/t8_coleman_pari.gp` + `drafts/t8_coleman_pari.log` (`EXIT=0`, `GRH=0`,
+Sage-free, 0 errors): `C_8(Q) = {∞, (0,16384), (0,-16384)}` proved via rank-3
+Chabauty–Coleman at `p = 7` (`#C_8(F_7) = 9`, zero W-points) using exact cyclotomic
+divisors `D0, D3, D5` (`gcd(#J(F_5),#J(F_7))=1`, `rank=3` minor `v_7=3`, self-checks
+51–160 digits, all 9 disks closed; combines with unconditional `t8_selmer_fast_v3.json`
+`certifyResult=1`). **All 6 `bnfcertify=1` (`GRH=0`) curves `t = 3..8` are now
+unconditionally proved computationally.** Lean formalization + `t ∈ [9,19]` remain owed.
 
 Dated delta 2026-12-25 (head `0e6abe2`; supersedes 2026-12-22
 delta below where conflict): H2 OPEN, closes=0. (i) `Composed3Assembly`
