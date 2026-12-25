@@ -61,7 +61,19 @@ kernel-verified `EXIT=0` (`drafts/wall2_selmer_S_exact_seq_check.log`,
 minor style/deprecation linter warnings only: full S-unit Selmer exact
 sequence `1 → (S.integer K)ˣ/(S.integer K)ˣⁿ → K⟮S, n⟯ → Cl_S(R)[n] → 1`,
 `Cl_S(R) ≃* Cl(S.integer K)` for torsion class groups, and `n = 2`
-number-field corollaries).
+number-field corollaries). (vi) Wall 2 Task 4:
+`drafts/wall2_point_x_minus_T.lean` kernel-verified `EXIT=0`, 0 warnings
+(`drafts/wall2_point_x_minus_T_check.log`, 16/16 std axioms): point-level
+descent map into `K⟮S, 2⟯` + Legendre-bit local homomorphism.
+(vii) Exact 2-adic fake-Selmer: image of `C_t(Q_2)` in `U_1/U_1²` is
+exactly `{d0, d0·(1-2z), 1, 5·(1-4/z)}`; `drafts/fake_selmer_p2.py`
+(+ `.json`, `.log`) and `drafts/fake_selmer_p2_certs.lean` (`EXIT=0`,
+`drafts/fake_selmer_p2_certs_check.log`, `[propext, Quot.sound]`) certify
+**all 17 slices `t ∈ [3,19]` exact `{0, d0}`** (16/17 at `p = 2` alone,
+`t = 9` with `p = 2, 17`), removing phantoms `t = 5, 8, 12`. OPEN: GRH-free
+kernel identification `t ∈ [10,19]`, Lean tie of `colSigs` to `beta_j`,
+and the fake-Selmer ⇒ no-points (MW/Coleman) step. No `BridgeInputs3`
+field discharged.
 
 Dated delta 2026-12-25 (head `0e6abe2`; supersedes 2026-12-22
 delta below where conflict): H2 OPEN, closes=0. (i) `Composed3Assembly`

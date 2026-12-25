@@ -1,0 +1,18 @@
+t= 3 s= 1 2^s=   2 d0=  1 sqrt_vpi=11/11 |img|= 3  EXACT p=2 ONLY
+t= 4 s= 1 2^s=   2 d0=  1 sqrt_vpi=16/15 |img|= 4  EXACT p=2 ONLY
+t= 5 s= 2 2^s=   4 d0=  2 sqrt_vpi=21/19 |img|= 3  EXACT p=2 ONLY
+t= 6 s= 3 2^s=   8 d0=  3 sqrt_vpi=24/23 |img|= 4  EXACT p=2 ONLY
+t= 7 s= 1 2^s=   2 d0=  1 sqrt_vpi=29/27 |img|= 4  EXACT p=2 ONLY
+t= 8 s= 3 2^s=   8 d0=  5 sqrt_vpi=35/31 |img|= 4  EXACT p=2 ONLY
+t= 9 s= 4 2^s=  16 d0=  9 sqrt_vpi=37/35 |img|= 3  p=2 surv=4 + p=17 -> EXACT
+t=10 s= 2 2^s=   4 d0=  3 sqrt_vpi=39/39 |img|= 4  EXACT p=2 ONLY
+t=11 s= 4 2^s=  16 d0=  5 sqrt_vpi=49/43 |img|= 4  EXACT p=2 ONLY
+t=12 s= 7 2^s= 128 d0= 40 sqrt_vpi=47/47 |img|= 4  EXACT p=2 ONLY
+t=13 s= 2 2^s=   4 d0=  3 sqrt_vpi=51/51 |img|= 4  EXACT p=2 ONLY
+t=14 s= 6 2^s=  64 d0=  6 sqrt_vpi=59/55 |img|= 4  EXACT p=2 ONLY
+t=15 s= 5 2^s=  32 d0= 30 sqrt_vpi=59/59 |img|= 4  EXACT p=2 ONLY
+t=16 s= 3 2^s=   8 d0=  1 sqrt_vpi=63/63 |img|= 4  EXACT p=2 ONLY
+t=17 s= 5 2^s=  32 d0=  5 sqrt_vpi=67/67 |img|= 3  EXACT p=2 ONLY
+t=18 s=11 2^s=2048 d0=143 sqrt_vpi=71/71 |img|= 4  EXACT p=2 ONLY
+t=19 s= 6 2^s=  64 d0=  5 sqrt_vpi=79/75 |img|= 4  EXACT p=2 ONLY
+Wrote /home/antigravity/JasonSandoz/goormaghtigh-lean/drafts/fake_selmer_p2.json and /home/antigravity/JasonSandoz/goormaghtigh-lean/drafts/fake_selmer_p2_certs.lean
