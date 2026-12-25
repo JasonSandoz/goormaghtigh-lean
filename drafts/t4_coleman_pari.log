@@ -1,0 +1,54 @@
+[0;31m  ***   Warning: new stack size = 256000000 (244.141 Mbytes).[0m
+=== STEP 1: Curve invariants (t = 4, genus 3) ===
+f4(u) = u^7 + 4*u^6 + 16*u^5 + 64*u^4 + 256*u^3 + 1024*u^2 + 4096*u + 4096
+polisirreducible(f4) = 1
+poldisc(f4) = [-1, 1; 2, 72; 23, 1; 282809, 1]
+
+=== STEP 2: Torsion triviality ===
+  p=5  #J(F_p)=106  factor=[2, 1; 53, 1]
+  p=17  #J(F_p)=3387  factor=[3, 1; 1129, 1]
+gcd = 1
+
+=== STEP 3: Saturation witnesses (q nmid r for r in {2,3,5,7,53}) ===
+  r=2 witness l=31 #J=33898 v_r(#J)=1  (#J/r)*D0 != 0  PASS
+  r=3 witness l=11 #J=1680 v_r(#J)=1  (#J/r)*D0 != 0  PASS
+  r=5 witness l=7 #J=490 v_r(#J)=1  (#J/r)*D0 != 0  PASS
+  r=7 witness l=11 #J=1680 v_r(#J)=1  (#J/r)*D0 != 0  PASS
+  r=53 witness l=5 #J=106 v_r(#J)=1  (#J/r)*D0 != 0  PASS
+
+=== STEP 4: Full <D0> orbit enumeration in J(F_5) and J(F_11) ===
+  p=5 #J=106 ord(D0)=53 deg1-hits=[[1, 0, 4], [52, 0, 1]]  PASS
+  p=11 #J=1680 ord(D0)=420 deg1-hits=[[1, 0, 9], [210, 9, 0], [419, 0, 2]]  PASS
+  Weierstrass u-roots mod 11: [9]~
+
+=== STEP 5: Coleman-Chabauty + Strassmann on surviving MW-sieve disks ===
+
+--- Coleman verification at p = 5 (ord(D0)=53) ---
+  v_p(L) = [1, 1, 1]
+  L0 = 4*5 + 4*5^2 + 4*5^3 + 5^5 + O(5^6)
+  L1 = 4*5 + 3*5^2 + 4*5^3 + 2*5^4 + 3*5^5 + O(5^6)
+  L2 = 5 + 4*5^2 + 3*5^3 + O(5^6)
+  self-checks: [-P+P]=136 [2m vs m]=67 [direct]=67 [linearity]=67
+  wA = [4 + 5^2 + 4*5^3 + 4*5^4 + 3*5^5 + O(5^6), O(5^6), 4 + 4*5 + 4*5^2 + 5^4 + O(5^6)]  v_p(wA.L)=136
+  wB = [1 + 5 + 2*5^3 + 5^4 + 5^5 + O(5^6), 4 + 4*5 + 4*5^2 + 5^4 + O(5^6), O(5^6)]  v_p(wB.L)=136
+  disk oo:      simple zero via wA (v_p(c2)=0, p>=5) => ONLY oo
+  disk (0,+64): simple zero via wA (v_p(c0)=0, p>=5) => ONLY (0,64)
+  disk (0,-64): simple zero via wA (v_p(c0)=0, p>=5) => ONLY (0,-64)
+
+--- Coleman verification at p = 11 (ord(D0)=420) ---
+  v_p(L) = [1, 1, 1]
+  L0 = 11 + 5*11^2 + 2*11^3 + 9*11^4 + 3*11^5 + O(11^6)
+  L1 = 5*11 + 4*11^3 + 5*11^4 + O(11^6)
+  L2 = 6*11 + 11^2 + 10*11^3 + 3*11^4 + 6*11^5 + O(11^6)
+  self-checks: [-P+P]=125 [2m vs m]=67 [direct]=67 [linearity]=67
+  wA = [5 + 9*11 + 7*11^3 + 4*11^4 + 4*11^5 + O(11^6), O(11^6), 1 + 5*11 + 2*11^2 + 9*11^3 + 3*11^4 + 3*11^5 + O(11^6)]  v_p(wA.L)=125
+  wB = [6 + 10*11 + 6*11^2 + 5*11^3 + 10*11^4 + 9*11^5 + O(11^6), 1 + 5*11 + 2*11^2 + 9*11^3 + 3*11^4 + 3*11^5 + O(11^6), O(11^6)]  v_p(wB.L)=125
+  disk oo:      simple zero via wA (v_p(c2)=0, p>=5) => ONLY oo
+  disk (0,+64): simple zero via wA (v_p(c0)=0, p>=5) => ONLY (0,64)
+  disk (0,-64): simple zero via wA (v_p(c0)=0, p>=5) => ONLY (0,-64)
+  disk W=(9,0): simple zero (v_p(wA(uW))=0, v_p(wB(uW))=0, p>=5) => NO rational pt (f4 irred)
+
+=================================================================
+RESULT t4_coleman_mwsieve PASS primes=[5,11] GRH=0 C4(Q)={oo,(0,64),(0,-64)}
+=================================================================
+EXIT=0

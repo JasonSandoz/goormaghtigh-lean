@@ -1,0 +1,32 @@
+[0;31m  ***   Warning: new stack size = 256000000 (244.141 Mbytes).[0m
+=== STEP 1: Curve invariants (t = 7, genus 6, curve_B) ===
+polisirreducible(f7) = 1
+poldisc(f7) = [2, 288; 17, 1; 30337082355658157, 1]
+
+=== STEP 2: Torsion triviality ===
+  p=3 #J(F_3)=848 factor=[2, 4; 53, 1]
+  p=5 #J(F_5)=14791 factor=[7, 1; 2113, 1]
+  gcd = 1
+
+=== STEP 3: Saturation witnesses (q nmid r for r in {7, 2113}) ===
+  r=7 witness l=23 #J=192344684 v_r(#J)=1  (#J/r)*D0 != 0  PASS
+  r=2113 witness l=5 #J=14791 v_r(#J)=1  (#J/r)*D0 != 0  PASS
+
+=== STEP 4: Full <D0> orbit enumeration in J_7(F_5) ===
+  p=5 #J=14791 ord(D0)=2113 deg1-hits=[[1, 0, 1], [2112, 0, 4]]
+  PASS: ONLY oo, (0,4096), (0,-4096) lie in <D0> = <G> mod 5!
+
+=== STEP 6: Coleman-Chabauty + Strassmann at p = 5 ===
+  v_5(L) = [1, 1, 2, 2, 2, 1]
+  self-checks: [-P+P]=96 [2m vs m]=64 [direct]=120 [linearity]=69
+  wA[0] = 2 + 4*5 + 5^2 + 5^3 + 4*5^5 + O(5^6) (v_5=0)
+  wA[5] = 2 + 5 + 4*5^2 + 5^3 + 4*5^4 + 5^5 + O(5^6) (v_5=0)
+  v_5(wA . L) = 96
+  disk oo:        simple zero via wA (v_5(c5)=0, p=5>=5) => ONLY oo
+  disk (0,+4096): simple zero via wA (v_5(c0)=0, p=5>=5) => ONLY (0,4096)
+  disk (0,-4096): simple zero via wA (v_5(c0)=0, p=5>=5) => ONLY (0,-4096)
+
+=================================================================
+RESULT t7_coleman_mwsieve PASS primes=[5] GRH=0 C7(Q)={oo,(0,4096),(0,-4096)}
+=================================================================
+EXIT=0

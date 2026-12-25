@@ -95,6 +95,19 @@ Strassmann at both `p = 13` and non-anomalous `p = 7` (combining with
 unconditional `t3_selmer` + `bnfcertify`; saturation witnesses `r∈{2,3,5,13}`
 at `l∈{37,7,5,13}`; 4 self-checks at 62–79 digits). Not yet formalized in Lean,
 so `closed_small_t` remains open in `BridgeInputs3`.
+(xi) Unconditional `t = 4` (genus 3) computational proof: `drafts/t4_coleman_pari.gp` +
+`drafts/t4_coleman_pari.log` (`EXIT=0`, `GRH=0`, Sage-free, 0 errors):
+`C_4(Q) = {∞, (0,64), (0,-64)}` proved via MW-sieve + Coleman–Chabauty +
+Strassmann at both `p = 5` and `p = 11` (combining with unconditional `t4_selmer_fast_v3.json`
++ `t4_certify`; saturation witnesses `r∈{2,3,5,7,53}` at `l∈{31,11,7,11,5}`;
+4 self-checks at 67–136 digits). Not yet formalized in Lean (`closed_small_t` still open).
+(xii) Unconditional `t = 7` (`C_7`, genus 6, `curve_B`) computational proof:
+`drafts/t7_coleman_pari.gp` + `drafts/t7_coleman_pari.log` (`EXIT=0`, `GRH=0`, Sage-free, 0 errors):
+`C_7(Q) = {∞, (0,4096), (0,-4096)}` proved via MW-sieve + `factorpadic`/trace Coleman–Chabauty +
+Strassmann at non-anomalous `p = 5` (`#J = 7·2113`, `ord(D0) = 2113`, 3 surviving disks, zero W-hits;
+combining with unconditional `c7_bnfcertify` + `c7_selmer kerDim=1`; saturation witnesses
+`r=7` at `l=23`, `r=2113` at `l=5`; 4 self-checks at 64–120 digits). Not yet formalized in Lean
+(`curve_B` still open in `BridgeInputs3`).
 
 Dated delta 2026-12-25 (head `0e6abe2`; supersedes 2026-12-22
 delta below where conflict): H2 OPEN, closes=0. (i) `Composed3Assembly`
