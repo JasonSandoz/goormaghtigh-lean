@@ -108,6 +108,17 @@ Strassmann at non-anomalous `p = 5` (`#J = 7·2113`, `ord(D0) = 2113`, 3 survivi
 combining with unconditional `c7_bnfcertify` + `c7_selmer kerDim=1`; saturation witnesses
 `r=7` at `l=23`, `r=2113` at `l=5`; 4 self-checks at 64–120 digits). Not yet formalized in Lean
 (`curve_B` still open in `BridgeInputs3`).
+(xiii) Unconditional `t = 5` (`C_5`, genus 4, rank 2 — last `closed_small_t` slice)
+computational proof: `drafts/t5_coleman_pari.gp` + `drafts/t5_coleman_pari.log`
+(`EXIT=0`, `GRH=0`, Sage-free, 0 errors): `C_5(Q) = {∞, (0,256), (0,-256)}` proved
+via rank-2 Chabauty–Coleman at `p = 5` (`#C_5(F_5) = 5`, zero W-points) using explicit
+2nd rational divisor `D_1 = [u^2 + 4u + 16, 256]` (note: `[u^2 + 4u + 16, 4^(t-1)]` lies on
+`C_t` for ALL `t ≡ 2 mod 3`!), unramified quadratic pairing (`unram_pair_int`), 5 self-checks
+at 67–140 digits, `rank([L_0; L_1]) = 2` (minor `v_5 = 2`, hence `⟨D_0, D_1⟩` finite index
+in `J_5(Q)` without saturation, given `t5_selmer` + `t5_certify` `rank ≤ 2`), and
+2-differential Strassmann det `v_5(IA·dB - IB·dA) = 1` on `(3,±2)`.
+All 3 `closed_small_t` slices (`t = 3, 4, 5`) + `C_7` (`t = 7`) now unconditionally proved
+computationally; Lean formalization still owed (`closed_small_t`, `curve_A`, `curve_B` open).
 
 Dated delta 2026-12-25 (head `0e6abe2`; supersedes 2026-12-22
 delta below where conflict): H2 OPEN, closes=0. (i) `Composed3Assembly`

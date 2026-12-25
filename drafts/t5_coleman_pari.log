@@ -1,0 +1,36 @@
+[0;31m  ***   Warning: new stack size = 256000000 (244.141 Mbytes).[0m
+=== STEP 1: Curve invariants (t = 5, genus 4, last closed_small_t slice) ===
+polisirreducible(f5) = 1
+poldisc(f5) = [2, 128; 16739804569, 1]
+D1 = [u^2 + 4*u + 16, 256] verified on C_5 (exact div)
+
+=== STEP 2: Torsion triviality ===
+  p=5  #J(F_5)=603 factor=[3, 2; 67, 1]
+  p=11 #J(F_11)=8479 factor=[61, 1; 139, 1]
+  gcd = 1
+
+============================================================
+Testing C_5 (genus 4, rank 2) at p = 5 (#J=603, ord(D0)=603, ord(D1)=201)
+  NON-SQUARE u0=4 degP=4 (skipping)
+  self-checks: [-D0+D0]=137 [2m0]=67 [2m1]=102 [direct]=140 [lin]=102
+  v_p(L0) = [1, 1, 1, 1]
+  v_p(L1) = [2, 1, 1, 2]
+  best 2x2 minor (cols [1, 2]) v_p = 2 => rank([L0; L1]) = 2 PROVED!
+  wA = [1 + 2*5 + 5^2 + 2*5^3 + O(5^4), 2 + 2*5 + 5^3 + O(5^4), 1 + O(5^4), O(5^4)]  v_p(wA.L0,L1)=[137, 137]
+  wB = [2 + 5^2 + 4*5^3 + O(5^4), 4*5 + 5^2 + 4*5^3 + O(5^4), O(5^4), 1 + O(5^4)]  v_p(wB.L0,L1)=[137, 138]
+  disk oo: PASS (simple zero, p>=5) => ONLY oo
+  disks (0,+-256) [known]: PASS (simple zero, p>=5) => ONLY (0,+-256)
+  disks (3,+-2): v(IA,IB)=[1, 1] v(dA,dB)=[0, 0] v(det)=1 => NO-ZERO PASS!
+  SUMMARY p=5: ok_all=1
+
+============================================================
+Testing C_5 (genus 4, rank 2) at p = 11 (#J=8479, ord(D0)=8479, ord(D1)=8479)
+  NON-PAIRABLE FACTOR: degP=4 P_mod=Mod(1, 11)*u^4 + Mod(9, 11)*u^3 + Mod(4, 11)*u^2 + Mod(8, 11)*u + Mod(5, 11) bi_vals=[-1, -1, -1, -1]
+  NON-PAIRABLE FACTOR: degP=4 P_mod=Mod(1, 11)*u^4 + Mod(9, 11)*u^3 + Mod(4, 11)*u^2 + Mod(8, 11)*u + Mod(5, 11) bi_vals=[-1, -1, -1, -1]
+  NON-PAIRABLE FACTOR: degP=4 P_mod=Mod(1, 11)*u^4 + Mod(9, 11)*u^3 + Mod(4, 11)*u^2 + Mod(8, 11)*u + Mod(5, 11) bi_vals=[-1, -1, -1, -1]
+  SKIP p=11: non-Fp-disk factor hit in D0 or D1
+
+=================================================================
+RESULT t5_coleman_rank2 PASS primes=[5] GRH=0 C5(Q)={oo,(0,256),(0,-256)}
+=================================================================
+EXIT=0
