@@ -1,0 +1,111 @@
+/home/antigravity/JasonSandoz/goormaghtigh-lean/drafts/wall2_selmer_S_exact_seq.lean:422:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/drafts/wall2_selmer_S_exact_seq.lean:501:24: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/drafts/wall2_selmer_S_exact_seq.lean:541:77: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/drafts/wall2_selmer_S_exact_seq.lean:561:28: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/drafts/wall2_selmer_S_exact_seq.lean:587:26: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/drafts/wall2_selmer_S_exact_seq.lean:645:26: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/drafts/wall2_selmer_S_exact_seq.lean:842:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/drafts/wall2_selmer_S_exact_seq.lean:844:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/drafts/wall2_selmer_S_exact_seq.lean:846:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/drafts/wall2_selmer_S_exact_seq.lean:1207:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/antigravity/JasonSandoz/goormaghtigh-lean/drafts/wall2_selmer_S_exact_seq.lean:1250:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/drafts/wall2_selmer_S_exact_seq.lean:1261:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/drafts/wall2_selmer_S_exact_seq.lean:1263:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/home/antigravity/JasonSandoz/goormaghtigh-lean/drafts/wall2_selmer_S_exact_seq.lean:1265:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'Wall2SelmerSExactSeq.toAdd_valuationOfNeZero_eq_neg_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2SelmerSExactSeq.dvd_count_of_mem_selmerGroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2SelmerSExactSeq.mem_selmerGroup_of_dvd_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2SelmerSExactSeq.fromSUnit_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2SelmerSExactSeq.fromSUnitLift_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2SelmerSExactSeq.fromUnitsIntegerLift_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2SelmerSExactSeq.toSClassGroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2SelmerSExactSeq.toSClassGroup_pow_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2SelmerSExactSeq.toSClassGroup_eq_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2SelmerSExactSeq.toSClassGroup_ker_eq_fromSUnitLift_range' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wall2SelmerSExactSeq.toSClassGroup_ker_eq_fromUnitsIntegerLift_range' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wall2SelmerSExactSeq.toSClassGroup_surjective_torsion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2SelmerSExactSeq.toSClassGroupTorsion_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2SelmerSExactSeq.isLocalization_integer_of_isTorsion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2SelmerSExactSeq.isDedekindDomain_integer_of_isTorsion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2SelmerSExactSeq.isFractionRing_integer_of_isTorsion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2SelmerSExactSeq.extendedHom_ker_eq_sPrimeSubgroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2SelmerSExactSeq.extendedHom_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2SelmerSExactSeq.sClassGroupEquivClassGroupInteger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2SelmerSExactSeq.toClassGroupInteger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2SelmerSExactSeq.toClassGroupInteger_pow_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2SelmerSExactSeq.toClassGroupInteger_ker_eq_fromUnitsIntegerLift_range' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wall2SelmerSExactSeq.toClassGroupInteger_surjective_torsion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2SelmerSExactSeq.selmerSTwoEquivOfOddSClassNumber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2SelmerSExactSeq.selmerSTwoEquivUnitsIntegerOfOddSClassNumber' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wall2SelmerSExactSeq.selmerSTwoEquivOfOddClassNumber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2SelmerSExactSeq.card_selmerSTwo_eq_pow_two_of_zmod2Equiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wall2SelmerSExactSeq.card_selmerSTwo_le_two_pow_of_generators' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wall2SelmerSExactSeq.finrank_selmerSTwo_le_of_generators' depends on axioms: [propext, Classical.choice, Quot.sound]

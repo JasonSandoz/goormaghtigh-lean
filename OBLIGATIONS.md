@@ -55,8 +55,13 @@ and `drafts/wall2_selmer_exact_seq.lean` kernel-verified `EXIT=0`
 (`drafts/wall2_selmer_exact_seq_check.log`, 14/14 theorems std
 axioms: full Dedekind-domain Selmer exact sequence
 `1 → Rˣ/(Rˣ)ⁿ → K⟮∅, n⟯ → Cl(R)[n] → 1` + odd-class-number / `h = 1`
-number-field isomorphism). Task 3 (`wall2_selmer_S_exact_seq.lean`)
-in flight via subagent.
+number-field isomorphism), and `drafts/wall2_selmer_S_exact_seq.lean`
+kernel-verified `EXIT=0` (`drafts/wall2_selmer_S_exact_seq_check.log`,
+29/29 checked declarations strictly `[propext, Classical.choice, Quot.sound]`,
+minor style/deprecation linter warnings only: full S-unit Selmer exact
+sequence `1 → (S.integer K)ˣ/(S.integer K)ˣⁿ → K⟮S, n⟯ → Cl_S(R)[n] → 1`,
+`Cl_S(R) ≃* Cl(S.integer K)` for torsion class groups, and `n = 2`
+number-field corollaries).
 
 Dated delta 2026-12-25 (head `0e6abe2`; supersedes 2026-12-22
 delta below where conflict): H2 OPEN, closes=0. (i) `Composed3Assembly`
