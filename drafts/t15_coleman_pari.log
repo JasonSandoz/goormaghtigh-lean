@@ -1,0 +1,40 @@
+[0;31m  ***   Warning: new stack size = 512000000 (488.281 Mbytes).[0m
+=== STEP 1: Curve invariants (t = 15, genus 14, rank 5, GRH=1 (t15_selmer certify=0)) ===
+polisirreducible(f15) = 1 (hence J_15(Q)[2] = 0)
+Exact rational divisors verified on C_15: ["D0", "D3", "D6", "D9", "D15"]
+
+============================================================
+Testing C_15 (genus 14, rank 5) at p = 5 (#J=5476562435, prec=1800)
+  D0 order mod 5 = 5476562435
+  D0: <2 clean multiples (found 0)
+
+============================================================
+Testing C_15 (genus 14, rank 5) at p = 7 (#J=1460652027392, prec=1800)
+  D0 order mod 7 = 365163006848
+  D0: k=[1, 2] self-check=102 v_p(L)=[1, 1, 1, 2, 3, 2, 1, 1, 1, 1, 1, 1, 1, 1]
+  -D0: k=[1, 2] self-check=102 v_p(L)=[1, 1, 1, 2, 3, 2, 1, 1, 1, 1, 1, 1, 1, 1]
+  self-check [-D0+D0] = 232
+  self-check [direct] = 240
+  D3 order mod 7 = 45645375856
+  D3: k=[1, 2] self-check=102 v_p(L)=[3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  D6 order mod 7 = 91290751712
+  D6: k=[1, 2] self-check=93 v_p(L)=[1, 1, 1, 2, 1, 1, 3, 1, 1, 1, 2, 1, 1, 1]
+  D9 order mod 7 = 365163006848
+  D9: k=[1, 2] self-check=102 v_p(L)=[3, 1, 1, 1, 1, 3, 1, 1, 1, 1, 1, 1, 1, 1]
+  D15 order mod 7 = 365163006848
+  D15: k=[1, 2] self-check=93 v_p(L)=[2, 1, 3, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 2]
+  best 5x5 minor (cols [1, 2, 3, 4, 5]) v_p = 5 => rank(Lmat) = 5 PROVED!
+  computed 9 Z_p-primitive annihilators (min v_p(w.L) = 232)
+  C_15(F_7) affine non-W u=[0, 1, 2, 3, 5, 6]  W u=[]
+  disk oo:      min v_p(c13) = 0
+  disks (0,+-): min v_p(c0)  = 0
+  disks (1,+-3): NO-ZERO PASS! (single w6 vI=1 vd=1)
+  disks (2,+-3): NO-ZERO PASS! (single w5 vI=1 vd=1)
+  disks (3,+-3): NO-ZERO PASS! (single w2 vI=1 vd=1)
+  disks (5,+-3): NO-ZERO PASS! (single w8 vI=1 vd=1)
+  disks (6,+-3): NO-ZERO PASS! (2-diff det (w1,w2) v_p=1)
+
+=================================================================
+RESULT t15_coleman_rank5 PASS primes=[7] GRH=1 (t15_selmer certify=0) C15(Q)={oo,(0,4^14),(0,-4^14)}
+=================================================================
+EXIT=0

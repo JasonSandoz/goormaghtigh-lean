@@ -1,0 +1,34 @@
+[0;31m  ***   Warning: new stack size = 512000000 (488.281 Mbytes).[0m
+=== STEP 1: Curve invariants (t = 12, genus 11, rank 7, GRH=1 (t12_selmer certify=0)) ===
+polisirreducible(f12) = 1 (hence J_12(Q)[2] = 0)
+Exact rational divisors verified on C_12: ["D0", "D3", "D6", "D7", "D12", "Phi14", "m239"]
+
+============================================================
+Testing C_12 (genus 11, rank 7) at p = 5 (#J=42361572, prec=1600)
+  D0 order mod 5 = 10590393
+  D0: k=[1, 2] self-check=94 v_p(L)=[2, 2, 1, 1, 1, 1, 1, 1, 2, 2, 2]
+  -D0: k=[1, 2] self-check=94 v_p(L)=[2, 2, 1, 1, 1, 1, 1, 1, 2, 2, 2]
+  self-check [-D0+D0] = 238
+  self-check [direct] = 240
+  D3 order mod 5 = 21180786
+  D3: k=[1, 2] self-check=94 v_p(L)=[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  D6 order mod 5 = 21180786
+  D6: k=[1, 2] self-check=94 v_p(L)=[2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  D7 order mod 5 = 21180786
+  D7: k=[1, 2] self-check=94 v_p(L)=[1, 2, 1, 1, 1, 1, 1, 2, 1, 1, 1]
+  D12 order mod 5 = 7060262
+  D12: k=[1, 2] self-check=102 v_p(L)=[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  Phi14 order mod 5 = 10590393
+  Phi14: k=[1, 2] self-check=94 v_p(L)=[2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  m239 order mod 5 = 21180786
+  m239: k=[1, 2] self-check=102 v_p(L)=[2, 1, 3, 1, 1, 1, 1, 1, 1, 1, 1]
+  best 7x7 minor (cols [1, 2, 3, 4, 5, 6, 7]) v_p = 7 => rank(Lmat) = 7 PROVED!
+  computed 4 Z_p-primitive annihilators (min v_p(w.L) = 229)
+  C_12(F_5) affine non-W u=[0]  W u=[]
+  disk oo:      min v_p(c10) = 0
+  disks (0,+-): min v_p(c0)  = 0
+
+=================================================================
+RESULT t12_coleman_rank7 PASS primes=[5] GRH=1 (t12_selmer certify=0) C12(Q)={oo,(0,4^11),(0,-4^11)}
+=================================================================
+EXIT=0

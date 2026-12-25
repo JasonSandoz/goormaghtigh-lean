@@ -1,0 +1,34 @@
+[0;31m  ***   Warning: new stack size = 512000000 (488.281 Mbytes).[0m
+=== STEP 1: Curve invariants (t = 17, genus 16, rank 5, GRH=1 (t17_selmer certify=0)) ===
+polisirreducible(f17) = 1 (hence J_17(Q)[2] = 0)
+Exact rational divisors verified on C_17: ["D0", "D3", "D11", "crack21", "crack30"]
+
+============================================================
+Testing C_17 (genus 16, rank 5) at p = 11 (#J=43132953930433176, prec=2000)
+  D0 order mod 11 = 21566476965216588
+  D0: k=[1, 2] self-check=76 v_p(L)=[1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 2, 2, 2, 1]
+  -D0: k=[1, 2] self-check=76 v_p(L)=[1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 2, 2, 2, 1]
+  self-check [-D0+D0] = 238
+  self-check [direct] = 240
+  D3 order mod 11 = 937672911531156
+  D3: k=[1, 2] self-check=93 v_p(L)=[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  D11 order mod 11 = 3594412827536098
+  D11: k=[1, 2] self-check=93 v_p(L)=[1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  crack21 order mod 11 = 10783238482608294
+  crack21: k=[1, 2] self-check=93 v_p(L)=[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  crack30 order mod 11 = 3594412827536098
+  crack30: k=[1, 2] self-check=93 v_p(L)=[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  best 5x5 minor (cols [1, 2, 3, 4, 5]) v_p = 5 => rank(Lmat) = 5 PROVED!
+  computed 11 Z_p-primitive annihilators (min v_p(w.L) = 237)
+  C_17(F_11) affine non-W u=[0, 1, 4, 9, 10]  W u=[]
+  disk oo:      min v_p(c15) = 0
+  disks (0,+-): min v_p(c0)  = 0
+  disks (1,+-2): NO-ZERO PASS! (single w3 vI=1 vd=1)
+  disks (4,+-4): NO-ZERO PASS! (2-diff det (w1,w2) v_p=1)
+  disks (9,+-5): NO-ZERO PASS! (single w11 vI=1 vd=1)
+  disks (10,+-5): NO-ZERO PASS! (2-diff det (w1,w2) v_p=1)
+
+=================================================================
+RESULT t17_coleman_rank5 PASS primes=[11] GRH=1 (t17_selmer certify=0) C17(Q)={oo,(0,4^16),(0,-4^16)}
+=================================================================
+EXIT=0

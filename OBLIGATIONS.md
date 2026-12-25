@@ -165,9 +165,26 @@ Mathlib-only (zero `OAI`/`drafts.*` imports), 1,350L, 43 public theorems / 16
 private lemmas, independently verified `lake env lean` `EXIT=0`, 0 warnings, 0
 `sorry`, 36/36 audited theorems strictly in `[propext, Classical.choice, Quot.sound]`,
 proving exact `OMA.R_Goormaghtigh_goormaghtigh_conjecture_R1.H2` from
-`SpectralPronicHyp` + `CurveChabautyHyp`. Lean formalization of Coleman/MW proofs,
-concrete `Q_2(z)` / global `K⟮S, 2⟯` basis ties, remaining `t ∈ [10,19]` (`curve_A`,
-`C_19`), and GRH removal remain owed (`closed_small_t`, `curve_A`, `curve_B` open).
+`SpectralPronicHyp` + `CurveChabautyHyp`.
+(xx) Universal genus-`g` PARI/GP engine `drafts/universal_coleman_pari.gp` +
+Wave 1–2 `curve_A` Chabauty–Coleman PASSES (all `GRH=1`, `EXIT=0`,
+`user_error_count=0`, `f_t` irreducible ⇒ `J_t(Q)[2]=0`):
+`t = 12` (`drafts/t12_coleman_pari.gp` + `.log`, `primes=[5]`, rank 7, 7/7
+divisors self-checks 94–102 digits, `[-D0+D0]=238`, `[direct]=240`, `7×7` minor
+`v_5=7`, 4 annihilators, all 3 disks closed);
+`t = 15` (`drafts/t15_coleman_pari.gp` + `.log`, `primes=[7]`, rank 5, 5/5
+divisors self-checks 93–102 digits, `[-D0+D0]=232`, `[direct]=240`, `5×5` minor
+`v_7=5`, 9 annihilators, all 13 disks closed);
+`t = 17` (`drafts/t17_coleman_pari.gp` + `.log`, `primes=[11]`, rank 5, 5/5
+divisors self-checks 76–93 digits, `[-D0+D0]=238`, `[direct]=240`, `5×5` minor
+`v_11=5`, 11 annihilators, all 11 disks closed);
+`t = 18` (`drafts/t18_coleman_pari.gp` + `.log`, `primes=[7]`, rank 11, 11/11
+divisors self-checks 51–102 digits, `[-D0+D0]=237`, `[direct]=240`, `11×11` minor
+`v_7=11`, 6 annihilators, all 15 disks closed; note log has 5 overlapped lines
+from a killed rerun). **12/17 curves now PASS computationally (`t = 3..9, 12, 13,
+15, 17, 18`).** Remaining: `t = 10, 11, 14, 16, 19`, GRH removal for
+`t ∈ [10,19]`, Lean formalization of Coleman/MW proofs, and concrete `Q_2(z)` /
+global `K⟮S, 2⟯` basis ties (`closed_small_t`, `curve_A`, `curve_B` open).
 
 Dated delta 2026-12-25 (head `0e6abe2`; supersedes 2026-12-22
 delta below where conflict): H2 OPEN, closes=0. (i) `Composed3Assembly`
