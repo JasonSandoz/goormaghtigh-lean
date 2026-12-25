@@ -218,7 +218,18 @@ orbits (`orbit_D0_p13`, `orbit_D0_p7`) and saturation witnesses (`r ∈ {2,3,5,1
 mod-`p^8` orthogonality, and minimal explicit obligation structures
 `T3ColemanCertP13` / `T3ColemanCertP7`. (Diagnostic note: `t = 16` `lll18` proved
 independent of `D0` at `p = 13`, `2×2` minor `v_13=2`, `rk J_16(Q) ≥ 2`, not a
-closure claim.)
+closure claim.) (xxv) **Mathlib-only Lean 4 `t = 4, 5` Chabauty–Coleman
+certificates verified** in `drafts/wall2_t4_t5_coleman_cert.lean`
+(`drafts/wall2_t4_t5_coleman_cert_check.log`, `EXIT=0`, 1,156L, 94 theorems,
+0 warnings, 0 `sorryAx`, 49/49 `#print axioms` strictly in
+`{propext, Classical.choice, Quot.sound}`): completes Lean certificates for all
+three `closed_small_t` slices (`t = 3, 4, 5`), with `t = 4` (`p = 5, 11`,
+`W=(9,0)`, `f4Q_ne_zero`, `gcd(106,3387)=1`, saturation checks, mod-`p^6`
+orthogonality, `T4ColemanCertP{5,11}`) and `t = 5` (`p = 5` rank 2, 5 disks
+incl. `(3,±2)` 2-diff det `v_5=1`, `f5Q_ne_zero`, `D1_on_C5`, `2×2` minor
+`v_5=2`, mod-`5^4` orthogonality, `T5ColemanCertP5`). Analytic Coleman log,
+Mordell–Weil rank bounds, and `#J(F_p)`/orbit links remain explicit minimal
+obligations in `T{4,5}ColemanCert*`.
 
 Dated delta 2026-12-25 (head `0e6abe2`; supersedes 2026-12-22
 delta below where conflict): H2 OPEN, closes=0. (i) `Composed3Assembly`
