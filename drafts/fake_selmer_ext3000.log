@@ -1,0 +1,20 @@
+=== PHANTOM SLICES (extended prime bound) ===
+t= 5 s= 2 d0=   2 max_p=3000 used=428 surv= 3/   4 exact=False cover= 1 ([37]) drops=[(37, 4, 3)] (5.6s)
+t= 8 s= 3 d0=   5 max_p=3000 used=427 surv= 3/   8 exact=False cover= 2 ([19, 191]) drops=[(19, 8, 4), (191, 4, 3)] (9.8s)
+t=12 s= 7 d0=  40 max_p=3000 used=426 surv= 7/ 128 exact=False cover= 8 ([5, 269, 19, 31, 41, 97, 251, 677]) drops=[(5, 128, 32), (19, 32, 24), (31, 24, 21), (37, 21, 20), (41, 20, 17), (97, 17, 14), (251, 14, 11), (269, 11, 8), (677, 8, 7)] (22.2s)
+t=14 s= 6 d0=   6 max_p=3000 used=427 surv= 3/  64 exact=False cover= 7 ([5, 281, 1499, 47, 11, 17, 71]) drops=[(5, 64, 32), (11, 32, 24), (17, 24, 18), (47, 18, 12), (59, 12, 11), (71, 11, 8), (113, 8, 7), (281, 7, 5), (1499, 5, 3)] (31.0s)
+t=18 s=11 d0= 143 max_p=3000 used=427 surv= 2/2048 exact=True  cover=10 ([31, 29, 79, 157, 47, 11, 53, 41, 839, 23]) drops=[(5, 2048, 1536), (7, 1536, 960), (11, 960, 600), (23, 600, 525), (29, 525, 221), (31, 221, 74), (41, 74, 41), (47, 41, 25), (53, 25, 17), (79, 17, 9), (83, 9, 8), (89, 8, 6), (157, 6, 4), (839, 4, 2)] (66.3s)
+
+=== EXACT SLICES (minimal greedy covers) ===
+t= 6 s= 3 d0=   3 max_p=200 used= 43 surv= 2/   8 exact=True  cover= 2 ([5, 11]) drops=[(5, 8, 4), (11, 4, 2)] (0.1s)
+t= 7 s= 1 d0=   1 max_p=200 used= 43 surv= 2/   2 exact=True  cover= 0 ([]) drops=[] (0.2s)
+t= 9 s= 4 d0=   9 max_p=200 used= 42 surv= 2/  16 exact=True  cover= 5 ([17, 11, 29, 23, 61]) drops=[(7, 16, 12), (11, 12, 9), (17, 9, 5), (23, 5, 4), (29, 4, 3), (61, 3, 2)] (0.4s)
+t=10 s= 2 d0=   3 max_p=200 used= 44 surv= 2/   4 exact=True  cover= 1 ([17]) drops=[(11, 4, 3), (17, 3, 2)] (0.5s)
+t=11 s= 4 d0=   5 max_p=200 used= 44 surv= 2/  16 exact=True  cover= 2 ([5, 13]) drops=[(5, 16, 3), (13, 3, 2)] (0.6s)
+t=13 s= 2 d0=   3 max_p=200 used= 44 surv= 2/   4 exact=True  cover= 1 ([13]) drops=[(13, 4, 2)] (0.9s)
+t=15 s= 5 d0=  30 max_p=200 used= 44 surv= 2/  32 exact=True  cover= 2 ([29, 11]) drops=[(7, 32, 16), (11, 16, 8), (23, 8, 5), (29, 5, 2)] (1.6s)
+t=16 s= 3 d0=   1 max_p=200 used= 41 surv= 2/   8 exact=True  cover= 1 ([13]) drops=[(5, 8, 4), (13, 4, 2)] (1.7s)
+t=17 s= 5 d0=   5 max_p=200 used= 44 surv= 2/  32 exact=True  cover= 3 ([19, 43, 17]) drops=[(5, 32, 16), (7, 16, 12), (17, 12, 6), (19, 6, 4), (43, 4, 2)] (2.1s)
+t=19 s= 6 d0=   5 max_p=200 used= 44 surv= 2/  64 exact=True  cover= 5 ([17, 109, 7, 19, 41]) drops=[(5, 64, 48), (7, 48, 24), (11, 24, 18), (13, 18, 15), (17, 15, 6), (19, 6, 5), (37, 5, 4), (41, 4, 3), (109, 3, 2)] (3.4s)
+
+Wrote /home/antigravity/JasonSandoz/goormaghtigh-lean/drafts/fake_selmer_ext3000.json

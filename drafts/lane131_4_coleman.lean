@@ -61,15 +61,14 @@ def corr (a : Nat → ℚ) (d16 d22 : ℚ) : Nat → ℚ :=
 /-- Gate preservation is exact: pivots 16, 22 are not read by Ahol. -/
 theorem Ahol_corr (a : Nat → ℚ) (d16 d22 : ℚ) :
     Ahol (corr a d16 d22) = Ahol a := by
-  simp only [Ahol, corr]
-  ring
+  simp [Ahol, corr]
 
 /-- The corrected dot product differs from the original only by the
     two pivot terms. -/
 theorem dot24_corr (a s : Nat → ℚ) (d16 d22 : ℚ) :
     dot24 (corr a d16 d22) s
       = dot24 a s + d16 * s 16 + d22 * s 22 := by
-  simp only [dot24, corr]
+  simp [dot24, corr]
   ring
 
 /-- Exact-lift correction (lane130_5 lemma, finite-algebra core):
@@ -89,10 +88,12 @@ theorem exact_lift_correction (s0 s5 a : Nat → ℚ)
             / (s0 16 * s5 22 - s0 22 * s5 16),
           ?_, ?_, Ahol_corr a _ _⟩
   · rw [dot24_corr]
-    field_simp [hdet]
+    have hd : s5 22 * s0 16 - s0 22 * s5 16 ≠ 0 := by rwa [mul_comm]
+    field_simp [hdet, hd]
     ring
   · rw [dot24_corr]
-    field_simp [hdet]
+    have hd : s5 22 * s0 16 - s0 22 * s5 16 ≠ 0 := by rwa [mul_comm]
+    field_simp [hdet, hd]
     ring
 
 /-- One-digit-loss form: if `det(16, 22) = 3 * u` with `u ≠ 0` and
@@ -181,10 +182,10 @@ theorem detRep_v1 :
       ∧ detRep = 3 * (-39100156480)
       ∧ ¬ (3 ∣ (-39100156480 : Int)) := by decide
 
+set_option maxRecDepth 10000 in
 /-- No unit minor anywhere among the reps (all 24 x 24 pairs):
     the pre-registered unit-minor criterion is unmet as stated,
     and the exact lift above is its proved replacement. -/
-set_option maxRecDepth 10000 in
 theorem no_unit_minor_rep :
     (List.range 24).all (fun i => (List.range 24).all
       (fun j => (s0rep[i]! * s5rep[j]!

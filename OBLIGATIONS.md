@@ -14,6 +14,50 @@ wiring/statement-match owed), OPEN, OPEN-PUBLISHED, VACUOUS
 (field assumes nothing; restate before discharge), DRAFT, SUPERSEDED.
 Owner is a suggested role; no owner is recorded in the repo.
 
+Dated delta 2026-12-25 (verified fold on `00711a3`): H2 OPEN,
+closes=0, `BridgeInputs3` fields=3 (`closed_small_t`, `curve_A`,
+`curve_B`). (i) **GHA `oai_full` run `51740097807`
+(`drafts/composed3_r1_h2.lean` at `00711a3`): PASSED `EXIT:0`**
+(`sorryAx=0`, `[propext, Classical.choice, Quot.sound]` only on
+`Composed3R1H2.no_rawSol3_uncond_ht6` and
+`Composed3R1H2.r1_h2_of_bridgeInputs3`). Exact
+`OMA.R_Goormaghtigh_goormaghtigh_conjecture_R1.H2` is now
+end-to-end kernel-verified from `BridgeInputs3` alone (`hg`,
+`pronic_large_t`, `ht6`, `Odd y`, and `t = 2` discharged).
+(ii) `closed_small_t` shrunk unconditionally in
+`drafts/r1_h2_closed_small_shrink.lean` (`EXIT=0`, log
+`drafts/r1_h2_closed_small_shrink_check.log`, std axioms / zero
+axioms on finite kill): `y % 12 = 4` AND `y % 12 = 8` eliminated
+on `3 ≤ t ≤ 5`, and all 2,502 cases `2000 < y ≤ 12000`,
+`y % 12 = 0`, `t ∈ {3, 4, 5}` killed by 8 primes
+`[17, 23, 5, 131, 67, 79, 97, 73]`, leaving
+`12000 < y ∧ y % 12 = 0 ∧ t ∈ {3, 4, 5}`.
+(iii) Fake-Selmer sieve extended to `p ≤ 3000`
+(`drafts/fake_selmer_ext3000.py`, `.log`, `.json`) and `t = 12, 14`
+to `p ≤ 15000` (`drafts/fake_selmer_t12_t14.py`, `.log`, `.json`):
+**`t = 18` (`s = 11`, 2,048 coords) became exact `{0, d0}` at
+`p = 839`**; **`t = 14` (`s = 6`) became exact `{0, d0}` via
+unramified `p = 3` (Weierstrass-safe `mu = [0, 1, 22, 23]`,
+7-prime cover `[3, 5, 281, 11, 47, 17, 71]`)**; without `p = 3`,
+`t = 14` had 0 drops across 1,324 primes in `3000 < p ≤ 15000`.
+`t = 12` dropped `8 → 7/128` at `p = 677`, then 0 drops through
+`p ≤ 15000`. (iv) Finite Lean 4 fake-Selmer certs kernel-checked
+`EXIT=0`: `drafts/lane132_4_fake.lean` (`C19`, log
+`drafts/lane132_4_fake_check.log`) and unified zero-import
+`drafts/fake_selmer_exact_certs.lean` (log
+`drafts/fake_selmer_exact_certs_check.log`, `[propext, Quot.sound]`
+only) covering all **12 exact `{0, d0}` slices
+`{6, 7, 9, 10, 11, 13, 14, 15, 16, 17, 18, 19}`** (GRH, local-tie,
+and Coleman consumption remain OPEN). (v) Wall 2 Lean formalization:
+`drafts/lane131_4_coleman.lean` kernel-verified `EXIT=0`
+(`drafts/lane131_4_coleman_check.log`, 10/10 theorems std axioms),
+and `drafts/wall2_selmer_exact_seq.lean` kernel-verified `EXIT=0`
+(`drafts/wall2_selmer_exact_seq_check.log`, 14/14 theorems std
+axioms: full Dedekind-domain Selmer exact sequence
+`1 → Rˣ/(Rˣ)ⁿ → K⟮∅, n⟯ → Cl(R)[n] → 1` + odd-class-number / `h = 1`
+number-field isomorphism). Task 3 (`wall2_selmer_S_exact_seq.lean`)
+in flight via subagent.
+
 Dated delta 2026-12-25 (head `0e6abe2`; supersedes 2026-12-22
 delta below where conflict): H2 OPEN, closes=0. (i) `Composed3Assembly`
 (`drafts/composed3_assembly.lean`): GHA `oai_full` run `51516417282`

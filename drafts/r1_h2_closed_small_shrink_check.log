@@ -1,0 +1,3 @@
+'GoormaghtighH2ClosedSmallShrink.closed_small_mod12_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoormaghtighH2ClosedSmallShrink.finite_kill_small_t_mod12' does not depend on any axioms
+'GoormaghtighH2ClosedSmallShrink.closed_small_t_of_shrunk' depends on axioms: [propext, Classical.choice, Quot.sound]

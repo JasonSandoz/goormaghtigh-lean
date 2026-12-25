@@ -1,0 +1,15 @@
+=== t=14 starting from surv=3 ([0, 6, 20]), d0=6, p>3000 ===
+  t=14 progress: p=5087, tested=250, surv=3 (28.3s)
+  t=14 progress: p=7297, tested=500, surv=3 (63.4s)
+  t=14 progress: p=9533, tested=750, surv=3 (108.5s)
+  t=14 progress: p=11933, tested=1000, surv=3 (162.7s)
+  t=14 progress: p=14323, tested=1250, surv=3 (223.8s)
+DONE t=14: exact=False, surv=3 ([0, 6, 20]), tested=1324, new_drops=0, elapsed=243.1s
+=== t=12 starting from surv=7 ([0, 35, 36, 40, 70, 89, 113]), d0=40, p>3000 ===
+  t=12 progress: p=5087, tested=250, surv=7 (22.2s)
+  t=12 progress: p=7297, tested=500, surv=7 (52.9s)
+  t=12 progress: p=9533, tested=750, surv=7 (89.3s)
+  t=12 progress: p=11933, tested=1000, surv=7 (134.1s)
+  t=12 progress: p=14323, tested=1250, surv=7 (185.2s)
+DONE t=12: exact=False, surv=7 ([0, 35, 36, 40, 70, 89, 113]), tested=1324, new_drops=0, elapsed=201.5s
+Wrote /home/antigravity/JasonSandoz/goormaghtigh-lean/drafts/fake_selmer_t12_t14.json
