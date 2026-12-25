@@ -193,6 +193,14 @@ Quot.sound}`). Inlines `GoormaghtighH2YMod4Eq2.h2_y_mod4_eq2_impossible` (with
 13 pre-existing linter warnings fixed) and bridges via `no_y_mod4_eq2_of_mul_eq`,
 shrinking `SpectralPronicHyp` from 3 fields to 2 (`small_y_four_dvd`,
 `large_t_four_dvd`).
+(xxii) **`t = 10` (`C_10`, genus 9, rank 2, `curve_A`, `GRH=1`) PARI/GP
+Chabauty–Coleman PASS!** Breakthrough missing generator `unred15`: unreduced
+ternary deg-15 `u(y) = y^15 + y^13 + y^9 + y^7 + y^6 + y^5 - y - 1`,
+`v(y) ∈ (1/19) Z[y]` (`coords=[0,1]`, span `1/2 → 2/2`).
+`drafts/t10_coleman_pari.gp` + `.log` (`EXIT=0`, `user_error_count=0`, `nuls=0`,
+`primes=[5]`, `2×2` minor `v_5=2`, 7 annihilators `min v_5(w·L)=239`, all 3
+disks closed). **13/17 curves now PASS computationally (`t = 3..10, 12, 13, 15,
+17, 18`).** Remaining 4 curves: `t = 11, 14, 16, 19`.
 
 Dated delta 2026-12-25 (head `0e6abe2`; supersedes 2026-12-22
 delta below where conflict): H2 OPEN, closes=0. (i) `Composed3Assembly`
