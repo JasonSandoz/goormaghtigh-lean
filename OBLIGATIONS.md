@@ -81,6 +81,20 @@ field discharged.
 threshold `v_π(u-1) ≥ 2n+1`, `localImage_card_le_four`, and soundness of the
 `p = 2` cert checker (`checkRangeP2_sound`). Abstract over the local square-class
 map; the concrete `K_2 = Q_2(z)` instantiation remains OWED.
+(ix) Wall 2 Task 6: `drafts/wall2_descent_pipeline.lean` kernel-verified
+`EXIT=0`, 0 warnings, 0 `sorryAx` (`drafts/wall2_descent_pipeline_check.log`,
+13/13 std axioms): unified descent pipeline (`checkRangeAll_sound`,
+`survives_all_certs_of_selmer_point`, `descent_class_eq_one_or_d0`,
+`descent_class_eq_d0_of_four_dvd`). Remaining typed obligations:
+`SelmerBasisTie`, `P2LocalTie`, `OddPrimeLocalTie` (concrete `Q_2(z)` and global
+`K⟮S, 2⟯` basis instantiations still OWED).
+(x) Unconditional `t = 3` computational proof: `drafts/t3_coleman_pari.gp` +
+`drafts/t3_coleman_pari.log` (`EXIT=0`, `GRH=0`, Sage-free):
+`C_3(Q) = {∞, (0,16), (0,-16)}` proved via MW-sieve + Coleman–Chabauty +
+Strassmann at both `p = 13` and non-anomalous `p = 7` (combining with
+unconditional `t3_selmer` + `bnfcertify`; saturation witnesses `r∈{2,3,5,13}`
+at `l∈{37,7,5,13}`; 4 self-checks at 62–79 digits). Not yet formalized in Lean,
+so `closed_small_t` remains open in `BridgeInputs3`.
 
 Dated delta 2026-12-25 (head `0e6abe2`; supersedes 2026-12-22
 delta below where conflict): H2 OPEN, closes=0. (i) `Composed3Assembly`
