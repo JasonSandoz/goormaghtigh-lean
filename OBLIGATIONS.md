@@ -300,11 +300,37 @@ independently confirmed at `N=6000/6010`). Finite cross-check covers 7 reps
 (`loss ≥ 9056` at `depth=2 pairing(0)`), while Stoll Cor 3.2 covers the full
 `y ≡ 0 mod 4` disk. `drafts/wall2_t19a_coleman_cert.{lean,_check.log}`
 (`EXIT=0`, 788L, 0 err/warn/`sorryAx`, 8/8 std axioms — Stoll `Γ=⟨D_0⟩` Branch
-A `y ≡ 0 mod 4` endgame-disk closure at `p=11`, `GRH=1`). Still owed: GRH
-removal (`t ∈ [10,19]`) + banking raw `t=9` `slot.log` (GHA `50854840015`),
-optional `t=19A` `rep=32` cross-check (`N > 8500`),
-`SpectralPronicHyp.{small_y_four_dvd, large_t_four_dvd}`, concrete `Q_2(z)` /
-`K⟮S,2⟯` ties, Stoll Thm 2.1, analytic Coleman log, and single-file assembly.
+A `y ≡ 0 mod 4` endgame-disk closure at `p=11`, `GRH=1`). (xxxiv) **GRH-removal
+wave + `t = 19` Branch A `rep = 32` PASS (all 8/8 reps `[4,8,12,16,20,24,28,32]`
+done; H2 still OPEN in Lean, `GRH=1` for `t ≥ 10`)**:
+(a) `drafts/t9_certify_gha_50854840015_slot.log` banked (`99,245` B, SHA-256
+`ead2820ff6d28b297cbf1a6e4d07b5bfa137ac72855540cf09bcc0df99bc5b24`, `cert=1,
+clgp=2, fu=8, total_ms=1050520`).
+(b) Three Poitou/BDDF Lean `v4.34.1` `v2` certs (`EXIT=0`, 0 err/warn/`sorryAx`,
+verbatim statements, 48/48 std axioms, originals untouched):
+`drafts/lane137_4_delta_v2.{lean,_check.log}` (11/11),
+`drafts/lane136_2_delta_v2.{lean,_check.log}` (10/10),
+`drafts/lane131_8_delta_v2.{lean,_check.log}` (27/27).
+(c) `drafts/bddf_t15_shards.py` + 16 shards audited (0 byte mismatches vs
+`swarm129_delta_t15_pairing.md`; local toy `p ≤ 5000` `669/669` verified,
+`rejected=0, unverified=0, skipped=0`, `33.73 ms/cand` pairing-only,
+`25.68 ms/cand` verifier).
+(d) `t = 16` Route B repricing (`B = 8 → 11, d = 512 → 4096`; WEAK
+`δ_class ≤ B` only, `delta_paid=0, poitou_owed=1`): `B0 = 6e6 wide (77,225)`
+gives `m_all = +4.1001, m_d1_all = +3.2727, rho_all = 0.9313, B0_pair =
+2,629,763` (`192,036` cands); `B0 = 3e6 (76,215)` passes deg-1-only (`m_all =
++1.3507, m_d1_all = +0.5240`). Measured `B0 = 1e6`: `t = 17 (B=9)` `m_all =
+-15.2346` (`cross ~ 4.70e7`), `t = 18 (B=4)` `m_all = -26.5054` (`cross ~
+1.72e9`), `t = 19 (B=10)` `m_all = -23.9013` (`cross ~ 4.11e8`, ~23× below
+`swarm130` est `9.4e9`).
+(e) `drafts/stoll_q_t19_branchA_rep32.{log,_export.json}` (`11,193` B /
+`982,303` B, `nuls=0, fails=0`, `cond2=1, depth=4, |Y|=4, N=12000/12010,
+stable=1, constancy=mod4, calib=1, isoUsed=0`, `Lmax=11719`, `min_abs_prec=281`,
+`Y(A32) == Y(B): True`, `stoll_q_verifier.py ok=1`). Still owed: GRH removal
+(`t ∈ [10,19]`, Poitou formalization/journal gate + pairing witness banking /
+`t = 17..19` cap decisions), `SpectralPronicHyp.{small_y_four_dvd,
+large_t_four_dvd}`, concrete `Q_2(z)` / `K⟮S,2⟯` ties, Stoll Thm 2.1, analytic
+Coleman log, and single-file assembly.
 
 Dated delta 2026-12-25 (head `0e6abe2`; supersedes 2026-12-22
 delta below where conflict): H2 OPEN, closes=0. (i) `Composed3Assembly`
