@@ -378,12 +378,25 @@ in Lean kernel ⇒ Branch A `~5–25 CPU-min` (1–2 GHA shards), Branch B
 (c) `t = 11` 120s `bnfcertify` diag: `BOUND=15.97T` (`11,058×` `t = 10` in
 `li`), `520.6 p/s` (`~290k CPU-hr`) — `t = 10` is last direct-`bnfcertify`
 curve.
-(d) `t = 10` GHA Phase 1: `20/32 completed/success, 12/32 in_progress, 0 fail`.
-Still owed: aggregate 32/32 `t = 10` Phase 1 + Phase 2, finish
-`r1_h2_pronic_inline` (`PID 1225389`), sharded 1-Mbit Lean `t = 19` Branch A/B
-certs, GRH removal on `t ∈ [11,18]` (`δ_class = 0` or `kerPsiDim = 0` or new
-method), global AG/Coleman/Stoll Lean bridges, and `OAI` `large_t_four_dvd`
-assembly.
+(d) `t = 10` GHA Phase 1: `20/32 completed/success, 12/32 in_progress, 0 fail`. (xxxviii)
+**`t = 10` Phase 1 `32/32` GHA `bnfcertify` GREEN (`δ_class(t=10) = 0`,
+`GRH=0`!) + `SpectralPronicHyp.small_y_four_dvd` pure-Mathlib discharged in
+Lean 4 (H2 still OPEN in Lean)**:
+(a) `drafts/t10_phase1_32shards_aggregate.log` (`9,539` B, runs
+`52617638809..52617755882`, head `d4e7608`, GP `[2,17,3]`): `32/32`
+`completed/success`, `bad=0, spot_ok=1, clgp=1, fu=9, e0=tested`,
+`primes=49,185,658, tested=49,189,834, skip=125,303,251, wall_s=579,
+sum_elapsed_ms=13,510,001`. Proves `h_{K_10} = 1` (`δ_class(t=10) = 0` STRONG);
+with `δ_unit(t=10) = 0` Legendre sweep, `t = 10` is `GRH=0` (PARI Phase 2 not
+run in sharded loop). Now `8/17` curves `GRH=0` (`t = 3..10`).
+(b) `drafts/r1_h2_pronic_inline.{lean,_check.log}` (`20,349` L, pure
+Mathlib-only, zero `OAI`/`drafts.*` imports, `EXIT=0`, `0` errors, `0`
+`sorry`/`sorryAx`, `4/4` std axioms; `5,049` linter warnings from verbatim
+inlined repo files): unconditionally discharges
+`SpectralPronicHyp.small_y_four_dvd`. Still owed: `t = 19` sharded 1-Mbit Lean
+Branch A/B certs, GRH removal on `t ∈ [11,18]` (`δ_class = 0` or `kerPsiDim = 0`
+or new method), global AG/Coleman/Stoll Lean bridges, and `OAI`
+`large_t_four_dvd` assembly.
 
 Dated delta 2026-12-25 (head `0e6abe2`; supersedes 2026-12-22
 delta below where conflict): H2 OPEN, closes=0. (i) `Composed3Assembly`

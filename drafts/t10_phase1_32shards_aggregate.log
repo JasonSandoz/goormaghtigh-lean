@@ -1,0 +1,51 @@
+# t10 (GRH=0) bnfcertify Phase-1 32-Shard Aggregate Log
+# Generated: 2026-12-29T21:51Z
+# Repo: JasonSandoz/goormaghtigh-lean
+# Heads: head: d4e7608e9d930b2b048c3f16f8dcd26eee17916d
+# GP versions: [2, 17, 3]
+# Bound: 965587925 (Zimmert bound for K_10 = Q[z]/(x^19 + 4*sum_{i=0}^{18} x^i), deg 19, sig (1,9))
+# Shards verified: 32/32 (all EXIT:0, bad=0, spot_ok=1, clgp=1, fu=9, e0=tested)
+# Aggregate command: python3 drafts/delta_certify_shard_t10.py --aggregate <32 slot.log paths> --shards 32
+# Aggregate exit code: 0
+# Totals: primes=49185658 tested=49189834 skip=125303251 e0=49189834 sum_elapsed_ms=13510001 (13510.001s) min_elapsed_ms=291209 (s17) max_elapsed_ms=578884 (s28)
+
+## Aggregator RESULT
+EXIT_CODE=0
+RESULT delta_certify_shard_t10 aggregate_rc=0 primes=49185658 tested=49189834 skip=125303251 wall_s=579 phase1_shards_complete=1 phase2_owed=1 delta_paid=0
+
+## Per-Shard Verbatim RESULT Lines (sNN, run_id, slot.log sha256)
+s00 run_id=52617638809 sha256=66278cb1dac38d572cf1f14215089136f66221badc09504916272127a2493a36 | RESULT delta_shard_t10 shard=0 lo=2 hi=24505293 primes=1536890 tested=1539413 skip=3913276 e0=1539413 bad=0 spot_ok=1 clgp=1 fu=9 elapsed_ms=435487
+s01 run_id=52617642652 sha256=0148ccefc348521a0ad059b2b7d9c9cf914e9033159915b725b8309fbb82f3cc | RESULT delta_shard_t10 shard=1 lo=24505294 hi=51292031 primes=1536990 tested=1536524 skip=3914992 e0=1536524 bad=0 spot_ok=1 clgp=1 fu=9 elapsed_ms=393657
+s02 run_id=52617646769 sha256=f3dee75244b985c312923b8a0e14f6e2083cc905a70e6698de4e1cda5d29d02a | RESULT delta_shard_t10 shard=2 lo=51292032 hi=78934564 primes=1536966 tested=1537679 skip=3914815 e0=1537679 bad=0 spot_ok=1 clgp=1 fu=9 elapsed_ms=439521
+s03 run_id=52617650764 sha256=a9d15f3eee34c7eeb045eb5d43cc2f8e71da92d4c64abeb0b6b1446b42f36deb | RESULT delta_shard_t10 shard=3 lo=78934565 hi=107131859 primes=1537135 tested=1538068 skip=3916044 e0=1538068 bad=0 spot_ok=1 clgp=1 fu=9 elapsed_ms=296880
+s04 run_id=52617654454 sha256=9e758360a2de9b441c69609a18f14056a90170e0db7fbfe6857269a45d66e92b | RESULT delta_shard_t10 shard=4 lo=107131860 hi=135741201 primes=1536963 tested=1537749 skip=3915655 e0=1537749 bad=0 spot_ok=1 clgp=1 fu=9 elapsed_ms=296002
+s05 run_id=52617658262 sha256=7af496b539c52562d966acb481ffae39b31745277e0b40635b5fc6aa8add94a3 | RESULT delta_shard_t10 shard=5 lo=135741202 hi=164678630 primes=1537079 tested=1537519 skip=3916125 e0=1537519 bad=0 spot_ok=1 clgp=1 fu=9 elapsed_ms=393472
+s06 run_id=52617661766 sha256=7b5047ea61cea65d69ea6cc57c0321a5535318207cb05811a1225006d9e64309 | RESULT delta_shard_t10 shard=6 lo=164678631 hi=193888715 primes=1537161 tested=1538233 skip=3916440 e0=1538233 bad=0 spot_ok=1 clgp=1 fu=9 elapsed_ms=508076
+s07 run_id=52617665806 sha256=6ce685e02f8101b34bd9269ed9e6046dc885879a54ec2311e49b577715e76b13 | RESULT delta_shard_t10 shard=7 lo=193888716 hi=223332087 primes=1536916 tested=1536230 skip=3913960 e0=1536230 bad=0 spot_ok=1 clgp=1 fu=9 elapsed_ms=570917
+s08 run_id=52617669712 sha256=60fd246d4b4a10fa399da08fd2942512cea873dcc7aedd741db2b253baeb13e9 | RESULT delta_shard_t10 shard=8 lo=223332088 hi=252979325 primes=1537205 tested=1537244 skip=3917401 e0=1537244 bad=0 spot_ok=1 clgp=1 fu=9 elapsed_ms=419789
+s09 run_id=52617673475 sha256=504f7dfd3c45cfdccdd45faf77d325cd1f31a87fe5cbb39cec8bc7ef4ace66f9 | RESULT delta_shard_t10 shard=9 lo=252979326 hi=282807607 primes=1537134 tested=1536971 skip=3913729 e0=1536971 bad=0 spot_ok=1 clgp=1 fu=9 elapsed_ms=541192
+s10 run_id=52617677276 sha256=5b0a7bf1e37353ae151f60d3a56437a6f43519e46c00120e6dca2058864184c3 | RESULT delta_shard_t10 shard=10 lo=282807608 hi=312798705 primes=1537102 tested=1536029 skip=3916212 e0=1536029 bad=0 spot_ok=1 clgp=1 fu=9 elapsed_ms=306879
+s11 run_id=52617680984 sha256=24570a955621625d720338c4f3e365c62078b6e818177f17dbb0db849d4a5572 | RESULT delta_shard_t10 shard=11 lo=312798706 hi=342937729 primes=1536702 tested=1536637 skip=3916348 e0=1536637 bad=0 spot_ok=1 clgp=1 fu=9 elapsed_ms=297942
+s12 run_id=52617684487 sha256=56f073b3a6a3b9402c9edc3e668592360a9804cfa92c69c523c51d33c6cc6a17 | RESULT delta_shard_t10 shard=12 lo=342937730 hi=373212283 primes=1536705 tested=1536759 skip=3913680 e0=1536759 bad=0 spot_ok=1 clgp=1 fu=9 elapsed_ms=291343
+s13 run_id=52617688240 sha256=eb5922d3e958652740e8dd836b7a9e60744e134717940fc89f88dad563330357 | RESULT delta_shard_t10 shard=13 lo=373212284 hi=403611888 primes=1537599 tested=1535540 skip=3917405 e0=1535540 bad=0 spot_ok=1 clgp=1 fu=9 elapsed_ms=503857
+s14 run_id=52617691682 sha256=3015464026587b2fa08c38d41848c327b72f0d0e16b4a30a782ba0f6c46f8937 | RESULT delta_shard_t10 shard=14 lo=403611889 hi=434127568 primes=1536864 tested=1536198 skip=3915557 e0=1536198 bad=0 spot_ok=1 clgp=1 fu=9 elapsed_ms=501559
+s15 run_id=52617695098 sha256=16274e793a6bd83e81d953eaed29a0e95278556396cc961f36d16a64da2773e8 | RESULT delta_shard_t10 shard=15 lo=434127569 hi=464751549 primes=1537360 tested=1536940 skip=3917901 e0=1536940 bad=0 spot_ok=1 clgp=1 fu=9 elapsed_ms=397355
+s16 run_id=52617699080 sha256=ab99065cb9c0ae225d38e36d4261b01986090a216da15047a987ca7979be41c0 | RESULT delta_shard_t10 shard=16 lo=464751550 hi=495477033 primes=1537318 tested=1538502 skip=3916673 e0=1538502 bad=0 spot_ok=1 clgp=1 fu=9 elapsed_ms=443526
+s17 run_id=52617702802 sha256=9bde6b68fbf69c89cf0d30d9ec81d000ef857879e88561b3ce5efe7e775d335b | RESULT delta_shard_t10 shard=17 lo=495477034 hi=526298024 primes=1536081 tested=1535668 skip=3913116 e0=1535668 bad=0 spot_ok=1 clgp=1 fu=9 elapsed_ms=291209
+s18 run_id=52617706554 sha256=aff800407061f9de0f707ed4403e354dc88b4d8158cd9750f6e57c28fda64277 | RESULT delta_shard_t10 shard=18 lo=526298025 hi=557209194 primes=1537444 tested=1538216 skip=3917566 e0=1538216 bad=0 spot_ok=1 clgp=1 fu=9 elapsed_ms=441215
+s19 run_id=52617710156 sha256=253dce4ec50a59f278f47fc6f9fca68c3b9164214605d41440ad45d1162b3ca0 | RESULT delta_shard_t10 shard=19 lo=557209195 hi=588205778 primes=1536877 tested=1537559 skip=3915304 e0=1537559 bad=0 spot_ok=1 clgp=1 fu=9 elapsed_ms=401061
+s20 run_id=52617713840 sha256=c3ad58703291d71d29b0d92cb9889520d8f991b1eb40805d5c41a1e44006c032 | RESULT delta_shard_t10 shard=20 lo=588205779 hi=619283489 primes=1537371 tested=1535829 skip=3914964 e0=1535829 bad=0 spot_ok=1 clgp=1 fu=9 elapsed_ms=443524
+s21 run_id=52617717617 sha256=cfcd8541992780766eaa06edfa410ff31f6ee5622ea5094fee7b17ebd5ee3ee9 | RESULT delta_shard_t10 shard=21 lo=619283490 hi=650438449 primes=1537255 tested=1537098 skip=3917031 e0=1537098 bad=0 spot_ok=1 clgp=1 fu=9 elapsed_ms=309449
+s22 run_id=52617721382 sha256=33f9a5e4783c3989871a9e1b0a8be8ffd9ead826e6cb2f5a154bcfa670dc10b4 | RESULT delta_shard_t10 shard=22 lo=650438450 hi=681667134 primes=1536814 tested=1538247 skip=3915408 e0=1538247 bad=0 spot_ok=1 clgp=1 fu=9 elapsed_ms=515123
+s23 run_id=52617725514 sha256=d31019c74ad8c8fc68a145f08d21f0bce05bef82a596ef8c8d221f813b7b49d1 | RESULT delta_shard_t10 shard=23 lo=681667135 hi=712966328 primes=1537474 tested=1537141 skip=3918996 e0=1537141 bad=0 spot_ok=1 clgp=1 fu=9 elapsed_ms=396774
+s24 run_id=52617729745 sha256=6bc083d3bc66bd887118b86432c563bea66c3959f45b9600a8b25acc87c878d3 | RESULT delta_shard_t10 shard=24 lo=712966329 hi=744333082 primes=1536805 tested=1538529 skip=3914973 e0=1538529 bad=0 spot_ok=1 clgp=1 fu=9 elapsed_ms=397354
+s25 run_id=52617733526 sha256=b6d213c054e75df4d6c1d14d508adf9184631b1bd3d737d73f5634e17ec44260 | RESULT delta_shard_t10 shard=25 lo=744333083 hi=775764684 primes=1536440 tested=1535582 skip=3914363 e0=1535582 bad=0 spot_ok=1 clgp=1 fu=9 elapsed_ms=398084
+s26 run_id=52617737620 sha256=fca613a9d17048862e26f2171e031c690b470b61f426f83e1c43d9955fa952c5 | RESULT delta_shard_t10 shard=26 lo=775764685 hi=807258632 primes=1537924 tested=1538886 skip=3917917 e0=1538886 bad=0 spot_ok=1 clgp=1 fu=9 elapsed_ms=516583
+s27 run_id=52617741467 sha256=517b75a85e5b39a4525a70bdf58befd21d277a100bb049f36f70b4dd56d1a00c | RESULT delta_shard_t10 shard=27 lo=807258633 hi=838812608 primes=1537058 tested=1537096 skip=3915143 e0=1537096 bad=0 spot_ok=1 clgp=1 fu=9 elapsed_ms=541666
+s28 run_id=52617745095 sha256=7cb2e51690653b39cfe96c95455817e3d78f7e71dce04583b7e62f45b77e416c | RESULT delta_shard_t10 shard=28 lo=838812609 hi=870424463 primes=1536933 tested=1537626 skip=3915827 e0=1537626 bad=0 spot_ok=1 clgp=1 fu=9 elapsed_ms=578884
+s29 run_id=52617748748 sha256=81deb783a29e49147b6489c9911dcde6fed0c532f3ebb24a286e27f09775db5f | RESULT delta_shard_t10 shard=29 lo=870424464 hi=902092192 primes=1536252 tested=1535637 skip=3912920 e0=1535637 bad=0 spot_ok=1 clgp=1 fu=9 elapsed_ms=397876
+s30 run_id=52617752314 sha256=871f883eac301f192371f8a45726294626c10c47efdce5fa17b79d183b232597 | RESULT delta_shard_t10 shard=30 lo=902092193 hi=933813929 primes=1537447 tested=1536734 skip=3917247 e0=1536734 bad=0 spot_ok=1 clgp=1 fu=9 elapsed_ms=399575
+s31 run_id=52617755882 sha256=a88371782a7e1043cf04d21aa78a868e8a6ec41fce1d6dd87c8fd15897736848 | RESULT delta_shard_t10 shard=31 lo=933813930 hi=965587925 primes=1537394 tested=1537751 skip=3916263 e0=1537751 bad=0 spot_ok=1 clgp=1 fu=9 elapsed_ms=444170
+
+## Scope & Honest Certification Note
+Phase 1 verifies all prime ideals of norm <= 965,587,925 (Zimmert bound) are principal in K_10, so true Cl(K_10) is a quotient of bnf.clgp = 1 => h_{K_10} = 1 and delta_class(t = 10) = 0 (STRONG). Combined with the already-verified unconditional delta_unit(t = 10) = 0 Legendre sweep, delta(t = 10) = 0 (t = 10 is GRH=0 STRONG for class/unit ambient; note full PARI bnfcertify Phase 2 was not run inside the sharded GP loop).
