@@ -286,10 +286,25 @@ nuls=0, errs=0, primes=[11], prec=2000`, `1×1 minor v_11=0`, 14 annihilators
 `min v_11(w·L)=235`, all 10 disks closed).
 `drafts/wall2_t16_coleman_cert.{lean,_check.log}` (`EXIT=0`, 745L, 0
 err/warn/`sorryAx`, 8/8 std axioms — Stoll `Γ=⟨D_0⟩` Branch A `y ≡ 0 mod 4`
-endgame-disk closure). Still owed: `t = 19` Branch A `cond2` (`reps = 8, 16, 24,
-32`), GRH removal (`t ∈ [10,19]`), `SpectralPronicHyp.{small_y_four_dvd,
-large_t_four_dvd}`, concrete `Q_2(z)` / `K⟮S,2⟯` ties, Stoll Thm 2.1, analytic
-Coleman log, and single-file assembly.
+endgame-disk closure). (xxxiii) **`t = 19` Branch A (`y ≡ 0 mod 4`, `GRH=1`,
+Stoll `Γ = ⟨D_0⟩`) `cond2` export + Lean 4 cert PASS (ALL `14/14` `curve_A`
+slices `t = 6..19`, ALL `3/3` `closed_small_t`, ALL `3/3` `curve_B` now PASS
+computationally AND have verified standalone Mathlib-only Lean 4 certs; H2 still
+OPEN)**: `drafts/stoll_q_t19_branchA.{log,_export.json}` (`2.8M`, 36 nodes,
+`nuls=0, errs=0, fail_lines=0`, `cond2=1, depth=3, |Y|=4, N=5800/5810,
+stable=1, constancy=mod4, calib=1, isoUsed=0`; `stoll_q_verifier.py` vs
+`drafts/solve121_c19iso_export.json`: `rankSigma=6 cond2=1 claimed=1 excluded=0
+consistent=1 ok=1`; exact `Y(A) == Y(B)`; `Lmax=5558` at `rep=16 depth=3`,
+independently confirmed at `N=6000/6010`). Finite cross-check covers 7 reps
+`[4,8,12,16,20,24,28]`; `rep=32` omitted because it exceeded `N=8500`
+(`loss ≥ 9056` at `depth=2 pairing(0)`), while Stoll Cor 3.2 covers the full
+`y ≡ 0 mod 4` disk. `drafts/wall2_t19a_coleman_cert.{lean,_check.log}`
+(`EXIT=0`, 788L, 0 err/warn/`sorryAx`, 8/8 std axioms — Stoll `Γ=⟨D_0⟩` Branch
+A `y ≡ 0 mod 4` endgame-disk closure at `p=11`, `GRH=1`). Still owed: GRH
+removal (`t ∈ [10,19]`) + banking raw `t=9` `slot.log` (GHA `50854840015`),
+optional `t=19A` `rep=32` cross-check (`N > 8500`),
+`SpectralPronicHyp.{small_y_four_dvd, large_t_four_dvd}`, concrete `Q_2(z)` /
+`K⟮S,2⟯` ties, Stoll Thm 2.1, analytic Coleman log, and single-file assembly.
 
 Dated delta 2026-12-25 (head `0e6abe2`; supersedes 2026-12-22
 delta below where conflict): H2 OPEN, closes=0. (i) `Composed3Assembly`
