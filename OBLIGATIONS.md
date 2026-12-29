@@ -351,11 +351,23 @@ fit `cap1800` locally (`1,173–1,320 s`) and `~391–440 s`/shard on GHA GP
 `2.17.3` (Phase 2 owed).
 (e) `drafts/r1_h2_pronic_inline.lean` (`20,349` L, pure Mathlib-only
 discharging `SpectralPronicHyp.small_y_four_dvd`) actively compiling (PID
-`1225389`, uncommitted pending `EXIT=0` + axiom audit). Still owed: finish
-`r1_h2_pronic_inline`, `t = 19` `GRH=0` Lean tightening + wheel cert, `t = 10`
-32-shard `bnfcertify` + Phase 2, GRH removal on `t ∈ [11,18]` (`δ_class = 0` or
-`kerPsiDim = 0`), global AG/Coleman/Stoll Lean bridges, and `OAI`
-`large_t_four_dvd` assembly.
+`1225389`, uncommitted pending `EXIT=0` + axiom audit). (xxxvi) **`t = 10`
+32-shard `bnfcertify` dispatched on GHA + `t = 19` spectral tightening Lean
+delta + `t = 3` concrete field tie VERIFIED (H2 still OPEN in Lean)**:
+(a) `drafts/delta_certify_shard_t10.py` + 32 shards (`d4e7608`, `self_test=1`,
+smoke `p ≤ 5000` `bad=0, spot_ok=1, clgp=1, fu=9`): 32/32 dispatched in
+parallel on GHA `heavy-slot.yml` (`52617638809..52617755882`, cap 1800s;
+Phase 2 still owed).
+(b) `drafts/t19_spectral_tight_delta.{lean,_check.log}` (`427` L, 25 thms,
+`EXIT=0`, 0 err/warn/`sorryAx`, 13/13 std axioms — `M19_A ≤ 271293/10000 ⇒
+y ≤ 6.1e11`, `M19_B ≤ 335667/10000 ⇒ y ≤ 3.8e14`, matching `t19_qr_sieve`).
+(c) `drafts/wall2_t3_selmer_tie.{lean,_check.log}` (`477` L, 29 thms,
+`EXIT=0`, 0 err/warn/`sorryAx`, 12/12 std axioms — `g6` monic, deg 5,
+irreducible over `ZMod 5`/`ℤ`/`ℚ`, 2-adic slope `5 * v(z) = 2 * e`).
+Still owed: aggregate 32 `t = 10` Phase 1 shards + Phase 2, finish
+`r1_h2_pronic_inline` (`PID 1225389`), `t = 19` `GRH=0` Lean wheel cert,
+GRH removal on `t ∈ [11,18]` (`δ_class = 0` or `kerPsiDim = 0`), global
+AG/Coleman/Stoll Lean bridges, and `OAI` `large_t_four_dvd` assembly.
 
 Dated delta 2026-12-25 (head `0e6abe2`; supersedes 2026-12-22
 delta below where conflict): H2 OPEN, closes=0. (i) `Composed3Assembly`
