@@ -245,7 +245,15 @@ theorems, 0 warnings, 0 `sorryAx`, 51/51 std axioms; `t = 9` notes GHA
 `min v_11(w·L)=238`, all 12 disks of `C_14(F_11)` closed). Combined with Stoll
 Thm 2.1 (`t14_selmer_fast_v3 cond1=1 isoUsed=0` + `stoll_q_t14 cond2=1`),
 proves no `y ≡ 0 mod 4` endgame point with `y > 0` (`GRH=1`, endgame-disk
-closure; does not resolve `Sha[2]` or close Lean `curve_A`).
+closure; does not resolve `Sha[2]` or close Lean `curve_A`). (xxviii) **`t = 19`
+(`C_19`, genus 18, `curve_B` 3/3, `GRH=1`) Stoll `Γ = ⟨D_0⟩`
+Chabauty–Coleman PASS** in `drafts/t19_stoll_coleman_pari.{gp,log}` (`EXIT=0`,
+`primes=[11]`, `prec=2000`, `D0` self-check 93, `[-D0+D0]=236`, `[direct]=240`,
+17 primitive annihilators `min v_11(w·L)=236`, all 12 disks of `C_19(F_11)`
+closed). Combined with Stoll Thm 2.1 (`solve121_c19iso cond1=1 isoUsed=0` +
+`stoll_q_c19 cond2=1` Branch B), proves no `y ≡ 4 mod 8` endgame point with
+`y > 0` (`GRH=1`, endgame-disk closure; `t = 19` Branch A `cond2` for `curve_A`
+and Lean `curve_B` remain owed).
 
 Dated delta 2026-12-25 (head `0e6abe2`; supersedes 2026-12-22
 delta below where conflict): H2 OPEN, closes=0. (i) `Composed3Assembly`

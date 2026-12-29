@@ -1,0 +1,38 @@
+[0;31m  ***   Warning: new stack size = 512000000 (488.281 Mbytes).[0m
+=== STEP 1: Curve invariants (t = 19, genus 18, rank 1, GRH=1 (Stoll Thm 2.1 Gamma=<D0>: solve121_c19iso cond1=1 isoUsed=0 + stoll_q_c19 cond2=1 Branch B)) ===
+polisirreducible(f19) = 1 (hence J_19(Q)[2] = 0)
+Exact rational divisors verified on C_19: ["D0"]
+
+============================================================
+Testing C_19 (genus 18, rank 1) at p = 5 (#J=6069079169472, prec=2000)
+  D0 order mod 5 = 91955744992
+  D0: <2 clean multiples (found 0)
+
+============================================================
+Testing C_19 (genus 18, rank 1) at p = 7 (#J=2271652832058032, prec=2000)
+  D0 order mod 7 = 283956604007254
+  D0: <2 clean multiples (found 0)
+
+============================================================
+Testing C_19 (genus 18, rank 1) at p = 11 (#J=6570440226747364432, prec=2000)
+  D0 order mod 11 = 821305028343420554
+  D0: k=[1, 2] self-check=93 v_p(L)=[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1]
+  -D0: k=[1, 2] self-check=93 v_p(L)=[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1]
+  self-check [-D0+D0] = 236
+  self-check [direct] = 240
+  best 1x1 minor (cols [1]) v_p = 1 => rank(Lmat) = 1 PROVED!
+  computed 17 Z_p-primitive annihilators (min v_p(w.L) = 236)
+  C_19(F_11) affine non-W u=[0, 1, 3, 5, 8, 10]  W u=[9]
+  disk oo:      min v_p(c17) = 0
+  disks (0,+-): min v_p(c0)  = 0
+  disk W=(9,0): min v_p(w(uW)) = 0
+  disks (1,+-3): NO-ZERO PASS! (single w1 vI=1 vd=1)
+  disks (3,+-5): NO-ZERO PASS! (single w15 vI=1 vd=1)
+  disks (5,+-4): NO-ZERO PASS! (single w6 vI=1 vd=1)
+  disks (8,+-3): NO-ZERO PASS! (single w11 vI=1 vd=1)
+  disks (10,+-4): NO-ZERO PASS! (single w7 vI=1 vd=1)
+
+=================================================================
+RESULT t19_stoll_coleman_D0 PASS primes=[11] GRH=1 (Stoll Thm 2.1 Gamma=<D0>: solve121_c19iso cond1=1 isoUsed=0 + stoll_q_c19 cond2=1 Branch B) C19(Q)={oo,(0,4^18),(0,-4^18)}
+=================================================================
+EXIT=0
