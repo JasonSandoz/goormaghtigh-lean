@@ -1,0 +1,28 @@
+'Wall2T12T13T14ColemanCert.fCurveQ_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2T12T13T14ColemanCert.t12_orbit_orders_dvd_card' depends on axioms: [propext]
+'Wall2T12T13T14ColemanCert.t12AffinePts5_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2T12T13T14ColemanCert.t12_known_reduction_5' depends on axioms: [propext, Quot.sound]
+'Wall2T12T13T14ColemanCert.t12_L1piv_det_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2T12T13T14ColemanCert.t12_ortho_mod_5_4' depends on axioms: [propext]
+'Wall2T12T13T14ColemanCert.C12_affine_u_eq_zero_of_cert_p5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2T12T13T14ColemanCert.t12_no_pos_goormaghtigh_of_cert_p5' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wall2T12T13T14ColemanCert.t13_orbit_orders_dvd_card' depends on axioms: [propext]
+'Wall2T12T13T14ColemanCert.t13AffinePts7_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2T12T13T14ColemanCert.t13_known_reduction_7' depends on axioms: [propext, Quot.sound]
+'Wall2T12T13T14ColemanCert.t13_L1piv_det_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2T12T13T14ColemanCert.t13_ortho_mod_7_4' depends on axioms: [propext]
+'Wall2T12T13T14ColemanCert.C13_affine_u_eq_zero_of_cert_p7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2T12T13T14ColemanCert.t13_no_pos_goormaghtigh_of_cert_p7' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wall2T12T13T14ColemanCert.t14_orbit_orders_dvd_card' depends on axioms: [propext]
+'Wall2T12T13T14ColemanCert.t14AffinePts11_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2T12T13T14ColemanCert.t14_known_reduction_11' depends on axioms: [propext, Quot.sound]
+'Wall2T12T13T14ColemanCert.t14_L1piv_det_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2T12T13T14ColemanCert.t14_ortho_mod_11_4' depends on axioms: [propext]
+'Wall2T12T13T14ColemanCert.C14_affine_u_eq_zero_of_cert_p11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2T12T13T14ColemanCert.t14_no_pos_goormaghtigh_of_cert_p11' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

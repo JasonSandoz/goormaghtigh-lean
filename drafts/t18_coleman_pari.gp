@@ -20,6 +20,6 @@ div_list = [
   from_yw([1, 0, 0, 0, 0, 0, 2, 0, 1, 0, -1, -1, 1, -1, 1],
           [7, 6, 2, 0, 2, 2, 12, 8, 8, 4, -2, -8, 0, -2])
 ];
-run_coleman_curve("t18_coleman_rank11", t_val, 11, div_names, div_list, [7, 11], 2200, "GRH=1 (t18_selmer certify=0)");
+run_coleman_curve("t18_coleman_rank11", t_val, 11, div_names, div_list, [11], 2200, "GRH=1 (t18_selmer certify=0)");
 }
 quit;

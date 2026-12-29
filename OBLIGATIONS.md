@@ -253,7 +253,28 @@ Chabauty–Coleman PASS** in `drafts/t19_stoll_coleman_pari.{gp,log}` (`EXIT=0`,
 closed). Combined with Stoll Thm 2.1 (`solve121_c19iso cond1=1 isoUsed=0` +
 `stoll_q_c19 cond2=1` Branch B), proves no `y ≡ 4 mod 8` endgame point with
 `y > 0` (`GRH=1`, endgame-disk closure; `t = 19` Branch A `cond2` for `curve_A`
-and Lean `curve_B` remain owed).
+and Lean `curve_B` remain owed). (xxix) **`t = 18` clean single-writer re-run
+PASS at `p = 11, prec = 2200` (`GRH=1`)**: `drafts/t18_coleman_pari.{gp,log}`
+(`nuls=0, errs=0`, supersedes earlier interleaved `p=7`/`p=11` log); 11/11
+divisors clean (`self-check=77..102`), `11×11` minor `v_11=11`, 6 annihilators
+(`min v_11(w·L)=233`), all 14 disks of `C_18(F_11)` closed. (xxx) **`t = 16`
+Route B Selmer PASS (`isoUsed = 2 → 0`, `GRH=1`)**:
+`drafts/t16_selmer_routeb.{gp,log}` + `drafts/t16_selmer_routeb_export.json`
+(`nuls=0, errs=0`, `kerDim=2, kerDimUpper=2, isoUsed=0, depUsed=0, cond1=1,
+sigma_rank=33/33, clgp=[1,[],[]]`; `generic_selmer_verifier.py` `PASS (0 errors,
+3 warnings)`; pinned `t16_selmer_fast_v3.json` untouched). `t = 16` Stoll
+`cond2` (`toy` & `calib` PASS; `N=2900` 8-rep run in flight) and `t = 19` Branch
+A (`rep=4` `cond2=1, depth=1, |Y|=4, Y(A rep=4)==Y(B)`, remaining reps owed)
+remain owed. (xxxi) **Wave 3 Mathlib-only Lean 4 Chabauty–Coleman certificates
+verified (`15/17` curves in Lean, all `GRH=1`)**:
+`drafts/wall2_t12_t13_t14_coleman_cert.{lean,_check.log}` (`EXIT=0`, 1,185L,
+0 err/warn/`sorryAx`, 22/22 std axioms, incl. uniform unconditional
+`fCurveQ_ne_zero`) and
+`drafts/wall2_t15_t17_t19b_coleman_cert.{lean,_check.log}` (`EXIT=0`, 1,437L,
+0 err/warn/`sorryAx`, 22/22 std axioms, completing 3/3 `curve_B` in Lean).
+`t = 18` & `t = 16` Lean certs, GRH removal (`t ∈ [10,19]`), concrete `Q_2(z)` /
+`K⟮S,2⟯` ties, Stoll Thm 2.1, analytic Coleman log, and single-file assembly
+remain owed.
 
 Dated delta 2026-12-25 (head `0e6abe2`; supersedes 2026-12-22
 delta below where conflict): H2 OPEN, closes=0. (i) `Composed3Assembly`
