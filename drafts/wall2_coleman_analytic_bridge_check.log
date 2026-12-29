@@ -1,0 +1,52 @@
+'Wall2ColemanAnalyticBridge.tail_exp_ge_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2ColemanAnalyticBridge.tail_exp_ge_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2ColemanAnalyticBridge.tail_exp_gt_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2ColemanAnalyticBridge.tail_exp_gt_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2ColemanAnalyticBridge.tail_exp_strict_mono_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2ColemanAnalyticBridge.tail_exp_tendsto_atTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2ColemanAnalyticBridge.exists_padicInt_dvd_of_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2ColemanAnalyticBridge.termInt_in_ideal_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2ColemanAnalyticBridge.norm_termInt_le_mul_norm_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2ColemanAnalyticBridge.norm_termInt_le_zpow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2ColemanAnalyticBridge.norm_termInt_lt_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2ColemanAnalyticBridge.norm_partial_tail_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2ColemanAnalyticBridge.partial_tail_sum_dvd_p_sq_mul_u' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2ColemanAnalyticBridge.partial_tail_sum_dvd_p_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2ColemanAnalyticBridge.tendsto_termInt_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2ColemanAnalyticBridge.summable_termInt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2ColemanAnalyticBridge.cauchySeq_partial_sum_termInt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2ColemanAnalyticBridge.tsum_tail1_in_ideal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2ColemanAnalyticBridge.tsum_tail2_in_ideal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2ColemanAnalyticBridge.tsum_tail_norm_lt_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2ColemanAnalyticBridge.tinyIntegral_norm_eq_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2ColemanAnalyticBridge.tinyIntegral_linear_comb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2ColemanAnalyticBridge.scaledTinyIntegral_decomp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2ColemanAnalyticBridge.diskIntegral_decomp_p_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2ColemanAnalyticBridge.diskIntegral_val1_decomp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2ColemanAnalyticBridge.analytic_unique_zero_at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2ColemanAnalyticBridge.analytic_unique_zero_on_pZp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2ColemanAnalyticBridge.analytic_linear_comb_unique_zero_at_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wall2ColemanAnalyticBridge.analytic_weierstrass_unique_zero_at_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wall2ColemanAnalyticBridge.analytic_no_zero_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2ColemanAnalyticBridge.analytic_single_no_zero_v1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2ColemanAnalyticBridge.analytic_no_zero_val1_deriv_dvd_p' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wall2ColemanAnalyticBridge.analytic_two_diff_no_common_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2ColemanAnalyticBridge.analytic_two_diff_involution_symmetric' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wall2ColemanAnalyticBridge.analytic_two_diff_involution_neg_both' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wall2ColemanAnalyticBridge.linear_comb_scaled_decomp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2ColemanAnalyticBridge.t3_p13_cert_disk_fields_of_global_ag' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wall2ColemanAnalyticBridge.t3_p13_C3_affine_u_eq_zero_of_global_ag' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

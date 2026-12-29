@@ -1,0 +1,24 @@
+=== t19_qr_sieve: Branch A (y == 0 mod 12) ===
+Equation: (y - 1)(x^2 + x + 1) = y^38 - 1  <=>  4*R_38(y) - 3 = (2x + 1)^2
+Range: 2001 <= y <= 610000000000 (base: y == 0 mod 12, y % 3 != 1)
+Wheel modulus W = 19399380, surviving residues R = 73500 (density = 0.00378878)
+Wheel primes (6): 5(3/5), 7(5/7), 11(7/11), 13(7/13), 17(10/17), 19(10/19)
+Word-table pair groups (6 groups, 12 primes): (23*89: P=2047, d=0.2052), (31*47: P=1457, d=0.2718), (37*41: P=1517, d=0.2900), (59*73: P=4307, d=0.2368), (61*83: P=5063, d=0.2591), (97*103: P=9991, d=0.2352)
+Combined pair-table density = 2.3348e-04 (expected nonzero 64-bit word frac = 0.0148)
+Fast filter primes (12): 191(76/191), 173(74/173), 233(103/233), 137(61/137), 193(86/193), 257(117/257), 283(130/283), 199(94/199), 131(62/131), 109(52/109), 167(80/167), 269(129/269)
+Witness primes: 136 remaining odd primes < 1000
+Total wheel candidates (incl. y < 2001 prefix): 2311156334
+Total 64-bit words: 36162000, 16384-bit chunks (256 words): 147000, 2^20-bit blocks: 73500
+Threads: 4, self-verification PASSED in 0.906 s
+
+--- RESULT (COMPLETED) ---
+Residues processed: 73500 / 73500 (100.000%)
+Words processed:    36162000 / 36162000
+Chunks processed:   147000 / 147000
+Elapsed runtime:    0.041 s
+Throughput:         8.9073e+08 words/s, 5.7007e+10 wheel-bits/s, 1.2521e+12 base-y/s
+Residue rate:       1810435.88 residues/s
+Pair-table survivors (after 12 primes): 541367
+Fast-filter survivors (after 24 primes): 39
+Final survivors (after all odd primes < 1000): 0
+VERIFIED: 0 solutions in 2001 <= y <= 610000000000, y == 0 mod 12

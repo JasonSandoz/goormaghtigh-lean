@@ -326,11 +326,36 @@ gives `m_all = +4.1001, m_d1_all = +3.2727, rho_all = 0.9313, B0_pair =
 (e) `drafts/stoll_q_t19_branchA_rep32.{log,_export.json}` (`11,193` B /
 `982,303` B, `nuls=0, fails=0`, `cond2=1, depth=4, |Y|=4, N=12000/12010,
 stable=1, constancy=mod4, calib=1, isoUsed=0`, `Lmax=11719`, `min_abs_prec=281`,
-`Y(A32) == Y(B): True`, `stoll_q_verifier.py ok=1`). Still owed: GRH removal
-(`t ∈ [10,19]`, Poitou formalization/journal gate + pairing witness banking /
-`t = 17..19` cap decisions), `SpectralPronicHyp.{small_y_four_dvd,
-large_t_four_dvd}`, concrete `Q_2(z)` / `K⟮S,2⟯` ties, Stoll Thm 2.1, analytic
-Coleman log, and single-file assembly.
+`Y(A32) == Y(B): True`, `stoll_q_verifier.py ok=1`). (xxxv) **Closure-prep
+wave: Coleman analytic bridge + Poitou delta bridge + `t = 19` `GRH=0` spectral
+QR sieve + `t = 10` sharded certify calibration (H2 still OPEN in Lean)**:
+(a) `drafts/wall2_coleman_analytic_bridge.{lean,_check.log}` (`1,190` L,
+standalone Mathlib-only, `EXIT=0`, 0 err/warn/`sorryAx`, 38/38 std axioms —
+`p ≥ 5` Coleman series convergence, tail bounds, `ℤ_[p]` decompositions,
+analytic Strassmann, `T3GlobalAGBridgeP13`).
+(b) `drafts/wall1_poitou_delta_bridge.{lean,_check.log}` (`932` L, standalone
+Mathlib-only, `EXIT=0`, 0 err/warn/`sorryAx`, 27/27 std axioms — composes
+`lane131_8/136_2/137_4_delta_v2`, C13 bundle; WEAK `δ_class ≤ B` rank bound
+only, does NOT prove `finite_index` or de-condition Stoll `σ`, which need
+`δ_class = 0`). `drafts/bddf_poitou_lemma.lean` audited `EXIT=0` (1 deprecated
+import warning, 2/2 std axioms).
+(c) `drafts/t19_qr_sieve.cpp` + `drafts/t19_qr_sieve_branch{A,B}.log`
+(`g++ -O3`, 160 odd primes `< 1000`, all self-checks PASS, `nuls=0`): Branch A
+(`y ≡ 0 mod 12, 2001 ≤ y ≤ 6.1e11`, covers Lean-rounded `M19_A ≤ 27.1293`)
+`0.041 s`, `0` survivors; Branch B (`y ≡ 20 mod 36, 2001 ≤ y ≤ 3.8e14`, covers
+`M19_B ≤ 33.5667`) `5.371 s`, `0` survivors — removes `t = 19` from GRH
+computationally pending ~100-line spectral tightening + Lean wheel cert.
+(d) `t = 10` sharded Phase 1 `bnfcertify` calibration (`BOUND=965,587,925`,
+`49.23M` primes): `0.7622 ms/p` (`2..20k`), `0.8573 ms/p` (`10M+`); 32 shards
+fit `cap1800` locally (`1,173–1,320 s`) and `~391–440 s`/shard on GHA GP
+`2.17.3` (Phase 2 owed).
+(e) `drafts/r1_h2_pronic_inline.lean` (`20,349` L, pure Mathlib-only
+discharging `SpectralPronicHyp.small_y_four_dvd`) actively compiling (PID
+`1225389`, uncommitted pending `EXIT=0` + axiom audit). Still owed: finish
+`r1_h2_pronic_inline`, `t = 19` `GRH=0` Lean tightening + wheel cert, `t = 10`
+32-shard `bnfcertify` + Phase 2, GRH removal on `t ∈ [11,18]` (`δ_class = 0` or
+`kerPsiDim = 0`), global AG/Coleman/Stoll Lean bridges, and `OAI`
+`large_t_four_dvd` assembly.
 
 Dated delta 2026-12-25 (head `0e6abe2`; supersedes 2026-12-22
 delta below where conflict): H2 OPEN, closes=0. (i) `Composed3Assembly`
