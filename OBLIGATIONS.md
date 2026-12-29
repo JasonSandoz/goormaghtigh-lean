@@ -363,11 +363,27 @@ Phase 2 still owed).
 y ≤ 6.1e11`, `M19_B ≤ 335667/10000 ⇒ y ≤ 3.8e14`, matching `t19_qr_sieve`).
 (c) `drafts/wall2_t3_selmer_tie.{lean,_check.log}` (`477` L, 29 thms,
 `EXIT=0`, 0 err/warn/`sorryAx`, 12/12 std axioms — `g6` monic, deg 5,
-irreducible over `ZMod 5`/`ℤ`/`ℚ`, 2-adic slope `5 * v(z) = 2 * e`).
-Still owed: aggregate 32 `t = 10` Phase 1 shards + Phase 2, finish
-`r1_h2_pronic_inline` (`PID 1225389`), `t = 19` `GRH=0` Lean wheel cert,
-GRH removal on `t ∈ [11,18]` (`δ_class = 0` or `kerPsiDim = 0`), global
-AG/Coleman/Stoll Lean bridges, and `OAI` `large_t_four_dvd` assembly.
+irreducible over `ZMod 5`/`ℤ`/`ℚ`, 2-adic slope `5 * v(z) = 2 * e`). (xxxvii)
+**Universal `g_{2t}` irreducibility & ramification + `t = 19` Lean sieve
+primitives (`473.4 Mbits/s` 1-Mbit GMP kernel!) + `t = 11` diag + `20/32`
+`t = 10` GHA shards GREEN (H2 still OPEN in Lean)**:
+(a) `drafts/wall2_all_fields_tie.{lean,_check.log}` (`469` L, zero `decide`,
+`EXIT=0`, 0 err/warn/`sorryAx`, 9/9 std axioms — `gPoly_irreducible_{int,rat}`,
+`gPoly_ramification_dvd`, `gPoly_root_val_eq_two` for ALL `t ≥ 2`).
+(b) `drafts/t19_sieve_primitives.{lean,_check.log}` (`317` L, `EXIT=0`, 0
+err/warn/`sorryAx`/`native_decide`, 17/17 std axioms — 6 wheel primes +
+`p = 23, 89`). Sizing: 1-Mbit `Nat.shiftRight+Nat.land` hits `473.4 Mbits/s`
+in Lean kernel ⇒ Branch A `~5–25 CPU-min` (1–2 GHA shards), Branch B
+`~5.3–26 CPU-hr` (22–52 GHA shards @ 30m), both feasible `GRH=0`.
+(c) `t = 11` 120s `bnfcertify` diag: `BOUND=15.97T` (`11,058×` `t = 10` in
+`li`), `520.6 p/s` (`~290k CPU-hr`) — `t = 10` is last direct-`bnfcertify`
+curve.
+(d) `t = 10` GHA Phase 1: `20/32 completed/success, 12/32 in_progress, 0 fail`.
+Still owed: aggregate 32/32 `t = 10` Phase 1 + Phase 2, finish
+`r1_h2_pronic_inline` (`PID 1225389`), sharded 1-Mbit Lean `t = 19` Branch A/B
+certs, GRH removal on `t ∈ [11,18]` (`δ_class = 0` or `kerPsiDim = 0` or new
+method), global AG/Coleman/Stoll Lean bridges, and `OAI` `large_t_four_dvd`
+assembly.
 
 Dated delta 2026-12-25 (head `0e6abe2`; supersedes 2026-12-22
 delta below where conflict): H2 OPEN, closes=0. (i) `Composed3Assembly`
