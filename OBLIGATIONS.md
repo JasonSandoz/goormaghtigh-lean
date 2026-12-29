@@ -397,6 +397,8 @@ inlined repo files): unconditionally discharges
 Branch A/B certs, GRH removal on `t ∈ [11,18]` (`δ_class = 0` or `kerPsiDim = 0`
 or new method), global AG/Coleman/Stoll Lean bridges, and `OAI`
 `large_t_four_dvd` assembly.
+(xxxix) **`t = 19` Branch A 1-Mbit GMP pure-Lean sieve core & 8 standalone shards emitted (`3184e13` + shards; H2 still OPEN in Lean)**:
+`drafts/t19_branchA_bitmask_core.{lean,_check.log}` (`754` L, `38` thms, standalone Mathlib-only, `EXIT=0` in `23.55s`, `0` err/warn/`sorry`/`sorryAx`/`native_decide`, `7/7` std axioms) + `drafts/gen_t19_branchA_lean_shards.py` (`301` L, `--self-test` PASSED, C preflight `survivors_le_610B=0`). Emitted `drafts/t19_branchA_shard_00.lean .. 07.lean` (`8` shards, `286.3 KiB` total, wheel-4 `W=60,060`, `735` residues, `7,350` 1-Mbit blocks, measured `shard_07` `27.3s`, est max/shard `76.4s`, total `9.60 CPU-min`), queued for GHA `heavy-slot.yml` dispatch (`kind=lean`, zero `native_decide`, `GRH=0`).
 
 Dated delta 2026-12-25 (head `0e6abe2`; supersedes 2026-12-22
 delta below where conflict): H2 OPEN, closes=0. (i) `Composed3Assembly`
