@@ -836,9 +836,39 @@ theorem mem_allBranchAEntries_of_wheel4 {r0 : ℕ}
   exact checkWheel4SortedAux_sound 5005 0 allBranchAEntries
     allBranchA_wheel4_complete (r0 / 12) hk_lt (by rwa [← hk_eq])
 
-/-- Pure-kernel 1-Mbit GMP sieve across ALL `735/735` wheel-4 residues (`7,350` blocks). -/
-theorem allBranchA_sieve_ok :
-    checkResidueRanges (2 ^ 20) 60060 10 branchASpecs30 allBranchAEntries = true := by
+/-- Pure-kernel 1-Mbit GMP sieve across ALL `735/735` wheel-4 residues (`7,350` blocks),
+chunked as 8 per-shard theorems matching GHA runs `52623570935..52623598618` so each
+kernel reduction stays bounded to ≤ 1,000 1-Mbit blocks. -/
+theorem shard00_sieve_ok :
+    checkResidueRanges (2 ^ 20) 60060 10 branchASpecs30 shard00Entries = true := by
+  decide +kernel
+
+theorem shard01_sieve_ok :
+    checkResidueRanges (2 ^ 20) 60060 10 branchASpecs30 shard01Entries = true := by
+  decide +kernel
+
+theorem shard02_sieve_ok :
+    checkResidueRanges (2 ^ 20) 60060 10 branchASpecs30 shard02Entries = true := by
+  decide +kernel
+
+theorem shard03_sieve_ok :
+    checkResidueRanges (2 ^ 20) 60060 10 branchASpecs30 shard03Entries = true := by
+  decide +kernel
+
+theorem shard04_sieve_ok :
+    checkResidueRanges (2 ^ 20) 60060 10 branchASpecs30 shard04Entries = true := by
+  decide +kernel
+
+theorem shard05_sieve_ok :
+    checkResidueRanges (2 ^ 20) 60060 10 branchASpecs30 shard05Entries = true := by
+  decide +kernel
+
+theorem shard06_sieve_ok :
+    checkResidueRanges (2 ^ 20) 60060 10 branchASpecs30 shard06Entries = true := by
+  decide +kernel
+
+theorem shard07_sieve_ok :
+    checkResidueRanges (2 ^ 20) 60060 10 branchASpecs30 shard07Entries = true := by
   decide +kernel
 
 /-- **Unconditional `GRH=0` closure of `t = 19`, Branch A for `2001 ≤ y ≤ 610,000,000,000`.** -/
@@ -849,8 +879,17 @@ theorem t19_branchA_no_sol {x y : ℕ}
   obtain ⟨hr_lt, hr_12, hw4, h1, i, k, hi, hk, hy⟩ := branchA_wheel4_decomp hlo hhi h12 heq
   have hmem := mem_allBranchAEntries_of_wheel4 hr_lt hr_12 hw4
   rw [hy] at heq
-  exact checkResidueRanges_sound branchASpecs30_ok allBranchA_sieve_ok
-    hmem hi h1 hk heq
+  unfold allBranchAEntries at hmem
+  simp only [List.mem_append] at hmem
+  rcases hmem with (((((((h | h) | h) | h) | h) | h) | h) | h)
+  · exact checkResidueRanges_sound branchASpecs30_ok shard00_sieve_ok h hi h1 hk heq
+  · exact checkResidueRanges_sound branchASpecs30_ok shard01_sieve_ok h hi h1 hk heq
+  · exact checkResidueRanges_sound branchASpecs30_ok shard02_sieve_ok h hi h1 hk heq
+  · exact checkResidueRanges_sound branchASpecs30_ok shard03_sieve_ok h hi h1 hk heq
+  · exact checkResidueRanges_sound branchASpecs30_ok shard04_sieve_ok h hi h1 hk heq
+  · exact checkResidueRanges_sound branchASpecs30_ok shard05_sieve_ok h hi h1 hk heq
+  · exact checkResidueRanges_sound branchASpecs30_ok shard06_sieve_ok h hi h1 hk heq
+  · exact checkResidueRanges_sound branchASpecs30_ok shard07_sieve_ok h hi h1 hk heq
 
 end T19BranchABitmaskCore
 
@@ -1280,7 +1319,14 @@ theorem t19_branchA_no_sol_of_ineq {x y : ℕ}
   exact T19BranchABitmaskCore.t19_branchA_no_sol hlo hhi h12 heq
 
 #print axioms T19BranchABitmaskCore.allBranchA_wheel4_complete
-#print axioms T19BranchABitmaskCore.allBranchA_sieve_ok
+#print axioms T19BranchABitmaskCore.shard00_sieve_ok
+#print axioms T19BranchABitmaskCore.shard01_sieve_ok
+#print axioms T19BranchABitmaskCore.shard02_sieve_ok
+#print axioms T19BranchABitmaskCore.shard03_sieve_ok
+#print axioms T19BranchABitmaskCore.shard04_sieve_ok
+#print axioms T19BranchABitmaskCore.shard05_sieve_ok
+#print axioms T19BranchABitmaskCore.shard06_sieve_ok
+#print axioms T19BranchABitmaskCore.shard07_sieve_ok
 #print axioms T19BranchABitmaskCore.t19_branchA_no_sol
 #print axioms t19_branchA_no_sol_of_ineq
 
