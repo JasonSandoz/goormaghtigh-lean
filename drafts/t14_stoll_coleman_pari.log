@@ -1,0 +1,28 @@
+[0;31m  ***   Warning: new stack size = 512000000 (488.281 Mbytes).[0m
+=== STEP 1: Curve invariants (t = 14, genus 13, rank 1, GRH=1 (Stoll Thm 2.1 Gamma=<D0>: t14_selmer_fast_v3 cond1=1 isoUsed=0 + stoll_q_t14 cond2=1)) ===
+polisirreducible(f14) = 1 (hence J_14(Q)[2] = 0)
+Exact rational divisors verified on C_14: ["D0"]
+
+============================================================
+Testing C_14 (genus 13, rank 1) at p = 11 (#J=42163842671536, prec=2200)
+  D0 order mod 11 = 5270480333942
+  D0: k=[1, 2] self-check=102 v_p(L)=[1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  -D0: k=[1, 2] self-check=102 v_p(L)=[1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  self-check [-D0+D0] = 238
+  self-check [direct] = 240
+  best 1x1 minor (cols [1]) v_p = 1 => rank(Lmat) = 1 PROVED!
+  computed 12 Z_p-primitive annihilators (min v_p(w.L) = 238)
+  C_14(F_11) affine non-W u=[0, 1, 3, 5, 8, 10]  W u=[9]
+  disk oo:      min v_p(c12) = 0
+  disks (0,+-): min v_p(c0)  = 0
+  disk W=(9,0): min v_p(w(uW)) = 0
+  disks (1,+-3): NO-ZERO PASS! (single w1 vI=1 vd=1)
+  disks (3,+-5): NO-ZERO PASS! (2-diff det (w1,w2) v_p=1)
+  disks (5,+-4): NO-ZERO PASS! (single w9 vI=1 vd=1)
+  disks (8,+-3): NO-ZERO PASS! (2-diff det (w1,w3) v_p=1)
+  disks (10,+-4): NO-ZERO PASS! (2-diff det (w1,w2) v_p=1)
+
+=================================================================
+RESULT t14_stoll_coleman_D0 PASS primes=[11] GRH=1 (Stoll Thm 2.1 Gamma=<D0>: t14_selmer_fast_v3 cond1=1 isoUsed=0 + stoll_q_t14 cond2=1) C14(Q)={oo,(0,4^13),(0,-4^13)}
+=================================================================
+EXIT=0

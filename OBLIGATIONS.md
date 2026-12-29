@@ -229,7 +229,23 @@ orthogonality, `T4ColemanCertP{5,11}`) and `t = 5` (`p = 5` rank 2, 5 disks
 incl. `(3,±2)` 2-diff det `v_5=1`, `f5Q_ne_zero`, `D1_on_C5`, `2×2` minor
 `v_5=2`, mod-`5^4` orthogonality, `T5ColemanCertP5`). Analytic Coleman log,
 Mordell–Weil rank bounds, and `#J(F_p)`/orbit links remain explicit minimal
-obligations in `T{4,5}ColemanCert*`.
+obligations in `T{4,5}ColemanCert*`. (xxvi) **Mathlib-only Lean 4 `t = 6, 7, 8`
+and `t = 9, 10, 11` Chabauty–Coleman certificates verified** (now 9 curves
+`t = 3..11` in Lean, incl. all 6/6 `GRH=0` curves):
+`drafts/wall2_t6_t7_t8_coleman_cert.lean`
+(`drafts/wall2_t6_t7_t8_coleman_cert_check.log`, `EXIT=0`, 1,696L, 92 theorems,
+0 warnings, 0 `sorryAx`, 62/62 std axioms) and
+`drafts/wall2_t9_t10_t11_coleman_cert.lean`
+(`drafts/wall2_t9_t10_t11_coleman_cert_check.log`, `EXIT=0`, 1,568L, 104
+theorems, 0 warnings, 0 `sorryAx`, 51/51 std axioms; `t = 9` notes GHA
+`50854840015` `bnfcertify=1` / local log `GRH=1`; `t = 10, 11` honestly
+`GRH=1`). (xxvii) **`t = 14` (`C_14`, genus 13, `curve_A`, `GRH=1`) Stoll
+`Γ = ⟨D_0⟩` Chabauty–Coleman PASS** in `drafts/t14_stoll_coleman_pari.{gp,log}`
+(`EXIT=0`, `primes=[11]`, `prec=2200`, 12 primitive annihilators
+`min v_11(w·L)=238`, all 12 disks of `C_14(F_11)` closed). Combined with Stoll
+Thm 2.1 (`t14_selmer_fast_v3 cond1=1 isoUsed=0` + `stoll_q_t14 cond2=1`),
+proves no `y ≡ 0 mod 4` endgame point with `y > 0` (`GRH=1`, endgame-disk
+closure; does not resolve `Sha[2]` or close Lean `curve_A`).
 
 Dated delta 2026-12-25 (head `0e6abe2`; supersedes 2026-12-22
 delta below where conflict): H2 OPEN, closes=0. (i) `Composed3Assembly`
