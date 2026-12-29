@@ -274,7 +274,22 @@ verified (`15/17` curves in Lean, all `GRH=1`)**:
 0 err/warn/`sorryAx`, 22/22 std axioms, completing 3/3 `curve_B` in Lean).
 `t = 18` & `t = 16` Lean certs, GRH removal (`t ∈ [10,19]`), concrete `Q_2(z)` /
 `K⟮S,2⟯` ties, Stoll Thm 2.1, analytic Coleman log, and single-file assembly
-remain owed.
+remain owed. (xxxii) **`t = 18` Lean cert + `t = 16` Stoll `cond2` + `t = 16`
+Coleman & Lean cert PASS (`17/17` curves computationally AND `17/17` in Lean 4,
+`t = 3..19[B]`, all `GRH=1` for `t ≥ 10`, H2 still OPEN)**:
+`drafts/wall2_t18_coleman_cert.{lean,_check.log}` (`EXIT=0`, 901L, 0
+err/warn/`sorryAx`, 8/8 std axioms — rank 11, `p=11`).
+`drafts/stoll_q_t16.{log,_export.json}` (`2.2M`, `nuls=0, errs=0`, `cond2=1,
+depth=4, |Y|=4, N=3800/3810, stable=1, calib=1, isoUsed=0`; `stoll_q_verifier.py`
+`ok=1`, `rankSigma=2`). `drafts/t16_stoll_coleman_pari.{gp,log}` (`EXIT=0,
+nuls=0, errs=0, primes=[11], prec=2000`, `1×1 minor v_11=0`, 14 annihilators
+`min v_11(w·L)=235`, all 10 disks closed).
+`drafts/wall2_t16_coleman_cert.{lean,_check.log}` (`EXIT=0`, 745L, 0
+err/warn/`sorryAx`, 8/8 std axioms — Stoll `Γ=⟨D_0⟩` Branch A `y ≡ 0 mod 4`
+endgame-disk closure). Still owed: `t = 19` Branch A `cond2` (`reps = 8, 16, 24,
+32`), GRH removal (`t ∈ [10,19]`), `SpectralPronicHyp.{small_y_four_dvd,
+large_t_four_dvd}`, concrete `Q_2(z)` / `K⟮S,2⟯` ties, Stoll Thm 2.1, analytic
+Coleman log, and single-file assembly.
 
 Dated delta 2026-12-25 (head `0e6abe2`; supersedes 2026-12-22
 delta below where conflict): H2 OPEN, closes=0. (i) `Composed3Assembly`

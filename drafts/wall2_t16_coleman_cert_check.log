@@ -1,0 +1,8 @@
+'Wall2T16ColemanCert.fCurveQ_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2T16ColemanCert.t16_orbit_orders_dvd_card' depends on axioms: [propext]
+'Wall2T16ColemanCert.t16AffinePts11_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2T16ColemanCert.t16_known_reduction_11' depends on axioms: [propext, Quot.sound]
+'Wall2T16ColemanCert.t16_L1piv_det_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2T16ColemanCert.t16_ortho_mod_11_4' depends on axioms: [propext]
+'Wall2T16ColemanCert.C16_affine_u_eq_zero_of_cert_p11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2T16ColemanCert.t16_no_pos_goormaghtigh_of_cert_p11' depends on axioms: [propext, Classical.choice, Quot.sound]
