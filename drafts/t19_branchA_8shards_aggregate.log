@@ -1,0 +1,72 @@
+t=19 Branch A pure-Lean 1-Mbit GMP decide+kernel 8-shard GHA aggregation
+head=7e9c5ac18d06d72974de6fbbf1f64cab5cc71a94
+workflow=.github/workflows/heavy-slot.yml kind=lean
+coverage=735/735 wheel-4 residues (W=60060), 7350 1-Mbit blocks, 2001 <= y <= 610000000000, y % 12 = 0
+hygiene=zero native_decide, zero sorry
+
+shard_00 run=52623570935 status=completed conclusion=success head=7e9c5ac18d06 target_ok=1 EXIT=['0', '0'] lean_warn_err=0 sorry=0 native=0 created=2026-12-29T22:04:06Z updated=2026-12-29T22:06:11Z
+  2026-12-29T22:05:48.8416154Z ^[[36;1mecho "elapsed_seconds: $(( $(date +%s) - start ))" | tee -a "$LOG"^[[0m
+  2026-12-29T22:05:48.8416550Z ^[[36;1mecho "EXIT:$ec" | tee -a "$LOG"^[[0m
+  2026-12-29T22:06:05.4961309Z elapsed_seconds: 17
+  2026-12-29T22:06:05.4991322Z EXIT:0
+  Elapsed (wall clock) time (h:mm:ss or m:ss): 0:16.55
+  2026-12-29T22:06:05.7219220Z elapsed_seconds: 17
+  2026-12-29T22:06:05.7219432Z EXIT:0
+shard_01 run=52623575082 status=completed conclusion=success head=7e9c5ac18d06 target_ok=1 EXIT=['0', '0'] lean_warn_err=0 sorry=0 native=0 created=2026-12-29T22:04:07Z updated=2026-12-29T22:06:29Z
+  2026-12-29T22:06:06.7809583Z ^[[36;1mecho "elapsed_seconds: $(( $(date +%s) - start ))" | tee -a "$LOG"^[[0m
+  2026-12-29T22:06:06.7809943Z ^[[36;1mecho "EXIT:$ec" | tee -a "$LOG"^[[0m
+  2026-12-29T22:06:23.3021530Z elapsed_seconds: 17
+  2026-12-29T22:06:23.3051088Z EXIT:0
+  Elapsed (wall clock) time (h:mm:ss or m:ss): 0:16.41
+  2026-12-29T22:06:23.6014831Z elapsed_seconds: 17
+  2026-12-29T22:06:23.6015036Z EXIT:0
+shard_02 run=52623578769 status=completed conclusion=success head=7e9c5ac18d06 target_ok=1 EXIT=['0', '0'] lean_warn_err=0 sorry=0 native=0 created=2026-12-29T22:04:08Z updated=2026-12-29T22:06:13Z
+  2026-12-29T22:05:52.0716043Z ^[[36;1mecho "elapsed_seconds: $(( $(date +%s) - start ))" | tee -a "$LOG"^[[0m
+  2026-12-29T22:05:52.0716612Z ^[[36;1mecho "EXIT:$ec" | tee -a "$LOG"^[[0m
+  2026-12-29T22:06:07.9716027Z elapsed_seconds: 15
+  2026-12-29T22:06:07.9744994Z EXIT:0
+  Elapsed (wall clock) time (h:mm:ss or m:ss): 0:15.77
+  2026-12-29T22:06:08.2064825Z elapsed_seconds: 15
+  2026-12-29T22:06:08.2065020Z EXIT:0
+shard_03 run=52623582714 status=completed conclusion=success head=7e9c5ac18d06 target_ok=1 EXIT=['0', '0'] lean_warn_err=0 sorry=0 native=0 created=2026-12-29T22:04:10Z updated=2026-12-29T22:06:15Z
+  2026-12-29T22:05:56.3304604Z ^[[36;1mecho "elapsed_seconds: $(( $(date +%s) - start ))" | tee -a "$LOG"^[[0m
+  2026-12-29T22:05:56.3305177Z ^[[36;1mecho "EXIT:$ec" | tee -a "$LOG"^[[0m
+  2026-12-29T22:06:09.3792489Z elapsed_seconds: 13
+  2026-12-29T22:06:09.3822626Z EXIT:0
+  Elapsed (wall clock) time (h:mm:ss or m:ss): 0:12.94
+  2026-12-29T22:06:10.3191148Z elapsed_seconds: 13
+  2026-12-29T22:06:10.3191258Z EXIT:0
+shard_04 run=52623586653 status=completed conclusion=success head=7e9c5ac18d06 target_ok=1 EXIT=['0', '0'] lean_warn_err=0 sorry=0 native=0 created=2026-12-29T22:04:11Z updated=2026-12-29T22:06:34Z
+  2026-12-29T22:06:10.1315382Z ^[[36;1mecho "elapsed_seconds: $(( $(date +%s) - start ))" | tee -a "$LOG"^[[0m
+  2026-12-29T22:06:10.1315778Z ^[[36;1mecho "EXIT:$ec" | tee -a "$LOG"^[[0m
+  2026-12-29T22:06:26.6289253Z elapsed_seconds: 16
+  2026-12-29T22:06:26.6319275Z EXIT:0
+  Elapsed (wall clock) time (h:mm:ss or m:ss): 0:16.39
+  2026-12-29T22:06:26.8784125Z elapsed_seconds: 16
+  2026-12-29T22:06:26.8784341Z EXIT:0
+shard_05 run=52623590875 status=completed conclusion=success head=7e9c5ac18d06 target_ok=1 EXIT=['0', '0'] lean_warn_err=0 sorry=0 native=0 created=2026-12-29T22:04:13Z updated=2026-12-29T22:06:21Z
+  2026-12-29T22:05:58.9090977Z ^[[36;1mecho "elapsed_seconds: $(( $(date +%s) - start ))" | tee -a "$LOG"^[[0m
+  2026-12-29T22:05:58.9091358Z ^[[36;1mecho "EXIT:$ec" | tee -a "$LOG"^[[0m
+  2026-12-29T22:06:15.6465299Z elapsed_seconds: 17
+  2026-12-29T22:06:15.6494249Z EXIT:0
+  Elapsed (wall clock) time (h:mm:ss or m:ss): 0:16.63
+  2026-12-29T22:06:15.8867925Z elapsed_seconds: 17
+  2026-12-29T22:06:15.8868240Z EXIT:0
+shard_06 run=52623594804 status=completed conclusion=success head=7e9c5ac18d06 target_ok=1 EXIT=['0', '0'] lean_warn_err=0 sorry=0 native=0 created=2026-12-29T22:04:14Z updated=2026-12-29T22:06:56Z
+  2026-12-29T22:06:33.4713967Z ^[[36;1mecho "elapsed_seconds: $(( $(date +%s) - start ))" | tee -a "$LOG"^[[0m
+  2026-12-29T22:06:33.4714270Z ^[[36;1mecho "EXIT:$ec" | tee -a "$LOG"^[[0m
+  2026-12-29T22:06:48.2431987Z elapsed_seconds: 15
+  2026-12-29T22:06:48.2458632Z EXIT:0
+  Elapsed (wall clock) time (h:mm:ss or m:ss): 0:14.68
+  2026-12-29T22:06:48.8582285Z elapsed_seconds: 15
+  2026-12-29T22:06:48.8582444Z EXIT:0
+shard_07 run=52623598618 status=completed conclusion=success head=7e9c5ac18d06 target_ok=1 EXIT=['0', '0'] lean_warn_err=0 sorry=0 native=0 created=2026-12-29T22:04:16Z updated=2026-12-29T22:06:23Z
+  2026-12-29T22:06:07.4811393Z ^[[36;1mecho "elapsed_seconds: $(( $(date +%s) - start ))" | tee -a "$LOG"^[[0m
+  2026-12-29T22:06:07.4811621Z ^[[36;1mecho "EXIT:$ec" | tee -a "$LOG"^[[0m
+  2026-12-29T22:06:17.4296883Z elapsed_seconds: 10
+  2026-12-29T22:06:17.4324754Z EXIT:0
+  Elapsed (wall clock) time (h:mm:ss or m:ss): 0:09.86
+  2026-12-29T22:06:17.4865882Z elapsed_seconds: 10
+  2026-12-29T22:06:17.4866221Z EXIT:0
+
+RESULT t19_branchA_8shards ok=1 passed=8 total=8
