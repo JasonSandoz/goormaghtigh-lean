@@ -1,0 +1,55 @@
+'Wall2T3GlobalBridgeP13.ortho_13_mod_p8' depends on axioms: [propext]
+'Wall2T3GlobalBridgeP13.hc0_13_witness_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2T3GlobalBridgeP13.hc1_13_witness_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2T3GlobalBridgeP13.unit_c0_13_of_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2T3GlobalBridgeP13.unit_c1_13_of_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2T3GlobalBridgeP13.norm_f3_sub_256_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2T3GlobalBridgeP13.disk_dichotomy_of_u_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2T3GlobalBridgeP13.diskAff13_ne_inf_of_u_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2T3GlobalBridgeP13.diskAff13_known_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2T3GlobalBridgeP13.diskAff13_known_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2T3GlobalBridgeP13.diskAff13_neg_v_of_zeroNeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2T3GlobalBridgeP13.w13_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2T3GlobalBridgeP13.u_eq_zero_of_w_pos13_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2T3GlobalBridgeP13.u_eq_zero_of_w_neg13_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2T3GlobalBridgeP13.four_mul_inv4_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2T3GlobalBridgeP13.binomHalfNeg_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2T3GlobalBridgeP13.invSqrtSeries_diffeq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2T3GlobalBridgeP13.one_add_X_mul_invSqrtSeries_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2T3GlobalBridgeP13.f3Series13_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2T3GlobalBridgeP13.f3Series13_mul_sPos13_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2T3GlobalBridgeP13.f3Series13_mul_sNeg13_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2T3GlobalBridgeP13.ha_pos13_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2T3GlobalBridgeP13.hb_pos13_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2T3GlobalBridgeP13.ha_neg13_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2T3GlobalBridgeP13.hb_neg13_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2T3GlobalBridgeP13.b_pos13_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2T3GlobalBridgeP13.two_mul_a_pos13_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2T3GlobalBridgeP13.g6_irreducible_zmod5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2T3GlobalBridgeP13.g6_irreducible_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2T3GlobalBridgeP13.g6_irreducible_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2T3GlobalBridgeP13.t3_M_mul_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2T3GlobalBridgeP13.t3_L_mul_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2T3GlobalBridgeP13.t3_BL_add_PM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2T3GlobalBridgeP13.t3_ker_eq_span_d0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2T3GlobalBridgeP13.t3_finrank_ker_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2T3GlobalBridgeP13.t3_dim_selmer2_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2T3GlobalBridgeP13.t3_finrank_selmer2_le_one_of_classNumber_eq_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wall2T3GlobalBridgeP13.finite_index_of_equiv_free_prod_finite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wall2T3GlobalBridgeP13.T3MinimalAGInterfaceP13.ofInvolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2T3GlobalBridgeP13.T3MinimalAGInterfaceP13.toGlobalAGBridge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wall2T3GlobalBridgeP13.t3_p13_C3_affine_u_eq_zero_of_global_ag' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wall2T3GlobalBridgeP13.t3_p13_C3_affine_u_eq_zero_of_minimal_ag' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wall2T3GlobalBridgeP13.t3_p13_no_pos_goormaghtigh_of_minimal_ag' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
