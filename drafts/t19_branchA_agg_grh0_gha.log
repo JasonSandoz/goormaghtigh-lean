@@ -1,0 +1,60 @@
+t=19 Branch A end-to-end repo_deps GHA verification log (GRH=0)
+run_id=52626215979
+workflow=.github/workflows/heavy-slot.yml kind=lean
+head=bfd24b8 (target pushed at 743291a)
+target=drafts/t19_branchA_agg_grh0.lean
+lean_version=v4.34.1 mathlib=d13f23b7
+status=completed conclusion=success
+lean_warn_err=0 sorry=0 native_decide=0
+
+--- REPO_DEP results (10/10 EXIT:0) ---
+2026-12-29T22:22:12.4363918Z REPO_DEP drafts/t19_branchA_bitmask_core.lean EXIT:0
+2026-12-29T22:22:18.9280344Z REPO_DEP drafts/t19_branchA_imp_00.lean EXIT:0
+2026-12-29T22:22:25.3071448Z REPO_DEP drafts/t19_branchA_imp_01.lean EXIT:0
+2026-12-29T22:22:31.7712340Z REPO_DEP drafts/t19_branchA_imp_02.lean EXIT:0
+2026-12-29T22:22:38.0727506Z REPO_DEP drafts/t19_branchA_imp_03.lean EXIT:0
+2026-12-29T22:22:44.3786258Z REPO_DEP drafts/t19_branchA_imp_04.lean EXIT:0
+2026-12-29T22:22:50.7881399Z REPO_DEP drafts/t19_branchA_imp_05.lean EXIT:0
+2026-12-29T22:22:57.1178194Z REPO_DEP drafts/t19_branchA_imp_06.lean EXIT:0
+2026-12-29T22:22:59.8031120Z REPO_DEP drafts/t19_branchA_imp_07.lean EXIT:0
+2026-12-29T22:23:04.1480810Z REPO_DEP drafts/t19_spectral_tight_delta.lean EXIT:0
+
+--- #print axioms results (all <= {propext, Classical.choice, Quot.sound}) ---
+2026-12-29T22:23:04.0840079Z 'T19SpectralTightDelta.overhead_le_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T22:23:04.0841392Z 'T19SpectralTightDelta.p2_rad_saving_t19' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T22:23:04.0842312Z 'T19SpectralTightDelta.p3_loss_exact_le_113' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T22:23:04.0843047Z 'T19SpectralTightDelta.p3_active_bound_t19' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T22:23:04.0843716Z 'T19SpectralTightDelta.constARaw_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T22:23:04.0844399Z 'T19SpectralTightDelta.constARawRounded_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T22:23:04.0845140Z 'T19SpectralTightDelta.constBRaw_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T22:23:04.0845808Z 'T19SpectralTightDelta.cutoff_19_branchA' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T22:23:04.0846492Z 'T19SpectralTightDelta.cutoff_19_branchB' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T22:23:04.0847191Z 'T19SpectralTightDelta.exp_bound_branchA' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T22:23:04.0847860Z 'T19SpectralTightDelta.exp_bound_branchB' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T22:23:04.0848547Z 'T19SpectralTightDelta.y_le_branchA_of_ineq' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T22:23:04.0849228Z 'T19SpectralTightDelta.y_le_branchB_of_ineq' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T22:23:23.7154447Z 'T19BranchAAggGRH0.allBranchA_wheel4_complete' depends on axioms: [propext]
+2026-12-29T22:23:23.7154963Z 'T19BranchAAggGRH0.t19_branchA_no_sol' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T22:23:23.7155551Z 'T19BranchAAggGRH0.t19_branchA_no_sol_of_ineq' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+--- Target timings & EXIT ---
+2026-12-29T22:23:23.5788470Z elapsed_seconds: 19
+2026-12-29T22:23:23.7162416Z elapsed_seconds: 19
+2026-12-29T22:22:12.4363918Z REPO_DEP drafts/t19_branchA_bitmask_core.lean EXIT:0
+2026-12-29T22:22:18.9280344Z REPO_DEP drafts/t19_branchA_imp_00.lean EXIT:0
+2026-12-29T22:22:25.3071448Z REPO_DEP drafts/t19_branchA_imp_01.lean EXIT:0
+2026-12-29T22:22:31.7712340Z REPO_DEP drafts/t19_branchA_imp_02.lean EXIT:0
+2026-12-29T22:22:38.0727506Z REPO_DEP drafts/t19_branchA_imp_03.lean EXIT:0
+2026-12-29T22:22:44.3786258Z REPO_DEP drafts/t19_branchA_imp_04.lean EXIT:0
+2026-12-29T22:22:50.7881399Z REPO_DEP drafts/t19_branchA_imp_05.lean EXIT:0
+2026-12-29T22:22:57.1178194Z REPO_DEP drafts/t19_branchA_imp_06.lean EXIT:0
+2026-12-29T22:22:59.8031120Z REPO_DEP drafts/t19_branchA_imp_07.lean EXIT:0
+2026-12-29T22:23:04.1480810Z REPO_DEP drafts/t19_spectral_tight_delta.lean EXIT:0
+2026-12-29T22:23:23.5810539Z EXIT:0
+2026-12-29T22:23:23.7162815Z EXIT:0
+
+--- Coverage & theorems verified ---
+scope=2001 <= y <= 610000000000, y % 12 = 0, (y - 1)*(x^2 + x + 1) = y^38 - 1
+wheel4=735/735 residues (W=60060), 7350 1-Mbit blocks
+theorems=allBranchA_wheel4_complete [propext], t19_branchA_no_sol [std], t19_branchA_no_sol_of_ineq [std]
+RESULT t19_branchA_agg_grh0 ok=1 EXIT=0
