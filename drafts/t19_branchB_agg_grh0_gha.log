@@ -1,0 +1,63 @@
+t=19 Branch B end-to-end 49-shard repo_deps GHA verification log (GRH=0)
+run_id=52790691831
+workflow=.github/workflows/heavy-slot.yml kind=lean
+head=88b500d
+target=drafts/t19_branchB_agg_grh0.lean
+lean_version=v4.34.1 mathlib=d13f23b7
+status=completed conclusion=success
+lean_warn_err=0 sorry=0 native_decide=0
+repo_deps_passed=51/51
+max_rss_kbytes=5411036 (5284.2 MiB)
+
+--- REPO_DEP summary (51/51 EXIT:0) ---
+2026-12-30T16:24:20.4710699Z REPO_DEP drafts/t19_branchB_bitmask_core.lean EXIT:0
+2026-12-30T16:24:29.3629508Z REPO_DEP drafts/t19_branchB_imp_00.lean EXIT:0
+... (47 middle shards imp_01..imp_47 all EXIT:0) ...
+2026-12-30T16:31:33.3068073Z REPO_DEP drafts/t19_branchB_imp_48.lean EXIT:0
+2026-12-30T16:31:42.7219574Z REPO_DEP drafts/t19_spectral_tight_delta_v2.lean EXIT:0
+
+--- #print axioms results (all <= {propext, Classical.choice, Quot.sound}) ---
+2026-12-30T16:31:42.6291538Z 'T19SpectralTightDeltaV2.scoreK_pow_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-30T16:31:42.6292432Z 'T19SpectralTightDeltaV2.scoreK_lower_v2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-30T16:31:42.6292975Z 'T19SpectralTightDeltaV2.scoreK_upper_v2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-30T16:31:42.6293515Z 'T19SpectralTightDeltaV2.overhead_le_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-30T16:31:42.6294133Z 'T19SpectralTightDeltaV2.score19LB_le_scoreExact_19' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-30T16:31:42.6294716Z 'T19SpectralTightDeltaV2.F19ExLB_le_score19LB_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-30T16:31:42.6295299Z 'T19SpectralTightDeltaV2.scoreExact_p_ge5_ge_t19' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-30T16:31:42.6295869Z 'T19SpectralTightDeltaV2.scoreExact_p2_ge_t19' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-30T16:31:42.6296412Z 'T19SpectralTightDeltaV2.scoreExact_p3_ge_t19' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-30T16:31:42.6296946Z 'T19SpectralTightDeltaV2.log_N_le_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-30T16:31:42.6297470Z 'T19SpectralTightDeltaV2.constARaw_v2_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-30T16:31:42.6298213Z 'T19SpectralTightDeltaV2.constBRaw_v2_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-30T16:31:42.6298761Z 'T19SpectralTightDeltaV2.constARaw_v2_bridge_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-30T16:31:42.6299327Z 'T19SpectralTightDeltaV2.constBRaw_v2_bridge_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-30T16:31:42.6300006Z 'T19SpectralTightDeltaV2.cutoff_19_branchA_v2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-30T16:31:42.6300567Z 'T19SpectralTightDeltaV2.cutoff_19_branchB_v2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-30T16:31:42.6301114Z 'T19SpectralTightDeltaV2.exp_bound_branchA_v2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-30T16:31:42.6301699Z 'T19SpectralTightDeltaV2.exp_bound_branchA_v2_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-30T16:31:42.6302393Z 'T19SpectralTightDeltaV2.exp_bound_branchB_v2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-30T16:31:42.6302963Z 'T19SpectralTightDeltaV2.exp_bound_branchB_v2_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-30T16:31:42.6303525Z 'T19SpectralTightDeltaV2.y_le_branchA_v2_of_ineq' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-30T16:31:42.6304087Z 'T19SpectralTightDeltaV2.y_le_branchA_v2_211B_of_ineq' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-30T16:31:42.6304664Z 'T19SpectralTightDeltaV2.y_le_branchA_v2_bridge_of_ineq' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-30T16:31:42.6305222Z 'T19SpectralTightDeltaV2.y_le_branchB_v2_of_ineq' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-30T16:31:42.6305778Z 'T19SpectralTightDeltaV2.y_le_branchB_v2_bridge_of_ineq' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-30T16:31:42.6306340Z 'T19SpectralTightDeltaV2.hlower_shift_branchA_v2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-30T16:31:42.6306894Z 'T19SpectralTightDeltaV2.hlower_shift_branchB_v2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-30T16:31:42.6307473Z 'T19SpectralTightDeltaV2.y_le_branchA_v2_of_shifted_spectral' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-30T16:31:42.6308096Z 'T19SpectralTightDeltaV2.y_le_branchB_v2_of_shifted_spectral' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-30T16:31:49.5851700Z 'T19BranchBAggGRH0.allBranchB_w4_complete' depends on axioms: [propext]
+2026-12-30T16:31:49.5852562Z 'T19BranchBAggGRH0.t19_branchB_no_sol' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-30T16:31:49.5853231Z 'T19BranchBAggGRH0.t19_branchB_no_sol_of_ineq' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+--- Target timings & EXIT ---
+2026-12-30T16:31:49.0417703Z elapsed_seconds: 7
+2026-12-30T16:31:49.5858664Z elapsed_seconds: 7
+2026-12-30T16:31:49.0466626Z EXIT:0
+2026-12-30T16:31:49.5859046Z EXIT:0
+
+--- Coverage & theorems verified ---
+scope=2001 <= y <= 104200000000000, y % 12 = 8 (=> y % 36 = 20 => y % 81 in {2,29,47,56}), (y - 1)*(x^2 + x + 1) = y^38 - 1
+wheel=735/735 W4 = 294000 W81 (W81=523783260), B=198938 bits/res, total=58.49 Gbits across 49 shards
+theorems=allBranchB_w4_complete [propext], t19_branchB_no_sol [std], t19_branchB_no_sol_of_ineq [std]
+RESULT t19_branchB_agg_grh0 ok=1 EXIT=0
