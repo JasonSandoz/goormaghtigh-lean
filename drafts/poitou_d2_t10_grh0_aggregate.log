@@ -1,0 +1,32 @@
+# t=10 (K_10, deg 19) d=2 Poitou (g_cos) GRH=0 UNCONDITIONAL 2 ∤ h_{K_10} Closure
+# Code commit: 8e8c968 (drafts/poitou_d2_idealred_omp.c, zero bnf trust, Q(sqrt(-5)) self-test PASS)
+# Paired with drafts/delta_unit_legendre_t10_20261220.log (dunit_hi=0, EXIT:0)
+# Shards s00..s02, s04..s08, s10..s15: 14 GHA heavy-slot runs (53035401369..53035445455)
+# Shards s03, s09: local 4-core runs (same binary, same commit 8e8c968; GHA s03/s09 re-runs canceled after apt-get stall)
+
+## Shard provenance & RESULT lines
+[53035401369] RESULT poitou_d2_idealred t=10 shard=0 lo=2 hi=1000000 threads=4 B0=654000000 L=20.300000 p_base=1000000 primes=78498 ideals=80182 fast_lll=60643 first=1014 retry=505 factored=0 base_ok=18020 fge2=1455 bad=0 avg_tries=1.0362 spot_ok=1 p2_ok=1 selftest_ok=1 err=0 sum_g=10.834614551038792 elapsed_ms=49918.1
+[53035404031] RESULT poitou_d2_idealred t=10 shard=1 lo=1000001 hi=44533334 threads=4 B0=654000000 L=20.300000 p_base=1000000 primes=2613124 ideals=2613353 fast_lll=2613286 first=28 retry=39 factored=0 base_ok=0 fge2=0 bad=0 avg_tries=1.0000 spot_ok=1 p2_ok=1 selftest_ok=1 err=0 sum_g=1.9423326233010954 elapsed_ms=161588.4
+[53035407079] RESULT poitou_d2_idealred t=10 shard=2 lo=44533335 hi=88066668 threads=4 B0=654000000 L=20.300000 p_base=1000000 primes=2419906 ideals=2421621 fast_lll=2421559 first=47 retry=15 factored=0 base_ok=0 fge2=0 bad=0 avg_tries=1.0000 spot_ok=1 p2_ok=1 selftest_ok=1 err=0 sum_g=0.28237943429136364 elapsed_ms=130097.9
+[local_s03] RESULT poitou_d2_idealred t=10 shard=3 lo=88066669 hi=131600002 threads=4 B0=654000000 L=20.300000 p_base=1000000 primes=2352270 ideals=2352690 fast_lll=2352637 first=41 retry=12 factored=0 base_ok=0 fge2=0 bad=0 avg_tries=1.0000 spot_ok=1 p2_ok=1 selftest_ok=1 err=0 sum_g=0.15709000996311173 elapsed_ms=123686.3
+[53035412694] RESULT poitou_d2_idealred t=10 shard=4 lo=131600003 hi=175133336 threads=4 B0=654000000 L=20.300000 p_base=1000000 primes=2309995 ideals=2311223 fast_lll=2311157 first=59 retry=7 factored=0 base_ok=0 fge2=0 bad=0 avg_tries=1.0000 spot_ok=1 p2_ok=1 selftest_ok=1 err=0 sum_g=0.10772035562112328 elapsed_ms=100829.5
+[53035415364] RESULT poitou_d2_idealred t=10 shard=5 lo=175133337 hi=218666670 threads=4 B0=654000000 L=20.300000 p_base=1000000 primes=2279369 ideals=2278990 fast_lll=2278918 first=63 retry=9 factored=0 base_ok=0 fge2=0 bad=0 avg_tries=1.0000 spot_ok=1 p2_ok=1 selftest_ok=1 err=0 sum_g=0.081311284450658841 elapsed_ms=99410.4
+[53035418222] RESULT poitou_d2_idealred t=10 shard=6 lo=218666671 hi=262200004 threads=4 B0=654000000 L=20.300000 p_base=1000000 primes=2256454 ideals=2256438 fast_lll=2256378 first=58 retry=2 factored=0 base_ok=0 fge2=0 bad=0 avg_tries=1.0000 spot_ok=1 p2_ok=1 selftest_ok=1 err=0 sum_g=0.065039509382548849 elapsed_ms=127065.5
+[53035420870] RESULT poitou_d2_idealred t=10 shard=7 lo=262200005 hi=305733338 threads=4 B0=654000000 L=20.300000 p_base=1000000 primes=2236287 ideals=2235585 fast_lll=2235524 first=57 retry=4 factored=0 base_ok=0 fge2=0 bad=0 avg_tries=1.0000 spot_ok=1 p2_ok=1 selftest_ok=1 err=0 sum_g=0.053950486717779682 elapsed_ms=126403.0
+[53035423949] RESULT poitou_d2_idealred t=10 shard=8 lo=305733339 hi=349266672 threads=4 B0=654000000 L=20.300000 p_base=1000000 primes=2220170 ideals=2219862 fast_lll=2219794 first=67 retry=1 factored=0 base_ok=0 fge2=0 bad=0 avg_tries=1.0000 spot_ok=1 p2_ok=1 selftest_ok=1 err=0 sum_g=0.04600262182476568 elapsed_ms=78318.7
+[local_s09] RESULT poitou_d2_idealred t=10 shard=9 lo=349266673 hi=392800006 threads=4 B0=654000000 L=20.300000 p_base=1000000 primes=2206661 ideals=2205278 fast_lll=2205212 first=63 retry=3 factored=0 base_ok=0 fge2=0 bad=0 avg_tries=1.0000 spot_ok=1 p2_ok=1 selftest_ok=1 err=0 sum_g=0.039997358590820001 elapsed_ms=121429.9
+[53035430053] RESULT poitou_d2_idealred t=10 shard=10 lo=392800007 hi=436333340 threads=4 B0=654000000 L=20.300000 p_base=1000000 primes=2193658 ideals=2192214 fast_lll=2192153 first=60 retry=1 factored=0 base_ok=0 fge2=0 bad=0 avg_tries=1.0000 spot_ok=1 p2_ok=1 selftest_ok=1 err=0 sum_g=0.035312980575458897 elapsed_ms=150316.3
+[53035433211] RESULT poitou_d2_idealred t=10 shard=11 lo=436333341 hi=479866674 threads=4 B0=654000000 L=20.300000 p_base=1000000 primes=2183409 ideals=2184702 fast_lll=2184648 first=54 retry=0 factored=0 base_ok=0 fge2=0 bad=0 avg_tries=1.0000 spot_ok=1 p2_ok=1 selftest_ok=1 err=0 sum_g=0.031626839168828434 elapsed_ms=115677.5
+[53035436654] RESULT poitou_d2_idealred t=10 shard=12 lo=479866675 hi=523400008 threads=4 B0=654000000 L=20.300000 p_base=1000000 primes=2172259 ideals=2171822 fast_lll=2171754 first=66 retry=2 factored=0 base_ok=0 fge2=0 bad=0 avg_tries=1.0000 spot_ok=1 p2_ok=1 selftest_ok=1 err=0 sum_g=0.028529284984382317 elapsed_ms=95606.1
+[53035439590] RESULT poitou_d2_idealred t=10 shard=13 lo=523400009 hi=566933342 threads=4 B0=654000000 L=20.300000 p_base=1000000 primes=2164133 ideals=2163789 fast_lll=2163733 first=55 retry=1 factored=0 base_ok=0 fge2=0 bad=0 avg_tries=1.0000 spot_ok=1 p2_ok=1 selftest_ok=1 err=0 sum_g=0.026000489195652364 elapsed_ms=150677.8
+[53035442460] RESULT poitou_d2_idealred t=10 shard=14 lo=566933343 hi=610466676 threads=4 B0=654000000 L=20.300000 p_base=1000000 primes=2156416 ideals=2156852 fast_lll=2156789 first=63 retry=0 factored=0 base_ok=0 fge2=0 bad=0 avg_tries=1.0000 spot_ok=1 p2_ok=1 selftest_ok=1 err=0 sum_g=0.023868648883731886 elapsed_ms=107876.5
+[53035445455] RESULT poitou_d2_idealred t=10 shard=15 lo=610466677 hi=654000000 threads=4 B0=654000000 L=20.300000 p_base=1000000 primes=2147999 ideals=2147515 fast_lll=2147460 first=54 retry=1 factored=0 base_ok=0 fge2=0 bad=0 avg_tries=1.0000 spot_ok=1 p2_ok=1 selftest_ok=1 err=0 sum_g=0.022014071288178005 elapsed_ms=95307.4
+
+## Strict Aggregator Verification (drafts/agg_poitou_d2_shards.py)
+AGGREGATE t=10 shards=16 range=[2,654000000] B0_le_expL=True L=20.300000
+  primes=33990608 ideals=33992116 fast_lll=33971645 first=1849 retry=602 factored=0 base_ok=18020 fge2=1455 bad=0
+  total_4core_sec=1834.2 sum_g=13.777790549278290
+  LHS = 4*sum_g = 55.111162197113
+  RHS = D0(21.649067) + H(0.235969) + pole(32.909120) = 54.794155637862
+  MARGIN = LHS - RHS = +0.317006559251
+VERDICT: PASS (2 ∤ h_K GRH=0 UNCONDITIONAL)
