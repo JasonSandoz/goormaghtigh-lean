@@ -1,0 +1,58 @@
+t=19 end-to-end BridgeInputsNoT19 closure GHA verification log (oai=true, GRH=0)
+run_id=52790736315
+workflow=.github/workflows/heavy-slot.yml kind=lean oai=true
+head=c3748ed
+target=drafts/t19_closed_bridge_grh0.lean
+lean_version=v4.34.1 mathlib=d13f23b7 oai_rev=d8a83e95f2784780115951f4e26343f0de305676
+status=completed conclusion=success
+oai_modules_built=7/7 repo_deps_passed=81/81
+lean_errors=0 target_linter_warnings=2 dep_linter_warnings=3120 sorry=0 native_decide=0
+total_axioms_checked=164 non_std_axioms=0
+
+--- Target linter warnings (non-fatal) ---
+drafts/t19_closed_bridge_grh0.lean:273:16: warning: This simp argument is unused:
+drafts/t19_closed_bridge_grh0.lean:428:0: warning: Definition `BridgeInputsNoT19.toBridgeInputs` is a proposition; use `theorem` instead of `def`
+
+--- OAI modules (7/7 EXIT:0) ---
+OAI Cyclic/Cover EXIT:0
+OAI Cyclic/Global EXIT:0
+OAI Jets EXIT:0
+OAI Cyclic/Local EXIT:0
+OAI Jets/Valuation EXIT:0
+OAI Jets/Algebra EXIT:0
+OAI Jets/Cast EXIT:0
+
+--- REPO_DEP summary (81/81 EXIT:0) ---
+REPO_DEP h2_t20_t21_finite.lean EXIT:0
+REPO_DEP h2_t22_y4096_ext.lean EXIT:0
+REPO_DEP h2_y_mod4_eq2_kill.lean EXIT:0
+REPO_DEP h2_free_kills.lean EXIT:0
+REPO_DEP h2_real_quad_theory1.lean EXIT:0
+... (73 middle repo_deps all EXIT:0) ...
+REPO_DEP drafts/t19_branchB_imp_47.lean EXIT:0
+REPO_DEP drafts/t19_branchB_imp_48.lean EXIT:0
+REPO_DEP drafts/t19_branchB_agg_grh0.lean EXIT:0
+
+--- T19ClosedBridgeGRH0 #print axioms (14/14 strictly <= {propext, Classical.choice, Quot.sound}) ---
+'T19ClosedBridgeGRH0.sum_gain_y_ge_t19' depends on axioms: [Classical.choice, Quot.sound, propext]
+'T19ClosedBridgeGRH0.primeSum_lower_t19_branchA' depends on axioms: [Classical.choice, Quot.sound, propext]
+'T19ClosedBridgeGRH0.primeSum_lower_t19_branchB' depends on axioms: [Classical.choice, Quot.sound, propext]
+'T19ClosedBridgeGRH0.y_le_210B_of_t_eq_19_branchA' depends on axioms: [Classical.choice, Quot.sound, propext]
+'T19ClosedBridgeGRH0.y_le_211B_of_t_eq_19_branchA' depends on axioms: [Classical.choice, Quot.sound, propext]
+'T19ClosedBridgeGRH0.y_le_104T_of_t_eq_19_branchB' depends on axioms: [Classical.choice, Quot.sound, propext]
+'T19ClosedBridgeGRH0.y_le_104_2T_of_t_eq_19_branchB' depends on axioms: [Classical.choice, Quot.sound, propext]
+'T19ClosedBridgeGRH0.no_t19_branchA' depends on axioms: [Classical.choice, Quot.sound, propext]
+'T19ClosedBridgeGRH0.no_t19_branchB' depends on axioms: [Classical.choice, Quot.sound, propext]
+'T19ClosedBridgeGRH0.no_t19_branchA_of_rawSol' depends on axioms: [Classical.choice, Quot.sound, propext]
+'T19ClosedBridgeGRH0.no_t19_branchB_of_rawSol' depends on axioms: [Classical.choice, Quot.sound, propext]
+'T19ClosedBridgeGRH0.BridgeInputsNoT19.toBridgeInputs' depends on axioms: [Classical.choice, Quot.sound, propext]
+'T19ClosedBridgeGRH0.no_rawSol_of_bridgeInputsNoT19' depends on axioms: [Classical.choice, Quot.sound, propext]
+'T19ClosedBridgeGRH0.conclusion_of_bridgeInputsNoT19' depends on axioms: [Classical.choice, Quot.sound, propext]
+
+--- Target timings & EXIT ---
+elapsed_seconds: 4
+elapsed_seconds: 4
+EXIT:0
+EXIT:0
+
+RESULT t19_closed_bridge_grh0 ok=1 EXIT=0

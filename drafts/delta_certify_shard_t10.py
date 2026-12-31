@@ -1,6 +1,12 @@
 #!/usr/bin/env python3
 """t10 (GRH=0) bnfcertify Phase-1 sharding: design + emitter + aggregator.
 
+🚨 WARNING (2026-12-30 AUDIT): DO NOT USE `bnfisprincipal(bnf, pr, 0)` WHEN `clgp == 1`!
+PARI/GP silently short-circuits `flag=0` to `[]~` without running L^2 or testing the ideal
+whenever `bnf.clgp[1] == 1` (verified on K10, K13, and forged Q(sqrt(-5))).
+The 2026-12-29 32/32 run (`52617638809..52617755882`) is VACUOUS and retracted in STATUS.md (45).
+Use `flag=4` (or `idealred` + FB-smoothness check) and include a forged-clgp negative self-test!
+
 DELTA ONLY. No git/Lean/heavy run by this script; it plans, emits GP
 shard files, prints dispatch commands, and aggregates shard logs.
 Building/emitting authorises nothing; dispatch is main/Jason-gated.
