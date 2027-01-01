@@ -1,0 +1,61 @@
+'Wall2OddPrimeSelmerTie.legendreChar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2OddPrimeSelmerTie.legendreChar_mul_eq_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2OddPrimeSelmerTie.legendreChar_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2OddPrimeSelmerTie.legendreChar_eq_one_iff_isSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2OddPrimeSelmerTie.legendreChar_eq_one_iff_isSquare_units' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wall2OddPrimeSelmerTie.legendreChar_eq_of_eq_mul_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2OddPrimeSelmerTie.legendreChar_eq_one_iff_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2OddPrimeSelmerTie.legendreChar_eq_one_iff_pow_units' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2OddPrimeSelmerTie.legendreChar_eq_ofAdd_one_iff_pow_eq_neg_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wall2OddPrimeSelmerTie.testBit_xorMaskAux_zmod2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2OddPrimeSelmerTie.xorMaskAux_lt_pow_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2OddPrimeSelmerTie.checkRangeAll_sound' depends on axioms: [propext, Quot.sound]
+'Wall2OddPrimeSelmerTie.legendreBit_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2OddPrimeSelmerTie.legendreBit_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2OddPrimeSelmerTie.legendreBit_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2OddPrimeSelmerTie.legendreBit_prod_zmod2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2OddPrimeSelmerTie.basisProd_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2OddPrimeSelmerTie.survives_p2_of_tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2OddPrimeSelmerTie.survives_odd_of_tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2OddPrimeSelmerTie.survives_all_certs_of_selmer_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2OddPrimeSelmerTie.descent_class_eq_one_or_d0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2OddPrimeSelmerTie.descent_class_eq_d0_of_four_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2OddPrimeSelmerTie.residueLegendreSig' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2OddPrimeSelmerTie.toAdd_residueLegendreSig_eq_legendreBit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wall2OddPrimeSelmerTie.toAdd_residueLegendreSig_eq_one_iff_not_isSquare' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wall2OddPrimeSelmerTie.residueLegendreSig_eq_one_of_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2OddPrimeSelmerTie.residueLegendreSig_eq_of_eq_mul_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2OddPrimeSelmerTie.residueLegendreSig_eq_one_iff_forall_isSquare' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wall2OddPrimeSelmerTie.legendreBit_unit_eq_decide_not_isSquare' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wall2OddPrimeSelmerTie.mkOddPrimeLocalTie_of_residue_norms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2OddPrimeSelmerTie.oddPrime_survives_of_descent_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2OddPrimeSelmerTie.matMul_eq_zero_of_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2OddPrimeSelmerTie.matMul_eq_one_of_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2OddPrimeSelmerTie.matBLAddPM_eq_one_of_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2OddPrimeSelmerTie.mulVec_eq_zero_of_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2OddPrimeSelmerTie.mulVec_eq_of_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2OddPrimeSelmerTie.bitVecZ2_ne_zero_of_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2OddPrimeSelmerTie.SelmerCert.ofBitmasks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2OddPrimeSelmerTie.SelmerCert.ker_eq_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2OddPrimeSelmerTie.SelmerCert.finrank_ker_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2OddPrimeSelmerTie.SelmerCert.ker_eq_span_d0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2OddPrimeSelmerTie.SelmerCert.finrank_selmer2_le_of_selEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wall2OddPrimeSelmerTie.natOfZMod2Vec_lt_two_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2OddPrimeSelmerTie.testBit_natOfZMod2Vec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2OddPrimeSelmerTie.mkSelmerBasisTie_of_cl_trivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2OddPrimeSelmerTie.concrete_descent_eq_d0_of_four_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT=0
