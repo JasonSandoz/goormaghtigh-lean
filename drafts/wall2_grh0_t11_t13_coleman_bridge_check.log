@@ -1,0 +1,113 @@
+'Wall2GRH0T11T13ColemanBridge.one_add_X_mul_invSqrtSeries_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2GRH0T11T13ColemanBridge.fSeriesG_mul_sPosG_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2GRH0T11T13ColemanBridge.fSeriesG_mul_sNegG_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2GRH0T11T13ColemanBridge.omegaPosG_zero_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2GRH0T11T13ColemanBridge.omegaPosG_pos_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2GRH0T11T13ColemanBridge.two_mul_omegaPosG_zero_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2GRH0T11T13ColemanBridge.disk_dichotomy_of_norm_sub_sq_lt_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wall2GRH0T11T13ColemanBridge.uniformizerP_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2GRH0T11T13ColemanBridge.u_eq_u0_of_uniformizerP_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2GRH0T11T13ColemanBridge.F_tiny_eq_zero_of_tinyIntegral_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wall2GRH0T11T13ColemanBridge.tinyIntegral_finset_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2GRH0T11T13ColemanBridge.R_tiny_eq_p_mul_divP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2GRH0T11T13ColemanBridge.p_sq_dvd_p_mul_R_tiny' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2GRH0T11T13ColemanBridge.F_shift_cast_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2GRH0T11T13ColemanBridge.F_shift_eq_zero_of_add_tinyIntegral_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wall2GRH0T11T13ColemanBridge.F_shift_eq_p_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2GRH0T11T13ColemanBridge.neg_F_shift_eq_p_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2GRH0T11T13ColemanBridge.geomCurveQ_disk_dichotomy_of_int' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wall2GRH0T11T13ColemanBridge.dvd_det2_sub' depends on axioms: [propext, Quot.sound]
+'Wall2GRH0T11T13ColemanBridge.dvd_det4_sub' depends on axioms: [propext, Quot.sound]
+'Wall2GRH0T11T13ColemanBridge.annihilates_2_all_of_finite_index' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wall2GRH0T11T13ColemanBridge.strassmann_no_zero_val1_deriv_dvd_p' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wall2GRH0T11T13ColemanBridge.f11Q_eq_geomCurveQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2GRH0T11T13ColemanBridge.t11_goormaghtigh_to_C11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2GRH0T11T13ColemanBridge.t11_D3_on_C11' depends on axioms: [propext]
+'Wall2GRH0T11T13ColemanBridge.t11_D7_on_C11' depends on axioms: [propext]
+'Wall2GRH0T11T13ColemanBridge.t11_lll11_on_C11' depends on axioms: [propext, Quot.sound]
+'Wall2GRH0T11T13ColemanBridge.f11Q_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2GRH0T11T13ColemanBridge.t11_orbit_orders_dvd_card' depends on axioms: [propext]
+'Wall2GRH0T11T13ColemanBridge.t11AffinePts7_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2GRH0T11T13ColemanBridge.t11_known_reduction_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2GRH0T11T13ColemanBridge.t11_reduction_u_mod7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2GRH0T11T13ColemanBridge.t11_minor_v7_eq_4' depends on axioms: [propext, Quot.sound]
+'Wall2GRH0T11T13ColemanBridge.t11_minor_det_ne_zero_of_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2GRH0T11T13ColemanBridge.t11_ortho_mod_7_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2GRH0T11T13ColemanBridge.t11_unit_w1_0_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2GRH0T11T13ColemanBridge.t11_unit_w6_9_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2GRH0T11T13ColemanBridge.t11_disk1_w4_unit_and_deriv' depends on axioms: [propext, Quot.sound]
+'Wall2GRH0T11T13ColemanBridge.t11_disk2_w1_unit_and_deriv' depends on axioms: [propext, Quot.sound]
+'Wall2GRH0T11T13ColemanBridge.t11_det_disk3_v7_eq_1' depends on axioms: [propext, Quot.sound]
+'Wall2GRH0T11T13ColemanBridge.t11_det_disk3_of_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2GRH0T11T13ColemanBridge.t11_det_disk4_v7_eq_1' depends on axioms: [propext, Quot.sound]
+'Wall2GRH0T11T13ColemanBridge.t11_det_disk4_of_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2GRH0T11T13ColemanBridge.t11_p7_disk0_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2GRH0T11T13ColemanBridge.t11_p7_disk1_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2GRH0T11T13ColemanBridge.t11_p7_disk2_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2GRH0T11T13ColemanBridge.t11_p7_disk3_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2GRH0T11T13ColemanBridge.t11_p7_disk4_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2GRH0T11T13ColemanBridge.diskAff11_7_ne_inf_of_norm_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wall2GRH0T11T13ColemanBridge.u_eq_zero_of_w_pos11_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2GRH0T11T13ColemanBridge.u_eq_zero_of_w_neg11_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2GRH0T11T13ColemanBridge.omega11_pos_eval_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2GRH0T11T13ColemanBridge.omega11_neg_eval_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2GRH0T11T13ColemanBridge.T11MinimalAGInterfaceP7.toColemanCertP7' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wall2GRH0T11T13ColemanBridge.t11_p7_C11_affine_u_eq_zero_of_minimal_ag' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wall2GRH0T11T13ColemanBridge.t11_p7_no_pos_goormaghtigh_of_minimal_ag' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wall2GRH0T11T13ColemanBridge.t11_p7_no_raw_of_minimal_ag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2GRH0T11T13ColemanBridge.f13Q_eq_geomCurveQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2GRH0T11T13ColemanBridge.t13_goormaghtigh_to_C13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2GRH0T11T13ColemanBridge.f13Q_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2GRH0T11T13ColemanBridge.t13_orbit_orders_dvd_card' depends on axioms: [propext]
+'Wall2GRH0T11T13ColemanBridge.t13AffinePts7_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2GRH0T11T13ColemanBridge.t13_known_reduction_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2GRH0T11T13ColemanBridge.t13_reduction_u_mod7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2GRH0T11T13ColemanBridge.t13_minor_v7_eq_2' depends on axioms: [propext, Quot.sound]
+'Wall2GRH0T11T13ColemanBridge.t13_minor_det_ne_zero_of_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2GRH0T11T13ColemanBridge.t13_ortho_mod_7_4' depends on axioms: [propext]
+'Wall2GRH0T11T13ColemanBridge.t13_unit_w2_0_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2GRH0T11T13ColemanBridge.t13_unit_w2_0_of_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2GRH0T11T13ColemanBridge.t13_det_d3_of_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2GRH0T11T13ColemanBridge.t13_p7_disk0_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2GRH0T11T13ColemanBridge.t13_p7_d1_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2GRH0T11T13ColemanBridge.t13_p7_d3_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2GRH0T11T13ColemanBridge.t13_p7_weierstrass_norm_v' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2GRH0T11T13ColemanBridge.diskAff13_7_ne_inf_of_norm_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wall2GRH0T11T13ColemanBridge.u_eq_zero_of_w_pos13_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2GRH0T11T13ColemanBridge.u_eq_zero_of_w_neg13_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2GRH0T11T13ColemanBridge.v_eq_zero_of_w_W6_13_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2GRH0T11T13ColemanBridge.omega13_pos_eval_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2GRH0T11T13ColemanBridge.omega13_neg_eval_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2GRH0T11T13ColemanBridge.T13MinimalAGInterfaceP7.toColemanCertP7' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wall2GRH0T11T13ColemanBridge.t13_p7_C13_affine_u_eq_zero_of_minimal_ag' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wall2GRH0T11T13ColemanBridge.t13_p7_no_pos_goormaghtigh_of_minimal_ag' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wall2GRH0T11T13ColemanBridge.t13_p7_no_raw_of_minimal_ag' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT=0

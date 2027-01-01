@@ -1,6 +1,16 @@
 /-
-  Wall 2 concrete t = 12, 13, 14 Chabauty-Coleman certificates (all GRH=1)
+  Wall 2 concrete t = 12, 13, 14 Chabauty-Coleman certificates
   (`namespace Wall2T12T13T14ColemanCert`).
+
+  Honesty labels:
+  - `t = 12`: `GRH=1` (`t12_selmer certify=0`).
+  - `t = 13`: `GRH=0` via `drafts/poitou_d2_t13_grh0_aggregate.log`
+    (`32/32` GHA shards, `MARGIN = +0.187551`, `bad = 0`, paired with
+    `drafts/delta_unit_legendre_c13_20261220.log`, `dunit_hi=0`, `EXIT:0`,
+    proving `2 ∤ h_{K_13}` unconditionally). The earlier local
+    `drafts/t13_coleman_pari.log` conservatively prints `GRH=1 (c13_selmer certify=0)`.
+  - `t = 14`: `GRH=1` (Stoll Thm 2.1 `Gamma=<D0>`: `t14_selmer_fast_v3 cond1=1 isoUsed=0`
+    + `stoll_q_t14 cond2=1`).
 
   Standalone, Mathlib-only Lean 4 formalization.
   Zero `sorry`, zero warnings, strictly standard axioms (`propext`, `Classical.choice`, `Quot.sound`).
@@ -592,7 +602,7 @@ theorem t12_no_pos_goormaghtigh_of_cert_p5 (cert : T12ColemanCertP5)
   norm_num at this
 
 
-/-! ### Section for `t13` (`C_13`, genus 12, rank 2, `p = 7`, GRH=1 (c13_selmer certify=0, curve_B 2/3)) -/
+/-! ### Section for `t13` (`C_13`, genus 12, rank 2, `p = 7`, `GRH=0` via `drafts/poitou_d2_t13_grh0_aggregate.log` + `drafts/delta_unit_legendre_c13_20261220.log`, curve_B 2/3) -/
 
 def t13_fcoeffs : List ℤ := [281474976710656, 281474976710656, 70368744177664, 17592186044416, 4398046511104, 1099511627776, 274877906944, 68719476736, 17179869184, 4294967296, 1073741824, 268435456, 67108864, 16777216, 4194304, 1048576, 262144, 65536, 16384, 4096, 1024, 256, 64, 16, 4, 1]
 def t13Mod (u : ZMod 7) : ZMod 7 := evalMod 7 t13_fcoeffs u
@@ -643,7 +653,7 @@ theorem t13_det_d3_int : ¬ ((7 : ℤ) ∣ ((2 : ℤ) * 2 - (0 : ℤ) * 5)) := b
 
 inductive T13Disk7 | inf | zeroPos | zeroNeg | W6 | d1Pos | d1Neg | d3Pos | d3Neg deriving DecidableEq
 
-/-- Minimal explicit obligations for `t13` (`C_13`, genus 12, rank 2, `p = 7`, GRH=1 (c13_selmer certify=0, curve_B 2/3)).
+/-- Minimal explicit obligations for `t13` (`C_13`, genus 12, rank 2, `p = 7`, `GRH=0` via `drafts/poitou_d2_t13_grh0_aggregate.log` + `drafts/delta_unit_legendre_c13_20261220.log`, curve_B 2/3).
     Full finite-index MW-rank `2` closure. -/
 structure T13ColemanCertP7 where
   J : Type*

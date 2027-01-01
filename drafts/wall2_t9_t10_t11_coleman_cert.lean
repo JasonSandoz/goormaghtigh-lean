@@ -14,11 +14,19 @@
         `(3, ±2)` and `(4, ±2)` via 2-diff Strassmann det on `(w1, w2)` with `v_5(det)=1`).
   - **`t = 10`** (`C_10 : v^2 = f_10(u)`, genus 9, rank 2, `p = 5`,
     `drafts/t10_coleman_pari.{gp,log}`):
-      * **Honesty label**: **`GRH=1`** (`t10_selmer certify=0`).
+      * **Honesty label**: `GRH=0` via `drafts/poitou_d2_t10_grh0_aggregate.log`
+        (`16/16` shards: 14 GHA + local s03/s09, `MARGIN = +0.317007`, `bad = 0`,
+        paired with `drafts/delta_unit_legendre_t10_20261220.log`, `dunit_hi=0`,
+        `EXIT:0`, proving `2 ∤ h_{K_10}` unconditionally). The earlier local
+        `t10_coleman_pari.log` conservatively prints `GRH=1 (t10_selmer certify=0)`.
       * All 3 residue disks of `C_10(F_5)` closed (`∞`, `(0, ±4^9)` simple zeros via `w7`).
   - **`t = 11`** (`C_11 : v^2 = f_11(u)`, genus 10, rank 4, `p = 7`,
     `drafts/t11_coleman_pari.{gp,log}`):
-      * **Honesty label**: **`GRH=1`** (`t11_selmer certify=0`).
+      * **Honesty label**: `GRH=0` via `drafts/poitou_d2_t11_grh0_aggregate.log`
+        (`80/80` GHA shards, `MARGIN = +0.128845`, `bad = 0`, paired with
+        `drafts/delta_unit_legendre_t11_20261220.log`, `dunit_hi=0`, `EXIT:0`,
+        proving `2 ∤ h_{K_11}` unconditionally). The earlier local
+        `t11_coleman_pari.log` conservatively prints `GRH=1 (t11_selmer certify=0)`.
       * All 11 residue disks of `C_11(F_7)` closed (`∞`, `(0, ±4^10)` simple zeros,
         `(1, ±3)` via single `w4` with `v_7(I)=1, v_7(d)≥1`, `(2, ±3)` via single `w1`
         with `v_7(I)=1, v_7(d)≥1`, `(3, ±1)` and `(4, ±3)` via 2-diff det `(w1, w2)`).
@@ -741,11 +749,15 @@ theorem t9_no_raw_of_cert_p5 (cert : T9ColemanCertP5)
     {x y : ℕ} (hy : 2 ≤ y) (h : (y - 1) * (x ^ 2 + x + 1) = y ^ 18 - 1) : False :=
   no_t9_raw_of_C9_affine (C9_affine_u_eq_zero_of_cert_p5 cert) hy h
 
-/-! ### Section 3: `t = 10` (`C_10`, genus 9, rank 2, `p = 5`, **`GRH=1`**)
+/-! ### Section 3: `t = 10` (`C_10`, genus 9, rank 2, `p = 5`, `GRH=0`)
 
 Honesty note:
-- **`GRH=1` (`t10_selmer certify=0`)**: the rank-≤-2 upper bound used by
-  `T10ColemanCertP5.finite_index` is currently GRH-conditional.
+- **`GRH=0`**: `2 ∤ h_{K_10}` is certified unconditionally via
+  `drafts/poitou_d2_t10_grh0_aggregate.log` (`16/16` shards: 14 GHA + local s03/s09,
+  `MARGIN = +0.317007`, `bad = 0`), paired with
+  `drafts/delta_unit_legendre_t10_20261220.log` (`dunit_hi=0`, `EXIT:0`).
+  The earlier local `drafts/t10_coleman_pari.log` conservatively prints
+  `GRH=1 (t10_selmer certify=0)`.
 -/
 
 def f10 (u : ℤ) : ℤ :=
@@ -948,7 +960,7 @@ theorem t10_unit_w7_0_of_congr {c : ℤ_[5]}
 /-- All 3 residue disks of `C_10(F_5)`. -/
 inductive T10Disk5 | inf | zeroPos | zeroNeg deriving DecidableEq
 
-/-- Minimal explicit obligations for `t = 10` (genus 9, rank 2, `p = 5`, **`GRH=1`**). -/
+/-- Minimal explicit obligations for `t = 10` (genus 9, rank 2, `p = 5`, `GRH=0` via `drafts/poitou_d2_t10_grh0_aggregate.log` + `drafts/delta_unit_legendre_t10_20261220.log`). -/
 structure T10ColemanCertP5 where
   J : Type*
   [instAddCommGroup : AddCommGroup J]
@@ -1015,11 +1027,15 @@ theorem t10_no_raw_of_cert_p5 (cert : T10ColemanCertP5)
     {x y : ℕ} (hy : 2 ≤ y) (h : (y - 1) * (x ^ 2 + x + 1) = y ^ 20 - 1) : False :=
   no_t10_raw_of_C10_affine (C10_affine_u_eq_zero_of_cert_p5 cert) hy h
 
-/-! ### Section 4: `t = 11` (`C_11`, genus 10, rank 4, `p = 7`, **`GRH=1`**)
+/-! ### Section 4: `t = 11` (`C_11`, genus 10, rank 4, `p = 7`, `GRH=0`)
 
 Honesty note:
-- **`GRH=1` (`t11_selmer certify=0`)**: the rank-≤-4 upper bound used by
-  `T11ColemanCertP7.finite_index` is currently GRH-conditional.
+- **`GRH=0`**: `2 ∤ h_{K_11}` is certified unconditionally via
+  `drafts/poitou_d2_t11_grh0_aggregate.log` (`80/80` GHA shards,
+  `MARGIN = +0.128845`, `bad = 0`), paired with
+  `drafts/delta_unit_legendre_t11_20261220.log` (`dunit_hi=0`, `EXIT:0`).
+  The earlier local `drafts/t11_coleman_pari.log` conservatively prints
+  `GRH=1 (t11_selmer certify=0)`.
 -/
 
 def f11 (u : ℤ) : ℤ :=
@@ -1320,7 +1336,7 @@ inductive T11Disk7
   | fourPos  | fourNeg
   deriving DecidableEq
 
-/-- Minimal explicit obligations for `t = 11` (genus 10, rank 4, `p = 7`, **`GRH=1`**). -/
+/-- Minimal explicit obligations for `t = 11` (genus 10, rank 4, `p = 7`, `GRH=0` via `drafts/poitou_d2_t11_grh0_aggregate.log` + `drafts/delta_unit_legendre_t11_20261220.log`). -/
 structure T11ColemanCertP7 where
   J : Type*
   [instAddCommGroup : AddCommGroup J]
