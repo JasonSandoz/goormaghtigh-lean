@@ -1,0 +1,63 @@
+'Wall2Padic2ConcreteTie.gPoly_eval₂_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2Padic2ConcreteTie.z_pow_eq_neg_four_geom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2Padic2ConcreteTie.z_geom_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2Padic2ConcreteTie.z_pow_mul_z_add_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2Padic2ConcreteTie.one_sub_four_div_z_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2Padic2ConcreteTie.root_val_eq_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2Padic2ConcreteTie.geom_val_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2Padic2ConcreteTie.geom_sub_one_val_ge_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2Padic2ConcreteTie.pi_val_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2Padic2ConcreteTie.pi_pow_eq_two_mul_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2Padic2ConcreteTie.piUnit_val_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2Padic2ConcreteTie.pi_sq_eq_neg_z_div_geom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2Padic2ConcreteTie.neg_z_eq_pi_sq_mul_geom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2Padic2ConcreteTie.neg_z_eq_sq_mul_d0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2Padic2ConcreteTie.d0El_val_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2Padic2ConcreteTie.d0El_sub_one_val_ge_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2Padic2ConcreteTie.one_sub_two_z_sub_one_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2Padic2ConcreteTie.one_sub_two_z_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2Padic2ConcreteTie.four_div_z_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2Padic2ConcreteTie.five_val_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2Padic2ConcreteTie.one_sub_four_div_z_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2Padic2ConcreteTie.five_mul_one_sub_four_div_z_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2Padic2ConcreteTie.five_mul_one_sub_four_div_z_sub_one_val' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wall2Padic2ConcreteTie.isSquare_one_add_four_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2Padic2ConcreteTie.isSquare_unit_one_add_four_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2Padic2ConcreteTie.padicInt_isSquare_one_add_eight_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2Padic2ConcreteTie.padicInt_exists_unit_sq_one_add_eight_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wall2Padic2ConcreteTie.RamifiedQ2Ctx.isSquare_of_val_sub_one_ge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wall2Padic2ConcreteTie.RamifiedQ2Ctx.henselSubgroup_le_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2Padic2ConcreteTie.RamifiedQ2Ctx.henselSubgroup_mem_U1_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wall2Padic2ConcreteTie.RamifiedQ2Ctx.u1Basis_spans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2Padic2ConcreteTie.RamifiedQ2Ctx.u1_sq_val_sub_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2Padic2ConcreteTie.RamifiedQ2Ctx.u1Basis_lin_indep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2Padic2ConcreteTie.RamifiedQ2Ctx.u1ModSqEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2Padic2ConcreteTie.RamifiedQ2Ctx.sig2Concrete_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2Padic2ConcreteTie.RamifiedQ2Ctx.sig2Concrete_eq_one_of_hensel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wall2Padic2ConcreteTie.RamifiedQ2Ctx.sig2Concrete_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2Padic2ConcreteTie.RamifiedQ2Ctx.sig2Concrete_fiveU' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2Padic2ConcreteTie.RamifiedQ2Ctx.disk0_four_dvd_sq_class' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wall2Padic2ConcreteTie.RamifiedQ2Ctx.disk0_two_mod_four_sq_class' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wall2Padic2ConcreteTie.RamifiedQ2Ctx.inf_k_ge_four_sq_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2Padic2ConcreteTie.RamifiedQ2Ctx.inf_k_eq_two_sq_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2Padic2ConcreteTie.RamifiedQ2Ctx.ct_q2_four_class_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2Padic2ConcreteTie.ct_q2_inf_classification_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2Padic2ConcreteTie.testBit_sigToNat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2Padic2ConcreteTie.mkP2LocalTie_of_q2_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2Padic2ConcreteTie.mkP2LocalTie_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2Padic2ConcreteTie.four_class_allowed_implies_h4' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT=0
