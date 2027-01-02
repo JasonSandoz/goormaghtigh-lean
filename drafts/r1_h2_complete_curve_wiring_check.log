@@ -1,0 +1,84 @@
+# Check Log: drafts/r1_h2_complete_curve_wiring.lean
+# Date: 2027-01-02T17:42:37Z
+# Repo: /home/antigravity/JasonSandoz/goormaghtigh-lean (HEAD 6e10545)
+# Workspace: /home/antigravity/h2-spectral-ws
+# Lean version: Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+
+## Honesty Status
+- R1.H2: OPEN (closes = 0)
+- GRH=0 curve scoreboard: 11/17 (t=3..11, 13, 19 are GRH=0; t=12, 14..18 are honestly GRH=1)
+- D12LocalGlobalBridge.D12FixedIntervalSpectralInequality: OPEN
+- t19b (Branch B, y % 12 = 8): leaf T19BranchBNoSol (already discharged GRH=0 across 49 shards in drafts/t19_branchB_agg_grh0.lean / t19_branchB_agg_grh0_gha.log for 2001 <= y <= 104_200_000_000_000 given the t19 Branch B spectral bound)
+
+## Reproducible .olean Build Commands (Cwd: /home/antigravity/h2-spectral-ws)
+LP="/tmp/h2_master_olean:$(lake env printenv LEAN_PATH)"
+for mod in wall2_t19a_coleman_cert r1_h2_master_assembly d12_local_global_bridge wall2_t3_global_bridge_p13 wall2_grh0_t4_t7_coleman_bridge wall2_grh0_t8_t10_coleman_bridge wall2_grh0_t11_t13_coleman_bridge wall2_t12_t14_coleman_bridge wall2_t15_t16_coleman_bridge wall2_t17_t18_coleman_bridge; do
+  LEAN_PATH="$LP" lake env lean -R /home/antigravity/JasonSandoz/goormaghtigh-lean/drafts -o "/tmp/h2_master_olean/${mod}.olean" "/home/antigravity/JasonSandoz/goormaghtigh-lean/drafts/${mod}.lean"
+done
+
+## Newly Built .olean Files (all EXIT=0)
+-rw-r--r-- 1 antigravity antigravity 5.2M Jan  2 17:37 /tmp/h2_master_olean/d12_local_global_bridge.olean
+-rw-r--r-- 1 antigravity antigravity 7.2M Jan  2 17:39 /tmp/h2_master_olean/r1_h2_master_assembly.olean
+-rw-r--r-- 1 antigravity antigravity  13M Jan  2 17:39 /tmp/h2_master_olean/wall2_grh0_t11_t13_coleman_bridge.olean
+-rw-r--r-- 1 antigravity antigravity 8.8M Jan  2 17:38 /tmp/h2_master_olean/wall2_grh0_t4_t7_coleman_bridge.olean
+-rw-r--r-- 1 antigravity antigravity  12M Jan  2 17:39 /tmp/h2_master_olean/wall2_grh0_t8_t10_coleman_bridge.olean
+-rw-r--r-- 1 antigravity antigravity  12M Jan  2 17:40 /tmp/h2_master_olean/wall2_t12_t14_coleman_bridge.olean
+-rw-r--r-- 1 antigravity antigravity  14M Jan  2 17:41 /tmp/h2_master_olean/wall2_t15_t16_coleman_bridge.olean
+-rw-r--r-- 1 antigravity antigravity  19M Jan  2 17:41 /tmp/h2_master_olean/wall2_t17_t18_coleman_bridge.olean
+-rw-r--r-- 1 antigravity antigravity 4.7M Jan  2 17:37 /tmp/h2_master_olean/wall2_t19a_coleman_cert.olean
+-rw-r--r-- 1 antigravity antigravity 4.3M Jan  2 17:37 /tmp/h2_master_olean/wall2_t3_global_bridge_p13.olean
+
+## Pre-existing .olean Files in /tmp/h2_master_olean/
+-rw-r--r-- 1 antigravity antigravity 4.2M Jan  1 22:06 /tmp/h2_master_olean/d12_spectral_core.olean
+-rw-r--r-- 1 antigravity antigravity  11M Jan  1 22:06 /tmp/h2_master_olean/h2_t20_t21_finite.olean
+-rw-r--r-- 1 antigravity antigravity 305K Jan  1 22:02 /tmp/h2_master_olean/h2_t22_y4096_ext.olean
+-rw-r--r-- 1 antigravity antigravity  70M Jan  2 03:26 /tmp/h2_master_olean/r1_h2_pronic_inline.olean
+-rw-r--r-- 1 antigravity antigravity  13M Jan  1 22:06 /tmp/h2_master_olean/r1_h2_single_file.olean
+-rw-r--r-- 1 antigravity antigravity  12M Jan  1 22:08 /tmp/h2_master_olean/t14_t18_d12_sieve_closed.olean
+
+## Reproducible Check Command (Cwd: /home/antigravity/h2-spectral-ws)
+LEAN_PATH="/tmp/h2_master_olean:$(lake env printenv LEAN_PATH)" lake env lean /home/antigravity/JasonSandoz/goormaghtigh-lean/drafts/r1_h2_complete_curve_wiring.lean 2>&1; echo "EXIT=$?"
+
+## Lean Check Output (#print axioms + EXIT)
+'R1H2CompleteCurveWiring.sum_range_eq_of_mul_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R1H2CompleteCurveWiring.no_raw_t3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R1H2CompleteCurveWiring.no_raw_t4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R1H2CompleteCurveWiring.no_raw_t5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R1H2CompleteCurveWiring.no_raw_t6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R1H2CompleteCurveWiring.no_raw_t7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R1H2CompleteCurveWiring.no_raw_t8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R1H2CompleteCurveWiring.no_raw_t9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R1H2CompleteCurveWiring.no_raw_t10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R1H2CompleteCurveWiring.no_raw_t11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R1H2CompleteCurveWiring.no_raw_t12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R1H2CompleteCurveWiring.no_raw_t13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R1H2CompleteCurveWiring.no_raw_t14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R1H2CompleteCurveWiring.no_raw_t15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R1H2CompleteCurveWiring.no_raw_t16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R1H2CompleteCurveWiring.no_raw_t17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R1H2CompleteCurveWiring.no_raw_t18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R1H2CompleteCurveWiring.no_raw_t19a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R1H2CompleteCurveWiring.ReducedCurvesMinimalAG.ofAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R1H2CompleteCurveWiring.curveChabautyHyp_of_all_minimal_ag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R1H2CompleteCurveWiring.r1_h2_of_hg_and_all_minimal_ag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R1H2CompleteCurveWiring.d12GlobalSpectralBound_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R1H2CompleteCurveWiring.reducedCurveChabautyHyp_of_reduced_minimal_ag' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'R1H2CompleteCurveWiring.r1_h2_of_hg_d12_and_reduced_minimal_ag' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EXIT=0
+
+## Hygiene & Counts Summary
+lines=422
+theorems=23
+defs=1
+abbrevs=1
+structures=2
+print_axioms=24
+errors=0
+warnings=0
+banned_keywords=0
+axioms_union={propext, Classical.choice, Quot.sound}
+EXIT=0
