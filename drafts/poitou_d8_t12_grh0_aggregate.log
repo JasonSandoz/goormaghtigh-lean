@@ -1,0 +1,61 @@
+# t=12 (K_12, deg 23, r1=1, r2=11) Poitou d=8 GRH=0 Rank-Bound Aggregate Log
+#
+# === HONESTY BANNER (READ CAREFULLY) ===
+# R1.H2 status: OPEN
+# GRH=0 scoreboard: 11/17 (UNCHANGED by this run)
+# PROVED (GRH=0, modulo Lean-side analytic bridge):
+#   Poitou d=8 => h_{K_12} <= 7 => delta_class(K_12) <= 2 = slack => rk J_12(Q) <= 9 < 11 = g.
+# NOT PROVED:
+#   - Does NOT prove 2 ∤ h_{K_12} (delta_class(K_12) = 0).
+#   - Does NOT upgrade t = 12 sigma / cond2 from GRH=1.
+# Formula note:
+#   Uses F(x) = g_cos(x, L) / cosh(x/2) matching drafts/poitou_d2_idealred_omp.c verbatim:
+#     LHS = 4 * sum_{pr principal, N(pr) <= B0, m >= 1, m*log(N pr) < 2L} (log(N pr) / (N(pr)^m + 1)) * g_cos(m*log(N pr), L).
+#   (Matches (log q / q^(m/2)) / cosh(m*log(q)/2) = 2 * log(q) / (q^m + 1).)
+#   Unproved even-m primes are NOT added (unlike d=2), since H_{K_12} need not have exponent 2.
+#   Verification: bnfisprincipal(bnf, pr, 1) (NEVER flag 0) + independent nf checks:
+#     (1) nfalgtobasis(nf, g) all integers, (2) |nfeltnorm(nf, g)| == N(pr), (3) idealval(nf, g, pr) >= 1.
+#   Hygiene: default(nbthreads, 1), parisize=256M, parisizemax=2G, < /dev/null, Q(sqrt(-5)) self-test.
+# =======================================
+
+## 1. Higher-d Poitou Formula Sanity Tests (plus Q(sqrt(-5)) self-test)
+  SANITY field=Q(sqrt(-15)) disc=-15 h_bnf=2 expect_h=2 L=6.00 B0=170000 princ_cnt=7742 bad=0 selftest_ok=1 LHS=4.4527150413 RHS_h=6.4484105459 RHS_h1=3.2061326694 RHS_d8=-0.8467146763 valid_le_h=1 rules_out_h1=1 rules_out_d8=1
+  SANITY field=Q(sqrt(-23)) disc=-23 h_bnf=3 expect_h=3 L=6.00 B0=170000 princ_cnt=5184 bad=0 selftest_ok=1 LHS=2.8130760430 RHS_h=3.6335766842 RHS_h1=2.0124377459 RHS_d8=-0.4192706615 valid_le_h=1 rules_out_h1=1 rules_out_d8=1
+  SANITY field=Q(sqrt(-21)) disc=-84 h_bnf=4 expect_h=4 L=10.00 B0=170000 princ_cnt=3851 bad=0 selftest_ok=1 LHS=3.8555368329 RHS_h=6.4119083953 RHS_h1=4.7907694570 RHS_d8=2.3590610496 valid_le_h=1 rules_out_h1=0 rules_out_d8=1
+  sanity_ok=1 elapsed_s=7.88
+  (Note: Q(sqrt(-21)) has LHS <= RHS_4 (valid) and LHS > RHS_8 (rules out d>=8); ruling out h=5 needs larger B0.)
+
+## 2. Parallel Single-Thread GP Shards: B0=1000000 L=25.400000 shards=4 pi(B0)=78498
+  plan shard=0 range=[2, 220063]
+  plan shard=1 range=[220064, 470299]
+  plan shard=2 range=[470300, 731219]
+  plan shard=3 range=[731220, 1000000]
+  [shard=0 wall=461.7s] RESULT poitou_d8_t12 lo=2 hi=220063 B0=1000000 L=25.400000 primes=19624 ideals_f1=19408 ideals_fge2=101 bad=0 selftest_ok=1 disc_ok=1 sum_g=9.665383814312711810 sum_g_qmleB0=9.664706063600520476 elapsed_ms=456581
+  [shard=1 wall=487.5s] RESULT poitou_d8_t12 lo=220064 hi=470299 B0=1000000 L=25.400000 primes=19625 ideals_f1=19752 ideals_fge2=0 bad=0 selftest_ok=1 disc_ok=1 sum_g=0.576776702463850051 sum_g_qmleB0=0.576775918887912892 elapsed_ms=482200
+  [shard=2 wall=494.6s] RESULT poitou_d8_t12 lo=470300 hi=731219 B0=1000000 L=25.400000 primes=19624 ideals_f1=19746 ideals_fge2=0 bad=0 selftest_ok=1 disc_ok=1 sum_g=0.326995086437310063 sum_g_qmleB0=0.326994869395191883 elapsed_ms=489433
+  [shard=3 wall=494.9s] RESULT poitou_d8_t12 lo=731220 hi=1000000 B0=1000000 L=25.400000 primes=19625 ideals_f1=19589 ideals_fge2=0 bad=0 selftest_ok=1 disc_ok=1 sum_g=0.225757897601583513 sum_g_qmleB0=0.225757801546344937 elapsed_ms=489874
+  shard_wall_sec=494.9 shard_cpu_sec=1918.1 partition_ok=1
+
+## 3. Aggregate Poitou d=8 Inequality (t=12, n=23, r1=1, r2=11, d=8)
+  |d_K| = 2859857208793113001143831148670056952575819776  log|d_K| = 104.667100881322014
+  range = [2, 1000000]  B0_le_expL = True  B0_le_exp2L = True  L = 25.400000
+  primes = 78498  ideals_f1 = 78495  ideals_fge2 = 101  total_ideals = 78596  bad = 0
+  sum_g (m>=1, m*log(q)<2L) = 10.794913500815455976
+  sum_g_qmleB0 (q^m<=B0)    = 10.794234653429970905
+  LHS        = 4 * sum_g        = 43.179654003261824
+  LHS_qmleB0 = 4 * sum_g_qmleB0 = 43.176938613719884
+  RHS        = D0(32.1775829083) + H(0.1833847029) + pole_d8(10.2942322581) = 42.655199869267548
+  MARGIN        = LHS - RHS        = +0.524454133994276
+  MARGIN_qmleB0 = LHS_qmleB0 - RHS = +0.521738744452335
+
+## 4. S_fin Check (descentPrimes=[2, 3, 131, 1093, 1677323, 30156950740058633], timeout=120s per prime)
+  SFIN p=2 ideals=1 ok=1 bad=0 selftest_ok=1 disc_ok=1 elapsed_ms=8 detail=1:23:1:1  (wall=3.16s, status=PASS)
+  SFIN p=3 ideals=5 ok=5 bad=0 selftest_ok=1 disc_ok=1 elapsed_ms=47 detail=1:2:1:1,1:3:1:1,2:3:1:1,2:3:1:1,2:3:1:1  (wall=3.74s, status=PASS)
+  SFIN p=131 ideals=5 ok=5 bad=0 selftest_ok=1 disc_ok=1 elapsed_ms=105 detail=1:1:1:1,1:2:1:1,2:1:1:1,4:1:1:1,14:1:1:1  (wall=4.05s, status=PASS)
+  SFIN p=1093 ideals=6 ok=6 bad=0 selftest_ok=1 disc_ok=1 elapsed_ms=142 detail=1:1:1:1,1:2:1:1,2:1:1:1,3:1:1:1,7:1:1:1,8:1:1:1  (wall=4.28s, status=PASS)
+  SFIN p=1677323 ideals=3 ok=3 bad=0 selftest_ok=1 disc_ok=1 elapsed_ms=90 detail=1:2:1:1,5:1:1:1,16:1:1:1  (wall=2.71s, status=PASS)
+  SFIN p=30156950740058633 ideals=7 ok=7 bad=0 selftest_ok=1 disc_ok=1 elapsed_ms=197 detail=1:1:1:1,1:1:1:1,1:2:1:1,2:1:1:1,3:1:1:1,7:1:1:1,7:1:1:1  (wall=3.02s, status=PASS)
+  S_fin summary: [(2, 'PASS'), (3, 'PASS'), (131, 'PASS'), (1093, 'PASS'), (1677323, 'PASS'), (30156950740058633, 'PASS')]
+
+## 5. Final Verdict (total_wall_sec=524.0)
+VERDICT: PASS (h_{K_12} <= 7 => delta_class(K_12) <= 2 = slack => rk J_12(Q) <= 9 < 11 = g, GRH=0; R1.H2 OPEN, GRH=0 scoreboard 11/17; does NOT prove 2 ∤ h_{K_12} or upgrade t=12 sigma/cond2)

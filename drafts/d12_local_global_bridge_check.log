@@ -1,0 +1,61 @@
+'D12LocalGlobalBridge.ZSqrt3.embPlus_eps_mul_embMinus_eps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D12LocalGlobalBridge.ZSqrt3.embPlus_eps_pow_mul_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D12LocalGlobalBridge.ZSqrt3.embPlus_eps_zpow_mul_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D12LocalGlobalBridge.ZSqrt3.norm_eps_zpow_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D12LocalGlobalBridge.ZSqrt3.embPlus_ofInt_eq_embMinus_ofInt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D12LocalGlobalBridge.ZSqrt3.symmetric_emb_log_avg_eps_zpow_invariant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'D12LocalGlobalBridge.SL2ZSqrt3.scaleEps_pow_mat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D12LocalGlobalBridge.SL2ZSqrt3.scaleEps_diag_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D12LocalGlobalBridge.d12Q_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D12LocalGlobalBridge.d12Q_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D12LocalGlobalBridge.d12Q_ge_eleven_twelfths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D12LocalGlobalBridge.d12Cm_gt_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D12LocalGlobalBridge.d12B_div_d12A_gt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D12LocalGlobalBridge.d12R_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D12LocalGlobalBridge.d12Y_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D12LocalGlobalBridge.d12Y_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D12LocalGlobalBridge.d12MSq_unit_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D12LocalGlobalBridge.symmetric_archHeight_eps_zpow_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D12LocalGlobalBridge.symmetric_archHeight_eq_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D12LocalGlobalBridge.y_primeFactors_eq_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D12LocalGlobalBridge.disjoint_two_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D12LocalGlobalBridge.disjoint_activeOdd_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D12LocalGlobalBridge.disjoint_activeOdd_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D12LocalGlobalBridge.disjoint_free_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D12LocalGlobalBridge.disjoint_free_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D12LocalGlobalBridge.disjoint_cusp_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D12LocalGlobalBridge.disjoint_cusp_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D12LocalGlobalBridge.disjoint_activeOdd_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D12LocalGlobalBridge.disjoint_activeOdd_cusp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D12LocalGlobalBridge.disjoint_free_cusp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D12LocalGlobalBridge.branchA_prime_classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D12LocalGlobalBridge.activeOdd_two_t_dvd_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D12LocalGlobalBridge.activeOdd_ndvd_S_and_C' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D12LocalGlobalBridge.activeOdd_d12Poly_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D12LocalGlobalBridge.activeOdd_d12Poly_at_sixth_root_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D12LocalGlobalBridge.freePrime_properties' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D12LocalGlobalBridge.freePrime_d12Poly_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D12LocalGlobalBridge.cuspPrime_properties' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D12LocalGlobalBridge.cuspPrime_d12Poly_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D12LocalGlobalBridge.cuspPrime_d12Poly_at_zero_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D12LocalGlobalBridge.wild_two_branchA_summary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D12LocalGlobalBridge.wild_three_branchA_summary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D12LocalGlobalBridge.D12LocalData.activeSum_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D12LocalGlobalBridge.canonicalD12LocalData_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D12LocalGlobalBridge.canonicalD12LocalData_arch_eq_symmetric_avg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'D12LocalGlobalBridge.d12GlobalSpectralBound_of_fixed_interval_ineq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'D12LocalGlobalBridge.d12GlobalSpectralBound_iff_fixed_interval_ineq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'D12LocalGlobalBridge.d12SpectralHyp_of_global_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D12LocalGlobalBridge.d12SpectralHyp_of_fixed_interval_ineq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D12LocalGlobalBridge.d12SpectralHyp_t14_to_t18_of_fixed_interval_ineq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EXIT=0
