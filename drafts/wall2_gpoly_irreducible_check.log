@@ -1,0 +1,27 @@
+'Wall2GPolyIrreducible.gPoly_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2GPolyIrreducible.gPoly_natDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2GPolyIrreducible.gPoly_monic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2GPolyIrreducible.gPoly_coeff_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2GPolyIrreducible.gPoly_geom_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2GPolyIrreducible.gPoly_eval_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2GPolyIrreducible.gPoly_irreducible_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2GPolyIrreducible.gPoly_irreducible_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2GPolyIrreducible.fieldKt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2GPolyIrreducible.kt_finrank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2GPolyIrreducible.zRoot_eval_gPoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2GPolyIrreducible.zRoot_pow_add_four_geom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2GPolyIrreducible.zRoot_pow_mul_add_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2GPolyIrreducible.zRoot_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2GPolyIrreducible.geomKt_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2GPolyIrreducible.d0Kt_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2GPolyIrreducible.gPoly_root_val_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2GPolyIrreducible.gPoly_ramification_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2GPolyIrreducible.gPoly_root_val_eq_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2GPolyIrreducible.gPoly_pi_val_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2GPolyIrreducible.kt_ramification_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2GPolyIrreducible.kt_pi_val_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m9.800s
+user	0m12.141s
+sys	0m4.259s
+EXIT=0

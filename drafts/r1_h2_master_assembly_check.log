@@ -1,108 +1,21 @@
-# R1.H2 Master Assembly Check Log (PENDING r1_h2_pronic_inline.olean)
-
-Date (UTC): 2027-01-02T03:20Z
-Repo: /home/antigravity/JasonSandoz/goormaghtigh-lean
-Branch: Goormaghtigh.goormaghtigh_conjecture.R1.H2 (HEAD 7b614cf)
-Workspace: /home/antigravity/h2-spectral-ws (Lean v4.34.1 + built Mathlib + OAI.NumberTheory.Beal.{Cyclic.*,Jets.*,Numerics})
-Target file: /home/antigravity/JasonSandoz/goormaghtigh-lean/drafts/r1_h2_master_assembly.lean (3,144 lines, 123,157 bytes)
-
-## Honesty Status
-- `R1.H2` remains **OPEN** (`closes = 0`).
-- `hg : OAI.NumberTheory.Beal.Cyclic.Global OAI.NumberTheory.Beal.Cyclic.Shape.Local` is taken as an explicit hypothesis here (discharged upstream in GHA `oai_full` run `51516417282` via `Lane132Assembly.hg_of_spectral`).
-- `D12GlobalSpectralBound` (on `t ∈ {14, 15, 16, 17, 18}`) remains **OPEN**.
-- `ReducedCurveChabautyHyp` / `CurveChabautyHyp` remain **OPEN**.
-- **Full end-to-end check status: PENDING `r1_h2_pronic_inline.olean`!**
-  - 5 of 6 prebuilt `.olean` dependencies are already present in `/tmp/h2_master_olean/`:
-    - `d12_spectral_core.olean` (4.2M)
-    - `h2_t20_t21_finite.olean` (11M)
-    - `h2_t22_y4096_ext.olean` (305K)
-    - `r1_h2_single_file.olean` (13M)
-    - `t14_t18_d12_sieve_closed.olean` (12M)
-  - The 6th dependency, `r1_h2_pronic_inline.olean` (from pinned `drafts/r1_h2_pronic_inline.lean`, 20,349 lines), is **still compiling** in pre-existing PID `1668599` (parent `lake` PID `1668533`, started `02:24` UTC):
-    `ELAPSED=56:13`, `TIME=05:02:58`, `RSS=5543656 KiB` (actively advancing on thread `1670314`, competing with `zimmert_k12_ben`).
-  - `drafts/r1_h2_pronic_inline.lean` itself was already checked cleanly on Dec 29 in `drafts/r1_h2_pronic_inline_check.log` (`EXIT=0`, `0` errors, `R1H2PronicInline.small_y_four_dvd` depends strictly on `[propext, Classical.choice, Quot.sound]`).
-
-## Reproducible Build Commands (once `r1_h2_pronic_inline.olean` finishes)
-```bash
+# Stub-free check of drafts/r1_h2_master_assembly.lean
+# Command: LEAN_PATH="/tmp/h2_master_olean:$(lake env printenv LEAN_PATH)" lake env lean /home/antigravity/JasonSandoz/goormaghtigh-lean/drafts/r1_h2_master_assembly.lean
 # Cwd: /home/antigravity/h2-spectral-ws
-# 1) Build r1_h2_pronic_inline.olean (currently running as PID 1668599):
-LEAN_PATH="/tmp/h2_master_olean:$(lake env printenv LEAN_PATH)" \
-  lake env lean -R /home/antigravity/JasonSandoz/goormaghtigh-lean/drafts \
-  -o /tmp/h2_master_olean/r1_h2_pronic_inline.olean \
-  /home/antigravity/JasonSandoz/goormaghtigh-lean/drafts/r1_h2_pronic_inline.lean
+# Date: 2027-01-02T16:42:56Z
 
-# 2) Check r1_h2_master_assembly.lean against all 6 real .olean modules:
-LEAN_PATH="/tmp/h2_master_olean:$(lake env printenv LEAN_PATH)" \
-  lake env lean /home/antigravity/JasonSandoz/goormaghtigh-lean/drafts/r1_h2_master_assembly.lean
-```
-
-## Fixes Applied to `drafts/r1_h2_master_assembly.lean`
-1. `repunit_sum_eq_of_rawSol` (line 2976): replaced `convert this using 1 <;> ring` (which produced an unused/unreachable tactic warning and `ring` failure info) with clean cast rewriting:
-   ```lean
-   have hZ := congrArg (fun m : ℕ => (m : ℤ)) h
-   rw [Nat.cast_mul, hcast, hcast2] at hZ
-   push_cast at hZ
-   exact hZ
-   ```
-2. `large_t_four_dvd_of_hg` (line 3012): changed `have hsol : SpectralAdapter.Sol := ...` to `let hsol : SpectralAdapter.Sol := ...` to preserve definitional equalities `hsol.y = s.y` and `hsol.t = s.t` across calls to `SpectralAdapter.{t_le_22, y_lt_1800000_of_t_eq_20_branchA, y_lt_12800_of_t_eq_21_branchA, t_le_21}`.
-
-## Static Hygiene Audit on `drafts/r1_h2_master_assembly.lean`
-- Total lines: 3,144
-- Bytes: 123,157
-- Declarations: 85 `theorem`, 21 `def`, 3 `structure`, 0 `lemma`, 0 `instance`
-- Banned keyword scan (`\b...\b` across entire file, including comments):
-  - `sorry`: 0
-  - `sorryAx`: 0
-  - `native_decide`: 0
-  - `admit`: 0
-  - `axiom`: 0
-  - `unsafe`: 0
-  - `partial`: 0
-  - `implemented_by`: 0
-  - `extern`: 0
-- `RawSol` compatibility verified field-for-field identical between:
-  - `GoormaghtighR1H2Single.RawSol` (`drafts/r1_h2_single_file.lean:3166`)
-  - `R1H2PronicInline.RawSol` (`drafts/r1_h2_pronic_inline.lean:20303`)
-
-## Dry-Run Check Output (Temporary `/tmp/h2_master_olean/master_dryrun.lean`)
-Identical to `drafts/r1_h2_master_assembly.lean` except replacing `import r1_h2_pronic_inline` with a 12-line stub for `R1H2PronicInline.{RawSol, small_y_four_dvd}` matching `drafts/r1_h2_pronic_inline.lean:20303-20325`. All other 5 `.olean` modules (`r1_h2_single_file`, `d12_spectral_core`, `t14_t18_d12_sieve_closed`, `h2_t20_t21_finite`, `h2_t22_y4096_ext`) and all `OAI.NumberTheory.Beal.*` + Mathlib modules were imported for real.
-
-Command:
-```bash
-LEAN_PATH="/tmp/h2_master_olean:$(lake env printenv LEAN_PATH)" \
-  lake env lean /tmp/h2_master_olean/master_dryrun.lean
-```
-Result: `EXIT=0`, `0` errors, `0` warnings (1 info message `Try this: ring_nf` from tactic fallback, no warning/error).
-
-Verbatim output:
-```
 Try this:
   [apply] ring_nf
   
   The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
     
   Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
-'R1H2MasterAssembly.small_y_four_dvd_discharged' depends on axioms: [propext, R1H2PronicInline.small_y_four_dvd]
+'R1H2MasterAssembly.small_y_four_dvd_discharged' depends on axioms: [propext, Classical.choice, Quot.sound]
 'R1H2MasterAssembly.repunit_sum_eq_of_rawSol' depends on axioms: [propext, Classical.choice, Quot.sound]
 'R1H2MasterAssembly.log_ge_of_gt_4096' depends on axioms: [propext, Classical.choice, Quot.sound]
 'R1H2MasterAssembly.large_t_four_dvd_of_hg' depends on axioms: [propext, Classical.choice, Quot.sound]
-'R1H2MasterAssembly.spectralPronicHyp_of_hg' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- R1H2PronicInline.small_y_four_dvd]
-'R1H2MasterAssembly.r1_h2_of_hg_and_curves' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- R1H2PronicInline.small_y_four_dvd]
+'R1H2MasterAssembly.spectralPronicHyp_of_hg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R1H2MasterAssembly.r1_h2_of_hg_and_curves' depends on axioms: [propext, Classical.choice, Quot.sound]
 'R1H2MasterAssembly.d12SpectralHyp_to_sieve' depends on axioms: [propext, Classical.choice, Quot.sound]
 'R1H2MasterAssembly.curveChabautyHyp_of_d12_and_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
-'R1H2MasterAssembly.r1_h2_of_hg_d12_and_reduced_curves' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- R1H2PronicInline.small_y_four_dvd]
+'R1H2MasterAssembly.r1_h2_of_hg_d12_and_reduced_curves' depends on axioms: [propext, Classical.choice, Quot.sound]
 EXIT=0
-```
-
-## Notes
-- In the dry-run above, `R1H2PronicInline.small_y_four_dvd` is the temporary stub axiom in `/tmp/h2_master_olean/master_dryrun.lean`. In the real `drafts/r1_h2_pronic_inline.lean`, `R1H2PronicInline.small_y_four_dvd` is already proved with axioms `[propext, Classical.choice, Quot.sound]` per `drafts/r1_h2_pronic_inline_check.log`.
-- Once PID `1668599` finishes writing `/tmp/h2_master_olean/r1_h2_pronic_inline.olean`, re-run step 2 above to replace this pending dry-run log with the final stub-free check output.

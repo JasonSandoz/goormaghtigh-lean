@@ -1,0 +1,41 @@
+'Wall2T12T19BetaTables.dvd_two_pow_v2Nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2T12T19BetaTables.RamifiedQ2Ctx.hensel_class_eq_of_checkSqWitness256' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wall2T12T19BetaTables.RamifiedQ2Ctx.hensel_class_eq_of_checkSqWitness256Half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wall2T12T19BetaTables.RamifiedQ2Ctx.basisProd2_class_eq_basisProdEl' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wall2T12T19BetaTables.RamifiedQ2Ctx.d0_class_eq_of_checkD0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2T12T19BetaTables.checkRangeAll_sound' depends on axioms: [propext, Quot.sound]
+'Wall2T12T19BetaTables.checkSlice_sound' depends on axioms: [propext, Quot.sound]
+'Wall2T12T19BetaTables.beta_class_t12_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2T12T19BetaTables.d0_class_t12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2T12T19BetaTables.exact_t12' depends on axioms: [propext, Quot.sound]
+'Wall2T12T19BetaTables.beta_class_t14_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2T12T19BetaTables.d0_class_t14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2T12T19BetaTables.exact_t14' depends on axioms: [propext, Quot.sound]
+'Wall2T12T19BetaTables.beta_class_t15_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2T12T19BetaTables.d0_class_t15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2T12T19BetaTables.exact_t15' depends on axioms: [propext, Quot.sound]
+'Wall2T12T19BetaTables.beta_class_t16_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2T12T19BetaTables.beta_class_t16_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2T12T19BetaTables.beta_class_basis_t16_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2T12T19BetaTables.d0_class_t16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2T12T19BetaTables.exact_t16' depends on axioms: [propext, Quot.sound]
+'Wall2T12T19BetaTables.beta_class_t17_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2T12T19BetaTables.d0_class_t17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2T12T19BetaTables.exact_t17' depends on axioms: [propext, Quot.sound]
+'Wall2T12T19BetaTables.beta_class_t18_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2T12T19BetaTables.d0_class_t18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2T12T19BetaTables.exact_t18' depends on axioms: [propext, Quot.sound]
+'Wall2T12T19BetaTables.beta_class_t19_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2T12T19BetaTables.d0_class_t19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall2T12T19BetaTables.exact_t19' depends on axioms: [propext, Quot.sound]
+
+real	8m31.087s
+user	18m52.257s
+sys	1m55.635s
+EXIT=0
